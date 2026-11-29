@@ -1,0 +1,365 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Compose;
+
+use App\Entity\UserSettings;
+use App\Imap\SearchCriteria;
+use App\Mail\Address;
+use App\Mail\MailboxReader;
+use App\Mail\MailboxSession;
+use App\Mail\MessageView;
+use App\Repository\ContactRepository;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
+use Symfony\Component\Mailer\Transport;
+use Symfony\Component\Mime\Address as MimeAddress;
+use Symfony\Component\Mime\Email;
+
+/**
+ * Prepares, saves and sends the messages users write.
+ *
+ * Sending goes through the instance's SMTP submission server with the
+ * user's own credentials, so the mail server applies its rules (sender must
+ * match the login, limits, signing). A copy is kept in Sent.
+ */
+final class Composer
+{
+    /** Total size of the attachments of one message. */
+    public const MAX_ATTACHMENTS_BYTES = 25 * 1024 * 1024;
+
+    public function __construct(
+        private readonly MailboxSession $mailbox,
+        private readonly MailboxReader $reader,
+        private readonly BodySanitizer $sanitizer,
+        private readonly ContactRepository $contacts,
+        #[Autowire(param: 'mailbox.smtp_host')] private readonly string $smtpHost,
+        #[Autowire(param: 'mailbox.smtp_port')] private readonly int $smtpPort,
+        #[Autowire(param: 'mailbox.tls_verify')] private readonly bool $verifyTls,
+    ) {
+    }
+
+    /**
+     * A draft answering or forwarding a message.
+     *
+     * @param 'reply'|'all'|'forward' $mode
+     */
+    public function prefill(string $mode, string $path, int $uid, UserSettings $settings): Draft
+    {
+        $original = $this->reader->message($path, $uid, false, false);
+        $me = mb_strtolower($this->mailbox->address());
+        $draft = new Draft();
+        $draft->mode = $mode;
+        $draft->replyPath = $path;
+        $draft->replyUid = $uid;
+
+        if ('forward' === $mode) {
+            $draft->subject = self::prefixed('Fwd: ', $original->subject);
+            $draft->html = $this->signature($settings, true).$this->forwardedBlock($original);
+            $draft->sourcePath = $path;
+            $draft->sourceUid = $uid;
+            foreach ($original->attachments as $file) {
+                $draft->sourceAttachments[] = ['index' => $file->index, 'filename' => $file->filename, 'size' => $file->size, 'mimeType' => $file->mimeType];
+                $draft->keep[] = $file->index;
+            }
+
+            return $draft;
+        }
+
+        $draft->subject = self::prefixed('Re: ', $original->subject);
+        $replyTo = [] !== $original->replyTo ? $original->replyTo : $original->from;
+        // Answering one's own sent message goes to its recipients.
+        if (1 === \count($replyTo) && mb_strtolower($replyTo[0]->address) === $me) {
+            $replyTo = $original->to;
+        }
+        $to = $replyTo;
+        $cc = [];
+        if ('all' === $mode) {
+            $seen = array_map(static fn (Address $a) => mb_strtolower($a->address), $to);
+            foreach ([...$original->to, ...$original->cc] as $address) {
+                $key = mb_strtolower($address->address);
+                if ($key !== $me && !\in_array($key, $seen, true)) {
+                    $cc[] = $address;
+                    $seen[] = $key;
+                }
+            }
+        }
+        $draft->to = AddressList::format($to);
+        $draft->cc = AddressList::format($cc);
+        $draft->inReplyTo = $original->messageId;
+        $draft->references = array_values(array_filter([...$original->references, $original->messageId]));
+        $draft->html = $this->signature($settings, true).$this->quotedBlock($original);
+
+        return $draft;
+    }
+
+    /**
+     * A new message, possibly addressed already (mailto: links, contacts).
+     */
+    public function blank(UserSettings $settings, string $to = '', string $subject = ''): Draft
+    {
+        $draft = new Draft();
+        [$valid] = AddressList::parse($to);
+        $draft->to = AddressList::format($valid);
+        $draft->subject = mb_substr(trim($subject), 0, 300);
+        $draft->html = $this->signature($settings, false);
+
+        return $draft;
+    }
+
+    /**
+     * Reopens a saved draft.
+     */
+    public function load(int $draftUid): Draft
+    {
+        $drafts = $this->draftsPath();
+        $message = $this->reader->message($drafts, $draftUid, true, false);
+        $draft = new Draft();
+        $draft->draftUid = $draftUid;
+        $draft->to = AddressList::format($message->to);
+        $draft->cc = AddressList::format($message->cc);
+        $draft->subject = $message->subject;
+        $draft->html = $message->html ?? nl2br(htmlspecialchars($message->text));
+        $draft->inReplyTo = $message->references ? end($message->references) : null;
+        $draft->references = $message->references;
+        $draft->sourcePath = $drafts;
+        $draft->sourceUid = $draftUid;
+        foreach ($message->attachments as $file) {
+            $draft->sourceAttachments[] = ['index' => $file->index, 'filename' => $file->filename, 'size' => $file->size, 'mimeType' => $file->mimeType];
+            $draft->keep[] = $file->index;
+        }
+
+        return $draft;
+    }
+
+    /**
+     * Sends the message, keeps it in Sent, flags the original and forgets
+     * the draft.
+     *
+     * @throws ComposeException with a message for the user
+     */
+    public function send(Draft $draft, UserSettings $settings): void
+    {
+        $email = $this->build($draft, $settings, forSending: true);
+        if ([] === $email->getTo() && [] === $email->getCc() && [] === $email->getBcc()) {
+            throw new ComposeException('Add at least one recipient.');
+        }
+
+        $dsn = sprintf(
+            '%s://%s:%s@%s:%d%s',
+            465 === $this->smtpPort ? 'smtps' : 'smtp',
+            rawurlencode($this->mailbox->address()),
+            rawurlencode($this->mailbox->password()),
+            $this->smtpHost,
+            $this->smtpPort,
+            $this->verifyTls ? '' : '?verify_peer=0',
+        );
+        try {
+            $sent = Transport::fromDsn($dsn)->send($email);
+        } catch (TransportExceptionInterface $e) {
+            throw new ComposeException(self::explain($e), 0, $e);
+        }
+
+        $client = $this->mailbox->client();
+        $raw = null !== $sent ? $sent->toString() : $email->toString();
+        $client->append($this->specialPath('\\Sent', 'Sent'), $raw, ['\\Seen']);
+
+        if (null !== $draft->replyPath && null !== $draft->replyUid) {
+            try {
+                $client->select($draft->replyPath);
+                $client->store([$draft->replyUid], ['forward' === $draft->mode ? '$Forwarded' : '\\Answered'], true);
+            } catch (\Throwable) {
+                // The original may have been moved meanwhile.
+            }
+        }
+        $this->deleteDraft($draft->draftUid);
+        $this->contacts->remember($this->mailbox->address(), [
+            ...AddressList::parse($draft->to)[0], ...AddressList::parse($draft->cc)[0], ...AddressList::parse($draft->bcc)[0],
+        ]);
+    }
+
+    /**
+     * Saves the draft in Drafts (replacing the previous version).
+     *
+     * @return int UID of the saved draft
+     */
+    public function save(Draft $draft, UserSettings $settings): int
+    {
+        $email = $this->build($draft, $settings, forSending: false);
+        $client = $this->mailbox->client();
+        $drafts = $this->draftsPath();
+        $uid = $client->append($drafts, $email->toString(), ['\\Seen', '\\Draft']);
+        $this->deleteDraft($draft->draftUid);
+        if (null === $uid) {
+            // Server without UIDPLUS: find it by its Message-ID.
+            $client->select($drafts);
+            $id = $email->getHeaders()->getHeaderBody('Message-ID');
+            $uid = $client->searchUids(SearchCriteria::all()->header('Message-ID', '<'.$id.'>'))[0] ?? 0;
+        }
+
+        return $uid;
+    }
+
+    public function deleteDraft(?int $uid): void
+    {
+        if (null === $uid) {
+            return;
+        }
+        $client = $this->mailbox->client();
+        $client->select($this->draftsPath());
+        $client->expunge([$uid]);
+    }
+
+    private function build(Draft $draft, UserSettings $settings, bool $forSending): Email
+    {
+        $address = $this->mailbox->address();
+        $email = (new Email())
+            ->from(new MimeAddress($address, $settings->displayName))
+            ->subject($draft->subject);
+
+        foreach (['to' => $draft->to, 'cc' => $draft->cc, 'bcc' => $draft->bcc] as $field => $value) {
+            [$valid, $invalid] = AddressList::parse($value);
+            if ($forSending && [] !== $invalid) {
+                throw new ComposeException(sprintf('Check the address%s: %s', \count($invalid) > 1 ? 'es' : '', implode(', ', $invalid)));
+            }
+            if (\count($valid) > AddressList::MAX) {
+                throw new ComposeException(sprintf('At most %d recipients per field.', AddressList::MAX));
+            }
+            $mime = array_map(static fn (Address $a) => new MimeAddress($a->address, $a->name), $valid);
+            if ([] !== $mime) {
+                $email->{$field}(...$mime);
+            }
+        }
+
+        $html = $this->sanitizer->html($draft->html);
+        $email->html('' === $html ? '<p></p>' : $html)->text($this->sanitizer->text($html));
+
+        $headers = $email->getHeaders();
+        $headers->addIdHeader('Message-ID', bin2hex(random_bytes(12)).'@'.substr((string) strrchr($address, '@'), 1));
+        if (null !== $draft->inReplyTo) {
+            $headers->addIdHeader('In-Reply-To', $draft->inReplyTo);
+        }
+        if ([] !== $draft->references) {
+            $headers->addIdHeader('References', \array_slice(array_values(array_unique($draft->references)), -20));
+        }
+        $headers->addTextHeader('User-Agent', 'Mailbox');
+
+        $total = 0;
+        if (null !== $draft->sourcePath && null !== $draft->sourceUid && [] !== $draft->keep) {
+            foreach ($draft->keep as $index) {
+                try {
+                    $file = $this->reader->attachment($draft->sourcePath, $draft->sourceUid, $index);
+                } catch (\InvalidArgumentException) {
+                    continue;
+                }
+                $total += \strlen($file['content']);
+                $email->attach($file['content'], $file['filename'], $file['mimeType']);
+            }
+        }
+        foreach ($draft->uploads as $upload) {
+            $total += (int) $upload->getSize();
+            $email->attachFromPath($upload->getPathname(), self::uploadName($upload->getClientOriginalName()), $upload->getMimeType() ?? 'application/octet-stream');
+        }
+        if ($total > self::MAX_ATTACHMENTS_BYTES) {
+            throw new ComposeException(sprintf('Attachments are limited to %d MB per message.', self::MAX_ATTACHMENTS_BYTES / 1024 / 1024));
+        }
+
+        return $email;
+    }
+
+    private function signature(UserSettings $settings, bool $reply): string
+    {
+        $signature = trim($settings->signature);
+        if ('' === $signature || ($reply && !$settings->signatureOnReplies)) {
+            return '<p><br></p>';
+        }
+
+        return '<p><br></p><div class="signature">-- <br>'.nl2br(htmlspecialchars($signature)).'</div>';
+    }
+
+    private function quotedBlock(MessageView $original): string
+    {
+        $sender = $original->sender();
+        $intro = sprintf(
+            'On %s, %s wrote:',
+            $original->date?->format('D j M Y \a\t H:i') ?? 'an unknown date',
+            htmlspecialchars(null === $sender ? 'someone' : (string) $sender),
+        );
+
+        return '<p><br></p><p>'.$intro.'</p><blockquote>'.$this->originalBody($original).'</blockquote>';
+    }
+
+    private function forwardedBlock(MessageView $original): string
+    {
+        $lines = [
+            '---------- Forwarded message ----------',
+            'From: '.implode(', ', array_map('strval', $original->from)),
+            'Date: '.($original->date?->format('D j M Y \a\t H:i') ?? ''),
+            'Subject: '.$original->subject,
+            'To: '.implode(', ', array_map('strval', $original->to)),
+        ];
+        if ([] !== $original->cc) {
+            $lines[] = 'Cc: '.implode(', ', array_map('strval', $original->cc));
+        }
+
+        return '<p><br></p><div class="forwarded"><p>'.implode('<br>', array_map(static fn (string $l) => htmlspecialchars($l), $lines)).'</p>'.$this->originalBody($original).'</div>';
+    }
+
+    private function originalBody(MessageView $original): string
+    {
+        // html is already sanitized for display; text is escaped here.
+        return $original->html ?? '<p>'.nl2br(htmlspecialchars($original->text)).'</p>';
+    }
+
+    private function draftsPath(): string
+    {
+        return $this->specialPath('\\Drafts', 'Drafts');
+    }
+
+    private function specialPath(string $use, string $name): string
+    {
+        $folder = $this->reader->special($use) ?? $this->reader->folder($name);
+        if (null !== $folder) {
+            return $folder->path;
+        }
+        $this->mailbox->client()->createMailbox($name);
+
+        return $name;
+    }
+
+    /** "Re: " once, not "Re: Re: Re: "; same for "Fwd: ". */
+    private static function prefixed(string $prefix, string $subject): string
+    {
+        $subject = trim($subject);
+        $pattern = 'Re: ' === $prefix ? '/^(re|aw)\s*:/i' : '/^(fwd?|tr|wg)\s*:/i';
+
+        return 1 === preg_match($pattern, $subject) ? $subject : $prefix.$subject;
+    }
+
+    private static function uploadName(string $name): string
+    {
+        $name = preg_replace('/[\x00-\x1f\x7f\/\\\\]+/u', '_', basename(str_replace('\\', '/', $name))) ?? '';
+
+        return '' === $name ? 'attachment' : mb_substr($name, 0, 200);
+    }
+
+    private static function explain(TransportExceptionInterface $e): string
+    {
+        $text = $e->getMessage();
+
+        return match (true) {
+            str_contains($text, '535') || stripos($text, 'authentication') !== false => 'The mail server refused your credentials. Sign out and in again.',
+            str_contains($text, '553') || str_contains($text, 'not owned by user') => 'The mail server does not let you send from this address.',
+            str_contains($text, '550') || str_contains($text, '554') => 'The mail server refused a recipient: '.self::serverReply($text),
+            str_contains($text, '552') => 'The message is too large for the mail server.',
+            stripos($text, 'Connection') !== false => 'Cannot reach the mail server to send. Try again in a moment.',
+            default => 'The message could not be sent: '.self::serverReply($text),
+        };
+    }
+
+    private static function serverReply(string $text): string
+    {
+        return mb_substr(trim(preg_replace('/\s+/', ' ', $text) ?? $text), 0, 200);
+    }
+}
