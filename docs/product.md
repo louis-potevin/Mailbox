@@ -111,7 +111,7 @@ disabled.
 
 ## Architecture
 
-- **Symfony 7.4**, PHP 8.3, Twig, **Symfony UX Turbo + Stimulus**,
+- **Symfony 7.4**, PHP 8.4, Twig, **Symfony UX Turbo + Stimulus**,
   AssetMapper (no Node build).
 - **Doctrine + SQLite** by default (preferences, themes, contacts, labels,
   rules, block lists, audit log); MySQL and PostgreSQL by changing

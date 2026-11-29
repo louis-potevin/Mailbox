@@ -46,6 +46,9 @@ case "${1:-}" in
         -v "$root:/app:Z" localhost/mailbox-web:dev >/dev/null
     fi
     podman pod start "$POD" >/dev/null
+    # JavaScript packages (no Node: AssetMapper downloads them) and database.
+    podman exec mailbox-web php bin/console importmap:install -q
+    podman exec mailbox-web php bin/console doctrine:migrations:migrate -n -q --allow-no-migration
     echo "web: http://127.0.0.1:8000"
     echo "mail server for @$MAIL_DOMAIN: SMTP 127.0.0.1:2525, submission :2587, IMAPS :2993"
     ;;
