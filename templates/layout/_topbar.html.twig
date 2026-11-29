@@ -1,0 +1,59 @@
+{% set search_action = (current ?? null) ? path('app_folder', {path: current.path}) : path('app_search') %}
+<header class="topbar">
+    <button class="icon-button topbar__menu" type="button" data-action="drawer#open" aria-controls="sidebar" aria-label="Open the menu">{{ ux_icon('lucide:menu', {class: 'icon'}) }}</button>
+
+    <form class="search" role="search" method="get" action="{{ search_action }}" data-turbo-frame="_top">
+        {{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }}
+        <label class="visually-hidden" for="search">Search mail</label>
+        <input id="search" type="search" name="q" value="{{ query ?? '' }}" autocomplete="off" spellcheck="false"
+               placeholder="{{ (current ?? null) ? 'Search in ' ~ (current.isInbox ? 'Inbox' : current.name) : 'Search all mail' }}"
+               data-shortcut="/" data-shortcut-label="Search" aria-keyshortcuts="/">
+        <details class="search__help">
+            <summary class="icon-button" title="Search operators">{{ ux_icon('lucide:sliders-horizontal', {class: 'icon'}) }}</summary>
+            <div class="popover popover--right search__operators">
+                <p class="popover__title">Search operators</p>
+                <dl>
+                    <dt>from:alice</dt><dd>Sender</dd>
+                    <dt>to:bob</dt><dd>Recipient</dd>
+                    <dt>subject:report</dt><dd>Subject</dd>
+                    <dt>"exact words"</dt><dd>Phrase</dd>
+                    <dt>is:unread</dt><dd>Unread (also read, starred, answered)</dd>
+                    <dt>has:attachment</dt><dd>With attachments</dd>
+                    <dt>label:work</dt><dd>With a label</dd>
+                    <dt>after:2026-11-01</dt><dd>Received after (or before:)</dd>
+                    <dt>larger:5M</dt><dd>Bigger than</dd>
+                </dl>
+                <a class="button button--small" href="{{ path('app_search', {q: query ?? ''}) }}">{{ ux_icon('lucide:globe', {class: 'icon'}) }} Search all folders</a>
+            </div>
+        </details>
+    </form>
+
+    <div class="topbar__actions">
+        <button class="icon-button" type="button" data-action="shortcuts#help" title="Keyboard shortcuts (?)">{{ ux_icon('lucide:keyboard', {class: 'icon'}) }}</button>
+        <a class="icon-button" href="{{ path('app_settings') }}" title="Settings">{{ ux_icon('lucide:settings', {class: 'icon'}) }}</a>
+        <details class="account" data-controller="dismiss">
+            <summary class="account__button" aria-label="Account">
+                <span class="avatar avatar--small" data-hue="{{ app.user.address|avatar_hue }}">{{ (user_settings().displayName ?: app.user.address)|initials }}</span>
+            </summary>
+            <div class="popover popover--right account__menu">
+                <div class="account__who">
+                    <span class="avatar" data-hue="{{ app.user.address|avatar_hue }}">{{ (user_settings().displayName ?: app.user.address)|initials }}</span>
+                    <div>
+                        <strong>{{ user_settings().displayName ?: app.user.address }}</strong>
+                        <span>{{ app.user.address }}</span>
+                    </div>
+                </div>
+                <nav class="menu">
+                    <a href="{{ path('app_settings_account') }}">{{ ux_icon('lucide:user', {class: 'icon'}) }} Account</a>
+                    <a href="{{ path('app_settings_appearance') }}">{{ ux_icon('lucide:palette', {class: 'icon'}) }} Appearance</a>
+                    <a href="{{ path('app_contacts') }}">{{ ux_icon('lucide:users', {class: 'icon'}) }} Contacts</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_admin') }}">{{ ux_icon('lucide:shield', {class: 'icon'}) }} Administration</a>
+                    {% endif %}
+                    <hr>
+                    <a href="{{ logout_path() }}" data-turbo="false">{{ ux_icon('lucide:log-out', {class: 'icon'}) }} Sign out</a>
+                </nav>
+            </div>
+        </details>
+    </div>
+</header>

@@ -1,0 +1,11 @@
+<div class="toasts" aria-live="polite">
+    {% for kind in ['done', 'saved', 'error'] %}
+        {% for text in app.flashes(kind) %}
+            <p class="toast toast--{{ kind }}" role="{{ kind == 'error' ? 'alert' : 'status' }}" data-controller="toast">
+                {{ ux_icon(kind == 'error' ? 'lucide:circle-alert' : 'lucide:check', {class: 'icon', 'aria-hidden': 'true'}) }}
+                <span>{{ text }}</span>
+                <button type="button" class="toast__close" data-action="toast#close" aria-label="Dismiss">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>
+            </p>
+        {% endfor %}
+    {% endfor %}
+</div>

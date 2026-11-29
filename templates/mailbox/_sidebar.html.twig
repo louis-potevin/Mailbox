@@ -1,0 +1,73 @@
+{# Mail navigation: compose, special folders, own folders, labels. #}
+{% set active_path = (current ?? null) ? current.path : null %}
+<a class="button button--primary button--compose" href="{{ path('app_compose') }}" data-shortcut="c" data-shortcut-label="New message">
+    {{ ux_icon('lucide:square-pen', {class: 'icon'}) }} New message
+</a>
+
+<nav class="nav" aria-label="Folders">
+    <ul class="nav__list">
+        {% for folder in folders|filter(f => f.isSpecial) %}
+            <li>
+                <a class="nav__item" href="{{ path('app_folder', {path: folder.path}) }}" {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %}
+                   {% if folder.isInbox %}data-shortcut="g i"{% elseif folder.is('\\Sent') %}data-shortcut="g t"{% elseif folder.is('\\Drafts') %}data-shortcut="g d"{% endif %}>
+                    {{ ux_icon(folder_icon(folder), {class: 'icon', 'aria-hidden': 'true'}) }}
+                    <span class="nav__label">{{ folder.isInbox ? 'Inbox' : folder.name }}</span>
+                    {% if folder.is('\\Drafts') and folder.total > 0 %}
+                        <span class="nav__count nav__count--muted">{{ folder.total }}</span>
+                    {% elseif folder.unseen > 0 and not folder.is('\\Sent') and not folder.is('\\Trash') %}
+                        <span class="nav__count" aria-label="{{ folder.unseen }} unread">{{ folder.unseen }}</span>
+                    {% endif %}
+                </a>
+            </li>
+            {% if folder.isInbox %}
+                <li>
+                    <a class="nav__item" href="{{ path('app_starred') }}" {% if (view ?? '') == 'starred' %}aria-current="page"{% endif %} data-shortcut="g s">
+                        {{ ux_icon('lucide:star', {class: 'icon', 'aria-hidden': 'true'}) }}
+                        <span class="nav__label">Starred</span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+
+    {% set own = folders|filter(f => not f.isSpecial) %}
+    <div class="nav__section">
+        <span>Folders</span>
+        <a class="icon-button icon-button--small" href="{{ path('app_settings_folders') }}" title="Manage folders">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</a>
+    </div>
+    {% if own is empty %}
+        <p class="nav__empty">No folders yet.</p>
+    {% else %}
+        <ul class="nav__list">
+            {% for folder in own %}
+                <li>
+                    <a class="nav__item nav__item--depth-{{ min(folder.depth, 3) }}" href="{{ path('app_folder', {path: folder.path}) }}" {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %} title="{{ folder.fullName }}">
+                        {{ ux_icon('lucide:folder', {class: 'icon', 'aria-hidden': 'true'}) }}
+                        <span class="nav__label">{{ folder.name }}</span>
+                        {% if folder.unseen > 0 %}<span class="nav__count">{{ folder.unseen }}</span>{% endif %}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="nav__section">
+        <span>Labels</span>
+        <a class="icon-button icon-button--small" href="{{ path('app_settings_labels') }}" title="Manage labels">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</a>
+    </div>
+    {% set labels = user_labels() %}
+    {% if labels is empty %}
+        <p class="nav__empty">Labels group messages across folders. <a href="{{ path('app_settings_labels') }}">Create one</a></p>
+    {% else %}
+        <ul class="nav__list">
+            {% for item in labels %}
+                <li>
+                    <a class="nav__item" href="{{ path('app_label', {id: item.id}) }}" {% if (label ?? null) and label.id == item.id %}aria-current="page"{% endif %}>
+                        <span class="dot" data-hue="{{ item.hue }}" aria-hidden="true"></span>
+                        <span class="nav__label">{{ item.name }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</nav>

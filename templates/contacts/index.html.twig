@@ -1,0 +1,106 @@
+{% extends 'layout/app.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block title %}Contacts · {{ instance().name }}{% endblock %}
+
+{% block sidebar %}{{ include('mailbox/_sidebar.html.twig') }}{% endblock %}
+
+{% block main_class %}main--mail{% if selected %} has-message{% endif %}{% endblock %}
+
+{% block content %}
+    <section class="list" aria-label="Contacts">
+        <header class="list__header">
+            <div class="list__title">
+                <h1>Contacts</h1>
+                <span class="list__meta">{{ contacts|length }} {{ contacts|length == 1 ? 'person' : 'people' }} · added when you write to them</span>
+            </div>
+            <div class="list__tools">
+                <a class="button button--small button--primary" href="{{ path('app_contacts', {new: 1}) }}">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }} Add</a>
+            </div>
+        </header>
+        <form class="list__filter" method="get" action="{{ path('app_contacts') }}">
+            {{ ux_icon('lucide:search', {class: 'icon'}) }}
+            <input type="search" name="q" value="{{ search }}" placeholder="Filter contacts" aria-label="Filter contacts">
+        </form>
+        {% if contacts is empty %}
+            <div class="empty">
+                {{ ux_icon('lucide:users', {class: 'icon empty__icon'}) }}
+                <p class="empty__title">{{ search ? 'Nobody matches' : 'No contacts yet' }}</p>
+                <p class="empty__text">People you write to are added here automatically.</p>
+            </div>
+        {% else %}
+            <ul class="rows">
+                {% for c in contacts %}
+                    <li class="row row--contact{{ selected and selected.id == c.id ? ' row--open' : '' }}">
+                        <span class="avatar row__avatar" data-hue="{{ c.address|avatar_hue }}" aria-hidden="true">{{ c.label|initials }}</span>
+                        <div class="row__body">
+                            <div class="row__line"><span class="row__from">{{ c.label }}</span>{% if c.favorite %}{{ ux_icon('lucide:star', {class: 'icon is-starred'}) }}{% endif %}</div>
+                            <div class="row__line"><span class="row__subject">{{ c.name ? c.address : (c.organization ?: '') }}</span></div>
+                        </div>
+                        <a class="row__link" href="{{ path('app_contacts', {id: c.id, q: search ?: null}) }}"><span class="visually-hidden">{{ c.label }}</span></a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+
+    <section class="reader" aria-label="Contact">
+        {% if selected is null %}
+            <div class="reader__placeholder">
+                {{ ux_icon('lucide:contact', {class: 'icon'}) }}
+                <p>Select someone to see or edit their details.</p>
+            </div>
+        {% else %}
+            <article class="contact">
+                <div class="message__toolbar">
+                    <a class="icon-button message__back" href="{{ path('app_contacts') }}" title="Back">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }}</a>
+                    <span class="spacer"></span>
+                    {% if selected.id %}
+                        <a class="button button--small button--primary" href="{{ path('app_compose', {to: selected.name ? selected.name ~ ' <' ~ selected.address ~ '>' : selected.address}) }}">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} Write</a>
+                        <a class="button button--small" href="{{ path('app_search', {q: 'from:' ~ selected.address}) }}">{{ ux_icon('lucide:search', {class: 'icon'}) }} Messages</a>
+                        <form method="post" action="{{ path('app_contacts_delete', {id: selected.id}) }}" data-controller="confirm" data-confirm-message-value="Delete {{ selected.label }} from your contacts?">
+                            <input type="hidden" name="_token" value="{{ csrf_token('contacts') }}">
+                            <button class="icon-button" title="Delete">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+                        </form>
+                    {% endif %}
+                </div>
+                <header class="contact__head">
+                    <span class="avatar avatar--large" data-hue="{{ selected.address|avatar_hue }}">{{ (selected.label ?: '?')|initials }}</span>
+                    <div>
+                        <h2>{{ selected.id ? selected.label : 'New contact' }}</h2>
+                        {% if selected.timesContacted %}<p class="contact__meta">You wrote to {{ selected.name ?: 'them' }} {{ selected.timesContacted }} {{ selected.timesContacted == 1 ? 'time' : 'times' }}{% if selected.lastContacted %}, last {{ selected.lastContacted|mail_date }}{% endif %}.</p>{% endif %}
+                    </div>
+                </header>
+                <form class="form contact__form" method="post" action="{{ path('app_contacts_save') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('contacts') }}">
+                    <input type="hidden" name="id" value="{{ selected.id }}">
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="c-name">Name</label>
+                            <input class="input" id="c-name" name="name" value="{{ selected.name }}" maxlength="120">
+                        </div>
+                        <div class="field">
+                            <label for="c-address">Address</label>
+                            <input class="input" id="c-address" type="email" name="address" value="{{ selected.address }}" required>
+                            {{ forms.error(errors, 'address') }}
+                        </div>
+                        <div class="field">
+                            <label for="c-org">Organisation</label>
+                            <input class="input" id="c-org" name="organization" value="{{ selected.organization }}" maxlength="120">
+                        </div>
+                        <div class="field">
+                            <label for="c-phone">Phone</label>
+                            <input class="input" id="c-phone" type="tel" name="phone" value="{{ selected.phone }}" maxlength="40">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="c-notes">Notes</label>
+                        <textarea class="input" id="c-notes" name="notes" rows="3" maxlength="2000">{{ selected.notes }}</textarea>
+                    </div>
+                    {{ forms.toggle('favorite', 'Favourite', selected.favorite, 'Suggested first when you type an address.') }}
+                    <div class="form__actions"><button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} Save</button></div>
+                </form>
+            </article>
+        {% endif %}
+    </section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}Labels · Settings · {{ instance().name }}{% endblock %}
+
+{% macro hues(selected, name) %}
+    <div class="hue-picker" role="radiogroup" aria-label="Colour">
+        {% for hue in 0..11 %}
+            <label><input type="radio" name="{{ name }}" value="{{ hue }}" {{ hue == selected ? 'checked' }}><span class="dot dot--large" data-hue="{{ hue }}"></span><span class="visually-hidden">Colour {{ hue + 1 }}</span></label>
+        {% endfor %}
+    </div>
+{% endmacro %}
+
+{% block settings %}
+    <header class="page__head">
+        <h1>Labels</h1>
+        <p class="page__intro">Labels group messages across folders: a message can have several. They are stored on the server as IMAP keywords, so they follow the messages.</p>
+    </header>
+
+    <section class="setting">
+        <h2>New label</h2>
+        <form class="stack-form" method="post" action="{{ path('app_settings_labels') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+            <input type="hidden" name="do" value="create">
+            <div class="inline-form">
+                <label class="visually-hidden" for="label-name">Name</label>
+                <input class="input" id="label-name" name="name" maxlength="40" placeholder="e.g. Invoices" required>
+                <button class="button button--primary">{{ ux_icon('lucide:plus', {class: 'icon'}) }} Create</button>
+            </div>
+            {{ _self.hues(7, 'hue') }}
+        </form>
+    </section>
+
+    <section class="setting">
+        <h2>Your labels</h2>
+        {% if labels is empty %}
+            <p class="empty-line">No labels yet.</p>
+        {% else %}
+            <ul class="item-list">
+                {% for l in labels %}
+                    <li class="item">
+                        <span class="dot dot--large" data-hue="{{ l.hue }}" aria-hidden="true"></span>
+                        <div class="item__main">
+                            <a href="{{ path('app_label', {id: l.id}) }}"><strong>{{ l.name }}</strong></a>
+                        </div>
+                        <details class="menu-button" data-controller="dismiss">
+                            <summary class="icon-button" title="Edit">{{ ux_icon('lucide:pencil', {class: 'icon'}) }}</summary>
+                            <form class="popover popover--right stack-form" method="post" action="{{ path('app_settings_labels') }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                                <input type="hidden" name="do" value="update">
+                                <input type="hidden" name="id" value="{{ l.id }}">
+                                <input class="input" name="name" value="{{ l.name }}" maxlength="40" required aria-label="Name">
+                                {{ _self.hues(l.hue, 'hue') }}
+                                <button class="button button--small button--primary">Save</button>
+                            </form>
+                        </details>
+                        <form method="post" action="{{ path('app_settings_labels') }}" data-controller="confirm" data-confirm-message-value="Delete the label “{{ l.name }}”? Messages keep their folders.">
+                            <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                            <input type="hidden" name="do" value="delete">
+                            <input type="hidden" name="id" value="{{ l.id }}">
+                            <button class="icon-button" title="Delete">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+{% endblock %}

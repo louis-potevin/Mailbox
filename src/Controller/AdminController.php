@@ -1,0 +1,381 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use App\Entity\BlockedSender;
+use App\Entity\InstanceSettings;
+use App\Repository\AuditEntryRepository;
+use App\Repository\BlockedSenderRepository;
+use App\Repository\InstanceSettingsRepository;
+use App\Server\AgentException;
+use App\Server\AuditLog;
+use App\Server\DnsChecker;
+use App\Server\MailServerAgent;
+use App\Theme\BuiltinThemes;
+use App\Theme\Scheme;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
+
+/**
+ * Administration of the instance: accounts, instance-wide block list,
+ * server settings, DNS, branding, audit log. Every change is recorded.
+ */
+#[Route('/admin')]
+#[IsGranted('ROLE_ADMIN')]
+final class AdminController extends AbstractController
+{
+    public function __construct(
+        private readonly MailServerAgent $agent,
+        private readonly InstanceSettingsRepository $instance,
+        private readonly BlockedSenderRepository $blocked,
+        private readonly AuditEntryRepository $auditEntries,
+        private readonly AuditLog $audit,
+        private readonly DnsChecker $dns,
+        private readonly ValidatorInterface $validator,
+        #[Autowire(param: 'mailbox.domain')] private readonly string $domain,
+    ) {
+    }
+
+    #[Route('', name: 'app_admin', methods: ['GET'])]
+    public function dashboard(): Response
+    {
+        [$status, $statusError] = $this->tryAgent(fn () => $this->agent->status());
+        [$accounts] = $this->tryAgent(fn () => $this->agent->accounts());
+
+        return $this->section('dashboard', [
+            'status' => $status,
+            'status_error' => $statusError,
+            'accounts' => $accounts ?? [],
+            'recent' => $this->auditEntries->recent(8),
+            'blocked_count' => \count($this->blocked->forOwner(null)),
+        ]);
+    }
+
+    // ---- Accounts --------------------------------------------------------------------
+
+    #[Route('/accounts', name: 'app_admin_accounts', methods: ['GET'])]
+    public function accounts(Request $request): Response
+    {
+        [$accounts, $error] = $this->tryAgent(fn () => $this->agent->accounts());
+        $search = mb_strtolower(trim($request->query->getString('q')));
+        if (null !== $accounts && '' !== $search) {
+            $accounts = array_values(array_filter($accounts, static fn (array $a) => str_contains($a['address'], $search)));
+        }
+
+        return $this->section('accounts', [
+            'accounts' => $accounts ?? [],
+            'agent_error' => $error,
+            'search' => $search,
+            'default_quota' => $this->instance->current()->defaultQuotaMb,
+        ]);
+    }
+
+    #[Route('/accounts', name: 'app_admin_accounts_do', methods: ['POST'])]
+    public function accountAction(Request $request): Response
+    {
+        $this->checkToken($request);
+        $p = $request->getPayload();
+        $do = $p->getString('do');
+        $address = mb_strtolower(trim($p->getString('address')));
+        if ('create' === $do && !str_contains($address, '@')) {
+            $address .= '@'.$this->domain;
+        }
+        if (false === filter_var($address, \FILTER_VALIDATE_EMAIL)) {
+            $this->addFlash('error', 'Enter a valid address.');
+
+            return $this->redirectToRoute('app_admin_accounts', status: Response::HTTP_SEE_OTHER);
+        }
+        $self = $address === mb_strtolower((string) $this->getUser()?->getUserIdentifier());
+
+        try {
+            switch ($do) {
+                case 'create':
+                    $password = $p->getString('password');
+                    $generated = '' === $password;
+                    if ($generated) {
+                        $password = self::generatePassword();
+                    } elseif (mb_strlen($password) < 12) {
+                        throw new \InvalidArgumentException('Passwords need at least 12 characters.');
+                    }
+                    if (!str_ends_with($address, '@'.$this->domain)) {
+                        throw new \InvalidArgumentException(sprintf('Accounts must be on %s.', $this->domain));
+                    }
+                    $this->agent->createAccount($address, $password, max(0, $p->getInt('quota_mb', $this->instance->current()->defaultQuotaMb)));
+                    $this->audit->record('account.create', $address, ['quota_mb' => $p->getInt('quota_mb')]);
+                    $this->addFlash('saved', $generated ? sprintf('%s created. Temporary password: %s', $address, $password) : sprintf('%s created', $address));
+                    break;
+                case 'password':
+                    $password = $p->getString('password') ?: self::generatePassword();
+                    if (mb_strlen($password) < 12) {
+                        throw new \InvalidArgumentException('Passwords need at least 12 characters.');
+                    }
+                    $this->agent->setPassword($address, $password);
+                    $this->audit->record('account.password', $address);
+                    $this->addFlash('saved', '' === $p->getString('password') ? sprintf('New password for %s: %s', $address, $password) : 'Password changed');
+                    break;
+                case 'disable':
+                case 'enable':
+                    if ($self) {
+                        throw new \InvalidArgumentException('You cannot disable your own account.');
+                    }
+                    $this->agent->setEnabled($address, 'enable' === $do);
+                    $this->audit->record('account.'.$do, $address);
+                    $this->addFlash('saved', sprintf('%s %sd', $address, $do));
+                    break;
+                case 'quota':
+                    $this->agent->setQuota($address, max(0, $p->getInt('quota_mb')));
+                    $this->audit->record('account.quota', $address, ['quota_mb' => $p->getInt('quota_mb')]);
+                    $this->addFlash('saved', 'Quota updated');
+                    break;
+                case 'delete':
+                    if ($self) {
+                        throw new \InvalidArgumentException('You cannot delete your own account.');
+                    }
+                    if ($p->getString('confirm') !== $address) {
+                        throw new \InvalidArgumentException('Type the address to confirm the deletion.');
+                    }
+                    $this->agent->deleteAccount($address);
+                    $this->audit->record('account.delete', $address);
+                    $this->addFlash('done', sprintf('%s deleted', $address));
+                    break;
+                default:
+                    throw new BadRequestHttpException('Unknown operation.');
+            }
+        } catch (\InvalidArgumentException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
+
+        return $this->redirectToRoute('app_admin_accounts', status: Response::HTTP_SEE_OTHER);
+    }
+
+    // ---- Instance-wide block list ---------------------------------------------------
+
+    #[Route('/blocklist', name: 'app_admin_blocklist', methods: ['GET', 'POST'])]
+    public function blocklist(Request $request): Response
+    {
+        if ($request->isMethod('POST')) {
+            $this->checkToken($request);
+            $p = $request->getPayload();
+            if ('delete' === $p->getString('do')) {
+                $entry = $this->blocked->find($p->getInt('id'));
+                if (null === $entry || null !== $entry->owner) {
+                    throw new NotFoundHttpException();
+                }
+                $this->blocked->remove($entry);
+                $this->audit->record('blocklist.remove', $entry->pattern);
+                $this->addFlash('done', sprintf('%s unblocked for everyone', $entry->pattern));
+            } else {
+                $entry = new BlockedSender(null, (string) $this->getUser()?->getUserIdentifier());
+                $entry->setPattern($p->getString('pattern'));
+                $entry->action = $p->getString('action', 'reject');
+                $entry->note = trim($p->getString('note'));
+                $errors = $this->validator->validate($entry);
+                if (\count($errors) > 0) {
+                    $this->addFlash('error', (string) $errors->get(0)->getMessage());
+                } elseif (null !== $this->blocked->findOneBy(['owner' => null, 'pattern' => $entry->pattern])) {
+                    $this->addFlash('error', 'This sender is already blocked.');
+                } elseif ($entry->isDomain() && $entry->pattern === '@'.$this->domain) {
+                    $this->addFlash('error', 'You cannot block your own domain.');
+                } else {
+                    $this->blocked->save($entry);
+                    $this->audit->record('blocklist.add', $entry->pattern, ['action' => $entry->action]);
+                    $this->addFlash('saved', sprintf('%s blocked for everyone', $entry->pattern));
+                }
+            }
+            $this->pushBlocklist();
+
+            return $this->redirectToRoute('app_admin_blocklist', status: Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->section('blocklist', ['entries' => $this->blocked->forOwner(null)]);
+    }
+
+    // ---- Server settings ---------------------------------------------------------------
+
+    #[Route('/server', name: 'app_admin_server', methods: ['GET', 'POST'])]
+    public function server(Request $request): Response
+    {
+        $settings = $this->instance->current();
+        if ($request->isMethod('POST')) {
+            $this->checkToken($request);
+            $p = $request->getPayload();
+            $before = self::serverValues($settings);
+            $settings->maxMessageSizeMb = $p->getInt('max_message_size_mb');
+            $settings->defaultQuotaMb = $p->getInt('default_quota_mb');
+            $settings->outboundEnabled = $p->getBoolean('outbound_enabled');
+            $settings->relayHost = trim($p->getString('relay_host'));
+            $settings->maxRecipientsPerMessage = $p->getInt('max_recipients');
+            $settings->maxMessagesPerHour = $p->getInt('max_messages_per_hour');
+            $settings->greylisting = $p->getBoolean('greylisting');
+            $settings->spamThreshold = $p->getInt('spam_threshold');
+            if (null !== $response = $this->saveInstance($settings, 'server')) {
+                return $response;
+            }
+            $this->audit->record('server.settings', $this->domain, array_diff_assoc(self::serverValues($settings), $before));
+            try {
+                $this->agent->applySettings($settings);
+                $this->addFlash('saved', 'Server settings saved and applied');
+            } catch (AgentException $e) {
+                $this->addFlash('error', 'Saved, but not applied: '.$e->getMessage());
+            }
+
+            return $this->redirectToRoute('app_admin_server', status: Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->section('server', ['settings' => $settings, 'errors' => [], 'agent' => $this->agent->isConfigured()]);
+    }
+
+    // ---- DNS ---------------------------------------------------------------------------
+
+    #[Route('/dns', name: 'app_admin_dns', methods: ['GET'])]
+    public function dns(): Response
+    {
+        [$status] = $this->tryAgent(fn () => $this->agent->status());
+
+        return $this->section('dns', [
+            'checks' => $this->dns->run($status['dkim'] ?? null),
+            'domain' => $this->dns->domain(),
+            'hostname' => $this->dns->hostname(),
+        ]);
+    }
+
+    // ---- Branding -----------------------------------------------------------------------
+
+    #[Route('/branding', name: 'app_admin_branding', methods: ['GET', 'POST'])]
+    public function branding(Request $request): Response
+    {
+        $settings = $this->instance->current();
+        if ($request->isMethod('POST')) {
+            $this->checkToken($request);
+            $p = $request->getPayload();
+            $settings->name = trim($p->getString('name'));
+            $settings->tagline = trim($p->getString('tagline'));
+            $settings->loginNotice = trim($p->getString('login_notice'));
+            $settings->supportAddress = trim($p->getString('support_address'));
+            $settings->allowCustomThemes = $p->getBoolean('allow_custom_themes');
+            $themes = BuiltinThemes::all();
+            foreach (['default_light_theme' => Scheme::Light, 'default_dark_theme' => Scheme::Dark] as $field => $scheme) {
+                $id = $p->getString($field);
+                if (isset($themes[$id]) && $themes[$id]->scheme === $scheme) {
+                    Scheme::Light === $scheme ? $settings->defaultLightTheme = $id : $settings->defaultDarkTheme = $id;
+                }
+            }
+            if (null !== $response = $this->saveInstance($settings, 'branding')) {
+                return $response;
+            }
+            $this->audit->record('instance.branding', $settings->name);
+            $this->addFlash('saved', 'Branding saved');
+
+            return $this->redirectToRoute('app_admin_branding', status: Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->section('branding', ['settings' => $settings, 'errors' => [], 'themes' => BuiltinThemes::all()]);
+    }
+
+    // ---- Audit log ----------------------------------------------------------------------
+
+    #[Route('/audit', name: 'app_admin_audit', methods: ['GET'])]
+    public function audit(Request $request): Response
+    {
+        $search = $request->query->getString('q');
+
+        return $this->section('audit', ['entries' => $this->auditEntries->recent(200, $search), 'search' => $search]);
+    }
+
+    // ---- Helpers --------------------------------------------------------------------------
+
+    /**
+     * @param array<string, mixed> $context
+     */
+    private function section(string $section, array $context, int $status = 200): Response
+    {
+        return $this->render('admin/'.$section.'.html.twig', $context + [
+            'section' => $section,
+            'agent_configured' => $this->agent->isConfigured(),
+            'domain' => $this->domain,
+        ], new Response(status: $status));
+    }
+
+    private function saveInstance(InstanceSettings $settings, string $section): ?Response
+    {
+        $errors = [];
+        foreach ($this->validator->validate($settings) as $violation) {
+            $errors[$violation->getPropertyPath()] = $violation->getMessage();
+        }
+        if ([] !== $errors) {
+            return $this->section($section, ['settings' => $settings, 'errors' => $errors, 'agent' => $this->agent->isConfigured(), 'themes' => BuiltinThemes::all()], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+        $settings->updatedAt = new \DateTimeImmutable();
+        $this->instance->save($settings);
+
+        return null;
+    }
+
+    private function pushBlocklist(): void
+    {
+        try {
+            $this->agent->setBlocklist(array_map(
+                static fn (BlockedSender $b) => ['pattern' => $b->pattern, 'action' => $b->action],
+                $this->blocked->forOwner(null),
+            ));
+        } catch (AgentException $e) {
+            $this->addFlash('error', 'Saved, but the mail server was not updated: '.$e->getMessage());
+        }
+    }
+
+    /**
+     * @template T
+     *
+     * @param callable(): T $call
+     *
+     * @return array{0: T|null, 1: string|null}
+     */
+    private function tryAgent(callable $call): array
+    {
+        try {
+            return [$call(), null];
+        } catch (AgentException $e) {
+            return [null, $e->getMessage()];
+        }
+    }
+
+    /**
+     * @return array<string, scalar>
+     */
+    private static function serverValues(InstanceSettings $s): array
+    {
+        return [
+            'max_message_size_mb' => $s->maxMessageSizeMb, 'default_quota_mb' => $s->defaultQuotaMb, 'outbound' => $s->outboundEnabled,
+            'relay_host' => $s->relayHost, 'max_recipients' => $s->maxRecipientsPerMessage, 'max_per_hour' => $s->maxMessagesPerHour,
+            'greylisting' => $s->greylisting, 'spam_threshold' => $s->spamThreshold,
+        ];
+    }
+
+    /** 20 characters from an alphabet without look-alikes (about 115 bits). */
+    private static function generatePassword(): string
+    {
+        $alphabet = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
+        $password = '';
+        for ($i = 0; $i < 20; ++$i) {
+            $password .= $alphabet[random_int(0, \strlen($alphabet) - 1)];
+        }
+
+        return implode('-', str_split($password, 5));
+    }
+
+    private function checkToken(Request $request): void
+    {
+        if (!$this->isCsrfTokenValid('admin', $request->getPayload()->getString('_token'))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
+        }
+    }
+}

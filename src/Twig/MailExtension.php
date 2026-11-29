@@ -4,13 +4,20 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
+use App\Entity\InstanceSettings;
+use App\Entity\Label;
 use App\Mail\FolderView;
+use App\Repository\InstanceSettingsRepository;
+use App\Repository\LabelRepository;
+use App\Security\MailUser;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
 /**
- * Small display helpers for the mailbox templates.
+ * Display helpers for the mailbox templates.
  */
 final class MailExtension extends AbstractExtension
 {
@@ -22,17 +29,37 @@ final class MailExtension extends AbstractExtension
         '\\Trash' => 'lucide:trash-2',
     ];
 
+    /** @var array<string, Label>|null */
+    private ?array $labels = null;
+    private ?InstanceSettings $instance = null;
+
+    public function __construct(
+        private readonly Security $security,
+        private readonly LabelRepository $labelRepository,
+        private readonly InstanceSettingsRepository $instanceRepository,
+        #[Autowire(env: 'MAILBOX_TIMEZONE')] private readonly string $timezone,
+    ) {
+    }
+
     public function getFilters(): array
     {
         return [
             new TwigFilter('initials', self::initials(...)),
             new TwigFilter('avatar_hue', self::avatarHue(...)),
+            new TwigFilter('mail_date', $this->mailDate(...)),
+            new TwigFilter('file_size', self::fileSize(...)),
+            new TwigFilter('mail_text', self::mailText(...), ['is_safe' => ['html']]),
         ];
     }
 
     public function getFunctions(): array
     {
-        return [new TwigFunction('folder_icon', self::folderIcon(...))];
+        return [
+            new TwigFunction('folder_icon', self::folderIcon(...)),
+            new TwigFunction('user_labels', $this->userLabels(...)),
+            new TwigFunction('labels_of', $this->labelsOf(...)),
+            new TwigFunction('instance', $this->instance(...)),
+        ];
     }
 
     /**
@@ -60,6 +87,89 @@ final class MailExtension extends AbstractExtension
         return crc32(mb_strtolower($address)) % 12;
     }
 
+    /**
+     * Short date for lists: "14:32" today, "Yesterday", "Mon" this week,
+     * "28 Nov" this year, "28/11/2025" before.
+     */
+    public function mailDate(?\DateTimeInterface $date, ?\DateTimeInterface $now = null): string
+    {
+        if (null === $date) {
+            return '';
+        }
+        $zone = new \DateTimeZone($this->timezone);
+        $local = \DateTimeImmutable::createFromInterface($date)->setTimezone($zone);
+        $today = ($now ? \DateTimeImmutable::createFromInterface($now) : new \DateTimeImmutable())->setTimezone($zone)->setTime(0, 0);
+        $day = $local->setTime(0, 0);
+        $days = (int) $today->diff($day)->format('%r%a');
+
+        return match (true) {
+            0 === $days, $days > 0 => $local->format('H:i'),
+            -1 === $days => 'Yesterday',
+            $days > -7 => $local->format('D'),
+            $local->format('Y') === $today->format('Y') => $local->format('j M'),
+            default => $local->format('d/m/Y'),
+        };
+    }
+
+    /**
+     * A plain-text body as HTML: escaped first, then web and mail addresses
+     * become links and quoted lines ("> ...") are set apart.
+     */
+    public static function mailText(string $text): string
+    {
+        $text = str_replace(["\r\n", "\r"], "\n", $text);
+        $html = '';
+        $quote = false;
+        foreach (explode("\n", $text) as $line) {
+            $isQuote = str_starts_with(ltrim($line), '>');
+            if ($isQuote !== $quote) {
+                $html .= $isQuote ? '<blockquote class="quoted">' : '</blockquote>';
+                $quote = $isQuote;
+            }
+            $html .= self::linkify($isQuote ? ltrim(ltrim($line), '> ') : $line)."\n";
+        }
+        if ($quote) {
+            $html .= '</blockquote>';
+        }
+
+        return $html;
+    }
+
+    /**
+     * Splits raw text into links, addresses and plain text, escaping each
+     * piece (never runs a pattern over already escaped HTML).
+     */
+    private static function linkify(string $line): string
+    {
+        $pieces = preg_split('~(https?://[^\s<>"\']*[^\s<>"\'.,;:!?)\]]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)~iu', $line, -1, \PREG_SPLIT_DELIM_CAPTURE) ?: [$line];
+        $out = '';
+        foreach ($pieces as $i => $piece) {
+            $safe = htmlspecialchars($piece, \ENT_QUOTES | \ENT_SUBSTITUTE, 'UTF-8');
+            if (0 === $i % 2) {
+                $out .= $safe;
+            } elseif (str_contains($piece, '://')) {
+                $out .= sprintf('<a href="%s" target="_blank" rel="noopener noreferrer nofollow">%s</a>', $safe, $safe);
+            } else {
+                $out .= sprintf('<a href="mailto:%s">%s</a>', $safe, $safe);
+            }
+        }
+
+        return $out;
+    }
+
+    public static function fileSize(int|float|null $bytes): string
+    {
+        $bytes = (float) $bytes;
+        foreach (['B', 'KB', 'MB', 'GB'] as $unit) {
+            if ($bytes < 1024 || 'GB' === $unit) {
+                return ('B' === $unit ? (string) (int) $bytes : number_format($bytes, $bytes < 10 ? 1 : 0)).' '.$unit;
+            }
+            $bytes /= 1024;
+        }
+
+        return '';
+    }
+
     public static function folderIcon(FolderView $folder): string
     {
         if ($folder->isInbox()) {
@@ -67,5 +177,45 @@ final class MailExtension extends AbstractExtension
         }
 
         return self::FOLDER_ICONS[$folder->specialUse] ?? 'lucide:folder';
+    }
+
+    /**
+     * @return list<Label>
+     */
+    public function userLabels(): array
+    {
+        return array_values($this->labelMap());
+    }
+
+    /**
+     * Labels matching a message's IMAP keywords.
+     *
+     * @param list<string> $keywords
+     *
+     * @return list<Label>
+     */
+    public function labelsOf(array $keywords): array
+    {
+        $map = $this->labelMap();
+
+        return array_values(array_filter(array_map(static fn (string $k) => $map[$k] ?? null, $keywords)));
+    }
+
+    public function instance(): InstanceSettings
+    {
+        return $this->instance ??= $this->instanceRepository->current();
+    }
+
+    /**
+     * @return array<string, Label>
+     */
+    private function labelMap(): array
+    {
+        if (null === $this->labels) {
+            $user = $this->security->getUser();
+            $this->labels = $user instanceof MailUser ? $this->labelRepository->byKeyword($user->getAddress()) : [];
+        }
+
+        return $this->labels;
     }
 }

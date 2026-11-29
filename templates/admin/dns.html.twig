@@ -1,0 +1,45 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block admin %}
+    {% set errors = checks|filter(c => c.status == 'error')|length %}
+    {% set warnings = checks|filter(c => c.status == 'warning')|length %}
+    <header class="page__head page__head--actions">
+        <div>
+            <h1>DNS records</h1>
+            <p class="page__intro">What the world needs to know about <strong>{{ domain }}</strong> to deliver mail to <strong>{{ hostname }}</strong> and trust the mail it sends.</p>
+        </div>
+        <a class="button" href="{{ path('app_admin_dns') }}" data-turbo-action="replace">{{ ux_icon('lucide:refresh-cw', {class: 'icon'}) }} Check again</a>
+    </header>
+
+    <p class="summary-banner summary-banner--{{ errors ? 'error' : (warnings ? 'warning' : 'ok') }}">
+        {{ ux_icon(errors ? 'lucide:circle-x' : (warnings ? 'lucide:triangle-alert' : 'lucide:circle-check'), {class: 'icon'}) }}
+        {% if errors %}{{ errors }} {{ errors == 1 ? 'record needs' : 'records need' }} fixing{% if warnings %}, {{ warnings }} to improve{% endif %}.
+        {% elseif warnings %}Mail works; {{ warnings }} optional {{ warnings == 1 ? 'improvement' : 'improvements' }}.
+        {% else %}Everything is in place.{% endif %}
+        <span class="muted">DNS changes can take up to an hour to appear.</span>
+    </p>
+
+    <ul class="dns-checks">
+        {% for check in checks %}
+            <li class="dns-check dns-check--{{ check.status }}">
+                <span class="dns-check__status">{{ ux_icon(check.status == 'ok' ? 'lucide:circle-check' : (check.status == 'warning' ? 'lucide:triangle-alert' : 'lucide:circle-x'), {class: 'icon'}) }}</span>
+                <div class="dns-check__body">
+                    <h2>{{ check.name }}</h2>
+                    <p>{{ check.summary }}</p>
+                    <p class="dns-check__why">{{ check.why }}</p>
+                    {% if check.found is not empty %}
+                        <p class="dns-check__label">Found</p>
+                        <pre class="code">{{ check.found|join("\n") }}</pre>
+                    {% endif %}
+                    {% if check.expected %}
+                        <p class="dns-check__label">To publish</p>
+                        <div class="code-copy" data-controller="copy">
+                            <pre class="code" data-copy-target="source">{{ check.expected }}</pre>
+                            <button type="button" class="icon-button icon-button--small" data-action="copy#copy" title="Copy">{{ ux_icon('lucide:copy', {class: 'icon'}) }}</button>
+                        </div>
+                    {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

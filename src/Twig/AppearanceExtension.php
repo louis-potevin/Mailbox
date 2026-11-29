@@ -35,7 +35,7 @@ final class AppearanceExtension extends AbstractExtension
             $user = $this->security->getUser();
             $this->settings = $user instanceof MailUser
                 ? $this->repository->forAddress($user->getAddress())
-                : new UserSettings('anonymous');
+                : $this->repository->defaults();
         }
 
         return $this->settings;

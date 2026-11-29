@@ -1,0 +1,39 @@
+{% extends 'layout/app.html.twig' %}
+
+{% block title %}Administration · {{ instance().name }}{% endblock %}
+
+{% block sidebar %}
+    <a class="button button--block" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} Back to mail</a>
+    <nav class="nav" aria-label="Administration">
+        <div class="nav__section"><span>Administration</span></div>
+        <ul class="nav__list">
+            {% for item in [
+                ['dashboard', 'app_admin', 'lucide:layout-dashboard', 'Overview'],
+                ['accounts', 'app_admin_accounts', 'lucide:users', 'Accounts'],
+                ['blocklist', 'app_admin_blocklist', 'lucide:shield-ban', 'Block list'],
+                ['server', 'app_admin_server', 'lucide:server', 'Mail server'],
+                ['dns', 'app_admin_dns', 'lucide:globe', 'DNS records'],
+                ['branding', 'app_admin_branding', 'lucide:brush', 'Branding'],
+                ['audit', 'app_admin_audit', 'lucide:scroll-text', 'Audit log'],
+            ] %}
+                <li>
+                    <a class="nav__item" href="{{ path(item[1]) }}" {% if section == item[0] %}aria-current="page"{% endif %}>
+                        {{ ux_icon(item[2], {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ item[3] }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="nav__section"><span>{{ domain }}</span></div>
+        <p class="nav__empty">
+            {% if agent_configured %}{{ ux_icon('lucide:circle-check', {class: 'icon is-ok'}) }} Mail server agent configured{% else %}{{ ux_icon('lucide:circle-dashed', {class: 'icon'}) }} External mail provider{% endif %}
+        </p>
+    </nav>
+{% endblock %}
+
+{% block main_class %}main--page{% endblock %}
+
+{% block content %}
+    <div class="page page--wide">
+        {% block admin %}{% endblock %}
+    </div>
+{% endblock %}

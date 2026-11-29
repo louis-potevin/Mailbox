@@ -1,0 +1,104 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block admin %}
+    <header class="page__head page__head--actions">
+        <div>
+            <h1>Accounts</h1>
+            <p class="page__intro">Mailboxes on {{ domain }}. People sign in to Mailbox and to any mail app with these addresses.</p>
+        </div>
+        <details class="menu-button" data-controller="dismiss" {% if accounts is empty and agent_configured and not agent_error %}open{% endif %}>
+            <summary class="button button--primary">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }} New account</summary>
+            <form class="popover popover--right stack-form popover--form" method="post" action="{{ path('app_admin_accounts_do') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                <input type="hidden" name="do" value="create">
+                <div class="field">
+                    <label for="new-address">Address</label>
+                    <div class="input-group"><input class="input" id="new-address" name="address" required placeholder="firstname"><span>@{{ domain }}</span></div>
+                </div>
+                <div class="field">
+                    <label for="new-password">Password</label>
+                    <input class="input" id="new-password" type="password" name="password" minlength="12" autocomplete="new-password" placeholder="Leave empty to generate one">
+                </div>
+                <div class="field">
+                    <label for="new-quota">Quota (MB, 0 = unlimited)</label>
+                    <input class="input" id="new-quota" type="number" name="quota_mb" min="0" value="{{ default_quota }}">
+                </div>
+                <button class="button button--primary">Create</button>
+            </form>
+        </details>
+    </header>
+    {{ include('admin/_agent.html.twig', {error: agent_error}) }}
+
+    <form class="list__filter list__filter--boxed" method="get">
+        {{ ux_icon('lucide:search', {class: 'icon'}) }}
+        <input type="search" name="q" value="{{ search }}" placeholder="Filter accounts" aria-label="Filter accounts">
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr><th>Account</th><th>Storage</th><th>Messages</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr>
+        </thead>
+        <tbody>
+            {% for a in accounts %}
+                <tr class="{{ a.enabled ? '' : 'is-off' }}">
+                    <td>
+                        <span class="table__who">
+                            <span class="avatar avatar--small" data-hue="{{ a.address|avatar_hue }}">{{ a.address|initials }}</span>
+                            <span>{{ a.address }}{% if a.address == app.user.userIdentifier %} <span class="tag">you</span>{% endif %}</span>
+                        </span>
+                    </td>
+                    <td>
+                        {% if a.quota > 0 %}
+                            {% set pct = min(100, (a.usage / (a.quota * 1048576) * 100)|round) %}
+                            <span class="meter" title="{{ pct }} %"><span class="meter__bar meter__bar--{{ pct > 90 ? 'danger' : (pct > 75 ? 'warning' : 'ok') }}" data-pct="{{ (pct / 5)|round * 5 }}"></span></span>
+                            {{ a.usage|file_size }} / {{ (a.quota * 1048576)|file_size }}
+                        {% else %}
+                            {{ a.usage|file_size }} <span class="muted">/ unlimited</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ a.messages }}</td>
+                    <td>{% if a.enabled %}<span class="tag tag--success">Active</span>{% else %}<span class="tag tag--danger">Disabled</span>{% endif %}</td>
+                    <td class="table__actions">
+                        <details class="menu-button" data-controller="dismiss">
+                            <summary class="icon-button" title="Actions">{{ ux_icon('lucide:ellipsis', {class: 'icon'}) }}</summary>
+                            <div class="popover popover--right menu popover--form">
+                                <form class="stack-form" method="post" action="{{ path('app_admin_accounts_do') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                                    <input type="hidden" name="address" value="{{ a.address }}">
+                                    <input type="hidden" name="do" value="password">
+                                    <p class="popover__title">Reset password</p>
+                                    <input class="input" type="password" name="password" minlength="12" autocomplete="new-password" placeholder="Empty: generate one" aria-label="New password">
+                                    <button class="button button--small">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} Set password</button>
+                                </form>
+                                <hr>
+                                <form class="stack-form" method="post" action="{{ path('app_admin_accounts_do') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                                    <input type="hidden" name="address" value="{{ a.address }}">
+                                    <input type="hidden" name="do" value="quota">
+                                    <p class="popover__title">Quota (MB)</p>
+                                    <div class="inline-form"><input class="input" type="number" name="quota_mb" min="0" value="{{ a.quota }}" aria-label="Quota in MB"><button class="button button--small">Set</button></div>
+                                </form>
+                                <hr>
+                                <form method="post" action="{{ path('app_admin_accounts_do') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                                    <input type="hidden" name="address" value="{{ a.address }}">
+                                    <button name="do" value="{{ a.enabled ? 'disable' : 'enable' }}">{{ ux_icon(a.enabled ? 'lucide:user-x' : 'lucide:user-check', {class: 'icon'}) }} {{ a.enabled ? 'Disable sign-in' : 'Enable sign-in' }}</button>
+                                </form>
+                                <form class="stack-form" method="post" action="{{ path('app_admin_accounts_do') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                                    <input type="hidden" name="address" value="{{ a.address }}">
+                                    <input type="hidden" name="do" value="delete">
+                                    <p class="popover__title popover__title--danger">Delete account and all its mail</p>
+                                    <input class="input" name="confirm" placeholder="Type {{ a.address }}" aria-label="Type the address to confirm" autocomplete="off">
+                                    <button class="button button--small button--danger">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }} Delete for good</button>
+                                </form>
+                            </div>
+                        </details>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="table__empty">{{ agent_configured and not agent_error ? 'No account.' : 'Accounts are not available.' }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

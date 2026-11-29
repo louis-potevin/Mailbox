@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{#
+ # Shell of every signed-in page: sidebar (its content comes from the
+ # page), top bar, main area, notifications and the shortcuts dialog.
+ #}
+{% block body %}
+    {% set prefs = user_settings() %}
+    <div class="app" data-controller="drawer shortcuts" data-shortcuts-enabled-value="{{ prefs.keyboardShortcuts ? 'true' : 'false' }}">
+        <aside class="sidebar" id="sidebar" data-drawer-target="panel">
+            <div class="sidebar__head">
+                <a class="brand" href="{{ path('app_mailbox') }}">
+                    {{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }}
+                    <span>{{ instance().name }}</span>
+                </a>
+                <button class="icon-button sidebar__close" type="button" data-action="drawer#close" aria-label="Close the menu">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>
+            </div>
+            {% block sidebar %}{% endblock %}
+        </aside>
+        <div class="drawer-backdrop" data-action="click->drawer#close" hidden data-drawer-target="backdrop"></div>
+
+        <div class="workspace">
+            {{ include('layout/_topbar.html.twig') }}
+            <main class="main {% block main_class %}{% endblock %}" id="main">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+
+        {{ include('layout/_flashes.html.twig') }}
+        {{ include('layout/_shortcuts.html.twig') }}
+    </div>
+{% endblock %}

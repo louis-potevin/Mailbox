@@ -1,0 +1,25 @@
+{# Small form helpers shared by settings and administration. #}
+
+{% macro toggle(name, label, checked, help = null) %}
+    <label class="toggle">
+        <input type="checkbox" name="{{ name }}" value="1" {% if checked %}checked{% endif %}>
+        <span class="toggle__switch" aria-hidden="true"></span>
+        <span class="toggle__text">
+            <span class="toggle__label">{{ label }}</span>
+            {% if help %}<span class="toggle__help">{{ help }}</span>{% endif %}
+        </span>
+    </label>
+{% endmacro %}
+
+{% macro error(errors, key) %}
+    {% if errors[key] is defined %}<p class="field__error">{{ errors[key] }}</p>{% endif %}
+{% endmacro %}
+
+{% macro agent_notice(configured, what) %}
+    {% if not configured %}
+        <p class="notice">
+            {{ ux_icon('lucide:info', {class: 'icon', 'aria-hidden': 'true'}) }}
+            <span>{{ what }} are saved here, but no mail server agent is configured: they take effect once Mailbox manages its own mail server (see the installation guide).</span>
+        </p>
+    {% endif %}
+{% endmacro %}

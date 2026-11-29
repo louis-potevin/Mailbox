@@ -1,0 +1,87 @@
+{% extends 'settings/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block title %}{{ filter.id ? 'Edit filter' : 'New filter' }} · Settings · {{ instance().name }}{% endblock %}
+
+{% macro condition_row(i, c, fields, operators) %}
+    <li class="rule-row" data-rows-target="row">
+        <select class="input" name="condition[{{ i }}][field]" aria-label="Field">
+            {% for key, label in fields %}<option value="{{ key }}" {{ c.field == key ? 'selected' }}>{{ label }}</option>{% endfor %}
+        </select>
+        <select class="input" name="condition[{{ i }}][operator]" aria-label="Operator">
+            {% for key, label in operators %}<option value="{{ key }}" {{ c.operator == key ? 'selected' }}>{{ label }}</option>{% endfor %}
+        </select>
+        <input class="input" name="condition[{{ i }}][value]" value="{{ c.value }}" aria-label="Value" placeholder="value">
+        <button type="button" class="icon-button" data-action="rows#remove" title="Remove">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>
+    </li>
+{% endmacro %}
+
+{% macro action_row(i, a, actions, folders, labels) %}
+    <li class="rule-row" data-rows-target="row" data-controller="action-row">
+        <select class="input" name="action[{{ i }}][type]" aria-label="Action" data-action="action-row#change" data-action-row-target="type">
+            {% for key, label in actions %}<option value="{{ key }}" {{ a.type == key ? 'selected' }}>{{ label }}</option>{% endfor %}
+        </select>
+        <select class="input" name="action[{{ i }}][value]" aria-label="Folder" data-action-row-target="move" {% if a.type != 'move' %}hidden disabled{% endif %}>
+            <option value="">Choose a folder…</option>
+            {% for f in folders|filter(f => not f.is('\\Drafts') and not f.is('\\Sent')) %}<option value="{{ f.path }}" {{ a.value == f.path ? 'selected' }}>{{ f.isInbox ? 'Inbox' : f.fullName }}</option>{% endfor %}
+        </select>
+        <select class="input" name="action[{{ i }}][value]" aria-label="Label" data-action-row-target="label" {% if a.type != 'label' %}hidden disabled{% endif %}>
+            {% for l in labels %}<option value="{{ l.keyword }}" {{ a.value == l.keyword ? 'selected' }}>{{ l.name }}</option>{% else %}<option value="">No labels yet</option>{% endfor %}
+        </select>
+        <input class="input" type="email" name="action[{{ i }}][value]" value="{{ a.type == 'forward' ? a.value }}" placeholder="address@example.org" aria-label="Forward to" data-action-row-target="forward" {% if a.type != 'forward' %}hidden disabled{% endif %}>
+        <button type="button" class="icon-button" data-action="rows#remove" title="Remove">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>
+    </li>
+{% endmacro %}
+
+{% block settings %}
+    <header class="page__head">
+        <a class="back-link" href="{{ path('app_settings_filters') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} Filters</a>
+        <h1>{{ filter.id ? 'Edit filter' : 'New filter' }}</h1>
+    </header>
+
+    <form class="form" method="post" action="{{ path('app_settings_filters_save') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+        <input type="hidden" name="id" value="{{ filter.id }}">
+
+        <section class="setting">
+            <div class="field">
+                <label for="filter-name">Name</label>
+                <input class="input" id="filter-name" name="name" value="{{ filter.name }}" maxlength="80" required placeholder="e.g. Newsletters">
+                {{ forms.error(errors, 'name') }}
+            </div>
+            {{ forms.toggle('enabled', 'Turned on', filter.enabled or not filter.id) }}
+        </section>
+
+        <section class="setting" data-controller="rows">
+            <h2>When a message arrives and
+                <select class="input input--inline" name="match" aria-label="Match">
+                    <option value="all" {{ filter.matchAll ? 'selected' }}>all</option>
+                    <option value="any" {{ not filter.matchAll ? 'selected' }}>any</option>
+                </select>
+                of these are true
+            </h2>
+            <ul class="rule-rows" data-rows-target="list">
+                {% for c in filter.conditions %}{{ _self.condition_row(loop.index0, c, fields, operators) }}{% endfor %}
+            </ul>
+            <template data-rows-target="template">{{ _self.condition_row('__i__', {field: 'from', operator: 'contains', value: ''}, fields, operators) }}</template>
+            <button type="button" class="button button--small button--ghost" data-action="rows#add">{{ ux_icon('lucide:plus', {class: 'icon'}) }} Add a condition</button>
+            {{ forms.error(errors, 'conditions') }}
+        </section>
+
+        <section class="setting" data-controller="rows">
+            <h2>Do this</h2>
+            <ul class="rule-rows" data-rows-target="list">
+                {% for a in filter.actions %}{{ _self.action_row(loop.index0, a, actions, folders, labels) }}{% endfor %}
+            </ul>
+            <template data-rows-target="template">{{ _self.action_row('__i__', {type: 'move', value: ''}, actions, folders, labels) }}</template>
+            <button type="button" class="button button--small button--ghost" data-action="rows#add">{{ ux_icon('lucide:plus', {class: 'icon'}) }} Add an action</button>
+            {{ forms.error(errors, 'actions') }}
+            {{ forms.toggle('stop', 'Stop here', filter.stop, 'Do not run the following filters on matching messages.') }}
+        </section>
+
+        <div class="form__actions">
+            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} Save filter</button>
+            <a class="button button--ghost" href="{{ path('app_settings_filters') }}">Cancel</a>
+        </div>
+    </form>
+{% endblock %}

@@ -1,33 +1,56 @@
-{% extends 'base.html.twig' %}
+{% extends 'layout/app.html.twig' %}
+
+{% block title %}Settings · {{ instance().name }}{% endblock %}
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ path('app_themes_css', {v: user_settings().updatedAt|date('U')}) }}" data-turbo-track="dynamic">
 {% endblock %}
 
-{% block body %}
-    <div class="app">
-        <a class="app__brand" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:mail', {class: 'icon'}) }} Mailbox</a>
-
-        {{ include('_topbar.html.twig') }}
-
-        <nav class="sidebar" aria-label="Settings">
-            <a class="button button--block" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:chevron-left', {class: 'icon'}) }} Back to mail</a>
-            <ul class="folders">
-                <li>
-                    <a href="{{ path('app_settings_appearance') }}" {% if section == 'appearance' %}aria-current="page"{% endif %}>
-                        {{ ux_icon('lucide:palette', {class: 'icon', 'aria-hidden': 'true'}) }} <span>Appearance</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-
-        <main class="main main--single">
-            <div class="settings">
-                {% for message in app.flashes('saved') %}
-                    <p class="toast" role="status">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ message }}</p>
+{% block sidebar %}
+    <a class="button button--block" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} Back to mail</a>
+    {% set groups = {
+        'Personal': [
+            ['appearance', 'app_settings_appearance', 'lucide:palette', 'Appearance'],
+            ['account', 'app_settings_account', 'lucide:user', 'Account'],
+            ['reading', 'app_settings_reading', 'lucide:book-open', 'Reading'],
+        ],
+        'Organisation': [
+            ['folders', 'app_settings_folders', 'lucide:folder-tree', 'Folders'],
+            ['labels', 'app_settings_labels', 'lucide:tag', 'Labels'],
+            ['filters', 'app_settings_filters', 'lucide:filter', 'Filters'],
+            ['blocked', 'app_settings_blocked', 'lucide:ban', 'Blocked senders'],
+        ],
+        'Automation': [
+            ['vacation', 'app_settings_vacation', 'lucide:plane', 'Automatic reply'],
+        ],
+    } %}
+    <nav class="nav" aria-label="Settings">
+        {% for group, items in groups %}
+            <div class="nav__section"><span>{{ group }}</span></div>
+            <ul class="nav__list">
+                {% for item in items %}
+                    <li>
+                        <a class="nav__item" href="{{ path(item[1]) }}" {% if section == item[0] or (section in ['themes'] and item[0] == 'appearance') or (section == 'filter' and item[0] == 'filters') %}aria-current="page"{% endif %}>
+                            {{ ux_icon(item[2], {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ item[3] }}</span>
+                        </a>
+                    </li>
                 {% endfor %}
-                {% block settings %}{% endblock %}
-            </div>
-        </main>
+            </ul>
+        {% endfor %}
+        <div class="nav__section"><span>Other</span></div>
+        <ul class="nav__list">
+            <li><a class="nav__item" href="{{ path('app_contacts') }}">{{ ux_icon('lucide:users', {class: 'icon'}) }} <span class="nav__label">Contacts</span></a></li>
+            {% if is_granted('ROLE_ADMIN') %}
+                <li><a class="nav__item" href="{{ path('app_admin') }}">{{ ux_icon('lucide:shield', {class: 'icon'}) }} <span class="nav__label">Administration</span></a></li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endblock %}
+
+{% block main_class %}main--page{% endblock %}
+
+{% block content %}
+    <div class="page{{ section == 'themes' ? ' page--wide' }}">
+        {% block settings %}{% endblock %}
     </div>
 {% endblock %}

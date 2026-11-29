@@ -1,0 +1,53 @@
+{% set is_sent = current and (current.is('\\Sent') or current.is('\\Drafts')) %}
+{% set who = is_sent ? (item.to|first) : item.from %}
+{% set who_label = is_sent ? ('To: ' ~ (item.to|map(a => a.label)|join(', ') ?: '(no recipient)')) : (item.from.label ?: '(unknown sender)') %}
+{% set opened = message and message.uid == item.uid and message.folderPath == item.folder %}
+{% set href = item.draft and item.folder == (current ? current.path : '') and current.is('\\Drafts')
+    ? path('app_compose', {draft: item.uid})
+    : path('app_message', {uid: item.uid, path: item.folder}) %}
+{% set row_action = mixed ? path('app_message_action', {path: item.folder}) : null %}
+
+<li class="row{{ item.seen ? '' : ' row--unread' }}{{ opened ? ' row--open' : '' }}" data-uid="{{ item.uid }}" data-message-list-target="row">
+    <label class="checkbox row__check">
+        <input type="checkbox" name="uids[]" value="{{ item.uid }}" form="bulk" data-selection-target="item" data-action="selection#update" {% if mixed %}disabled{% endif %}>
+        <span class="visually-hidden">Select</span>
+    </label>
+    <span class="avatar row__avatar" data-hue="{{ (who ? who.address : '')|avatar_hue }}" aria-hidden="true">{{ (who ? who.label : '?')|initials }}</span>
+
+    <div class="row__body">
+        <div class="row__line">
+            <span class="row__from">{{ who_label }}</span>
+            {% if item.draft %}<span class="tag tag--danger">Draft</span>{% endif %}
+            {% if mixed %}<span class="row__folder">{{ item.folder == 'INBOX' ? 'Inbox' : item.folder|split('/')|last }}</span>{% endif %}
+            <span class="row__meta">
+                {% if item.hasAttachments %}{{ ux_icon('lucide:paperclip', {class: 'icon', 'aria-label': 'Has attachments'}) }}{% endif %}
+                {% if item.answered %}{{ ux_icon('lucide:reply', {class: 'icon', 'aria-label': 'Answered'}) }}{% endif %}
+                <time class="row__date" datetime="{{ item.date ? item.date|date('c') : '' }}" title="{{ item.date ? item.date|format_datetime('full', 'short') : '' }}">{{ item.date|mail_date }}</time>
+            </span>
+        </div>
+        <div class="row__line">
+            <span class="row__subject">{{ item.subject ?: '(no subject)' }}</span>
+            {% for l in labels_of(item.keywords) %}<span class="chip" data-hue="{{ l.hue }}">{{ l.name }}</span>{% endfor %}
+        </div>
+        {% if user_settings().showPreview and item.preview %}
+            <p class="row__preview">{{ item.preview }}</p>
+        {% endif %}
+    </div>
+
+    <div class="row__actions">
+        <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ item.uid }}:{{ item.seen ? 'unread' : 'read' }}" {% if row_action %}formaction="{{ row_action }}"{% endif %} title="{{ item.seen ? 'Mark as unread' : 'Mark as read' }}">{{ ux_icon(item.seen ? 'lucide:mail' : 'lucide:mail-open', {class: 'icon'}) }}</button>
+        {% if not (current and current.is('\\Archive')) %}
+            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ item.uid }}:archive" {% if row_action %}formaction="{{ row_action }}"{% endif %} title="Archive">{{ ux_icon('lucide:archive', {class: 'icon'}) }}</button>
+        {% endif %}
+        <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ item.uid }}:trash" {% if row_action %}formaction="{{ row_action }}"{% endif %} title="Delete">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+    </div>
+    <button class="row__star{{ item.flagged ? ' is-on' : '' }}" form="bulk" name="single" value="{{ item.uid }}:{{ item.flagged ? 'unflag' : 'flag' }}" {% if row_action %}formaction="{{ row_action }}"{% endif %} aria-pressed="{{ item.flagged ? 'true' : 'false' }}" title="{{ item.flagged ? 'Unstar' : 'Star' }}">
+        {{ ux_icon('lucide:star', {class: 'icon'}) }}
+    </button>
+
+    <a class="row__link" href="{{ href }}"
+       {% if not item.draft and user_settings().readingPane != 'off' %}data-turbo-frame="reader" data-turbo-action="advance"{% endif %}
+       data-action="message-list#open" {% if opened %}aria-current="true"{% endif %}>
+        <span class="visually-hidden">{{ item.seen ? '' : 'Unread, ' }}{{ who_label }}: {{ item.subject ?: '(no subject)' }}</span>
+    </a>
+</li>

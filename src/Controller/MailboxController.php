@@ -4,20 +4,31 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Mail\FolderView;
+use App\Entity\Label;
+use App\Imap\SearchCriteria;
 use App\Mail\MailboxReader;
-use App\Mail\MessageView;
+use App\Mail\MailboxWriter;
+use App\Mail\SearchQuery;
+use App\Repository\LabelRepository;
+use App\Repository\UserSettingsRepository;
+use App\Security\MailUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class MailboxController extends AbstractController
 {
-    public function __construct(private readonly MailboxReader $reader)
-    {
+    public function __construct(
+        private readonly MailboxReader $reader,
+        private readonly MailboxWriter $writer,
+        private readonly LabelRepository $labels,
+        private readonly UserSettingsRepository $settings,
+    ) {
     }
 
     #[Route('/', name: 'app_mailbox', methods: ['GET'])]
@@ -29,44 +40,301 @@ final class MailboxController extends AbstractController
     #[Route('/folder/{path}', name: 'app_folder', requirements: ['path' => '.+'], methods: ['GET'])]
     public function folder(string $path, Request $request): Response
     {
-        return $this->mailbox($path, $request, null, false);
+        $folder = $this->reader->folder($path) ?? throw new NotFoundHttpException(sprintf('No folder "%s".', $path));
+        $query = SearchQuery::parse($request->query->getString('q'));
+        $page = $this->reader->page($path, $request->query->getInt('page', 1), $query->isEmpty() ? null : $this->criteria($query));
+
+        return $this->renderList($request, [
+            'view' => 'folder',
+            'title' => $folder->isInbox() ? 'Inbox' : $folder->name,
+            'current' => $folder,
+            'query' => $query->raw,
+            'page' => $page,
+            'route' => ['app_folder', ['path' => $path]],
+        ]);
     }
 
-    #[Route('/message/{uid}/{path}', name: 'app_message', requirements: ['uid' => '\\d+', 'path' => '.+'], methods: ['GET'])]
+    #[Route('/starred', name: 'app_starred', methods: ['GET'])]
+    public function starred(Request $request): Response
+    {
+        return $this->renderList($request, [
+            'view' => 'starred',
+            'title' => 'Starred',
+            'current' => null,
+            'query' => '',
+            'page' => $this->reader->searchEverywhere(SearchCriteria::all()->flag('FLAGGED')),
+            'route' => ['app_starred', []],
+        ]);
+    }
+
+    #[Route('/label/{id}', name: 'app_label', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function label(int $id, Request $request): Response
+    {
+        $label = $this->ownLabel($id);
+
+        return $this->renderList($request, [
+            'view' => 'label',
+            'title' => $label->name,
+            'label' => $label,
+            'current' => null,
+            'query' => '',
+            'page' => $this->reader->searchEverywhere(SearchCriteria::all()->keyword($label->keyword)),
+            'route' => ['app_label', ['id' => $id]],
+        ]);
+    }
+
+    #[Route('/search', name: 'app_search', methods: ['GET'])]
+    public function search(Request $request): Response
+    {
+        $query = SearchQuery::parse($request->query->getString('q'));
+        if ($query->isEmpty()) {
+            return $this->redirectToRoute('app_mailbox');
+        }
+
+        return $this->renderList($request, [
+            'view' => 'search',
+            'title' => 'Search',
+            'current' => null,
+            'query' => $query->raw,
+            'page' => $this->reader->searchEverywhere($this->criteria($query)),
+            'route' => ['app_search', ['q' => $query->raw]],
+        ]);
+    }
+
+    #[Route('/message/{uid}/{path}', name: 'app_message', requirements: ['uid' => '\d+', 'path' => '.+'], methods: ['GET'])]
     public function message(int $uid, string $path, Request $request): Response
     {
-        $showImages = $request->query->getBoolean('images');
+        $settings = $this->settings->forAddress($this->address());
+        $showImages = $request->query->getBoolean('images') || $settings->alwaysShowImages;
         try {
-            $message = $this->reader->message($path, $uid, $showImages);
+            $message = $this->reader->message($path, $uid, $showImages, 'always' === $settings->markAsRead);
         } catch (\InvalidArgumentException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
+        $folder = $this->reader->folder($path);
+        $conversation = $settings->conversationView ? $this->reader->conversation($path, $message) : [];
+
+        $context = ['message' => $message, 'folder' => $folder, 'folders' => $this->reader->folders(), 'show_images' => $showImages, 'conversation' => $conversation];
 
         // Opened in the reading pane: only the pane is replaced, the list and
         // the folders stay as they are.
         if ('reader' === $request->headers->get('Turbo-Frame')) {
-            return $this->render('mailbox/_reader.html.twig', ['message' => $message, 'show_images' => $showImages]);
+            return $this->render('mailbox/_reader.html.twig', $context);
         }
+        if (null === $folder) {
+            throw new NotFoundHttpException();
+        }
+        $page = $this->reader->page($path, $request->query->getInt('page', 1));
 
-        return $this->mailbox($path, $request, $message, $showImages);
+        return $this->renderList($request, [
+            'view' => 'folder',
+            'title' => $folder->isInbox() ? 'Inbox' : $folder->name,
+            'current' => $folder,
+            'query' => '',
+            'page' => $page,
+            'route' => ['app_folder', ['path' => $path]],
+        ] + $context);
     }
 
-    private function mailbox(string $path, Request $request, ?MessageView $message, bool $showImages): Response
+    #[Route('/attachment/{uid}/{index}/{path}', name: 'app_attachment', requirements: ['uid' => '\d+', 'path' => '.+', 'index' => '\d+'], methods: ['GET'])]
+    public function attachment(int $uid, string $path, int $index, Request $request): Response
     {
-        $folders = $this->reader->folders();
-        $current = array_values(array_filter($folders, static fn (FolderView $f): bool => $f->path === $path))[0] ?? null;
-        if (null === $current) {
-            throw new NotFoundHttpException(sprintf('No folder "%s".', $path));
+        try {
+            $file = $this->reader->attachment($path, $uid, $index);
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
         }
-        $query = trim($request->query->getString('q'));
-
-        return $this->render('mailbox/index.html.twig', [
-            'folders' => $folders,
-            'current' => $current,
-            'query' => $query,
-            'page' => $this->reader->page($path, $request->query->getInt('page', 1), $query),
-            'message' => $message,
-            'show_images' => $showImages,
+        // Only images and PDFs may open in the browser, under a policy that
+        // forbids scripts; anything else is a download, never rendered on
+        // this origin.
+        $previewable = \in_array($file['mimeType'], ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'application/pdf'], true);
+        $inline = $previewable && $request->query->getBoolean('view');
+        $response = new Response($file['content'], 200, [
+            'Content-Type' => $previewable ? $file['mimeType'] : 'application/octet-stream',
+            'Content-Disposition' => HeaderUtils::makeDisposition($inline ? HeaderUtils::DISPOSITION_INLINE : HeaderUtils::DISPOSITION_ATTACHMENT, $file['filename'], self::asciiName($file['filename'])),
+            'Content-Security-Policy' => "default-src 'none'; img-src 'self' data:; object-src 'self'; style-src 'unsafe-inline'; sandbox",
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, max-age=3600',
         ]);
+
+        return $response;
+    }
+
+    /**
+     * The HTML body as its own document, for the reading pane's iframe. It
+     * carries its own Content Security Policy (an iframe from srcdoc would
+     * inherit the application's): no scripts, no remote loads except images
+     * when asked, sandboxed.
+     */
+    #[Route('/body/{uid}/{path}', name: 'app_message_body', requirements: ['uid' => '\d+', 'path' => '.+'], methods: ['GET'])]
+    public function body(int $uid, string $path, Request $request): Response
+    {
+        $images = $request->query->getBoolean('images') || $this->settings->forAddress($this->address())->alwaysShowImages;
+        try {
+            $message = $this->reader->message($path, $uid, $images, false);
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+        $response = $this->render('mailbox/_mail_document.html.twig', ['body' => $message->html ?? '', 'remote_images' => $images]);
+        $response->headers->add([
+            'Content-Security-Policy' => sprintf("default-src 'none'; style-src 'unsafe-inline'; img-src data:%s; form-action 'none'; base-uri 'none'; frame-ancestors 'self'; sandbox allow-same-origin allow-popups allow-popups-to-escape-sandbox", $images ? ' https: http:' : ''),
+            'X-Content-Type-Options' => 'nosniff',
+            'Referrer-Policy' => 'no-referrer',
+            'Cache-Control' => 'private, no-store',
+        ]);
+
+        return $response;
+    }
+
+    #[Route('/source/{uid}/{path}', name: 'app_message_source', requirements: ['uid' => '\d+', 'path' => '.+'], methods: ['GET'])]
+    public function source(int $uid, string $path): Response
+    {
+        try {
+            $source = $this->reader->source($path, $uid);
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+
+        return new Response($source, 200, [
+            'Content-Type' => 'text/plain; charset=utf-8',
+            'Content-Security-Policy' => "default-src 'none'; sandbox",
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    /**
+     * Actions on messages, from the list (several selected) or the reading
+     * pane (one message, then the next one opens).
+     */
+    #[Route('/actions/{path}', name: 'app_message_action', requirements: ['path' => '.+'], methods: ['POST'])]
+    public function action(string $path, Request $request): Response
+    {
+        $payload = $request->getPayload();
+        if (!$this->isCsrfTokenValid('mail-action', $payload->getString('_token'))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
+        }
+        // A button of one row sends "single" (uid:action); the toolbar sends
+        // the selected uids and "action".
+        $single = $payload->getString('single');
+        if (1 === preg_match('/^(\d+):([a-z-]+)$/', $single, $m)) {
+            [$uids, $action] = [[(int) $m[1]], $m[2]];
+        } else {
+            $uids = array_map('intval', $payload->all('uids'));
+            $action = $payload->getString('action');
+        }
+        $target = $payload->getString('target') ?: null;
+        // Menu buttons carry their action in their name.
+        foreach (['move_to' => 'move', 'label_add' => 'label', 'label_remove' => 'unlabel'] as $field => $menuAction) {
+            if ('' !== $payload->getString($field)) {
+                [$action, $target] = [$menuAction, $payload->getString($field)];
+            }
+        }
+
+        // From the reading pane: after a move, open the next message; after
+        // a change that keeps it in place, show it again.
+        $fromReader = 'next' === $payload->getString('then') && 1 === \count($uids);
+        $moves = \in_array($action, ['archive', 'trash', 'junk', 'not-junk', 'delete', 'move', 'restore'], true);
+        $next = $fromReader && $moves ? $this->neighbour($path, $uids[0]) : null;
+
+        try {
+            $done = $this->writer->apply($path, $uids, $action, $target);
+            $this->addFlash('done', $done);
+        } catch (\InvalidArgumentException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
+
+        $back = $payload->getString('back');
+        if (null !== $next) {
+            return $this->redirectToRoute('app_message', ['uid' => $next, 'path' => $path], Response::HTTP_SEE_OTHER);
+        }
+        if ($fromReader && !$moves && 'unread' !== $action) {
+            return $this->redirectToRoute('app_message', ['uid' => $uids[0], 'path' => $path], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->redirect(self::isLocal($back) ? $back : $this->generateUrl('app_folder', ['path' => $path]), Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/empty/{path}', name: 'app_folder_empty', requirements: ['path' => '.+'], methods: ['POST'])]
+    public function emptyFolder(string $path, Request $request): RedirectResponse
+    {
+        if (!$this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token'))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
+        }
+        $folder = $this->reader->folder($path);
+        if (null === $folder || !($folder->is('\\Trash') || $folder->is('\\Junk'))) {
+            throw new BadRequestHttpException('Only Trash and Junk can be emptied.');
+        }
+        $count = $this->writer->emptyFolder($path);
+        $this->addFlash('done', sprintf('%d %s deleted for good', $count, 1 === $count ? 'message' : 'messages'));
+
+        return $this->redirectToRoute('app_folder', ['path' => $path], Response::HTTP_SEE_OTHER);
+    }
+
+    /**
+     * @param array<string, mixed> $context
+     */
+    private function renderList(Request $request, array $context): Response
+    {
+        $context += ['message' => null, 'folder' => null, 'show_images' => false, 'conversation' => [], 'label' => null];
+        $context['folders'] = $this->reader->folders();
+
+        return $this->render('mailbox/index.html.twig', $context);
+    }
+
+    private function criteria(SearchQuery $query): SearchCriteria
+    {
+        $address = $this->address();
+
+        return $query->criteria(fn (string $name): ?string => $this->labels->findByName($address, $name)?->keyword);
+    }
+
+    /**
+     * The message shown after acting on one: the next older one, or the
+     * newer one at the end of the list.
+     */
+    private function neighbour(string $path, int $uid): ?int
+    {
+        try {
+            $page = $this->reader->page($path, 1);
+        } catch (\InvalidArgumentException) {
+            return null;
+        }
+        $uids = array_map(static fn ($m) => $m->uid, $page->messages);
+        $index = array_search($uid, $uids, true);
+        if (false === $index) {
+            return null;
+        }
+
+        return $uids[$index + 1] ?? $uids[$index - 1] ?? null;
+    }
+
+    private function ownLabel(int $id): Label
+    {
+        $label = $this->labels->find($id);
+        if (null === $label || $label->owner !== mb_strtolower($this->address())) {
+            throw new NotFoundHttpException();
+        }
+
+        return $label;
+    }
+
+    private function address(): string
+    {
+        $user = $this->getUser();
+        \assert($user instanceof MailUser);
+
+        return $user->getAddress();
+    }
+
+    private static function isLocal(string $url): bool
+    {
+        return str_starts_with($url, '/') && !str_starts_with($url, '//') && !str_contains($url, '\\');
+    }
+
+    private static function asciiName(string $name): string
+    {
+        $ascii = preg_replace('/[^\x20-\x7e]/', '_', $name) ?? 'attachment';
+
+        return str_replace(['"', '%', '/', '\\'], '_', $ascii);
     }
 }

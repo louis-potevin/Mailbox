@@ -1,31 +1,50 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Sign in · Mailbox{% endblock %}
+{% block title %}Sign in · {{ instance().name }}{% endblock %}
 
 {% block body %}
+    {% set inst = instance() %}
     <main class="auth">
         <div class="auth__card">
-            <div class="auth__brand">{{ ux_icon('lucide:mail', {class: 'icon'}) }} Mailbox</div>
+            <div class="auth__brand">
+                {{ ux_icon('lucide:mail', {class: 'icon'}) }}
+                <div>
+                    <span>{{ inst.name }}</span>
+                    {% if inst.tagline %}<small>{{ inst.tagline }}</small>{% endif %}
+                </div>
+            </div>
 
+            {% if inst.loginNotice %}
+                <p class="notice">{{ ux_icon('lucide:megaphone', {class: 'icon'}) }} <span>{{ inst.loginNotice }}</span></p>
+            {% endif %}
             {% for message in app.flashes('notice') %}
-                <p class="alert alert--info" role="status">{{ message }}</p>
+                <p class="notice" role="status">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ message }}</span></p>
             {% endfor %}
             {% if error %}
-                <p class="alert alert--error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+                <p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error.messageKey|trans(error.messageData, 'security') }}</span></p>
             {% endif %}
 
             <form class="auth__form" method="post" action="{{ path('app_login') }}" data-turbo="false">
                 <div class="field">
                     <label for="address">Email address</label>
-                    <input class="input" type="email" id="address" name="address" value="{{ last_address }}" autocomplete="email" required autofocus>
+                    <input class="input" type="email" id="address" name="address" value="{{ last_address }}" autocomplete="username" required {% if not last_address %}autofocus{% endif %}>
                 </div>
-                <div class="field">
+                <div class="field" data-controller="reveal">
                     <label for="password">Password</label>
-                    <input class="input" type="password" id="password" name="password" autocomplete="current-password" required>
+                    <div class="input-group input-group--button">
+                        <input class="input" type="password" id="password" name="password" autocomplete="current-password" required {% if last_address %}autofocus{% endif %} data-reveal-target="input">
+                        <button type="button" class="icon-button" data-action="reveal#toggle" aria-label="Show the password" aria-pressed="false" data-reveal-target="button">{{ ux_icon('lucide:eye', {class: 'icon'}) }}</button>
+                    </div>
                 </div>
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-                <button class="button button--primary button--block" type="submit">Sign in</button>
+                <button class="button button--primary button--block button--large" type="submit">Sign in</button>
             </form>
+
+            <p class="auth__foot">
+                {{ ux_icon('lucide:lock', {class: 'icon'}) }}
+                Your password is checked by the mail server and never stored.
+                {% if inst.supportAddress %}<br>Trouble signing in? Write to <a href="mailto:{{ inst.supportAddress }}">{{ inst.supportAddress }}</a>.{% endif %}
+            </p>
         </div>
     </main>
 {% endblock %}

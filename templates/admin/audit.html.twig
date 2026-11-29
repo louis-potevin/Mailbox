@@ -1,0 +1,29 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block admin %}
+    <header class="page__head">
+        <h1>Audit log</h1>
+        <p class="page__intro">Every administrative action, newest first. Entries cannot be edited.</p>
+    </header>
+    <form class="list__filter list__filter--boxed" method="get">
+        {{ ux_icon('lucide:search', {class: 'icon'}) }}
+        <input type="search" name="q" value="{{ search }}" placeholder="Filter by person, action or target" aria-label="Filter">
+    </form>
+    <table class="table">
+        <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th><th>Details</th><th>From</th></tr></thead>
+        <tbody>
+            {% for e in entries %}
+                <tr>
+                    <td class="muted" title="{{ e.at|format_datetime('full', 'medium') }}">{{ e.at|mail_date }} {{ e.at|date('H:i') }}</td>
+                    <td>{{ e.actor }}</td>
+                    <td><span class="tag">{{ e.action }}</span></td>
+                    <td><code>{{ e.target }}</code></td>
+                    <td class="muted">{% for k, v in e.details %}{{ k }}: {{ v is same as(true) ? 'yes' : (v is same as(false) ? 'no' : v) }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
+                    <td class="muted">{{ e.ip ?: '—' }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="table__empty">No entries.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

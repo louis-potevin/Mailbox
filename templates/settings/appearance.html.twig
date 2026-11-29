@@ -1,6 +1,6 @@
 {% extends 'settings/_layout.html.twig' %}
 
-{% block title %}Appearance · Settings · Mailbox{% endblock %}
+{% block title %}Appearance · Settings · {{ instance().name }}{% endblock %}
 
 {% macro theme_card(theme, name, selected) %}
     <label class="theme-card">
@@ -15,8 +15,11 @@
 {% endmacro %}
 
 {% block settings %}
-    <h1>Appearance</h1>
-    <p class="settings__intro">Changes are saved and applied as soon as you make them.</p>
+    {% set settings = user_settings() %}
+    <header class="page__head">
+        <h1>Appearance</h1>
+        <p class="page__intro">Changes are saved and applied as soon as you make them.</p>
+    </header>
 
     <form method="post" action="{{ path('app_settings_appearance') }}" data-controller="autosave" data-action="change->autosave#save">
         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
@@ -79,4 +82,49 @@
 
         <noscript><button class="button button--primary" type="submit">Save</button></noscript>
     </form>
+
+    <section class="setting">
+        <div class="setting__head">
+            <div>
+                <h2>Your themes</h2>
+                <p class="setting__help">Make a theme from any colour, font and corner style, then use it as your light or dark theme.</p>
+            </div>
+            {% if instance().allowCustomThemes %}
+                <div class="button-row">
+                    <a class="button button--small" href="{{ path('app_settings_theme_new', {scheme: 'light'}) }}">{{ ux_icon('lucide:sun', {class: 'icon'}) }} New light theme</a>
+                    <a class="button button--small" href="{{ path('app_settings_theme_new', {scheme: 'dark'}) }}">{{ ux_icon('lucide:moon', {class: 'icon'}) }} New dark theme</a>
+                </div>
+            {% endif %}
+        </div>
+        {% if own_themes is empty %}
+            <p class="empty-line">You have not made a theme yet.</p>
+        {% else %}
+            <ul class="item-list">
+                {% for theme in own_themes %}
+                    <li class="item">
+                        <span class="theme-swatch theme-preview--{{ theme.themeId }}" aria-hidden="true"></span>
+                        <div class="item__main">
+                            <strong>{{ theme.name }}</strong>
+                            <span class="item__meta">{{ theme.scheme.value|capitalize }} · edited {{ theme.updatedAt|mail_date }}</span>
+                        </div>
+                        <a class="icon-button" href="{{ path('app_settings_theme_edit', {id: theme.id}) }}" title="Edit">{{ ux_icon('lucide:pencil', {class: 'icon'}) }}</a>
+                        <a class="icon-button" href="{{ path('app_settings_theme_export', {id: theme.id}) }}" title="Export as JSON" data-turbo="false">{{ ux_icon('lucide:download', {class: 'icon'}) }}</a>
+                        <form method="post" action="{{ path('app_settings_theme_delete', {id: theme.id}) }}" data-controller="confirm" data-confirm-message-value="Delete the theme “{{ theme.name }}”?">
+                            <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                            <button class="icon-button" title="Delete">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% if instance().allowCustomThemes %}
+            <form class="inline-form" method="post" action="{{ path('app_settings_theme_import') }}" enctype="multipart/form-data" data-turbo="false">
+                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                <label class="button button--small button--ghost file-button">
+                    {{ ux_icon('lucide:upload', {class: 'icon'}) }} Import a theme (.json)
+                    <input type="file" name="file" accept="application/json,.json" data-controller="autosubmit" data-action="change->autosubmit#submit">
+                </label>
+            </form>
+        {% endif %}
+    </section>
 {% endblock %}

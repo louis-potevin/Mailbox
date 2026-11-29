@@ -6,7 +6,6 @@ namespace App\Controller;
 
 use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
-use App\Entity\UserSettings;
 use App\Theme\ThemeCatalog;
 use App\Theme\Token;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -25,7 +24,7 @@ final class ThemeController extends AbstractController
     {
         $user = $this->getUser();
         $address = $user instanceof MailUser ? $user->getAddress() : null;
-        $css = $catalog->stylesheet(null === $address ? new UserSettings('anonymous') : $settings->forAddress($address), $address);
+        $css = $catalog->stylesheet(null === $address ? $settings->defaults() : $settings->forAddress($address), $address);
 
         $response = new Response($css, 200, ['Content-Type' => 'text/css; charset=UTF-8']);
         $response->setEtag(hash('xxh128', $css));

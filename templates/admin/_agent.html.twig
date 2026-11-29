@@ -1,0 +1,8 @@
+{% if not agent_configured %}
+    <p class="notice">
+        {{ ux_icon('lucide:info', {class: 'icon'}) }}
+        <span>No mail server agent is configured: this instance uses an external mail provider, where accounts and server settings are managed. Set <code>MAILBOX_AGENT_URL</code> and <code>MAILBOX_AGENT_TOKEN</code> to manage your own Postfix and Dovecot from here.</span>
+    </p>
+{% elseif error ?? null %}
+    <p class="notice notice--danger">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error }}</span></p>
+{% endif %}

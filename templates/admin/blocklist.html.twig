@@ -1,0 +1,48 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block admin %}
+    <header class="page__head">
+        <h1>Block list</h1>
+        <p class="page__intro">Senders blocked for every account of {{ domain }}. Users also have their own list in their settings.</p>
+    </header>
+    {{ include('admin/_agent.html.twig') }}
+
+    <section class="setting">
+        <h2>Block for everyone</h2>
+        <form class="inline-form inline-form--wrap" method="post" action="{{ path('app_admin_blocklist') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+            <input class="input" name="pattern" placeholder="spammer@example.org or example.org" required aria-label="Address or domain">
+            <select class="input" name="action" aria-label="What to do">
+                <option value="reject">Refuse at reception (sender is told)</option>
+                <option value="discard">Accept and delete silently</option>
+                <option value="junk">Deliver to Junk</option>
+            </select>
+            <input class="input" name="note" maxlength="200" placeholder="Note (optional)" aria-label="Note">
+            <button class="button button--primary">{{ ux_icon('lucide:shield-ban', {class: 'icon'}) }} Block</button>
+        </form>
+    </section>
+
+    <table class="table">
+        <thead><tr><th>Sender</th><th>Action</th><th>Note</th><th>Added</th><th></th></tr></thead>
+        <tbody>
+            {% for e in entries %}
+                <tr>
+                    <td><strong>{{ e.pattern }}</strong></td>
+                    <td>{% if e.action == 'reject' %}<span class="tag tag--danger">Refused</span>{% elseif e.action == 'discard' %}<span class="tag">Deleted</span>{% else %}<span class="tag tag--warning">Junk</span>{% endif %}</td>
+                    <td class="muted">{{ e.note ?: '—' }}</td>
+                    <td class="muted">{{ e.createdAt|mail_date }} by {{ e.createdBy }}</td>
+                    <td class="table__actions">
+                        <form method="post" action="{{ path('app_admin_blocklist') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                            <input type="hidden" name="do" value="delete">
+                            <input type="hidden" name="id" value="{{ e.id }}">
+                            <button class="button button--small button--ghost">Unblock</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="table__empty">Nobody is blocked for everyone.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

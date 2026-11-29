@@ -1,0 +1,91 @@
+{% extends 'settings/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block title %}Account · Settings · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <h1>Account</h1>
+        <p class="page__intro">How you appear to the people you write to, and how you write.</p>
+    </header>
+
+    <form class="form" method="post" action="{{ path('app_settings_account') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+
+        <section class="setting">
+            <h2>Identity</h2>
+            <div class="field-grid">
+                <div class="field">
+                    <label for="display_name">Display name</label>
+                    <input class="input" id="display_name" name="display_name" value="{{ settings.displayName }}" maxlength="120" placeholder="e.g. Alice Martin">
+                    <p class="field__help">Recipients see “{{ settings.displayName ?: 'Your Name' }} &lt;{{ app.user.address }}&gt;”.</p>
+                    {{ forms.error(errors, 'displayName') }}
+                </div>
+                <div class="field">
+                    <label>Address</label>
+                    <input class="input" value="{{ app.user.address }}" disabled>
+                </div>
+            </div>
+        </section>
+
+        <section class="setting">
+            <h2>Signature</h2>
+            <div class="field">
+                <label class="visually-hidden" for="signature">Signature</label>
+                <textarea class="input" id="signature" name="signature" rows="4" maxlength="4000" placeholder="Alice Martin&#10;Product designer">{{ settings.signature }}</textarea>
+                {{ forms.error(errors, 'signature') }}
+            </div>
+            {{ forms.toggle('signature_on_replies', 'Add it to replies and forwards', settings.signatureOnReplies) }}
+        </section>
+
+        <section class="setting">
+            <h2>Sending</h2>
+            <div class="field">
+                <span class="field__label">Undo send</span>
+                <div class="segmented" role="radiogroup" aria-label="Undo send">
+                    {% for seconds in [0, 5, 10, 20, 30] %}
+                        <label><input type="radio" name="undo_send_seconds" value="{{ seconds }}" {{ settings.undoSendSeconds == seconds ? 'checked' }}><span>{{ seconds == 0 ? 'Off' : seconds ~ ' s' }}</span></label>
+                    {% endfor %}
+                </div>
+                <p class="field__help">Time during which you can cancel a message after pressing Send.</p>
+            </div>
+            <div class="field">
+                <span class="field__label">Default reply</span>
+                <div class="segmented" role="radiogroup" aria-label="Default reply">
+                    {% for value, label in {reply: 'Reply', 'reply-all': 'Reply all'} %}
+                        <label><input type="radio" name="default_reply" value="{{ value }}" {{ settings.defaultReply == value ? 'checked' }}><span>{{ label }}</span></label>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <div class="form__actions">
+            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} Save</button>
+        </div>
+    </form>
+
+    <section class="setting">
+        <h2>Password</h2>
+        {% if agent %}
+            <form class="form form--narrow" method="post" action="{{ path('app_settings_password') }}" data-turbo="false">
+                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                <div class="field">
+                    <label for="current_password">Current password</label>
+                    <input class="input" type="password" id="current_password" name="current_password" autocomplete="current-password" required>
+                </div>
+                <div class="field">
+                    <label for="new_password">New password</label>
+                    <input class="input" type="password" id="new_password" name="new_password" autocomplete="new-password" minlength="12" required>
+                    <p class="field__help">At least 12 characters. A sentence of several words is easy to remember and hard to guess.</p>
+                </div>
+                <div class="field">
+                    <label for="confirm_password">New password again</label>
+                    <input class="input" type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" minlength="12" required>
+                </div>
+                <div class="form__actions"><button class="button">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} Change password</button></div>
+            </form>
+        {% else %}
+            <p class="setting__help">Your password is managed by your mail provider.</p>
+        {% endif %}
+    </section>
+{% endblock %}

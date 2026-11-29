@@ -1,0 +1,45 @@
+{% extends 'settings/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block title %}Automatic reply · Settings · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <h1>Automatic reply</h1>
+        <p class="page__intro">Answer messages automatically while you are away. Each sender gets the reply at most once a day.</p>
+    </header>
+    {{ forms.agent_notice(agent, 'Automatic replies') }}
+
+    <form class="form" method="post" action="{{ path('app_settings_vacation') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+        <section class="setting">
+            {{ forms.toggle('enabled', 'Reply automatically', settings.vacationEnabled) }}
+            <div class="field-grid">
+                <div class="field">
+                    <label for="start">From</label>
+                    <input class="input" type="date" id="start" name="start" value="{{ settings.vacationStart ? settings.vacationStart|date('Y-m-d') }}">
+                </div>
+                <div class="field">
+                    <label for="end">Until (included)</label>
+                    <input class="input" type="date" id="end" name="end" value="{{ settings.vacationEnd ? settings.vacationEnd|date('Y-m-d') }}">
+                    {{ forms.error(errors ?? [], 'vacationEnd') }}
+                </div>
+            </div>
+            <p class="field__help">Leave the dates empty to reply until you turn it off.</p>
+        </section>
+        <section class="setting">
+            <div class="field">
+                <label for="subject">Subject</label>
+                <input class="input" id="subject" name="subject" value="{{ settings.vacationSubject }}" maxlength="200" placeholder="Out of office">
+            </div>
+            <div class="field">
+                <label for="body">Message</label>
+                <textarea class="input" id="body" name="body" rows="6" maxlength="4000" placeholder="Hello, I am away until Monday 2 December with limited access to my mail. For anything urgent, write to…">{{ settings.vacationBody }}</textarea>
+            </div>
+            {{ forms.toggle('contacts_only', 'Only reply to my contacts', settings.vacationContactsOnly, 'Avoids confirming your address to unknown senders.') }}
+        </section>
+        <div class="form__actions">
+            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} Save</button>
+        </div>
+    </form>
+{% endblock %}
