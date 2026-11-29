@@ -9,9 +9,13 @@
 #   bin/dev user add <addr>    create a mail account (password on stdin)
 #   bin/dev user list|del ...  see mailbox-user
 #   bin/dev logs               follow the mail server logs
+#   bin/dev composer ...       run Composer in a container
+#   bin/dev console ...        run bin/console in the web container
 #
 # Ports are bound to 127.0.0.1 only, shifted above 1024 (rootless podman):
-#   SMTP 2525 -> 25, submission 2587 -> 587, IMAPS 2993 -> 993
+#   web 8000, SMTP 2525 -> 25, submission 2587 -> 587, IMAPS 2993 -> 993
+# Containers of the pod share a network namespace: the application reaches
+# the mail server on localhost.
 set -eu
 
 POD=mailbox-dev
@@ -20,6 +24,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 
 pod_up() {
   podman pod exists "$POD" || podman pod create --name "$POD" \
+    -p 127.0.0.1:8000:8000 \
     -p 127.0.0.1:2525:25 -p 127.0.0.1:2587:587 -p 127.0.0.1:2993:993 >/dev/null
 }
 
@@ -34,16 +39,30 @@ case "${1:-}" in
         -v mailbox-mail:/var/mail/vhosts \
         localhost/mailbox-mail:dev >/dev/null
     fi
+    [ -d "$root/vendor" ] || "$0" composer install --no-interaction
+    if ! podman container exists mailbox-web; then
+      podman run -d --pod "$POD" --name mailbox-web \
+        -v "$root:/app:Z" -w /app \
+        docker.io/library/php:8.3-cli php -S 0.0.0.0:8000 -t public >/dev/null
+    fi
     podman pod start "$POD" >/dev/null
+    echo "web: http://127.0.0.1:8000"
     echo "mail server for @$MAIL_DOMAIN: SMTP 127.0.0.1:2525, submission :2587, IMAPS :2993"
     ;;
   down) podman pod stop "$POD" >/dev/null && echo stopped ;;
   destroy)
     podman pod rm -f "$POD" >/dev/null 2>&1 || true
-    podman volume rm -f mailbox-state mailbox-mail >/dev/null 2>&1 || true
+    podman volume rm -f mailbox-state mailbox-mail mailbox-composer-cache >/dev/null 2>&1 || true
     echo "pod and volumes removed"
     ;;
   user) shift; podman exec -i mailbox-mail mailbox-user "$@" ;;
   logs) podman logs -f mailbox-mail ;;
-  *) sed -n '2,15p' "$0"; exit 2 ;;
+  composer)
+    shift
+    podman run --rm -i -v "$root:/app:Z" -w /app \
+      -v mailbox-composer-cache:/tmp/composer-cache -e COMPOSER_CACHE_DIR=/tmp/composer-cache \
+      docker.io/library/composer:2 composer "$@"
+    ;;
+  console) shift; podman exec -i mailbox-web php bin/console "$@" ;;
+  *) sed -n '2,20p' "$0"; exit 2 ;;
 esac
