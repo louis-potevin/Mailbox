@@ -1,0 +1,17 @@
+{# Document shown inside the sandboxed iframe of a message. Its own Content
+   Security Policy blocks scripts and every remote load (images, fonts,
+   styles), except images over HTTP(S) when the reader asked for them. #}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:{{ remote_images ? ' https: http:' : '' }}; font-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<base target="_blank">
+<style>
+body { margin: 0; padding: 1rem; font: 15px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; word-wrap: break-word; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>{{ body|raw }}</body>
+</html>

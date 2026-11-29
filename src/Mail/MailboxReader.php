@@ -16,8 +16,10 @@ final class MailboxReader
     /** Sidebar order of the special folders (RFC 6154), after the inbox. */
     private const SPECIAL_ORDER = ['\\Drafts', '\\Sent', '\\Archive', '\\Junk', '\\Trash'];
 
-    public function __construct(private readonly MailboxSession $mailbox)
-    {
+    public function __construct(
+        private readonly MailboxSession $mailbox,
+        private readonly MailHtmlSanitizer $sanitizer,
+    ) {
     }
 
     /**
@@ -70,6 +72,59 @@ final class MailboxReader
         usort($messages, static fn (MessageSummary $a, MessageSummary $b): int => $b->uid <=> $a->uid);
 
         return new MessagePage(array_values($messages), $page, self::PER_PAGE, $total);
+    }
+
+    /**
+     * Opens a message and marks it as read.
+     *
+     * @throws \InvalidArgumentException when the folder or message does not exist
+     */
+    public function message(string $folderPath, int $uid, bool $allowRemoteImages): MessageView
+    {
+        $folder = $this->mailbox->client()->getFolderByPath($folderPath);
+        if (null === $folder) {
+            throw new \InvalidArgumentException(sprintf('Unknown folder "%s".', $folderPath));
+        }
+        try {
+            $message = $folder->query()->leaveUnread()->getMessageByUid($uid);
+        } catch (\Webklex\PHPIMAP\Exceptions\MessageNotFoundException|\Webklex\PHPIMAP\Exceptions\MessageHeaderFetchingException|\Webklex\PHPIMAP\Exceptions\ResponseException) {
+            // An unknown UID comes back as "no headers found".
+            throw new \InvalidArgumentException(sprintf('No message %d in "%s".', $uid, $folderPath));
+        }
+        $message->setFlag('Seen');
+
+        $html = $message->hasHTMLBody() ? $message->getHTMLBody() : null;
+        $flags = array_map('strtolower', array_keys($message->getFlags()->toArray()));
+        $date = $message->getDate()->first();
+
+        return new MessageView(
+            uid: $uid,
+            folderPath: $folderPath,
+            subject: self::decodeHeader((string) $message->getSubject()),
+            from: self::addresses($message->getFrom()),
+            to: self::addresses($message->getTo()),
+            cc: self::addresses($message->getCc()),
+            date: $date instanceof \DateTimeInterface ? \DateTimeImmutable::createFromInterface($date) : null,
+            html: null === $html ? null : $this->sanitizer->sanitize($html, $allowRemoteImages),
+            text: $message->hasTextBody() ? $message->getTextBody() : '',
+            hasBlockedImages: null !== $html && !$allowRemoteImages && $this->sanitizer->hasRemoteImages($html),
+            flagged: \in_array('flagged', $flags, true),
+        );
+    }
+
+    /**
+     * @return list<Address>
+     */
+    private static function addresses(\Webklex\PHPIMAP\Attribute $attribute): array
+    {
+        $addresses = [];
+        foreach ($attribute->toArray() as $address) {
+            if (!empty($address->mail)) {
+                $addresses[] = new Address((string) $address->mail, self::decodeHeader((string) ($address->personal ?? '')));
+            }
+        }
+
+        return $addresses;
     }
 
     private static function summarize(Message $message): MessageSummary

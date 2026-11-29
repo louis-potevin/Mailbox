@@ -1,0 +1,47 @@
+{% extends 'mailbox/_layout.html.twig' %}
+
+{% block title %}{{ message.subject ?: '(no subject)' }} · Mailbox{% endblock %}
+
+{% block content %}
+    <article class="message">
+        <p><a href="{{ path('app_folder', {path: message.folderPath}) }}">← Back</a></p>
+
+        <h1>{{ message.subject ?: '(no subject)' }}</h1>
+
+        <dl class="headers">
+            <dt>From</dt>
+            <dd>{% for a in message.from %}<span title="{{ a.address }}">{{ a }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+            <dt>To</dt>
+            <dd>{% for a in message.to %}{{ a }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+            {% if message.cc is not empty %}
+                <dt>Cc</dt>
+                <dd>{% for a in message.cc %}{{ a }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+            {% endif %}
+            {% if message.date %}
+                <dt>Date</dt>
+                <dd><time datetime="{{ message.date|date('c') }}">{{ message.date|format_datetime('full', 'short') }}</time></dd>
+            {% endif %}
+        </dl>
+
+        {% if message.hasBlockedImages %}
+            <p class="notice">
+                Remote images are hidden to protect your privacy (they can tell the sender you opened this message).
+                <a href="{{ path('app_message', {uid: message.uid, path: message.folderPath, images: 1}) }}">Show images</a>
+            </p>
+        {% endif %}
+
+        {% if message.html is not null %}
+            {# The body is its own document: no scripts, no same origin, no
+               remote loads (see templates/mailbox/_mail_document.html.twig). #}
+            <iframe class="body"
+                    title="Message body"
+                    sandbox="allow-popups allow-popups-to-escape-sandbox"
+                    referrerpolicy="no-referrer"
+                    {# include() returns markup flagged as safe: escape it explicitly,
+                       or the message's quotes would close the attribute. #}
+                    srcdoc="{{ include('mailbox/_mail_document.html.twig', {body: message.html, remote_images: show_images})|escape('html_attr') }}"></iframe>
+        {% else %}
+            <pre class="body text">{{ message.text }}</pre>
+        {% endif %}
+    </article>
+{% endblock %}

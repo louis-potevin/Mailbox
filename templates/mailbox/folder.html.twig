@@ -23,7 +23,7 @@
                         <td>
                             {% if message.flagged %}<span class="flag" aria-label="Flagged">★</span>{% endif %}
                             {% if message.answered %}<span class="answered" aria-label="Answered">↩</span>{% endif %}
-                            {{ message.subject ?: '(no subject)' }}
+                            <a href="{{ path('app_message', {uid: message.uid, path: current.path}) }}">{{ message.subject ?: '(no subject)' }}</a>
                         </td>
                         <td>
                             {% if message.date %}

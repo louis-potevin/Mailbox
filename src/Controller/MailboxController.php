@@ -44,4 +44,23 @@ final class MailboxController extends AbstractController
             'page' => $this->reader->page($path, $request->query->getInt('page', 1)),
         ]);
     }
+
+    #[Route('/message/{uid}/{path}', name: 'app_message', requirements: ['uid' => '\d+', 'path' => '.+'], methods: ['GET'])]
+    public function message(int $uid, string $path, Request $request): Response
+    {
+        $showImages = $request->query->getBoolean('images');
+        try {
+            $message = $this->reader->message($path, $uid, $showImages);
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+        $folders = $this->reader->folders();
+
+        return $this->render('mailbox/message.html.twig', [
+            'folders' => $folders,
+            'current' => array_values(array_filter($folders, static fn ($f) => $f->path === $path))[0] ?? null,
+            'message' => $message,
+            'show_images' => $showImages,
+        ]);
+    }
 }
