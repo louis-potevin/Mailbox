@@ -31,6 +31,7 @@ pod_up() {
 case "${1:-}" in
   up)
     podman build -q -t localhost/mailbox-mail:dev "$root/docker/mail" >/dev/null
+    podman build -q -t localhost/mailbox-web:dev "$root/docker/web" >/dev/null
     pod_up
     if ! podman container exists mailbox-mail; then
       podman run -d --pod "$POD" --name mailbox-mail \
@@ -42,8 +43,7 @@ case "${1:-}" in
     [ -d "$root/vendor" ] || "$0" composer install --no-interaction
     if ! podman container exists mailbox-web; then
       podman run -d --pod "$POD" --name mailbox-web \
-        -v "$root:/app:Z" -w /app \
-        docker.io/library/php:8.3-cli php -S 0.0.0.0:8000 -t public >/dev/null
+        -v "$root:/app:Z" localhost/mailbox-web:dev >/dev/null
     fi
     podman pod start "$POD" >/dev/null
     echo "web: http://127.0.0.1:8000"
