@@ -1,0 +1,59 @@
+# Postfix for Mailbox: receives mail for the domain on port 25, hands it to
+# Dovecot over LMTP, and sends mail for authenticated users (port 587).
+# myhostname, mydomain and virtual_mailbox_domains are set at start-up from
+# MAIL_HOSTNAME and MAIL_DOMAIN (see entrypoint.sh).
+
+compatibility_level = 3.6
+smtpd_banner = $myhostname ESMTP
+biff = no
+append_dot_mydomain = no
+readme_directory = no
+
+# No local Unix mailboxes: every address of the domain is virtual.
+mydestination = localhost
+local_recipient_maps =
+alias_maps =
+alias_database =
+
+# --- Virtual domain ------------------------------------------------------
+# Known addresses, one per line ("alice@example.org OK"), generated from
+# Dovecot's user list: Postfix rejects unknown recipients at the door instead
+# of accepting mail it cannot deliver (no backscatter).
+virtual_mailbox_maps = texthash:/etc/postfix/vmailbox
+virtual_transport = lmtp:unix:private/dovecot-lmtp
+
+# --- TLS -----------------------------------------------------------------
+smtpd_tls_cert_file = /etc/mail-tls/fullchain.pem
+smtpd_tls_key_file = /etc/mail-tls/privkey.pem
+# Port 25: TLS offered, not required (other servers may not support it).
+smtpd_tls_security_level = may
+smtpd_tls_mandatory_protocols = >=TLSv1.2
+smtpd_tls_protocols = >=TLSv1.2
+smtpd_tls_loglevel = 1
+smtp_tls_security_level = may
+smtp_tls_loglevel = 1
+
+# --- Authentication (used by the submission service in master.cf) --------
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = no
+broken_sasl_auth_clients = no
+
+# --- Relay rules ---------------------------------------------------------
+# Never an open relay: on port 25, mail is only accepted for our own domain.
+smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
+smtpd_recipient_restrictions = reject_non_fqdn_recipient, reject_unknown_recipient_domain, permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
+smtpd_helo_required = yes
+disable_vrfy_command = yes
+mynetworks = 127.0.0.0/8 [::1]/128
+
+# An authenticated user can only send as one of their own addresses.
+smtpd_sender_login_maps = texthash:/etc/postfix/sender_logins
+
+message_size_limit = 26214400
+mailbox_size_limit = 0
+recipient_delimiter = +
+inet_interfaces = all
+inet_protocols = ipv4
+
+maillog_file = /dev/stdout
