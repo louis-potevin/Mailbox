@@ -1,0 +1,185 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Server;
+
+use App\Entity\InstanceSettings;
+use App\Mail\Exception\InvalidCredentials;
+use App\Mail\ImapConnector;
+use App\Repository\BlockedSenderRepository;
+use App\Repository\ContactRepository;
+use App\Repository\MailFilterRepository;
+use App\Repository\UserSettingsRepository;
+use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
+
+/**
+ * Client of the mail server agent: a small HTTP service next to Postfix and
+ * Dovecot that performs named operations (accounts, Sieve scripts, block
+ * lists, settings). The web application never edits mail server files.
+ *
+ * When no agent is configured (Mailbox used with an external provider),
+ * isConfigured() is false and the screens that need it say so.
+ */
+final class MailServerAgent
+{
+    public function __construct(
+        private readonly HttpClientInterface $http,
+        private readonly SieveCompiler $sieve,
+        private readonly BlockedSenderRepository $blocked,
+        private readonly MailFilterRepository $filters,
+        private readonly UserSettingsRepository $settings,
+        private readonly ContactRepository $contacts,
+        private readonly ImapConnector $imap,
+        private readonly LoggerInterface $logger,
+        #[Autowire(param: 'mailbox.agent_url')] private readonly string $url,
+        #[Autowire(param: 'mailbox.agent_token')] private readonly string $token,
+    ) {
+    }
+
+    public function isConfigured(): bool
+    {
+        return '' !== $this->url && '' !== $this->token;
+    }
+
+    /**
+     * @return array<string, mixed> versions, queue, disk, accounts count
+     */
+    public function status(): array
+    {
+        return $this->call('GET', '/status');
+    }
+
+    /**
+     * @return list<array{address: string, enabled: bool, usage: int, messages: int, quota: int}>
+     */
+    public function accounts(): array
+    {
+        return $this->call('GET', '/accounts')['accounts'] ?? [];
+    }
+
+    public function createAccount(string $address, #[\SensitiveParameter] string $password, int $quotaMb): void
+    {
+        $this->call('POST', '/accounts', ['address' => $address, 'password' => $password, 'quota_mb' => $quotaMb]);
+    }
+
+    public function setPassword(string $address, #[\SensitiveParameter] string $password): void
+    {
+        $this->call('POST', '/accounts/password', ['address' => $address, 'password' => $password]);
+    }
+
+    public function setEnabled(string $address, bool $enabled): void
+    {
+        $this->call('POST', '/accounts/enabled', ['address' => $address, 'enabled' => $enabled]);
+    }
+
+    public function setQuota(string $address, int $quotaMb): void
+    {
+        $this->call('POST', '/accounts/quota', ['address' => $address, 'quota_mb' => $quotaMb]);
+    }
+
+    public function deleteAccount(string $address): void
+    {
+        $this->call('POST', '/accounts/delete', ['address' => $address]);
+    }
+
+    /**
+     * Changes the signed-in user's password after checking the current one
+     * against the mail server itself.
+     *
+     * @throws \InvalidArgumentException with a message for the user
+     */
+    public function changeOwnPassword(string $address, #[\SensitiveParameter] string $current, #[\SensitiveParameter] string $new): void
+    {
+        try {
+            $client = $this->imap->connect($address, $current);
+            $client->logout();
+        } catch (InvalidCredentials) {
+            throw new \InvalidArgumentException('Your current password is not correct.');
+        }
+        $this->setPassword($address, $new);
+    }
+
+    /**
+     * Instance-wide block list, enforced by Postfix during the SMTP dialogue.
+     *
+     * @param list<array{pattern: string, action: string}> $entries
+     */
+    public function setBlocklist(array $entries): void
+    {
+        $this->call('PUT', '/blocklist', ['entries' => $entries]);
+    }
+
+    public function applySettings(InstanceSettings $settings): void
+    {
+        $this->call('PUT', '/settings', [
+            'message_size_limit_mb' => $settings->maxMessageSizeMb,
+            'outbound' => $settings->outboundEnabled,
+            'relay_host' => $settings->relayHost,
+            'recipient_limit' => $settings->maxRecipientsPerMessage,
+        ]);
+    }
+
+    /**
+     * Compiles the user's blocked senders, filters and vacation responder to
+     * Sieve and installs the script. Without an agent, the rules are kept
+     * and applied once one is configured.
+     *
+     * @return bool whether the mail server now runs the rules
+     */
+    public function syncUserRules(string $address): bool
+    {
+        if (!$this->isConfigured()) {
+            return false;
+        }
+        $script = $this->sieve->compile(
+            $address,
+            $this->blocked->forOwner($address),
+            $this->filters->forOwner($address),
+            $this->settings->forAddress($address),
+            $this->contacts->forOwner($address),
+            static fn (string $path) => mb_convert_encoding($path, 'UTF-8', 'UTF7-IMAP'),
+        );
+        try {
+            $this->call('PUT', '/sieve', ['address' => $address, 'script' => $script]);
+
+            return true;
+        } catch (AgentException $e) {
+            $this->logger->error('Sieve script not installed: {error}', ['error' => $e->getMessage(), 'address' => $address]);
+
+            return false;
+        }
+    }
+
+    /**
+     * @param array<string, mixed>|null $body
+     *
+     * @return array<string, mixed>
+     *
+     * @throws AgentException
+     */
+    private function call(string $method, string $path, ?array $body = null): array
+    {
+        if (!$this->isConfigured()) {
+            throw new AgentException('No mail server agent is configured (MAILBOX_AGENT_URL).');
+        }
+        try {
+            $response = $this->http->request($method, rtrim($this->url, '/').$path, [
+                'headers' => ['Authorization' => 'Bearer '.$this->token],
+                'json' => $body,
+                'timeout' => 20,
+            ]);
+            $data = $response->toArray(false);
+            if ($response->getStatusCode() >= 400) {
+                throw new AgentException((string) ($data['error'] ?? 'The mail server agent refused the operation.'));
+            }
+
+            return $data;
+        } catch (ExceptionInterface $e) {
+            throw new AgentException('The mail server agent cannot be reached.', 0, $e);
+        }
+    }
+}

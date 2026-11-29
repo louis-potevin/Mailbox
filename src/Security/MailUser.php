@@ -12,8 +12,15 @@ use Symfony\Component\Security\Core\User\UserInterface;
  */
 final class MailUser implements UserInterface
 {
-    public function __construct(private readonly string $address)
+    public function __construct(
+        private readonly string $address,
+        private readonly bool $admin = false,
+    ) {
+    }
+
+    public function isAdmin(): bool
     {
+        return $this->admin;
     }
 
     public function getAddress(): string
@@ -28,7 +35,7 @@ final class MailUser implements UserInterface
 
     public function getRoles(): array
     {
-        return ['ROLE_USER'];
+        return $this->admin ? ['ROLE_USER', 'ROLE_ADMIN'] : ['ROLE_USER'];
     }
 
     public function eraseCredentials(): void

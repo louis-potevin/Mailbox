@@ -8,6 +8,7 @@ use App\Repository\UserSettingsRepository;
 use App\Theme\BuiltinThemes;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Preferences of one mailbox, keyed by its address.
@@ -41,6 +42,77 @@ class UserSettings
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
+
+    // ---- Account and writing (public: validated by the Validator)
+
+    /** Name shown to recipients ("Alice Martin <alice@…>"). */
+    #[ORM\Column(length: 120)]
+    #[Assert\Length(max: 120)]
+    public string $displayName = '';
+
+    #[ORM\Column(type: Types::TEXT)]
+    #[Assert\Length(max: 4000)]
+    public string $signature = '';
+
+    #[ORM\Column]
+    public bool $signatureOnReplies = true;
+
+    /** Seconds during which a sent message can be cancelled (0: off). */
+    #[ORM\Column]
+    #[Assert\Choice(choices: [0, 5, 10, 20, 30])]
+    public int $undoSendSeconds = 10;
+
+    /** "reply" or "reply-all": the default of the R key and the button. */
+    #[ORM\Column(length: 10)]
+    #[Assert\Choice(choices: ['reply', 'reply-all'])]
+    public string $defaultReply = 'reply';
+
+    // ---- Reading
+
+    #[ORM\Column]
+    public bool $showPreview = true;
+
+    #[ORM\Column]
+    public bool $conversationView = true;
+
+    #[ORM\Column]
+    public bool $keyboardShortcuts = true;
+
+    /** Ask before deleting for good. */
+    #[ORM\Column]
+    public bool $confirmDelete = true;
+
+    /** "always" (on open), "never" (manual). */
+    #[ORM\Column(length: 8)]
+    #[Assert\Choice(choices: ['always', 'never'])]
+    public string $markAsRead = 'always';
+
+    /** Load remote images without asking, for every message. */
+    #[ORM\Column]
+    public bool $alwaysShowImages = false;
+
+    // ---- Vacation responder (compiled to Sieve by the mail server agent)
+
+    #[ORM\Column]
+    public bool $vacationEnabled = false;
+
+    #[ORM\Column(length: 200)]
+    #[Assert\Length(max: 200)]
+    public string $vacationSubject = '';
+
+    #[ORM\Column(type: Types::TEXT)]
+    #[Assert\Length(max: 4000)]
+    public string $vacationBody = '';
+
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    public ?\DateTimeImmutable $vacationStart = null;
+
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    #[Assert\Expression('this.vacationEnd === null or this.vacationStart === null or this.vacationEnd >= this.vacationStart', message: 'The end date must come after the start date.')]
+    public ?\DateTimeImmutable $vacationEnd = null;
+
+    #[ORM\Column]
+    public bool $vacationContactsOnly = false;
 
     public function __construct(string $address)
     {
@@ -113,7 +185,7 @@ class UserSettings
         return $this->updatedAt;
     }
 
-    private function touch(): void
+    public function touch(): void
     {
         $this->updatedAt = new \DateTimeImmutable();
     }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Security;
 
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
@@ -16,9 +17,22 @@ use Symfony\Component\Security\Core\User\UserProviderInterface;
  */
 final class MailUserProvider implements UserProviderInterface
 {
+    /** @var list<string> */
+    private readonly array $admins;
+
+    /**
+     * @param list<string> $admins addresses with the ROLE_ADMIN role (MAILBOX_ADMINS)
+     */
+    public function __construct(#[Autowire(param: 'mailbox.admins')] array $admins)
+    {
+        $this->admins = array_values(array_filter(array_map(static fn ($a) => mb_strtolower(trim((string) $a)), $admins)));
+    }
+
     public function loadUserByIdentifier(string $identifier): MailUser
     {
-        return new MailUser(mb_strtolower($identifier));
+        $address = mb_strtolower($identifier);
+
+        return new MailUser($address, \in_array($address, $this->admins, true));
     }
 
     public function refreshUser(UserInterface $user): MailUser
@@ -27,7 +41,8 @@ final class MailUserProvider implements UserProviderInterface
             throw new UnsupportedUserException(sprintf('Unsupported user class "%s".', $user::class));
         }
 
-        return $user;
+        // Roles follow the configuration, even for an open session.
+        return $this->loadUserByIdentifier($user->getUserIdentifier());
     }
 
     public function supportsClass(string $class): bool
