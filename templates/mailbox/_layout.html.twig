@@ -1,27 +1,41 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <header class="topbar">
-        <a class="brand" href="{{ path('app_mailbox') }}">Mailbox</a>
-        <span class="account">{{ app.user.address }}</span>
-        <a href="{{ logout_path() }}">Sign out</a>
-    </header>
-    <div class="shell">
-        <nav class="folders" aria-label="Folders">
-            <ul>
+    <div class="app">
+        <a class="app__brand" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:mail', {class: 'icon'}) }} Mailbox</a>
+
+        <header class="topbar">
+            <form class="search" role="search" method="get" action="{{ path('app_folder', {path: current.path ?? 'INBOX'}) }}">
+                {{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }}
+                <label class="visually-hidden" for="search">Search mail</label>
+                <input id="search" type="search" name="q" value="{{ query ?? '' }}" placeholder="Search mail" autocomplete="off">
+            </form>
+            <div class="topbar__actions">
+                <span class="avatar-chip" title="{{ app.user.address }}">
+                    <span class="avatar avatar--small" data-hue="{{ app.user.address|avatar_hue }}">{{ app.user.address|initials }}</span>
+                    <span class="avatar-chip__address">{{ app.user.address }}</span>
+                </span>
+                <a class="icon-button" href="{{ logout_path() }}" title="Sign out" data-turbo="false">{{ ux_icon('lucide:log-out', {class: 'icon'}) }}</a>
+            </div>
+        </header>
+
+        <nav class="sidebar" aria-label="Folders">
+            <ul class="folders">
                 {% for folder in folders %}
                     <li>
                         <a href="{{ path('app_folder', {path: folder.path}) }}"
-                           {% if current is defined and current.path == folder.path %}aria-current="page"{% endif %}>
+                           {% if current is not null and current.path == folder.path %}aria-current="page"{% endif %}>
+                            {{ ux_icon(folder_icon(folder), {class: 'icon', 'aria-hidden': 'true'}) }}
                             <span>{{ folder.isInbox ? 'Inbox' : folder.name }}</span>
-                            {% if folder.unseen > 0 %}<span class="count">{{ folder.unseen }}</span>{% endif %}
+                            {% if folder.unseen > 0 %}<span class="count" aria-label="{{ folder.unseen }} unread">{{ folder.unseen }}</span>{% endif %}
                         </a>
                     </li>
                 {% endfor %}
             </ul>
         </nav>
-        <main class="content">
+
+        <div class="main">
             {% block content %}{% endblock %}
-        </main>
+        </div>
     </div>
 {% endblock %}

@@ -23,6 +23,7 @@
         "symfony/security-bundle": "7.4.*",
         "symfony/stimulus-bundle": "*",
         "symfony/twig-bundle": "7.4.*",
+        "symfony/ux-icons": "*",
         "symfony/ux-turbo": "*",
         "symfony/yaml": "7.4.*",
         "twig/extra-bundle": "*",

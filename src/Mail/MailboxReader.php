@@ -50,16 +50,22 @@ final class MailboxReader
         return $folders;
     }
 
-    public function page(string $folderPath, int $page): MessagePage
+    /**
+     * @param string|null $search words searched in headers and body (IMAP
+     *                            SEARCH TEXT), or null for the whole folder
+     */
+    public function page(string $folderPath, int $page, ?string $search = null): MessagePage
     {
         $folder = $this->mailbox->client()->getFolderByPath($folderPath);
         if (null === $folder) {
             throw new \InvalidArgumentException(sprintf('Unknown folder "%s".', $folderPath));
         }
-        $total = (int) ($folder->status()['messages'] ?? 0);
+        $search = null === $search ? '' : trim($search);
+        $query = static fn () => '' === $search ? $folder->messages()->all() : $folder->messages()->text($search);
+        $total = '' === $search ? (int) ($folder->status()['messages'] ?? 0) : $query()->count();
         $page = max(1, min($page, max(1, (int) ceil($total / self::PER_PAGE))));
 
-        $messages = 0 === $total ? [] : $folder->messages()->all()
+        $messages = 0 === $total ? [] : $query()
             ->leaveUnread()
             ->setFetchBody(false)
             ->setFetchOrder('desc')

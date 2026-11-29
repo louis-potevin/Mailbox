@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Mail\FolderView;
 use App\Mail\MailboxReader;
+use App\Mail\MessageView;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -27,25 +29,10 @@ final class MailboxController extends AbstractController
     #[Route('/folder/{path}', name: 'app_folder', requirements: ['path' => '.+'], methods: ['GET'])]
     public function folder(string $path, Request $request): Response
     {
-        $folders = $this->reader->folders();
-        $current = null;
-        foreach ($folders as $folder) {
-            if ($folder->path === $path) {
-                $current = $folder;
-            }
-        }
-        if (null === $current) {
-            throw new NotFoundHttpException(sprintf('No folder "%s".', $path));
-        }
-
-        return $this->render('mailbox/folder.html.twig', [
-            'folders' => $folders,
-            'current' => $current,
-            'page' => $this->reader->page($path, $request->query->getInt('page', 1)),
-        ]);
+        return $this->mailbox($path, $request, null, false);
     }
 
-    #[Route('/message/{uid}/{path}', name: 'app_message', requirements: ['uid' => '\d+', 'path' => '.+'], methods: ['GET'])]
+    #[Route('/message/{uid}/{path}', name: 'app_message', requirements: ['uid' => '\\d+', 'path' => '.+'], methods: ['GET'])]
     public function message(int $uid, string $path, Request $request): Response
     {
         $showImages = $request->query->getBoolean('images');
@@ -54,11 +41,30 @@ final class MailboxController extends AbstractController
         } catch (\InvalidArgumentException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
-        $folders = $this->reader->folders();
 
-        return $this->render('mailbox/message.html.twig', [
+        // Opened in the reading pane: only the pane is replaced, the list and
+        // the folders stay as they are.
+        if ('reader' === $request->headers->get('Turbo-Frame')) {
+            return $this->render('mailbox/_reader.html.twig', ['message' => $message, 'show_images' => $showImages]);
+        }
+
+        return $this->mailbox($path, $request, $message, $showImages);
+    }
+
+    private function mailbox(string $path, Request $request, ?MessageView $message, bool $showImages): Response
+    {
+        $folders = $this->reader->folders();
+        $current = array_values(array_filter($folders, static fn (FolderView $f): bool => $f->path === $path))[0] ?? null;
+        if (null === $current) {
+            throw new NotFoundHttpException(sprintf('No folder "%s".', $path));
+        }
+        $query = trim($request->query->getString('q'));
+
+        return $this->render('mailbox/index.html.twig', [
             'folders' => $folders,
-            'current' => array_values(array_filter($folders, static fn ($f) => $f->path === $path))[0] ?? null,
+            'current' => $current,
+            'query' => $query,
+            'page' => $this->reader->page($path, $request->query->getInt('page', 1), $query),
             'message' => $message,
             'show_images' => $showImages,
         ]);

@@ -1,0 +1,59 @@
+<turbo-frame id="reader">
+    {% if message is null %}
+        <div class="reader__placeholder">
+            {{ ux_icon('lucide:mail-open', {class: 'icon', 'aria-hidden': 'true'}) }}
+            <p>Select a message to read it.</p>
+        </div>
+    {% else %}
+        <article class="message">
+            <div class="message__toolbar">
+                <a class="icon-button" href="{{ path('app_folder', {path: message.folderPath}) }}" title="Back to the list" data-turbo-frame="_top">{{ ux_icon('lucide:chevron-left', {class: 'icon'}) }}</a>
+                <span class="spacer"></span>
+            </div>
+
+            <header class="message__head">
+                <h2 class="message__subject">{{ message.subject ?: '(no subject)' }}</h2>
+                {% set sender = message.from|first %}
+                <div class="message__sender">
+                    {% if sender %}
+                        <span class="avatar" data-hue="{{ sender.address|avatar_hue }}" aria-hidden="true">{{ sender.label|initials }}</span>
+                        <div class="who">
+                            <strong>{{ sender.label }}</strong>
+                            <span>{{ sender.address }}</span>
+                        </div>
+                    {% endif %}
+                    {% if message.date %}
+                        <time datetime="{{ message.date|date('c') }}">{{ message.date|format_datetime('medium', 'short') }}</time>
+                    {% endif %}
+                </div>
+                <p class="message__recipients">
+                    To {% for a in message.to %}{{ a.label }}{% if not loop.last %}, {% endif %}{% endfor %}
+                    {%- if message.cc is not empty %} · Cc {% for a in message.cc %}{{ a.label }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
+                </p>
+            </header>
+
+            {% if message.hasBlockedImages %}
+                <p class="message__notice">
+                    {{ ux_icon('lucide:image', {class: 'icon', 'aria-hidden': 'true'}) }}
+                    Remote images are hidden to protect your privacy: they can tell the sender you opened this message.
+                    <a href="{{ path('app_message', {uid: message.uid, path: message.folderPath, images: 1}) }}">Show images</a>
+                </p>
+            {% endif %}
+
+            <div class="message__body">
+                {% if message.html is not null %}
+                    {# Its own document: no scripts, no same origin, no remote
+                       loads (see _mail_document.html.twig). include() returns
+                       markup flagged as safe: escape it explicitly, or the
+                       message's quotes would close the attribute. #}
+                    <iframe title="Message body"
+                            sandbox="allow-popups allow-popups-to-escape-sandbox"
+                            referrerpolicy="no-referrer"
+                            srcdoc="{{ include('mailbox/_mail_document.html.twig', {body: message.html, remote_images: show_images})|escape('html_attr') }}"></iframe>
+                {% else %}
+                    <pre class="message__text">{{ message.text }}</pre>
+                {% endif %}
+            </div>
+        </article>
+    {% endif %}
+</turbo-frame>

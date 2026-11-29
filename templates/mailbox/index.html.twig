@@ -1,0 +1,67 @@
+{% extends 'mailbox/_layout.html.twig' %}
+
+{% block title %}{{ message is not null ? (message.subject ?: '(no subject)') : (current.isInbox ? 'Inbox' : current.name) }} · Mailbox{% endblock %}
+
+{% block content %}
+    <section class="list" aria-label="Messages" data-controller="message-list">
+        <header class="list__header">
+            <div>
+                <h1>{{ query ? 'Search' : (current.isInbox ? 'Inbox' : current.name) }}</h1>
+                <span class="list__meta">
+                    {% if query %}“{{ query }}” in {{ current.isInbox ? 'Inbox' : current.name }} · {% endif %}
+                    {{ page.total }} {{ page.total == 1 ? 'message' : 'messages' }}
+                </span>
+            </div>
+            <div class="list__tools">
+                <a class="icon-button" href="{{ path('app_folder', {path: current.path, q: query ?: null}) }}" title="Refresh">{{ ux_icon('lucide:refresh-cw', {class: 'icon'}) }}</a>
+            </div>
+        </header>
+
+        {% if page.messages is empty %}
+            <p class="list__empty">{{ query ? 'No message matches your search.' : 'No messages here.' }}</p>
+        {% else %}
+            <ul class="list__rows">
+                {% for item in page.messages %}
+                    <li>
+                        <a class="row{{ item.seen ? '' : ' row--unread' }}"
+                           href="{{ path('app_message', {uid: item.uid, path: current.path}) }}"
+                           {% if user_settings().readingPane != 'off' %}data-turbo-frame="reader" data-turbo-action="advance"{% endif %}
+                           data-action="message-list#select"
+                           {% if message is not null and message.uid == item.uid %}aria-current="true"{% endif %}>
+                            <span class="row__avatar avatar" data-hue="{{ item.fromAddress|avatar_hue }}" aria-hidden="true">{{ (item.fromName ?: item.fromAddress)|initials }}</span>
+                            <span class="row__from" title="{{ item.fromAddress }}">{{ item.fromName ?: item.fromAddress }}</span>
+                            <span class="row__subject">{{ item.subject ?: '(no subject)' }}</span>
+                            <span class="row__date">
+                                {% if item.date %}
+                                    <time datetime="{{ item.date|date('c') }}">
+                                        {{- item.date|date('Y-m-d') == 'now'|date('Y-m-d') ? item.date|format_time('short') : item.date|format_date('medium') -}}
+                                    </time>
+                                {% endif %}
+                            </span>
+                            <span class="row__flags">
+                                {% if item.answered %}{{ ux_icon('lucide:reply', {class: 'icon', 'aria-label': 'Answered'}) }}{% endif %}
+                                {% if item.flagged %}{{ ux_icon('lucide:star', {class: 'icon is-flagged', 'aria-label': 'Flagged'}) }}{% endif %}
+                            </span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            {% if page.pageCount > 1 %}
+                <nav class="pager" aria-label="Pages">
+                    <span>{{ page.page }} / {{ page.pageCount }}</span>
+                    {% if page.hasPrevious %}
+                        <a class="icon-button" href="{{ path('app_folder', {path: current.path, page: page.page - 1, q: query ?: null}) }}" rel="prev" title="Newer">{{ ux_icon('lucide:chevron-left', {class: 'icon'}) }}</a>
+                    {% endif %}
+                    {% if page.hasNext %}
+                        <a class="icon-button" href="{{ path('app_folder', {path: current.path, page: page.page + 1, q: query ?: null}) }}" rel="next" title="Older">{{ ux_icon('lucide:chevron-right', {class: 'icon'}) }}</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        {% endif %}
+    </section>
+
+    <section class="reader" aria-label="Reading pane">
+        {{ include('mailbox/_reader.html.twig') }}
+    </section>
+{% endblock %}
