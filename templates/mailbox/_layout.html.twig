@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <header class="topbar">
+        <a class="brand" href="{{ path('app_mailbox') }}">Mailbox</a>
+        <span class="account">{{ app.user.address }}</span>
+        <a href="{{ logout_path() }}">Sign out</a>
+    </header>
+    <div class="shell">
+        <nav class="folders" aria-label="Folders">
+            <ul>
+                {% for folder in folders %}
+                    <li>
+                        <a href="{{ path('app_folder', {path: folder.path}) }}"
+                           {% if current is defined and current.path == folder.path %}aria-current="page"{% endif %}>
+                            <span>{{ folder.isInbox ? 'Inbox' : folder.name }}</span>
+                            {% if folder.unseen > 0 %}<span class="count">{{ folder.unseen }}</span>{% endif %}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+{% endblock %}

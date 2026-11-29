@@ -18,6 +18,8 @@
         "symfony/security-bundle": "7.4.*",
         "symfony/twig-bundle": "7.4.*",
         "symfony/yaml": "7.4.*",
+        "twig/extra-bundle": "*",
+        "twig/intl-extra": "*",
         "webklex/php-imap": "^6.2"
     },
     "require-dev": {

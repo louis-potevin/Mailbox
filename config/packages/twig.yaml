@@ -1,4 +1,6 @@
 twig:
+    date:
+        timezone: '%env(MAILBOX_TIMEZONE)%'
     file_name_pattern: '*.twig'
 
 when@test:
