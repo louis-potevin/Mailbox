@@ -4,10 +4,12 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Mailbox{% endblock %}</title>
+        {% set settings = user_settings() %}
+        <link rel="stylesheet" href="{{ path('app_theme_css', {v: settings.updatedAt|date('U')}) }}">
         {% block stylesheets %}{% endblock %}
         {% block javascripts %}{{ importmap('app') }}{% endblock %}
     </head>
-    <body>
+    <body data-density="{{ settings.density }}" data-reading-pane="{{ settings.readingPane }}">
         {% block body %}{% endblock %}
     </body>
 </html>
