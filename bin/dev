@@ -1,0 +1,49 @@
+#!/bin/sh
+# Development environment for Mailbox, entirely in rootless podman: nothing is
+# installed on the host. Everything lives in the "mailbox-dev" pod and in
+# podman volumes; `bin/dev destroy` removes all of it.
+#
+#   bin/dev up                 build images and start the pod
+#   bin/dev down               stop the pod (data is kept)
+#   bin/dev destroy            remove the pod and its volumes
+#   bin/dev user add <addr>    create a mail account (password on stdin)
+#   bin/dev user list|del ...  see mailbox-user
+#   bin/dev logs               follow the mail server logs
+#
+# Ports are bound to 127.0.0.1 only, shifted above 1024 (rootless podman):
+#   SMTP 2525 -> 25, submission 2587 -> 587, IMAPS 2993 -> 993
+set -eu
+
+POD=mailbox-dev
+MAIL_DOMAIN=${MAIL_DOMAIN:-mail.test}
+root=$(cd "$(dirname "$0")/.." && pwd)
+
+pod_up() {
+  podman pod exists "$POD" || podman pod create --name "$POD" \
+    -p 127.0.0.1:2525:25 -p 127.0.0.1:2587:587 -p 127.0.0.1:2993:993 >/dev/null
+}
+
+case "${1:-}" in
+  up)
+    podman build -q -t localhost/mailbox-mail:dev "$root/docker/mail" >/dev/null
+    pod_up
+    if ! podman container exists mailbox-mail; then
+      podman run -d --pod "$POD" --name mailbox-mail \
+        -e MAIL_DOMAIN="$MAIL_DOMAIN" \
+        -v mailbox-state:/var/lib/mailbox \
+        -v mailbox-mail:/var/mail/vhosts \
+        localhost/mailbox-mail:dev >/dev/null
+    fi
+    podman pod start "$POD" >/dev/null
+    echo "mail server for @$MAIL_DOMAIN: SMTP 127.0.0.1:2525, submission :2587, IMAPS :2993"
+    ;;
+  down) podman pod stop "$POD" >/dev/null && echo stopped ;;
+  destroy)
+    podman pod rm -f "$POD" >/dev/null 2>&1 || true
+    podman volume rm -f mailbox-state mailbox-mail >/dev/null 2>&1 || true
+    echo "pod and volumes removed"
+    ;;
+  user) shift; podman exec -i mailbox-mail mailbox-user "$@" ;;
+  logs) podman logs -f mailbox-mail ;;
+  *) sed -n '2,15p' "$0"; exit 2 ;;
+esac
