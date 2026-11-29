@@ -4,10 +4,18 @@ declare(strict_types=1);
 
 namespace App\Mail;
 
-use Webklex\PHPIMAP\Message;
+use App\Imap\BodyPart;
+use App\Imap\Exception\CommandFailed;
+use App\Imap\ImapClient;
+use App\Imap\SearchCriteria;
+use ZBateson\MailMimeParser\Header\AddressHeader;
+use ZBateson\MailMimeParser\Header\DateHeader;
+use ZBateson\MailMimeParser\IMessage;
+use ZBateson\MailMimeParser\Message;
+use ZBateson\MailMimeParser\Message\IMessagePart;
 
 /**
- * Reads folders and message lists of the signed-in mailbox.
+ * Reads folders, message lists and messages of the signed-in mailbox.
  */
 final class MailboxReader
 {
@@ -15,6 +23,14 @@ final class MailboxReader
 
     /** Sidebar order of the special folders (RFC 6154), after the inbox. */
     private const SPECIAL_ORDER = ['\\Drafts', '\\Sent', '\\Archive', '\\Junk', '\\Trash'];
+
+    /** Inline images embedded as data: URIs up to this size. */
+    private const MAX_INLINE_IMAGE = 2 * 1024 * 1024;
+
+    private const LIST_HEADERS = 'BODY.PEEK[HEADER.FIELDS (DATE FROM TO CC SUBJECT)]';
+
+    /** @var list<FolderView>|null */
+    private ?array $folders = null;
 
     public function __construct(
         private readonly MailboxSession $mailbox,
@@ -24,144 +40,462 @@ final class MailboxReader
 
     /**
      * @return list<FolderView> inbox first, then special folders, then the
-     *                          others by name
+     *                          others as a tree, by name
      */
     public function folders(): array
     {
-        $client = $this->mailbox->client();
+        if (null !== $this->folders) {
+            return $this->folders;
+        }
         $folders = [];
-        foreach ($client->getConnection()->folders('', '*')->validatedData() as $path => $info) {
-            $flags = $info['flags'] ?? [];
-            if (\in_array('\\Noselect', $flags, true) || \in_array('\\NonExistent', $flags, true)) {
+        foreach ($this->mailbox->client()->listMailboxes() as $mailbox) {
+            if ($mailbox->hasFlag('\\Noselect') || $mailbox->hasFlag('\\NonExistent')) {
                 continue;
             }
-            $status = $client->getFolderByPath((string) $path)->status();
+            $depth = '' === $mailbox->delimiter ? 0 : substr_count($mailbox->path, $mailbox->delimiter);
             $folders[] = new FolderView(
-                path: (string) $path,
-                name: self::folderName((string) $path, $info['delimiter'] ?? '/'),
-                specialUse: self::specialUse($flags),
-                total: (int) ($status['messages'] ?? 0),
-                unseen: (int) ($status['unseen'] ?? 0),
+                path: $mailbox->path,
+                name: self::folderName($mailbox->path, $mailbox->delimiter),
+                specialUse: self::specialUse($mailbox->flags),
+                total: $mailbox->messages,
+                unseen: $mailbox->unseen,
+                depth: $depth,
+                delimiter: $mailbox->delimiter ?: '/',
             );
         }
 
-        usort($folders, static fn (FolderView $a, FolderView $b): int => [self::rank($a), $a->name] <=> [self::rank($b), $b->name]);
+        // Special folders first; the others sorted by full path, so that a
+        // child follows its parent.
+        usort($folders, static fn (FolderView $a, FolderView $b): int => [self::rank($a), mb_strtolower($a->fullName())] <=> [self::rank($b), mb_strtolower($b->fullName())]);
 
-        return $folders;
+        return $this->folders = $folders;
     }
 
-    /**
-     * @param string|null $search words searched in headers and body (IMAP
-     *                            SEARCH TEXT), or null for the whole folder
-     */
-    public function page(string $folderPath, int $page, ?string $search = null): MessagePage
+    public function folder(string $path): ?FolderView
     {
-        $folder = $this->mailbox->client()->getFolderByPath($folderPath);
-        if (null === $folder) {
-            throw new \InvalidArgumentException(sprintf('Unknown folder "%s".', $folderPath));
+        foreach ($this->folders() as $folder) {
+            if ($folder->path === $path) {
+                return $folder;
+            }
         }
-        $search = null === $search ? '' : trim($search);
-        $query = static fn () => '' === $search ? $folder->messages()->all() : $folder->messages()->text($search);
-        $total = '' === $search ? (int) ($folder->status()['messages'] ?? 0) : $query()->count();
-        $page = max(1, min($page, max(1, (int) ceil($total / self::PER_PAGE))));
 
-        $messages = 0 === $total ? [] : $query()
-            ->leaveUnread()
-            ->setFetchBody(false)
-            ->setFetchOrder('desc')
-            ->limit(self::PER_PAGE, $page)
-            ->get()
-            ->map(self::summarize(...))
-            ->all();
+        return null;
+    }
 
-        // The page holds the right messages, but not necessarily in order.
-        usort($messages, static fn (MessageSummary $a, MessageSummary $b): int => $b->uid <=> $a->uid);
+    public function special(string $specialUse): ?FolderView
+    {
+        foreach ($this->folders() as $folder) {
+            if ($folder->specialUse === $specialUse || ('INBOX' === $specialUse && $folder->isInbox())) {
+                return $folder;
+            }
+        }
 
-        return new MessagePage(array_values($messages), $page, self::PER_PAGE, $total);
+        return null;
     }
 
     /**
-     * Opens a message and marks it as read.
+     * A page of messages, newest first.
+     *
+     * @throws \InvalidArgumentException when the folder does not exist
+     */
+    public function page(string $folderPath, int $page, ?SearchCriteria $criteria = null): MessagePage
+    {
+        $client = $this->select($folderPath);
+        $uids = $client->searchUids($criteria ?? SearchCriteria::all());
+        $total = \count($uids);
+        $page = max(1, min($page, max(1, (int) ceil($total / self::PER_PAGE))));
+        $pageUids = \array_slice($uids, ($page - 1) * self::PER_PAGE, self::PER_PAGE);
+
+        return new MessagePage($this->summaries($client, $pageUids, $folderPath), $page, self::PER_PAGE, $total);
+    }
+
+    /**
+     * Searches every folder except Junk and Trash: starred messages, a
+     * label, or a search "everywhere". Newest first, at most $limit.
+     */
+    public function searchEverywhere(SearchCriteria $criteria, int $limit = 100): MessagePage
+    {
+        $client = $this->mailbox->client();
+        $found = [];
+        $total = 0;
+        foreach ($this->folders() as $folder) {
+            if ($folder->is('\\Junk') || $folder->is('\\Trash') || 0 === $folder->total) {
+                continue;
+            }
+            $client->select($folder->path);
+            $uids = $client->searchUids($criteria);
+            $total += \count($uids);
+            array_push($found, ...$this->summaries($client, \array_slice($uids, 0, $limit), $folder->path));
+        }
+        usort($found, static fn (MessageSummary $a, MessageSummary $b) => $b->date <=> $a->date);
+
+        return new MessagePage(\array_slice($found, 0, $limit), 1, $limit, min($total, $limit));
+    }
+
+    /**
+     * Summaries of the given messages, in the given order.
+     *
+     * @param list<int> $uids
+     *
+     * @return list<MessageSummary>
+     */
+    public function summaries(ImapClient $client, array $uids, string $folderPath): array
+    {
+        $withPreview = $client->has('PREVIEW');
+        $items = ['FLAGS', 'INTERNALDATE', 'RFC822.SIZE', 'BODYSTRUCTURE', self::LIST_HEADERS];
+        if ($withPreview) {
+            $items[] = 'PREVIEW';
+        }
+        $rows = $client->fetch($uids, $items);
+
+        $previews = $withPreview ? [] : $this->previews($client, $rows);
+        $summaries = [];
+        foreach ($uids as $uid) {
+            if (!isset($rows[$uid])) {
+                continue;
+            }
+            $row = $rows[$uid];
+            $headers = Message::from((string) ($row['BODY[HEADER.FIELDS (DATE FROM TO CC SUBJECT)]'] ?? ''), false);
+            $flags = array_map(strval(...), (array) ($row['FLAGS'] ?? []));
+            $structure = \is_array($row['BODYSTRUCTURE'] ?? null) ? BodyPart::parse($row['BODYSTRUCTURE']) : null;
+            $from = self::addresses($headers, 'From')[0] ?? new Address('');
+
+            $summaries[] = new MessageSummary(
+                uid: $uid,
+                subject: trim((string) $headers->getHeaderValue('Subject')),
+                from: $from,
+                to: self::addresses($headers, 'To'),
+                date: self::date($headers) ?? self::internalDate((string) ($row['INTERNALDATE'] ?? '')),
+                preview: self::cleanPreview($withPreview ? (string) ($row['PREVIEW'] ?? '') : ($previews[$uid] ?? '')),
+                seen: self::hasFlag($flags, '\\Seen'),
+                flagged: self::hasFlag($flags, '\\Flagged'),
+                answered: self::hasFlag($flags, '\\Answered'),
+                draft: self::hasFlag($flags, '\\Draft'),
+                hasAttachments: null !== $structure && [] !== $structure->attachments(),
+                size: (int) ($row['RFC822.SIZE'] ?? 0),
+                keywords: self::keywords($flags),
+                folder: $folderPath,
+            );
+        }
+
+        return $summaries;
+    }
+
+    /**
+     * Opens a message, and marks it as read unless asked not to.
      *
      * @throws \InvalidArgumentException when the folder or message does not exist
      */
-    public function message(string $folderPath, int $uid, bool $allowRemoteImages): MessageView
+    public function message(string $folderPath, int $uid, bool $allowRemoteImages, bool $markRead = true): MessageView
     {
-        $folder = $this->mailbox->client()->getFolderByPath($folderPath);
-        if (null === $folder) {
-            throw new \InvalidArgumentException(sprintf('Unknown folder "%s".', $folderPath));
+        [$client, $raw, $flags] = $this->raw($folderPath, $uid);
+        if ($markRead && !self::hasFlag($flags, '\\Seen')) {
+            $client->store([$uid], ['\\Seen'], true);
+            $flags[] = '\\Seen';
         }
-        try {
-            $message = $folder->query()->leaveUnread()->getMessageByUid($uid);
-        } catch (\Webklex\PHPIMAP\Exceptions\MessageNotFoundException|\Webklex\PHPIMAP\Exceptions\MessageHeaderFetchingException|\Webklex\PHPIMAP\Exceptions\ResponseException) {
-            // An unknown UID comes back as "no headers found".
-            throw new \InvalidArgumentException(sprintf('No message %d in "%s".', $uid, $folderPath));
-        }
-        $message->setFlag('Seen');
+        $message = Message::from($raw, false);
 
-        $html = $message->hasHTMLBody() ? $message->getHTMLBody() : null;
-        $flags = array_map('strtolower', array_keys($message->getFlags()->toArray()));
-        $date = $message->getDate()->first();
+        [$attachments, $inline] = self::splitAttachments($message);
+        $html = $message->getHtmlContent();
+        if (null !== $html) {
+            $html = self::embedInlineImages($html, $inline);
+        }
 
         return new MessageView(
             uid: $uid,
             folderPath: $folderPath,
-            subject: self::decodeHeader((string) $message->getSubject()),
-            from: self::addresses($message->getFrom()),
-            to: self::addresses($message->getTo()),
-            cc: self::addresses($message->getCc()),
-            date: $date instanceof \DateTimeInterface ? \DateTimeImmutable::createFromInterface($date) : null,
+            subject: trim((string) $message->getHeaderValue('Subject')),
+            from: self::addresses($message, 'From'),
+            to: self::addresses($message, 'To'),
+            cc: self::addresses($message, 'Cc'),
+            replyTo: self::addresses($message, 'Reply-To'),
+            date: self::date($message),
             html: null === $html ? null : $this->sanitizer->sanitize($html, $allowRemoteImages),
-            text: $message->hasTextBody() ? $message->getTextBody() : '',
+            text: (string) $message->getTextContent(),
             hasBlockedImages: null !== $html && !$allowRemoteImages && $this->sanitizer->hasRemoteImages($html),
-            flagged: \in_array('flagged', $flags, true),
+            flagged: self::hasFlag($flags, '\\Flagged'),
+            seen: self::hasFlag($flags, '\\Seen'),
+            attachments: $attachments,
+            keywords: self::keywords($flags),
+            messageId: self::messageId((string) $message->getHeader('Message-ID')?->getRawValue()),
+            // getHeaderValue() would only return the first identifier.
+            references: self::messageIds((string) $message->getHeader('References')?->getRawValue()),
+            draft: self::hasFlag($flags, '\\Draft'),
         );
+    }
+
+    /**
+     * An attachment's content, decoded.
+     *
+     * @return array{filename: string, mimeType: string, content: string}
+     *
+     * @throws \InvalidArgumentException when it does not exist
+     */
+    public function attachment(string $folderPath, int $uid, int $index): array
+    {
+        [, $raw] = $this->raw($folderPath, $uid);
+        [$attachments] = self::splitAttachments(Message::from($raw, false), withParts: true);
+        $part = $attachments[$index] ?? null;
+        if (!$part instanceof IMessagePart) {
+            throw new \InvalidArgumentException('No such attachment.');
+        }
+
+        return [
+            'filename' => self::filename($part, $index),
+            'mimeType' => strtolower($part->getContentType('application/octet-stream') ?? 'application/octet-stream'),
+            'content' => (string) $part->getContent(),
+        ];
+    }
+
+    /**
+     * The original message, for "show original" and forwarding as attachment.
+     */
+    public function source(string $folderPath, int $uid): string
+    {
+        return $this->raw($folderPath, $uid)[1];
+    }
+
+    /**
+     * Messages of the same conversation in a folder (by References and
+     * subject), oldest first. Used to show a thread in the reading pane.
+     *
+     * @return list<MessageSummary>
+     */
+    public function conversation(string $folderPath, MessageView $message): array
+    {
+        $ids = array_values(array_unique(array_filter([...$message->references, $message->messageId])));
+        if ([] === $ids) {
+            return [];
+        }
+        // The folder of the message, plus Sent for the user's own replies.
+        $folders = array_unique(array_filter([$folderPath, $this->special('\\Sent')?->path]));
+        $client = $this->mailbox->client();
+        $found = [];
+        foreach ($folders as $path) {
+            $client->select($path);
+            $uids = [];
+            foreach (\array_slice($ids, -10) as $id) {
+                array_push($uids, ...$client->searchUids(SearchCriteria::all()->header('Message-ID', '<'.$id.'>')));
+                array_push($uids, ...$client->searchUids(SearchCriteria::all()->header('References', '<'.$id.'>')));
+            }
+            array_push($found, ...$this->summaries($client, array_values(array_unique($uids)), $path));
+        }
+        $client->select($folderPath);
+        if (\count($found) < 2) {
+            return [];
+        }
+        usort($found, static fn (MessageSummary $a, MessageSummary $b) => $a->date <=> $b->date);
+
+        return $found;
+    }
+
+    /**
+     * @return array{0: ImapClient, 1: string, 2: list<string>}
+     */
+    private function raw(string $folderPath, int $uid): array
+    {
+        $client = $this->select($folderPath);
+        $row = $client->fetch([$uid], ['FLAGS', 'BODY.PEEK[]'])[$uid] ?? null;
+        if (null === $row || !isset($row['BODY[]'])) {
+            throw new \InvalidArgumentException(sprintf('No message %d in "%s".', $uid, $folderPath));
+        }
+
+        return [$client, (string) $row['BODY[]'], array_map(strval(...), (array) ($row['FLAGS'] ?? []))];
+    }
+
+    private function select(string $folderPath): ImapClient
+    {
+        $client = $this->mailbox->client();
+        try {
+            $client->select($folderPath);
+        } catch (CommandFailed $e) {
+            throw new \InvalidArgumentException(sprintf('Unknown folder "%s".', $folderPath), 0, $e);
+        }
+
+        return $client;
+    }
+
+    /**
+     * Preview text without the PREVIEW extension: the start of the first
+     * text part, fetched partially.
+     *
+     * @param array<int, array<string, mixed>> $rows
+     *
+     * @return array<int, string>
+     */
+    private function previews(ImapClient $client, array $rows): array
+    {
+        $bySection = [];
+        $parts = [];
+        foreach ($rows as $uid => $row) {
+            if (!\is_array($row['BODYSTRUCTURE'] ?? null)) {
+                continue;
+            }
+            $structure = BodyPart::parse($row['BODYSTRUCTURE']);
+            $part = $structure->findText('plain') ?? $structure->findText('html');
+            if (null !== $part) {
+                $bySection[$part->section][] = $uid;
+                $parts[$uid] = $part;
+            }
+        }
+        $previews = [];
+        foreach ($bySection as $section => $uids) {
+            $key = sprintf('BODY[%s]<0>', $section);
+            foreach ($client->fetch($uids, [sprintf('BODY.PEEK[%s]<0.2048>', $section)]) as $uid => $row) {
+                $part = $parts[$uid];
+                $bytes = (string) ($row[$key] ?? '');
+                // A partial fetch may cut base64 mid-group: keep whole groups.
+                $base64 = preg_replace('/\s+/', '', $bytes) ?? '';
+                $text = match ($part->encoding) {
+                    'base64' => (string) base64_decode(substr($base64, 0, 4 * intdiv(\strlen($base64), 4))),
+                    'quoted-printable' => quoted_printable_decode($bytes),
+                    default => $bytes,
+                };
+                if (null !== $part->charset && 0 !== strcasecmp($part->charset, 'utf-8')) {
+                    $text = @mb_convert_encoding($text, 'UTF-8', $part->charset) ?: $text;
+                }
+                $previews[$uid] = 'html' === $part->subtype ? html_entity_decode(strip_tags(preg_replace('#<(style|script)\b.*?</\1>#is', '', $text) ?? ''), \ENT_QUOTES | \ENT_HTML5, 'UTF-8') : $text;
+            }
+        }
+
+        return $previews;
+    }
+
+    /**
+     * @return array{0: list<Attachment|IMessagePart>, 1: array<string, IMessagePart>} attachments, inline parts by Content-ID
+     */
+    private static function splitAttachments(IMessage $message, bool $withParts = false): array
+    {
+        $html = (string) $message->getHtmlContent();
+        $attachments = [];
+        $inline = [];
+        foreach ($message->getAllAttachmentParts() as $part) {
+            $cid = trim((string) $part->getContentId(), '<>');
+            if ('' !== $cid && str_contains($html, 'cid:'.$cid)) {
+                $inline[$cid] = $part;
+                continue;
+            }
+            $index = \count($attachments);
+            $attachments[] = $withParts ? $part : new Attachment(
+                index: $index,
+                filename: self::filename($part, $index),
+                mimeType: strtolower($part->getContentType('application/octet-stream') ?? 'application/octet-stream'),
+                size: \strlen((string) $part->getContent()),
+            );
+        }
+
+        return [$attachments, $inline];
+    }
+
+    /**
+     * Images referenced by "cid:" become data: URIs, which the reading
+     * pane's Content Security Policy allows.
+     *
+     * @param array<string, IMessagePart> $inline
+     */
+    private static function embedInlineImages(string $html, array $inline): string
+    {
+        foreach ($inline as $cid => $part) {
+            $type = strtolower((string) $part->getContentType());
+            $content = (string) $part->getContent();
+            if (!\in_array($type, ['image/png', 'image/jpeg', 'image/gif', 'image/webp'], true) || \strlen($content) > self::MAX_INLINE_IMAGE) {
+                continue;
+            }
+            $html = str_replace('cid:'.$cid, 'data:'.$type.';base64,'.base64_encode($content), $html);
+        }
+
+        return $html;
+    }
+
+    private static function filename(IMessagePart $part, int $index): string
+    {
+        $name = trim((string) $part->getFilename());
+        // No paths, no control characters: the name ends up in a header.
+        $name = preg_replace('/[\x00-\x1f\x7f\/\\\\]+/u', '_', basename(str_replace('\\', '/', $name))) ?? '';
+
+        return '' === $name ? sprintf('attachment-%d', $index + 1) : mb_substr($name, 0, 200);
     }
 
     /**
      * @return list<Address>
      */
-    private static function addresses(\Webklex\PHPIMAP\Attribute $attribute): array
+    private static function addresses(IMessage $message, string $header): array
     {
-        $addresses = [];
-        foreach ($attribute->toArray() as $address) {
-            if (!empty($address->mail)) {
-                $addresses[] = new Address((string) $address->mail, self::decodeHeader((string) ($address->personal ?? '')));
+        $field = $message->getHeader($header);
+        if (!$field instanceof AddressHeader) {
+            return [];
+        }
+        $out = [];
+        foreach ($field->getAddresses() as $address) {
+            $email = trim((string) $address->getEmail());
+            if ('' !== $email) {
+                $out[] = new Address($email, trim((string) $address->getName(), " \t\"'"));
             }
         }
 
-        return $addresses;
+        return $out;
     }
 
-    private static function summarize(Message $message): MessageSummary
+    private static function date(IMessage $message): ?\DateTimeImmutable
     {
-        $from = $message->getFrom()->first();
-        $flags = array_map('strtolower', array_keys($message->getFlags()->toArray()));
-        $date = $message->getDate()->first();
+        $header = $message->getHeader('Date');
+        $date = $header instanceof DateHeader ? $header->getDateTime() : null;
 
-        return new MessageSummary(
-            uid: (int) $message->getUid(),
-            subject: self::decodeHeader((string) $message->getSubject()),
-            fromName: self::decodeHeader((string) ($from->personal ?? '')),
-            fromAddress: (string) ($from->mail ?? ''),
-            date: $date instanceof \DateTimeInterface ? \DateTimeImmutable::createFromInterface($date) : null,
-            seen: \in_array('seen', $flags, true),
-            flagged: \in_array('flagged', $flags, true),
-            answered: \in_array('answered', $flags, true),
-        );
+        return $date instanceof \DateTimeInterface ? \DateTimeImmutable::createFromInterface($date) : null;
+    }
+
+    private static function internalDate(string $value): ?\DateTimeImmutable
+    {
+        $date = \DateTimeImmutable::createFromFormat('d-M-Y H:i:s O', trim($value));
+
+        return false === $date ? null : $date;
+    }
+
+    private static function cleanPreview(string $text): string
+    {
+        // Quoted replies and signatures add nothing to a preview.
+        $text = preg_replace('/^>.*$/m', '', $text) ?? $text;
+
+        return mb_substr(trim(preg_replace('/\s+/u', ' ', $text) ?? ''), 0, 200);
     }
 
     /**
-     * Decodes MIME encoded words ("=?utf-8?b?...?="), which the IMAP library
-     * leaves as they are when the body is not fetched.
+     * @param list<string> $flags
      */
-    public static function decodeHeader(string $value): string
+    private static function hasFlag(array $flags, string $flag): bool
     {
-        if (!str_contains($value, '=?')) {
-            return $value;
+        foreach ($flags as $own) {
+            if (0 === strcasecmp($own, $flag)) {
+                return true;
+            }
         }
 
-        return mb_decode_mimeheader($value);
+        return false;
+    }
+
+    /**
+     * @param list<string> $flags
+     *
+     * @return list<string>
+     */
+    private static function keywords(array $flags): array
+    {
+        return array_values(array_filter($flags, static fn (string $f) => !str_starts_with($f, '\\')));
+    }
+
+    private static function messageId(string $value): ?string
+    {
+        return self::messageIds($value)[0] ?? null;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function messageIds(string $value): array
+    {
+        preg_match_all('/<([^<>\s]{1,250})>/', $value, $m);
+
+        return $m[1];
     }
 
     /**
@@ -180,7 +514,7 @@ final class MailboxReader
     private static function specialUse(array $flags): ?string
     {
         foreach (self::SPECIAL_ORDER as $use) {
-            if (\in_array($use, $flags, true)) {
+            if (self::hasFlag($flags, $use)) {
                 return $use;
             }
         }

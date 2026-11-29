@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Mail;
 
+use App\Imap\ImapClient;
 use App\Mail\Exception\MailSessionExpired;
 use App\Security\CredentialVault;
 use App\Security\MailUser;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
-use Webklex\PHPIMAP\Client;
 
 /**
  * The IMAP connection of the signed-in user, opened once per request with
@@ -17,7 +17,7 @@ use Webklex\PHPIMAP\Client;
  */
 final class MailboxSession
 {
-    private ?Client $client = null;
+    private ?ImapClient $client = null;
 
     public function __construct(
         private readonly RequestStack $requests,
@@ -27,25 +27,42 @@ final class MailboxSession
     ) {
     }
 
-    public function client(): Client
+    public function client(): ImapClient
     {
         if (null !== $this->client) {
             return $this->client;
         }
 
+        return $this->client = $this->imap->connect($this->address(), $this->password());
+    }
+
+    public function address(): string
+    {
         $user = $this->security->getUser();
+        if (!$user instanceof MailUser) {
+            throw new MailSessionExpired();
+        }
+
+        return $user->getAddress();
+    }
+
+    /**
+     * The password, for SMTP submission. Never stored anywhere else.
+     */
+    public function password(): string
+    {
         $request = $this->requests->getCurrentRequest();
         $password = null !== $request ? $this->vault->password($request) : null;
-        if (!$user instanceof MailUser || null === $password) {
+        if (null === $password) {
             // Session or key cookie lost: the user has to sign in again.
             throw new MailSessionExpired();
         }
 
-        return $this->client = $this->imap->connect($user->getAddress(), $password);
+        return $password;
     }
 
     public function __destruct()
     {
-        $this->client?->disconnect();
+        $this->client?->logout();
     }
 }

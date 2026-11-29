@@ -1,0 +1,708 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Imap;
+
+use App\Imap\Exception\CommandFailed;
+use App\Imap\Exception\ConnectionFailed;
+use App\Imap\Exception\ProtocolError;
+
+/**
+ * A small, strict IMAP4rev1 client (RFC 3501 and the extensions the
+ * application uses: UIDPLUS, MOVE, SORT, LIST-STATUS, SPECIAL-USE, LITERAL+,
+ * PREVIEW).
+ *
+ * Every value sent to the server goes through quote(): it becomes a quoted
+ * string or a literal, never raw command text, so a search term or a folder
+ * name cannot inject IMAP commands. Responses are read by a real tokenizer
+ * (atoms, strings, literals, lists, BODY[...] sections).
+ */
+final class ImapClient
+{
+    /** Largest literal accepted from the server (a whole message). */
+    private const MAX_LITERAL = 64 * 1024 * 1024;
+
+    /** @var resource */
+    private $stream;
+    private string $buffer = '';
+    private int $tagCounter = 0;
+    /** @var array<string, true> */
+    private array $capabilities = [];
+    private ?string $selected = null;
+    private ?Mailbox $selectedInfo = null;
+
+    /**
+     * @param resource $stream
+     */
+    private function __construct($stream)
+    {
+        $this->stream = $stream;
+    }
+
+    /**
+     * @param 'ssl'|'starttls' $encryption
+     *
+     * @throws ConnectionFailed
+     */
+    public static function connect(string $host, int $port, string $encryption, bool $verifyTls, int $timeout = 15): self
+    {
+        $context = stream_context_create(['ssl' => [
+            'verify_peer' => $verifyTls,
+            'verify_peer_name' => $verifyTls,
+            'allow_self_signed' => !$verifyTls,
+            'peer_name' => $host,
+            'SNI_enabled' => true,
+        ]]);
+        $scheme = 'ssl' === $encryption ? 'tls' : 'tcp';
+        $stream = @stream_socket_client(sprintf('%s://%s:%d', $scheme, $host, $port), $errno, $error, $timeout, \STREAM_CLIENT_CONNECT, $context);
+        if (false === $stream) {
+            throw new ConnectionFailed(sprintf('Cannot reach %s:%d (%s).', $host, $port, $error ?: 'unknown error'));
+        }
+        stream_set_timeout($stream, $timeout);
+
+        $client = new self($stream);
+        $greeting = $client->readResponse();
+        if ('BYE' === $greeting->status) {
+            throw new ConnectionFailed('The server refused the connection: '.$greeting->text);
+        }
+        $client->parseCapabilityCode($greeting->code);
+
+        if ('starttls' === $encryption) {
+            $client->command('STARTTLS');
+            if (!stream_socket_enable_crypto($stream, true, \STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | \STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT)) {
+                throw new ConnectionFailed('TLS negotiation failed.');
+            }
+            $client->capabilities = [];
+        }
+
+        return $client;
+    }
+
+    /**
+     * @throws CommandFailed with code AUTHENTICATIONFAILED on a wrong password
+     */
+    public function login(string $user, #[\SensitiveParameter] string $password): void
+    {
+        $response = $this->command('LOGIN ? ?', [$user, $password]);
+        $this->parseCapabilityCode($response->code);
+    }
+
+    public function logout(): void
+    {
+        try {
+            $this->command('LOGOUT');
+        } catch (\Throwable) {
+            // Closing anyway.
+        }
+        if (\is_resource($this->stream)) {
+            fclose($this->stream);
+        }
+    }
+
+    public function has(string $capability): bool
+    {
+        if ([] === $this->capabilities) {
+            $this->parseCapabilities($this->command('CAPABILITY')->first('CAPABILITY') ?? []);
+        }
+
+        return isset($this->capabilities[strtoupper($capability)]);
+    }
+
+    /**
+     * Every folder, with its special use (RFC 6154) and counters, in one
+     * round trip when the server supports LIST-STATUS.
+     *
+     * @return list<Mailbox>
+     */
+    public function listMailboxes(): array
+    {
+        $withStatus = $this->has('LIST-STATUS');
+        $response = $this->command($withStatus
+            ? 'LIST "" "*" RETURN (SPECIAL-USE STATUS (MESSAGES UNSEEN UIDVALIDITY))'
+            : 'LIST "" "*"');
+
+        $status = [];
+        foreach ($response->all('STATUS') as $data) {
+            $status[self::string($data[0])] = self::pairs($data[1] ?? []);
+        }
+        $mailboxes = [];
+        foreach ($response->all('LIST') as $data) {
+            [$flags, $delimiter, $path] = [$data[0] ?? [], $data[1] ?? null, self::string($data[2] ?? '')];
+            $counters = $status[$path] ?? null;
+            if (null === $counters && !$withStatus && !\in_array('\\Noselect', (array) $flags, true)) {
+                $counters = self::pairs($this->command('STATUS ? (MESSAGES UNSEEN UIDVALIDITY)', [$path])->first('STATUS')[1] ?? []);
+            }
+            $mailboxes[] = new Mailbox(
+                path: $path,
+                delimiter: null === $delimiter ? '' : self::string($delimiter),
+                flags: array_map(self::string(...), (array) $flags),
+                messages: (int) ($counters['MESSAGES'] ?? 0),
+                unseen: (int) ($counters['UNSEEN'] ?? 0),
+                uidValidity: (int) ($counters['UIDVALIDITY'] ?? 0),
+            );
+        }
+
+        return $mailboxes;
+    }
+
+    /**
+     * Selects a folder for the following commands (kept if already selected).
+     */
+    public function select(string $path, bool $readOnly = false): Mailbox
+    {
+        if ($this->selected === $path && null !== $this->selectedInfo) {
+            return $this->selectedInfo;
+        }
+        $response = $this->command(($readOnly ? 'EXAMINE' : 'SELECT').' ?', [$path]);
+        $info = new Mailbox($path, '', [], 0, 0, 0);
+        foreach ($response->untagged as $line) {
+            if ('EXISTS' === $line->type) {
+                $info = $info->with(messages: (int) $line->number);
+            }
+            if ('OK' === $line->type && \is_array($line->code) && 'UIDVALIDITY' === strtoupper((string) ($line->code[0] ?? ''))) {
+                $info = $info->with(uidValidity: (int) $line->code[1]);
+            }
+            if ('OK' === $line->type && \is_array($line->code) && 'UIDNEXT' === strtoupper((string) ($line->code[0] ?? ''))) {
+                $info = $info->with(uidNext: (int) $line->code[1]);
+            }
+        }
+        $this->selected = $path;
+
+        return $this->selectedInfo = $info;
+    }
+
+    /**
+     * UIDs matching a search, newest first: sorted by date on the server
+     * when it supports SORT, by UID otherwise.
+     *
+     * @param SearchCriteria $criteria built from user input, safely quoted
+     *
+     * @return list<int>
+     */
+    public function searchUids(SearchCriteria $criteria): array
+    {
+        [$text, $values] = $criteria->compile();
+        if ($this->has('SORT')) {
+            $response = $this->command('UID SORT (REVERSE DATE) UTF-8 '.$text, $values);
+            $uids = $response->first('SORT') ?? [];
+        } else {
+            $response = $this->command('UID SEARCH CHARSET UTF-8 '.$text, $values);
+            $uids = $response->first('SEARCH') ?? [];
+            rsort($uids, \SORT_NUMERIC);
+        }
+
+        return array_values(array_map('intval', $uids));
+    }
+
+    /**
+     * @param list<int>    $uids
+     * @param list<string> $items FETCH items, e.g. ['FLAGS', 'BODYSTRUCTURE']
+     *
+     * @return array<int, array<string, mixed>> by UID, item name (upper case,
+     *                                          without .PEEK) => value
+     */
+    public function fetch(array $uids, array $items): array
+    {
+        if ([] === $uids) {
+            return [];
+        }
+        $response = $this->command(sprintf('UID FETCH %s (UID %s)', self::sequenceSet($uids), implode(' ', $items)));
+        $result = [];
+        foreach ($response->all('FETCH') as $data) {
+            $pairs = self::pairs($data[0] ?? []);
+            if (isset($pairs['UID'])) {
+                $result[(int) $pairs['UID']] = $pairs;
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param list<int>    $uids
+     * @param list<string> $flags system flags (\Seen…) or keywords
+     */
+    public function store(array $uids, array $flags, bool $add): void
+    {
+        if ([] === $uids || [] === $flags) {
+            return;
+        }
+        foreach ($flags as $flag) {
+            self::assertFlag($flag);
+        }
+        $this->command(sprintf('UID STORE %s %sFLAGS.SILENT (%s)', self::sequenceSet($uids), $add ? '+' : '-', implode(' ', $flags)));
+    }
+
+    /**
+     * @param list<int> $uids
+     */
+    public function move(array $uids, string $destination): void
+    {
+        if ([] === $uids) {
+            return;
+        }
+        if ($this->has('MOVE')) {
+            $this->command(sprintf('UID MOVE %s ?', self::sequenceSet($uids)), [$destination]);
+
+            return;
+        }
+        $this->command(sprintf('UID COPY %s ?', self::sequenceSet($uids)), [$destination]);
+        $this->expunge($uids);
+    }
+
+    /**
+     * Deletes messages for good (UID EXPUNGE only touches the given ones).
+     *
+     * @param list<int> $uids
+     */
+    public function expunge(array $uids): void
+    {
+        if ([] === $uids) {
+            return;
+        }
+        $this->store($uids, ['\\Deleted'], true);
+        if ($this->has('UIDPLUS')) {
+            $this->command('UID EXPUNGE '.self::sequenceSet($uids));
+        } else {
+            $this->command('EXPUNGE');
+        }
+    }
+
+    /**
+     * @param list<string> $flags
+     *
+     * @return int|null UID of the new message (UIDPLUS), null if unknown
+     */
+    public function append(string $path, string $message, array $flags = [], ?\DateTimeInterface $date = null): ?int
+    {
+        foreach ($flags as $flag) {
+            self::assertFlag($flag);
+        }
+        $command = 'APPEND ? ('.implode(' ', $flags).')';
+        $values = [$path];
+        if (null !== $date) {
+            $command .= ' ?';
+            $values[] = $date->format('d-M-Y H:i:s O');
+        }
+        $command .= ' ?';
+        $values[] = new Literal($message);
+        $response = $this->command($command, $values);
+        if (\is_array($response->code) && 'APPENDUID' === strtoupper((string) ($response->code[0] ?? ''))) {
+            return (int) $response->code[2];
+        }
+
+        return null;
+    }
+
+    public function createMailbox(string $path): void
+    {
+        $this->command('CREATE ?', [$path]);
+        $this->command('SUBSCRIBE ?', [$path]);
+    }
+
+    public function renameMailbox(string $from, string $to): void
+    {
+        $this->command('RENAME ? ?', [$from, $to]);
+        $this->command('SUBSCRIBE ?', [$to]);
+        if ($this->selected === $from) {
+            $this->selected = null;
+        }
+    }
+
+    public function deleteMailbox(string $path): void
+    {
+        if ($this->selected === $path) {
+            $this->command('UNSELECT');
+            $this->selected = null;
+        }
+        $this->command('DELETE ?', [$path]);
+    }
+
+    /**
+     * Sends a command and reads the response up to its tagged status line.
+     * Each "?" in the command is replaced by the next value, quoted or sent
+     * as a literal.
+     *
+     * @param list<string|Literal> $values
+     *
+     * @throws CommandFailed when the server answers NO or BAD
+     */
+    public function command(string $command, array $values = []): Response
+    {
+        $tag = 'A'.str_pad((string) ++$this->tagCounter, 4, '0', \STR_PAD_LEFT);
+        $parts = explode('?', $command);
+        if (\count($parts) - 1 !== \count($values)) {
+            throw new \LogicException('Number of values does not match the placeholders.');
+        }
+        $line = $tag.' '.array_shift($parts);
+        foreach ($values as $i => $value) {
+            $literal = $value instanceof Literal ? $value->bytes : $value;
+            if (!$value instanceof Literal && self::canQuote($value)) {
+                $line .= '"'.addcslashes($value, '"\\').'"';
+            } else {
+                if (str_contains($literal, "\0")) {
+                    throw new \InvalidArgumentException('NUL bytes cannot be sent to the server.');
+                }
+                $plus = $this->hasCached('LITERAL+');
+                $this->write($line.'{'.\strlen($literal).($plus ? '+' : '')."}\r\n");
+                if (!$plus) {
+                    $continuation = $this->readResponse();
+                    if ('+' !== $continuation->tag) {
+                        throw CommandFailed::from($continuation, $command);
+                    }
+                }
+                $this->write($literal);
+                $line = '';
+            }
+            $line .= $parts[$i];
+        }
+        $this->write($line."\r\n");
+
+        $untagged = [];
+        while (true) {
+            $response = $this->readResponse();
+            if ('*' === $response->tag) {
+                $untagged[] = $response;
+                if ('BYE' === $response->type && !str_starts_with($command, 'LOGOUT')) {
+                    throw new ConnectionFailed('The server closed the connection: '.$response->text);
+                }
+                continue;
+            }
+            if ('+' === $response->tag) {
+                continue;
+            }
+            if ($response->tag !== $tag) {
+                throw new ProtocolError(sprintf('Unexpected tag "%s".', $response->tag));
+            }
+            $response->untagged = $untagged;
+            if ('OK' !== $response->status) {
+                if ('SELECT' === strtok($command, ' ') || 'EXAMINE' === strtok($command, ' ')) {
+                    $this->selected = null;
+                }
+                throw CommandFailed::from($response, $command);
+            }
+
+            return $response;
+        }
+    }
+
+    // ---- Reading -----------------------------------------------------------
+
+    private function readResponse(): Response
+    {
+        $tag = $this->readAtom();
+        $this->expect(' ');
+        if ('+' === $tag) {
+            return new Response('+', null, 'CONTINUATION', null, null, $this->readRestOfLine(), []);
+        }
+        $word = $this->readAtom();
+        $status = strtoupper($word);
+        if (\in_array($status, ['OK', 'NO', 'BAD', 'BYE', 'PREAUTH'], true)) {
+            [$code, $text] = $this->readStatusText();
+
+            return new Response($tag, $status, $status, null, $code, $text, []);
+        }
+        if (ctype_digit($word)) {
+            // "* 12 EXISTS", "* 12 FETCH (...)"
+            $this->expect(' ');
+            $type = strtoupper($this->readAtom());
+
+            return new Response($tag, null, $type, (int) $word, null, '', $this->readValuesToEol());
+        }
+
+        return new Response($tag, null, $status, null, null, '', $this->readValuesToEol());
+    }
+
+    /**
+     * @return array{0: list<mixed>|null, 1: string}
+     */
+    private function readStatusText(): array
+    {
+        if ("\r\n" === $this->peek(2)) {
+            $this->take(2);
+
+            return [null, ''];
+        }
+        $this->expect(' ');
+        $code = null;
+        if ('[' === $this->peek(1)) {
+            $this->take(1);
+            $code = [];
+            while (']' !== $this->peek(1)) {
+                if (' ' === $this->peek(1)) {
+                    $this->take(1);
+                    continue;
+                }
+                $code[] = $this->readValue(inCode: true);
+            }
+            $this->take(1);
+            if (' ' === $this->peek(1)) {
+                $this->take(1);
+            }
+        }
+
+        return [$code, $this->readRestOfLine()];
+    }
+
+    /**
+     * @return list<mixed>
+     */
+    private function readValuesToEol(): array
+    {
+        $values = [];
+        while (true) {
+            $next = $this->peek(1);
+            if ("\r" === $next) {
+                $this->expect("\r\n");
+
+                return $values;
+            }
+            if (' ' === $next) {
+                $this->take(1);
+                continue;
+            }
+            $values[] = $this->readValue();
+        }
+    }
+
+    private function readValue(bool $inCode = false): mixed
+    {
+        $c = $this->peek(1);
+        if ('(' === $c) {
+            $this->take(1);
+            $list = [];
+            while (')' !== $this->peek(1)) {
+                if (' ' === $this->peek(1)) {
+                    $this->take(1);
+                    continue;
+                }
+                $list[] = $this->readValue($inCode);
+            }
+            $this->take(1);
+
+            return $list;
+        }
+        if ('"' === $c) {
+            return $this->readQuoted();
+        }
+        if ('{' === $c) {
+            return $this->readLiteral();
+        }
+        $atom = $this->readAtom($inCode);
+
+        return 'NIL' === strtoupper($atom) ? null : $atom;
+    }
+
+    private function readQuoted(): string
+    {
+        $this->take(1);
+        $value = '';
+        while (true) {
+            $c = $this->take(1);
+            if ('\\' === $c) {
+                $value .= $this->take(1);
+            } elseif ('"' === $c) {
+                return $value;
+            } elseif ("\r" === $c || "\n" === $c) {
+                throw new ProtocolError('Line break in a quoted string.');
+            } else {
+                $value .= $c;
+            }
+        }
+    }
+
+    private function readLiteral(): string
+    {
+        $this->take(1);
+        $digits = '';
+        while (ctype_digit($c = $this->take(1))) {
+            $digits .= $c;
+        }
+        if ('+' === $c) {
+            $c = $this->take(1);
+        }
+        if ('}' !== $c || '' === $digits || (int) $digits > self::MAX_LITERAL) {
+            throw new ProtocolError('Malformed literal.');
+        }
+        $this->expect("\r\n");
+
+        return $this->take((int) $digits);
+    }
+
+    /**
+     * An atom, including BODY[...]<...> sections whose brackets may hold
+     * spaces and parentheses.
+     */
+    private function readAtom(bool $inCode = false): string
+    {
+        $atom = '';
+        $depth = 0;
+        while (true) {
+            $c = $this->peek(1);
+            if (0 === $depth && (' ' === $c || "\r" === $c || ')' === $c || '(' === $c || ($inCode && ']' === $c))) {
+                break;
+            }
+            if ('[' === $c) {
+                ++$depth;
+            } elseif (']' === $c) {
+                --$depth;
+            } elseif ("\r" === $c) {
+                throw new ProtocolError('Unterminated section.');
+            }
+            $atom .= $this->take(1);
+        }
+
+        return $atom;
+    }
+
+    private function readRestOfLine(): string
+    {
+        $line = '';
+        while ("\r\n" !== $this->peek(2)) {
+            $line .= $this->take(1);
+        }
+        $this->take(2);
+
+        return $line;
+    }
+
+    private function expect(string $expected): void
+    {
+        $actual = $this->take(\strlen($expected));
+        if ($actual !== $expected) {
+            throw new ProtocolError(sprintf('Expected "%s", got "%s".', addcslashes($expected, "\r\n"), addcslashes($actual, "\r\n")));
+        }
+    }
+
+    private function peek(int $length): string
+    {
+        $this->fill($length);
+
+        return substr($this->buffer, 0, $length);
+    }
+
+    private function take(int $length): string
+    {
+        $this->fill($length);
+        $out = substr($this->buffer, 0, $length);
+        $this->buffer = substr($this->buffer, $length);
+
+        return $out;
+    }
+
+    private function fill(int $length): void
+    {
+        while (\strlen($this->buffer) < $length) {
+            $chunk = fread($this->stream, max(8192, $length - \strlen($this->buffer)));
+            if (false === $chunk || '' === $chunk) {
+                $meta = stream_get_meta_data($this->stream);
+                throw new ConnectionFailed($meta['timed_out'] ? 'The mail server did not answer in time.' : 'The mail server closed the connection.');
+            }
+            $this->buffer .= $chunk;
+        }
+    }
+
+    private function write(string $data): void
+    {
+        for ($written = 0; $written < \strlen($data); $written += $n) {
+            $n = fwrite($this->stream, substr($data, $written));
+            if (false === $n || 0 === $n) {
+                throw new ConnectionFailed('Cannot write to the mail server.');
+            }
+        }
+    }
+
+    // ---- Helpers -------------------------------------------------------------
+
+    private function hasCached(string $capability): bool
+    {
+        return isset($this->capabilities[$capability]);
+    }
+
+    private function parseCapabilityCode(?array $code): void
+    {
+        if (null !== $code && 'CAPABILITY' === strtoupper((string) ($code[0] ?? ''))) {
+            $this->parseCapabilities(\array_slice($code, 1));
+        }
+    }
+
+    /**
+     * @param list<mixed> $words
+     */
+    private function parseCapabilities(array $words): void
+    {
+        $this->capabilities = [];
+        foreach ($words as $word) {
+            if (\is_string($word)) {
+                $this->capabilities[strtoupper($word)] = true;
+            }
+        }
+    }
+
+    /**
+     * Safe as a quoted string: printable ASCII only (no CR, LF, NUL, 8-bit).
+     */
+    private static function canQuote(string $value): bool
+    {
+        return 1 === preg_match('/^[\x20-\x7e]*$/', $value) && \strlen($value) < 1024;
+    }
+
+    /**
+     * System flag or keyword atom, nothing else (flags are written as atoms).
+     */
+    private static function assertFlag(string $flag): void
+    {
+        if (1 !== preg_match('/^(\\\\(Seen|Answered|Flagged|Deleted|Draft)|\$?[A-Za-z0-9_.\-]{1,64})$/', $flag)) {
+            throw new \InvalidArgumentException(sprintf('Invalid flag "%s".', $flag));
+        }
+    }
+
+    /**
+     * @param list<int> $uids
+     */
+    public static function sequenceSet(array $uids): string
+    {
+        $uids = array_values(array_unique(array_map('intval', $uids)));
+        foreach ($uids as $uid) {
+            if ($uid < 1) {
+                throw new \InvalidArgumentException('UIDs are positive integers.');
+            }
+        }
+        sort($uids);
+        $ranges = [];
+        foreach ($uids as $uid) {
+            $last = array_key_last($ranges);
+            if (null !== $last && $ranges[$last][1] + 1 === $uid) {
+                $ranges[$last][1] = $uid;
+            } else {
+                $ranges[] = [$uid, $uid];
+            }
+        }
+
+        return implode(',', array_map(static fn (array $r) => $r[0] === $r[1] ? (string) $r[0] : $r[0].':'.$r[1], $ranges));
+    }
+
+    /**
+     * ("A" 1 "B" 2) → ['A' => 1, 'B' => 2], keys upper-cased; FETCH keys
+     * lose their .PEEK.
+     *
+     * @param list<mixed> $list
+     *
+     * @return array<string, mixed>
+     */
+    public static function pairs(array $list): array
+    {
+        $pairs = [];
+        for ($i = 0; $i + 1 < \count($list); $i += 2) {
+            $pairs[strtoupper(str_replace('.PEEK', '', (string) $list[$i]))] = $list[$i + 1];
+        }
+
+        return $pairs;
+    }
+
+    public static function string(mixed $value): string
+    {
+        return \is_string($value) ? $value : '';
+    }
+}

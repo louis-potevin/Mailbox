@@ -18,11 +18,37 @@ final class FolderView
         public readonly ?string $specialUse,
         public readonly int $total,
         public readonly int $unseen,
+        /** Nesting level: 0 for top-level folders. */
+        public readonly int $depth = 0,
+        public readonly string $delimiter = '/',
     ) {
     }
 
     public function isInbox(): bool
     {
         return 'INBOX' === strtoupper($this->path);
+    }
+
+    public function isSpecial(): bool
+    {
+        return $this->isInbox() || null !== $this->specialUse;
+    }
+
+    public function is(string $specialUse): bool
+    {
+        return $specialUse === $this->specialUse;
+    }
+
+    /** Display name of the whole path: "Projets › Mailbox". */
+    public function fullName(): string
+    {
+        if ('' === $this->delimiter) {
+            return $this->name;
+        }
+
+        return implode(' › ', array_map(
+            static fn (string $part) => mb_convert_encoding($part, 'UTF-8', 'UTF7-IMAP'),
+            explode($this->delimiter, $this->path),
+        ));
     }
 }

@@ -49,7 +49,7 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
             new UserBadge($address),
             new CustomCredentials(function (string $password, MailUser $user): bool {
                 try {
-                    $this->imap->connect($user->getAddress(), $password)->disconnect();
+                    $this->imap->connect($user->getAddress(), $password)->logout();
                 } catch (InvalidCredentials) {
                     throw new BadCredentialsException();
                 } catch (MailServerUnavailable) {
