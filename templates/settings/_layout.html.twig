@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ path('app_themes_css', {v: user_settings().updatedAt|date('U')}) }}" data-turbo-track="dynamic">
+{% endblock %}
+
+{% block body %}
+    <div class="app">
+        <a class="app__brand" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:mail', {class: 'icon'}) }} Mailbox</a>
+
+        {{ include('_topbar.html.twig') }}
+
+        <nav class="sidebar" aria-label="Settings">
+            <a class="button button--block" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:chevron-left', {class: 'icon'}) }} Back to mail</a>
+            <ul class="folders">
+                <li>
+                    <a href="{{ path('app_settings_appearance') }}" {% if section == 'appearance' %}aria-current="page"{% endif %}>
+                        {{ ux_icon('lucide:palette', {class: 'icon', 'aria-hidden': 'true'}) }} <span>Appearance</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main main--single">
+            <div class="settings">
+                {% for message in app.flashes('saved') %}
+                    <p class="toast" role="status">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ message }}</p>
+                {% endfor %}
+                {% block settings %}{% endblock %}
+            </div>
+        </main>
+    </div>
+{% endblock %}

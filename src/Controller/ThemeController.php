@@ -8,6 +8,7 @@ use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
 use App\Entity\UserSettings;
 use App\Theme\ThemeCatalog;
+use App\Theme\Token;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,6 +26,39 @@ final class ThemeController extends AbstractController
         $user = $this->getUser();
         $address = $user instanceof MailUser ? $user->getAddress() : null;
         $css = $catalog->stylesheet(null === $address ? new UserSettings('anonymous') : $settings->forAddress($address), $address);
+
+        $response = new Response($css, 200, ['Content-Type' => 'text/css; charset=UTF-8']);
+        $response->setEtag(hash('xxh128', $css));
+        $response->setPrivate();
+        $response->headers->addCacheControlDirective('no-cache');
+        $response->isNotModified($request);
+
+        return $response;
+    }
+
+    /**
+     * Preview colours of every theme the user can choose, as classes
+     * (.theme-preview--<id>), for the theme pickers.
+     */
+    #[Route('/themes.css', name: 'app_themes_css', methods: ['GET'])]
+    public function previews(Request $request, ThemeCatalog $catalog): Response
+    {
+        $user = $this->getUser();
+        $css = '';
+        foreach ($catalog->available($user instanceof MailUser ? $user->getAddress() : null) as $theme) {
+            $css .= sprintf(
+                ".theme-preview--%s { --p-bg: %s; --p-surface: %s; --p-sidebar: %s; --p-border: %s; --p-text: %s; --p-muted: %s; --p-accent: %s; --p-radius: %s; }\n",
+                preg_replace('/[^a-z0-9-]/', '', $theme->id),
+                $theme->value(Token::Background),
+                $theme->value(Token::Surface),
+                $theme->value(Token::Sidebar),
+                $theme->value(Token::Border),
+                $theme->value(Token::Text),
+                $theme->value(Token::TextMuted),
+                $theme->value(Token::Accent),
+                $theme->value(Token::Radius),
+            );
+        }
 
         $response = new Response($css, 200, ['Content-Type' => 'text/css; charset=UTF-8']);
         $response->setEtag(hash('xxh128', $css));

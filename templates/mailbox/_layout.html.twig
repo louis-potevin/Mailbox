@@ -4,20 +4,7 @@
     <div class="app">
         <a class="app__brand" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:mail', {class: 'icon'}) }} Mailbox</a>
 
-        <header class="topbar">
-            <form class="search" role="search" method="get" action="{{ path('app_folder', {path: current.path ?? 'INBOX'}) }}">
-                {{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }}
-                <label class="visually-hidden" for="search">Search mail</label>
-                <input id="search" type="search" name="q" value="{{ query ?? '' }}" placeholder="Search mail" autocomplete="off">
-            </form>
-            <div class="topbar__actions">
-                <span class="avatar-chip" title="{{ app.user.address }}">
-                    <span class="avatar avatar--small" data-hue="{{ app.user.address|avatar_hue }}">{{ app.user.address|initials }}</span>
-                    <span class="avatar-chip__address">{{ app.user.address }}</span>
-                </span>
-                <a class="icon-button" href="{{ logout_path() }}" title="Sign out" data-turbo="false">{{ ux_icon('lucide:log-out', {class: 'icon'}) }}</a>
-            </div>
-        </header>
+        {{ include('_topbar.html.twig') }}
 
         <nav class="sidebar" aria-label="Folders">
             <ul class="folders">

@@ -1,0 +1,82 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}Appearance · Settings · Mailbox{% endblock %}
+
+{% macro theme_card(theme, name, selected) %}
+    <label class="theme-card">
+        <input type="radio" name="{{ name }}" value="{{ theme.id }}" {{ selected ? 'checked' }}>
+        <span class="theme-preview theme-preview--{{ theme.id }}" aria-hidden="true">
+            <span class="theme-preview__sidebar"><i></i><i></i><i></i></span>
+            <span class="theme-preview__list"><i></i><i></i><i></i></span>
+            <span class="theme-preview__accent"></span>
+        </span>
+        <span class="theme-card__name">{{ theme.name }}</span>
+    </label>
+{% endmacro %}
+
+{% block settings %}
+    <h1>Appearance</h1>
+    <p class="settings__intro">Changes are saved and applied as soon as you make them.</p>
+
+    <form method="post" action="{{ path('app_settings_appearance') }}" data-controller="autosave" data-action="change->autosave#save">
+        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+
+        <section class="setting">
+            <h2>Colour mode</h2>
+            <div class="segmented" role="radiogroup" aria-label="Colour mode">
+                {% for mode, label in {system: 'Match my device', light: 'Light', dark: 'Dark'} %}
+                    <label>
+                        <input type="radio" name="color_mode" value="{{ mode }}" {{ settings.colorMode == mode ? 'checked' }}>
+                        <span>{{ ux_icon(mode == 'system' ? 'lucide:monitor' : (mode == 'light' ? 'lucide:sun' : 'lucide:moon'), {class: 'icon'}) }} {{ label }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="setting">
+            <h2>Light theme</h2>
+            <p class="setting__help">Used in light mode{{ settings.colorMode == 'system' ? ', and when your device is set to light' }}.</p>
+            <div class="theme-grid">
+                {% for theme in light_themes %}
+                    {{ _self.theme_card(theme, 'light_theme', settings.lightTheme == theme.id) }}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="setting">
+            <h2>Dark theme</h2>
+            <p class="setting__help">Used in dark mode{{ settings.colorMode == 'system' ? ', and when your device is set to dark' }}.</p>
+            <div class="theme-grid">
+                {% for theme in dark_themes %}
+                    {{ _self.theme_card(theme, 'dark_theme', settings.darkTheme == theme.id) }}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="setting">
+            <h2>Density</h2>
+            <div class="segmented" role="radiogroup" aria-label="Density">
+                {% for value, label in {compact: 'Compact', comfortable: 'Comfortable', spacious: 'Spacious'} %}
+                    <label>
+                        <input type="radio" name="density" value="{{ value }}" {{ settings.density == value ? 'checked' }}>
+                        <span>{{ label }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="setting">
+            <h2>Reading pane</h2>
+            <div class="segmented" role="radiogroup" aria-label="Reading pane">
+                {% for value, label in {right: 'Right', bottom: 'Below', off: 'Off'} %}
+                    <label>
+                        <input type="radio" name="reading_pane" value="{{ value }}" {{ settings.readingPane == value ? 'checked' }}>
+                        <span>{{ ux_icon(value == 'right' ? 'lucide:panel-right' : (value == 'bottom' ? 'lucide:panel-bottom' : 'lucide:panel-right-close'), {class: 'icon'}) }} {{ label }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </section>
+
+        <noscript><button class="button button--primary" type="submit">Save</button></noscript>
+    </form>
+{% endblock %}

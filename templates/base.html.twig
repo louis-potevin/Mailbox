@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Mailbox{% endblock %}</title>
         {% set settings = user_settings() %}
-        <link rel="stylesheet" href="{{ path('app_theme_css', {v: settings.updatedAt|date('U')}) }}">
+        <link rel="stylesheet" href="{{ path('app_theme_css', {v: settings.updatedAt|date('U')}) }}" data-turbo-track="dynamic">
         {% block stylesheets %}{% endblock %}
         {% block javascripts %}{{ importmap('app') }}{% endblock %}
     </head>
