@@ -1,0 +1,7 @@
+parameters:
+    mailbox.imap_host: '%env(MAILBOX_IMAP_HOST)%'
+    mailbox.imap_port: '%env(int:MAILBOX_IMAP_PORT)%'
+    mailbox.imap_encryption: '%env(MAILBOX_IMAP_ENCRYPTION)%'
+    mailbox.smtp_host: '%env(MAILBOX_SMTP_HOST)%'
+    mailbox.smtp_port: '%env(int:MAILBOX_SMTP_PORT)%'
+    mailbox.tls_verify: '%env(bool:MAILBOX_TLS_VERIFY)%'
