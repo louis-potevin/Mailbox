@@ -8,6 +8,7 @@
 #   bin/dev destroy            remove the pod and its volumes
 #   bin/dev user add <addr>    create a mail account (password on stdin)
 #   bin/dev user list|del ...  see mailbox-user
+#   bin/dev seed               create the test accounts and fill their mailboxes
 #   bin/dev logs               follow the mail server logs
 #   bin/dev composer ...       run Composer in a container
 #   bin/dev console ...        run bin/console in the web container
@@ -59,6 +60,14 @@ case "${1:-}" in
     echo "pod and volumes removed"
     ;;
   user) shift; podman exec -i mailbox-mail mailbox-user "$@" ;;
+  seed)
+    # Accounts first (the list lives in src/Dev/SeedData.php), then messages.
+    existing=$(podman exec mailbox-mail mailbox-user list)
+    podman exec mailbox-web php bin/console app:dev:seed --accounts | while read -r addr pass; do
+      printf '%s\n' "$existing" | grep -qx "$addr" || printf '%s\n' "$pass" | podman exec -i mailbox-mail mailbox-user add "$addr"
+    done
+    podman exec mailbox-web php bin/console app:dev:seed
+    ;;
   logs) podman logs -f mailbox-mail ;;
   composer)
     shift
