@@ -107,7 +107,7 @@ export default class extends Controller {
             const data = this.payload();
             data.set('action', 'send');
             data.set('leaving', '1');
-            if (navigator.sendBeacon(this.element.action, data)) {
+            if (navigator.sendBeacon(this.element.getAttribute('action'), data)) {
                 this.element.dataset.done = '1';
                 return;
             }
