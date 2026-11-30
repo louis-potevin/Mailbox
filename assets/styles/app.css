@@ -894,3 +894,16 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
   .app, .main, .main--mail, .reader, body, html { display: block; height: auto; overflow: visible; background: #fff; color: #000; }
   .part, .message__head { margin: 0; padding-inline: 0; }
 }
+
+/* ---------- 18. Acting on many messages ------------------------------------------- */
+
+button.list__pages { padding: 4px 6px; border: 0; border-radius: var(--mb-radius); background: none; cursor: pointer; }
+button.list__pages:hover { background: var(--mb-hover); }
+.menu--pages { min-width: 16rem; }
+.menu form.menu__form { display: flex; align-items: center; gap: 8px; padding: 6px 12px; }
+.menu form.menu__form > button { width: auto; }
+.menu__form label { flex: 1; }
+.menu__form .input { width: auto; max-width: 9.5rem; }
+.nav__list--tools { margin-top: 20px; }
+.table .table__number { text-align: right; font-variant-numeric: tabular-nums; }
+.table__actions form { display: flex; justify-content: flex-end; gap: 2px; }

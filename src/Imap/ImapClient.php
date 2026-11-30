@@ -231,12 +231,14 @@ final class ImapClient
         if ([] === $uids) {
             return [];
         }
-        $response = $this->command(\sprintf('UID FETCH %s (UID %s)', self::sequenceSet($uids), implode(' ', $items)));
         $result = [];
-        foreach ($response->all('FETCH') as $data) {
-            $pairs = self::pairs($data[0] ?? []);
-            if (isset($pairs['UID'])) {
-                $result[(int) $pairs['UID']] = $pairs;
+        foreach (self::sequenceSets($uids) as $set) {
+            $response = $this->command(\sprintf('UID FETCH %s (UID %s)', $set, implode(' ', $items)));
+            foreach ($response->all('FETCH') as $data) {
+                $pairs = self::pairs($data[0] ?? []);
+                if (isset($pairs['UID'])) {
+                    $result[(int) $pairs['UID']] = $pairs;
+                }
             }
         }
 
@@ -255,7 +257,9 @@ final class ImapClient
         foreach ($flags as $flag) {
             self::assertFlag($flag);
         }
-        $this->command(\sprintf('UID STORE %s %sFLAGS.SILENT (%s)', self::sequenceSet($uids), $add ? '+' : '-', implode(' ', $flags)));
+        foreach (self::sequenceSets($uids) as $set) {
+            $this->command(\sprintf('UID STORE %s %sFLAGS.SILENT (%s)', $set, $add ? '+' : '-', implode(' ', $flags)));
+        }
     }
 
     /**
@@ -269,22 +273,25 @@ final class ImapClient
             return [];
         }
         $native = $this->has('MOVE');
-        $response = $this->command(\sprintf('UID %s %s ?', $native ? 'MOVE' : 'COPY', self::sequenceSet($uids)), [$destination]);
+        $moved = [];
+        foreach (self::sequenceSets($uids) as $set) {
+            $response = $this->command(\sprintf('UID %s %s ?', $native ? 'MOVE' : 'COPY', $set), [$destination]);
+            // MOVE gives the new UIDs in an untagged response, COPY in the tagged one.
+            foreach ([$response, ...$response->untagged] as $line) {
+                if (null !== $line->code && 'COPYUID' === strtoupper(self::string($line->code[0] ?? ''))) {
+                    array_push($moved, ...self::parseSet(self::string($line->code[3] ?? '')));
+                }
+            }
+        }
         if (!$native) {
             $this->expunge($uids);
         }
-        // MOVE gives it in an untagged response, COPY in the tagged one.
-        foreach ([$response, ...$response->untagged] as $line) {
-            if (null !== $line->code && 'COPYUID' === strtoupper(self::string($line->code[0] ?? ''))) {
-                return self::parseSet(self::string($line->code[3] ?? ''));
-            }
-        }
 
-        return [];
+        return $moved;
     }
 
     /**
-     * "4:6,9" → [4, 5, 6, 9], at most 10000 numbers.
+     * "4:6,9" → [4, 5, 6, 9], at most 200000 numbers.
      *
      * @return list<int>
      */
@@ -296,7 +303,7 @@ final class ImapClient
                 continue;
             }
             [$from, $to] = [(int) $m[1], (int) ($m[2] ?? $m[1])];
-            if (abs($to - $from) + \count($numbers) < 10000) {
+            if (abs($to - $from) + \count($numbers) < 200000) {
                 array_push($numbers, ...range($from, $to));
             }
         }
@@ -338,7 +345,9 @@ final class ImapClient
         }
         $this->store($uids, ['\\Deleted'], true);
         if ($this->has('UIDPLUS')) {
-            $this->command('UID EXPUNGE '.self::sequenceSet($uids));
+            foreach (self::sequenceSets($uids) as $set) {
+                $this->command('UID EXPUNGE '.$set);
+            }
         } else {
             $this->command('EXPUNGE');
         }
@@ -734,6 +743,20 @@ final class ImapClient
         if (1 !== preg_match('/^(\\\\(Seen|Answered|Flagged|Deleted|Draft)|\$?[A-Za-z0-9_.\-]{1,64})$/', $flag)) {
             throw new \InvalidArgumentException(\sprintf('Invalid flag "%s".', $flag));
         }
+    }
+
+    /**
+     * The same UIDs in several sets: servers limit the length of a command.
+     *
+     * @param list<int> $uids
+     *
+     * @return list<string>
+     */
+    private static function sequenceSets(array $uids): array
+    {
+        sort($uids);
+
+        return array_map(self::sequenceSet(...), array_chunk($uids, 2000));
     }
 
     /**

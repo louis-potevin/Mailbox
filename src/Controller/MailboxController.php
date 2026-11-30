@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\Label;
+use App\Entity\UserSettings;
 use App\Http\LocalUrl;
+use App\Imap\ImapClient;
 use App\Imap\SearchCriteria;
 use App\Mail\FolderView;
 use App\Mail\MailboxReader;
@@ -54,19 +56,34 @@ final class MailboxController extends AbstractController
         return $this->renderList($this->folderView($folder, $request, $query));
     }
 
+    /** Messages per page, chosen from the list itself. */
+    #[Route('/page-size', name: 'app_page_size', methods: ['POST'])]
+    public function pageSize(Request $request): RedirectResponse
+    {
+        if (!$this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token'))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
+        }
+        $size = $request->getPayload()->getInt('size');
+        if (\in_array($size, UserSettings::PAGE_SIZES, true)) {
+            $settings = $this->settings->forAddress($this->address());
+            $settings->pageSize = $size;
+            $this->settings->save($settings);
+        }
+
+        return $this->redirect(LocalUrl::check($request->getPayload()->getString('back')) ?? $this->generateUrl('app_mailbox'), Response::HTTP_SEE_OTHER);
+    }
+
     /**
      * @return array<string, mixed> the list of a folder: filter, search, page
      */
     private function folderView(FolderView $folder, Request $request, SearchQuery $query): array
     {
         $filter = \in_array($request->query->getString('filter'), ['unread', 'starred'], true) ? $request->query->getString('filter') : 'all';
-        $criteria = $this->criteria($query);
-        if ('all' !== $filter) {
-            $criteria->flag('unread' === $filter ? 'UNSEEN' : 'FLAGGED');
-        }
+        $criteria = $this->listCriteria($query, $filter);
+        $settings = $this->settings->forAddress($this->address());
         // A search shows the messages it found, not whole conversations.
         $conversations = $query->isEmpty() && 'all' === $filter && !$folder->is('\\Drafts')
-            && $this->settings->forAddress($this->address())->conversationView;
+            && $settings->conversationView;
 
         return [
             'view' => 'folder',
@@ -74,7 +91,8 @@ final class MailboxController extends AbstractController
             'current' => $folder,
             'query' => $query->raw,
             'filter' => $filter,
-            'page' => $this->reader->page($folder->path, $request->query->getInt('page', 1), $criteria, $conversations),
+            'page' => $this->reader->page($folder->path, $request->query->getInt('page', 1), $criteria, $conversations, $settings->pageSize),
+            'conversations' => $conversations,
             'route' => ['app_folder', array_filter(['path' => $folder->path, 'q' => $query->raw, 'filter' => 'all' === $filter ? null : $filter])],
         ];
     }
@@ -259,7 +277,8 @@ final class MailboxController extends AbstractController
             [$uids, $action] = [array_map(intval(...), explode(',', $m[1])), $m[2]];
         } else {
             // A selected line may stand for a whole conversation ("12,15").
-            $uids = array_map(intval(...), explode(',', implode(',', array_filter($payload->all('uids'), is_string(...)))));
+            // or for a whole range when undoing ("12:4000").
+            $uids = ImapClient::parseSet(implode(',', array_filter($payload->all('uids'), is_string(...))));
             $action = $payload->getString('action');
         }
         $target = $payload->getString('target') ?: null;
@@ -273,12 +292,14 @@ final class MailboxController extends AbstractController
         // From the reading pane: after a move, open the next message; after
         // a change that keeps it in place, show it again.
         $fromReader = 'next' === $payload->getString('then');
-        $opened = $payload->getInt('opened') ?: $uids[0];
+        $opened = $payload->getInt('opened') ?: ($uids[0] ?? 0);
         $moves = \in_array($action, ['archive', 'trash', 'junk', 'not-junk', 'delete', 'move', 'restore'], true);
         $next = $fromReader && $moves ? $this->neighbour($path, $uids) : null;
 
         try {
-            $done = $this->writer->apply($path, $uids, $action, $target);
+            $done = 'all' === $payload->getString('scope')
+                ? $this->writer->applyToAll($path, $this->listCriteria(SearchQuery::parse($payload->getString('q')), $payload->getString('filter')), $action, $target)
+                : $this->writer->apply($path, $uids, $action, $target);
             $this->addFlash('done', match (true) {
                 'move_back' === $payload->getString('then') => t('Undone'),
                 $done->canUndo() => $done,
@@ -361,6 +382,17 @@ final class MailboxController extends AbstractController
         $context['quota'] = $this->reader->quota();
 
         return $this->render('mailbox/index.html.twig', $context);
+    }
+
+    private function listCriteria(SearchQuery $query, string $filter): SearchCriteria
+    {
+        $criteria = $this->criteria($query);
+
+        return match ($filter) {
+            'unread' => $criteria->flag('UNSEEN'),
+            'starred' => $criteria->flag('FLAGGED'),
+            default => $criteria,
+        };
     }
 
     private function criteria(SearchQuery $query): SearchCriteria

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Mail;
 
+use App\Imap\ImapClient;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
@@ -20,6 +21,12 @@ final readonly class Outcome
         public array $uids = [],
         public ?string $origin = null,
     ) {
+    }
+
+    /** Where the messages are now, as a compact set ("4:4000"). */
+    public function set(): string
+    {
+        return ImapClient::sequenceSet($this->uids);
     }
 
     public function canUndo(): bool

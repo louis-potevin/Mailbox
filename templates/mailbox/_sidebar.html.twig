@@ -72,6 +72,9 @@
             {% endfor %}
         </ul>
     {% endif %}
+    <ul class="nav__list nav__list--tools">
+        <li><a class="nav__item" href="{{ path('app_cleanup') }}" {% if (view ?? '') == 'cleanup' %}aria-current="page"{% endif %}>{{ ux_icon('lucide:sparkles', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Clean up'|trans }}</span></a></li>
+    </ul>
     {% if quota ?? null %}
         {% set pct = min(100, (quota.used / quota.limit * 100)|round) %}
         <div class="quota">

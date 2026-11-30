@@ -86,6 +86,13 @@ final class SearchCriteria
         return $this;
     }
 
+    public function smaller(int $bytes): self
+    {
+        $this->parts[] = 'SMALLER '.max(0, $bytes);
+
+        return $this;
+    }
+
     public function isEmpty(): bool
     {
         return [] === $this->parts;

@@ -96,6 +96,24 @@ final readonly class MailboxWriter
     }
 
     /**
+     * Applies an action to every message of a folder that matches, however
+     * many there are.
+     *
+     * @throws \InvalidArgumentException as apply()
+     */
+    public function applyToAll(string $folderPath, SearchCriteria $criteria, string $action, ?string $target = null): Outcome
+    {
+        // Long folders take a while; the connection must not be cut in the middle.
+        set_time_limit(300);
+        $uids = $this->select($folderPath)->searchUids($criteria);
+        if ([] === $uids) {
+            throw new \InvalidArgumentException('No message matches any more.');
+        }
+
+        return $this->apply($folderPath, $uids, $action, $target);
+    }
+
+    /**
      * Takes messages out of Trash: drafts go back to Drafts, the user's own
      * messages to Sent, the others to Inbox.
      *

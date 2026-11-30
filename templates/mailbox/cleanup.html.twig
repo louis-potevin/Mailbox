@@ -1,0 +1,77 @@
+{% extends 'layout/app.html.twig' %}
+
+{% block title %}{{ 'Clean up'|trans }} · {{ instance().name }}{% endblock %}
+{% block sidebar %}{{ include('mailbox/_sidebar.html.twig') }}{% endblock %}
+{% block main_class %}main--page{% endblock %}
+
+{% block content %}
+<div class="page page--wide">
+    <header class="page__head">
+        <h1>{{ 'Clean up'|trans }}</h1>
+        <p class="page__intro">{{ '{n, plural, one {# message} other {# messages}} in {folder}, {size}.'|trans({n: report.messages, folder: folder_name(target), size: report.bytes|file_size}) }}
+            {% if report.partial %}{{ 'Only the most recent ones are listed by sender.'|trans }}{% endif %}</p>
+        <nav class="tabs" aria-label="{{ 'Folder'|trans }}">
+            {% for folder in folders|filter(f => f.total > 0 and not f.is('\\Drafts')) %}
+                <a href="{{ path('app_cleanup', {path: folder.path}) }}" {% if folder.path == target.path %}aria-current="true"{% endif %}>{{ folder_name(folder) }}</a>
+            {% endfor %}
+        </nav>
+    </header>
+
+    {% set remove = target.allows('trash') ? 'trash' : 'delete' %}
+    {% set remove_label = remove == 'trash' ? 'Move to Trash' : 'Delete for good' %}
+    <section class="setting">
+        <h2>{{ 'In one click'|trans }}</h2>
+        <ul class="item-list">
+            {% for preset in presets %}
+                <li class="item">
+                    {{ ux_icon(preset.icon, {class: 'icon item__icon'}) }}
+                    <div class="item__main">
+                        <strong>{{ preset.title|trans }}</strong>
+                        <span class="item__meta">{{ preset.help|trans }} <a href="{{ path('app_folder', {path: target.path, q: preset.query}) }}">{{ '{n, plural, =0 {No message} one {# message} other {# messages}}'|trans({n: preset.count}) }}</a></span>
+                    </div>
+                    <form method="post" action="{{ path('app_message_action', {path: target.path}) }}" data-turbo-confirm="{{ '{action}: {n, plural, one {# message} other {# messages}}?'|trans({action: remove_label|trans, n: preset.count}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+                        <input type="hidden" name="back" value="{{ app.request.requestUri }}">
+                        <input type="hidden" name="scope" value="all">
+                        <input type="hidden" name="q" value="{{ preset.query }}">
+                        {% if target.allows('archive') %}<button class="button button--small button--ghost" name="action" value="archive" {{ preset.count ? '' : 'disabled' }}>{{ 'Archive'|trans }}</button>{% endif %}
+                        <button class="button button--small" name="action" value="{{ remove }}" {{ preset.count ? '' : 'disabled' }}>{{ remove_label|trans }}</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="setting">
+        <h2>{{ 'By sender'|trans }}</h2>
+        {% if report.senders is empty %}
+            <p class="empty-line">{{ 'This folder is empty.'|trans }}</p>
+        {% else %}
+            <table class="table">
+                <thead><tr><th>{{ 'Sender'|trans }}</th><th class="table__number">{{ 'Messages'|trans }}</th><th class="table__number">{{ 'Unread'|trans }}</th><th class="table__number">{{ 'Size'|trans }}</th><th>{{ 'Latest'|trans }}</th><th><span class="visually-hidden">{{ 'Actions'|trans }}</span></th></tr></thead>
+                <tbody>
+                    {% for s in report.senders %}
+                        <tr>
+                            <td><a href="{{ path('app_folder', {path: target.path, q: 'from:' ~ s.address}) }}">{{ s.name ?: s.address }}</a>{% if s.name %} <span class="muted">{{ s.address }}</span>{% endif %}</td>
+                            <td class="table__number">{{ s.messages|format_number }}</td>
+                            <td class="table__number">{{ s.unread|format_number }}</td>
+                            <td class="table__number">{{ s.bytes|file_size }}</td>
+                            <td>{{ s.latest ? s.latest|mail_date }}</td>
+                            <td class="table__actions">
+                                <form method="post" action="{{ path('app_cleanup_sender', {path: target.path}) }}" data-turbo-confirm="{{ '{action}: {n, plural, one {# message} other {# messages}}?'|trans({action: remove_label|trans, n: s.messages}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+                                    <input type="hidden" name="sender" value="{{ s.address }}">
+                                    {% if s.unsubscribe %}<a class="icon-button icon-button--small" href="{{ s.unsubscribe }}" target="_blank" rel="noopener noreferrer" title="{{ 'Unsubscribe'|trans }}">{{ ux_icon('lucide:mail-x', {class: 'icon'}) }}</a>{% endif %}
+                                    <a class="icon-button icon-button--small" href="{{ path('app_settings_blocked', {pattern: s.address}) }}" title="{{ 'Block'|trans }}">{{ ux_icon('lucide:ban', {class: 'icon'}) }}</a>
+                                    {% if target.allows('archive') %}<button class="icon-button icon-button--small" name="action" value="archive" title="{{ 'Archive'|trans }}">{{ ux_icon('lucide:archive', {class: 'icon'}) }}</button>{% endif %}
+                                    <button class="icon-button icon-button--small" name="action" value="{{ remove }}" title="{{ remove_label|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

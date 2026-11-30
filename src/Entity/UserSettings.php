@@ -86,6 +86,12 @@ class UserSettings
     #[ORM\Column]
     public bool $keyboardShortcuts = true;
 
+    public const array PAGE_SIZES = [25, 50, 100, 200];
+
+    /** Lines per page of the message list. */
+    #[ORM\Column(options: ['default' => 50])]
+    public int $pageSize = 50;
+
     #[ORM\Column(options: ['default' => false])]
     public bool $desktopNotifications = false;
 

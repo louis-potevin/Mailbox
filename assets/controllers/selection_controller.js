@@ -6,7 +6,23 @@ import { t } from '../i18n.js';
  * takes the place of the open message's. Shift extends the selection.
  */
 export default class extends Controller {
-    static targets = ['all', 'item', 'bulk', 'label'];
+    static targets = ['all', 'item', 'bulk', 'label', 'offer', 'scope'];
+    static values = { total: Number, confirm: String };
+
+    /* Beyond this page: the server applies the action to all that matches. */
+    everything() {
+        this.setScope(true);
+        this.labelTarget.textContent = t('{n} selected', { n: this.totalValue });
+    }
+
+    setScope(all) {
+        if (!this.hasScopeTarget) return;
+        this.scopeTarget.value = all ? 'all' : '';
+        const form = this.scopeTarget.form;
+        if (all) form.dataset.turboConfirm = this.confirmValue;
+        else delete form.dataset.turboConfirm;
+        if (this.hasOfferTarget) this.offerTarget.hidden = all || !(this.itemTargets.length && this.itemTargets.every((box) => box.checked));
+    }
 
     toggleAll() {
         this.itemTargets.forEach((box) => { if (!box.disabled) box.checked = this.allTarget.checked; });
@@ -25,6 +41,7 @@ export default class extends Controller {
         this.labelTarget.textContent = t('{n} selected', { n: count });
         this.element.classList.toggle('is-selecting', count > 0);
         this.allTarget.checked = count > 0 && count === this.itemTargets.length;
+        this.setScope(false);
         this.allTarget.indeterminate = count > 0 && count < this.itemTargets.length;
         if (event) this.last = event.currentTarget;
     }

@@ -5,12 +5,16 @@
 {% set action_path = current ? current.path : 'INBOX' %}
 {% set mixed = current is null %}
 
-<section class="list" aria-label="{{ 'Messages'|trans }}" data-controller="selection message-list" data-action="click->selection#range">
+<section class="list" aria-label="{{ 'Messages'|trans }}" data-controller="selection message-list" data-selection-total-value="{{ page.total }}" data-selection-confirm-value="{{ 'Apply this to all {n}? It may take a moment.'|trans({n: page.total}) }}" data-action="click->selection#range">
     {# One form for the toolbar and the per-row buttons. In views spanning
        several folders, rows post to their own folder (formaction). #}
     <form id="bulk" method="post" action="{{ path('app_message_action', {path: action_path}) }}" data-turbo-frame="_top">
         <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
         <input type="hidden" name="back" value="{{ back }}">
+        {# Set by "select everything": the action then applies to all that match. #}
+        <input type="hidden" name="scope" data-selection-target="scope">
+        <input type="hidden" name="q" value="{{ query }}">
+        <input type="hidden" name="filter" value="{{ filter }}">
     </form>
 
     <header class="bar list__bar">
@@ -35,7 +39,40 @@
                 <button class="icon-button icon-button--small" title="{{ 'Mark all as read'|trans }}">{{ ux_icon('lucide:check-check', {class: 'icon'}) }}</button>
             </form>
         {% endif %}
-        {% if page.total > 0 %}<span class="list__pages">{{ '{from}–{to} of {total}'|trans({from: (page.page - 1) * page.perPage + 1, to: min(page.page * page.perPage, page.total), total: page.total}) }}</span>{% endif %}
+        {% if page.total > 0 %}
+            {% set pop = 'pop-' ~ random(100000, 99999999) %}
+            <span class="menu-button">
+            <button class="list__pages" type="button" popovertarget="{{ pop }}" title="{{ 'Go to a page or a date'|trans }}">{{ '{from}–{to} of {total}'|trans({from: (page.page - 1) * page.perPage + 1, to: min(page.page * page.perPage, page.total), total: page.total}) }}</button>
+            <div class="popover popover--right menu menu--pages" id="{{ pop }}" popover>
+                {% if page.pageCount > 1 %}
+                    <form class="menu__form" method="get" action="{{ path(route[0], route[1]) }}">
+                        {% for key, value in route[1]|filter((v, k) => k != 'path' and k != 'id') %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+                        <label for="{{ pop }}-page">{{ 'Page (of {n})'|trans({n: page.pageCount}) }}</label>
+                        <input class="input" id="{{ pop }}-page" type="number" name="page" min="1" max="{{ page.pageCount }}" value="{{ page.page }}">
+                        <button class="button button--small button--ghost">{{ 'Go'|trans }}</button>
+                    </form>
+                    <a href="{{ path(route[0], route[1]) }}">{{ 'Newest messages'|trans }}</a>
+                    <a href="{{ path(route[0], route[1]|merge({page: page.pageCount})) }}">{{ 'Oldest messages'|trans }}</a>
+                {% endif %}
+                {% if view == 'folder' %}
+                    <form class="menu__form" method="get" action="{{ path('app_folder', {path: current.path}) }}" data-controller="date-jump" data-action="submit->date-jump#go">
+                        <label for="{{ pop }}-date">{{ 'Messages before'|trans }}</label>
+                        <input class="input" id="{{ pop }}-date" type="date" data-date-jump-target="date" required>
+                        <input type="hidden" name="q" data-date-jump-target="query">
+                        <button class="button button--small button--ghost">{{ 'Go'|trans }}</button>
+                    </form>
+                    <form class="menu__form" method="post" action="{{ path('app_page_size') }}" data-turbo-frame="_top">
+                        <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+                        <input type="hidden" name="back" value="{{ path(route[0], route[1]) }}">
+                        <label for="{{ pop }}-size">{{ 'Lines per page'|trans }}</label>
+                        <select class="input" id="{{ pop }}-size" name="size" data-controller="autosubmit" data-action="autosubmit#submit">
+                            {% for size in [25, 50, 100, 200] %}<option {{ size == page.perPage ? 'selected' }}>{{ size }}</option>{% endfor %}
+                        </select>
+                    </form>
+                {% endif %}
+            </div>
+            </span>
+        {% endif %}
         {% if page.pageCount > 1 %}
             <a class="icon-button icon-button--small" {% if page.hasPrevious %}href="{{ path(route[0], route[1]|merge({page: page.page - 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="prev" title="{{ 'Newer'|trans }}">{{ ux_icon('lucide:chevron-left', {class: 'icon'}) }}</a>
             <a class="icon-button icon-button--small" {% if page.hasNext %}href="{{ path(route[0], route[1]|merge({page: page.page + 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="next" title="{{ 'Older'|trans }}">{{ ux_icon('lucide:chevron-right', {class: 'icon'}) }}</a>
@@ -65,6 +102,13 @@
         <span class="bulk__count" data-selection-target="label"></span>
         <button type="button" class="link-button" data-action="selection#clear">{{ 'Clear'|trans }}</button>
     </div>
+
+    {% if current and page.pageCount > 1 %}
+        <p class="list__notice" data-selection-target="offer" hidden>
+            <span>{{ 'Every line of this page is selected.'|trans }}</span>
+            <button type="button" class="link-button" data-action="selection#everything">{{ (query or filter != 'all' ? 'Select everything that matches ({n})' : (conversations ?? false ? 'Select all {n} conversations' : 'Select all {n} messages'))|trans({n: page.total}) }}</button>
+        </p>
+    {% endif %}
 
     {% if (in_trash or in_junk) and page.total > 0 %}
         <form class="list__notice" method="post" action="{{ path('app_folder_empty', {path: current.path}) }}" data-turbo-frame="_top" data-turbo-confirm="{{ 'Delete every message in {folder} for good?'|trans({folder: folder_name(current)}) }}">

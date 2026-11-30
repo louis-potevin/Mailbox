@@ -100,14 +100,14 @@ final class MailboxReader
      *
      * @throws \InvalidArgumentException when the folder does not exist
      */
-    public function page(string $folderPath, int $page, ?SearchCriteria $criteria = null, bool $conversations = false): MessagePage
+    public function page(string $folderPath, int $page, ?SearchCriteria $criteria = null, bool $conversations = false, int $perPage = self::PER_PAGE): MessagePage
     {
         $client = $this->select($folderPath);
         $criteria ??= SearchCriteria::all();
         $groups = $conversations ? $client->threads($criteria) : array_map(static fn (int $uid): array => [$uid], $client->searchUids($criteria));
         $total = \count($groups);
-        $page = max(1, min($page, max(1, (int) ceil($total / self::PER_PAGE))));
-        $groups = \array_slice($groups, ($page - 1) * self::PER_PAGE, self::PER_PAGE);
+        $page = max(1, min($page, max(1, (int) ceil($total / $perPage))));
+        $groups = \array_slice($groups, ($page - 1) * $perPage, $perPage);
 
         $byUid = [];
         foreach ($this->summaries($client, array_merge(...$groups ?: [[]]), $folderPath) as $summary) {
@@ -122,7 +122,7 @@ final class MailboxReader
             }
         }
 
-        return new MessagePage($lines, $page, self::PER_PAGE, $total);
+        return new MessagePage($lines, $page, $perPage, $total);
     }
 
     /**
@@ -257,7 +257,14 @@ final class MailboxReader
         }
         $uids = array_filter(range(max($since + 1, $last - 20), $last), static fn (int $uid): bool => $uid > $since);
 
-        return [$last, array_values(array_filter($this->summaries($client, array_values($uids), 'INBOX'), static fn (MessageSummary $m): bool => !$m->seen))];
+        // Messages moved back to the inbox get a new UID but keep their date.
+        $limit = new \DateTimeImmutable('-1 hour');
+        $recent = array_keys(array_filter(
+            $client->fetch(array_values($uids), ['INTERNALDATE']),
+            static fn (array $row): bool => self::internalDate((string) ($row['INTERNALDATE'] ?? '')) > $limit,
+        ));
+
+        return [$last, array_values(array_filter($this->summaries($client, $recent, 'INBOX'), static fn (MessageSummary $m): bool => !$m->seen))];
     }
 
     /**

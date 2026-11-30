@@ -27,7 +27,7 @@ final readonly class SearchQuery
     public static function parse(?string $input): self
     {
         $input = mb_substr(trim((string) $input), 0, 500);
-        preg_match_all('/(?:([a-z]+):)?(?:"([^"]*)"|(\S+))/iu', $input, $matches, \PREG_SET_ORDER);
+        preg_match_all('/(?:([a-z_]+):)?(?:"([^"]*)"|(\S+))/iu', $input, $matches, \PREG_SET_ORDER);
         $terms = [];
         foreach ($matches as $m) {
             $operator = strtolower($m[1] ?? '');
@@ -58,16 +58,25 @@ final readonly class SearchQuery
                 'to' => $criteria->text('TO', $value),
                 'cc' => $criteria->text('CC', $value),
                 'subject' => $criteria->text('SUBJECT', $value),
-                'has' => 'attachment' === strtolower($value) ? $criteria->header('Content-Type', 'multipart/mixed') : $criteria->text('TEXT', $operator.':'.$value),
+                'has' => match (strtolower($value)) {
+                    'attachment' => $criteria->header('Content-Type', 'multipart/mixed'),
+                    // Newsletters and other bulk mail.
+                    'unsubscribe' => $criteria->header('List-Unsubscribe', ''),
+                    default => $criteria->text('TEXT', $operator.':'.$value),
+                },
                 'is' => match (strtolower($value)) {
                     'unread' => $criteria->flag('UNSEEN'),
                     'read' => $criteria->flag('SEEN'),
+                    'unstarred' => $criteria->flag('UNFLAGGED'),
                     'starred', 'flagged' => $criteria->flag('FLAGGED'),
                     'answered', 'replied' => $criteria->flag('ANSWERED'),
                     default => $criteria->text('TEXT', $value),
                 },
                 'before' => self::day($value) ? $criteria->date('BEFORE', self::day($value)) : $criteria->text('TEXT', $value),
                 'after' => self::day($value) ? $criteria->date('SINCE', self::day($value)) : $criteria->text('TEXT', $value),
+                'older_than' => self::ago($value) ? $criteria->date('BEFORE', self::ago($value)) : $criteria->text('TEXT', $value),
+                'newer_than' => self::ago($value) ? $criteria->date('SINCE', self::ago($value)) : $criteria->text('TEXT', $value),
+                'smaller' => null !== self::bytes($value) ? $criteria->smaller(self::bytes($value)) : $criteria->text('TEXT', $value),
                 'larger' => null !== self::bytes($value) ? $criteria->larger(self::bytes($value)) : $criteria->text('TEXT', $value),
                 'label' => null !== ($keyword = $labelKeyword($value)) ? $criteria->keyword($keyword) : $criteria->text('TEXT', $value),
                 default => $criteria->text('TEXT', '' === $operator ? $value : $operator.':'.$value),
@@ -82,6 +91,17 @@ final readonly class SearchQuery
         $day = \DateTimeImmutable::createFromFormat('!Y-m-d', $value);
 
         return false === $day ? null : $day;
+    }
+
+    /** "30d", "6m", "1y" before today. */
+    private static function ago(string $value): ?\DateTimeImmutable
+    {
+        if (1 !== preg_match('/^(\d{1,4})([dwmy])$/i', $value, $m)) {
+            return null;
+        }
+        $unit = ['d' => 'days', 'w' => 'weeks', 'm' => 'months', 'y' => 'years'][strtolower($m[2])];
+
+        return new \DateTimeImmutable("today -{$m[1]} {$unit}");
     }
 
     private static function bytes(string $value): ?int
