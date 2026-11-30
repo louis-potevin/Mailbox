@@ -185,3 +185,4 @@
 .docs__around small { color: var(--mb-text-muted); }
 @media (max-width: 62rem) { .site__columns { grid-template-columns: repeat(2, 1fr); } .strip { grid-template-columns: repeat(2, 1fr); } .move { grid-template-columns: 1fr; gap: 32px; } }
 @media (max-width: 48rem) { .home-plans, .pricing-head, .compare, .move { padding-block: 56px !important; } }
+@media (max-width: 48rem) { .site__head { gap: 2px; padding-inline: 16px; } .site__nav { margin-left: 0; } .site__nav a:nth-child(3) { display: none; } .site__head .button { padding-inline: 10px; } }

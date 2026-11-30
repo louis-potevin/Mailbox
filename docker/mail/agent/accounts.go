@@ -45,6 +45,8 @@ type account struct {
 
 type accountList struct {
 	Accounts []account `json:"accounts"`
+	Total    int       `json:"total"`
+	Disabled int       `json:"disabled"`
 }
 
 func parseAccounts(list string) []account {
@@ -60,14 +62,34 @@ func parseAccounts(list string) []account {
 	return accounts
 }
 
-func listAccounts(ctx context.Context, _ empty) (accountList, error) {
+type accountQuery struct {
+	Search string `json:"search"`
+	Offset int    `json:"offset"`
+	Limit  int    `json:"limit"`
+}
+
+// listAccounts gives one page, and measures only its mailboxes: measuring
+// tens of thousands would take minutes.
+func listAccounts(ctx context.Context, in accountQuery) (accountList, error) {
 	out, err := run(ctx, "", "mailbox-user", "list")
 	if err != nil {
 		return accountList{}, err
 	}
-	accounts := parseAccounts(out)
+	found := []account{}
+	disabled := 0
+	for _, a := range parseAccounts(out) {
+		if in.Search == "" || strings.Contains(a.Address, strings.ToLower(in.Search)) {
+			found = append(found, a)
+			if !a.Enabled {
+				disabled++
+			}
+		}
+	}
+	list := accountList{Total: len(found), Disabled: disabled}
+	start := min(max(in.Offset, 0), len(found))
+	accounts := found[start:min(start+min(max(in.Limit, 0), 200), len(found))]
 	var wg sync.WaitGroup
-	slots := make(chan empty, 4)
+	slots := make(chan empty, 8)
 	for i := range accounts {
 		wg.Add(1)
 		go func() {
@@ -78,7 +100,8 @@ func listAccounts(ctx context.Context, _ empty) (accountList, error) {
 		}()
 	}
 	wg.Wait()
-	return accountList{accounts}, nil
+	list.Accounts = accounts
+	return list, nil
 }
 
 var statusPattern = regexp.MustCompile(`messages=(\d+) vsize=(\d+)`)

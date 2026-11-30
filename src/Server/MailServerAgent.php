@@ -56,11 +56,13 @@ final readonly class MailServerAgent
     }
 
     /**
-     * @return list<array{address: string, enabled: bool, usage: int, messages: int, quota: int}>
+     * @return array{accounts: list<array{address: string, enabled: bool, usage: int, messages: int, quota: int}>, total: int, disabled: int}
      */
-    public function accounts(): array
+    public function accounts(string $search = '', int $offset = 0, int $limit = 50): array
     {
-        return $this->call('GET', '/accounts')['accounts'] ?? [];
+        $data = $this->call('POST', '/accounts/list', ['search' => $search, 'offset' => $offset, 'limit' => $limit]);
+
+        return ['accounts' => $data['accounts'] ?? [], 'total' => (int) ($data['total'] ?? 0), 'disabled' => (int) ($data['disabled'] ?? 0)];
     }
 
     public function createAccount(string $address, #[\SensitiveParameter] string $password, int $quotaMb): void

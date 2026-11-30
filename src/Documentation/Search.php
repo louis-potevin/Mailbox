@@ -17,7 +17,7 @@ final class Search
     /** Words people use for what the documentation calls otherwise. */
     private const array SYNONYMS = [
         '2fa' => ['double', 'authentification', 'verification'], 'a2f' => ['double', 'authentification'], 'mfa' => ['verification', 'authentification'], 'otp' => ['code'],
-        'mdp' => ['mot', 'passe'], 'pwd' => ['password'], 'pass' => ['passe', 'password'], 'spam' => ['indesirable', 'junk'], 'indesirables' => ['spam'], 'junk' => ['spam'],
+        'mdp' => ['mot', 'passe'], 'motdepasse' => ['passe'], 'pwd' => ['password'], 'pass' => ['passe', 'password'], 'spam' => ['indesirable', 'junk'], 'indesirables' => ['spam'], 'junk' => ['spam'],
         'poubelle' => ['corbeille'], 'bin' => ['trash'], 'pj' => ['piece', 'jointe'], 'fichier' => ['piece', 'jointe'], 'file' => ['attachment'],
         'importer' => ['transfert', 'transferer', 'import'], 'migrer' => ['transferer', 'demenagement'], 'migrate' => ['transfer'], 'import' => ['transfer', 'importer'],
         'payer' => ['paiement', 'offre', 'abonner'], 'prix' => ['offre', 'paiement'], 'price' => ['plan', 'payment'], 'facture' => ['factures', 'paiement'], 'invoice' => ['invoices', 'payment'], 'rembourser' => ['retracter', 'rembourse'], 'refund' => ['withdraw', 'refunded'],

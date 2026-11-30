@@ -67,12 +67,12 @@ final class AdminController extends AbstractController
     public function dashboard(): Response
     {
         [$status, $statusError] = $this->tryAgent(fn (): array => $this->agent->status());
-        [$accounts] = $this->tryAgent(fn (): array => $this->agent->accounts());
+        [$accounts] = $this->tryAgent(fn (): array => $this->agent->accounts(limit: 0));
 
         return $this->section('dashboard', [
             'status' => $status,
             'status_error' => $statusError,
-            'accounts' => $accounts ?? [],
+            'accounts' => $accounts ?? ['total' => 0, 'disabled' => 0],
             'recent' => $this->auditEntries->recent(8),
             'blocked_count' => \count($this->blocked->forOwner(null)),
         ]);
@@ -83,21 +83,24 @@ final class AdminController extends AbstractController
     #[Route('/accounts', name: 'app_admin_accounts', methods: ['GET'])]
     public function accounts(Request $request): Response
     {
-        [$accounts, $error] = $this->tryAgent(fn (): array => $this->agent->accounts());
         $search = mb_strtolower(trim($request->query->getString('q')));
-        if (null !== $accounts && '' !== $search) {
-            $accounts = array_values(array_filter($accounts, static fn (array $a): bool => str_contains($a['address'], $search)));
-        }
+        $page = max(1, $request->query->getInt('page', 1));
+        [$list, $error] = $this->tryAgent(fn (): array => $this->agent->accounts($search, 50 * ($page - 1)));
+        $accounts = $list['accounts'] ?? [];
+        $addresses = array_column($accounts, 'address');
 
         $deletions = [];
-        foreach ($this->deletions->findAll() as $deletion) {
+        foreach ($this->deletions->findBy(['owner' => $addresses]) as $deletion) {
             $deletions[$deletion->owner] = $deletion;
         }
 
         return $this->section('accounts', [
             'deletions' => $deletions,
-            'with_2fa' => array_map(static fn (TwoFactor $t): string => $t->owner, array_filter($this->twoFactor->findAll(), static fn (TwoFactor $t): bool => $t->isEnabled())),
-            'accounts' => $accounts ?? [],
+            'with_2fa' => array_map(static fn (TwoFactor $t): string => $t->owner, array_filter($this->twoFactor->findBy(['owner' => $addresses]), static fn (TwoFactor $t): bool => $t->isEnabled())),
+            'accounts' => $accounts,
+            'page' => $page,
+            'pages' => max(1, (int) ceil(($list['total'] ?? 0) / 50)),
+            'total' => $list['total'] ?? 0,
             'agent_error' => $error,
             'search' => $search,
             'default_quota' => $this->instance->current()->defaultQuotaMb,

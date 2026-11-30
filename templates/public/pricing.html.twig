@@ -15,7 +15,7 @@
     <section class="compare">
         <h2>{{ 'In detail'|trans }}</h2>
         <div class="compare__scroll" tabindex="0"><table class="table">
-            <thead><tr><td></td>{% for p in offers %}<th scope="col">{{ p.name }}</th>{% endfor %}</tr></thead>
+            <thead><tr><td></td>{% for p in offers %}<th scope="col">{{ p.name|trans }}</th>{% endfor %}</tr></thead>
             <tbody>
                 <tr><th scope="row">{{ 'Storage'|trans }}</th>{% for p in offers %}<td>{{ (p.quotaMb * 1048576)|file_size }}</td>{% endfor %}</tr>
                 <tr><th scope="row">{{ 'Other mailboxes, each apart'|trans }}</th>{% for p in offers %}<td>{{ p.spaces ?: '–' }}</td>{% endfor %}</tr>

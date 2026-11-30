@@ -6,7 +6,7 @@
 
 {% block main %}
 <div class="docs">
-    <nav class="docs__menu" aria-label="{{ 'Legal'|trans }}">
+    <nav class="docs__menu" aria-label="{{ 'Legal pages'|trans }}">
         <p>{{ 'Legal'|trans }}</p>
         <ul>{% for name, title in menu %}<li><a href="{{ path('app_legal_locale', {_locale: app.request.locale, page: name}) }}" {% if name == page %}aria-current="page"{% endif %}>{{ title }}</a></li>{% endfor %}</ul>
     </nav>

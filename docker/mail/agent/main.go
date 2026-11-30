@@ -71,7 +71,7 @@ func main() {
 func routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.Handle("GET /status", handle(getStatus))
-	mux.Handle("GET /accounts", handle(listAccounts))
+	mux.Handle("POST /accounts/list", handle(listAccounts))
 	mux.Handle("POST /accounts", handle(createAccount))
 	mux.Handle("POST /accounts/password", handle(setPassword))
 	mux.Handle("POST /accounts/enabled", handle(setEnabled))

@@ -14,6 +14,7 @@ use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 use League\CommonMark\Extension\Table\TableExtension;
 use League\CommonMark\MarkdownConverter;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\Cache\CacheInterface;
 
 /** Pages written in Markdown, one folder per language, with the values of this instance. */
 final readonly class MarkdownPages
@@ -21,6 +22,7 @@ final readonly class MarkdownPages
     public function __construct(
         private PublicUrl $url,
         private InstanceSettingsRepository $instance,
+        private CacheInterface $cache,
         #[Autowire('%kernel.project_dir%/content')] private string $root,
         #[Autowire(param: 'mailbox.domain')] private string $domain,
         #[Autowire(param: 'mailbox.hostname')] private string $hostname,
@@ -36,9 +38,13 @@ final readonly class MarkdownPages
     public function page(string $kind, string $locale, string $name): ?Page
     {
         $source = $this->source($kind, $locale, $name);
-        if (null === $source) {
-            return null;
-        }
+
+        // The source carries the values of the instance: a change is seen.
+        return null === $source ? null : $this->cache->get('page.'.$kind.'.'.hash('xxh128', $source), static fn (): Page => self::render($kind, $name, $source));
+    }
+
+    private static function render(string $kind, string $name, string $source): Page
+    {
         $environment = new Environment([
             'html_input' => 'escape',
             'allow_unsafe_links' => false,

@@ -7,12 +7,12 @@
     </header>
     {{ include('admin/_agent.html.twig', {error: status_error}) }}
 
-    {% set used = accounts|reduce((sum, a) => sum + a.usage, 0) %}
+    {% set used = status.stored ?? 0 %}
     <div class="stats">
         <a class="stat" href="{{ path('app_admin_accounts') }}">
             <span class="stat__label">{{ ux_icon('lucide:users', {class: 'icon'}) }} {{ 'Accounts'|trans }}</span>
-            <span class="stat__value">{{ accounts|length }}</span>
-            <span class="stat__meta">{{ '{n} disabled'|trans({n: accounts|filter(a => not a.enabled)|length}) }}</span>
+            <span class="stat__value">{{ accounts.total|format_number }}</span>
+            <span class="stat__meta">{{ '{n} disabled'|trans({n: accounts.disabled}) }}</span>
         </a>
         <div class="stat">
             <span class="stat__label">{{ ux_icon('lucide:hard-drive', {class: 'icon'}) }} {{ 'Mail stored'|trans }}</span>

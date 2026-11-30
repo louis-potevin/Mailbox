@@ -117,4 +117,11 @@
             {% endfor %}
         </tbody>
     </table>
+    {% if pages > 1 %}
+        <nav class="pager" aria-label="{{ 'Pages'|trans }}">
+            <span class="muted">{{ '{from}–{to} of {total}'|trans({from: (page - 1) * 50 + 1, to: min(page * 50, total), total: total}) }}</span>
+            <a class="button button--small" {% if page > 1 %}href="{{ path('app_admin_accounts', {q: search, page: page - 1}) }}"{% else %}aria-disabled="true"{% endif %}>{{ 'Previous'|trans }}</a>
+            <a class="button button--small" {% if page < pages %}href="{{ path('app_admin_accounts', {q: search, page: page + 1}) }}"{% else %}aria-disabled="true"{% endif %}>{{ 'Next'|trans }}</a>
+        </nav>
+    {% endif %}
 {% endblock %}

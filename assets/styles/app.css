@@ -1002,3 +1002,7 @@ button.list__pages:hover { background: var(--mb-hover); }
 .plan__lines li::before { content: ""; position: absolute; left: 2px; top: 0.35em; width: 10px; height: 5px; border: solid var(--mb-success); border-width: 0 0 2px 2px; rotate: -45deg; }
 .plan__choice { display: grid; gap: 8px; margin: auto 0 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--mb-border); }
 .plan__choice label { display: flex; gap: 8px; align-items: baseline; cursor: pointer; }
+
+.pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+.setting > .button { justify-self: start; }

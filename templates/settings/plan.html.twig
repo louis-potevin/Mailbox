@@ -13,7 +13,7 @@
     {% if paid %}<p class="notice" role="status">{{ ux_icon('lucide:check', {class: 'icon'}) }} <span>{{ 'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.'|trans }}</span></p>{% endif %}
 
     <section class="setting">
-        <h2>{{ plan ? plan.name : 'None'|trans }}</h2>
+        <h2>{{ plan ? plan.name|trans : 'None'|trans }}</h2>
         {% if plan %}<ul class="plan__lines">{{ plans.lines(plan) }}</ul>{% endif %}
         {% if subscription and subscription.isInForce %}
             <p class="setting__help">
@@ -42,7 +42,7 @@
                     <form class="plan {{ p.highlighted ? 'plan--highlighted' }}" method="post" action="{{ path('app_plan_checkout') }}" data-turbo="false">
                         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                         <input type="hidden" name="plan" value="{{ p.id }}">
-                        <h3>{{ p.name }}</h3>
+                        <h3>{{ p.name|trans }}</h3>
                         <p class="muted">{{ p.tagline|trans }}</p>
                         <ul class="plan__lines">{{ plans.lines(p) }}</ul>
                         <fieldset class="plan__choice"><legend class="visually-hidden">{{ 'Payment'|trans }}</legend>
