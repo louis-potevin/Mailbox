@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\OAuth;
 
+use App\Security\SecretBox;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Lock\LockFactory;
 
@@ -18,17 +19,18 @@ final readonly class CodeStore
     public function __construct(
         private CacheItemPoolInterface $cacheApp,
         private LockFactory $locks,
+        private SecretBox $box,
     ) {
     }
 
     /**
      * @param array{owner: string, client: string, name: string, redirect: string, challenge: string, scopes: list<string>, resource: string} $grant
      */
-    public function create(array $grant): string
+    public function create(array $grant, #[\SensitiveParameter] ?string $mailKey): string
     {
         $code = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
         $item = $this->cacheApp->getItem(self::key($code));
-        $this->cacheApp->save($item->set($grant + ['expires' => time() + self::LIFETIME, 'used' => null])->expiresAfter(3600));
+        $this->cacheApp->save($item->set($grant + ['mailKey' => null === $mailKey ? null : $this->box->sealWith('oauth-code', $code, $mailKey), 'expires' => time() + self::LIFETIME, 'used' => null])->expiresAfter(3600));
 
         return $code;
     }
@@ -59,7 +61,9 @@ final readonly class CodeStore
             if ($grant['expires'] < time()) {
                 return null;
             }
+            $grant['mailKey'] = \is_string($grant['mailKey'] ?? null) ? $this->box->openWith('oauth-code', $code, $grant['mailKey']) : null;
             $issued = $exchange($grant);
+            $grant['mailKey'] = null;
             // Even a refused try uses the code up.
             $this->cacheApp->save($item->set(['used' => $issued['id'] ?? ''] + $grant)->expiresAfter(3600));
 

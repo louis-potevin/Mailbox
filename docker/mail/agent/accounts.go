@@ -169,11 +169,25 @@ func createAccount(ctx context.Context, in newAccount) (empty, error) {
 type passwordChange struct {
 	Address  string `json:"address"`
 	Password string `json:"password"`
+	// The mail key, when the account's owner changes it: the messages stay
+	// open. Without it (an administrator), they are locked.
+	Key string `json:"key"`
 }
 
 func setPassword(ctx context.Context, in passwordChange) (empty, error) {
 	if err := checkPassword(in.Password); err != nil {
 		return empty{}, err
+	}
+	if in.Key != "" {
+		if err := checkAddress(in.Address); err != nil {
+			return empty{}, err
+		}
+		if !keyPattern(in.Key) {
+			return empty{}, errLocked
+		}
+		if err := relock(in.Address, in.Key, in.Password); err != nil {
+			return empty{}, err
+		}
 	}
 	return accountCommand(ctx, in.Password+"\n", "passwd", in.Address)
 }

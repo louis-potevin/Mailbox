@@ -23,11 +23,12 @@ final class CredentialVault
     /**
      * @param string|null $accountKey see AccountKeys; null to keep the one of the session
      */
-    public function store(Request $request, Response $response, #[\SensitiveParameter] string $password, #[\SensitiveParameter] ?string $accountKey = null): void
+    public function store(Request $request, Response $response, #[\SensitiveParameter] string $password, #[\SensitiveParameter] ?string $accountKey = null, #[\SensitiveParameter] ?string $mailKey = null): void
     {
+        $mailKey ??= $this->mailKey($request);
         $accountKey ??= $this->accountKey($request);
         $session = $this->read($request)['s'] ?? null;
-        $payload = (string) json_encode(['s' => $session, 'p' => $password, 'k' => null === $accountKey ? null : sodium_bin2base64($accountKey, \SODIUM_BASE64_VARIANT_ORIGINAL)]);
+        $payload = (string) json_encode(['m' => $mailKey, 's' => $session, 'p' => $password, 'k' => null === $accountKey ? null : sodium_bin2base64($accountKey, \SODIUM_BASE64_VARIANT_ORIGINAL)]);
         $key = sodium_crypto_secretbox_keygen();
         $nonce = random_bytes(\SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
         $ciphertext = sodium_crypto_secretbox($payload, $nonce, $key);
@@ -59,11 +60,30 @@ final class CredentialVault
         return null === $key ? null : sodium_base642bin($key, \SODIUM_BASE64_VARIANT_ORIGINAL);
     }
 
+    /** The key of the messages (App\Server\MailServerAgent::openMailKey); null when they are locked. */
+    public function mailKey(Request $request): ?string
+    {
+        return $this->read($request)['m'] ?? null;
+    }
+
+    public function setMailKey(Request $request, #[\SensitiveParameter] string $mailKey): void
+    {
+        $this->change($request, ['m' => $mailKey]);
+    }
+
     /**
      * A password of the mail server for this session alone: random, quick to
      * check, and refused as soon as the session ends.
      */
     public function setSessionPassword(Request $request, #[\SensitiveParameter] string $password): void
+    {
+        $this->change($request, ['s' => $password]);
+    }
+
+    /**
+     * @param array<string, string> $values
+     */
+    private function change(Request $request, #[\SensitiveParameter] array $values): void
     {
         $data = $this->read($request);
         $key = $this->key($request);
@@ -71,7 +91,7 @@ final class CredentialVault
             return;
         }
         $nonce = random_bytes(\SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
-        $request->getSession()->set(self::SESSION_KEY, sodium_bin2base64($nonce.sodium_crypto_secretbox((string) json_encode(['s' => $password] + $data), $nonce, $key), \SODIUM_BASE64_VARIANT_ORIGINAL));
+        $request->getSession()->set(self::SESSION_KEY, sodium_bin2base64($nonce.sodium_crypto_secretbox((string) json_encode($values + $data), $nonce, $key), \SODIUM_BASE64_VARIANT_ORIGINAL));
     }
 
     /** What the mail server is given: the session's password, or the account's. */
@@ -94,7 +114,7 @@ final class CredentialVault
     }
 
     /**
-     * @return array{p: string, k: string|null, s: string|null}|null
+     * @return array{p: string, k: string|null, s: string|null, m: string|null}|null
      */
     private function read(Request $request): ?array
     {
@@ -120,7 +140,7 @@ final class CredentialVault
 
         $data = false === $password ? null : json_decode($password, true);
 
-        return \is_array($data) && \is_string($data['p'] ?? null) ? ['p' => $data['p'], 'k' => \is_string($data['k'] ?? null) ? $data['k'] : null, 's' => \is_string($data['s'] ?? null) ? $data['s'] : null] : null;
+        return \is_array($data) && \is_string($data['p'] ?? null) ? ['p' => $data['p'], 'k' => \is_string($data['k'] ?? null) ? $data['k'] : null, 's' => \is_string($data['s'] ?? null) ? $data['s'] : null, 'm' => \is_string($data['m'] ?? null) ? $data['m'] : null] : null;
     }
 
     public function clear(Request $request, Response $response): void

@@ -10,6 +10,7 @@ use App\Repository\InstanceSettingsRepository;
 use App\Repository\TwoFactorRepository;
 use App\Repository\WebSessionRepository;
 use App\Security\Credentials;
+use App\Security\MailKey;
 use App\Security\MailPassword;
 use App\Security\MailUser;
 use App\Security\PasswordCheck;
@@ -86,7 +87,7 @@ final class SecuritySettingsController extends AbstractController
 
     #[Route('/password', name: 'app_settings_password', methods: ['POST'])]
     #[IsCsrfTokenValid('settings')]
-    public function password(Request $request, #[CurrentUser] MailUser $user, Credentials $credentials, MailPassword $passwords, SecurityNotifier $notifier): RedirectResponse
+    public function password(Request $request, #[CurrentUser] MailUser $user, Credentials $credentials, MailPassword $passwords, MailKey $mailKey, SecurityNotifier $notifier): RedirectResponse
     {
         $p = $request->getPayload();
         $new = $p->getString('new_password');
@@ -101,7 +102,7 @@ final class SecuritySettingsController extends AbstractController
             if (null !== $error) {
                 throw new \InvalidArgumentException($error);
             }
-            $this->agent->changeOwnPassword($user->getAddress(), $p->getString('current_password'), $new);
+            $this->agent->changeOwnPassword($user->getAddress(), $p->getString('current_password'), $new, $mailKey->current());
             $credentials->change($request, $response, $user->getAddress(), $passwords->effective($user->getAddress(), $new));
             $this->endOtherSessions($request, $user);
             $notifier->alert($user->getAddress(), 'Your password was changed', 'The password of your account was changed.');

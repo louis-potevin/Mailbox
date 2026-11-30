@@ -9,6 +9,7 @@ use App\Entity\ConnectedAccount;
 use App\Repository\ConnectedAccountRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Security\MailUser;
+use App\Server\MailServerAgent;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Attribute\AsTwigFilter;
@@ -22,6 +23,7 @@ final readonly class SpaceExtension
         private Plans $plans,
         private InstanceSettingsRepository $instance,
         private RequestStack $requests,
+        private MailServerAgent $agent,
     ) {
     }
 
@@ -45,6 +47,12 @@ final readonly class SpaceExtension
         $user = $this->security->getUser();
 
         return $user instanceof MailUser ? $user->space() : null;
+    }
+
+    #[AsTwigFunction('agent_configured')]
+    public function agentConfigured(): bool
+    {
+        return $this->agent->isConfigured();
     }
 
     #[AsTwigFunction('plans_enabled')]

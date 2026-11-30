@@ -3,13 +3,15 @@
 # Mirrors the setup described in docs/mail-server.md for a Debian host.
 FROM docker.io/library/golang:1-trixie AS agent
 WORKDIR /src
+COPY agent/go.mod agent/go.sum ./
+RUN go mod download
 COPY agent/ .
 RUN CGO_ENABLED=0 go vet ./... && CGO_ENABLED=0 go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /mailbox-agent .
 
 FROM docker.io/library/debian:trixie-slim
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      postfix dovecot-imapd dovecot-lmtpd dovecot-sieve dovecot-auth-lua rspamd valkey-server \
+      postfix dovecot-imapd dovecot-lmtpd dovecot-sieve dovecot-auth-lua lua-luaossl rspamd valkey-server \
       ca-certificates openssl procps \
  && rm -rf /var/lib/apt/lists/*
 
@@ -20,7 +22,7 @@ RUN groupadd -g 5000 vmail \
 
 COPY --from=agent /mailbox-agent /usr/local/bin/mailbox-agent
 COPY dovecot/dovecot.conf /etc/dovecot/dovecot.conf
-COPY dovecot/app-passwords.lua /etc/dovecot/app-passwords.lua
+COPY dovecot/credentials.lua /etc/dovecot/credentials.lua
 COPY sieve/ /etc/dovecot/sieve/
 COPY postfix/main.cf postfix/master.cf /etc/postfix/
 COPY rspamd/ /etc/rspamd/local.d/

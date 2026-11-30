@@ -9,10 +9,8 @@ import (
 	"net/mail"
 	"os"
 	"os/exec"
-	"os/user"
 	"path/filepath"
 	"regexp"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -20,8 +18,8 @@ import (
 
 // ---- Application passwords -----------------------------------------------------
 //
-// One file per account, one line each: "id usage {SHA256}hash", read by Dovecot
-// through dovecot/app-passwords.lua. They are long and random, so a plain digest is
+// One file per account, one line each: "id usage {SHA256}hash salt locked",
+// read by Dovecot through dovecot/credentials.lua. They are long and random, so a plain digest is
 // enough (there is nothing to guess) and keeps every connection fast.
 
 const appsDirectory = "/var/lib/mailbox/apps"
@@ -37,6 +35,9 @@ type appPassword struct {
 	ID       string `json:"id"`
 	Usage    string `json:"usage"`
 	Password string `json:"password"`
+	// The mail key, to be locked with this password; empty for an account
+	// without encryption.
+	Key string `json:"key"`
 }
 
 func (p appPassword) line() (string, error) {
@@ -50,7 +51,17 @@ func (p appPassword) line() (string, error) {
 		return "", userError("Application passwords need at least 20 characters.")
 	}
 	sum := sha256.Sum256([]byte(p.Password))
-	return fmt.Sprintf("%s %s {SHA256}%s\n", p.ID, p.Usage, base64.StdEncoding.EncodeToString(sum[:])), nil
+	locked := "- -"
+	if p.Key != "" {
+		if !keyPattern(p.Key) {
+			return "", userError("This application password cannot be created.")
+		}
+		var err error
+		if locked, err = lock(p.Key, p.Password, false); err != nil {
+			return "", err
+		}
+	}
+	return fmt.Sprintf("%s %s {SHA256}%s %s\n", p.ID, p.Usage, base64.StdEncoding.EncodeToString(sum[:]), locked), nil
 }
 
 // withoutApp drops the line of one application password, or all of them when
@@ -59,7 +70,7 @@ func withoutApp(content, id string) string {
 	var kept strings.Builder
 	for line := range strings.Lines(content) {
 		f := strings.Fields(line)
-		if len(f) != 3 || id == "" || f[0] == id {
+		if len(f) != 5 || id == "" || f[0] == id {
 			continue
 		}
 		kept.WriteString(line)
@@ -84,21 +95,17 @@ func changeApps(address string, f func(content string) string) error {
 		}
 		return nil
 	}
-	group, err := user.LookupGroup("dovecot")
-	if err != nil {
-		return err
-	}
-	gid, err := strconv.Atoi(group.Gid)
-	if err != nil {
-		return err
-	}
 	if err := writeFile(path, []byte(after), 0o640); err != nil {
 		return err
 	}
-	return os.Chown(path, 0, gid)
+	return dovecotOwned(path)
 }
 
 func createApp(_ context.Context, in appPassword) (empty, error) {
+	if in.Key == "" && hasKeys(in.Address) {
+		// It would sign in and read nothing.
+		return empty{}, errLocked
+	}
 	line, err := in.line()
 	if err != nil {
 		return empty{}, err

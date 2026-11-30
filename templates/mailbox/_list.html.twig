@@ -81,6 +81,9 @@
         {% endif %}
     </header>
 
+    {% if current and current.isInbox and not space() and not user_settings().recoveryKeyAt and agent_configured() %}
+        <p class="list__notice">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} <span>{{ 'Keep your recovery key safe, or a forgotten password means losing every message.'|trans }}</span> <a class="button button--small" href="{{ path('app_settings_security') }}#encryption" data-turbo-frame="_top">{{ 'Create it'|trans }}</a></p>
+    {% endif %}
     <p class="list__new" data-live-target="bar" hidden><a href="{{ app.request.requestUri }}" data-turbo-action="replace"></a></p>
 
     {# Takes the place of the message toolbar while messages are selected. #}

@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Unlock your messages'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block body %}
+    <main class="auth">
+        <div class="auth__card auth__card--wide">
+            <div class="auth__brand">{{ ux_icon('lucide:lock', {class: 'icon'}) }}<div><h1>{{ 'Unlock your messages'|trans }}</h1><small>{{ app.user.address }}</small></div></div>
+            <p>{{ 'Your password was reset by someone else than you. Your messages are encrypted: whoever reset it cannot read them, and only you can open them.'|trans }}</p>
+            {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
+            <form class="auth__form" method="post" data-turbo="false">
+                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                <div class="field"><label for="secret">{{ 'Recovery key, or former password'|trans }}</label><input class="input" type="password" id="secret" name="secret" autocomplete="off" required autofocus></div>
+                <button class="button button--primary button--block button--large">{{ 'Unlock'|trans }}</button>
+            </form>
+            <details class="disclosure">
+                <summary>{{ 'I have neither'|trans }}</summary>
+                <form class="auth__form" method="post" data-turbo="false">
+                    <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                    <input type="hidden" name="do" value="restart">
+                    <p>{{ 'You can start again with new keys: you will receive and send as before, but the messages of until now will never be readable again, by anyone.'|trans }}</p>
+                    <div class="field"><label for="confirm">{{ 'Type {address}'|trans({address: app.user.address}) }}</label><input class="input" id="confirm" name="confirm" autocomplete="off" required></div>
+                    <button class="button button--danger button--block">{{ 'Give up the old messages'|trans }}</button>
+                </form>
+            </details>
+            <ul class="auth__choices"><li><a href="{{ path('app_logout', {_csrf_token: csrf_token('logout')}) }}" data-turbo="false">{{ 'Sign out'|trans }}</a></li></ul>
+        </div>
+    </main>
+{% endblock %}

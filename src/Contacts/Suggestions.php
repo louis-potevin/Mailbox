@@ -12,6 +12,9 @@ use App\Mail\Exception\MailServerUnavailable;
 use App\Mail\MailboxReader;
 use App\Mail\MailboxSession;
 use App\Repository\ContactRepository;
+use App\Security\AccountKeys;
+use App\Security\Credentials;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use ZBateson\MailMimeParser\Header\AddressHeader;
@@ -33,6 +36,9 @@ final readonly class Suggestions
         private MailboxSession $mailbox,
         private MailboxReader $reader,
         private CacheInterface $cache,
+        private AccountKeys $keys,
+        private Credentials $credentials,
+        private RequestStack $requests,
     ) {
     }
 
@@ -78,7 +84,9 @@ final readonly class Suggestions
      */
     private function correspondents(string $owner): array
     {
-        return $this->cache->get(self::cacheKey($owner), function (ItemInterface $item): array {
+        $key = $this->key();
+        // Who one writes to is as private as the messages: sealed.
+        $sealed = $this->cache->get(self::cacheKey($owner), function (ItemInterface $item) use ($key): string {
             $item->expiresAfter(900);
             $people = [];
             $add = static function (Address $a, float $score) use (&$people): void {
@@ -111,8 +119,18 @@ final readonly class Suggestions
                 $item->expiresAfter(10);
             }
 
-            return $people;
+            return $this->keys->seal($key, (string) json_encode($people));
         });
+        $people = json_decode((string) $this->keys->unseal($key, $sealed), true);
+
+        return \is_array($people) ? $people : [];
+    }
+
+    private function key(): string
+    {
+        $request = $this->requests->getMainRequest() ?? throw new \LogicException('No request.');
+
+        return $this->credentials->key($request, strtok($this->mailbox->owner(), '#') ?: '');
     }
 
     /**

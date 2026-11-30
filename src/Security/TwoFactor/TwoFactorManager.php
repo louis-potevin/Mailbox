@@ -9,6 +9,7 @@ use App\Entity\TwoFactor;
 use App\Repository\AppPasswordRepository;
 use App\Repository\TwoFactorRepository;
 use App\Security\Credentials;
+use App\Security\MailKey;
 use App\Security\MailPassword;
 use App\Security\MailUser;
 use App\Security\SecretBox;
@@ -33,6 +34,7 @@ final readonly class TwoFactorManager
         private MailPassword $passwords,
         private MailServerAgent $agent,
         private Credentials $credentials,
+        private MailKey $mailKey,
         private SecretBox $box,
         private SecurityNotifier $notifier,
         private ClockInterface $clock,
@@ -105,7 +107,7 @@ final readonly class TwoFactorManager
         };
         if (!$settings->isEnabled()) {
             if ($settings->derivedPassword) {
-                $this->agent->setServerPassword($address, $password);
+                $this->agent->setServerPassword($address, $password, $this->mailKey->current());
                 $settings->derivedPassword = false;
                 $this->credentials->change($request, $response, $address, $password);
             }
@@ -129,7 +131,7 @@ final readonly class TwoFactorManager
             return;
         }
         $derived = $this->passwords->derive($address, $password);
-        $this->agent->setServerPassword($address, $derived);
+        $this->agent->setServerPassword($address, $derived, $this->mailKey->current());
         $settings->derivedPassword = true;
         $this->save($settings);
         $this->credentials->change($request, $response, $address, $derived);
@@ -181,7 +183,7 @@ final readonly class TwoFactorManager
     {
         $secret = self::randomCode(20);
         $app = new AppPassword($address, $name, $usage);
-        $this->agent->createAppPassword($address, $app->id, $usage, $secret);
+        $this->agent->createAppPassword($address, $app->id, $usage, $secret, $this->mailKey->current());
         $this->appPasswords->save($app);
         $this->notifier->alert($address, 'New application password', 'An application password was created: {name}.', ['name' => $name]);
 

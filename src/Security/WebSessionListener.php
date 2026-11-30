@@ -94,14 +94,15 @@ final readonly class WebSessionListener
         }
     }
 
-    private function givePassword(Request $request, WebSession $session): void
+    public function givePassword(Request $request, WebSession $session): void
     {
-        if (!$this->agent->isConfigured()) {
+        $mailKey = $this->vault->mailKey($request);
+        if (!$this->agent->isConfigured() || null === $mailKey) {
             return;
         }
         $password = bin2hex(random_bytes(24));
         try {
-            $this->agent->createAppPassword($session->owner, $session->passwordId(), 'all', $password);
+            $this->agent->createAppPassword($session->owner, $session->passwordId(), 'all', $password, $mailKey);
             $this->vault->setSessionPassword($request, $password);
         } catch (AgentException $e) {
             // The account's own password does as well, more slowly.

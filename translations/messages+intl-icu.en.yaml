@@ -148,3 +148,5 @@
 "{n} messages sent per hour": "{n} messages sent per hour"
 "Messages weigh {stored} and take {disk} on disk, compressed without loss.": "Messages weigh {stored} and take {disk} on disk, compressed without loss."
 "{n} % saved.": "{n} % saved."
+"Created on {date}": "Created on {date}"
+"locked": "Your messages are locked: unlock them first."

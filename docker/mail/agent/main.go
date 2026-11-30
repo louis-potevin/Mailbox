@@ -34,6 +34,13 @@ func main() {
 		}
 		return
 	}
+	if len(os.Args) > 2 && os.Args[1] == "keys" {
+		if err := keysCommand(os.Args[2:]); err != nil {
+			slog.Error("keys not made", "error", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if len(os.Args) != 2 || os.Args[1] != "serve" {
 		fmt.Fprintln(os.Stderr, "usage: mailbox-agent serve|apply")
 		os.Exit(2)
@@ -79,6 +86,10 @@ func routes() http.Handler {
 	mux.Handle("POST /accounts/delete", handle(deleteAccount))
 	mux.Handle("POST /app-passwords", handle(createApp))
 	mux.Handle("POST /app-passwords/delete", handle(deleteApp))
+	mux.Handle("POST /keys/open", handle(openKey))
+	mux.Handle("POST /keys/recover", handle(recoverKey))
+	mux.Handle("POST /keys/restart", handle(restartKeys))
+	mux.Handle("POST /keys/recovery", handle(setRecovery))
 	mux.Handle("POST /notices", handle(sendNotice))
 	mux.Handle("PUT /sieve", handle(putSieve))
 	mux.Handle("PUT /blocklist", handle(putBlocklist))

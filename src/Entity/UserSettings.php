@@ -86,6 +86,10 @@ class UserSettings
     #[ORM\Column]
     public bool $keyboardShortcuts = true;
 
+    /** When the recovery key of the messages was last created. */
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    public ?\DateTimeImmutable $recoveryKeyAt = null;
+
     /** Terms of use accepted when registering. */
     #[ORM\Column(length: 10, options: ['default' => ''])]
     public string $termsVersion = '';

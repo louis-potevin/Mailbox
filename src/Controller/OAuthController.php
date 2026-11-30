@@ -12,6 +12,7 @@ use App\OAuth\ClientResolver;
 use App\OAuth\CodeStore;
 use App\Repository\InstanceSettingsRepository;
 use App\Security\ContentSecurityPolicy;
+use App\Security\MailKey;
 use App\Security\MailUser;
 use App\Security\RequiresSudo;
 use App\Server\AgentException;
@@ -115,7 +116,7 @@ final class OAuthController extends AbstractController
     #[Route('/oauth/authorize', name: 'oauth_decide', methods: ['POST'])]
     #[RequiresSudo]
     #[IsCsrfTokenValid('oauth')]
-    public function decide(Request $request, #[CurrentUser] MailUser $user): Response
+    public function decide(Request $request, #[CurrentUser] MailUser $user, MailKey $mailKey): Response
     {
         $p = $request->getPayload();
         $asked = $this->asked($p);
@@ -130,7 +131,7 @@ final class OAuthController extends AbstractController
         $code = $this->codes->create([
             'owner' => $user->getAddress(), 'client' => $asked->client->id, 'name' => $asked->client->name, 'redirect' => $p->getString('redirect_uri'),
             'challenge' => $asked->challenge, 'scopes' => $scopes, 'resource' => $asked->resource,
-        ]);
+        ], $mailKey->current());
 
         return new RedirectResponse($asked->answer(['code' => $code], $this->url->base()), 303, ['Referrer-Policy' => 'no-referrer']);
     }
@@ -217,7 +218,7 @@ final class OAuthController extends AbstractController
                 return null;
             }
 
-            return $this->tokens->connect($grant['owner'], $grant['name'], $client, $grant['scopes'], $grant['resource']) + ['scopes' => $grant['scopes']];
+            return $this->tokens->connect($grant['owner'], $grant['name'], $client, $grant['scopes'], $grant['resource'], $grant['mailKey']) + ['scopes' => $grant['scopes']];
         }, fn (string $id) => $this->tokens->revokeById($id));
 
         return null === $issued ? $this->error('invalid_grant') : $this->issued($issued);

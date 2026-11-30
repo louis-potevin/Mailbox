@@ -70,9 +70,9 @@ final readonly class MailServerAgent
         $this->call('POST', '/accounts', ['address' => $address, 'password' => $password, 'quota_mb' => $quotaMb]);
     }
 
-    public function setPassword(string $address, #[\SensitiveParameter] string $password): void
+    public function setPassword(string $address, #[\SensitiveParameter] string $password, #[\SensitiveParameter] ?string $mailKey = null): void
     {
-        $this->call('POST', '/accounts/password', ['address' => $address, 'password' => $this->passwords->effective($address, $password)]);
+        $this->setServerPassword($address, $this->passwords->effective($address, $password), $mailKey);
     }
 
     public function setEnabled(string $address, bool $enabled): void
@@ -96,7 +96,7 @@ final readonly class MailServerAgent
      *
      * @throws \InvalidArgumentException with a message for the user
      */
-    public function changeOwnPassword(string $address, #[\SensitiveParameter] string $current, #[\SensitiveParameter] string $new): void
+    public function changeOwnPassword(string $address, #[\SensitiveParameter] string $current, #[\SensitiveParameter] string $new, #[\SensitiveParameter] ?string $mailKey): void
     {
         try {
             $client = $this->imap->connect($address, $this->passwords->effective($address, $current));
@@ -104,16 +104,16 @@ final readonly class MailServerAgent
         } catch (InvalidCredentials) {
             throw new \InvalidArgumentException('Your current password is not correct.');
         }
-        $this->setPassword($address, $new);
+        $this->setPassword($address, $new, $mailKey);
     }
 
     /**
      * Replaces what the mail server expects, without changing the account's
      * password (see MailPassword).
      */
-    public function setServerPassword(string $address, #[\SensitiveParameter] string $password): void
+    public function setServerPassword(string $address, #[\SensitiveParameter] string $password, #[\SensitiveParameter] ?string $mailKey = null): void
     {
-        $this->call('POST', '/accounts/password', ['address' => $address, 'password' => $password]);
+        $this->call('POST', '/accounts/password', ['address' => $address, 'password' => $password, 'key' => $mailKey ?? '']);
     }
 
     /**
@@ -121,15 +121,62 @@ final readonly class MailServerAgent
      *
      * @param 'all'|'imap'|'smtp' $usage
      */
-    public function createAppPassword(string $address, string $id, string $usage, #[\SensitiveParameter] string $password): void
+    public function createAppPassword(string $address, string $id, string $usage, #[\SensitiveParameter] string $password, #[\SensitiveParameter] ?string $mailKey): void
     {
-        $this->call('POST', '/app-passwords', ['address' => $address, 'id' => $id, 'usage' => $usage, 'password' => $password]);
+        $this->call('POST', '/app-passwords', ['address' => $address, 'id' => $id, 'usage' => $usage, 'password' => $password, 'key' => $mailKey ?? '']);
     }
 
     /** @param string|null $id null for all those of the account */
     public function deleteAppPassword(string $address, ?string $id, bool $quiet = false): void
     {
         $this->call('POST', '/app-passwords/delete', ['address' => $address, 'id' => $id ?? '', 'quiet' => $quiet]);
+    }
+
+    /**
+     * The key of the account's messages, for who knows its password.
+     *
+     * @return string|null null when they are locked: the password was reset
+     */
+    public function openMailKey(string $address, #[\SensitiveParameter] string $password): ?string
+    {
+        try {
+            return (string) $this->call('POST', '/keys/open', ['address' => $address, 'password' => $password])['key'];
+        } catch (AgentException $e) {
+            if ('locked' === $e->getMessage()) {
+                return null;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Unlocks the messages with the recovery key or the former password, and
+     * locks them with the one in force.
+     *
+     * @return string|null null when the secret is wrong
+     */
+    public function recoverMailKey(string $address, #[\SensitiveParameter] string $secret, #[\SensitiveParameter] string $password): ?string
+    {
+        try {
+            return (string) $this->call('POST', '/keys/recover', ['address' => $address, 'secret' => $secret, 'password' => $password])['key'];
+        } catch (AgentException $e) {
+            if ('wrong secret' === $e->getMessage()) {
+                return null;
+            }
+            throw $e;
+        }
+    }
+
+    /** New keys: the messages of before stay unreadable for good. */
+    public function restartMailKey(string $address, #[\SensitiveParameter] string $password): string
+    {
+        return (string) $this->call('POST', '/keys/restart', ['address' => $address, 'password' => $password])['key'];
+    }
+
+    /** A new recovery key, to show once. */
+    public function newRecoveryKey(string $address, #[\SensitiveParameter] string $mailKey): string
+    {
+        return (string) $this->call('POST', '/keys/recovery', ['address' => $address, 'key' => $mailKey])['key'];
     }
 
     /** A message of the service itself, from no-reply. */

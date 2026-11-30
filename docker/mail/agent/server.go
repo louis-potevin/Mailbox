@@ -1,9 +1,6 @@
 package main
 
 import (
-	"time"
-	"sync"
-	"strconv"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -11,8 +8,11 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
+	"sync"
 	"syscall"
+	"time"
 )
 
 const (
@@ -322,7 +322,7 @@ func (s settings) rspamd() map[string]string {
 		greylist = fmt.Sprint(max(1, s.SpamThreshold-2))
 	}
 	return map[string]string{
-		"actions.conf": fmt.Sprintf("reject = %d;\nadd_header = %d;\ngreylist = %s;\n", s.SpamThreshold+9, s.SpamThreshold, greylist),
+		"actions.conf":  fmt.Sprintf("reject = %d;\nadd_header = %d;\ngreylist = %s;\n", s.SpamThreshold+9, s.SpamThreshold, greylist),
 		"greylist.conf": fmt.Sprintf("enabled = %t;\n", s.Greylisting),
 		// Per signed-in sender: limits the damage of a stolen password.
 		"ratelimit.conf": fmt.Sprintf("rates {\n  user = {\n    bucket = { burst = %d; rate = \"%d / 1h\"; }\n  }\n}\n", s.HourlyLimit, s.HourlyLimit),

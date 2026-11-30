@@ -78,11 +78,25 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
         $response = new RedirectResponse($target);
         // What the mail server accepted: not always what was typed (MailPassword).
         $password = $this->accepted ?? throw new \LogicException('Not checked.');
-        $this->vault->store($request, $response, $password, $this->keys->open($token->getUserIdentifier(), $password));
+        $this->vault->store($request, $response, $password, $this->keys->open($token->getUserIdentifier(), $password), $this->mailKey($request, $token->getUserIdentifier(), $password));
         $this->accepted = null;
         $this->sudo->grant($request);
 
         return $response;
+    }
+
+    /** The key of the messages; without it, only unlocking them is offered. */
+    private function mailKey(Request $request, string $address, #[\SensitiveParameter] string $password): ?string
+    {
+        if (!$this->agent->isConfigured()) {
+            return null;
+        }
+        $key = $this->agent->openMailKey($address, $password);
+        if (null === $key) {
+            $request->getSession()->set(MailKey::LOCKED, true);
+        }
+
+        return $key;
     }
 
     /**

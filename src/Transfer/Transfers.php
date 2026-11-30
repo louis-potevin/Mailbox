@@ -10,6 +10,7 @@ use App\Entity\TransferJob;
 use App\Repository\ConnectedAccountRepository;
 use App\Repository\LabelRepository;
 use App\Repository\TransferJobRepository;
+use App\Security\MailKey;
 use App\Security\SecretBox;
 use App\Server\AgentException;
 use App\Server\MailServerAgent;
@@ -25,6 +26,7 @@ final readonly class Transfers
         private LabelRepository $labels,
         private MailServerAgent $agent,
         private SecretBox $box,
+        private MailKey $mailKey,
     ) {
     }
 
@@ -55,7 +57,7 @@ final readonly class Transfers
         }
         // A password for this transfer alone: it ends with it.
         $target = bin2hex(random_bytes(24));
-        $this->agent->createAppPassword($job->owner, $job->id, 'imap', $target);
+        $this->agent->createAppPassword($job->owner, $job->id, 'imap', $target, $this->mailKey->current());
         $job->targetSecret = $this->box->seal('transfer:'.$job->id, $target);
         $job->sourceSecret = $this->box->seal('transfer:'.$job->id, $password);
         $this->jobs->save($job);

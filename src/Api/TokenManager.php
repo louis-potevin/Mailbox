@@ -6,6 +6,7 @@ namespace App\Api;
 
 use App\Entity\ApiToken;
 use App\Repository\ApiTokenRepository;
+use App\Security\MailKey;
 use App\Security\SecretBox;
 use App\Server\MailServerAgent;
 use App\Server\SecurityNotifier;
@@ -30,6 +31,7 @@ final readonly class TokenManager
         private MailServerAgent $agent,
         private SecretBox $box,
         private SecurityNotifier $notifier,
+        private MailKey $mailKey,
     ) {
     }
 
@@ -48,7 +50,7 @@ final readonly class TokenManager
         $access = new ApiToken($owner, $name, $scopes);
         $access->expiresAt = $expiresAt;
         $token = self::generate(self::PERSONAL);
-        $this->attach($access, $token, $this->newPassword($access));
+        $this->attach($access, $token, $this->newPassword($access, $this->mailKey->current()));
         $this->tokens->save($access);
         $this->notifier->alert($owner, 'New API token', 'An API token was created for your account: {name} ({scopes}).', ['name' => $name, 'scopes' => implode(', ', $scopes)]);
 
@@ -60,12 +62,12 @@ final readonly class TokenManager
      *
      * @return array{access: string, refresh: string, id: string}
      */
-    public function connect(string $owner, string $name, string $clientId, array $scopes, string $resource): array
+    public function connect(string $owner, string $name, string $clientId, array $scopes, string $resource, #[\SensitiveParameter] ?string $mailKey): array
     {
         $access = new ApiToken($owner, $name, $scopes);
         $access->clientId = $clientId;
         $access->resource = $resource;
-        $pair = $this->issue($access, $this->newPassword($access));
+        $pair = $this->issue($access, $this->newPassword($access, $mailKey));
         $this->notifier->alert($owner, 'Application connected', 'An application was connected to your account: {name} ({scopes}).', ['name' => $name, 'scopes' => implode(', ', $scopes)]);
 
         return $pair + ['id' => $access->id];
@@ -191,10 +193,10 @@ final readonly class TokenManager
         $access->sealed = $this->box->sealWith('api', $token, $password);
     }
 
-    private function newPassword(ApiToken $access): string
+    private function newPassword(ApiToken $access, #[\SensitiveParameter] ?string $mailKey): string
     {
         $password = bin2hex(random_bytes(24));
-        $this->agent->createAppPassword($access->owner, $access->id, \in_array(Scope::MailSend->value, $access->scopes, true) ? 'all' : 'imap', $password);
+        $this->agent->createAppPassword($access->owner, $access->id, \in_array(Scope::MailSend->value, $access->scopes, true) ? 'all' : 'imap', $password, $mailKey);
 
         return $password;
     }

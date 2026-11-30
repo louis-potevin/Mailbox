@@ -2,7 +2,8 @@
 # Manages mail accounts (Dovecot passwd-file + Postfix maps).
 #
 #   mailbox-user add ADDRESS [QUOTA_MB]   password read from stdin
-#   mailbox-user passwd ADDRESS           password read from stdin
+#   mailbox-user passwd ADDRESS           password read from stdin; messages stay
+#                                         locked until their owner opens them
 #   mailbox-user quota ADDRESS MB         0 for unlimited
 #   mailbox-user disable|enable ADDRESS   sign-in only; mail is still received
 #   mailbox-user del ADDRESS              mail is kept on disk
@@ -53,16 +54,24 @@ replace() { # new content on stdin, written atomically
   sleep 1.1
 }
 extra() { [ "${1:-0}" -gt 0 ] && echo "userdb_quota_storage_size=${1}M" || true; }
+encrypted="userdb_crypt_user_key_curve=X25519"
+# Messages delivered from now on are encrypted (the account has its keys).
+mark_encrypted() {
+  U=$1 E=$encrypted awk -F: 'BEGIN{OFS=":"} $1==ENVIRON["U"] && index($8, ENVIRON["E"])==0 {$8=($8=="" ? "" : $8 " ") ENVIRON["E"]} {print}' "$users" | replace "$users"
+}
 number() { [[ "${1:-}" =~ ^[0-9]{1,7}$ ]] || fail "a number is expected"; }
 
 cmd=${1:-}; address=${2:-}
-case "$cmd" in add|passwd|quota|disable|enable|del|purge) valid "$address" ;; esac
+case "$cmd" in add|passwd|quota|disable|enable|encrypted|del|purge) valid "$address" ;; esac
 case "$cmd" in
   add)
     if exists "$address"; then fail "$address already exists"; fi
-    number "${3:-0}"; hash=$(hash_password)
+    number "${3:-0}"; IFS= read -r password; hash=$(hash_password <<< "$password")
     { cat "$users"; printf '%s:%s::::::%s\n' "$address" "$hash" "$(extra "${3:-0}")"; } | replace "$users"
-    sync_maps; echo "created $address" ;;
+    sync_maps
+    if mailbox-agent keys init "$address" <<< "$password"; then mark_encrypted "$address"; else echo "no encryption keys for $address" >&2; fi
+    echo "created $address" ;;
+  encrypted) must_exist "$address"; mark_encrypted "$address" ;;
   passwd)
     must_exist "$address"; hash=$(hash_password)
     U=$address H=$hash awk -F: 'BEGIN{OFS=":"} $1==ENVIRON["U"]{$2=ENVIRON["H"]} {print}' "$users" | replace "$users"
@@ -70,7 +79,7 @@ case "$cmd" in
     echo "password changed for $address" ;;
   quota)
     must_exist "$address"; number "${3:-}"
-    U=$address X=$(extra "$3") awk -F: 'BEGIN{OFS=":"} $1==ENVIRON["U"]{$8=ENVIRON["X"]} {print}' "$users" | replace "$users"
+    U=$address X=$(extra "$3") E=$encrypted awk -F: 'BEGIN{OFS=":"} $1==ENVIRON["U"]{k=index($8, ENVIRON["E"])>0; $8=ENVIRON["X"]; if (k) $8=($8=="" ? "" : $8 " ") ENVIRON["E"]} {print}' "$users" | replace "$users"
     echo "quota set for $address" ;;
   disable)
     must_exist "$address"
@@ -84,7 +93,8 @@ case "$cmd" in
     U=$address awk -F: '$1!=ENVIRON["U"]' "$users" | replace "$users"
     { grep -vxF -- "$address:" "$denied" || true; } | replace "$denied"
     sync_maps; doveadm kick "$address" >/dev/null 2>&1 || true
-    if [ "$cmd" = purge ]; then rm -rf -- "/var/mail/vhosts/${address#*@}/${address%@*}"; fi
+    rm -f -- "/var/lib/mailbox/apps/$address" "/var/lib/mailbox/keys/$address"
+    if [ "$cmd" = purge ]; then rm -rf -- "/var/mail/vhosts/${address#*@}/${address%@*}" "/var/mail/vhosts/.locked/$address-"[0-9]*; fi
     echo "deleted $address" ;;
   list)
     awk -F: 'FILENAME==ARGV[1]{d[$1]=1; next} NF{q=0; if (match($8, /storage_size=[0-9]+/)) q=substr($8, RSTART+13, RLENGTH-13); print $1, ($1 in d ? "disabled" : "enabled"), q}' "$denied" "$users" ;;

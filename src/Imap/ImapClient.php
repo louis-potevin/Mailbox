@@ -233,7 +233,19 @@ final class ImapClient
         }
         $result = [];
         foreach (self::sequenceSets($uids) as $set) {
-            $response = $this->command(\sprintf('UID FETCH %s (UID %s)', $set, implode(' ', $items)));
+            try {
+                $response = $this->command(\sprintf('UID FETCH %s (UID %s)', $set, implode(' ', $items)));
+            } catch (CommandFailed $e) {
+                // One damaged message must not hide the others: each half apart.
+                if (\count($uids) < 2) {
+                    continue;
+                }
+                foreach (array_chunk($uids, max(1, intdiv(\count($uids) + 1, 2))) as $half) {
+                    $result += $this->fetch($half, $items);
+                }
+
+                return $result;
+            }
             foreach ($response->all('FETCH') as $data) {
                 $pairs = self::pairs($data[0] ?? []);
                 if (isset($pairs['UID'])) {
