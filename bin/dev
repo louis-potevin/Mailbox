@@ -14,18 +14,19 @@
 #   bin/dev console ...        run bin/console in the web container
 #
 # Ports are bound to 127.0.0.1 only, shifted above 1024 (rootless podman):
-#   web 8000, SMTP 2525 -> 25, submission 2587 -> 587, IMAPS 2993 -> 993
+#   web 8010 (MAILBOX_WEB_PORT), SMTP 2525 -> 25, submission 2587 -> 587, IMAPS 2993 -> 993
 # Containers of the pod share a network namespace: the application reaches
 # the mail server on localhost.
 set -eu
 
 POD=mailbox-dev
 MAIL_DOMAIN=${MAIL_DOMAIN:-mail.test}
+WEB_PORT=${MAILBOX_WEB_PORT:-8010}
 root=$(cd "$(dirname "$0")/.." && pwd)
 
 pod_up() {
   podman pod exists "$POD" || podman pod create --name "$POD" \
-    -p 127.0.0.1:8000:8000 \
+    -p "127.0.0.1:$WEB_PORT:8000" \
     -p 127.0.0.1:2525:25 -p 127.0.0.1:2587:587 -p 127.0.0.1:2993:993 >/dev/null
 }
 
@@ -50,7 +51,7 @@ case "${1:-}" in
     # JavaScript packages (no Node: AssetMapper downloads them) and database.
     podman exec mailbox-web php bin/console importmap:install -q
     podman exec mailbox-web php bin/console doctrine:migrations:migrate -n -q --allow-no-migration
-    echo "web: http://127.0.0.1:8000"
+    echo "web: http://127.0.0.1:$WEB_PORT"
     echo "mail server for @$MAIL_DOMAIN: SMTP 127.0.0.1:2525, submission :2587, IMAPS :2993"
     ;;
   down) podman pod stop "$POD" >/dev/null && echo stopped ;;
