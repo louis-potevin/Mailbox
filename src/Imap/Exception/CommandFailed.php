@@ -18,7 +18,7 @@ final class CommandFailed extends ImapException
         if ('UID' === strtoupper($verb)) {
             $verb .= ' '.strtok(' ');
         }
-        $e = new self(sprintf('%s failed: %s %s', $verb, $response->status ?? $response->type, $response->text));
+        $e = new self(\sprintf('%s failed: %s %s', $verb, $response->status ?? $response->type, $response->text));
         $e->responseCode = \is_array($response->code) && \is_string($response->code[0] ?? null) ? strtoupper($response->code[0]) : null;
 
         return $e;

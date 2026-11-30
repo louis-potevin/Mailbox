@@ -6,6 +6,9 @@ namespace App\Dev;
 
 use App\Entity\Contact;
 use App\Entity\Label;
+use App\Imap\ImapClient;
+use App\Imap\Mailbox;
+use App\Imap\SearchCriteria;
 use App\Mail\ImapConnector;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -17,8 +20,6 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\When;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
-use App\Imap\ImapClient;
-use App\Imap\SearchCriteria;
 
 /**
  * Fills the development mailboxes with realistic messages (see SeedData).
@@ -33,7 +34,7 @@ final class SeedCommand extends Command
     private array $clients = [];
     /** @var list<array{0: string, 1: string, 2: string, 3: float, 4: list<string>}> */
     private array $queue = [];
-    private \DateTimeImmutable $now;
+    private readonly \DateTimeImmutable $now;
 
     public function __construct(
         private readonly ImapConnector $imap,
@@ -62,7 +63,7 @@ final class SeedCommand extends Command
 
         foreach ($accounts as $address => $account) {
             $client = $this->clients[$address] = $this->imap->connect($address, $account['password']);
-            $existing = array_map(static fn ($m) => $m->path, $client->listMailboxes());
+            $existing = array_map(static fn (Mailbox $m): string => $m->path, $client->listMailboxes());
             foreach (SeedData::FOLDERS as $folder) {
                 if (!\in_array($folder, $existing, true)) {
                     $client->createMailbox($folder);
@@ -79,12 +80,12 @@ final class SeedCommand extends Command
         foreach ($accounts as $address => $account) {
             foreach (SeedData::external() as $i => $m) {
                 $email = $this->email($m, $address, $account['name'])->from(new Address(...$m['from']));
-                $email->getHeaders()->addIdHeader('Message-ID', sprintf('ext%d.%s@seed.mail.test', $i, md5($address)));
+                $email->getHeaders()->addIdHeader('Message-ID', \sprintf('ext%d.%s@seed.mail.test', $i, md5($address)));
                 $this->append($address, $m['folder'], $email, $m['age'], isset($m['label']) ? [...$this->flags($m), $keywords[$address][$m['label']]] : $this->flags($m));
                 ++$count;
             }
             foreach (SeedData::drafts() as $i => $d) {
-                $email = (new Email())->from(new Address($address, $account['name']))->to($d['to'])->subject($d['subject'])->text($d['text']);
+                $email = new Email()->from(new Address($address, $account['name']))->to($d['to'])->subject($d['subject'])->text($d['text']);
                 $this->append($address, 'Drafts', $email, 12 + 30 * $i, ['\\Seen', '\\Draft']);
                 ++$count;
             }
@@ -93,15 +94,15 @@ final class SeedCommand extends Command
         $threads = [];
         foreach (SeedData::conversations() as $i => $m) {
             $sender = $m['from'];
-            $email = (new Email())
+            $email = new Email()
                 ->from(new Address($sender, $accounts[$sender]['name']))
-                ->to(...array_map(static fn (string $a) => new Address($a, $accounts[$a]['name']), $m['to']))
+                ->to(...array_map(static fn (string $a): Address => new Address($a, $accounts[$a]['name']), $m['to']))
                 ->subject($m['subject'])
                 ->text($m['text']);
             if (!empty($m['cc'])) {
-                $email->cc(...array_map(static fn (string $a) => new Address($a, $accounts[$a]['name']), $m['cc']));
+                $email->cc(...array_map(static fn (string $a): Address => new Address($a, $accounts[$a]['name']), $m['cc']));
             }
-            $messageId = sprintf('conv%d.%s@seed.mail.test', $i, $m['thread']);
+            $messageId = \sprintf('conv%d.%s@seed.mail.test', $i, $m['thread']);
             $email->getHeaders()->addIdHeader('Message-ID', $messageId);
             if (isset($threads[$m['thread']])) {
                 $email->getHeaders()->addIdHeader('In-Reply-To', end($threads[$m['thread']]));
@@ -117,22 +118,22 @@ final class SeedCommand extends Command
                 $seen = !\in_array($recipient, $m['unreadFor'] ?? [], true);
                 // Answered: the recipient wrote a later message in the thread.
                 $answered = $this->repliedLater($recipient, $m['thread'], $i);
-                $this->append($recipient, 'INBOX', $email, $m['age'], array_filter([$seen ? '\\Seen' : null, $answered ? '\\Answered' : null]));
+                $this->append($recipient, 'INBOX', $email, $m['age'], array_values(array_filter([$seen ? '\\Seen' : null, $answered ? '\\Answered' : null])));
                 ++$count;
             }
         }
 
         // Oldest first, like real delivery: UIDs grow with dates.
-        usort($this->queue, static fn (array $a, array $b) => $b[3] <=> $a[3]);
+        usort($this->queue, static fn (array $a, array $b): int => $b[3] <=> $a[3]);
         foreach ($this->queue as [$address, $folder, $raw, $age, $flags]) {
             $this->clients[$address]->append($folder, $raw, $flags, $this->at($age));
         }
         foreach ($this->clients as $client) {
             $client->logout();
         }
-        $io->success(sprintf('%d messages in %d mailboxes.', $count, \count($accounts)));
+        $io->success(\sprintf('%d messages in %d mailboxes.', $count, \count($accounts)));
         $io->table(['Address', 'Password', 'Role'], array_map(
-            static fn (string $a, array $acc) => [$a, $acc['password'], $acc['admin'] ? 'admin' : 'user'],
+            static fn (string $a, array $acc): array => [$a, $acc['password'], $acc['admin'] ? 'admin' : 'user'],
             array_keys($accounts),
             $accounts,
         ));
@@ -174,7 +175,7 @@ final class SeedCommand extends Command
      */
     private function email(array $m, string $to, string $toName): Email
     {
-        $email = (new Email())->to(new Address($to, $toName))->subject($m['subject'])->text($m['text'])->date($this->at($m['age']));
+        $email = new Email()->to(new Address($to, $toName))->subject($m['subject'])->text($m['text'])->date($this->at($m['age']));
         if (isset($m['html'])) {
             $email->html(self::html($m['html'], $m['text']));
         }
@@ -198,13 +199,7 @@ final class SeedCommand extends Command
 
     private function repliedLater(string $address, string $thread, int $index): bool
     {
-        foreach (SeedData::conversations() as $j => $m) {
-            if ($j > $index && $m['thread'] === $thread && $m['from'] === $address) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(SeedData::conversations(), static fn (array $m, $j): bool => $j > $index && $m['thread'] === $thread && $m['from'] === $address);
     }
 
     /**
@@ -212,12 +207,12 @@ final class SeedCommand extends Command
      */
     private function append(string $address, string $folder, Email $email, float $ageHours, array $flags): void
     {
-        $this->queue[] = [$address, $folder, $email->toString(), $ageHours, array_values($flags)];
+        $this->queue[] = [$address, $folder, $email->toString(), $ageHours, $flags];
     }
 
     private function at(float $ageHours): \DateTimeImmutable
     {
-        return $this->now->modify(sprintf('-%d minutes', (int) round($ageHours * 60)));
+        return $this->now->modify(\sprintf('-%d minutes', (int) round($ageHours * 60)));
     }
 
     /**
@@ -243,22 +238,22 @@ final class SeedCommand extends Command
             '<< /Type /Catalog /Pages 2 0 R >>',
             '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
             '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
-            sprintf("<< /Length %d >>\nstream\n%s\nendstream", \strlen($text), $text),
+            \sprintf("<< /Length %d >>\nstream\n%s\nendstream", \strlen($text), $text),
             '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
         ];
         $pdf = "%PDF-1.4\n";
         $offsets = [];
         foreach ($objects as $i => $object) {
             $offsets[] = \strlen($pdf);
-            $pdf .= sprintf("%d 0 obj\n%s\nendobj\n", $i + 1, $object);
+            $pdf .= \sprintf("%d 0 obj\n%s\nendobj\n", $i + 1, $object);
         }
         $xref = \strlen($pdf);
-        $pdf .= sprintf("xref\n0 %d\n0000000000 65535 f \n", \count($objects) + 1);
+        $pdf .= \sprintf("xref\n0 %d\n0000000000 65535 f \n", \count($objects) + 1);
         foreach ($offsets as $offset) {
-            $pdf .= sprintf("%010d 00000 n \n", $offset);
+            $pdf .= \sprintf("%010d 00000 n \n", $offset);
         }
 
-        return $pdf.sprintf("trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", \count($objects) + 1, $xref);
+        return $pdf.\sprintf("trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", \count($objects) + 1, $xref);
     }
 
     /** A small landscape picture (mountains under a blue sky), 64×40 PNG. */
@@ -275,7 +270,7 @@ final class SeedCommand extends Command
         }
         $chunk = static fn (string $type, string $data): string => pack('N', \strlen($data)).$type.$data.pack('N', crc32($type.$data));
 
-        return "\x89PNG\r\n\x1a\n".$chunk('IHDR', pack('NNCCCCC', $w, $h, 8, 2, 0, 0, 0)).$chunk('IDAT', gzcompress($raw)).$chunk('IEND', '');
+        return "\x89PNG\r\n\x1a\n".$chunk('IHDR', pack('NNCCCCC', $w, $h, 8, 2, 0, 0, 0)).$chunk('IDAT', (string) gzcompress($raw)).$chunk('IEND', '');
     }
 
     private static function html(string $kind, string $text): string

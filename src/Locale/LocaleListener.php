@@ -18,15 +18,15 @@ use Symfony\Component\Translation\LocaleSwitcher;
  * says who the user is.
  */
 #[AsEventListener(event: KernelEvents::REQUEST, priority: 6)]
-final class LocaleListener
+final readonly class LocaleListener
 {
-    public const LOCALES = ['en', 'fr'];
-    public const COOKIE = 'mailbox_locale';
+    public const array LOCALES = ['en', 'fr'];
+    public const string COOKIE = 'mailbox_locale';
 
     public function __construct(
-        private readonly Security $security,
-        private readonly UserSettingsRepository $settings,
-        private readonly LocaleSwitcher $switcher,
+        private Security $security,
+        private UserSettingsRepository $settings,
+        private LocaleSwitcher $switcher,
     ) {
     }
 

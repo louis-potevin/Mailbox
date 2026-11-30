@@ -12,12 +12,12 @@ use Symfony\Component\HttpFoundation\RequestStack;
 /**
  * Records administrative actions (who, what, on what, from where).
  */
-final class AuditLog
+final readonly class AuditLog
 {
     public function __construct(
-        private readonly AuditEntryRepository $entries,
-        private readonly Security $security,
-        private readonly RequestStack $requests,
+        private AuditEntryRepository $entries,
+        private Security $security,
+        private RequestStack $requests,
     ) {
     }
 

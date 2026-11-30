@@ -7,14 +7,14 @@ namespace App\Mail;
 /**
  * An attachment of an opened message.
  */
-final class Attachment
+final readonly class Attachment
 {
     public function __construct(
         /** Position among the message's attachments, used in download URLs. */
-        public readonly int $index,
-        public readonly string $filename,
-        public readonly string $mimeType,
-        public readonly int $size,
+        public int $index,
+        public string $filename,
+        public string $mimeType,
+        public int $size,
     ) {
     }
 

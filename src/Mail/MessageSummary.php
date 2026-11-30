@@ -7,32 +7,32 @@ namespace App\Mail;
 /**
  * One line of a message list.
  */
-final class MessageSummary
+final readonly class MessageSummary
 {
     /**
      * @param list<Address> $to
      * @param list<string>  $keywords IMAP keywords (labels)
      */
     public function __construct(
-        public readonly int $uid,
-        public readonly string $subject,
-        public readonly Address $from,
-        public readonly array $to,
-        public readonly ?\DateTimeImmutable $date,
-        public readonly string $preview,
-        public readonly bool $seen,
-        public readonly bool $flagged,
-        public readonly bool $answered,
-        public readonly bool $draft,
-        public readonly bool $hasAttachments,
-        public readonly int $size,
-        public readonly array $keywords,
+        public int $uid,
+        public string $subject,
+        public Address $from,
+        public array $to,
+        public ?\DateTimeImmutable $date,
+        public string $preview,
+        public bool $seen,
+        public bool $flagged,
+        public bool $answered,
+        public bool $draft,
+        public bool $hasAttachments,
+        public int $size,
+        public array $keywords,
         /** Folder holding the message (lists can span several folders). */
-        public readonly string $folder = 'INBOX',
+        public string $folder = 'INBOX',
         /** @var list<int> every message of the conversation in this folder */
-        public readonly array $threadUids = [],
+        public array $threadUids = [],
         /** @var list<string> who wrote in the conversation */
-        public readonly array $participants = [],
+        public array $participants = [],
     ) {
     }
 
@@ -40,21 +40,21 @@ final class MessageSummary
      * The line of a whole conversation: its latest message, unread if any
      * message is.
      *
-     * @param list<self> $messages oldest first
+     * @param non-empty-list<self> $messages oldest first
      */
     public static function conversation(array $messages): self
     {
-        $last = $messages[array_key_last($messages)];
-        $any = static fn (string $property) => [] !== array_filter($messages, static fn (self $m) => $m->{$property});
-        $names = array_map(static fn (self $m) => $m->from->label(), $messages);
+        $last = array_last($messages);
+        $any = static fn (string $property): bool => [] !== array_filter($messages, static fn (self $m) => $m->{$property});
+        $names = array_map(static fn (self $m): string => $m->from->label(), $messages);
 
         return new self(
             $last->uid, $last->subject, $last->from, $last->to, $last->date, $last->preview,
-            [] === array_filter($messages, static fn (self $m) => !$m->seen),
+            [] === array_filter($messages, static fn (self $m): bool => !$m->seen),
             $any('flagged'), $last->answered, $last->draft, $any('hasAttachments'), $last->size,
-            array_values(array_unique(array_merge(...array_map(static fn (self $m) => $m->keywords, $messages)))),
+            array_values(array_unique(array_merge(...array_map(static fn (self $m): array => $m->keywords, $messages)))),
             $last->folder,
-            array_map(static fn (self $m) => $m->uid, $messages),
+            array_map(static fn (self $m): int => $m->uid, $messages),
             array_values(array_unique($names)),
         );
     }

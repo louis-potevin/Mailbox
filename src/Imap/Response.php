@@ -11,8 +11,8 @@ namespace App\Imap;
 final class Response
 {
     /**
-     * @param list<mixed>|null $code response code of a status line ([UIDVALIDITY 3])
-     * @param list<mixed>      $data parsed values after the response type
+     * @param list<mixed>|null $code     response code of a status line ([UIDVALIDITY 3])
+     * @param list<mixed>      $data     parsed values after the response type
      * @param list<self>       $untagged untagged responses received before this tagged one
      */
     public function __construct(

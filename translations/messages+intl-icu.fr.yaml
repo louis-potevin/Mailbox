@@ -682,3 +682,6 @@
 "folder.Junk": "Indésirables"
 "folder.Trash": "Corbeille"
 "High contrast": "Contraste élevé"
+"These files could not be attached: {list}": "Ces fichiers n’ont pas pu être joints : {list}"
+"Not sent: your message is still here.": "Non envoyé : votre message est toujours là."
+"A message is still being sent.": "Un message est encore en cours d’envoi."

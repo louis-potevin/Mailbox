@@ -27,10 +27,10 @@ final class SeedData
     }
 
     /** Labels of every account, with their hue. */
-    public const LABELS = ['Famille' => 5, 'Travail' => 8, 'À payer' => 1];
+    public const array LABELS = ['Famille' => 5, 'Travail' => 8, 'À payer' => 1];
 
     /** Folders created in every mailbox, besides the special ones. */
-    public const FOLDERS = ['Projets', 'Projets/Mailbox', 'Factures', 'Voyages'];
+    public const array FOLDERS = ['Projets', 'Projets/Mailbox', 'Factures', 'Voyages'];
 
     /**
      * Messages from outside senders, given to every account (the recipient
@@ -60,15 +60,15 @@ final class SeedData
             ['from' => ['banque@credit.example', 'Ma Banque'], 'subject' => 'Votre relevé de compte est disponible', 'age' => 200, 'folder' => 'Factures', 'seen' => true, 'attach' => ['releve-novembre.pdf'],
                 'text' => "Bonjour,\n\nVotre relevé de compte du mois de novembre est disponible dans votre espace client et en pièce jointe."],
             ['from' => ['newsletter@design.example', 'Design Weekly'], 'subject' => 'Dark mode done right: 7 lessons', 'age' => 150, 'folder' => 'INBOX', 'seen' => true, 'html' => 'design',
-                'text' => "This week: how to design a dark mode that is not just inverted colours, why contrast ratios matter, and a free icon set."],
+                'text' => 'This week: how to design a dark mode that is not just inverted colours, why contrast ratios matter, and a free icon set.'],
             ['from' => ['photos@cloud.example', 'Mes Photos'], 'subject' => 'Vos souvenirs d\'il y a un an', 'label' => 'Famille', 'age' => 260, 'folder' => 'INBOX', 'seen' => true, 'attach' => ['souvenir.png'],
-                'text' => "Il y a un an, vous étiez à la montagne. Revivez ce moment avec vos photos du 30 novembre dernier."],
+                'text' => 'Il y a un an, vous étiez à la montagne. Revivez ce moment avec vos photos du 30 novembre dernier.'],
             ['from' => ['airfrance@voyage.example', 'Compagnie Aérienne'], 'subject' => 'Confirmation de réservation – Lisbonne', 'age' => 400, 'folder' => 'Voyages', 'seen' => true, 'flagged' => true, 'attach' => ['reservation-lisbonne.pdf'],
                 'text' => "Votre vol pour Lisbonne est confirmé.\nAller : 14 février, 7h35. Retour : 18 février, 19h10.\nRéférence de réservation : QX7P2L."],
             ['from' => ['promo@super-offres.example', 'Super Offres'], 'subject' => 'VOUS AVEZ GAGNÉ un iPhone !!! Cliquez vite', 'age' => 5, 'folder' => 'Junk',
-                'text' => "Félicitations ! Vous avez été sélectionné. Cliquez sur ce lien dans les 24h pour réclamer votre cadeau : http://super-offres.example/gagnant"],
+                'text' => 'Félicitations ! Vous avez été sélectionné. Cliquez sur ce lien dans les 24h pour réclamer votre cadeau : http://super-offres.example/gagnant'],
             ['from' => ['support@paypa1-securite.example', 'Service Sécurité'], 'subject' => 'Votre compte va être suspendu', 'age' => 28, 'folder' => 'Junk',
-                'text' => "Nous avons détecté une activité inhabituelle. Confirmez vos informations sous 48h pour éviter la suspension de votre compte."],
+                'text' => 'Nous avons détecté une activité inhabituelle. Confirmez vos informations sous 48h pour éviter la suspension de votre compte.'],
             ['from' => ['info@vieux-forum.example', 'Vieux Forum'], 'subject' => 'Vous nous manquez !', 'age' => 600, 'folder' => 'Trash', 'seen' => true,
                 'text' => "Cela fait longtemps que vous n'êtes pas venu sur le forum. Voici les sujets les plus populaires de la semaine."],
         ];
@@ -95,7 +95,7 @@ final class SeedData
             ['thread' => 'review', 'from' => 'bob@mail.test', 'to' => ['camille@mail.test'], 'age' => 26, 'subject' => 'Notes de la revue de design', 'unreadFor' => ['camille@mail.test'],
                 'text' => "Salut Camille,\n\nGlobalement la disposition en trois volets fonctionne bien. Quelques remarques :\n- la densité compacte est un peu serrée sur mobile ;\n- les libellés gagneraient à être colorés dans la liste ;\n- le bouton « Nouveau message » doit rester visible au défilement.\n\nOn en parle demain ?\nBob"],
             ['thread' => 'photos', 'from' => 'camille@mail.test', 'to' => ['alice@mail.test'], 'age' => 75, 'subject' => 'Photos de la rando', 'attach' => ['sommet.png'],
-                'text' => "Voici les photos de la randonnée, celle du sommet est ma préférée !"],
+                'text' => 'Voici les photos de la randonnée, celle du sommet est ma préférée !'],
             ['thread' => 'admin', 'from' => 'admin@mail.test', 'to' => ['alice@mail.test', 'bob@mail.test', 'camille@mail.test'], 'age' => 170, 'subject' => 'Bienvenue sur Mailbox',
                 'text' => "Bonjour à tous,\n\nVotre nouvelle messagerie est prête. Vous pouvez choisir votre thème dans Réglages › Apparence, et le serveur garde vos messages en toute confidentialité.\n\nEn cas de problème, répondez simplement à ce message.\n\nL'administrateur"],
         ];

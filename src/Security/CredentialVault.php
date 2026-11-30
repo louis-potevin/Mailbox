@@ -17,18 +17,18 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final class CredentialVault
 {
-    public const COOKIE = 'mailbox_key';
-    private const SESSION_KEY = 'mailbox.credentials';
+    public const string COOKIE = 'mailbox_key';
+    private const string SESSION_KEY = 'mailbox.credentials';
 
     public function store(Request $request, Response $response, #[\SensitiveParameter] string $password): void
     {
         $key = sodium_crypto_secretbox_keygen();
-        $nonce = random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
+        $nonce = random_bytes(\SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
         $ciphertext = sodium_crypto_secretbox($password, $nonce, $key);
 
-        $request->getSession()->set(self::SESSION_KEY, sodium_bin2base64($nonce.$ciphertext, SODIUM_BASE64_VARIANT_ORIGINAL));
+        $request->getSession()->set(self::SESSION_KEY, sodium_bin2base64($nonce.$ciphertext, \SODIUM_BASE64_VARIANT_ORIGINAL));
         $response->headers->setCookie(Cookie::create(self::COOKIE)
-            ->withValue(sodium_bin2base64($key, SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING))
+            ->withValue(sodium_bin2base64($key, \SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING))
             ->withHttpOnly(true)
             ->withSecure($request->isSecure())
             ->withSameSite(Cookie::SAMESITE_STRICT)
@@ -50,17 +50,17 @@ final class CredentialVault
         }
 
         try {
-            $blob = sodium_base642bin($stored, SODIUM_BASE64_VARIANT_ORIGINAL);
-            $key = sodium_base642bin($cookie, SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING);
+            $blob = sodium_base642bin($stored, \SODIUM_BASE64_VARIANT_ORIGINAL);
+            $key = sodium_base642bin($cookie, \SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING);
         } catch (\SodiumException) {
             return null;
         }
-        if (SODIUM_CRYPTO_SECRETBOX_KEYBYTES !== \strlen($key) || \strlen($blob) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES) {
+        if (\SODIUM_CRYPTO_SECRETBOX_KEYBYTES !== \strlen($key) || \strlen($blob) <= \SODIUM_CRYPTO_SECRETBOX_NONCEBYTES) {
             return null;
         }
 
-        $nonce = substr($blob, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
-        $password = sodium_crypto_secretbox_open(substr($blob, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES), $nonce, $key);
+        $nonce = substr($blob, 0, \SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
+        $password = sodium_crypto_secretbox_open(substr($blob, \SODIUM_CRYPTO_SECRETBOX_NONCEBYTES), $nonce, $key);
         sodium_memzero($key);
 
         return false === $password ? null : $password;

@@ -7,7 +7,7 @@ namespace App\Mail;
 /**
  * A message opened for reading.
  */
-final class MessageView
+final readonly class MessageView
 {
     /**
      * @param list<Address>    $from
@@ -19,25 +19,25 @@ final class MessageView
      * @param list<string>     $references
      */
     public function __construct(
-        public readonly int $uid,
-        public readonly string $folderPath,
-        public readonly string $subject,
-        public readonly array $from,
-        public readonly array $to,
-        public readonly array $cc,
-        public readonly array $replyTo,
-        public readonly ?\DateTimeImmutable $date,
+        public int $uid,
+        public string $folderPath,
+        public string $subject,
+        public array $from,
+        public array $to,
+        public array $cc,
+        public array $replyTo,
+        public ?\DateTimeImmutable $date,
         /** Sanitized HTML body, or null for a plain-text message. */
-        public readonly ?string $html,
-        public readonly string $text,
-        public readonly bool $hasBlockedImages,
-        public readonly bool $flagged,
-        public readonly bool $seen,
-        public readonly array $attachments,
-        public readonly array $keywords,
-        public readonly ?string $messageId,
-        public readonly array $references,
-        public readonly bool $draft = false,
+        public ?string $html,
+        public string $text,
+        public bool $hasBlockedImages,
+        public bool $flagged,
+        public bool $seen,
+        public array $attachments,
+        public array $keywords,
+        public ?string $messageId,
+        public array $references,
+        public bool $draft = false,
     ) {
     }
 

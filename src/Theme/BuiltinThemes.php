@@ -9,8 +9,8 @@ namespace App\Theme;
  */
 final class BuiltinThemes
 {
-    public const DEFAULT_LIGHT = 'daylight';
-    public const DEFAULT_DARK = 'midnight';
+    public const string DEFAULT_LIGHT = 'daylight';
+    public const string DEFAULT_DARK = 'midnight';
 
     /**
      * @return array<string, Theme> by id

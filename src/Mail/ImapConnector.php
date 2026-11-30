@@ -14,15 +14,15 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 /**
  * Opens authenticated IMAP connections to the instance's mail server.
  */
-final class ImapConnector
+final readonly class ImapConnector
 {
-    private const TIMEOUT_SECONDS = 15;
+    private const int TIMEOUT_SECONDS = 15;
 
     public function __construct(
-        #[Autowire(param: 'mailbox.imap_host')] private readonly string $host,
-        #[Autowire(param: 'mailbox.imap_port')] private readonly int $port,
-        #[Autowire(param: 'mailbox.imap_encryption')] private readonly string $encryption,
-        #[Autowire(param: 'mailbox.tls_verify')] private readonly bool $verifyTls,
+        #[Autowire(param: 'mailbox.imap_host')] private string $host,
+        #[Autowire(param: 'mailbox.imap_port')] private int $port,
+        #[Autowire(param: 'mailbox.imap_encryption')] private string $encryption,
+        #[Autowire(param: 'mailbox.tls_verify')] private bool $verifyTls,
     ) {
     }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\Contact;
+use App\Mail\Address;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -70,7 +71,7 @@ class ContactRepository extends ServiceEntityRepository
     /**
      * Records that the user wrote to these addresses (creating contacts).
      *
-     * @param list<\App\Mail\Address> $addresses
+     * @param list<Address> $addresses
      */
     public function remember(string $owner, array $addresses): void
     {

@@ -9,6 +9,7 @@ use App\Imap\SearchCriteria;
 use App\Mail\FolderView;
 use App\Mail\MailboxReader;
 use App\Mail\MailboxWriter;
+use App\Mail\MessageSummary;
 use App\Mail\SearchQuery;
 use App\Repository\LabelRepository;
 use App\Repository\UserSettingsRepository;
@@ -21,6 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 
 use function Symfony\Component\Translation\t;
 
@@ -40,13 +42,13 @@ final class MailboxController extends AbstractController
         return $this->redirectToRoute('app_folder', ['path' => 'INBOX']);
     }
 
-    #[Route('/folder/{path}', name: 'app_folder', requirements: ['path' => '.+'], methods: ['GET'])]
+    #[Route('/folder/{path}', name: 'app_folder', requirements: ['path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function folder(string $path, Request $request): Response
     {
-        $folder = $this->reader->folder($path) ?? throw new NotFoundHttpException(sprintf('No folder "%s".', $path));
+        $folder = $this->reader->folder($path) ?? throw new NotFoundHttpException(\sprintf('No folder "%s".', $path));
         $query = SearchQuery::parse($request->query->getString('q'));
 
-        return $this->renderList($request, $this->folderView($folder, $request, $query));
+        return $this->renderList($this->folderView($folder, $request, $query));
     }
 
     /**
@@ -77,7 +79,7 @@ final class MailboxController extends AbstractController
     #[Route('/starred', name: 'app_starred', methods: ['GET'])]
     public function starred(Request $request): Response
     {
-        return $this->renderList($request, [
+        return $this->renderList([
             'view' => 'starred',
             'title' => 'Starred',
             'current' => null,
@@ -92,7 +94,7 @@ final class MailboxController extends AbstractController
     {
         $label = $this->ownLabel($id);
 
-        return $this->renderList($request, [
+        return $this->renderList([
             'view' => 'label',
             'title' => $label->name,
             'label' => $label,
@@ -111,7 +113,7 @@ final class MailboxController extends AbstractController
             return $this->redirectToRoute('app_mailbox');
         }
 
-        return $this->renderList($request, [
+        return $this->renderList([
             'view' => 'search',
             'title' => 'Search',
             'current' => null,
@@ -121,7 +123,7 @@ final class MailboxController extends AbstractController
         ]);
     }
 
-    #[Route('/message/{uid}/{path}', name: 'app_message', requirements: ['uid' => '\d+', 'path' => '.+'], methods: ['GET'])]
+    #[Route('/message/{uid}/{path}', name: 'app_message', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function message(int $uid, string $path, Request $request): Response
     {
         $settings = $this->settings->forAddress($this->address());
@@ -134,11 +136,11 @@ final class MailboxController extends AbstractController
         $conversation = $settings->conversationView ? $this->reader->conversation($path, $message) : [];
         // Opening a conversation reads all of it.
         if ('always' === $settings->markAsRead) {
-            $unread = array_filter($conversation, static fn ($m) => !$m->seen && $m->folder === $path && $m->uid !== $uid);
-            $this->reader->markSeen($path, array_map(static fn ($m) => $m->uid, array_values($unread)));
+            $unread = array_filter($conversation, static fn (MessageSummary $m): bool => !$m->seen && $m->folder === $path && $m->uid !== $uid);
+            $this->reader->markSeen($path, array_map(static fn (MessageSummary $m): int => $m->uid, array_values($unread)));
         }
         $folder = $this->reader->folder($path);
-        $threadUids = array_values(array_unique([$uid, ...array_map(static fn ($m) => $m->uid, array_filter($conversation, static fn ($m) => $m->folder === $path))]));
+        $threadUids = array_values(array_unique([$uid, ...array_map(static fn (MessageSummary $m): int => $m->uid, array_filter($conversation, static fn (MessageSummary $m): bool => $m->folder === $path))]));
 
         $context = ['thread_uids' => $threadUids, 'message' => $message, 'folder' => $folder, 'folders' => $this->reader->folders(), 'show_images' => $showImages, 'conversation' => $conversation];
 
@@ -151,13 +153,13 @@ final class MailboxController extends AbstractController
             throw new NotFoundHttpException();
         }
 
-        return $this->renderList($request, $this->folderView($folder, $request, SearchQuery::parse('')) + $context);
+        return $this->renderList($this->folderView($folder, $request, SearchQuery::parse('')) + $context);
     }
 
     /**
      * One message of a conversation, unfolded in the reading pane.
      */
-    #[Route('/part/{uid}/{path}', name: 'app_message_part', requirements: ['uid' => '\d+', 'path' => '.+'], methods: ['GET'])]
+    #[Route('/part/{uid}/{path}', name: 'app_message_part', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function part(int $uid, string $path, Request $request): Response
     {
         $settings = $this->settings->forAddress($this->address());
@@ -171,7 +173,7 @@ final class MailboxController extends AbstractController
         return $this->render('mailbox/_part.html.twig', ['message' => $message, 'folder' => $this->reader->folder($path), 'show_images' => $showImages]);
     }
 
-    #[Route('/attachment/{uid}/{index}/{path}', name: 'app_attachment', requirements: ['uid' => '\d+', 'path' => '.+', 'index' => '\d+'], methods: ['GET'])]
+    #[Route('/attachment/{uid}/{index}/{path}', name: 'app_attachment', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL, 'index' => '\d+'], methods: ['GET'])]
     public function attachment(int $uid, string $path, int $index, Request $request): Response
     {
         try {
@@ -184,15 +186,14 @@ final class MailboxController extends AbstractController
         // this origin.
         $previewable = \in_array($file['mimeType'], ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'application/pdf'], true);
         $inline = $previewable && $request->query->getBoolean('view');
-        $response = new Response($file['content'], 200, [
+
+        return new Response($file['content'], 200, [
             'Content-Type' => $previewable ? $file['mimeType'] : 'application/octet-stream',
             'Content-Disposition' => HeaderUtils::makeDisposition($inline ? HeaderUtils::DISPOSITION_INLINE : HeaderUtils::DISPOSITION_ATTACHMENT, $file['filename'], self::asciiName($file['filename'])),
             'Content-Security-Policy' => "default-src 'none'; img-src 'self' data:; object-src 'self'; style-src 'unsafe-inline'; sandbox",
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, max-age=3600',
         ]);
-
-        return $response;
     }
 
     /**
@@ -201,7 +202,7 @@ final class MailboxController extends AbstractController
      * inherit the application's): no scripts, no remote loads except images
      * when asked, sandboxed.
      */
-    #[Route('/body/{uid}/{path}', name: 'app_message_body', requirements: ['uid' => '\d+', 'path' => '.+'], methods: ['GET'])]
+    #[Route('/body/{uid}/{path}', name: 'app_message_body', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function body(int $uid, string $path, Request $request): Response
     {
         $images = $request->query->getBoolean('images') || $this->settings->forAddress($this->address())->alwaysShowImages;
@@ -212,7 +213,7 @@ final class MailboxController extends AbstractController
         }
         $response = $this->render('mailbox/_mail_document.html.twig', ['body' => $message->html ?? '', 'remote_images' => $images]);
         $response->headers->add([
-            'Content-Security-Policy' => sprintf("default-src 'none'; style-src 'unsafe-inline'; img-src data:%s; form-action 'none'; base-uri 'none'; frame-ancestors 'self'; sandbox allow-same-origin allow-popups allow-popups-to-escape-sandbox", $images ? ' https: http:' : ''),
+            'Content-Security-Policy' => \sprintf("default-src 'none'; style-src 'unsafe-inline'; img-src data:%s; form-action 'none'; base-uri 'none'; frame-ancestors 'self'; sandbox allow-same-origin allow-popups allow-popups-to-escape-sandbox", $images ? ' https: http:' : ''),
             'X-Content-Type-Options' => 'nosniff',
             'Referrer-Policy' => 'no-referrer',
             'Cache-Control' => 'private, no-store',
@@ -221,7 +222,7 @@ final class MailboxController extends AbstractController
         return $response;
     }
 
-    #[Route('/source/{uid}/{path}', name: 'app_message_source', requirements: ['uid' => '\d+', 'path' => '.+'], methods: ['GET'])]
+    #[Route('/source/{uid}/{path}', name: 'app_message_source', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function source(int $uid, string $path): Response
     {
         try {
@@ -241,8 +242,8 @@ final class MailboxController extends AbstractController
      * Actions on messages, from the list (several selected) or the reading
      * pane (one message, then the next one opens).
      */
-    #[Route('/actions/{path}', name: 'app_message_action', requirements: ['path' => '.+'], methods: ['POST'])]
-    public function action(string $path, Request $request): Response
+    #[Route('/actions/{path}', name: 'app_message_action', requirements: ['path' => Requirement::CATCH_ALL], methods: ['POST'])]
+    public function action(string $path, Request $request): RedirectResponse
     {
         $payload = $request->getPayload();
         if (!$this->isCsrfTokenValid('mail-action', $payload->getString('_token'))) {
@@ -252,10 +253,10 @@ final class MailboxController extends AbstractController
         // the selected uids and "action".
         $single = $payload->getString('single');
         if (1 === preg_match('/^(\d+(?:,\d+)*):([a-z-]+)$/', $single, $m)) {
-            [$uids, $action] = [array_map('intval', explode(',', $m[1])), $m[2]];
+            [$uids, $action] = [array_map(intval(...), explode(',', $m[1])), $m[2]];
         } else {
             // A selected line may stand for a whole conversation ("12,15").
-            $uids = array_map('intval', explode(',', implode(',', array_filter($payload->all('uids'), 'is_string'))));
+            $uids = array_map(intval(...), explode(',', implode(',', array_filter($payload->all('uids'), is_string(...)))));
             $action = $payload->getString('action');
         }
         $target = $payload->getString('target') ?: null;
@@ -268,8 +269,8 @@ final class MailboxController extends AbstractController
 
         // From the reading pane: after a move, open the next message; after
         // a change that keeps it in place, show it again.
-        $fromReader = 'next' === $payload->getString('then') && [] !== $uids;
-        $opened = $payload->getInt('opened') ?: ($uids[0] ?? 0);
+        $fromReader = 'next' === $payload->getString('then');
+        $opened = $payload->getInt('opened') ?: $uids[0];
         $moves = \in_array($action, ['archive', 'trash', 'junk', 'not-junk', 'delete', 'move', 'restore'], true);
         $next = $fromReader && $moves ? $this->neighbour($path, $uids) : null;
 
@@ -291,14 +292,14 @@ final class MailboxController extends AbstractController
         return $this->redirect(self::isLocal($back) ? $back : $this->generateUrl('app_folder', ['path' => $path]), Response::HTTP_SEE_OTHER);
     }
 
-    #[Route('/empty/{path}', name: 'app_folder_empty', requirements: ['path' => '.+'], methods: ['POST'])]
+    #[Route('/empty/{path}', name: 'app_folder_empty', requirements: ['path' => Requirement::CATCH_ALL], methods: ['POST'])]
     public function emptyFolder(string $path, Request $request): RedirectResponse
     {
         if (!$this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token'))) {
             throw new BadRequestHttpException('Invalid CSRF token.');
         }
         $folder = $this->reader->folder($path);
-        if (null === $folder || !($folder->is('\\Trash') || $folder->is('\\Junk'))) {
+        if (null === $folder || !$folder->is('\\Trash') && !$folder->is('\\Junk')) {
             throw new BadRequestHttpException('Only Trash and Junk can be emptied.');
         }
         $count = $this->writer->emptyFolder($path);
@@ -310,7 +311,7 @@ final class MailboxController extends AbstractController
     /**
      * @param array<string, mixed> $context
      */
-    private function renderList(Request $request, array $context): Response
+    private function renderList(array $context): Response
     {
         $context += ['message' => null, 'folder' => null, 'show_images' => false, 'conversation' => [], 'thread_uids' => [], 'label' => null, 'filter' => 'all'];
         $context['folders'] = $this->reader->folders();

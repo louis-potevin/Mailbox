@@ -15,7 +15,7 @@ final class BodySanitizer
 {
     public function html(string $html): string
     {
-        $config = (new HtmlSanitizerConfig())
+        $config = new HtmlSanitizerConfig()
             ->allowSafeElements()
             ->allowAttribute('style', ['p', 'div', 'span', 'blockquote', 'td', 'th', 'table'])
             ->allowAttribute('data-quote', ['div'])
@@ -26,7 +26,7 @@ final class BodySanitizer
             ->forceAttribute('a', 'rel', 'noopener noreferrer')
             ->withMaxInputLength(2_000_000);
 
-        return trim((new HtmlSanitizer($config))->sanitize($html));
+        return trim(new HtmlSanitizer($config)->sanitize($html));
     }
 
     public function text(string $html): string

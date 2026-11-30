@@ -25,21 +25,21 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * user's own credentials, so the mail server applies its rules (sender must
  * match the login, limits, signing). A copy is kept in Sent.
  */
-final class Composer
+final readonly class Composer
 {
     /** Total size of the attachments of one message. */
     public const MAX_ATTACHMENTS_BYTES = 25 * 1024 * 1024;
 
     public function __construct(
-        private readonly MailboxSession $mailbox,
-        private readonly MailboxReader $reader,
-        private readonly BodySanitizer $sanitizer,
-        private readonly ContactRepository $contacts,
-        private readonly TranslatorInterface $translator,
-        #[Autowire(param: 'mailbox.smtp_host')] private readonly string $smtpHost,
-        #[Autowire(param: 'mailbox.smtp_port')] private readonly int $smtpPort,
-        #[Autowire(param: 'mailbox.tls_verify')] private readonly bool $verifyTls,
-        #[Autowire(env: 'MAILBOX_TIMEZONE')] private readonly string $timezone,
+        private MailboxSession $mailbox,
+        private MailboxReader $reader,
+        private BodySanitizer $sanitizer,
+        private ContactRepository $contacts,
+        private TranslatorInterface $translator,
+        #[Autowire(param: 'mailbox.smtp_host')] private string $smtpHost,
+        #[Autowire(param: 'mailbox.smtp_port')] private int $smtpPort,
+        #[Autowire(param: 'mailbox.tls_verify')] private bool $verifyTls,
+        #[Autowire(env: 'MAILBOX_TIMEZONE')] private string $timezone,
     ) {
     }
 
@@ -79,7 +79,7 @@ final class Composer
         $to = $replyTo;
         $cc = [];
         if ('all' === $mode) {
-            $seen = array_map(static fn (Address $a) => mb_strtolower($a->address), $to);
+            $seen = array_map(static fn (Address $a): string => mb_strtolower($a->address), $to);
             foreach ([...$original->to, ...$original->cc] as $address) {
                 $key = mb_strtolower($address->address);
                 if ($key !== $me && !\in_array($key, $seen, true)) {
@@ -124,7 +124,7 @@ final class Composer
         $draft->cc = AddressList::format($message->cc);
         $draft->subject = $message->subject;
         $draft->html = $message->html ?? nl2br(htmlspecialchars($message->text));
-        $draft->inReplyTo = $message->references ? end($message->references) : null;
+        $draft->inReplyTo = array_last($message->references);
         $draft->references = $message->references;
         $draft->sourcePath = $drafts;
         $draft->sourceUid = $draftUid;
@@ -144,12 +144,15 @@ final class Composer
      */
     public function send(Draft $draft, UserSettings $settings): void
     {
+        if ([] !== $draft->rejected) {
+            throw new ComposeException('These files could not be attached: {list}', ['list' => implode(', ', $draft->rejected)]);
+        }
         $email = $this->build($draft, $settings, forSending: true);
         if ([] === $email->getTo() && [] === $email->getCc() && [] === $email->getBcc()) {
             throw new ComposeException('Add at least one recipient.');
         }
 
-        $dsn = sprintf(
+        $dsn = \sprintf(
             '%s://%s:%s@%s:%d%s',
             465 === $this->smtpPort ? 'smtps' : 'smtp',
             rawurlencode($this->mailbox->address()),
@@ -166,7 +169,7 @@ final class Composer
         }
 
         $client = $this->mailbox->client();
-        $raw = null !== $sent ? $sent->toString() : $email->toString();
+        $raw = $sent?->toString() ?? $email->toString();
         $client->append($this->specialPath('\\Sent', 'Sent'), $raw, ['\\Seen']);
 
         if (null !== $draft->replyPath && null !== $draft->replyUid) {
@@ -218,7 +221,7 @@ final class Composer
     private function build(Draft $draft, UserSettings $settings, bool $forSending): Email
     {
         $address = $this->mailbox->address();
-        $email = (new Email())
+        $email = new Email()
             ->from(new MimeAddress($address, $settings->displayName))
             ->subject($draft->subject);
 
@@ -230,7 +233,7 @@ final class Composer
             if (\count($valid) > AddressList::MAX) {
                 throw new ComposeException('At most {n} recipients per field.', ['n' => AddressList::MAX]);
             }
-            $mime = array_map(static fn (Address $a) => new MimeAddress($a->address, $a->name), $valid);
+            $mime = array_map(static fn (Address $a): MimeAddress => new MimeAddress($a->address, $a->name), $valid);
             if ([] !== $mime) {
                 $email->{$field}(...$mime);
             }
@@ -266,7 +269,7 @@ final class Composer
             $email->attachFromPath($upload->getPathname(), self::uploadName($upload->getClientOriginalName()), $upload->getMimeType() ?? 'application/octet-stream');
         }
         if ($total > self::MAX_ATTACHMENTS_BYTES) {
-            throw new ComposeException('Attachments are limited to {n} MB per message.', ['n' => (int) (self::MAX_ATTACHMENTS_BYTES / 1024 / 1024)]);
+            throw new ComposeException('Attachments are limited to {n} MB per message.', ['n' => self::MAX_ATTACHMENTS_BYTES / 1024 / 1024]);
         }
 
         return $email;
@@ -298,16 +301,16 @@ final class Composer
         $t = $this->translator;
         $lines = [
             '---------- '.$t->trans('Forwarded message').' ----------',
-            $t->trans('From').': '.implode(', ', array_map('strval', $original->from)),
+            $t->trans('From').': '.implode(', ', array_map(strval(...), $original->from)),
             $t->trans('Date').': '.$this->date($original),
             $t->trans('Subject').': '.$original->subject,
-            $t->trans('To').': '.implode(', ', array_map('strval', $original->to)),
+            $t->trans('To').': '.implode(', ', array_map(strval(...), $original->to)),
         ];
         if ([] !== $original->cc) {
-            $lines[] = 'Cc: '.implode(', ', array_map('strval', $original->cc));
+            $lines[] = 'Cc: '.implode(', ', array_map(strval(...), $original->cc));
         }
 
-        return '<div class="forwarded"><p>'.implode('<br>', array_map(static fn (string $l) => htmlspecialchars($l), $lines)).'</p>'.$this->originalBody($original).'</div>';
+        return '<div class="forwarded"><p>'.implode('<br>', array_map(htmlspecialchars(...), $lines)).'</p>'.$this->originalBody($original).'</div>';
     }
 
     private function date(MessageView $message): string
@@ -316,7 +319,7 @@ final class Composer
             return '?';
         }
 
-        return (string) (new \IntlDateFormatter($this->translator->getLocale(), \IntlDateFormatter::MEDIUM, \IntlDateFormatter::SHORT, $this->timezone))->format($message->date);
+        return (string) new \IntlDateFormatter($this->translator->getLocale(), \IntlDateFormatter::MEDIUM, \IntlDateFormatter::SHORT, $this->timezone)->format($message->date);
     }
 
     private function originalBody(MessageView $original): string

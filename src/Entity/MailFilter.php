@@ -63,14 +63,14 @@ class MailFilter
     public function summary(): string
     {
         $conditions = array_map(
-            static fn (array $c) => sprintf('%s %s "%s"', mb_strtolower(self::FIELDS[$c['field']] ?? $c['field']), self::OPERATORS[$c['operator']] ?? $c['operator'], $c['value']),
+            static fn (array $c): string => \sprintf('%s %s "%s"', mb_strtolower(self::FIELDS[$c['field']] ?? $c['field']), self::OPERATORS[$c['operator']] ?? $c['operator'], $c['value']),
             $this->conditions,
         );
         $actions = array_map(
-            static fn (array $a) => mb_strtolower(self::ACTIONS[$a['type']] ?? $a['type']).('' !== ($a['value'] ?? '') ? ' '.$a['value'] : ''),
+            static fn (array $a): string => mb_strtolower(self::ACTIONS[$a['type']] ?? $a['type']).('' !== $a['value'] ? ' '.$a['value'] : ''),
             $this->actions,
         );
 
-        return sprintf('If %s: %s', implode($this->matchAll ? ' and ' : ' or ', $conditions), implode(', ', $actions));
+        return \sprintf('If %s: %s', implode($this->matchAll ? ' and ' : ' or ', $conditions), implode(', ', $actions));
     }
 }

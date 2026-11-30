@@ -20,10 +20,10 @@ use App\Security\MailUser;
 use App\Server\MailServerAgent;
 use App\Theme\BuiltinThemes;
 use App\Theme\Scheme;
+use App\Theme\Theme;
 use App\Theme\ThemeCatalog;
 use App\Theme\Token;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -83,7 +83,7 @@ final class SettingsController extends AbstractController
                     continue;
                 }
                 if (!isset($available[$id]) || $available[$id]->scheme !== $scheme) {
-                    throw new BadRequestHttpException(sprintf('Unknown %s theme "%s".', $scheme->value, $id));
+                    throw new BadRequestHttpException(\sprintf('Unknown %s theme "%s".', $scheme->value, $id));
                 }
                 Scheme::Light === $scheme ? $settings->setLightTheme($id) : $settings->setDarkTheme($id);
             }
@@ -96,9 +96,9 @@ final class SettingsController extends AbstractController
         $available = $this->themes->available($address);
 
         return $this->section('appearance', [
-            'light_themes' => array_filter($available, static fn ($t) => Scheme::Light === $t->scheme),
-            'dark_themes' => array_filter($available, static fn ($t) => Scheme::Dark === $t->scheme),
-            'own_themes' => array_filter($this->customThemes->availableTo($address), static fn (CustomTheme $t) => $t->getOwner() === mb_strtolower($address)),
+            'light_themes' => array_filter($available, static fn (Theme $t): bool => Scheme::Light === $t->scheme),
+            'dark_themes' => array_filter($available, static fn (Theme $t): bool => Scheme::Dark === $t->scheme),
+            'own_themes' => array_filter($this->customThemes->availableTo($address), static fn (CustomTheme $t): bool => $t->getOwner() === mb_strtolower($address)),
         ]);
     }
 
@@ -109,12 +109,12 @@ final class SettingsController extends AbstractController
     public function theme(Request $request, ?int $id = null): Response
     {
         $theme = null === $id ? null : $this->ownTheme($id);
-        $scheme = null !== $theme ? $theme->getScheme() : Scheme::tryFrom($request->query->getString('scheme')) ?? Scheme::Light;
+        $scheme = $theme?->getScheme() ?? Scheme::tryFrom($request->query->getString('scheme')) ?? Scheme::Light;
         // Start from a built-in theme (or the edited one).
         $base = BuiltinThemes::all()[$request->query->getString('from')] ?? BuiltinThemes::all()[Scheme::Light === $scheme ? BuiltinThemes::DEFAULT_LIGHT : BuiltinThemes::DEFAULT_DARK];
         $values = [];
         foreach (Token::cases() as $token) {
-            $values[$token->value] = null !== $theme ? $theme->toTheme()->value($token) : $base->value($token);
+            $values[$token->value] = $theme?->toTheme()->value($token) ?? $base->value($token);
         }
 
         return $this->section('themes', [
@@ -123,7 +123,7 @@ final class SettingsController extends AbstractController
             'name' => $theme?->getName() ?? ($base->name.' (copy)'),
             'values' => $values,
             'tokens' => Token::cases(),
-            'builtins' => array_filter(BuiltinThemes::all(), static fn ($t) => $t->scheme === $scheme),
+            'builtins' => array_filter(BuiltinThemes::all(), static fn (Theme $t): bool => $t->scheme === $scheme),
             'errors' => [],
         ]);
     }
@@ -143,7 +143,7 @@ final class SettingsController extends AbstractController
             $raw = $payload->getString('token_'.str_replace('-', '_', $token->value));
             $normalized = $token->normalize($raw);
             if (null === $normalized) {
-                $errors[$token->value] = sprintf('“%s” is not a valid value.', mb_substr($raw, 0, 40));
+                $errors[$token->value] = \sprintf('“%s” is not a valid value.', mb_substr($raw, 0, 40));
                 $tokens[$token->value] = $raw;
             } else {
                 $tokens[$token->value] = $normalized;
@@ -156,7 +156,7 @@ final class SettingsController extends AbstractController
         if ([] !== $errors) {
             return $this->section('themes', [
                 'theme' => $theme, 'scheme' => $scheme, 'name' => $name, 'values' => $tokens, 'tokens' => Token::cases(),
-                'builtins' => array_filter(BuiltinThemes::all(), static fn ($t) => $t->scheme === $scheme), 'errors' => $errors,
+                'builtins' => array_filter(BuiltinThemes::all(), static fn (Theme $t): bool => $t->scheme === $scheme), 'errors' => $errors,
             ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
         if (null === $theme) {
@@ -179,7 +179,7 @@ final class SettingsController extends AbstractController
     }
 
     #[Route('/themes/{id}/delete', name: 'app_settings_theme_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function deleteTheme(int $id, Request $request): Response
+    public function deleteTheme(int $id, Request $request): RedirectResponse
     {
         $this->checkToken($request);
         $theme = $this->ownTheme($id);
@@ -201,7 +201,7 @@ final class SettingsController extends AbstractController
     }
 
     #[Route('/themes/import', name: 'app_settings_theme_import', methods: ['POST'])]
-    public function importTheme(Request $request): Response
+    public function importTheme(Request $request): RedirectResponse
     {
         $this->checkToken($request);
         $file = $request->files->get('file');
@@ -252,7 +252,7 @@ final class SettingsController extends AbstractController
     }
 
     #[Route('/password', name: 'app_settings_password', methods: ['POST'])]
-    public function password(Request $request): Response
+    public function password(Request $request): RedirectResponse
     {
         $this->checkToken($request);
         $p = $request->getPayload();
@@ -315,7 +315,9 @@ final class SettingsController extends AbstractController
                     'delete' => $this->writer->deleteFolder($p->getString('path')),
                     default => throw new BadRequestHttpException('Unknown operation.'),
                 };
-                $this->addFlash('saved', match ($p->getString('do')) { 'create' => 'Folder created', 'rename' => 'Folder renamed', default => 'Folder deleted' });
+                $this->addFlash('saved', match ($p->getString('do')) {
+                    'create' => 'Folder created', 'rename' => 'Folder renamed', default => 'Folder deleted',
+                });
             } catch (\InvalidArgumentException $e) {
                 $this->addFlash('error', $e->getMessage());
             }
@@ -445,12 +447,12 @@ final class SettingsController extends AbstractController
         $filter->enabled = $p->getBoolean('enabled');
         $filter->matchAll = 'all' === $p->getString('match');
         $filter->stop = $p->getBoolean('stop');
-        $filter->conditions = self::rows($p, 'condition', ['field', 'operator', 'value'], static fn (array $r) => isset(MailFilter::FIELDS[$r['field']], MailFilter::OPERATORS[$r['operator']]) && '' !== trim($r['value']));
-        $filter->actions = self::rows($p, 'action', ['type', 'value'], static fn (array $r) => isset(MailFilter::ACTIONS[$r['type']]));
+        $filter->conditions = self::rows($p->all('condition'), ['field', 'operator', 'value'], static fn (array $r): bool => isset(MailFilter::FIELDS[$r['field']], MailFilter::OPERATORS[$r['operator']]) && '' !== trim($r['value']));
+        $filter->actions = self::rows($p->all('action'), ['type', 'value'], static fn (array $r): bool => isset(MailFilter::ACTIONS[$r['type']]));
 
         $errors = [];
         foreach ($this->validator->validate($filter) as $violation) {
-            $errors[$violation->getPropertyPath()] = $violation->getMessage();
+            $errors[$violation->getPropertyPath()] = (string) $violation->getMessage();
         }
         foreach ($filter->actions as $action) {
             if ('forward' === $action['type'] && false === filter_var($action['value'], \FILTER_VALIDATE_EMAIL)) {
@@ -472,7 +474,7 @@ final class SettingsController extends AbstractController
     }
 
     #[Route('/filters/{id}/{do}', name: 'app_settings_filters_do', requirements: ['id' => '\d+', 'do' => 'delete|toggle|up|down'], methods: ['POST'])]
-    public function filterAction(int $id, string $do, Request $request): Response
+    public function filterAction(int $id, string $do, Request $request): RedirectResponse
     {
         $this->checkToken($request);
         $address = $this->address();
@@ -549,7 +551,7 @@ final class SettingsController extends AbstractController
     {
         $errors = [];
         foreach ($this->validator->validate($settings) as $violation) {
-            $errors[$violation->getPropertyPath()] = $violation->getMessage();
+            $errors[$violation->getPropertyPath()] = (string) $violation->getMessage();
         }
         if ([] !== $errors) {
             return $this->section($section, ['settings' => $settings, 'errors' => $errors, 'agent' => $this->agent->isConfigured()], Response::HTTP_UNPROCESSABLE_ENTITY);
@@ -577,17 +579,20 @@ final class SettingsController extends AbstractController
     }
 
     /**
-     * Repeated form rows: condition[0][field], condition[0][value]…
+     * Repeated form rows: condition[0][field], condition[0][value]….
      *
-     * @param list<string>                  $keys
-     * @param callable(array<string, string>): bool $keep
+     * @template K of string
      *
-     * @return list<array<string, string>>
+     * @param array<mixed>                     $submitted
+     * @param list<K>                          $keys
+     * @param callable(array<K, string>): bool $keep
+     *
+     * @return list<array<K, string>>
      */
-    private static function rows(InputBag $payload, string $name, array $keys, callable $keep): array
+    private static function rows(array $submitted, array $keys, callable $keep): array
     {
         $rows = [];
-        foreach ($payload->all($name) as $row) {
+        foreach ($submitted as $row) {
             if (!\is_array($row)) {
                 continue;
             }

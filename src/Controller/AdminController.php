@@ -17,6 +17,7 @@ use App\Theme\BuiltinThemes;
 use App\Theme\Scheme;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -50,8 +51,8 @@ final class AdminController extends AbstractController
     #[Route('', name: 'app_admin', methods: ['GET'])]
     public function dashboard(): Response
     {
-        [$status, $statusError] = $this->tryAgent(fn () => $this->agent->status());
-        [$accounts] = $this->tryAgent(fn () => $this->agent->accounts());
+        [$status, $statusError] = $this->tryAgent(fn (): array => $this->agent->status());
+        [$accounts] = $this->tryAgent(fn (): array => $this->agent->accounts());
 
         return $this->section('dashboard', [
             'status' => $status,
@@ -67,10 +68,10 @@ final class AdminController extends AbstractController
     #[Route('/accounts', name: 'app_admin_accounts', methods: ['GET'])]
     public function accounts(Request $request): Response
     {
-        [$accounts, $error] = $this->tryAgent(fn () => $this->agent->accounts());
+        [$accounts, $error] = $this->tryAgent(fn (): array => $this->agent->accounts());
         $search = mb_strtolower(trim($request->query->getString('q')));
         if (null !== $accounts && '' !== $search) {
-            $accounts = array_values(array_filter($accounts, static fn (array $a) => str_contains($a['address'], $search)));
+            $accounts = array_values(array_filter($accounts, static fn (array $a): bool => str_contains($a['address'], $search)));
         }
 
         return $this->section('accounts', [
@@ -82,7 +83,7 @@ final class AdminController extends AbstractController
     }
 
     #[Route('/accounts', name: 'app_admin_accounts_do', methods: ['POST'])]
-    public function accountAction(Request $request): Response
+    public function accountAction(Request $request): RedirectResponse
     {
         $this->checkToken($request);
         $p = $request->getPayload();
@@ -241,7 +242,7 @@ final class AdminController extends AbstractController
     #[Route('/dns', name: 'app_admin_dns', methods: ['GET'])]
     public function dns(): Response
     {
-        [$status] = $this->tryAgent(fn () => $this->agent->status());
+        [$status] = $this->tryAgent(fn (): array => $this->agent->status());
 
         return $this->section('dns', [
             'checks' => $this->dns->run($status['dkim'] ?? null),
@@ -327,7 +328,7 @@ final class AdminController extends AbstractController
     {
         try {
             $this->agent->setBlocklist(array_map(
-                static fn (BlockedSender $b) => ['pattern' => $b->pattern, 'action' => $b->action],
+                static fn (BlockedSender $b): array => ['pattern' => $b->pattern, 'action' => $b->action],
                 $this->blocked->forOwner(null),
             ));
         } catch (AgentException $e) {

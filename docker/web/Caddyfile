@@ -1,0 +1,19 @@
+{
+	frankenphp
+	admin off
+	# TLS is handled by the reverse proxy in front, or set SERVER_NAME to a
+	# domain to let Caddy obtain a certificate.
+	auto_https {$AUTO_HTTPS:off}
+}
+
+{$SERVER_NAME::8000} {
+	root /app/public
+	encode zstd br gzip
+	request_body {
+		max_size 31MB
+	}
+	@hashed path_regexp ^/assets/.+-[A-Za-z0-9_-]{7,}\.\w+$
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	header -Server
+	php_server
+}

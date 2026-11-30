@@ -11,9 +11,9 @@ use Symfony\Component\Security\Http\Event\LogoutEvent;
  * Forgets the stored IMAP password when the user signs out.
  */
 #[AsEventListener(event: LogoutEvent::class)]
-final class LogoutSubscriber
+final readonly class LogoutSubscriber
 {
-    public function __construct(private readonly CredentialVault $vault)
+    public function __construct(private CredentialVault $vault)
     {
     }
 

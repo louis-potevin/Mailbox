@@ -10,12 +10,12 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * Checks the DNS records a mail domain needs to receive mail and to have its
  * mail accepted by others (MX, SPF, DKIM, DMARC, PTR...).
  */
-final class DnsChecker
+final readonly class DnsChecker
 {
     public function __construct(
-        #[Autowire(param: 'mailbox.domain')] private readonly string $domain,
-        #[Autowire(param: 'mailbox.hostname')] private readonly string $hostname,
-        #[Autowire(param: 'mailbox.dkim_selector')] private readonly string $selector,
+        #[Autowire(param: 'mailbox.domain')] private string $domain,
+        #[Autowire(param: 'mailbox.hostname')] private string $hostname,
+        #[Autowire(param: 'mailbox.dkim_selector')] private string $selector,
     ) {
     }
 
@@ -63,9 +63,9 @@ final class DnsChecker
     private function mx(string $domain, string $host): DnsCheck
     {
         $records = $this->records($domain, \DNS_MX);
-        $found = array_map(static fn (array $r) => sprintf('%d %s', $r['pri'], $r['target']), $records);
-        $targets = array_map(static fn (array $r) => strtolower(rtrim($r['target'], '.')), $records);
-        $expected = sprintf('%s. 3600 IN MX 10 %s.', $domain, $host);
+        $found = array_map(static fn (array $r): string => \sprintf('%d %s', $r['pri'], $r['target']), $records);
+        $targets = array_map(static fn (array $r): string => strtolower(rtrim($r['target'], '.')), $records);
+        $expected = \sprintf('%s. 3600 IN MX 10 %s.', $domain, $host);
         $why = 'Tells other servers where to deliver mail for {domain}.';
 
         return match (true) {
@@ -84,14 +84,14 @@ final class DnsChecker
         $why = 'The mail server name must resolve to its public address.';
 
         return [] === $ips
-            ? new DnsCheck('A / AAAA', DnsCheck::ERROR, '{host} has no address.', [], sprintf('%s. 3600 IN A <public IPv4 of the server>', $host), $why)
+            ? new DnsCheck('A / AAAA', DnsCheck::ERROR, '{host} has no address.', [], \sprintf('%s. 3600 IN A <public IPv4 of the server>', $host), $why)
             : new DnsCheck('A / AAAA', DnsCheck::OK, '{host} resolves.', $ips, null, $why);
     }
 
     private function spf(string $domain): DnsCheck
     {
-        $spf = array_values(array_filter($this->txt($domain), static fn (string $t) => str_starts_with(strtolower($t), 'v=spf1')));
-        $expected = sprintf('%s. 3600 IN TXT "v=spf1 mx -all"', $domain);
+        $spf = array_values(array_filter($this->txt($domain), static fn (string $t): bool => str_starts_with(strtolower($t), 'v=spf1')));
+        $expected = \sprintf('%s. 3600 IN TXT "v=spf1 mx -all"', $domain);
         $why = 'Lists the servers allowed to send mail for {domain}; without it, mail is often marked as spam.';
 
         return match (true) {
@@ -105,11 +105,11 @@ final class DnsChecker
 
     private function dkim(string $domain, ?string $key): DnsCheck
     {
-        $name = sprintf('%s._domainkey.%s', $this->selector, $domain);
-        $found = array_values(array_filter($this->txt($name), static fn (string $t) => str_contains($t, 'p=')));
-        $expected = sprintf('%s. 3600 IN TXT "%s"', $name, $key ?? 'v=DKIM1; k=rsa; p=<public key from the mail server>');
+        $name = \sprintf('%s._domainkey.%s', $this->selector, $domain);
+        $found = array_values(array_filter($this->txt($name), static fn (string $t): bool => str_contains($t, 'p=')));
+        $expected = \sprintf('%s. 3600 IN TXT "%s"', $name, $key ?? 'v=DKIM1; k=rsa; p=<public key from the mail server>');
         $why = 'Signs outgoing mail so receivers can check it really comes from {domain}.';
-        $normalize = static fn (string $v) => preg_replace('/\s+/', '', $v);
+        $normalize = static fn (string $v): ?string => preg_replace('/\s+/', '', $v);
 
         return match (true) {
             [] === $found => new DnsCheck('DKIM', DnsCheck::ERROR, 'No DKIM key published for selector {selector}.', [], $expected, $why),
@@ -120,8 +120,8 @@ final class DnsChecker
 
     private function dmarc(string $domain): DnsCheck
     {
-        $found = array_values(array_filter($this->txt('_dmarc.'.$domain), static fn (string $t) => str_starts_with(strtolower($t), 'v=dmarc1')));
-        $expected = sprintf('_dmarc.%s. 3600 IN TXT "v=DMARC1; p=quarantine; adkim=s; aspf=s"', $domain);
+        $found = array_values(array_filter($this->txt('_dmarc.'.$domain), static fn (string $t): bool => str_starts_with(strtolower($t), 'v=dmarc1')));
+        $expected = \sprintf('_dmarc.%s. 3600 IN TXT "v=DMARC1; p=quarantine; adkim=s; aspf=s"', $domain);
         $why = 'Tells receivers what to do with mail failing SPF and DKIM (protects against spoofing).';
 
         return match (true) {
@@ -150,7 +150,7 @@ final class DnsChecker
 
         return $ok
             ? new DnsCheck('PTR (reverse)', DnsCheck::OK, 'Reverse DNS matches {host}.', $found, null, $why)
-            : new DnsCheck('PTR (reverse)', DnsCheck::WARNING, 'Reverse DNS does not return {host}.', $found, sprintf('<reverse of %s> PTR %s.', $ips[0], $host), $why);
+            : new DnsCheck('PTR (reverse)', DnsCheck::WARNING, 'Reverse DNS does not return {host}.', $found, \sprintf('<reverse of %s> PTR %s.', $ips[0], $host), $why);
     }
 
     private function srv(string $domain, string $host): DnsCheck
@@ -158,23 +158,23 @@ final class DnsChecker
         $found = [];
         foreach (['_imaps._tcp', '_submission._tcp'] as $service) {
             foreach ($this->records($service.'.'.$domain, \DNS_SRV) as $r) {
-                $found[] = sprintf('%s %d %s', $service, $r['port'], $r['target']);
+                $found[] = \sprintf('%s %d %s', $service, $r['port'], $r['target']);
             }
         }
         $why = 'Lets mail apps (Thunderbird, phones) find the server settings by themselves.';
 
         return \count($found) >= 2
             ? new DnsCheck('Autoconfiguration (SRV)', DnsCheck::OK, 'Mail apps can find the server.', $found, null, $why)
-            : new DnsCheck('Autoconfiguration (SRV)', DnsCheck::WARNING, 'Optional: mail apps will ask users for the server.', $found, sprintf("_imaps._tcp.%1\$s. 3600 IN SRV 0 1 993 %2\$s.\n_submission._tcp.%1\$s. 3600 IN SRV 0 1 587 %2\$s.", $domain, $host), $why);
+            : new DnsCheck('Autoconfiguration (SRV)', DnsCheck::WARNING, 'Optional: mail apps will ask users for the server.', $found, \sprintf("_imaps._tcp.%1\$s. 3600 IN SRV 0 1 993 %2\$s.\n_submission._tcp.%1\$s. 3600 IN SRV 0 1 587 %2\$s.", $domain, $host), $why);
     }
 
     private function mtaSts(string $domain): DnsCheck
     {
-        $found = array_values(array_filter($this->txt('_mta-sts.'.$domain), static fn (string $t) => str_starts_with(strtolower($t), 'v=stsv1')));
+        $found = array_values(array_filter($this->txt('_mta-sts.'.$domain), static fn (string $t): bool => str_starts_with(strtolower($t), 'v=stsv1')));
         $why = 'Optional: forces other servers to use TLS when they deliver to you.';
 
         return [] === $found
-            ? new DnsCheck('MTA-STS', DnsCheck::WARNING, 'Optional, not set up.', [], sprintf('_mta-sts.%s. 3600 IN TXT "v=STSv1; id=%s"', $domain, date('Ymd')), $why)
+            ? new DnsCheck('MTA-STS', DnsCheck::WARNING, 'Optional, not set up.', [], \sprintf('_mta-sts.%s. 3600 IN TXT "v=STSv1; id=%s"', $domain, date('Ymd')), $why)
             : new DnsCheck('MTA-STS', DnsCheck::OK, 'MTA-STS announced.', $found, null, $why);
     }
 
@@ -199,7 +199,7 @@ final class DnsChecker
      */
     private function txt(string $name): array
     {
-        return array_map(static fn (array $r) => implode('', $r['entries'] ?? [$r['txt'] ?? '']), $this->records($name, \DNS_TXT));
+        return array_map(static fn (array $r): string => implode('', $r['entries'] ?? [$r['txt'] ?? '']), $this->records($name, \DNS_TXT));
     }
 
     /**
@@ -212,6 +212,6 @@ final class DnsChecker
         }
         $records = @dns_get_record($name, $type);
 
-        return \is_array($records) ? array_values($records) : [];
+        return \is_array($records) ? $records : [];
     }
 }

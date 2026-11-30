@@ -24,19 +24,19 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * When no agent is configured (Mailbox used with an external provider),
  * isConfigured() is false and the screens that need it say so.
  */
-final class MailServerAgent
+final readonly class MailServerAgent
 {
     public function __construct(
-        private readonly HttpClientInterface $http,
-        private readonly SieveCompiler $sieve,
-        private readonly BlockedSenderRepository $blocked,
-        private readonly MailFilterRepository $filters,
-        private readonly UserSettingsRepository $settings,
-        private readonly ContactRepository $contacts,
-        private readonly ImapConnector $imap,
-        private readonly LoggerInterface $logger,
-        #[Autowire(param: 'mailbox.agent_url')] private readonly string $url,
-        #[Autowire(param: 'mailbox.agent_token')] private readonly string $token,
+        private HttpClientInterface $http,
+        private SieveCompiler $sieve,
+        private BlockedSenderRepository $blocked,
+        private MailFilterRepository $filters,
+        private UserSettingsRepository $settings,
+        private ContactRepository $contacts,
+        private ImapConnector $imap,
+        private LoggerInterface $logger,
+        #[Autowire(param: 'mailbox.agent_url')] private string $url,
+        #[Autowire(param: 'mailbox.agent_token')] private string $token,
     ) {
     }
 
@@ -141,7 +141,7 @@ final class MailServerAgent
             $this->filters->forOwner($address),
             $this->settings->forAddress($address),
             $this->contacts->forOwner($address),
-            static fn (string $path) => mb_convert_encoding($path, 'UTF-8', 'UTF7-IMAP'),
+            static fn (string $path): string => mb_convert_encoding($path, 'UTF-8', 'UTF7-IMAP'),
         );
         try {
             $this->call('PUT', '/sieve', ['address' => $address, 'script' => $script]);

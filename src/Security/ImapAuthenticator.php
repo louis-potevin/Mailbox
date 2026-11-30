@@ -9,11 +9,11 @@ use App\Mail\Exception\MailServerUnavailable;
 use App\Mail\ImapConnector;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\BadCredentialsException;
 use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationException;
+use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Http\Authenticator\AbstractLoginFormAuthenticator;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\CsrfTokenBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
@@ -30,7 +30,7 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
 {
     use TargetPathTrait;
 
-    public const LOGIN_ROUTE = 'app_login';
+    public const string LOGIN_ROUTE = 'app_login';
 
     public function __construct(
         private readonly ImapConnector $imap,
@@ -47,9 +47,9 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
 
         return new Passport(
             new UserBadge($address),
-            new CustomCredentials(function (string $password, MailUser $user): bool {
+            new CustomCredentials(function (#[\SensitiveParameter] mixed $password, UserInterface $user): bool {
                 try {
-                    $this->imap->connect($user->getAddress(), $password)->logout();
+                    $this->imap->connect($user->getUserIdentifier(), (string) $password)->logout();
                 } catch (InvalidCredentials) {
                     throw new BadCredentialsException();
                 } catch (MailServerUnavailable) {
@@ -62,7 +62,7 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
         );
     }
 
-    public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): Response
+    public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): RedirectResponse
     {
         $target = $this->getTargetPath($request->getSession(), $firewallName) ?? $this->urls->generate('app_mailbox');
         $response = new RedirectResponse($target);

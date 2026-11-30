@@ -1,0 +1,6 @@
+# Stateless CSRF protection: the request's origin is checked, with a
+# double-submitted cookie as a second proof (csrf_protection_controller.js).
+# Forms never expire with the session.
+framework:
+    csrf_protection:
+        stateless_token_ids: [authenticate, logout, mail-action, compose, settings, contacts, admin]

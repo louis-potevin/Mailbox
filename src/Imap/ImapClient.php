@@ -6,6 +6,7 @@ namespace App\Imap;
 
 use App\Imap\Exception\CommandFailed;
 use App\Imap\Exception\ConnectionFailed;
+use App\Imap\Exception\ImapException;
 use App\Imap\Exception\ProtocolError;
 
 /**
@@ -22,9 +23,6 @@ final class ImapClient
 {
     /** Largest literal accepted from the server (a whole message). */
     private const MAX_LITERAL = 64 * 1024 * 1024;
-
-    /** @var resource */
-    private $stream;
     private string $buffer = '';
     private int $tagCounter = 0;
     /** @var array<string, true> */
@@ -35,15 +33,14 @@ final class ImapClient
     /**
      * @param resource $stream
      */
-    private function __construct($stream)
+    private function __construct(private $stream)
     {
-        $this->stream = $stream;
     }
 
     /**
      * @param 'ssl'|'starttls' $encryption
      *
-     * @throws ConnectionFailed
+     * @throws ImapException
      */
     public static function connect(string $host, int $port, string $encryption, bool $verifyTls, int $timeout = 15): self
     {
@@ -55,9 +52,9 @@ final class ImapClient
             'SNI_enabled' => true,
         ]]);
         $scheme = 'ssl' === $encryption ? 'tls' : 'tcp';
-        $stream = @stream_socket_client(sprintf('%s://%s:%d', $scheme, $host, $port), $errno, $error, $timeout, \STREAM_CLIENT_CONNECT, $context);
+        $stream = @stream_socket_client(\sprintf('%s://%s:%d', $scheme, $host, $port), $errno, $error, $timeout, \STREAM_CLIENT_CONNECT, $context);
         if (false === $stream) {
-            throw new ConnectionFailed(sprintf('Cannot reach %s:%d (%s).', $host, $port, $error ?: 'unknown error'));
+            throw new ConnectionFailed(\sprintf('Cannot reach %s:%d (%s).', $host, $port, $error ?: 'unknown error'));
         }
         stream_set_timeout($stream, $timeout);
 
@@ -80,7 +77,7 @@ final class ImapClient
     }
 
     /**
-     * @throws CommandFailed with code AUTHENTICATIONFAILED on a wrong password
+     * @throws ImapException CommandFailed with code AUTHENTICATIONFAILED on a wrong password
      */
     public function login(string $user, #[\SensitiveParameter] string $password): void
     {
@@ -136,7 +133,7 @@ final class ImapClient
             $mailboxes[] = new Mailbox(
                 path: $path,
                 delimiter: null === $delimiter ? '' : self::string($delimiter),
-                flags: array_map(self::string(...), (array) $flags),
+                flags: self::strings($flags),
                 messages: (int) ($counters['MESSAGES'] ?? 0),
                 unseen: (int) ($counters['UNSEEN'] ?? 0),
                 uidValidity: (int) ($counters['UIDVALIDITY'] ?? 0),
@@ -192,7 +189,7 @@ final class ImapClient
             rsort($uids, \SORT_NUMERIC);
         }
 
-        return array_values(array_map('intval', $uids));
+        return array_values(array_map(intval(...), $uids));
     }
 
     /**
@@ -205,7 +202,7 @@ final class ImapClient
     public function threads(SearchCriteria $criteria): array
     {
         if (!$this->has('THREAD=REFS')) {
-            return array_map(static fn (int $uid) => [$uid], $this->searchUids($criteria));
+            return array_map(static fn (int $uid): array => [$uid], $this->searchUids($criteria));
         }
         [$text, $values] = $criteria->compile();
         $response = $this->command('UID THREAD REFS UTF-8 '.$text, $values);
@@ -234,7 +231,7 @@ final class ImapClient
         if ([] === $uids) {
             return [];
         }
-        $response = $this->command(sprintf('UID FETCH %s (UID %s)', self::sequenceSet($uids), implode(' ', $items)));
+        $response = $this->command(\sprintf('UID FETCH %s (UID %s)', self::sequenceSet($uids), implode(' ', $items)));
         $result = [];
         foreach ($response->all('FETCH') as $data) {
             $pairs = self::pairs($data[0] ?? []);
@@ -258,7 +255,7 @@ final class ImapClient
         foreach ($flags as $flag) {
             self::assertFlag($flag);
         }
-        $this->command(sprintf('UID STORE %s %sFLAGS.SILENT (%s)', self::sequenceSet($uids), $add ? '+' : '-', implode(' ', $flags)));
+        $this->command(\sprintf('UID STORE %s %sFLAGS.SILENT (%s)', self::sequenceSet($uids), $add ? '+' : '-', implode(' ', $flags)));
     }
 
     /**
@@ -270,11 +267,11 @@ final class ImapClient
             return;
         }
         if ($this->has('MOVE')) {
-            $this->command(sprintf('UID MOVE %s ?', self::sequenceSet($uids)), [$destination]);
+            $this->command(\sprintf('UID MOVE %s ?', self::sequenceSet($uids)), [$destination]);
 
             return;
         }
-        $this->command(sprintf('UID COPY %s ?', self::sequenceSet($uids)), [$destination]);
+        $this->command(\sprintf('UID COPY %s ?', self::sequenceSet($uids)), [$destination]);
         $this->expunge($uids);
     }
 
@@ -353,7 +350,7 @@ final class ImapClient
      *
      * @param list<string|Literal> $values
      *
-     * @throws CommandFailed when the server answers NO or BAD
+     * @throws ImapException CommandFailed when the server answers NO or BAD
      */
     public function command(string $command, array $values = []): Response
     {
@@ -400,7 +397,7 @@ final class ImapClient
                 continue;
             }
             if ($response->tag !== $tag) {
-                throw new ProtocolError(sprintf('Unexpected tag "%s".', $response->tag));
+                throw new ProtocolError(\sprintf('Unexpected tag "%s".', $response->tag));
             }
             $response->untagged = $untagged;
             if ('OK' !== $response->status) {
@@ -598,10 +595,11 @@ final class ImapClient
     {
         $actual = $this->take(\strlen($expected));
         if ($actual !== $expected) {
-            throw new ProtocolError(sprintf('Expected "%s", got "%s".', addcslashes($expected, "\r\n"), addcslashes($actual, "\r\n")));
+            throw new ProtocolError(\sprintf('Expected "%s", got "%s".', addcslashes($expected, "\r\n"), addcslashes($actual, "\r\n")));
         }
     }
 
+    /** @phpstan-impure the buffer moves on */
     private function peek(int $length): string
     {
         $this->fill($length);
@@ -609,6 +607,7 @@ final class ImapClient
         return substr($this->buffer, 0, $length);
     }
 
+    /** @phpstan-impure */
     private function take(int $length): string
     {
         $this->fill($length);
@@ -647,6 +646,7 @@ final class ImapClient
         return isset($this->capabilities[$capability]);
     }
 
+    /** @param list<mixed>|null $code */
     private function parseCapabilityCode(?array $code): void
     {
         if (null !== $code && 'CAPABILITY' === strtoupper((string) ($code[0] ?? ''))) {
@@ -681,7 +681,7 @@ final class ImapClient
     private static function assertFlag(string $flag): void
     {
         if (1 !== preg_match('/^(\\\\(Seen|Answered|Flagged|Deleted|Draft)|\$?[A-Za-z0-9_.\-]{1,64})$/', $flag)) {
-            throw new \InvalidArgumentException(sprintf('Invalid flag "%s".', $flag));
+            throw new \InvalidArgumentException(\sprintf('Invalid flag "%s".', $flag));
         }
     }
 
@@ -690,7 +690,7 @@ final class ImapClient
      */
     public static function sequenceSet(array $uids): string
     {
-        $uids = array_values(array_unique(array_map('intval', $uids)));
+        $uids = array_values(array_unique(array_map(intval(...), $uids)));
         foreach ($uids as $uid) {
             if ($uid < 1) {
                 throw new \InvalidArgumentException('UIDs are positive integers.');
@@ -707,7 +707,7 @@ final class ImapClient
             }
         }
 
-        return implode(',', array_map(static fn (array $r) => $r[0] === $r[1] ? (string) $r[0] : $r[0].':'.$r[1], $ranges));
+        return implode(',', array_map(static fn (array $r): string => $r[0] === $r[1] ? (string) $r[0] : $r[0].':'.$r[1], $ranges));
     }
 
     /**
@@ -726,6 +726,14 @@ final class ImapClient
         }
 
         return $pairs;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function strings(mixed $values): array
+    {
+        return array_map(self::string(...), array_values((array) $values));
     }
 
     public static function string(mixed $value): string

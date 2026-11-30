@@ -13,11 +13,13 @@ use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\DependencyInjection\Attribute\Target;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Turbo\TurboBundle;
@@ -63,7 +65,7 @@ final class ComposeController extends AbstractController
     }
 
     #[Route('', name: 'app_compose_submit', methods: ['POST'])]
-    public function submit(Request $request, RateLimiterFactory $sendMailLimiter): Response
+    public function submit(Request $request, #[Target('send_mail')] RateLimiterFactoryInterface $sendMailLimiter): Response
     {
         $this->checkToken($request);
         $draft = Draft::fromRequest($request);
@@ -139,13 +141,13 @@ final class ComposeController extends AbstractController
             return new JsonResponse(['error' => $this->translator->trans($e->getMessage(), $e->parameters)], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        return new JsonResponse(['draftUid' => $uid, 'savedAt' => (new \DateTimeImmutable())->format(\DATE_ATOM)]);
+        return new JsonResponse(['draftUid' => $uid, 'savedAt' => new \DateTimeImmutable()->format(\DATE_ATOM)]);
     }
 
     private function canReply(string $path): bool
     {
         return $this->reader->folder($path)?->allowsReply()
-            ?? throw new NotFoundHttpException(sprintf('No folder "%s".', $path));
+            ?? throw new NotFoundHttpException(\sprintf('No folder "%s".', $path));
     }
 
     private function form(Draft $draft, string $variant, ?string $error = null, int $status = 200, ?Request $request = null): Response
@@ -181,7 +183,7 @@ final class ComposeController extends AbstractController
         };
     }
 
-    private function redirectAfter(Draft $draft): Response
+    private function redirectAfter(Draft $draft): RedirectResponse
     {
         if (null !== $draft->replyPath && null !== $draft->replyUid) {
             return $this->redirectToRoute('app_message', ['uid' => $draft->replyUid, 'path' => $draft->replyPath], Response::HTTP_SEE_OTHER);

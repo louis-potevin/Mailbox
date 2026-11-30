@@ -45,7 +45,7 @@ final class ThemeController extends AbstractController
         $user = $this->getUser();
         $css = '';
         foreach ($catalog->available($user instanceof MailUser ? $user->getAddress() : null) as $theme) {
-            $css .= sprintf(
+            $css .= \sprintf(
                 ".theme-preview--%s { --p-bg: %s; --p-surface: %s; --p-sidebar: %s; --p-border: %s; --p-text: %s; --p-muted: %s; --p-accent: %s; --p-radius: %s; }\n",
                 preg_replace('/[^a-z0-9-]/', '', $theme->id),
                 $theme->value(Token::Background),

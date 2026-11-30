@@ -15,12 +15,12 @@ use App\Imap\SearchCriteria;
  * Unknown operators are searched as plain text. Values only ever reach the
  * server through SearchCriteria (quoted or literal).
  */
-final class SearchQuery
+final readonly class SearchQuery
 {
     /**
      * @param list<array{0: string, 1: string}> $terms [operator or "", value]
      */
-    private function __construct(public readonly string $raw, private readonly array $terms)
+    private function __construct(public string $raw, private array $terms)
     {
     }
 
@@ -90,6 +90,8 @@ final class SearchQuery
             return null;
         }
 
-        return (int) $m[1] * match (strtolower($m[2])) { 'k' => 1024, 'm' => 1024 ** 2, 'g' => 1024 ** 3, default => 1 };
+        return (int) $m[1] * match (strtolower($m[2])) {
+            'k' => 1024, 'm' => 1024 ** 2, 'g' => 1024 ** 3, default => 1,
+        };
     }
 }

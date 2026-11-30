@@ -11,8 +11,19 @@ export default class extends Controller {
     static values = { autosaveUrl: String, undoSeconds: Number, variant: String };
 
     connect() {
-        this.leave = () => this.flush();
-        window.addEventListener('pagehide', this.leave);
+        this.abort = new AbortController();
+        const { signal } = this.abort;
+        window.addEventListener('pagehide', () => this.flush(true), { signal });
+        window.addEventListener('beforeunload', (event) => { if (this.element.dataset.pending) event.preventDefault(); }, { signal });
+        // A server error must not swallow the message (nor replace the page).
+        this.element.addEventListener('turbo:before-fetch-response', (event) => {
+            if (event.detail.fetchResponse.response.status >= 500) event.preventDefault();
+        }, { signal });
+        this.element.addEventListener('turbo:submit-end', (event) => {
+            const { success, fetchResponse } = event.detail;
+            const answered = fetchResponse?.contentType?.includes('turbo-stream');
+            if (!success && !answered) this.failed();
+        }, { signal });
         if (this.element.dataset.pending) {
             this.countdown();
         } else if (!this.element.dataset.moved) {
@@ -24,7 +35,7 @@ export default class extends Controller {
     }
 
     disconnect() {
-        window.removeEventListener('pagehide', this.leave);
+        this.abort.abort();
         clearTimeout(this.saveTimer);
         clearInterval(this.timer);
         // Removed from the page while writing (not moved, not sent).
@@ -71,8 +82,9 @@ export default class extends Controller {
     }
 
     /* Last chance to save, when the page or the form goes away. */
-    flush() {
-        if (!this.element.dataset.dirty || this.element.dataset.done || this.element.dataset.pending) return;
+    flush(leaving = false) {
+        const waiting = leaving && this.element.dataset.pending;
+        if (this.element.dataset.done || (!waiting && (!this.element.dataset.dirty || this.element.dataset.pending))) return;
         delete this.element.dataset.dirty;
         navigator.sendBeacon(this.autosaveUrlValue, this.payload());
     }
@@ -109,6 +121,11 @@ export default class extends Controller {
 
     send(event) {
         event.preventDefault();
+        const tooLarge = this.element.querySelector('.compose__too-large:not([hidden])');
+        if (tooLarge) {
+            tooLarge.scrollIntoView({ block: 'nearest' });
+            return;
+        }
         this.dispatch('commit', { prefix: 'compose' });
         clearTimeout(this.saveTimer);
         const outbox = document.getElementById('outbox');
@@ -134,6 +151,14 @@ export default class extends Controller {
         clearInterval(this.timer);
         this.element.classList.add('is-sending');
         this.element.requestSubmit(this.sendButtonTarget);
+    }
+
+    failed() {
+        for (const name of ['done', 'pending', 'settled']) delete this.element.dataset[name];
+        this.element.dataset.dirty = '1';
+        this.element.classList.remove('is-sending');
+        this.toDock();
+        this.statusTarget.textContent = t('Not sent: your message is still here.');
     }
 
     cancel() {

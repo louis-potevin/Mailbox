@@ -83,7 +83,7 @@ enum Token: string
             self::Radius === $this => 1 === preg_match(self::LENGTH, $value) && (float) $value <= 32 ? $value : null,
             self::FontSize === $this => 1 === preg_match(self::LENGTH, $value) && self::readableSize($value) ? $value : null,
             self::Font === $this => \array_key_exists($value, self::FONTS) ? $value : null,
-            self::Shadow === $this => \array_key_exists($value, self::SHADOWS) ? $value : null,
+            default => \array_key_exists($value, self::SHADOWS) ? $value : null,
         };
     }
 

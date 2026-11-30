@@ -11,6 +11,7 @@ use App\Mail\FolderView;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\LabelRepository;
 use App\Security\MailUser;
+use App\Theme\Theme;
 use App\Theme\ThemeCatalog;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -24,7 +25,7 @@ use Twig\TwigFunction;
  */
 final class MailExtension extends AbstractExtension
 {
-    private const FOLDER_ICONS = [
+    private const array FOLDER_ICONS = [
         '\\Drafts' => 'lucide:file-pen',
         '\\Sent' => 'lucide:send',
         '\\Archive' => 'lucide:archive',
@@ -74,7 +75,7 @@ final class MailExtension extends AbstractExtension
     /** Identifier of an element, safe whatever the folder is called. */
     public static function domId(string $kind, string $folderPath, ?int $uid = null): string
     {
-        return sprintf('%s-%s%s', $kind, hash('crc32b', $folderPath), null === $uid ? '' : '-'.$uid);
+        return \sprintf('%s-%s%s', $kind, hash('crc32b', $folderPath), null === $uid ? '' : '-'.$uid);
     }
 
     /**
@@ -163,9 +164,9 @@ final class MailExtension extends AbstractExtension
             if (0 === $i % 2) {
                 $out .= $safe;
             } elseif (str_contains($piece, '://')) {
-                $out .= sprintf('<a href="%s" target="_blank" rel="noopener noreferrer nofollow">%s</a>', $safe, $safe);
+                $out .= \sprintf('<a href="%s" target="_blank" rel="noopener noreferrer nofollow">%s</a>', $safe, $safe);
             } else {
-                $out .= sprintf('<a href="mailto:%s">%s</a>', $safe, $safe);
+                $out .= \sprintf('<a href="mailto:%s">%s</a>', $safe, $safe);
             }
         }
 
@@ -211,14 +212,14 @@ final class MailExtension extends AbstractExtension
     public function filterSummary(MailFilter $filter): string
     {
         $t = $this->translator;
-        $conditions = array_map(static fn (array $c) => sprintf('%s %s “%s”', mb_strtolower($t->trans(MailFilter::FIELDS[$c['field']] ?? $c['field'])), $t->trans(MailFilter::OPERATORS[$c['operator']] ?? $c['operator']), $c['value']), $filter->conditions);
-        $actions = array_map(static fn (array $a) => mb_strtolower($t->trans(MailFilter::ACTIONS[$a['type']] ?? $a['type'])).('' !== $a['value'] && 'label' !== $a['type'] ? ' '.$a['value'] : ''), $filter->actions);
+        $conditions = array_map(static fn (array $c): string => \sprintf('%s %s “%s”', mb_strtolower($t->trans(MailFilter::FIELDS[$c['field']] ?? $c['field'])), $t->trans(MailFilter::OPERATORS[$c['operator']] ?? $c['operator']), $c['value']), $filter->conditions);
+        $actions = array_map(static fn (array $a): string => mb_strtolower($t->trans(MailFilter::ACTIONS[$a['type']] ?? $a['type'])).('' !== $a['value'] && 'label' !== $a['type'] ? ' '.$a['value'] : ''), $filter->actions);
 
-        return sprintf('%s → %s', implode(' '.$t->trans($filter->matchAll ? 'and' : 'or').' ', $conditions), implode(', ', $actions));
+        return \sprintf('%s → %s', implode(' '.$t->trans($filter->matchAll ? 'and' : 'or').' ', $conditions), implode(', ', $actions));
     }
 
     /**
-     * @return array<string, list<\App\Theme\Theme>> themes the user can choose, by scheme
+     * @return array<string, list<Theme>> themes the user can choose, by scheme
      */
     public function themeChoices(): array
     {
@@ -237,7 +238,7 @@ final class MailExtension extends AbstractExtension
             return 'lucide:inbox';
         }
 
-        return self::FOLDER_ICONS[$folder->specialUse] ?? 'lucide:folder';
+        return self::FOLDER_ICONS[(string) $folder->specialUse] ?? 'lucide:folder';
     }
 
     /**

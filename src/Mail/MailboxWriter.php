@@ -6,6 +6,7 @@ namespace App\Mail;
 
 use App\Imap\Exception\CommandFailed;
 use App\Imap\ImapClient;
+use App\Imap\SearchCriteria;
 use Symfony\Component\Translation\TranslatableMessage;
 
 use function Symfony\Component\Translation\t;
@@ -13,13 +14,13 @@ use function Symfony\Component\Translation\t;
 /**
  * Changes to the signed-in mailbox: flags, moves, deletion, folders.
  */
-final class MailboxWriter
+final readonly class MailboxWriter
 {
-    public const ACTIONS = ['read', 'unread', 'flag', 'unflag', 'archive', 'junk', 'not-junk', 'trash', 'restore', 'delete', 'move', 'label', 'unlabel'];
+    public const array ACTIONS = ['read', 'unread', 'flag', 'unflag', 'archive', 'junk', 'not-junk', 'trash', 'restore', 'delete', 'move', 'label', 'unlabel'];
 
     public function __construct(
-        private readonly MailboxSession $mailbox,
-        private readonly MailboxReader $reader,
+        private MailboxSession $mailbox,
+        private MailboxReader $reader,
     ) {
     }
 
@@ -34,7 +35,7 @@ final class MailboxWriter
      */
     public function apply(string $folderPath, array $uids, string $action, ?string $target = null): TranslatableMessage
     {
-        $uids = array_values(array_filter(array_map('intval', $uids), static fn (int $uid) => $uid > 0));
+        $uids = array_values(array_filter(array_map(intval(...), $uids), static fn (int $uid): bool => $uid > 0));
         if ([] === $uids) {
             throw new \InvalidArgumentException('No message selected.');
         }
@@ -87,7 +88,7 @@ final class MailboxWriter
                 return $this->moveTo($client, $folderPath, $uids, $to->path, self::done('moved', $count, $to->isInbox() ? 'Inbox' : $to->fullName()));
         }
 
-        throw new \InvalidArgumentException(sprintf('Unknown action "%s".', $action));
+        throw new \InvalidArgumentException(\sprintf('Unknown action "%s".', $action));
     }
 
     /**
@@ -109,7 +110,7 @@ final class MailboxWriter
             $destinations[$to][] = $summary->uid;
         }
         foreach ($destinations as $to => $group) {
-            $client->move($group, (string) $to);
+            $client->move($group, $to);
         }
         if ([] === $destinations) {
             throw new \InvalidArgumentException('This message is no longer in Trash.');
@@ -124,7 +125,7 @@ final class MailboxWriter
     public function emptyFolder(string $folderPath): int
     {
         $client = $this->select($folderPath);
-        $uids = $client->searchUids(\App\Imap\SearchCriteria::all());
+        $uids = $client->searchUids(SearchCriteria::all());
         $client->expunge($uids);
 
         return \count($uids);
@@ -198,7 +199,7 @@ final class MailboxWriter
         $client = $this->mailbox->client();
         foreach ($this->reader->folders() as $folder) {
             $client->select($folder->path);
-            $uids = $client->searchUids(\App\Imap\SearchCriteria::all()->keyword($keyword));
+            $uids = $client->searchUids(SearchCriteria::all()->keyword($keyword));
             $client->store($uids, [$keyword], false);
         }
     }

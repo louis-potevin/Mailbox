@@ -8,13 +8,12 @@ use App\Entity\UserSettings;
 use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
 use Symfony\Bundle\SecurityBundle\Security;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+use Twig\Attribute\AsTwigFunction;
 
 /**
  * Gives templates the appearance settings of the current user.
  */
-final class AppearanceExtension extends AbstractExtension
+final class AppearanceExtension
 {
     private ?UserSettings $settings = null;
 
@@ -24,11 +23,7 @@ final class AppearanceExtension extends AbstractExtension
     ) {
     }
 
-    public function getFunctions(): array
-    {
-        return [new TwigFunction('user_settings', $this->settings(...))];
-    }
-
+    #[AsTwigFunction(name: 'user_settings')]
     public function settings(): UserSettings
     {
         if (null === $this->settings) {

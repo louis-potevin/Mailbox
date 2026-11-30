@@ -7,11 +7,11 @@ namespace App\Mail;
 /**
  * A mail address with its optional display name.
  */
-final class Address
+final readonly class Address implements \Stringable
 {
     public function __construct(
-        public readonly string $address,
-        public readonly string $name = '',
+        public string $address,
+        public string $name = '',
     ) {
     }
 
@@ -22,6 +22,6 @@ final class Address
 
     public function __toString(): string
     {
-        return '' === $this->name ? $this->address : sprintf('%s <%s>', $this->name, $this->address);
+        return '' === $this->name ? $this->address : \sprintf('%s <%s>', $this->name, $this->address);
     }
 }

@@ -7,17 +7,17 @@ namespace App\Theme;
 /**
  * A complete, validated theme: every token has a value.
  */
-final class Theme
+final readonly class Theme
 {
     /**
      * @param array<string, string> $tokens token value (Token::value) => normalized value
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $name,
-        public readonly Scheme $scheme,
-        public readonly array $tokens,
-        public readonly bool $builtin,
+        public string $id,
+        public string $name,
+        public Scheme $scheme,
+        public array $tokens,
+        public bool $builtin,
     ) {
     }
 
@@ -32,7 +32,7 @@ final class Theme
         $tokens = $scheme->defaults();
         foreach ($values as $key => $value) {
             $token = Token::tryFrom((string) $key);
-            $normalized = null === $token ? null : $token->normalize((string) $value);
+            $normalized = $token?->normalize((string) $value);
             if (null !== $normalized) {
                 $tokens[$token->value] = $normalized;
             }
@@ -53,7 +53,7 @@ final class Theme
     {
         $lines = ['color-scheme: '.$this->scheme->value.';'];
         foreach (Token::cases() as $token) {
-            $lines[] = sprintf('%s: %s;', $token->cssName(), $token->css($this->value($token)));
+            $lines[] = \sprintf('%s: %s;', $token->cssName(), $token->css($this->value($token)));
         }
 
         return implode("\n  ", $lines);

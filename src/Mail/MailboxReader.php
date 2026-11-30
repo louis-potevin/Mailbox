@@ -19,15 +19,15 @@ use ZBateson\MailMimeParser\Message\IMessagePart;
  */
 final class MailboxReader
 {
-    public const PER_PAGE = 50;
+    public const int PER_PAGE = 50;
 
     /** Sidebar order of the special folders (RFC 6154), after the inbox. */
-    private const SPECIAL_ORDER = ['\\Drafts', '\\Sent', '\\Archive', '\\Junk', '\\Trash'];
+    private const array SPECIAL_ORDER = ['\\Drafts', '\\Sent', '\\Archive', '\\Junk', '\\Trash'];
 
     /** Inline images embedded as data: URIs up to this size. */
     private const MAX_INLINE_IMAGE = 2 * 1024 * 1024;
 
-    private const LIST_HEADERS = 'BODY.PEEK[HEADER.FIELDS (DATE FROM TO CC SUBJECT)]';
+    private const string LIST_HEADERS = 'BODY.PEEK[HEADER.FIELDS (DATE FROM TO CC SUBJECT)]';
 
     /** @var list<FolderView>|null */
     private ?array $folders = null;
@@ -102,7 +102,7 @@ final class MailboxReader
     {
         $client = $this->select($folderPath);
         $criteria ??= SearchCriteria::all();
-        $groups = $conversations ? $client->threads($criteria) : array_map(static fn (int $uid) => [$uid], $client->searchUids($criteria));
+        $groups = $conversations ? $client->threads($criteria) : array_map(static fn (int $uid): array => [$uid], $client->searchUids($criteria));
         $total = \count($groups);
         $page = max(1, min($page, max(1, (int) ceil($total / self::PER_PAGE))));
         $groups = \array_slice($groups, ($page - 1) * self::PER_PAGE, self::PER_PAGE);
@@ -114,7 +114,7 @@ final class MailboxReader
         $lines = [];
         foreach ($groups as $uids) {
             $messages = array_values(array_filter(array_map(static fn (int $uid) => $byUid[$uid] ?? null, $uids)));
-            usort($messages, static fn (MessageSummary $a, MessageSummary $b) => $a->date <=> $b->date);
+            usort($messages, static fn (MessageSummary $a, MessageSummary $b): int => $a->date <=> $b->date);
             if ([] !== $messages) {
                 $lines[] = MessageSummary::conversation($messages);
             }
@@ -141,7 +141,7 @@ final class MailboxReader
             $total += \count($uids);
             array_push($found, ...$this->summaries($client, \array_slice($uids, 0, $limit), $folder->path));
         }
-        usort($found, static fn (MessageSummary $a, MessageSummary $b) => $b->date <=> $a->date);
+        usort($found, static fn (MessageSummary $a, MessageSummary $b): int => $b->date <=> $a->date);
 
         return new MessagePage(\array_slice($found, 0, $limit), 1, $limit, min($total, $limit));
     }
@@ -170,7 +170,7 @@ final class MailboxReader
             }
             $row = $rows[$uid];
             $headers = Message::from((string) ($row['BODY[HEADER.FIELDS (DATE FROM TO CC SUBJECT)]'] ?? ''), false);
-            $flags = array_map(strval(...), (array) ($row['FLAGS'] ?? []));
+            $flags = ImapClient::strings($row['FLAGS'] ?? []);
             $structure = \is_array($row['BODYSTRUCTURE'] ?? null) ? BodyPart::parse($row['BODYSTRUCTURE']) : null;
             $from = self::addresses($headers, 'From')[0] ?? new Address('');
 
@@ -209,7 +209,8 @@ final class MailboxReader
         }
         $message = Message::from($raw, false);
 
-        [$attachments, $inline] = self::splitAttachments($message);
+        [$parts, $inline] = self::splitAttachments($message);
+        $attachments = array_map(self::attachmentView(...), $parts, array_keys($parts));
         $html = $message->getHtmlContent();
         if (null !== $html) {
             $html = self::embedInlineImages($html, $inline);
@@ -259,15 +260,15 @@ final class MailboxReader
     public function attachment(string $folderPath, int $uid, int $index): array
     {
         [, $raw] = $this->raw($folderPath, $uid);
-        [$attachments] = self::splitAttachments(Message::from($raw, false), withParts: true);
-        $part = $attachments[$index] ?? null;
-        if (!$part instanceof IMessagePart) {
+        [$parts] = self::splitAttachments(Message::from($raw, false));
+        $part = $parts[$index] ?? null;
+        if (null === $part) {
             throw new \InvalidArgumentException('No such attachment.');
         }
 
         return [
             'filename' => self::filename($part, $index),
-            'mimeType' => strtolower($part->getContentType('application/octet-stream') ?? 'application/octet-stream'),
+            'mimeType' => strtolower((string) $part->getContentType('application/octet-stream')),
             'content' => (string) $part->getContent(),
         ];
     }
@@ -312,7 +313,7 @@ final class MailboxReader
         if (\count($found) < 2) {
             return [];
         }
-        usort($found, static fn (MessageSummary $a, MessageSummary $b) => $a->date <=> $b->date);
+        usort($found, static fn (MessageSummary $a, MessageSummary $b): int => $a->date <=> $b->date);
 
         return $found;
     }
@@ -325,10 +326,10 @@ final class MailboxReader
         $client = $this->select($folderPath);
         $row = $client->fetch([$uid], ['FLAGS', 'BODY.PEEK[]'])[$uid] ?? null;
         if (null === $row || !isset($row['BODY[]'])) {
-            throw new \InvalidArgumentException(sprintf('No message %d in "%s".', $uid, $folderPath));
+            throw new \InvalidArgumentException(\sprintf('No message %d in "%s".', $uid, $folderPath));
         }
 
-        return [$client, (string) $row['BODY[]'], array_map(strval(...), (array) ($row['FLAGS'] ?? []))];
+        return [$client, (string) $row['BODY[]'], ImapClient::strings($row['FLAGS'] ?? [])];
     }
 
     private function select(string $folderPath): ImapClient
@@ -337,7 +338,7 @@ final class MailboxReader
         try {
             $client->select($folderPath);
         } catch (CommandFailed $e) {
-            throw new \InvalidArgumentException(sprintf('Unknown folder "%s".', $folderPath), 0, $e);
+            throw new \InvalidArgumentException(\sprintf('Unknown folder "%s".', $folderPath), 0, $e);
         }
 
         return $client;
@@ -368,14 +369,14 @@ final class MailboxReader
         }
         $previews = [];
         foreach ($bySection as $section => $uids) {
-            $key = sprintf('BODY[%s]<0>', $section);
-            foreach ($client->fetch($uids, [sprintf('BODY.PEEK[%s]<0.2048>', $section)]) as $uid => $row) {
+            $key = \sprintf('BODY[%s]<0>', $section);
+            foreach ($client->fetch($uids, [\sprintf('BODY.PEEK[%s]<0.2048>', $section)]) as $uid => $row) {
                 $part = $parts[$uid];
                 $bytes = (string) ($row[$key] ?? '');
                 // A partial fetch may cut base64 mid-group: keep whole groups.
                 $base64 = preg_replace('/\s+/', '', $bytes) ?? '';
                 $text = match ($part->encoding) {
-                    'base64' => (string) base64_decode(substr($base64, 0, 4 * intdiv(\strlen($base64), 4))),
+                    'base64' => base64_decode(substr($base64, 0, 4 * intdiv(\strlen($base64), 4))),
                     'quoted-printable' => quoted_printable_decode($bytes),
                     default => $bytes,
                 };
@@ -390,9 +391,9 @@ final class MailboxReader
     }
 
     /**
-     * @return array{0: list<Attachment|IMessagePart>, 1: array<string, IMessagePart>} attachments, inline parts by Content-ID
+     * @return array{0: list<IMessagePart>, 1: array<string, IMessagePart>} attachments, inline parts by Content-ID
      */
-    private static function splitAttachments(IMessage $message, bool $withParts = false): array
+    private static function splitAttachments(IMessage $message): array
     {
         $html = (string) $message->getHtmlContent();
         $attachments = [];
@@ -403,16 +404,20 @@ final class MailboxReader
                 $inline[$cid] = $part;
                 continue;
             }
-            $index = \count($attachments);
-            $attachments[] = $withParts ? $part : new Attachment(
-                index: $index,
-                filename: self::filename($part, $index),
-                mimeType: strtolower($part->getContentType('application/octet-stream') ?? 'application/octet-stream'),
-                size: \strlen((string) $part->getContent()),
-            );
+            $attachments[] = $part;
         }
 
         return [$attachments, $inline];
+    }
+
+    private static function attachmentView(IMessagePart $part, int $index): Attachment
+    {
+        return new Attachment(
+            index: $index,
+            filename: self::filename($part, $index),
+            mimeType: strtolower((string) $part->getContentType('application/octet-stream')),
+            size: \strlen((string) $part->getContent()),
+        );
     }
 
     /**
@@ -441,7 +446,7 @@ final class MailboxReader
         // No paths, no control characters: the name ends up in a header.
         $name = preg_replace('/[\x00-\x1f\x7f\/\\\\]+/u', '_', basename(str_replace('\\', '/', $name))) ?? '';
 
-        return '' === $name ? sprintf('attachment-%d', $index + 1) : mb_substr($name, 0, 200);
+        return '' === $name ? \sprintf('attachment-%d', $index + 1) : mb_substr($name, 0, 200);
     }
 
     /**
@@ -492,13 +497,7 @@ final class MailboxReader
      */
     private static function hasFlag(array $flags, string $flag): bool
     {
-        foreach ($flags as $own) {
-            if (0 === strcasecmp($own, $flag)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($flags, static fn (string $own): bool => 0 === strcasecmp($own, $flag));
     }
 
     /**
@@ -508,7 +507,7 @@ final class MailboxReader
      */
     private static function keywords(array $flags): array
     {
-        return array_values(array_filter($flags, static fn (string $f) => !str_starts_with($f, '\\')));
+        return array_values(array_filter($flags, static fn (string $f): bool => !str_starts_with($f, '\\')));
     }
 
     private static function messageId(string $value): ?string
@@ -531,7 +530,7 @@ final class MailboxReader
      */
     public static function folderName(string $path, string $delimiter): string
     {
-        $last = '' === $delimiter ? $path : (string) substr((string) strrchr($delimiter.$path, $delimiter), 1);
+        $last = '' === $delimiter ? $path : substr((string) strrchr($delimiter.$path, $delimiter), 1);
 
         return mb_convert_encoding($last, 'UTF-8', 'UTF7-IMAP');
     }

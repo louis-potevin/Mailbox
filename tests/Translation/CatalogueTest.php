@@ -20,7 +20,7 @@ final class CatalogueTest extends TestCase
         $en = Yaml::parseFile($dir.'messages+intl-icu.en.yaml');
 
         foreach ($fr as $key => $message) {
-            self::assertNotNull(\MessageFormatter::create('fr', (string) $message), 'Invalid ICU message: '.$key);
+            self::assertInstanceOf(\MessageFormatter::class, \MessageFormatter::create('fr', (string) $message), 'Invalid ICU message: '.$key);
             $expected = self::parameters((string) ($en[$key] ?? $key));
             $actual = self::parameters((string) $message);
             self::assertSame([], array_diff($actual, $expected), 'Unknown parameter in: '.$key);
@@ -37,6 +37,6 @@ final class CatalogueTest extends TestCase
     {
         preg_match_all('/\{(\w+)(?:,|\})/', $message, $m);
 
-        return array_values(array_unique(array_filter($m[1], static fn (string $p) => 1 === preg_match('/\{'.$p.'(,\s*plural|\})/', $message) && !preg_match('/(?:one|other|=0)\s*\{'.$p.'\}/', $message))));
+        return array_values(array_unique(array_filter($m[1], static fn (string $p): bool => 1 === preg_match('/\{'.$p.'(,\s*plural|\})/', $message) && !preg_match('/(?:one|other|=0)\s*\{'.$p.'\}/', $message))));
     }
 }

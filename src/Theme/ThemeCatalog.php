@@ -10,9 +10,9 @@ use App\Repository\CustomThemeRepository;
 /**
  * Themes a user can choose from, and the stylesheet of their settings.
  */
-final class ThemeCatalog
+final readonly class ThemeCatalog
 {
-    public function __construct(private readonly CustomThemeRepository $customThemes)
+    public function __construct(private CustomThemeRepository $customThemes)
     {
     }
 
@@ -65,6 +65,6 @@ final class ThemeCatalog
 
     private static function block(Theme $theme): string
     {
-        return sprintf("/* %s */\n:root {\n  %s\n}", preg_replace('/[^\w \-]/u', '', $theme->name), $theme->declarations());
+        return \sprintf("/* %s */\n:root {\n  %s\n}", preg_replace('/[^\w \-]/u', '', $theme->name), $theme->declarations());
     }
 }

@@ -24,11 +24,11 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
  */
 final class MailHtmlSanitizer
 {
-    private const MAX_INPUT = 2_000_000;
+    private const int MAX_INPUT = 2_000_000;
 
     public function sanitize(string $html, bool $allowRemoteImages): string
     {
-        $config = (new HtmlSanitizerConfig())
+        $config = new HtmlSanitizerConfig()
             ->allowSafeElements()
             ->allowAttribute('style', '*')
             ->allowLinkSchemes(['http', 'https', 'mailto'])
@@ -39,7 +39,7 @@ final class MailHtmlSanitizer
             ->forceAttribute('a', 'target', '_blank')
             ->withMaxInputLength(self::MAX_INPUT);
 
-        return (new HtmlSanitizer($config))->sanitize($html);
+        return new HtmlSanitizer($config)->sanitize($html);
     }
 
     /**

@@ -13,6 +13,7 @@ use App\Theme\ThemeCatalog;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -79,7 +80,7 @@ final class PreferenceController extends AbstractController
 
     /** Language of the sign-in page, before anyone is known. */
     #[Route('/locale/{locale}', name: 'app_locale', requirements: ['locale' => 'en|fr'], methods: ['GET'])]
-    public function locale(string $locale, Request $request): Response
+    public function locale(string $locale, Request $request): RedirectResponse
     {
         $response = $this->redirectToRoute('app_login');
         $response->headers->setCookie(self::cookie($locale, $request));
@@ -103,7 +104,7 @@ final class PreferenceController extends AbstractController
         return $this->settings->forAddress($user->getAddress());
     }
 
-    private function back(Request $request): Response
+    private function back(Request $request): RedirectResponse
     {
         $url = $request->getPayload()->getString('back');
         $local = str_starts_with($url, '/') && !str_starts_with($url, '//') && !str_contains($url, '\\');

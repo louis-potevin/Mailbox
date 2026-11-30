@@ -31,7 +31,7 @@ final class ThemeTest extends TestCase
             foreach (Token::cases() as $token) {
                 self::assertNotNull(
                     $token->normalize($theme->value($token)),
-                    sprintf('%s: invalid %s', $theme->name, $token->value),
+                    \sprintf('%s: invalid %s', $theme->name, $token->value),
                 );
             }
         }
@@ -52,7 +52,7 @@ final class ThemeTest extends TestCase
                 [Token::Text, Token::Selection],
             ] as [$fg, $bg]) {
                 $ratio = self::contrast($theme->value($fg), $theme->value($bg));
-                self::assertGreaterThanOrEqual(4.5, $ratio, sprintf('%s: %s on %s is %.2f:1', $theme->name, $fg->value, $bg->value, $ratio));
+                self::assertGreaterThanOrEqual(4.5, $ratio, \sprintf('%s: %s on %s is %.2f:1', $theme->name, $fg->value, $bg->value, $ratio));
             }
         }
     }

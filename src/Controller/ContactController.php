@@ -10,6 +10,7 @@ use App\Repository\ContactRepository;
 use App\Security\MailUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -66,7 +67,7 @@ final class ContactController extends AbstractController
         }
         $messages = [];
         foreach ($errors as $error) {
-            $messages[$error->getPropertyPath()] = $error->getMessage();
+            $messages[$error->getPropertyPath()] = (string) $error->getMessage();
         }
         if (null !== $duplicate && $duplicate->id !== $contact->id) {
             $messages['address'] = 'You already have a contact with this address.';
@@ -76,7 +77,7 @@ final class ContactController extends AbstractController
     }
 
     #[Route('/{id}/delete', name: 'app_contacts_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function delete(int $id, Request $request): Response
+    public function delete(int $id, Request $request): RedirectResponse
     {
         $this->checkToken($request);
         $this->contacts->remove($this->own($id));
@@ -93,7 +94,7 @@ final class ContactController extends AbstractController
     {
         $found = $this->contacts->suggest($this->address(), mb_substr($request->query->getString('q'), 0, 100));
 
-        return new JsonResponse(array_map(static fn (Contact $c) => ['address' => $c->address, 'name' => $c->name], $found));
+        return new JsonResponse(array_map(static fn (Contact $c): array => ['address' => $c->address, 'name' => $c->name], $found));
     }
 
     /**

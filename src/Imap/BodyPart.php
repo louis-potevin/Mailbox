@@ -8,29 +8,29 @@ namespace App\Imap;
  * One part of a message's MIME structure, read from BODYSTRUCTURE (RFC 3501
  * section 7.4.2) without downloading the message.
  */
-final class BodyPart
+final readonly class BodyPart
 {
     /**
      * @param list<self> $children parts of a multipart
      */
     public function __construct(
         /** Section number for BODY[...]: "1", "2.1"… */
-        public readonly string $section,
-        public readonly string $type,
-        public readonly string $subtype,
-        public readonly ?string $charset,
-        public readonly string $encoding,
-        public readonly int $size,
-        public readonly ?string $filename,
+        public string $section,
+        public string $type,
+        public string $subtype,
+        public ?string $charset,
+        public string $encoding,
+        public int $size,
+        public ?string $filename,
         /** "attachment", "inline" or null. */
-        public readonly ?string $disposition,
-        public readonly ?string $contentId,
-        public readonly array $children = [],
+        public ?string $disposition,
+        public ?string $contentId,
+        public array $children = [],
     ) {
     }
 
     /**
-     * @param list<mixed> $structure the BODYSTRUCTURE value
+     * @param array<mixed> $structure the BODYSTRUCTURE value
      */
     public static function parse(array $structure, string $section = ''): self
     {

@@ -7,19 +7,19 @@ namespace App\Imap;
 /**
  * A folder as listed or selected on the server.
  */
-final class Mailbox
+final readonly class Mailbox
 {
     /**
      * @param list<string> $flags LIST attributes (\Noselect, \Sent, \HasChildren…)
      */
     public function __construct(
-        public readonly string $path,
-        public readonly string $delimiter,
-        public readonly array $flags,
-        public readonly int $messages,
-        public readonly int $unseen,
-        public readonly int $uidValidity,
-        public readonly int $uidNext = 0,
+        public string $path,
+        public string $delimiter,
+        public array $flags,
+        public int $messages,
+        public int $unseen,
+        public int $uidValidity,
+        public int $uidNext = 0,
     ) {
     }
 
@@ -30,12 +30,6 @@ final class Mailbox
 
     public function hasFlag(string $flag): bool
     {
-        foreach ($this->flags as $own) {
-            if (0 === strcasecmp($own, $flag)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->flags, static fn (string $own): bool => 0 === strcasecmp($own, $flag));
     }
 }

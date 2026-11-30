@@ -1,15 +1,12 @@
-# PHP for the Mailbox application (development: built-in web server).
-FROM docker.io/library/php:8.4-cli
+# FrankenPHP (Caddy + PHP) for the Mailbox application.
+#
+# Classic mode on purpose, not worker mode: each request starts from a clean
+# state, so nothing of one user's mailbox can stay in memory for the next.
+FROM docker.io/dunglas/frankenphp:1-php8.5
 
-# zip: required by webklex/php-imap. intl: dates and sizes in the user's
-# language.
-RUN apt-get update \
- && apt-get install -y --no-install-recommends libzip-dev libicu-dev \
- && docker-php-ext-install zip intl \
- && rm -rf /var/lib/apt/lists/*
+RUN install-php-extensions intl opcache
+COPY php.ini $PHP_INI_DIR/conf.d/mailbox.ini
+COPY Caddyfile /etc/frankenphp/Caddyfile
 
 WORKDIR /app
 EXPOSE 8000
-# The built-in server stops on SIGINT, not SIGTERM.
-STOPSIGNAL SIGINT
-CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]

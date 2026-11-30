@@ -7,16 +7,16 @@ namespace App\Mail;
 /**
  * A page of a folder's messages, newest first.
  */
-final class MessagePage
+final readonly class MessagePage
 {
     /**
      * @param list<MessageSummary> $messages
      */
     public function __construct(
-        public readonly array $messages,
-        public readonly int $page,
-        public readonly int $perPage,
-        public readonly int $total,
+        public array $messages,
+        public int $page,
+        public int $perPage,
+        public int $total,
     ) {
     }
 

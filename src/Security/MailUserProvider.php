@@ -15,17 +15,17 @@ use Symfony\Component\Security\Core\User\UserProviderInterface;
  *
  * @implements UserProviderInterface<MailUser>
  */
-final class MailUserProvider implements UserProviderInterface
+final readonly class MailUserProvider implements UserProviderInterface
 {
     /** @var list<string> */
-    private readonly array $admins;
+    private array $admins;
 
     /**
      * @param list<string> $admins addresses with the ROLE_ADMIN role (MAILBOX_ADMINS)
      */
     public function __construct(#[Autowire(param: 'mailbox.admins')] array $admins)
     {
-        $this->admins = array_values(array_filter(array_map(static fn ($a) => mb_strtolower(trim((string) $a)), $admins)));
+        $this->admins = array_values(array_filter(array_map(static fn (string $a): string => mb_strtolower(trim($a)), $admins)));
     }
 
     public function loadUserByIdentifier(string $identifier): MailUser
@@ -38,7 +38,7 @@ final class MailUserProvider implements UserProviderInterface
     public function refreshUser(UserInterface $user): MailUser
     {
         if (!$user instanceof MailUser) {
-            throw new UnsupportedUserException(sprintf('Unsupported user class "%s".', $user::class));
+            throw new UnsupportedUserException(\sprintf('Unsupported user class "%s".', $user::class));
         }
 
         // Roles follow the configuration, even for an open session.

@@ -12,7 +12,7 @@ use App\Mail\Address;
  */
 final class AddressList
 {
-    public const MAX = 100;
+    public const int MAX = 100;
 
     /**
      * @return array{0: list<Address>, 1: list<string>} valid addresses, invalid pieces
@@ -77,6 +77,6 @@ final class AddressList
      */
     public static function format(array $addresses): string
     {
-        return implode(', ', array_map(static fn (Address $a) => (string) $a, $addresses));
+        return implode(', ', array_map(static fn (Address $a): string => (string) $a, $addresses));
     }
 }

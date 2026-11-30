@@ -10,11 +10,11 @@ use Symfony\Component\Security\Core\User\UserInterface;
  * A signed-in mailbox. There is no user table: the mail server is the only
  * authority on who exists, so a user is just a verified address.
  */
-final class MailUser implements UserInterface
+final readonly class MailUser implements UserInterface
 {
     public function __construct(
-        private readonly string $address,
-        private readonly bool $admin = false,
+        private string $address,
+        private bool $admin = false,
     ) {
     }
 
@@ -30,15 +30,11 @@ final class MailUser implements UserInterface
 
     public function getUserIdentifier(): string
     {
-        return $this->address;
+        return $this->address ?: throw new \LogicException('A user always has an address.');
     }
 
     public function getRoles(): array
     {
         return $this->admin ? ['ROLE_USER', 'ROLE_ADMIN'] : ['ROLE_USER'];
-    }
-
-    public function eraseCredentials(): void
-    {
     }
 }

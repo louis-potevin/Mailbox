@@ -41,6 +41,9 @@ final class Draft
     /** @var list<UploadedFile> */
     public array $uploads = [];
 
+    /** @var list<string> files the server could not receive (too large, interrupted) */
+    public array $rejected = [];
+
     /** UID of this draft in the Drafts folder, once saved. */
     public ?int $draftUid = null;
 
@@ -60,10 +63,16 @@ final class Draft
         $draft->mode = \in_array($p->getString('mode'), ['reply', 'all', 'forward'], true) ? $p->getString('mode') : null;
         $draft->sourcePath = $p->getString('source_path') ?: null;
         $draft->sourceUid = self::int($p->getString('source_uid'));
-        $draft->keep = array_values(array_map('intval', $p->all('keep')));
+        $draft->keep = array_values(array_map(intval(...), $p->all('keep')));
         $draft->draftUid = self::int($p->getString('draft_uid'));
         foreach ($request->files->all('attachments') as $file) {
-            if ($file instanceof UploadedFile && $file->isValid()) {
+            if (!$file instanceof UploadedFile) {
+                continue;
+            }
+            // Never send a message without a file its author attached.
+            if (!$file->isValid()) {
+                $draft->rejected[] = $file->getClientOriginalName();
+            } else {
                 $draft->uploads[] = $file;
             }
         }
