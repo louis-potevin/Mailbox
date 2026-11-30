@@ -1043,3 +1043,4 @@ button.list__pages:hover { background: var(--mb-hover); }
   .fab .icon { width: 24px; height: 24px; }
   .app:has(.has-message) .fab, body:has(#compose-dock .compose) .fab { display: none; }
 }
+.notice ul a { display: inline-block; padding: 4px 0; }
