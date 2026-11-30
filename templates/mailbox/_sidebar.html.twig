@@ -4,11 +4,17 @@
     {{ ux_icon('lucide:square-pen', {class: 'icon'}) }} {{ 'New message'|trans }}
 </a>
 
-<nav class="nav" aria-label="{{ 'Folders'|trans }}">
+<nav class="nav" aria-label="{{ 'Folders'|trans }}" data-controller="drop" data-action="dragover->drop#over dragleave->drop#leave drop->drop#drop">
+    <form method="post" hidden data-drop-target="form" data-turbo-frame="_top">
+        <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+        <input type="hidden" name="back" value="{{ app.request.requestUri }}">
+        <input type="hidden" name="uids[]" data-drop-target="uids">
+        <input type="hidden" name="move_to" data-drop-target="folder">
+    </form>
     <ul class="nav__list">
         {% for folder in folders|filter(f => f.isSpecial) %}
             <li>
-                <a class="nav__item" href="{{ path('app_folder', {path: folder.path}) }}" {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %}
+                <a class="nav__item" href="{{ path('app_folder', {path: folder.path}) }}" {% if not folder.is('\\Drafts') and not folder.is('\\Sent') %}data-folder="{{ folder.path }}"{% endif %} {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %}
                    {% if folder.isInbox %}data-shortcut="g i"{% elseif folder.is('\\Sent') %}data-shortcut="g t"{% elseif folder.is('\\Drafts') %}data-shortcut="g d"{% endif %}>
                     {{ ux_icon(folder_icon(folder), {class: 'icon', 'aria-hidden': 'true'}) }}
                     <span class="nav__label">{{ folder_name(folder) }}</span>
@@ -37,7 +43,7 @@
         <ul class="nav__list">
             {% for folder in own %}
                 <li>
-                    <a class="nav__item nav__item--depth-{{ min(folder.depth, 3) }}" href="{{ path('app_folder', {path: folder.path}) }}" {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %} title="{{ folder.fullName }}">
+                    <a class="nav__item nav__item--depth-{{ min(folder.depth, 3) }}" href="{{ path('app_folder', {path: folder.path}) }}" {% if not folder.is('\\Drafts') and not folder.is('\\Sent') %}data-folder="{{ folder.path }}"{% endif %} {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %} title="{{ folder.fullName }}">
                         {{ ux_icon('lucide:folder', {class: 'icon', 'aria-hidden': 'true'}) }}
                         <span class="nav__label">{{ folder.name }}</span>
                         {{ include('mailbox/_count.html.twig') }}
@@ -65,5 +71,12 @@
                 </li>
             {% endfor %}
         </ul>
+    {% endif %}
+    {% if quota ?? null %}
+        {% set pct = min(100, (quota.used / quota.limit * 100)|round) %}
+        <div class="quota">
+            <span class="meter"><span class="meter__bar meter__bar--{{ pct > 90 ? 'danger' : (pct > 75 ? 'warning' : 'ok') }}" data-pct="{{ (pct / 5)|round(0, 'ceil') * 5 }}"></span></span>
+            <span>{{ '{used} of {limit}'|trans({used: quota.used|file_size, limit: quota.limit|file_size}) }}</span>
+        </div>
     {% endif %}
 </nav>

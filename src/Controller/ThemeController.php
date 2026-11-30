@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Repository\InstanceSettingsRepository;
 use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
 use App\Theme\ThemeCatalog;
 use App\Theme\Token;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\AssetMapper\AssetMapperInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -33,6 +36,25 @@ final class ThemeController extends AbstractController
         $response->isNotModified($request);
 
         return $response;
+    }
+
+    /** Lets browsers install the application. */
+    #[Route('/manifest.webmanifest', name: 'app_manifest', methods: ['GET'])]
+    public function manifest(InstanceSettingsRepository $instance, AssetMapperInterface $assets): JsonResponse
+    {
+        $name = $instance->current()->name;
+
+        return new JsonResponse([
+            'name' => $name,
+            'short_name' => $name,
+            'start_url' => $this->generateUrl('app_mailbox'),
+            'scope' => $this->generateUrl('app_mailbox'),
+            'display' => 'standalone',
+            'background_color' => '#f4f5f7',
+            'theme_color' => '#2f5fd0',
+            'icons' => [['src' => $assets->getPublicPath('favicon.svg'), 'sizes' => 'any', 'type' => 'image/svg+xml', 'purpose' => 'any']],
+            'shortcuts' => [['name' => 'Compose', 'url' => $this->generateUrl('app_compose')]],
+        ], headers: ['Content-Type' => 'application/manifest+json']);
     }
 
     /**

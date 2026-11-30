@@ -8,6 +8,7 @@ use App\Imap\BodyPart;
 use App\Imap\Exception\CommandFailed;
 use App\Imap\ImapClient;
 use App\Imap\SearchCriteria;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use ZBateson\MailMimeParser\Header\AddressHeader;
 use ZBateson\MailMimeParser\Header\DateHeader;
 use ZBateson\MailMimeParser\IMessage;
@@ -35,6 +36,7 @@ final class MailboxReader
     public function __construct(
         private readonly MailboxSession $mailbox,
         private readonly MailHtmlSanitizer $sanitizer,
+        #[Autowire(param: 'mailbox.hostname')] private readonly string $hostname,
     ) {
     }
 
@@ -236,7 +238,34 @@ final class MailboxReader
             // getHeaderValue() would only return the first identifier.
             references: self::messageIds((string) $message->getHeader('References')?->getRawValue()),
             draft: self::hasFlag($flags, '\\Draft'),
+            authentication: $this->authentication($message),
+            unsubscribe: self::unsubscribe((string) $message->getHeader('List-Unsubscribe')?->getRawValue()),
         );
+    }
+
+    /**
+     * Messages that reached the inbox after a UID, and the last UID.
+     *
+     * @return array{int, list<MessageSummary>}
+     */
+    public function arrivals(int $since): array
+    {
+        $client = $this->select('INBOX');
+        $last = max(0, $client->select('INBOX')->uidNext - 1);
+        if ($since < 1 || $last <= $since) {
+            return [$last, []];
+        }
+        $uids = array_filter(range(max($since + 1, $last - 20), $last), static fn (int $uid): bool => $uid > $since);
+
+        return [$last, array_values(array_filter($this->summaries($client, array_values($uids), 'INBOX'), static fn (MessageSummary $m): bool => !$m->seen))];
+    }
+
+    /**
+     * @return array{used: int, limit: int}|null
+     */
+    public function quota(): ?array
+    {
+        return $this->mailbox->client()->quota();
     }
 
     /**
@@ -508,6 +537,35 @@ final class MailboxReader
     private static function keywords(array $flags): array
     {
         return array_values(array_filter($flags, static fn (string $f): bool => !str_starts_with($f, '\\')));
+    }
+
+    /**
+     * Whether the sender's domain is proved (DMARC), from the results our own
+     * mail server wrote. Other servers' claims are not believed.
+     *
+     * @return 'pass'|'fail'|null
+     */
+    private function authentication(IMessage $message): ?string
+    {
+        $results = (string) $message->getHeader('Authentication-Results')?->getRawValue();
+        if ('' === $this->hostname || 1 !== preg_match('/^\s*'.preg_quote($this->hostname, '/').'\s*;/i', $results)) {
+            return null;
+        }
+
+        return match (true) {
+            1 === preg_match('/\bdmarc=pass\b/i', $results) => 'pass',
+            1 === preg_match('/\bdmarc=fail\b/i', $results) => 'fail',
+            default => null,
+        };
+    }
+
+    /** Where to unsubscribe: a web page first, else an address. */
+    private static function unsubscribe(string $header): ?string
+    {
+        preg_match_all('/<\s*((?:https:\/\/|mailto:)[^<>\s]{1,1000})\s*>/i', $header, $m);
+        usort($m[1], static fn (string $a, string $b): int => str_starts_with(strtolower($b), 'https') <=> str_starts_with(strtolower($a), 'https'));
+
+        return $m[1][0] ?? null;
     }
 
     private static function messageId(string $value): ?string

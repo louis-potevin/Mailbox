@@ -86,6 +86,9 @@ class UserSettings
     #[ORM\Column]
     public bool $keyboardShortcuts = true;
 
+    #[ORM\Column(options: ['default' => false])]
+    public bool $desktopNotifications = false;
+
     /** Ask before deleting for good. */
     #[ORM\Column]
     public bool $confirmDelete = true;

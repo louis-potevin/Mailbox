@@ -8,6 +8,7 @@
 
 {% block content %}
     {{ include('mailbox/_list.html.twig') }}
+    <div class="splitter" role="separator" aria-orientation="vertical" aria-label="{{ 'Resize'|trans }}" tabindex="0" data-controller="splitter"></div>
     <section class="reader" aria-label="{{ 'Reading pane'|trans }}">
         {{ include('mailbox/_reader.html.twig') }}
     </section>

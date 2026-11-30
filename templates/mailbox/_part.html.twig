@@ -7,6 +7,7 @@
                     <div class="who">
                         <div class="who__name">
                             <strong>{{ sender ? sender.label : '(unknown sender)'|trans }}</strong>
+                            {% if message.authentication == 'pass' %}<span class="verified" title="{{ 'Sender verified: this message really comes from {domain}'|trans({domain: sender ? sender.address|split('@')|last : ''}) }}">{{ ux_icon('lucide:badge-check', {class: 'icon'}) }}<span class="visually-hidden">{{ 'Sender verified'|trans }}</span></span>{% endif %}
                             {% if sender and sender.name %}<span class="who__address">&lt;{{ sender.address }}&gt;</span>{% endif %}
                         </div>
                         <details class="who__details">
@@ -23,11 +24,21 @@
                                 <dt>{{ 'Folder'|trans }}</dt><dd>{{ folder ? folder_name(folder, true) : message.folderPath }}</dd>
                             </dl>
                         </details>
+                        {% if message.unsubscribe %}
+                            {% if message.unsubscribe starts with 'mailto:' %}
+                                <a class="who__unsubscribe" href="{{ path('app_compose', {to: message.unsubscribe|replace({'mailto:': ''})|split('?')|first, subject: 'unsubscribe'}) }}" data-turbo-frame="compose-dock">{{ 'Unsubscribe'|trans }}</a>
+                            {% else %}
+                                <a class="who__unsubscribe" href="{{ message.unsubscribe }}" target="_blank" rel="noopener noreferrer">{{ 'Unsubscribe'|trans }}</a>
+                            {% endif %}
+                        {% endif %}
                     </div>
                     {% if message.date %}
                         <time class="message__date" datetime="{{ message.date|date('c') }}" title="{{ message.date|format_datetime('full', 'short') }}">{{ message.date|mail_date }}{% if message.date|date('Y-m-d') != 'now'|date('Y-m-d') %}, {{ message.date|date('H:i') }}{% endif %}</time>
                     {% endif %}
                 </div>
+            {% if message.authentication == 'fail' %}
+                <p class="notice notice--danger">{{ ux_icon('lucide:shield-alert', {class: 'icon'}) }} <span>{{ 'This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.'|trans({address: sender ? sender.address : ''}) }}</span></p>
+            {% endif %}
             {% if message.hasBlockedImages %}
                 <p class="notice">
                     {{ ux_icon('lucide:image-off', {class: 'icon', 'aria-hidden': 'true'}) }}

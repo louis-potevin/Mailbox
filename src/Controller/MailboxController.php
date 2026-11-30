@@ -14,8 +14,10 @@ use App\Mail\SearchQuery;
 use App\Repository\LabelRepository;
 use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
+use App\Twig\MailExtension;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\HeaderUtils;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -276,7 +278,11 @@ final class MailboxController extends AbstractController
 
         try {
             $done = $this->writer->apply($path, $uids, $action, $target);
-            $this->addFlash('done', $done);
+            $this->addFlash('done', match (true) {
+                'move_back' === $payload->getString('then') => t('Undone'),
+                $done->canUndo() => $done,
+                default => $done->message,
+            });
         } catch (\InvalidArgumentException $e) {
             $this->addFlash('error', $e->getMessage());
         }
@@ -290,6 +296,42 @@ final class MailboxController extends AbstractController
         }
 
         return $this->redirect(self::isLocal($back) ? $back : $this->generateUrl('app_folder', ['path' => $path]), Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/read-all/{path}', name: 'app_folder_read_all', requirements: ['path' => '.+'], methods: ['POST'])]
+    public function readAll(string $path, Request $request): RedirectResponse
+    {
+        if (!$this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token'))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
+        }
+        $this->reader->folder($path) ?? throw new NotFoundHttpException();
+        $this->addFlash('done', t('done.marked read', ['n' => $this->writer->markAllRead($path)]));
+
+        return $this->redirectToRoute('app_folder', ['path' => $path], Response::HTTP_SEE_OTHER);
+    }
+
+    /**
+     * What changed since the page was shown: counters, new messages.
+     */
+    #[Route('/live', name: 'app_live', methods: ['GET'])]
+    public function live(Request $request): JsonResponse
+    {
+        $counts = [];
+        $inbox = null;
+        foreach ($this->reader->folders() as $folder) {
+            $counts[MailExtension::domId('count', $folder->path)] = $folder->is('\\Drafts') ? $folder->total : ($folder->is('\\Sent') || $folder->is('\\Trash') ? 0 : $folder->unseen);
+            $inbox ??= $folder->isInbox() ? $folder : null;
+        }
+        // The client sends the last UID it knows; without one it only learns it.
+        $since = $request->query->getInt('since');
+        [$last, $new] = $this->reader->arrivals($since);
+
+        return new JsonResponse([
+            'counts' => $counts,
+            'unseen' => $inbox->unseen ?? 0,
+            'last' => $last,
+            'new' => array_map(static fn (MessageSummary $m) => ['uid' => $m->uid, 'from' => $m->from->label(), 'subject' => $m->subject], $new),
+        ], headers: ['Cache-Control' => 'no-store']);
     }
 
     #[Route('/empty/{path}', name: 'app_folder_empty', requirements: ['path' => Requirement::CATCH_ALL], methods: ['POST'])]
@@ -315,6 +357,7 @@ final class MailboxController extends AbstractController
     {
         $context += ['message' => null, 'folder' => null, 'show_images' => false, 'conversation' => [], 'thread_uids' => [], 'label' => null, 'filter' => 'all'];
         $context['folders'] = $this->reader->folders();
+        $context['quota'] = $this->reader->quota();
 
         return $this->render('mailbox/index.html.twig', $context);
     }

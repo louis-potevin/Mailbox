@@ -7,7 +7,7 @@
  #}
 {% block body %}
     {% set prefs = user_settings() %}
-    <div class="app" data-controller="drawer shortcuts" data-shortcuts-enabled-value="{{ prefs.keyboardShortcuts ? 'true' : 'false' }}">
+    <div class="app" data-controller="drawer shortcuts live" data-live-url-value="{{ path('app_live') }}" data-live-inbox-value="{{ path('app_folder', {path: 'INBOX'}) }}" data-live-notify-value="{{ prefs.desktopNotifications ? 'true' : 'false' }}" data-shortcuts-enabled-value="{{ prefs.keyboardShortcuts ? 'true' : 'false' }}">
         {{ include('layout/_topbar.html.twig') }}
 
         <aside class="sidebar" id="sidebar" data-drawer-target="panel">

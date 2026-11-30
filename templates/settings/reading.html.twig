@@ -31,6 +31,11 @@
             {{ forms.toggle('always_show_images', 'Always show remote images', settings.alwaysShowImages, 'Not recommended: images loaded from the internet tell senders when and where you read their messages.') }}
         </section>
 
+        <section class="setting" data-controller="notification-permission" data-action="change->notification-permission#ask">
+            <h2>{{ 'New messages'|trans }}</h2>
+            {{ forms.toggle('desktop_notifications', 'Desktop notifications', settings.desktopNotifications, 'While Mailbox is open in a tab. The browser asks for your permission.') }}
+        </section>
+
         <section class="setting">
             <h2>{{ 'Safety and speed'|trans }}</h2>
             {{ forms.toggle('confirm_delete', 'Ask before deleting for good', settings.confirmDelete) }}

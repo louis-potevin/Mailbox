@@ -7,7 +7,7 @@ namespace App\Mail;
 use App\Imap\Exception\CommandFailed;
 use App\Imap\ImapClient;
 use App\Imap\SearchCriteria;
-use Symfony\Component\Translation\TranslatableMessage;
+use Symfony\Contracts\Translation\TranslatableInterface;
 
 use function Symfony\Component\Translation\t;
 
@@ -29,11 +29,11 @@ final readonly class MailboxWriter
      *
      * @param list<int> $uids
      *
-     * @return TranslatableMessage what happened, for the confirmation message
+     * @return Outcome what happened, for the confirmation message
      *
      * @throws \InvalidArgumentException on an unknown action, folder or label
      */
-    public function apply(string $folderPath, array $uids, string $action, ?string $target = null): TranslatableMessage
+    public function apply(string $folderPath, array $uids, string $action, ?string $target = null): Outcome
     {
         $uids = array_values(array_filter(array_map(intval(...), $uids), static fn (int $uid): bool => $uid > 0));
         if ([] === $uids) {
@@ -64,7 +64,7 @@ final readonly class MailboxWriter
                 }
                 $client->store($uids, [$target], 'label' === $action);
 
-                return t('label' === $action ? 'Label applied' : 'Label removed');
+                return new Outcome(t('label' === $action ? 'Label applied' : 'Label removed'));
             case 'archive':
                 return $this->moveTo($client, $folderPath, $uids, $this->specialPath('\\Archive', 'Archive'), self::done('archived', $count));
             case 'junk':
@@ -85,7 +85,11 @@ final readonly class MailboxWriter
                     throw new \InvalidArgumentException('Unknown folder.');
                 }
 
-                return $this->moveTo($client, $folderPath, $uids, $to->path, self::done('moved', $count, $to->isInbox() ? 'Inbox' : $to->fullName()));
+                return $this->moveTo($client, $folderPath, $uids, $to->path, self::done('moved', $count, match (true) {
+                    $to->isInbox() => t('folder.Inbox'),
+                    null !== $to->specialUse => t('folder.'.ltrim($to->specialUse, '\\')),
+                    default => $to->fullName(),
+                }));
         }
 
         throw new \InvalidArgumentException(\sprintf('Unknown action "%s".', $action));
@@ -97,7 +101,7 @@ final readonly class MailboxWriter
      *
      * @param list<int> $uids
      */
-    private function restore(ImapClient $client, string $folderPath, array $uids): TranslatableMessage
+    private function restore(ImapClient $client, string $folderPath, array $uids): Outcome
     {
         $me = mb_strtolower($this->mailbox->address());
         $destinations = [];
@@ -117,6 +121,15 @@ final readonly class MailboxWriter
         }
 
         return self::done('restored', \count($uids));
+    }
+
+    public function markAllRead(string $folderPath): int
+    {
+        $client = $this->select($folderPath);
+        $uids = $client->searchUids(SearchCriteria::all()->flag('UNSEEN'));
+        $client->store($uids, ['\\Seen'], true);
+
+        return \count($uids);
     }
 
     /**
@@ -207,14 +220,14 @@ final readonly class MailboxWriter
     /**
      * @param list<int> $uids
      */
-    private function moveTo(ImapClient $client, string $from, array $uids, string $to, TranslatableMessage $done): TranslatableMessage
+    private function moveTo(ImapClient $client, string $from, array $uids, string $to, Outcome $done): Outcome
     {
         if ($from === $to) {
             return $done;
         }
-        $client->move($uids, $to);
+        $moved = $client->move($uids, $to);
 
-        return $done;
+        return new Outcome($done->message, $to, $moved, $from);
     }
 
     /**
@@ -245,9 +258,9 @@ final readonly class MailboxWriter
     }
 
     /** "3 messages archived": see the "done.*" keys of the catalogues. */
-    private static function done(string $what, int $count, string $folder = ''): TranslatableMessage
+    private static function done(string $what, int $count, string|TranslatableInterface $folder = ''): Outcome
     {
-        return t('done.'.$what, ['n' => $count, 'folder' => $folder]);
+        return new Outcome(t('done.'.$what, ['n' => $count, 'folder' => $folder]));
     }
 
     private static function validName(string $name): string

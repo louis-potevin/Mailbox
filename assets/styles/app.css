@@ -866,3 +866,30 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
   .popover[popover] { max-width: calc(100vw - 16px); }
   .topbar__actions { gap: 0; }
 }
+
+/* ---------- 17. Live, drag and drop, splitter, printing --------------------------- */
+
+.list__new a { display: block; padding: 8px; background: var(--mb-accent); color: var(--mb-accent-text); text-align: center; font-weight: 500; text-decoration: none; }
+.list__bar form { display: contents; }
+.toast form { display: contents; }
+.toast__undo { height: 32px; padding: 0 10px; border: 0; border-radius: var(--mb-radius); background: none; color: inherit; font-weight: 600; }
+.toast__undo:hover { background: rgb(127 127 127 / 30%); }
+.nav__item.is-target { outline: 2px solid var(--mb-accent); outline-offset: -2px; background: var(--mb-selection); }
+.drag-ghost { position: fixed; top: -100px; max-width: 18rem; padding: 6px 12px; border-radius: var(--mb-radius); background: var(--mb-accent); color: var(--mb-accent-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quota { display: grid; gap: 4px; margin: 20px 12px 0; color: var(--mb-text-muted); font-size: 0.86em; }
+.quota .meter { width: 100%; margin: 0; background: color-mix(in srgb, var(--mb-text) 12%, transparent); }
+.verified { color: var(--mb-success); }
+.verified .icon { vertical-align: -3px; }
+.who__unsubscribe { margin-left: 8px; font-size: 0.93em; }
+.who__details { display: inline-block; }
+.who__details[open] { display: block; }
+.splitter { position: absolute; z-index: 7; top: 0; bottom: 0; left: calc(var(--mb-list-width) - 4px); width: 8px; cursor: col-resize; touch-action: none; }
+.splitter:hover, .splitter:focus-visible { background: linear-gradient(90deg, transparent 3px, var(--mb-accent) 3px 5px, transparent 5px); outline: none; }
+[data-reading-pane="bottom"] .splitter, [data-reading-pane="off"] .splitter { display: none; }
+@media (max-width: 56rem) { .splitter { display: none; } }
+
+@media print {
+  .topbar, .sidebar, .list, .splitter, .bar, .message__replies, .reply, .notice, #compose-dock, #outbox, .toasts, .fold:not([open]) { display: none !important; }
+  .app, .main, .main--mail, .reader, body, html { display: block; height: auto; overflow: visible; background: #fff; color: #000; }
+  .part, .message__head { margin: 0; padding-inline: 0; }
+}

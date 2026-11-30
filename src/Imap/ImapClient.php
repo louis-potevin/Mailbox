@@ -260,19 +260,70 @@ final class ImapClient
 
     /**
      * @param list<int> $uids
+     *
+     * @return list<int> UIDs in the destination (UIDPLUS), empty if unknown
      */
-    public function move(array $uids, string $destination): void
+    public function move(array $uids, string $destination): array
     {
         if ([] === $uids) {
-            return;
+            return [];
         }
-        if ($this->has('MOVE')) {
-            $this->command(\sprintf('UID MOVE %s ?', self::sequenceSet($uids)), [$destination]);
+        $native = $this->has('MOVE');
+        $response = $this->command(\sprintf('UID %s %s ?', $native ? 'MOVE' : 'COPY', self::sequenceSet($uids)), [$destination]);
+        if (!$native) {
+            $this->expunge($uids);
+        }
+        // MOVE gives it in an untagged response, COPY in the tagged one.
+        foreach ([$response, ...$response->untagged] as $line) {
+            if (null !== $line->code && 'COPYUID' === strtoupper(self::string($line->code[0] ?? ''))) {
+                return self::parseSet(self::string($line->code[3] ?? ''));
+            }
+        }
 
-            return;
+        return [];
+    }
+
+    /**
+     * "4:6,9" → [4, 5, 6, 9], at most 10000 numbers.
+     *
+     * @return list<int>
+     */
+    public static function parseSet(string $set): array
+    {
+        $numbers = [];
+        foreach (explode(',', $set) as $range) {
+            if (1 !== preg_match('/^(\d{1,10})(?::(\d{1,10}))?$/', $range, $m)) {
+                continue;
+            }
+            [$from, $to] = [(int) $m[1], (int) ($m[2] ?? $m[1])];
+            if (abs($to - $from) + \count($numbers) < 10000) {
+                array_push($numbers, ...range($from, $to));
+            }
         }
-        $this->command(\sprintf('UID COPY %s ?', self::sequenceSet($uids)), [$destination]);
-        $this->expunge($uids);
+
+        return $numbers;
+    }
+
+    /**
+     * Storage used and allowed, in bytes (RFC 2087).
+     *
+     * @return array{used: int, limit: int}|null null when there is no limit
+     */
+    public function quota(): ?array
+    {
+        if (!$this->has('QUOTA')) {
+            return null;
+        }
+        foreach ($this->command('GETQUOTAROOT ?', ['INBOX'])->all('QUOTA') as $data) {
+            $values = \is_array($data[1] ?? null) ? $data[1] : [];
+            for ($i = 0; $i + 2 < \count($values); $i += 3) {
+                if ('STORAGE' === strtoupper(self::string($values[$i])) && (int) $values[$i + 2] > 0) {
+                    return ['used' => (int) $values[$i + 1] * 1024, 'limit' => (int) $values[$i + 2] * 1024];
+                }
+            }
+        }
+
+        return null;
     }
 
     /**

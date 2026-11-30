@@ -29,6 +29,12 @@
             <h1 class="list__title">{% if view == 'label' %}<span class="dot" data-hue="{{ label.hue }}" aria-hidden="true"></span> {% endif %}{{ query ? '“' ~ query ~ '”' : title|trans }}</h1>
         {% endif %}
         <span class="spacer"></span>
+        {% if current and current.unseen > 0 and current.allows('read') %}
+            <form method="post" action="{{ path('app_folder_read_all', {path: current.path}) }}" data-turbo-frame="_top">
+                <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+                <button class="icon-button icon-button--small" title="{{ 'Mark all as read'|trans }}">{{ ux_icon('lucide:check-check', {class: 'icon'}) }}</button>
+            </form>
+        {% endif %}
         {% if page.total > 0 %}<span class="list__pages">{{ '{from}–{to} of {total}'|trans({from: (page.page - 1) * page.perPage + 1, to: min(page.page * page.perPage, page.total), total: page.total}) }}</span>{% endif %}
         {% if page.pageCount > 1 %}
             <a class="icon-button icon-button--small" {% if page.hasPrevious %}href="{{ path(route[0], route[1]|merge({page: page.page - 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="prev" title="{{ 'Newer'|trans }}">{{ ux_icon('lucide:chevron-left', {class: 'icon'}) }}</a>
@@ -37,6 +43,8 @@
             <a class="icon-button icon-button--small" href="{{ app.request.requestUri }}" title="{{ 'Refresh'|trans }}" data-turbo-action="replace">{{ ux_icon('lucide:refresh-cw', {class: 'icon'}) }}</a>
         {% endif %}
     </header>
+
+    <p class="list__new" data-live-target="bar" hidden><a href="{{ app.request.requestUri }}" data-turbo-action="replace"></a></p>
 
     {# Takes the place of the message toolbar while messages are selected. #}
     <div class="bar bulk" role="toolbar" aria-label="{{ 'Selected messages'|trans }}" data-selection-target="bulk" hidden>

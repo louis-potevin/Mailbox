@@ -1,0 +1,21 @@
+{# Every error page. Does not use the mailbox: it may be what failed. #}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale ?? 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ status_code }}</title>
+    <link rel="stylesheet" href="{{ asset('styles/fonts.css') }}">
+    <link rel="stylesheet" href="{{ path('app_theme_css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+</head>
+<body>
+    <main class="auth">
+        <div class="auth__card">
+            <h1>{{ {404: 'This page does not exist', 403: 'You cannot open this page', 429: 'Too many requests', 503: 'The mail server is unavailable'}[status_code]|default('Something went wrong')|trans }}</h1>
+            <p class="muted">{{ (status_code == 404 ? 'The message may have been moved or deleted.' : (status_code >= 500 ? 'Try again in a moment. Your messages are safe on the mail server.' : 'Go back and try again.'))|trans }}</p>
+            <a class="button button--primary" href="{{ path('app_mailbox') }}">{{ 'Back to mail'|trans }}</a>
+        </div>
+    </main>
+</body>
+</html>

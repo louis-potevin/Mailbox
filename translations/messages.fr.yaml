@@ -4,3 +4,5 @@
 "Too large: {size} of {max} allowed": "Trop gros : {size} sur {max} autorisés"
 "Hard to read: {list}": "Difficile à lire : {list}"
 "{n} selected": "{n} sélectionné(s)"
+"1 new message": "1 nouveau message"
+"{n} new messages": "{n} nouveaux messages"

@@ -70,3 +70,6 @@
 "folder.Junk": "Junk"
 "folder.Trash": "Trash"
 "These files could not be attached: {list}": "These files could not be attached: {list}"
+"{used} of {limit}": "{used} of {limit}"
+"Sender verified: this message really comes from {domain}": "Sender verified: this message really comes from {domain}"
+"This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.": "This message may not come from {address}: its origin could not be proved. Do not trust its links or requests."

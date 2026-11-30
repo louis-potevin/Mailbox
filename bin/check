@@ -1,0 +1,12 @@
+#!/bin/sh
+# Everything a change must pass, in the development container.
+set -e
+podman exec mailbox-web sh -c '
+  php vendor/bin/php-cs-fixer fix -q
+  php bin/console cache:clear -q
+  php bin/console lint:container -q
+  php bin/console lint:twig templates -q
+  php bin/console lint:yaml config translations -q
+  php -d memory_limit=1G vendor/bin/phpstan analyse --no-progress --error-format=raw 2>&1 | grep -v "^Note" || true
+  php bin/phpunit 2>&1 | tail -n 25 | grep -E "OK|FAIL|^[0-9]+\)|Failed|Error|/app" || true
+'

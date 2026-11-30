@@ -15,7 +15,7 @@
 {% set action = path('app_message_action', {path: item.folder}) %}
 {% set uids = item.uidList %}
 
-<li class="row{{ item.seen ? '' : ' row--unread' }}{{ opened ? ' row--open' : '' }}" data-uid="{{ item.uid }}" data-uids="{{ uids }}" data-folder="{{ item.folder }}" data-message-list-target="row">
+<li class="row{{ item.seen ? '' : ' row--unread' }}{{ opened ? ' row--open' : '' }}" data-uid="{{ item.uid }}" data-uids="{{ uids }}" data-folder="{{ item.folder }}" data-message-list-target="row" draggable="{{ row_folder.allows('move') ? 'true' : 'false' }}">
     <label class="row__select">
         <span class="avatar" aria-hidden="true">{{ (who ? who.label : '?')|initials }}</span>
         <input type="checkbox" name="uids[]" value="{{ uids }}" form="bulk" data-selection-target="item" data-action="selection#update" {% if mixed %}disabled{% endif %}>

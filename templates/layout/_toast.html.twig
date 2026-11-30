@@ -1,4 +1,15 @@
-<p class="toast toast--{{ kind }}" role="{{ kind == 'error' ? 'alert' : 'status' }}" data-controller="toast">
-    <span>{{ text|trans }}</span>
+{# text: a message, or an Outcome that can be undone. #}
+{% set outcome = text.canUndo is defined ? text : null %}
+<div class="toast toast--{{ kind }}" role="{{ kind == 'error' ? 'alert' : 'status' }}" data-controller="toast">
+    <span>{{ (outcome ? outcome.message : text)|trans }}</span>
+    {% if outcome %}
+        <form method="post" action="{{ path('app_message_action', {path: outcome.folder}) }}" data-turbo-frame="_top">
+            <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+            <input type="hidden" name="uids[]" value="{{ outcome.uids|join(',') }}">
+            <input type="hidden" name="then" value="move_back">
+            <input type="hidden" name="back" value="{{ path('app_folder', {path: outcome.origin}) }}">
+            <button class="toast__undo" name="move_to" value="{{ outcome.origin }}" data-shortcut="z">{{ 'Undo'|trans }}</button>
+        </form>
+    {% endif %}
     <button type="button" class="toast__close" data-action="toast#close" aria-label="{{ 'Dismiss'|trans }}">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>
-</p>
+</div>

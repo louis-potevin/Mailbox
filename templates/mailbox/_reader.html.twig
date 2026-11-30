@@ -54,6 +54,7 @@
 <span class="menu-button">
                     <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'More'|trans }}">{{ ux_icon('lucide:ellipsis-vertical', {class: 'icon'}) }}</button>
                     <div popover id="{{ pop }}" class="popover popover--right menu">
+                        <button type="button" data-action="print#print" data-controller="print">{{ ux_icon('lucide:printer', {class: 'icon'}) }} {{ 'Print'|trans }}</button>
                         <a href="{{ path('app_message_source', {uid: message.uid, path: message.folderPath}) }}" target="_blank" rel="noopener">{{ ux_icon('lucide:code', {class: 'icon'}) }} {{ 'Show original'|trans }}</a>
                         <a href="{{ path('app_message', {uid: message.uid, path: message.folderPath}) }}" target="_blank" rel="noopener" data-turbo="false">{{ ux_icon('lucide:external-link', {class: 'icon'}) }} {{ 'Open in a new tab'|trans }}</a>
                         {% set sender = message.sender %}

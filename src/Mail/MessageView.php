@@ -38,6 +38,9 @@ final readonly class MessageView
         public ?string $messageId,
         public array $references,
         public bool $draft = false,
+        /** 'pass', 'fail', or null when nothing is known. */
+        public ?string $authentication = null,
+        public ?string $unsubscribe = null,
     ) {
     }
 

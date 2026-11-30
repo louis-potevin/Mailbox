@@ -292,6 +292,7 @@ final class SettingsController extends AbstractController
             $settings->markAsRead = $p->getString('mark_as_read');
             $settings->alwaysShowImages = $p->getBoolean('always_show_images');
             $settings->confirmDelete = $p->getBoolean('confirm_delete');
+            $settings->desktopNotifications = $p->getBoolean('desktop_notifications');
             $settings->keyboardShortcuts = $p->getBoolean('keyboard_shortcuts');
 
             return $this->saveSettings($settings, 'reading', 'Reading settings saved');
