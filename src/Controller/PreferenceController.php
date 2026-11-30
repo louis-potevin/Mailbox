@@ -79,12 +79,24 @@ final class PreferenceController extends AbstractController
         return $response;
     }
 
-    /** Language of the sign-in page, before anyone is known. */
+    /** Language of a visitor, kept in a cookie; back to the same page. */
     #[Route('/locale/{locale}', name: 'app_locale', requirements: ['locale' => 'en|fr'], methods: ['GET'])]
     public function locale(string $locale, Request $request): RedirectResponse
     {
-        $response = $this->redirectToRoute('app_login');
+        $back = LocalUrl::check($request->query->getString('back')) ?? $this->generateUrl('app_login');
+        // Public pages have an address per language.
+        $response = $this->redirect((string) preg_replace('#^/(en|fr)(?=/|$|\?)#', '/'.$locale, $back));
         $response->headers->setCookie(self::cookie($locale, $request));
+
+        return $response;
+    }
+
+    /** Light, dark or automatic, for a visitor. */
+    #[Route('/color-mode/{mode}', name: 'app_color_mode', requirements: ['mode' => 'system|light|dark'], methods: ['GET'])]
+    public function colorMode(string $mode, Request $request): Response
+    {
+        $response = 'json' === $request->query->getString('as') ? new JsonResponse(['mode' => $mode]) : $this->redirect(LocalUrl::check($request->query->getString('back')) ?? $this->generateUrl('app_login'));
+        $response->headers->setCookie(Cookie::create(UserSettingsRepository::MODE_COOKIE, $mode, new \DateTimeImmutable('+1 year'), '/', null, $request->isSecure(), true, false, Cookie::SAMESITE_LAX));
 
         return $response;
     }

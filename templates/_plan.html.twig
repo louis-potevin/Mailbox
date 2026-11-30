@@ -1,7 +1,8 @@
 {% macro lines(p) %}
-    <li>{{ '{size} of storage'|trans({size: (p.quotaMb * 1048576)|file_size}) }}</li>
+    <li>{{ '{size} of storage, encrypted'|trans({size: (p.quotaMb * 1048576)|file_size}) }}</li>
     {% if p.spaces %}<li>{{ '{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}'|trans({n: p.spaces}) }}</li>{% endif %}
-    <li>{{ (p.continuousTransfers ? 'Continuous transfers' : 'One-time transfers')|trans }}</li>
+    {% if p.transfers %}<li>{{ '{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}'|trans({n: p.transfers}) }}</li>{% endif %}
     <li>{{ '{n} messages sent per hour'|trans({n: p.sendPerHour}) }}</li>
-    {% if p.api %}<li>{{ 'API and AI assistants'|trans }}</li>{% endif %}
+    {% if p.api %}<li>{{ 'API: {hour} requests per hour, {day} per day, {month} per month'|trans({hour: p.apiPerHour|format_number, day: p.apiPerDay|format_number, month: p.apiPerMonth|format_number}) }}</li>{% endif %}
+    {% if p.beta %}<li>{{ 'Experimental tools'|trans }}</li>{% endif %}
 {% endmacro %}

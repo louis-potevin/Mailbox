@@ -173,6 +173,9 @@ export default class extends Controller {
         this.toDock();
     }
 
+    /* Enter in the date must not send the message. */
+    ignore() {}
+
     // ---- Window
 
     popOut() {

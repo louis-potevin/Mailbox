@@ -3,7 +3,7 @@
 {% block title %}{{ 'Administration'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block sidebar %}
-    <a class="button button--block" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ 'Back to mail'|trans }}</a>
+    {% set way = back() %}<a class="button button--block" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ way.label|trans }}</a>
     <nav class="nav" aria-label="{{ 'Administration'|trans }}">
         <div class="nav__section"><span>{{ 'Administration'|trans }}</span></div>
         <ul class="nav__list">
@@ -12,6 +12,7 @@
                 ['accounts', 'app_admin_accounts', 'lucide:users', 'Accounts'],
                 ['access', 'app_admin_access', 'lucide:door-open', 'Access'],
                 ['plans', 'app_admin_plans', 'lucide:badge-check', 'Plans'],
+                ['news', 'app_admin_news', 'lucide:newspaper', 'Release notes'],
                 ['legal', 'app_admin_legal', 'lucide:scale', 'Legal'],
                 ['blocklist', 'app_admin_blocklist', 'lucide:shield-ban', 'Block list'],
                 ['server', 'app_admin_server', 'lucide:server', 'Mail server'],

@@ -7,6 +7,7 @@ namespace App\Mail;
 use App\Imap\Exception\CommandFailed;
 use App\Imap\ImapClient;
 use App\Imap\SearchCriteria;
+use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatableInterface;
 
 use function Symfony\Component\Translation\t;
@@ -93,6 +94,23 @@ final readonly class MailboxWriter
         }
 
         throw new \InvalidArgumentException(\sprintf('Unknown action "%s".', $action));
+    }
+
+    /**
+     * Moves messages to a folder of the application, made if needed.
+     *
+     * @param list<int> $uids
+     */
+    public function putAside(string $folderPath, array $uids, string $to, TranslatableMessage $done): Outcome
+    {
+        if ([] === $uids || true !== $this->reader->folder($folderPath)?->allows('move')) {
+            throw new \InvalidArgumentException('This is not possible in this folder.');
+        }
+        if (null === $this->reader->folder($to)) {
+            $this->createFolder($to);
+        }
+
+        return $this->moveTo($this->select($folderPath), $folderPath, $uids, $to, new Outcome($done));
     }
 
     /**

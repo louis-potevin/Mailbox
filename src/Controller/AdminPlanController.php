@@ -94,7 +94,11 @@ final class AdminPlanController extends AbstractController
             $plan->quotaMb = $p->getInt('quota_mb');
             $plan->spaces = $p->getInt('spaces');
             $plan->sendPerHour = $p->getInt('send_per_hour');
-            $plan->continuousTransfers = $p->getBoolean('continuous');
+            $plan->transfers = $p->getInt('transfers');
+            $plan->apiPerHour = $p->getInt('api_per_hour');
+            $plan->apiPerDay = $p->getInt('api_per_day');
+            $plan->apiPerMonth = $p->getInt('api_per_month');
+            $plan->beta = $p->getBoolean('beta');
             $plan->api = $p->getBoolean('api');
             $plan->highlighted = $p->getBoolean('highlighted');
             $plan->active = $p->getBoolean('active');
@@ -167,12 +171,13 @@ final class AdminPlanController extends AbstractController
     private function suggest(): void
     {
         foreach ([
-            ['Free', 'For one mailbox.', 0, 0, 3072, 0, 50, false, false],
-            ['Plus', 'For several addresses, kept apart.', 300, 3000, 30720, 3, 200, true, true],
-            ['Pro', 'For those who live in their mail.', 700, 7000, 153600, 15, 500, true, false],
-        ] as $i => [$name, $tagline, $monthly, $yearly, $quota, $spaces, $send, $continuous, $highlighted]) {
+            ['Free', 'For one mailbox, and one more.', 0, 0, 5120, 1, 1, 50, [500, 5000, 50000], false, false],
+            ['Plus', 'For several addresses, kept apart.', 300, 3000, 51200, 5, 5, 200, [2000, 20000, 300000], true, true],
+            ['Pro', 'For those who live in their mail.', 600, 6000, 512000, 25, 25, 500, [10000, 100000, 2000000], true, false],
+        ] as $i => [$name, $tagline, $monthly, $yearly, $quota, $spaces, $transfers, $send, $rates, $beta, $highlighted]) {
             $plan = new Plan();
-            [$plan->name, $plan->tagline, $plan->monthly, $plan->yearly, $plan->quotaMb, $plan->spaces, $plan->sendPerHour, $plan->continuousTransfers, $plan->highlighted, $plan->position] = [$name, $tagline, $monthly, $yearly, $quota, $spaces, $send, $continuous, $highlighted, $i];
+            [$plan->name, $plan->tagline, $plan->monthly, $plan->yearly, $plan->quotaMb, $plan->spaces, $plan->transfers, $plan->sendPerHour, $plan->beta, $plan->highlighted, $plan->position] = [$name, $tagline, $monthly, $yearly, $quota, $spaces, $transfers, $send, $beta, $highlighted, $i];
+            [$plan->apiPerHour, $plan->apiPerDay, $plan->apiPerMonth] = $rates;
             $this->plans->save($plan);
         }
     }

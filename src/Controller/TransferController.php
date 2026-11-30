@@ -93,7 +93,7 @@ final class TransferController extends AbstractController
                     throw new \InvalidArgumentException('This is your own mailbox.');
                 }
                 MailboxesController::tryConnection($imap, $limiter, $source, $password);
-                $continuous = $p->getBoolean('continuous') && $this->plans->continuousTransfers($owner);
+                $continuous = $p->getBoolean('continuous') && $this->transfers->canAdd($owner);
                 $months = $p->getInt('months');
                 $since = $months > 0 ? new \DateTimeImmutable('today -'.min($months, 240).' months') : null;
                 if (!$known) {
@@ -116,7 +116,7 @@ final class TransferController extends AbstractController
             }
         }
 
-        return $this->render('settings/transfer_form.html.twig', ['section' => 'transfer', 'account' => $source, 'known' => $known, 'error' => $error, 'note' => $note, 'continuous' => $this->plans->continuousTransfers($owner)], new Response(status: null === $error ? 200 : 422));
+        return $this->render('settings/transfer_form.html.twig', ['section' => 'transfer', 'account' => $source, 'known' => $known, 'error' => $error, 'note' => $note, 'continuous' => $this->transfers->canAdd($owner), 'allowed' => $this->plans->transfers($owner)], new Response(status: null === $error ? 200 : 422));
     }
 
     #[Route('/{id}/{do}', name: 'app_transfer_do', requirements: ['id' => '[0-9a-f]{24}', 'do' => 'pause|resume|stop|remove'], methods: ['POST'])]

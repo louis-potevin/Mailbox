@@ -1,0 +1,19 @@
+{% extends 'settings/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block title %}{{ 'Experimental'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head"><h1>{{ 'Experimental tools'|trans }}</h1><p class="page__intro">{{ 'Still being tried out: they may change or go away. Turn on what you like.'|trans }}</p></header>
+    {% if not included %}
+        <p class="notice">{{ ux_icon('lucide:flask-conical', {class: 'icon'}) }} <span>{{ 'Your plan does not include these tools.'|trans }} <a href="{{ path('app_settings_plan') }}">{{ 'See the plans'|trans }}</a></span></p>
+        <ul class="item-list">{% for f in features %}<li class="item"><div class="item__main"><strong>{{ f.label|trans }}</strong><span class="item__meta">{{ f.description|trans }}</span></div></li>{% endfor %}</ul>
+    {% elseif features is empty %}
+        <p class="notice"><span>{{ 'No experimental tool at the moment.'|trans }}</span></p>
+    {% else %}
+        <form class="form" method="post"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+            <section class="setting">{% for f in features %}{{ forms.toggle(f.value, f.label, on[f.value], f.description) }}{% endfor %}</section>
+            <div class="form__actions"><button class="button button--primary">{{ 'Save'|trans }}</button></div>
+        </form>
+    {% endif %}
+{% endblock %}

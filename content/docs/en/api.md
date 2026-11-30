@@ -58,11 +58,14 @@ To let other people use your program, do not ask for their tokens: use [OAuth](o
 
 ## Limits
 
-Each account has {minute} requests per minute and {day} per day, whatever the number of tokens, and 100 messages sent per hour. Every answer says where you are:
+Each account, whatever the number of tokens, has {minute} requests per minute and:
+
+{rates}
+Sending has its own limit. Every answer says where you are:
 
 ```http
-RateLimit-Policy: "minute";q={minute_raw};w=60,"day";q={day_raw};w=86400
-RateLimit: "minute";r=118;t=42,"day";r=19874;t=53012
+RateLimit-Policy: "minute";q={minute_raw};w=60,"hour";q=500;w=3600,"day";q=5000;w=86400,"month";q=50000;w=2592000
+RateLimit: "minute";r=118;t=42,"hour";r=498;t=3420,"day";r=4874;t=53012,"month";r=49120;t=1893400
 ```
 
 `r` is what remains and `t` the seconds before it starts again. Beyond the limit, the answer is `429` with `Retry-After`.

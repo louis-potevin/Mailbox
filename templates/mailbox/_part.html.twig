@@ -39,6 +39,11 @@
             {% if message.authentication == 'fail' %}
                 <p class="notice notice--danger">{{ ux_icon('lucide:shield-alert', {class: 'icon'}) }} <span>{{ 'This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.'|trans({address: sender ? sender.address : ''}) }}</span></p>
             {% endif %}
+            {% set misleading = message.html is not null and beta('links') ? misleading_links(message.html) : [] %}
+            {% if misleading is not empty %}
+                <div class="notice notice--warning">{{ ux_icon('lucide:unlink', {class: 'icon', 'aria-hidden': 'true'}) }}
+                    <div><p>{{ 'Some links of this message lead elsewhere than what they show:'|trans }}</p><ul>{% for l in misleading %}<li>{{ '“{shown}” opens {real}'|trans({shown: l.shown, real: l.real}) }}</li>{% endfor %}</ul></div></div>
+            {% endif %}
             {% if message.hasBlockedImages %}
                 <p class="notice">
                     {{ ux_icon('lucide:image-off', {class: 'icon', 'aria-hidden': 'true'}) }}

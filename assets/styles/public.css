@@ -177,8 +177,6 @@
 .help-search__list span { grid-column: 1 / -1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .help-search__list [aria-selected="true"] a, .help-search__list a:hover { background: var(--mb-selection); }
 .help-search__none { padding: 12px; color: var(--mb-text-muted); font-size: 14px; }
-.docs__menu { overflow: visible; max-height: none; }
-.docs__menu > ul, .docs__menu > p { position: relative; }
 .docs__around { display: flex; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--mb-border); }
 .docs__around a { display: grid; padding: 12px 16px; border: 1px solid var(--mb-border); border-radius: 6px; color: var(--mb-text); text-decoration: none; }
 .docs__around a[rel="next"] { margin-left: auto; text-align: right; }
@@ -186,3 +184,18 @@
 @media (max-width: 62rem) { .site__columns { grid-template-columns: repeat(2, 1fr); } .strip { grid-template-columns: repeat(2, 1fr); } .move { grid-template-columns: 1fr; gap: 32px; } }
 @media (max-width: 48rem) { .home-plans, .pricing-head, .compare, .move { padding-block: 56px !important; } }
 @media (max-width: 48rem) { .site__head { gap: 2px; padding-inline: 16px; } .site__nav { margin-left: 0; } .site__nav a:nth-child(3) { display: none; } .site__head .button { padding-inline: 10px; } }
+
+/* The menu, the page and its sections scroll apart. */
+@media (min-width: 48.01rem) {
+  .docs__menu { display: flex; flex-direction: column; height: calc(100vh - 57px); padding: 24px 0 0; overflow: visible; }
+  .docs__list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 32px; scrollbar-width: thin; }
+  .docs__menu > .help-search { margin: 0 0 16px; }
+  .docs__toc { height: calc(100vh - 57px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}
+.docs__toc a[aria-current] { color: var(--mb-accent); font-weight: 500; }
+
+.news-date { display: grid; gap: 6px; padding: 0 20px 16px; }
+.news__date { color: var(--mb-text-muted); }
+.news__note { padding: 20px 0; border-top: 1px solid var(--mb-border); }
+.news__note h2 { margin: 6px 0; padding: 0; border: 0; }
+.news__note p { margin: 0; }

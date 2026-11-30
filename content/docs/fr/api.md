@@ -58,11 +58,14 @@ Pour que d’autres personnes utilisent votre programme, ne demandez pas leurs j
 
 ## Limites
 
-Chaque compte dispose de {minute} requêtes par minute et {day} par jour, quel que soit le nombre de jetons, et de 100 envois par heure. Chaque réponse dit où vous en êtes :
+Chaque compte, quel que soit le nombre de jetons, a {minute} requêtes par minute et :
+
+{rates}
+Les envois ont leur propre limite. Chaque réponse dit où vous en êtes :
 
 ```http
-RateLimit-Policy: "minute";q={minute_raw};w=60,"day";q={day_raw};w=86400
-RateLimit: "minute";r=118;t=42,"day";r=19874;t=53012
+RateLimit-Policy: "minute";q={minute_raw};w=60,"hour";q=500;w=3600,"day";q=5000;w=86400,"month";q=50000;w=2592000
+RateLimit: "minute";r=118;t=42,"hour";r=498;t=3420,"day";r=4874;t=53012,"month";r=49120;t=1893400
 ```
 
 `r` est ce qui reste et `t` le nombre de secondes avant remise à zéro. Au-delà, la réponse est `429` avec `Retry-After`.

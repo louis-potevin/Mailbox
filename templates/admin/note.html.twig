@@ -1,0 +1,21 @@
+{% extends 'admin/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block admin %}
+    <a class="back-link" href="{{ path('app_admin_news') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ 'Release notes'|trans }}</a>
+    <header class="page__head"><h1>{{ (note.id ? 'Change the note' : 'New note')|trans }}</h1></header>
+    <form class="form" method="post"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+        <section class="setting">
+            <div class="field-grid">
+                <div class="field"><label for="date">{{ 'Date'|trans }}</label><input class="input" type="date" id="date" name="date" value="{{ note.date|date('Y-m-d') }}" required><p class="field__help">{{ 'A date to come: shown from that day.'|trans }}</p></div>
+                <div class="field"><label for="kind">{{ 'Kind'|trans }}</label><select class="input" id="kind" name="kind">{% for k, l in {new: 'New', improved: 'Improved', fixed: 'Fixed', important: 'Important'} %}<option value="{{ k }}" {{ note.kind == k ? 'selected' }}>{{ l|trans }}</option>{% endfor %}</select></div>
+                <div class="field"><label for="titleFr">{{ 'Title in French'|trans }}</label><input class="input" id="titleFr" name="titleFr" maxlength="120" value="{{ note.titleFr }}" required>{{ forms.error(errors, 'titleFr') }}</div>
+                <div class="field"><label for="titleEn">{{ 'Title in English'|trans }}</label><input class="input" id="titleEn" name="titleEn" maxlength="120" value="{{ note.titleEn }}">{{ forms.error(errors, 'titleEn') }}</div>
+                <div class="field"><label for="textFr">{{ 'Description in French'|trans }}</label><textarea class="input" id="textFr" name="textFr" rows="4" maxlength="500" required>{{ note.textFr }}</textarea>{{ forms.error(errors, 'textFr') }}</div>
+                <div class="field"><label for="textEn">{{ 'Description in English'|trans }}</label><textarea class="input" id="textEn" name="textEn" rows="4" maxlength="500">{{ note.textEn }}</textarea>{{ forms.error(errors, 'textEn') }}</div>
+            </div>
+            <p class="field__help">{{ 'Without English, the French text is shown to everyone.'|trans }}</p>
+        </section>
+        <div class="form__actions"><button class="button button--primary">{{ 'Save'|trans }}</button></div>
+    </form>
+{% endblock %}

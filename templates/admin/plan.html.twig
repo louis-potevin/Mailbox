@@ -16,9 +16,13 @@
                 <div class="field"><label for="quota_mb">{{ 'Storage (MB)'|trans }}</label><input class="input" type="number" id="quota_mb" name="quota_mb" min="0" value="{{ plan.quotaMb }}">{{ forms.error(errors, 'quotaMb') }}</div>
                 <div class="field"><label for="spaces">{{ 'Other mailboxes'|trans }}</label><input class="input" type="number" id="spaces" name="spaces" min="0" max="100" value="{{ plan.spaces }}">{{ forms.error(errors, 'spaces') }}</div>
                 <div class="field"><label for="send_per_hour">{{ 'Messages sent per hour'|trans }}</label><input class="input" type="number" id="send_per_hour" name="send_per_hour" min="1" value="{{ plan.sendPerHour }}"></div>
+                <div class="field"><label for="transfers">{{ 'Mailboxes received continuously'|trans }}</label><input class="input" type="number" id="transfers" name="transfers" min="0" value="{{ plan.transfers }}"></div>
+                <div class="field"><label for="api_per_hour">{{ 'API requests per hour'|trans }}</label><input class="input" type="number" id="api_per_hour" name="api_per_hour" min="0" value="{{ plan.apiPerHour }}"></div>
+                <div class="field"><label for="api_per_day">{{ 'API requests per day'|trans }}</label><input class="input" type="number" id="api_per_day" name="api_per_day" min="0" value="{{ plan.apiPerDay }}"></div>
+                <div class="field"><label for="api_per_month">{{ 'API requests per month'|trans }}</label><input class="input" type="number" id="api_per_month" name="api_per_month" min="0" value="{{ plan.apiPerMonth }}"></div>
                 <div class="field"><label for="position">{{ 'Order'|trans }}</label><input class="input" type="number" id="position" name="position" value="{{ plan.position }}"></div>
             </div>
-            {{ forms.toggle('continuous', 'Continuous transfers', plan.continuousTransfers) }}
+            {{ forms.toggle('beta', 'Experimental tools', plan.beta) }}
             {{ forms.toggle('api', 'API and AI assistants', plan.api) }}
             {{ forms.toggle('highlighted', 'Highlighted', plan.highlighted) }}
             {{ forms.toggle('active', 'Offered', plan.active) }}

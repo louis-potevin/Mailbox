@@ -1,0 +1,29 @@
+{% extends 'layout/app.html.twig' %}
+
+{% block title %}{{ 'Scheduled'|trans }} · {{ instance().name }}{% endblock %}
+{% block sidebar %}{{ include('mailbox/_sidebar.html.twig') }}{% endblock %}
+{% block main_class %}main--page{% endblock %}
+
+{% block content %}
+<div class="page">
+    <header class="page__head">
+        <h1>{{ 'Scheduled'|trans }} <span class="tag">{{ 'Beta'|trans }}</span></h1>
+        <p class="page__intro">{{ 'They leave by themselves, even when you are not here. Until then they are kept sealed on the server, which has to be able to send them.'|trans }}</p>
+    </header>
+    <ul class="item-list">
+        {% for m in messages %}
+            <li class="item">
+                {{ ux_icon('lucide:calendar-clock', {class: 'icon item__icon'}) }}
+                <div class="item__main"><strong>{{ m.subject ?: '(no subject)'|trans }}</strong><span class="item__meta">{{ m.to }} · {{ m.at|format_datetime('medium', 'short') }}{% if m.error %} · <span class="field__error">{{ m.error|trans }}</span>{% endif %}</span></div>
+                <form class="inline-form" method="post" action="{{ path('app_scheduled_change', {id: m.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+                    <label class="visually-hidden" for="at-{{ m.id }}">{{ 'Another moment'|trans }}</label>
+                    <input class="input" type="datetime-local" id="at-{{ m.id }}" name="at" value="{{ m.at|date('Y-m-d\\TH:i') }}">
+                    <button class="button button--small" name="do" value="move">{{ 'Change'|trans }}</button>
+                    <button class="button button--small button--ghost" name="do" value="cancel">{{ 'Cancel sending'|trans }}</button>
+                </form>
+            </li>
+        {% else %}<li class="item"><div class="item__main"><span class="item__meta">{{ 'Nothing is waiting. Choose “Send later” when you write a message.'|trans }}</span></div></li>{% endfor %}
+    </ul>
+</div>
+{% endblock %}

@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Documentation;
 
 use App\Api\PublicUrl;
+use App\Entity\Plan;
 use App\Repository\InstanceSettingsRepository;
+use App\Repository\PlanRepository;
 use League\CommonMark\Environment\Environment;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
 use League\CommonMark\Extension\FrontMatter\FrontMatterExtension;
@@ -23,6 +25,7 @@ final readonly class MarkdownPages
         private PublicUrl $url,
         private InstanceSettingsRepository $instance,
         private CacheInterface $cache,
+        private PlanRepository $plans,
         #[Autowire('%kernel.project_dir%/content')] private string $root,
         #[Autowire(param: 'mailbox.domain')] private string $domain,
         #[Autowire(param: 'mailbox.hostname')] private string $hostname,
@@ -100,9 +103,24 @@ final readonly class MarkdownPages
 
         return strtr($source, [
             '{base}' => $this->url->base(), '{api}' => $this->url->api(), '{mcp}' => $this->url->mcp(), '{domain}' => $this->domain, '{host}' => 'legal' === $kind ? $text($s->hostingProvider) : $this->hostname, '{days}' => (string) $this->days,
-            '{minute}' => $number($s->apiPerMinute), '{day}' => $number($s->apiPerDay), '{minute_raw}' => (string) $s->apiPerMinute, '{day_raw}' => (string) $s->apiPerDay,
+            '{minute}' => $number($s->apiPerMinute), '{minute_raw}' => (string) $s->apiPerMinute, '{rates}' => $this->rates($locale),
             '{operator}' => $text($s->operatorName), '{status}' => $text($s->operatorStatus), '{address}' => $text($s->operatorAddress), '{phone}' => $text($s->operatorPhone), '{director}' => $text($s->publicationDirector),
             '{mediator}' => $text($s->mediator), '{law}' => $text($s->governingLaw), '{support}' => $text($s->supportAddress), '{name}' => $text($s->name),
         ]);
+    }
+
+    /** The limits of the API, plan by plan, as a table. */
+    private function rates(string $locale): string
+    {
+        $s = $this->instance->current();
+        $fr = 'fr' === $locale;
+        $number = static fn (int $n): string => number_format($n, 0, '', $fr ? "\u{202f}" : ',');
+        $rows = $s->plansEnabled ? array_map(static fn (Plan $p): array => [$p->name, $p->apiPerHour, $p->apiPerDay, $p->apiPerMonth], array_filter($this->plans->offered(), static fn (Plan $p): bool => $p->api)) : [[$fr ? 'Chaque compte' : 'Each account', $s->apiPerHour, $s->apiPerDay, $s->apiPerMonth]];
+        $text = $fr ? "| Offre | Par heure | Par jour | Par mois |\n| --- | --- | --- | --- |\n" : "| Plan | Per hour | Per day | Per month |\n| --- | --- | --- | --- |\n";
+        foreach ($rows as [$name, $hour, $day, $month]) {
+            $text .= '| '.preg_replace('/[|\\\\`*_\[\]<>\n]/', '', $name).' | '.$number($hour).' | '.$number($day).' | '.$number($month)." |\n";
+        }
+
+        return $text;
     }
 }

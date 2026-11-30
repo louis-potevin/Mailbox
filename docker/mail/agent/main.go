@@ -91,6 +91,7 @@ func routes() http.Handler {
 	mux.Handle("POST /keys/restart", handle(restartKeys))
 	mux.Handle("POST /keys/recovery", handle(setRecovery))
 	mux.Handle("POST /notices", handle(sendNotice))
+	mux.Handle("POST /messages", handleUpTo(24<<20, sendScheduled))
 	mux.Handle("PUT /sieve", handle(putSieve))
 	mux.Handle("PUT /blocklist", handle(putBlocklist))
 	mux.Handle("PUT /settings", handle(putSettings))
@@ -119,10 +120,15 @@ func (e userError) Error() string { return string(e) }
 type empty struct{}
 
 func handle[In, Out any](f func(context.Context, In) (Out, error)) http.Handler {
+	return handleUpTo(256<<10, f)
+}
+
+// handleUpTo takes requests of at most this many bytes.
+func handleUpTo[In, Out any](limit int64, f func(context.Context, In) (Out, error)) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var in In
 		if r.Method != http.MethodGet {
-			d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 256<<10))
+			d := json.NewDecoder(http.MaxBytesReader(w, r.Body, limit))
 			d.DisallowUnknownFields()
 			if err := d.Decode(&in); err != nil {
 				reply(w, http.StatusBadRequest, map[string]string{"error": "Malformed request."})

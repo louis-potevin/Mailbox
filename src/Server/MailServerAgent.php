@@ -186,6 +186,17 @@ final readonly class MailServerAgent
     }
 
     /**
+     * A message its author scheduled; a copy goes to Sent.
+     *
+     * @param list<string> $recipients
+     * @param string       $raw        in base 64
+     */
+    public function sendScheduled(string $from, array $recipients, string $raw): void
+    {
+        $this->call('POST', '/messages', ['from' => $from, 'recipients' => $recipients, 'raw' => $raw]);
+    }
+
+    /**
      * Instance-wide block list, enforced by Postfix during the SMTP dialogue.
      *
      * @param list<array{pattern: string, action: string}> $entries

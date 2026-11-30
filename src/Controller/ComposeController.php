@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Beta\Feature;
+use App\Beta\Features;
 use App\Billing\SendLimit;
 use App\Compose\BodySanitizer;
 use App\Compose\ComposeException;
@@ -11,6 +13,7 @@ use App\Compose\Composer;
 use App\Compose\Draft;
 use App\Mail\MailboxReader;
 use App\Repository\UserSettingsRepository;
+use App\Schedule\Scheduler;
 use App\Security\MailUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -32,6 +35,8 @@ final class ComposeController extends AbstractController
         private readonly UserSettingsRepository $settings,
         private readonly BodySanitizer $sanitizer,
         private readonly TranslatorInterface $translator,
+        private readonly Scheduler $scheduler,
+        private readonly Features $features,
     ) {
     }
 
@@ -70,6 +75,10 @@ final class ComposeController extends AbstractController
         $draft = Draft::fromRequest($request);
         $settings = $this->settings->forAddress($this->owner());
         $action = $request->getPayload()->getString('action');
+        $later = $request->getPayload()->getString('schedule');
+        if ('' !== $later) {
+            $action = 'schedule';
+        }
         $variant = self::variant($request->getPayload()->getString('variant'));
         $sent = false;
 
@@ -82,6 +91,17 @@ final class ComposeController extends AbstractController
                     $this->composer->send($draft, $settings);
                     $sent = true;
                     $done = 'Message sent';
+                    break;
+                case 'schedule':
+                    if (!$this->canSchedule()) {
+                        throw new ComposeException('Sending later is not available.');
+                    }
+                    $at = $this->scheduler->at('' !== $later ? $later : $request->getPayload()->getString('schedule_at'));
+                    if (!$sendLimit->allows($this->owner())) {
+                        throw new ComposeException('You have sent many messages in the last hour. Wait a little before sending more.');
+                    }
+                    $this->scheduler->schedule($draft, $settings, $this->owner(), $at);
+                    $done = 'Message scheduled';
                     break;
                 case 'save':
                     if ($draft->isEmpty() && null === $draft->draftUid) {
@@ -143,6 +163,14 @@ final class ComposeController extends AbstractController
         return new JsonResponse(['draftUid' => $uid, 'savedAt' => new \DateTimeImmutable()->format(\DATE_ATOM)]);
     }
 
+    /** Not for mailboxes held elsewhere: their server would have to do it. */
+    private function canSchedule(): bool
+    {
+        $user = $this->getUser();
+
+        return $user instanceof MailUser && null === $user->space() && $this->scheduler->isAvailable() && $this->features->isOn(Feature::Schedule, $user->getAddress());
+    }
+
     private function canReply(string $path): bool
     {
         return $this->reader->folder($path)?->allowsReply()
@@ -161,6 +189,7 @@ final class ComposeController extends AbstractController
             'folders' => $this->reader->folders(),
             'current' => null,
             'view' => 'compose',
+            'moments' => $this->canSchedule() ? $this->scheduler->suggestions() : [],
             'max_mb' => Composer::MAX_ATTACHMENTS_BYTES / 1024 / 1024,
         ];
         if (null !== $request && 'page' !== $variant && TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {

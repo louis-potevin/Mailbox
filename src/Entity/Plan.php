@@ -42,9 +42,27 @@ class Plan
     #[Assert\Range(min: 0, max: 100)]
     public int $spaces = 0;
 
-    /** Transfers that keep bringing new messages. */
-    #[ORM\Column]
-    public bool $continuousTransfers = false;
+    /** Other mailboxes whose messages keep arriving here. */
+    #[ORM\Column(options: ['default' => 1])]
+    #[Assert\Range(min: 0, max: 100)]
+    public int $transfers = 1;
+
+    /** Requests of programs. */
+    #[ORM\Column(options: ['default' => 500])]
+    #[Assert\Range(min: 0, max: 10000000)]
+    public int $apiPerHour = 500;
+
+    #[ORM\Column(options: ['default' => 5000])]
+    #[Assert\Range(min: 0, max: 100000000)]
+    public int $apiPerDay = 5000;
+
+    #[ORM\Column(options: ['default' => 50000])]
+    #[Assert\Range(min: 0, max: 1000000000)]
+    public int $apiPerMonth = 50000;
+
+    /** Experimental tools. */
+    #[ORM\Column(options: ['default' => false])]
+    public bool $beta = false;
 
     /** Messages sent per hour. */
     #[ORM\Column(options: ['default' => 100])]

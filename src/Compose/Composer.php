@@ -174,6 +174,37 @@ final readonly class Composer
             $client->append($this->specialPath('\\Sent', 'Sent'), $raw, ['\\Seen']);
         }
 
+        $this->finish($draft);
+    }
+
+    /**
+     * Ready to be sent without its author.
+     *
+     * @return array{subject: string, recipients: list<string>, raw: string, draft: string}
+     */
+    public function prepare(Draft $draft, UserSettings $settings, \DateTimeImmutable $at): array
+    {
+        if ([] !== $draft->rejected) {
+            throw new ComposeException('These files could not be attached: {list}', ['list' => implode(', ', $draft->rejected)]);
+        }
+        $email = $this->build($draft, $settings, forSending: true)->date($at->setTimezone(new \DateTimeZone($this->timezone)));
+        $recipients = array_values(array_unique(array_map(static fn (MimeAddress $a): string => $a->getAddress(), [...$email->getTo(), ...$email->getCc(), ...$email->getBcc()])));
+        if ([] === $recipients) {
+            throw new ComposeException('Add at least one recipient.');
+        }
+
+        return ['subject' => $draft->subject, 'recipients' => $recipients, 'raw' => base64_encode($email->toString()), 'draft' => base64_encode($this->build($draft, $settings, forSending: false)->toString())];
+    }
+
+    public function restoreDraft(string $raw): void
+    {
+        $this->mailbox->client()->append($this->draftsPath(), $raw, ['\\Seen', '\\Draft']);
+    }
+
+    /** Once it left: the original is marked, the draft is gone. */
+    public function finish(Draft $draft): void
+    {
+        $client = $this->mailbox->client();
         if (null !== $draft->replyPath && null !== $draft->replyUid) {
             try {
                 $client->select($draft->replyPath);

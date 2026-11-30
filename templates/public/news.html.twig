@@ -1,0 +1,34 @@
+{% extends 'public/_layout.html.twig' %}
+{% set here = '/news' %}
+{% set locale = app.request.locale %}
+{% set kinds = {new: 'New', improved: 'Improved', fixed: 'Fixed', important: 'Important'} %}
+
+{% block title %}{{ 'What is new'|trans }} · {{ instance().name }}{% endblock %}
+{% block description %}{{ 'The changes that matter, day by day.'|trans }}{% endblock %}
+
+{% block main %}
+<div class="docs">
+    <nav class="docs__menu" aria-label="{{ 'Dates'|trans }}">
+        <form class="news-date" method="get" action="{{ path('app_news_locale', {_locale: locale}) }}">
+            <label for="news-date">{{ 'Go to a date'|trans }}</label>
+            <input class="input" type="date" id="news-date" name="date" value="{{ asked ?: date }}" {% if days is not empty %}min="{{ days|last }}" max="{{ days|first }}"{% endif %} data-controller="autosubmit" data-action="change->autosubmit#submit">
+            <noscript><button class="button button--small">{{ 'Go'|trans }}</button></noscript>
+        </form>
+        <div class="docs__list">
+            <p>{{ 'Dates'|trans }}</p>
+            <ul>{% for d in days %}<li><a href="{{ path('app_news_locale', {_locale: locale, date: d}) }}" {% if d == date %}aria-current="page"{% endif %}>{{ d|format_date('long') }}</a></li>{% endfor %}</ul>
+        </div>
+    </nav>
+    <main class="docs__page">
+        <article class="prose news">
+            <h1>{{ 'What is new'|trans }}</h1>
+            {% if date %}
+                <p class="news__date"><time datetime="{{ date }}">{{ date|format_date('full') }}</time>{% if asked and asked != date %} · {{ 'Nothing on the day you chose: these are the closest notes.'|trans }}{% endif %}</p>
+                {% for n in notes %}
+                    <section class="news__note"><p><span class="tag{{ n.kind == 'important' ? ' tag--warning' : (n.kind == 'new' ? ' tag--success') }}">{{ (kinds[n.kind] ?? 'New')|trans }}</span></p><h2>{{ n.title }}</h2><p>{{ n.text }}</p></section>
+                {% endfor %}
+            {% else %}<p>{{ 'Nothing yet.'|trans }}</p>{% endif %}
+        </article>
+    </main>
+</div>
+{% endblock %}

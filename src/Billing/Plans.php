@@ -48,9 +48,33 @@ final class Plans
         return $this->enabled() ? $this->of($owner)->spaces ?? 0 : self::SPACES_WITHOUT_PLANS;
     }
 
-    public function continuousTransfers(string $owner): bool
+    /** How many other mailboxes may keep sending their messages here. */
+    public function transfers(string $owner): int
     {
-        return !$this->enabled() || true === $this->of($owner)?->continuousTransfers;
+        return $this->enabled() ? $this->of($owner)->transfers ?? 0 : self::SPACES_WITHOUT_PLANS;
+    }
+
+    public function beta(string $owner): bool
+    {
+        return !$this->enabled() || true === $this->of($owner)?->beta;
+    }
+
+    /**
+     * Requests of programs, in each window.
+     *
+     * @return array{minute: int, hour: int, day: int, month: int}
+     */
+    public function apiRates(string $owner): array
+    {
+        $settings = $this->instance->current();
+        $plan = $this->of($owner);
+
+        return [
+            'minute' => $settings->apiPerMinute,
+            'hour' => $plan->apiPerHour ?? $settings->apiPerHour,
+            'day' => $plan->apiPerDay ?? $settings->apiPerDay,
+            'month' => $plan->apiPerMonth ?? $settings->apiPerMonth,
+        ];
     }
 
     public function api(string $owner): bool

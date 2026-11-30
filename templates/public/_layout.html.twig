@@ -30,8 +30,9 @@
             {% if instance().apiEnabled %}<a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'api'}) }}">{{ 'Developers'|trans }}</a>{% endif %}
         </nav>
         <span class="spacer"></span>
+        {% if app.user %}{{ include('layout/_quick.html.twig') }}{% else %}{{ include('public/_choices.html.twig') }}{% endif %}
         {% if is_granted('ROLE_USER') %}
-            <a class="button button--primary" href="{{ path('app_mailbox') }}">{{ 'Open my mailbox'|trans }}</a>
+            {% set way = back() %}<a class="button{{ came_from_elsewhere() ? '' : ' button--primary' }}" href="{{ way.url ?? path('app_mailbox') }}">{{ came_from_elsewhere() ? ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ came_from_elsewhere() ? way.label|trans : 'Open my mailbox'|trans }}</a>
         {% else %}
             <a class="button button--ghost" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>
             {% if instance().registration == 'open' %}<a class="button button--primary" href="{{ path('app_register') }}">{{ 'Create an account'|trans }}</a>{% endif %}
@@ -48,7 +49,7 @@
             <nav aria-labelledby="foot-product"><p id="foot-product">{{ 'Product'|trans }}</p><ul>
                 <li><a href="{{ path('app_home', {_locale: app.request.locale}) }}">{{ 'Presentation'|trans }}</a></li>
                 {% if plans_enabled() %}<li><a href="{{ path('app_pricing_locale', {_locale: app.request.locale}) }}">{{ 'Plans'|trans }}</a></li>{% endif %}
-                <li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'transfer'}) }}">{{ 'Move here'|trans }}</a></li><li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'security'}) }}">{{ 'Security'|trans }}</a></li><li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'changelog'}) }}">{{ 'What is new'|trans }}</a></li>
+                <li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'transfer'}) }}">{{ 'Move here'|trans }}</a></li><li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'security'}) }}">{{ 'Security'|trans }}</a></li><li><a href="{{ path('app_news_locale', {_locale: app.request.locale}) }}">{{ 'What is new'|trans }}</a></li>
             </ul></nav>
             <nav aria-labelledby="foot-help"><p id="foot-help">{{ 'Help'|trans }}</p><ul>
                 <li><a href="{{ path('app_help_locale', {_locale: app.request.locale}) }}">{{ 'Help centre'|trans }}</a></li>

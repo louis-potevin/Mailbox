@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Beta\Feature;
 use App\Entity\BlockedSender;
 use App\Entity\InstanceSettings;
 use App\Entity\Invitation;
@@ -212,7 +213,14 @@ final class AdminController extends AbstractController
             $settings->indexable = $p->getBoolean('indexable');
             $settings->apiEnabled = $p->getBoolean('api_enabled');
             $settings->apiPerMinute = $p->getInt('api_per_minute');
+            $settings->apiPerHour = $p->getInt('api_per_hour');
             $settings->apiPerDay = $p->getInt('api_per_day');
+            $settings->apiPerMonth = $p->getInt('api_per_month');
+            $beta = $p->all('beta');
+            foreach (Feature::cases() as $feature) {
+                $state = $beta[$feature->value] ?? 'opt-in';
+                $settings->beta[$feature->value] = \in_array($state, ['off', 'opt-in', 'on'], true) ? $state : 'opt-in';
+            }
 
             $errors = [];
             foreach ($this->validator->validate($settings) as $violation) {
@@ -223,7 +231,7 @@ final class AdminController extends AbstractController
                 $errors['twoFactorPolicy'] = 'Set up two-step verification for your own account first.';
             }
             if ([] !== $errors) {
-                return $this->section('access', ['settings' => $settings, 'errors' => $errors, 'invitations' => $this->invitations->pending(), 'shown' => null], 422);
+                return $this->section('access', ['features' => Feature::cases(), 'settings' => $settings, 'errors' => $errors, 'invitations' => $this->invitations->pending(), 'shown' => null], 422);
             }
             $this->instance->save($settings);
             $this->audit->record('access.update', 'instance', ['two_factor' => $settings->twoFactorPolicy, 'registration' => $settings->registration, 'api' => $settings->apiEnabled, 'api_per_minute' => $settings->apiPerMinute]);
@@ -232,7 +240,7 @@ final class AdminController extends AbstractController
             return $this->redirectToRoute('app_admin_access', status: Response::HTTP_SEE_OTHER);
         }
 
-        return $this->section('access', ['settings' => $settings, 'errors' => [], 'invitations' => $this->invitations->pending(), 'shown' => $request->getSession()->remove('admin.invitation')]);
+        return $this->section('access', ['features' => Feature::cases(), 'settings' => $settings, 'errors' => [], 'invitations' => $this->invitations->pending(), 'shown' => $request->getSession()->remove('admin.invitation')]);
     }
 
     #[Route('/invitations', name: 'app_admin_invitations', methods: ['POST'])]

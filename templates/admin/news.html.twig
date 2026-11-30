@@ -1,0 +1,19 @@
+{% extends 'admin/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block admin %}
+    <header class="page__head"><h1>{{ 'Release notes'|trans }}</h1><p class="page__intro">{{ 'Short notes that every user can read, day by day.'|trans }} <a href="{{ path('app_news') }}">{{ 'See them'|trans }}</a></p></header>
+    <form class="form" method="post" action="{{ path('app_admin_news') }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+        <section class="setting">{{ forms.toggle('product_news', 'Show the notes of the software', settings.productNews, 'Those that come with each version, besides yours.') }}<button class="button button--primary">{{ 'Save'|trans }}</button></section>
+    </form>
+    <section class="setting">
+        <h2>{{ 'Your notes'|trans }}</h2>
+        <ul class="item-list">
+            {% for n in notes %}<li class="item"><div class="item__main"><strong>{{ n.titleFr }}</strong><span class="item__meta">{{ n.date|format_date('long') }}{% if n.date|date('Y-m-d') > 'now'|date('Y-m-d') %} · {{ 'not shown yet'|trans }}{% endif %}</span></div>
+                <a class="button button--small button--ghost" href="{{ path('app_admin_note', {id: n.id}) }}">{{ 'Change'|trans }}</a>
+                <form method="post" action="{{ path('app_admin_note_delete', {id: n.id}) }}" data-turbo-confirm="{{ 'Delete this note?'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><button class="button button--small button--ghost">{{ 'Delete'|trans }}</button></form></li>
+            {% else %}<li class="item"><div class="item__main"><span class="item__meta">{{ 'No note yet.'|trans }}</span></div></li>{% endfor %}
+        </ul>
+        <a class="button" href="{{ path('app_admin_note_new') }}">{{ 'New note'|trans }}</a>
+    </section>
+{% endblock %}

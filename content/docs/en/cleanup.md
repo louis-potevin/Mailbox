@@ -16,7 +16,7 @@ It also offers newsletters, newsletters you never opened, old read messages and 
 
 ## Trash
 
-Deleting moves to Trash. Only Trash and Junk delete for good, message by message or with **Empty**.
+Deleting moves to Trash. Only Trash deletes for good, message by message or with **Delete all**. From Junk, messages go to Trash first.
 
 ## Going far back
 

@@ -12,6 +12,7 @@ Seulement des cookies nécessaires au service : la loi n’impose donc pas de ba
 | `mailbox_key` | Clé de déchiffrement de votre session | Session |
 | `mailbox_trusted` | Navigateur de confiance, si vous le demandez | 30 jours |
 | `mailbox_locale` | Langue choisie avant connexion | 1 an |
+| `mailbox_mode` | Clair ou sombre, avant connexion | 1 an |
 | `csrf-token` | Protection des formulaires | Session |
 
 Le navigateur garde aussi la largeur de la liste et le dernier message vu, sans les envoyer.

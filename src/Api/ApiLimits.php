@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Api;
 
-use App\Repository\InstanceSettingsRepository;
+use App\Billing\Plans;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Lock\LockFactory;
@@ -12,37 +12,45 @@ use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\CacheStorage;
 
 /**
- * Requests per minute and per day, for an account as a whole: creating more
- * tokens gives nothing. The limits are set in the administration.
+ * Requests per minute, hour, day and month, for an account as a whole:
+ * creating more tokens gives nothing. Set by plan, in the administration.
  */
 final readonly class ApiLimits
 {
     public function __construct(
-        private InstanceSettingsRepository $instance,
+        private Plans $plans,
         #[Autowire(service: 'cache.rate_limiter')] private CacheItemPoolInterface $cache,
         private LockFactory $locks,
     ) {
     }
 
     /**
-     * @return array{retry: int|null, headers: array{int, int, int, int}} seconds to wait if refused; left and reset of each window
+     * @return array{retry: int|null, policy: string, left: string} seconds to wait if refused; headers
      */
     public function consume(string $owner): array
     {
-        $settings = $this->instance->current();
         $retry = null;
-        $headers = [];
-        foreach (['minute' => [$settings->apiPerMinute, '1 minute'], 'day' => [$settings->apiPerDay, '1 day']] as $name => [$limit, $interval]) {
-            $factory = new RateLimiterFactory(['id' => 'api_'.$name.'_'.$limit, 'policy' => 'fixed_window', 'limit' => $limit, 'interval' => $interval], new CacheStorage($this->cache), $this->locks);
-            // Refused by the minute, a request does not count for the day.
+        $policy = $left = [];
+        $windows = ['minute' => 60, 'hour' => 3600, 'day' => 86400, 'month' => 2592000];
+        foreach ($this->plans->apiRates($owner) as $name => $limit) {
+            $seconds = $windows[$name];
+            if (0 === $limit) {
+                $retry = $seconds;
+                $policy[] = \sprintf('"%s";q=0;w=%d', $name, $seconds);
+                $left[] = \sprintf('"%s";r=0;t=%d', $name, $seconds);
+                continue;
+            }
+            $factory = new RateLimiterFactory(['id' => 'api_'.$name.'_'.$limit, 'policy' => 'fixed_window', 'limit' => $limit, 'interval' => $seconds.' seconds'], new CacheStorage($this->cache), $this->locks);
+            // Refused by one window, a request does not count for the longer ones.
             $result = $factory->create($owner)->consume(null === $retry ? 1 : 0);
             $wait = max(0, $result->getRetryAfter()->getTimestamp() - time());
             if (!$result->isAccepted()) {
-                $retry = max(1, $wait);
+                $retry = max($retry ?? 1, $wait);
             }
-            array_push($headers, $result->getRemainingTokens(), $result->isAccepted() && 0 === $wait ? ('minute' === $name ? 60 : 86400) : max(1, $wait));
+            $policy[] = \sprintf('"%s";q=%d;w=%d', $name, $limit, $seconds);
+            $left[] = \sprintf('"%s";r=%d;t=%d', $name, $result->getRemainingTokens(), $result->isAccepted() && 0 === $wait ? $seconds : max(1, $wait));
         }
 
-        return ['retry' => $retry, 'headers' => [$headers[0], $headers[1], $headers[2], $headers[3]]];
+        return ['retry' => $retry, 'policy' => implode(',', $policy), 'left' => implode(',', $left)];
     }
 }

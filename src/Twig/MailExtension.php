@@ -205,6 +205,7 @@ final class MailExtension extends AbstractExtension
         return match (true) {
             $folder->isInbox() => $this->translator->trans('folder.Inbox'),
             null !== $folder->specialUse => $this->translator->trans('folder.'.ltrim($folder->specialUse, '\\')),
+            'Snoozed' === $folder->path => $this->translator->trans('folder.Snoozed'),
             default => $full ? $folder->fullName() : $folder->name,
         };
     }

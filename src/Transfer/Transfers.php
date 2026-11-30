@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Transfer;
 
+use App\Billing\Plans;
 use App\Entity\ConnectedAccount;
 use App\Entity\Label;
 use App\Entity\TransferJob;
@@ -18,7 +19,7 @@ use App\Server\MailServerAgent;
 /** Creates and ends transfers, with the passwords they need. */
 final readonly class Transfers
 {
-    public const int INTERVAL_MINUTES = 5;
+    public const int INTERVAL_MINUTES = 2;
 
     public function __construct(
         private TransferJobRepository $jobs,
@@ -27,6 +28,7 @@ final readonly class Transfers
         private MailServerAgent $agent,
         private SecretBox $box,
         private MailKey $mailKey,
+        private Plans $plans,
     ) {
     }
 
@@ -63,6 +65,20 @@ final readonly class Transfers
         $this->jobs->save($job);
 
         return $job;
+    }
+
+    /** The oldest go on when a plan allows fewer. */
+    public function isAllowed(TransferJob $job): bool
+    {
+        $running = array_reverse(array_values(array_filter($this->jobs->forOwner($job->owner), static fn (TransferJob $j): bool => $j->continuous && TransferJob::DONE !== $j->status)));
+
+        return array_any(\array_slice($running, 0, $this->plans->transfers($job->owner)), static fn (TransferJob $j): bool => $j->id === $job->id);
+    }
+
+    /** Whether one more mailbox can be received continuously. */
+    public function canAdd(string $owner): bool
+    {
+        return \count(array_filter($this->jobs->forOwner($owner), static fn (TransferJob $j): bool => $j->continuous && TransferJob::DONE !== $j->status)) < $this->plans->transfers($owner);
     }
 
     /**

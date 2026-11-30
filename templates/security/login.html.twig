@@ -4,6 +4,7 @@
 
 {% block body %}
     {% set inst = instance() %}
+    <div class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</div>
     <main class="auth">
         <div class="auth__card">
             <div class="auth__brand">
@@ -49,9 +50,6 @@
         <nav class="auth__languages" aria-label="{{ 'Site'|trans }}">
             {% if inst.registration == 'open' %}<a href="{{ path('app_register') }}">{{ 'Create an account'|trans }}</a>{% endif %}
             <a href="{{ path('app_help') }}">{{ 'Documentation'|trans }}</a>
-        </nav>
-        <nav class="auth__languages" aria-label="{{ 'Language'|trans }}">
-            {% for code, name in {en: 'English', fr: 'Français'} %}<a href="{{ path('app_locale', {locale: code}) }}" lang="{{ code }}" {% if app.request.locale == code %}aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}
         </nav>
     </main>
 {% endblock %}

@@ -1,0 +1,28 @@
+# Release notes of the software. Short: a title, a sentence or two.
+# kind: new, improved, fixed, important
+'2026-11-30':
+    - kind: important
+      fr: ['Vos messages sont chiffrés', 'Chaque message est chiffré pour vous à son arrivée : les administrateurs ne peuvent pas le lire. Créez votre clé de récupération dans Réglages › Sécurité.']
+      en: ['Your messages are encrypted', 'Each message is encrypted for you when it arrives: administrators cannot read it. Create your recovery key in Settings › Security.']
+    - kind: new
+      fr: ['Recevoir une autre boîte en continu', 'Connectez une adresse Gmail, Yahoo, Orange… : ses anciens messages sont copiés et les nouveaux continuent d’arriver ici.']
+      en: ['Receive another mailbox continuously', 'Connect a Gmail, Yahoo or other address: its messages are copied and the new ones keep arriving here.']
+    - kind: new
+      fr: ['Outils expérimentaux', 'Envoi programmé, mise en attente et alerte sur les liens trompeurs, à activer dans Réglages › Expérimental.']
+      en: ['Experimental tools', 'Send later, snooze and a warning on misleading links, to turn on in Settings › Experimental.']
+    - kind: improved
+      fr: ['Retour au bon endroit', 'Le bouton de retour ramène à la page d’où vous venez : réglages, administration ou messages.']
+      en: ['Back to the right place', 'The back button returns to the page you came from: settings, administration or mail.']
+    - kind: fixed
+      fr: ['Messages non lus', 'Un message marqué comme non lu le reste. Le survol d’un message ne l’ouvre plus.']
+      en: ['Unread messages', 'A message marked as unread stays unread. Pointing at a message no longer opens it.']
+'2026-11-29':
+    - kind: new
+      fr: ['Plusieurs boîtes, chacune à part', 'Ajoutez vos autres adresses : chacune a son espace, ses contacts et ses réglages.']
+      en: ['Several mailboxes, kept apart', 'Add your other addresses: each has its own space, contacts and settings.']
+    - kind: new
+      fr: ['Double authentification', 'Par application, e-mail ou SMS, avec des codes de secours et des mots de passe d’application.']
+      en: ['Two-step verification', 'By app, e-mail or SMS, with recovery codes and application passwords.']
+    - kind: improved
+      fr: ['Moins de place occupée', 'Les messages sont compressés sans perte : jusqu’à 79 % de moins pour une lettre d’information.']
+      en: ['Less space used', 'Messages are compressed without loss: up to 79% less for a newsletter.']

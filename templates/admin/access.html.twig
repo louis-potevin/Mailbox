@@ -45,8 +45,18 @@
             {{ forms.toggle('api_enabled', 'Let users connect programs', settings.apiEnabled, 'With tokens they create and can revoke, limited to what they allow.') }}
             <div class="field-grid">
                 <div class="field"><label for="api_per_minute">{{ 'Requests per minute and account'|trans }}</label><input class="input" type="number" id="api_per_minute" name="api_per_minute" min="10" max="10000" value="{{ settings.apiPerMinute }}">{{ forms.error(errors, 'apiPerMinute') }}</div>
-                <div class="field"><label for="api_per_day">{{ 'Requests per day and account'|trans }}</label><input class="input" type="number" id="api_per_day" name="api_per_day" min="100" max="10000000" value="{{ settings.apiPerDay }}">{{ forms.error(errors, 'apiPerDay') }}</div>
+                <div class="field"><label for="api_per_hour">{{ 'Requests per hour'|trans }}</label><input class="input" type="number" id="api_per_hour" name="api_per_hour" min="10" value="{{ settings.apiPerHour }}">{{ forms.error(errors, 'apiPerHour') }}</div>
+                <div class="field"><label for="api_per_day">{{ 'Requests per day'|trans }}</label><input class="input" type="number" id="api_per_day" name="api_per_day" min="10" value="{{ settings.apiPerDay }}">{{ forms.error(errors, 'apiPerDay') }}</div>
+                <div class="field"><label for="api_per_month">{{ 'Requests per month'|trans }}</label><input class="input" type="number" id="api_per_month" name="api_per_month" min="10" value="{{ settings.apiPerMonth }}">{{ forms.error(errors, 'apiPerMonth') }}</div>
             </div>
+            {% if plans_enabled() %}<p class="field__help">{{ 'With plans, hours, days and months are set in each plan; the limit per minute applies to all.'|trans }} <a href="{{ path('app_admin_plans') }}">{{ 'Plans'|trans }}</a></p>{% endif %}
+        </section>
+        <section class="setting">
+            <h2>{{ 'Experimental tools'|trans }}</h2>
+            <p class="setting__help">{{ 'Offered to the plans that include them. Each user can turn them on or off.'|trans }}</p>
+            {% for f in features %}
+                <div class="field"><label for="beta-{{ f.value }}">{{ f.label|trans }}</label><select class="input" id="beta-{{ f.value }}" name="beta[{{ f.value }}]">{% for value, label in {off: 'Off for everyone', 'opt-in': 'Available, off by default', on: 'Available, on by default'} %}<option value="{{ value }}" {{ (settings.beta[f.value] ?? 'opt-in') == value ? 'selected' }}>{{ label|trans }}</option>{% endfor %}</select><p class="field__help">{{ f.description|trans }}</p></div>
+            {% endfor %}
         </section>
         <div class="form__actions"><button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ 'Save'|trans }}</button></div>
     </form>

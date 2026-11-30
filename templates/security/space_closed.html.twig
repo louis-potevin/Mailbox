@@ -1,6 +1,7 @@
 {% extends 'base.html.twig' %}
 {% block title %}{{ account.title }} · {{ instance().name }}{% endblock %}
 {% block body %}
+    <div class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</div>
     <main class="auth">
         <div class="auth__card">
             <div class="auth__brand"><span class="dot" data-hue="{{ account.hue }}" aria-hidden="true"></span><div><h1>{{ account.title }}</h1><small>{{ account.address }}</small></div></div>

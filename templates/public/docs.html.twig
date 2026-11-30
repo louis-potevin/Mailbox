@@ -8,10 +8,12 @@
 <div class="docs">
     <nav class="docs__menu" aria-label="{{ 'Documentation'|trans }}">
         {{ include('public/_search.html.twig') }}
+        <div class="docs__list">
         {% for group, pages in menu %}
             <p>{{ group|trans }}</p>
             <ul>{% for name, title in pages %}<li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: name}) }}" {% if name == page %}aria-current="page"{% endif %}>{{ title }}</a></li>{% endfor %}</ul>
         {% endfor %}
+        </div>
     </nav>
 
     <main class="docs__page">
@@ -46,7 +48,7 @@
         </nav>
     </main>
 
-    <aside class="docs__toc">
+    <aside class="docs__toc" data-controller="toc">
         {% set sections = page == 'reference' ? groups|map((g, k) => {id: k, title: g.title}) : content.sections %}
         {% if sections|length > 1 %}<nav aria-label="{{ 'On this page'|trans }}"><p>{{ 'On this page'|trans }}</p><ul>{% for s in sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>{% endif %}
     </aside>

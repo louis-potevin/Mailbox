@@ -4,15 +4,15 @@
 
 {% block settings %}
     <header class="page__head">
-        <h1>{{ 'Transfer'|trans }}</h1>
-        <p class="page__intro">{{ 'Copy another mailbox into this one: folders, dates, read state. Nothing is deleted over there, and nothing is copied twice.'|trans }}</p>
+        <h1>{{ 'Receive from another mailbox'|trans }}</h1>
+        <p class="page__intro">{{ 'Connect another mailbox: what it holds is copied here, and its new messages keep arriving. Nothing is deleted over there, and nothing is copied twice.'|trans }}</p>
     </header>
     {% if not available %}
         <p class="notice">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'Transfers are not available on this service.'|trans }}</span></p>
     {% else %}
         {{ include('settings/_transfers.html.twig') }}
         <section class="setting">
-            <h2>{{ 'New transfer'|trans }}</h2>
+            <h2>{{ 'Connect a mailbox'|trans }}</h2>
             {% if spaces is not empty %}
                 <ul class="item-list">
                     {% for a in spaces %}

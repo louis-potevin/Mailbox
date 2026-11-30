@@ -90,6 +90,14 @@ class UserSettings
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     public ?\DateTimeImmutable $recoveryKeyAt = null;
 
+    /** @var array<string, bool> experimental tools turned on or off by the user */
+    #[ORM\Column(type: Types::JSON, options: ['default' => '{}'])]
+    public array $beta = [];
+
+    /** Date of the last release notes read. */
+    #[ORM\Column(length: 10, options: ['default' => ''])]
+    public string $newsSeen = '';
+
     /** Terms of use accepted when registering. */
     #[ORM\Column(length: 10, options: ['default' => ''])]
     public string $termsVersion = '';

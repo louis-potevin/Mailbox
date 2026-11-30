@@ -108,8 +108,8 @@ final class MailApi
     public function emptyFolder(string $id): int
     {
         $folder = $this->resolveFolder($id);
-        if (!$folder->is('\\Trash') && !$folder->is('\\Junk')) {
-            throw ApiProblem::invalid('Only Trash and Junk can be emptied.');
+        if (!$folder->is('\\Trash')) {
+            throw ApiProblem::invalid('Only Trash can be emptied.');
         }
 
         return $this->writer->emptyFolder($folder->path);

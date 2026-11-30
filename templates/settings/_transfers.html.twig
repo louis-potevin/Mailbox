@@ -13,7 +13,7 @@
                                 {%- if j.status == 'done' -%}{{ 'Finished: {copied} copied, {skipped} already here'|trans({copied: j.copied|format_number, skipped: j.skipped|format_number}) }}
                                 {%- elseif j.status == 'failed' -%}{{ j.error|trans }}
                                 {%- elseif j.status == 'paused' -%}{{ 'Paused'|trans }}{% if j.error %} · {{ j.error|trans }}{% endif %}
-                                {%- elseif j.continuous and j.seen >= j.total and j.lastRunAt -%}{{ 'Up to date. New messages arrive every {n} minutes.'|trans({n: 5}) }}
+                                {%- elseif j.continuous and j.seen >= j.total and j.lastRunAt -%}{{ 'Up to date. New messages arrive every {n} minutes.'|trans({n: 2}) }}
                                 {%- elseif j.total == 0 -%}{{ 'Starting…'|trans }}
                                 {%- else -%}{{ '{seen} of {total}'|trans({seen: j.seen|format_number, total: j.total|format_number}) }} · {{ j.folder }}{% if j.error %} · {{ j.error|trans }}{% endif %}{%- endif -%}
                             </span>

@@ -103,6 +103,21 @@
 
         <div class="compose__foot">
             <button class="button button--primary" name="action" value="send" data-compose-target="sendButton" data-action="compose#send" title="{{ 'Send (Ctrl+Enter)'|trans }}">{{ 'Send'|trans }}</button>
+            {% if moments is not empty %}
+                {% set pop = 'pop-' ~ random(100000, 99999999) %}
+                <span class="menu-button">
+                    <button type="button" class="icon-button" popovertarget="{{ pop }}" title="{{ 'Send later'|trans }}">{{ ux_icon('lucide:calendar-clock', {class: 'icon'}) }}</button>
+                    <div popover id="{{ pop }}" class="popover menu">
+                        <p class="popover__title">{{ 'Send later'|trans }} <span class="tag">{{ 'Beta'|trans }}</span></p>
+                        {% for name, moment in moments %}<button name="schedule" value="{{ moment|date('Y-m-d\\TH:i', false) }}">{{ name|trans }} <span class="menu__hint">{{ moment|format_datetime('short', 'short', timezone: false) }}</span></button>{% endfor %}
+                        <div class="later">
+                            <label for="{{ pop }}-at">{{ 'Another moment'|trans }}</label>
+                            <input class="input" type="datetime-local" id="{{ pop }}-at" name="schedule_at" data-action="keydown.enter->compose#ignore:prevent">
+                            <button class="button button--small" name="action" value="schedule">{{ 'Schedule'|trans }}</button>
+                        </div>
+                    </div>
+                </span>
+            {% endif %}
             <button type="button" class="icon-button" data-action="compose#format" title="{{ 'Formatting'|trans }}" aria-expanded="false">{{ ux_icon('lucide:type', {class: 'icon'}) }}</button>
             <button type="button" class="icon-button" data-action="attachments#pick" title="{{ 'Attach files'|trans }}">{{ ux_icon('lucide:paperclip', {class: 'icon'}) }}</button>
             <span class="spacer"></span>

@@ -1006,3 +1006,16 @@ button.list__pages:hover { background: var(--mb-hover); }
 .pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
 .setting > .button { justify-self: start; }
+
+/* ---------- 23. Visitors, news, experimental tools -------------------------------- */
+
+.auth__choices-bar { position: absolute; inset: 0 0 auto; display: flex; align-items: center; padding: 8px 16px; }
+.auth__choices-bar .brand { width: auto; padding: 0; }
+.choices { display: inline-flex; gap: 2px; }
+.menu a[aria-current="true"] { font-weight: 600; }
+.dot-new { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--mb-accent); }
+.account__button { position: relative; }
+.account__button .dot-new { position: absolute; top: 1px; right: 1px; box-shadow: 0 0 0 2px var(--mb-sidebar); }
+.later { display: grid; gap: 8px; padding: 10px 12px; }
+.menu form.later > button { width: auto; justify-self: start; }
+.menu__hint { margin-left: auto; padding-left: 16px; color: var(--mb-text-muted); font-size: .8125rem; }

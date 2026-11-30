@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Transfer;
 
-use App\Billing\Plans;
 use App\Entity\TransferJob;
 use App\Imap\Exception\CommandFailed;
 use App\Imap\Exception\ImapException;
@@ -35,7 +34,6 @@ final readonly class Runner
         private Transfers $transfers,
         private TransferJobRepository $jobs,
         private ConnectedAccountRepository $accounts,
-        private Plans $plans,
         private SecurityNotifier $notifier,
         private LoggerInterface $logger,
     ) {
@@ -53,7 +51,7 @@ final readonly class Runner
 
             return;
         }
-        if ($job->continuous && !$this->plans->continuousTransfers($job->owner)) {
+        if ($job->continuous && !$this->transfers->isAllowed($job)) {
             $job->error = 'Continuous transfers are not part of your plan any more.';
             $job->status = TransferJob::PAUSED;
             $this->jobs->save($job);

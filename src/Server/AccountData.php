@@ -14,6 +14,8 @@ use App\Entity\Contact;
 use App\Entity\CustomTheme;
 use App\Entity\Label;
 use App\Entity\MailFilter;
+use App\Entity\ScheduledMessage;
+use App\Entity\Snooze;
 use App\Entity\Subscription;
 use App\Entity\TransferJob;
 use App\Entity\TwoFactor;
@@ -34,7 +36,7 @@ final readonly class AccountData
     public function eraseSpace(ConnectedAccount $account): void
     {
         $this->em->wrapInTransaction(function () use ($account): void {
-            foreach ([Contact::class, Label::class, MailFilter::class, BlockedSender::class, CustomTheme::class] as $entity) {
+            foreach ([Contact::class, Label::class, MailFilter::class, BlockedSender::class, CustomTheme::class, Snooze::class] as $entity) {
                 $this->em->createQueryBuilder()->delete($entity, 'e')->where('e.owner = :owner')->setParameter('owner', $account->dataKey())->getQuery()->execute();
             }
             $this->em->createQueryBuilder()->delete(UserSettings::class, 'e')->where('e.address = :owner')->setParameter('owner', $account->dataKey())->getQuery()->execute();
@@ -65,7 +67,7 @@ final readonly class AccountData
     {
         $address = mb_strtolower($address);
         $this->em->wrapInTransaction(function () use ($address): void {
-            foreach ([Contact::class, Label::class, MailFilter::class, BlockedSender::class, CustomTheme::class, TwoFactor::class, AppPassword::class, WebSession::class, AccountDeletion::class, ApiToken::class, ConnectedAccount::class, AccountKey::class, TransferJob::class, Subscription::class] as $entity) {
+            foreach ([Contact::class, Label::class, MailFilter::class, BlockedSender::class, CustomTheme::class, TwoFactor::class, AppPassword::class, WebSession::class, AccountDeletion::class, ApiToken::class, ConnectedAccount::class, AccountKey::class, TransferJob::class, Subscription::class, ScheduledMessage::class, Snooze::class] as $entity) {
                 $this->em->createQueryBuilder()->delete($entity, 'e')->where('e.owner = :owner OR SUBSTRING(e.owner, 1, :length) = :spaces')->setParameter('owner', $address)->setParameter('spaces', $address.'#')->setParameter('length', mb_strlen($address) + 1)->getQuery()->execute();
             }
             $this->em->createQueryBuilder()->delete(UserSettings::class, 'e')->where('e.address = :owner OR SUBSTRING(e.address, 1, :length) = :spaces')->setParameter('owner', $address)->setParameter('spaces', $address.'#')->setParameter('length', mb_strlen($address) + 1)->getQuery()->execute();

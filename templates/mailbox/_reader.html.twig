@@ -38,6 +38,7 @@
                 {% if 'move' in can and folders is not empty %}
                     {{ include('mailbox/_move_menu.html.twig', {form: 'reader-form', shortcut: true}) }}
                 {% endif %}
+                {% if moments|default([]) is not empty and 'archive' in can and folder.path != 'Snoozed' %}{{ include('mailbox/_snooze_menu.html.twig', {form: 'reader-form'}) }}{% endif %}
                 {% if 'label' in can %}{{ include('mailbox/_label_menu.html.twig', {form: 'reader-form', existing: message.keywords, shortcut: true}) }}{% endif %}
 
                 <span class="spacer"></span>

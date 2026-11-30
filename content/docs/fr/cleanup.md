@@ -16,7 +16,7 @@ Elle propose aussi en un clic les newsletters, celles jamais ouvertes, les vieux
 
 ## La corbeille
 
-Supprimer met à la corbeille. Seuls Corbeille et Indésirables suppriment définitivement, message par message ou avec **Vider**.
+Supprimer met à la corbeille. Seule la Corbeille supprime définitivement, message par message ou avec **Tout supprimer**. Depuis Indésirables, les messages vont d’abord à la corbeille.
 
 ## Remonter loin
 

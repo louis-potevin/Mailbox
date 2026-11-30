@@ -19,10 +19,14 @@
             <tbody>
                 <tr><th scope="row">{{ 'Storage'|trans }}</th>{% for p in offers %}<td>{{ (p.quotaMb * 1048576)|file_size }}</td>{% endfor %}</tr>
                 <tr><th scope="row">{{ 'Other mailboxes, each apart'|trans }}</th>{% for p in offers %}<td>{{ p.spaces ?: '–' }}</td>{% endfor %}</tr>
-                <tr><th scope="row">{{ 'Transfer from another provider'|trans }}</th>{% for p in offers %}<td>{{ (p.continuousTransfers ? 'Once or continuously' : 'Once')|trans }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'Copy of another mailbox, once'|trans }}</th>{% for p in offers %}<td>{{ 'Unlimited'|trans }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'Mailboxes received here continuously'|trans }}</th>{% for p in offers %}<td>{{ p.transfers ?: '–' }}</td>{% endfor %}</tr>
                 <tr><th scope="row">{{ 'Messages sent per hour'|trans }}</th>{% for p in offers %}<td>{{ p.sendPerHour }}</td>{% endfor %}</tr>
-                <tr><th scope="row">{{ 'API and AI assistants'|trans }}</th>{% for p in offers %}<td>{{ (p.api ? 'Yes' : 'No')|trans }}</td>{% endfor %}</tr>
-                {% for line in ['Two-step verification and application passwords', 'Clean-up, filters, labels, your own themes', 'Any mail program (IMAP, SMTP)', 'Full export at any time', 'No advertising, no trackers'] %}<tr><th scope="row">{{ line|trans }}</th>{% for p in offers %}<td>{{ 'Yes'|trans }}</td>{% endfor %}</tr>{% endfor %}
+                <tr><th scope="row">{{ 'API requests per hour'|trans }}</th>{% for p in offers %}<td>{{ p.api ? p.apiPerHour|format_number : '–' }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'API requests per day'|trans }}</th>{% for p in offers %}<td>{{ p.api ? p.apiPerDay|format_number : '–' }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'API requests per month'|trans }}</th>{% for p in offers %}<td>{{ p.api ? p.apiPerMonth|format_number : '–' }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'Experimental tools'|trans }}</th>{% for p in offers %}<td>{{ (p.beta ? 'Yes' : 'No')|trans }}</td>{% endfor %}</tr>
+                {% for line in ['Messages encrypted: not even we can read them', 'Two-step verification and application passwords', 'Clean-up, filters, labels, your own themes', 'Any mail program (IMAP, SMTP)', 'Full export at any time', 'No advertising, no trackers'] %}<tr><th scope="row">{{ line|trans }}</th>{% for p in offers %}<td>{{ 'Yes'|trans }}</td>{% endfor %}</tr>{% endfor %}
             </tbody>
         </table></div>
     </section>

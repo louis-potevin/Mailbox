@@ -41,7 +41,7 @@
         {% set pop = 'pop-' ~ random(100000, 99999999) %}
 <span class="account">
             <button type="button" popovertarget="{{ pop }}" class="account__button" aria-label="{{ 'Account'|trans }}">
-                <span class="avatar avatar--small">{{ (user_settings().displayName ?: app.user.mailAddress)|initials }}</span>
+                <span class="avatar avatar--small">{{ (user_settings().displayName ?: app.user.mailAddress)|initials }}</span>{% if unread_news() %}<span class="dot-new"><span class="visually-hidden">{{ 'There is something new'|trans }}</span></span>{% endif %}
             </button>
             <div popover id="{{ pop }}" class="popover popover--right account__menu">
                 <div class="account__who">
@@ -66,6 +66,8 @@
                     {% if is_granted('ROLE_ADMIN') and not here %}
                         <a href="{{ path('app_admin') }}">{{ ux_icon('lucide:shield', {class: 'icon'}) }} {{ 'Administration'|trans }}</a>
                     {% endif %}
+                    <a href="/news" data-turbo="false">{{ ux_icon('lucide:newspaper', {class: 'icon'}) }} {{ 'What is new'|trans }}{% if unread_news() %} <span class="dot-new"></span>{% endif %}</a>
+                    <a href="/docs" data-turbo="false">{{ ux_icon('lucide:life-buoy', {class: 'icon'}) }} {{ 'Help'|trans }}</a>
                     <hr>
                     <a href="{{ logout_path() }}" data-turbo="false">{{ ux_icon('lucide:log-out', {class: 'icon'}) }} {{ 'Sign out'|trans }}</a>
                 </nav>

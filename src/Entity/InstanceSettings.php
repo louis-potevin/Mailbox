@@ -152,6 +152,22 @@ class InstanceSettings
     #[Assert\Range(min: 10, max: 10000)]
     public int $apiPerMinute = 120;
 
+    #[ORM\Column(options: ['default' => 3000])]
+    #[Assert\Range(min: 10, max: 10000000)]
+    public int $apiPerHour = 3000;
+
+    #[ORM\Column(options: ['default' => 300000])]
+    #[Assert\Range(min: 100, max: 1000000000)]
+    public int $apiPerMonth = 300000;
+
+    /** Show the release notes of the software itself. */
+    #[ORM\Column(options: ['default' => true])]
+    public bool $productNews = true;
+
+    /** @var array<string, string> experimental tool => off, opt-in, on */
+    #[ORM\Column(type: Types::JSON, options: ['default' => '{}'])]
+    public array $beta = [];
+
     #[ORM\Column(options: ['default' => 20000])]
     #[Assert\Range(min: 100, max: 10000000)]
     public int $apiPerDay = 20000;

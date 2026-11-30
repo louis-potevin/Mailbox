@@ -43,8 +43,8 @@ final readonly class FolderView
      * What can be done to a message of this folder. Enforced by
      * MailboxWriter, and used by the templates to show only that.
      *
-     * Trash is the only place (with Junk) where messages are deleted for
-     * good; everywhere else, deleting means moving to Trash.
+     * Trash is the only place where messages are deleted for good;
+     * everywhere else, deleting means moving to Trash.
      *
      * @return list<string>
      */
@@ -52,7 +52,7 @@ final readonly class FolderView
     {
         return match (true) {
             $this->is('\\Trash') => ['read', 'unread', 'restore', 'move', 'delete'],
-            $this->is('\\Junk') => ['read', 'unread', 'not-junk', 'move', 'trash', 'delete'],
+            $this->is('\\Junk') => ['read', 'unread', 'not-junk', 'move', 'trash'],
             $this->is('\\Drafts') => ['flag', 'unflag', 'trash'],
             $this->is('\\Sent') => ['read', 'unread', 'flag', 'unflag', 'label', 'unlabel', 'archive', 'move', 'trash'],
             $this->is('\\Archive') => ['read', 'unread', 'flag', 'unflag', 'label', 'unlabel', 'junk', 'move', 'trash'],

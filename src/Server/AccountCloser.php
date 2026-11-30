@@ -9,6 +9,7 @@ use App\Entity\RetiredAddress;
 use App\Repository\AccountDeletionRepository;
 use App\Repository\AppPasswordRepository;
 use App\Repository\RetiredAddressRepository;
+use App\Repository\ScheduledMessageRepository;
 use App\Repository\TransferJobRepository;
 use App\Security\SecretBox;
 use App\Security\SessionEnder;
@@ -30,6 +31,7 @@ final readonly class AccountCloser
         private SessionEnder $sessions,
         private TransferJobRepository $jobs,
         private Transfers $transfers,
+        private ScheduledMessageRepository $scheduled,
         private SecurityNotifier $notifier,
         private SecretBox $box,
         #[Autowire(env: 'int:MAILBOX_DELETION_DAYS')] private int $days,
@@ -58,6 +60,10 @@ final readonly class AccountCloser
         $this->data->revokeTokens($address);
         foreach ($this->jobs->forOwner($address) as $job) {
             $this->transfers->remove($job);
+        }
+        // Nothing leaves any more in their name.
+        foreach ($this->scheduled->forOwner($address) as $message) {
+            $this->scheduled->remove($message);
         }
         if (0 === $this->delay()) {
             $this->erase($address);

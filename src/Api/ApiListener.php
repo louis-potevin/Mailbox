@@ -6,7 +6,6 @@ namespace App\Api;
 
 use App\Mail\Exception\MailServerUnavailable;
 use App\Mail\Exception\MailSessionExpired;
-use App\Repository\InstanceSettingsRepository;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -29,7 +28,6 @@ final readonly class ApiListener
 
     public function __construct(
         private ApiLimits $limits,
-        private InstanceSettingsRepository $instance,
         private PublicUrl $url,
         private LoggerInterface $logger,
     ) {
@@ -136,10 +134,9 @@ final readonly class ApiListener
         }
         $usage = $request->attributes->get(self::USAGE);
         if (\is_array($usage)) {
-            $settings = $this->instance->current();
             // draft-ietf-httpapi-ratelimit-headers-11
-            $headers->set('RateLimit-Policy', \sprintf('"minute";q=%d;w=60,"day";q=%d;w=86400', $settings->apiPerMinute, $settings->apiPerDay));
-            $headers->set('RateLimit', \sprintf('"minute";r=%d;t=%d,"day";r=%d;t=%d', ...$usage['headers']));
+            $headers->set('RateLimit-Policy', (string) $usage['policy']);
+            $headers->set('RateLimit', (string) $usage['left']);
         }
     }
 
