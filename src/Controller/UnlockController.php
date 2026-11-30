@@ -9,6 +9,7 @@ use App\Repository\WebSessionRepository;
 use App\Security\CredentialVault;
 use App\Security\MailKey;
 use App\Security\MailUser;
+use App\Security\Passkey\Passkeys;
 use App\Security\RequiresSudo;
 use App\Security\WebSessionListener;
 use App\Server\AgentException;
@@ -34,6 +35,7 @@ final class UnlockController extends AbstractController
         private readonly WebSessionRepository $webSessions,
         private readonly SecurityNotifier $notifier,
         private readonly AuditLog $audit,
+        private readonly Passkeys $passkeys,
     ) {
     }
 
@@ -56,6 +58,7 @@ final class UnlockController extends AbstractController
                         throw new \InvalidArgumentException('Type your address to confirm.');
                     }
                     $key = $this->agent->restartMailKey($user->getAddress(), $password);
+                    $this->passkeys->forgetAll($user->getAddress());
                     $this->audit->record('keys.restart', $user->getAddress());
                     $this->notifier->alert($user->getAddress(), 'New encryption keys', 'Your account has new encryption keys. Messages received before can no longer be read.');
                 } else {

@@ -19,6 +19,8 @@ security:
             provider: mail_users
             custom_authenticators:
                 - App\Security\ImapAuthenticator
+                - App\Security\Passkey\PasskeyAuthenticator
+            entry_point: App\Security\ImapAuthenticator
             logout:
                 path: app_logout
                 target: app_login
@@ -43,6 +45,7 @@ security:
         - { path: '^/((en|fr)/)?pricing$', roles: PUBLIC_ACCESS }
         - { path: '^/(cancel|withdraw|webhooks/stripe)$', roles: PUBLIC_ACCESS }
         - { path: '^/(robots\.txt|sitemap\.xml|llms\.txt|register|mail/config-v1\.1\.xml)$', roles: PUBLIC_ACCESS }
+        - { path: '^/passkey/(options|login)$', roles: PUBLIC_ACCESS }
         - { path: ^/login$, roles: PUBLIC_ACCESS }
         - { path: ^/(api/v1(/|$)|mcp$), roles: ROLE_API }
         - { path: ^/(api/openapi\.json|\.well-known/|oauth/(token|revoke|register)$), roles: PUBLIC_ACCESS }

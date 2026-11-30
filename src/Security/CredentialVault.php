@@ -50,7 +50,10 @@ final class CredentialVault
      */
     public function password(Request $request): ?string
     {
-        return $this->read($request)['p'] ?? null;
+        $password = $this->read($request)['p'] ?? '';
+
+        // None when a passkey opened the session.
+        return '' === $password ? null : $password;
     }
 
     public function accountKey(Request $request): ?string
@@ -97,9 +100,7 @@ final class CredentialVault
     /** What the mail server is given: the session's password, or the account's. */
     public function mailPassword(Request $request): ?string
     {
-        $data = $this->read($request);
-
-        return $data['s'] ?? $data['p'] ?? null;
+        return $this->read($request)['s'] ?? $this->password($request);
     }
 
     private function key(Request $request): ?string

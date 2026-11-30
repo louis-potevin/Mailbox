@@ -16,6 +16,13 @@
                 <div class="field"><label for="password">{{ 'Password'|trans }}</label><input class="input" type="password" id="password" name="password" autocomplete="current-password" required autofocus></div>
                 <button class="button button--primary button--block button--large">{{ 'Continue'|trans }}</button>
             </form>
+            {% if passkeys %}
+                <div class="auth__passkey" data-controller="passkey" data-passkey-mode-value="confirm" data-passkey-host-value="{{ passkeys_here ? 'true' : 'false' }}" data-passkey-back-value="{{ back }}" data-passkey-options-url-value="{{ path('app_sudo_passkey_options') }}" data-passkey-url-value="{{ path('app_sudo_passkey') }}">
+                    <p class="auth__or"><span>{{ 'or'|trans }}</span></p>
+                    <button type="button" class="button button--block button--large" data-passkey-target="button" data-action="passkey#start">{{ ux_icon('lucide:fingerprint-pattern', {class: 'icon'}) }} {{ 'Use a passkey'|trans }}</button>
+                    <p class="field__error" data-passkey-target="status" role="alert" hidden></p>
+                </div>
+            {% endif %}
             <ul class="auth__choices"><li><a href="{{ path('app_mailbox') }}">{{ 'Back to mail'|trans }}</a></li></ul>
         </div>
     </main>

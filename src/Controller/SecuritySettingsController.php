@@ -7,12 +7,14 @@ namespace App\Controller;
 use App\Entity\AppPassword;
 use App\Repository\AppPasswordRepository;
 use App\Repository\InstanceSettingsRepository;
+use App\Repository\PasskeyRepository;
 use App\Repository\TwoFactorRepository;
 use App\Repository\WebSessionRepository;
 use App\Security\Credentials;
 use App\Security\MailKey;
 use App\Security\MailPassword;
 use App\Security\MailUser;
+use App\Security\Passkey\Passkeys;
 use App\Security\PasswordCheck;
 use App\Security\RequiresSudo;
 use App\Security\SessionEnder;
@@ -53,6 +55,7 @@ final class SecuritySettingsController extends AbstractController
         private readonly TwoFactorRepository $twoFactor,
         private readonly TwoFactorManager $manager,
         private readonly AppPasswordRepository $appPasswords,
+        private readonly PasskeyRepository $passkeys,
         private readonly WebSessionRepository $sessions,
         private readonly CodeSender $sender,
         private readonly MailServerAgent $agent,
@@ -64,7 +67,7 @@ final class SecuritySettingsController extends AbstractController
     }
 
     #[Route('', name: 'app_settings_security', methods: ['GET'])]
-    public function index(Request $request, #[CurrentUser] MailUser $user): Response
+    public function index(Request $request, #[CurrentUser] MailUser $user, Passkeys $passkeys): Response
     {
         $current = $request->getSession()->get(WebSessionListener::KEY);
 
@@ -75,6 +78,8 @@ final class SecuritySettingsController extends AbstractController
             'can_text' => $this->sender->canText(),
             'can_mail' => $this->sender->canMail(),
             'agent' => $this->agent->isConfigured(),
+            'passkeys' => $this->passkeys->forOwner($user->getAddress()),
+            'passkeys_here' => $passkeys->isPossibleHere(),
             'apps' => $this->appPasswords->forOwner($user->getAddress()),
             'sessions' => $this->sessions->forOwner($user->getAddress()),
             'current_session' => \is_string($current) ? hash('sha256', $current) : '',

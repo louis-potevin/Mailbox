@@ -1,8 +1,15 @@
-{% macro lines(p) %}
-    <li>{{ '{size} of storage, encrypted'|trans({size: (p.quotaMb * 1048576)|file_size}) }}</li>
-    {% if p.spaces %}<li>{{ '{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}'|trans({n: p.spaces}) }}</li>{% endif %}
-    {% if p.transfers %}<li>{{ '{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}'|trans({n: p.transfers}) }}</li>{% endif %}
-    <li>{{ '{n} messages sent per hour'|trans({n: p.sendPerHour}) }}</li>
-    {% if p.api %}<li>{{ 'API: {hour} requests per hour, {day} per day, {month} per month'|trans({hour: p.apiPerHour|format_number, day: p.apiPerDay|format_number, month: p.apiPerMonth|format_number}) }}</li>{% endif %}
-    {% if p.beta %}<li>{{ 'Experimental tools'|trans }}</li>{% endif %}
+{# What plans include: a mark, the words, an explanation. #}
+{% macro mark(yes) %}<span class="mark mark--{{ yes ? 'yes' : 'no' }}">{{ ux_icon(yes ? 'lucide:check' : 'lucide:x', {class: 'icon', 'aria-hidden': 'true'}) }}<span class="visually-hidden">{{ (yes ? 'Included' : 'Not included')|trans }}</span></span>{% endmacro %}
+
+{% macro tip(text) %}{% set id = 'tip-' ~ random(100000, 99999999) %}<span class="tip"><button type="button" class="tip__button" aria-describedby="{{ id }}" aria-label="{{ 'Explanation'|trans }}">{{ ux_icon('lucide:info', {class: 'icon', 'aria-hidden': 'true'}) }}</button><span class="tip__text" role="tooltip" id="{{ id }}">{{ text|trans }}</span></span>{% endmacro %}
+
+{% macro line(yes, text, help) %}{% import _self as m %}<li class="{{ yes ? '' : 'is-absent' }}">{{ m.mark(yes) }} <span>{{ text }}</span> {{ m.tip(help) }}</li>{% endmacro %}
+
+{% macro lines(p) %}{% import _self as m %}
+    {{ m.line(true, '{size} of storage, encrypted'|trans({size: (p.quotaMb * 1048576)|file_size}), 'Room for your messages and their attachments. They are compressed and encrypted for you alone.') }}
+    {{ m.line(p.spaces > 0, p.spaces ? '{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}'|trans({n: p.spaces}) : 'Other mailboxes'|trans, 'Open your other addresses (Gmail, work…) here, each in its own space with its contacts and settings.') }}
+    {{ m.line(p.transfers > 0, p.transfers ? '{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}'|trans({n: p.transfers}) : 'Mailboxes received here continuously'|trans, 'The messages of another mailbox are copied into this one, and new ones keep arriving every 2 minutes.') }}
+    {{ m.line(true, '{n} messages sent per hour'|trans({n: p.sendPerHour}), 'A limit against abuse: ordinary use never reaches it.') }}
+    {{ m.line(p.api, p.api ? 'API: {hour} requests per hour, {day} per day, {month} per month'|trans({hour: p.apiPerHour|format_number, day: p.apiPerDay|format_number, month: p.apiPerMonth|format_number}) : 'API'|trans, 'For developers and AI assistants: how many times programs can ask your mailbox for something.') }}
+    {{ m.line(p.beta, 'Experimental tools'|trans, 'New tools before everyone else: send later, snooze, warning on misleading links. Each one is turned on or off in the settings.') }}
 {% endmacro %}

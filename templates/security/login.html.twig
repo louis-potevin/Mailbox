@@ -28,7 +28,7 @@
             <form class="auth__form" method="post" action="{{ path('app_login') }}" data-turbo="false">
                 <div class="field">
                     <label for="address">{{ 'Email address'|trans }}</label>
-                    <input class="input" type="email" id="address" name="address" value="{{ last_address }}" autocomplete="username" required {% if not last_address %}autofocus{% endif %}>
+                    <input class="input" type="email" id="address" name="address" value="{{ last_address }}" autocomplete="username webauthn" required {% if not last_address %}autofocus{% endif %}>
                 </div>
                 <div class="field" data-controller="reveal">
                     <label for="password">{{ 'Password'|trans }}</label>
@@ -40,6 +40,15 @@
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
                 <button class="button button--primary button--block button--large" type="submit">{{ 'Sign in'|trans }}</button>
             </form>
+
+            {% if passkeys %}
+                {% if not passkeys_here and app.request.host starts with '127.0.0.1' %}{% set named = app.request.scheme ~ '://localhost' ~ (app.request.port in [80, 443] ? '' : ':' ~ app.request.port) %}<p class="field__help">{{ 'Passkeys do not work on an IP address. On this computer, open:'|trans }} <a href="{{ named ~ app.request.requestUri }}" data-turbo="false">{{ named }}</a></p>{% endif %}
+                <div class="auth__passkey" data-controller="passkey" data-passkey-mode-value="login" data-passkey-host-value="{{ passkeys_here ? 'true' : 'false' }}" data-passkey-options-url-value="{{ path('app_passkey_options') }}" data-passkey-url-value="{{ path('app_passkey_login') }}">
+                    <p class="auth__or"><span>{{ 'or'|trans }}</span></p>
+                    <button type="button" class="button button--block button--large" data-passkey-target="button" data-action="passkey#start">{{ ux_icon('lucide:fingerprint-pattern', {class: 'icon'}) }} {{ 'Sign in with a passkey'|trans }}</button>
+                    <p class="field__error" data-passkey-target="status" role="alert" hidden></p>
+                </div>
+            {% endif %}
 
             <p class="auth__foot">
                 {{ ux_icon('lucide:lock', {class: 'icon'}) }}

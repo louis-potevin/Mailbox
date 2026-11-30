@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Http\LocalUrl;
+use App\Repository\PasskeyRepository;
 use App\Security\MailUser;
+use App\Security\Passkey\Passkeys;
 use App\Security\PasswordCheck;
 use App\Security\Sudo;
 use Scheb\TwoFactorBundle\Security\Authentication\Token\TwoFactorTokenInterface;
@@ -24,13 +26,15 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 final class SecurityController extends AbstractController
 {
     #[Route('/login', name: 'app_login', methods: ['GET', 'POST'])]
-    public function login(AuthenticationUtils $auth): Response
+    public function login(AuthenticationUtils $auth, Passkeys $passkeys): Response
     {
         if (null !== $this->getUser()) {
             return $this->redirectToRoute('app_mailbox');
         }
 
         return $this->render('security/login.html.twig', [
+            'passkeys' => $passkeys->isAvailable(),
+            'passkeys_here' => $passkeys->isPossibleHere(),
             'last_address' => $auth->getLastUsername(),
             'error' => $auth->getLastAuthenticationError(),
         ]);
@@ -38,7 +42,7 @@ final class SecurityController extends AbstractController
 
     /** Asks for the password again before a sensitive page (see Sudo). */
     #[Route('/confirm', name: 'app_sudo', methods: ['GET', 'POST'])]
-    public function sudo(Request $request, #[CurrentUser] MailUser $user, PasswordCheck $check, Sudo $sudo): Response
+    public function sudo(Request $request, #[CurrentUser] MailUser $user, PasswordCheck $check, Sudo $sudo, Passkeys $passkeys, PasskeyRepository $own): Response
     {
         $back = LocalUrl::check($request->query->getString('back')) ?? $this->generateUrl('app_settings_security');
         $error = null;
@@ -58,7 +62,7 @@ final class SecurityController extends AbstractController
             }
         }
 
-        return $this->render('security/sudo.html.twig', ['back' => $back, 'error' => $error], new Response(status: null === $error ? 200 : 422));
+        return $this->render('security/sudo.html.twig', ['back' => $back, 'error' => $error, 'passkeys' => [] !== $own->forOwner($user->getAddress()), 'passkeys_here' => $passkeys->isPossibleHere()], new Response(status: null === $error ? 200 : 422));
     }
 
     /** Sends the code of the second step again. */

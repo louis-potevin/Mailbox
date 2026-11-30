@@ -166,6 +166,22 @@
     </section>
 
     {% if agent %}
+    <section class="setting" id="passkeys">
+        <h2>{{ 'Passkeys'|trans }}</h2>
+        <p class="setting__help">{{ 'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.'|trans }} <a href="{{ path('app_docs', {page: 'security'}) }}#passkeys">{{ 'How it works'|trans }}</a></p>
+        {% if passkeys is not empty %}<ul class="item-list">
+            {% for k in passkeys %}<li class="item">{{ ux_icon('lucide:fingerprint-pattern', {class: 'icon item__icon'}) }}<div class="item__main"><strong>{{ k.name }}</strong><span class="item__meta">{{ 'Created on {date}'|trans({date: k.createdAt|format_date('medium')}) }} · {{ k.usedAt ? 'used on {date}'|trans({date: k.usedAt|format_date('medium')}) : 'never used'|trans }}</span></div>
+                <form method="post" action="{{ path('app_passkey_delete', {id: k.id}) }}" data-turbo-confirm="{{ 'Remove this passkey?'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--small button--ghost">{{ 'Remove'|trans }}</button></form></li>{% endfor %}
+        </ul>{% endif %}
+        {% if not passkeys_here and app.request.host starts with '127.0.0.1' %}{% set named = app.request.scheme ~ '://localhost' ~ (app.request.port in [80, 443] ? '' : ':' ~ app.request.port) %}<p class="field__help">{{ 'Passkeys do not work on an IP address. On this computer, open:'|trans }} <a href="{{ named ~ app.request.requestUri }}" data-turbo="false">{{ named }}</a></p>{% endif %}
+        <form class="inline-form item-list--after" data-controller="passkey" data-action="submit->passkey#start" data-passkey-mode-value="create" data-passkey-host-value="{{ passkeys_here ? 'true' : 'false' }}" data-passkey-options-url-value="{{ path('app_passkey_new_options') }}" data-passkey-url-value="{{ path('app_passkey_new') }}">
+            <label class="visually-hidden" for="passkey-name">{{ 'Name of the passkey'|trans }}</label>
+            <input class="input" id="passkey-name" maxlength="80" placeholder="{{ 'Name: my phone, my laptop…'|trans }}" data-passkey-target="name">
+            <button class="button" data-passkey-target="button">{{ ux_icon('lucide:plus', {class: 'icon'}) }} {{ 'Create a passkey'|trans }}</button>
+            <p class="field__error" data-passkey-target="status" role="alert" hidden></p>
+        </form>
+    </section>
+
     <section class="setting" id="encryption">
         <h2>{{ 'Encryption of your messages'|trans }} <span class="tag tag--success">{{ 'On'|trans }}</span></h2>
         <p class="setting__help">{{ 'Each message is encrypted for you when it arrives. Only your password, your application passwords and your recovery key open them: the people who run this service cannot read them, even if asked to.'|trans }} <a href="{{ path('app_docs', {page: 'encryption'}) }}">{{ 'How it works, and its limits'|trans }}</a></p>

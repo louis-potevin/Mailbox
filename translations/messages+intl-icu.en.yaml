@@ -162,3 +162,4 @@
 "At most {n} requests": "At most {n} requests"
 "done.snoozed": "{n, plural, one {# message snoozed} other {# messages snoozed}}"
 "folder.Snoozed": "Snoozed"
+"used on {date}": "used on {date}"
