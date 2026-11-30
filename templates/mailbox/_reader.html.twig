@@ -28,7 +28,7 @@
                     <button class="icon-button" form="reader-form" name="action" value="{{ action[0] }}" title="{{ action[1]|trans }}{{ action[3] ? ' (' ~ action[3] ~ ')' }}" {% if action[3] %}data-shortcut="{{ action[3] }}"{% endif %}>{{ ux_icon(action[2], {class: 'icon'}) }}</button>
                 {% endfor %}
                 {% if 'delete' in can %}
-                    <button class="icon-button" form="reader-form" name="action" value="delete" title="{{ 'Delete for good'|trans }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete this message for good? It cannot be recovered.'|trans }}">{{ ux_icon('lucide:trash', {class: 'icon'}) }}</button>
+                    <button class="icon-button" form="reader-form" name="action" value="delete" title="{{ 'Delete for good'|trans }}" data-turbo-confirm="{{ 'Delete this message for good? It cannot be recovered.'|trans }}">{{ ux_icon('lucide:trash', {class: 'icon'}) }}</button>
                 {% endif %}
                 <span class="toolbar__divider"></span>
                 {% if 'unread' in can %}
@@ -50,9 +50,10 @@
                 <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'all'}) }}" data-turbo-frame="reply" title="{{ 'Reply all (a)'|trans }}" data-shortcut="a">{{ ux_icon('lucide:reply-all', {class: 'icon'}) }}</a>
                 <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'forward'}) }}" data-turbo-frame="reply" title="{{ 'Forward (f)'|trans }}" data-shortcut="f">{{ ux_icon('lucide:forward', {class: 'icon'}) }}</a>
                 {% endif %}
-                <details class="menu-button" data-controller="dismiss">
-                    <summary class="icon-button" title="{{ 'More'|trans }}">{{ ux_icon('lucide:ellipsis-vertical', {class: 'icon'}) }}</summary>
-                    <div class="popover popover--right menu">
+                {% set pop = 'pop-' ~ random(100000, 99999999) %}
+<span class="menu-button">
+                    <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'More'|trans }}">{{ ux_icon('lucide:ellipsis-vertical', {class: 'icon'}) }}</button>
+                    <div popover id="{{ pop }}" class="popover popover--right menu">
                         <a href="{{ path('app_message_source', {uid: message.uid, path: message.folderPath}) }}" target="_blank" rel="noopener">{{ ux_icon('lucide:code', {class: 'icon'}) }} {{ 'Show original'|trans }}</a>
                         <a href="{{ path('app_message', {uid: message.uid, path: message.folderPath}) }}" target="_blank" rel="noopener" data-turbo="false">{{ ux_icon('lucide:external-link', {class: 'icon'}) }} {{ 'Open in a new tab'|trans }}</a>
                         {% set sender = message.sender %}
@@ -61,7 +62,7 @@
                             <a href="{{ path('app_settings_filters_new', {from: sender.address}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:filter', {class: 'icon'}) }} {{ 'Filter messages like this'|trans }}</a>
                         {% endif %}
                     </div>
-                </details>
+                </span>
             </div>
 
             <header class="message__head">

@@ -51,7 +51,7 @@
             {% if 'move' in can %}{{ include('mailbox/_move_menu.html.twig', {form: 'bulk'}) }}{% endif %}
             {% if 'label' in can %}{{ include('mailbox/_label_menu.html.twig', {form: 'bulk'}) }}{% endif %}
             {% if 'delete' in can %}
-                <button class="icon-button" form="bulk" name="action" value="delete" title="{{ 'Delete for good'|trans }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete the selected messages for good? They cannot be recovered.'|trans }}">{{ ux_icon('lucide:trash', {class: 'icon'}) }}</button>
+                <button class="icon-button" form="bulk" name="action" value="delete" title="{{ 'Delete for good'|trans }}" data-turbo-confirm="{{ 'Delete the selected messages for good? They cannot be recovered.'|trans }}">{{ ux_icon('lucide:trash', {class: 'icon'}) }}</button>
             {% endif %}
         <span class="spacer"></span>
         <span class="bulk__count" data-selection-target="label"></span>
@@ -59,7 +59,7 @@
     </div>
 
     {% if (in_trash or in_junk) and page.total > 0 %}
-        <form class="list__notice" method="post" action="{{ path('app_folder_empty', {path: current.path}) }}" data-turbo-frame="_top" data-controller="confirm" data-confirm-message-value="{{ 'Delete every message in {folder} for good?'|trans({folder: folder_name(current)}) }}">
+        <form class="list__notice" method="post" action="{{ path('app_folder_empty', {path: current.path}) }}" data-turbo-frame="_top" data-turbo-confirm="{{ 'Delete every message in {folder} for good?'|trans({folder: folder_name(current)}) }}">
             <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
             <span>{{ in_trash ? 'Messages stay here until you delete them.'|trans : 'Be careful with links and attachments.'|trans }}</span>
             <button class="link-button">{{ 'Empty {folder}'|trans({folder: folder_name(current)}) }}</button>

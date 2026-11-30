@@ -31,6 +31,7 @@ final class MailHtmlSanitizer
         $config = new HtmlSanitizerConfig()
             ->allowSafeElements()
             ->allowAttribute('style', '*')
+            ->allowAttribute('data-quote', ['div'])
             ->allowLinkSchemes(['http', 'https', 'mailto'])
             ->allowMediaSchemes($allowRemoteImages ? ['https', 'http', 'data', 'cid'] : ['data', 'cid'])
             ->allowRelativeLinks(false)

@@ -24,7 +24,7 @@ final class BodySanitizer
             ->allowRelativeLinks(false)
             ->allowRelativeMedias(false)
             ->forceAttribute('a', 'rel', 'noopener noreferrer')
-            ->withMaxInputLength(2_000_000);
+            ->withMaxInputLength(40_000_000);
 
         return trim(new HtmlSanitizer($config)->sanitize($html));
     }

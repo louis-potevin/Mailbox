@@ -1,6 +1,10 @@
 import './stimulus_bootstrap.js';
 import '@hotwired/turbo';
-import { StreamActions } from '@hotwired/turbo';
+import { StreamActions, config } from '@hotwired/turbo';
+import { confirmDialog } from './dialog.js';
+import './csp.js';
+
+config.forms.confirm = confirmDialog;
 
 /* After a reply: show it in its conversation, if it is still open. */
 StreamActions['reload-message'] = function () {

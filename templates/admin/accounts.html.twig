@@ -6,9 +6,10 @@
             <h1>{{ 'Accounts'|trans }}</h1>
             <p class="page__intro">{{ 'Mailboxes on {domain}. People sign in to Mailbox and to any mail app with these addresses.'|trans({domain: domain}) }}</p>
         </div>
-        <details class="menu-button" data-controller="dismiss" {% if accounts is empty and agent_configured and not agent_error %}open{% endif %}>
-            <summary class="button button--primary">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }} {{ 'New account'|trans }}</summary>
-            <form class="popover popover--right stack-form popover--form" method="post" action="{{ path('app_admin_accounts_do') }}">
+        {% set pop = 'pop-' ~ random(100000, 99999999) %}
+<span class="menu-button">
+            <button type="button" popovertarget="{{ pop }}" class="button button--primary">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }} {{ 'New account'|trans }}</button>
+            <form popover id="{{ pop }}" class="popover popover--right stack-form popover--form" method="post" action="{{ path('app_admin_accounts_do') }}">
                 <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
                 <input type="hidden" name="do" value="create">
                 <div class="field">
@@ -25,7 +26,7 @@
                 </div>
                 <button class="button button--primary">{{ 'Create'|trans }}</button>
             </form>
-        </details>
+        </span>
     </header>
     {{ include('admin/_agent.html.twig', {error: agent_error}) }}
 
@@ -59,9 +60,10 @@
                     <td>{{ a.messages }}</td>
                     <td>{% if a.enabled %}<span class="tag tag--success">{{ 'Active'|trans }}</span>{% else %}<span class="tag tag--danger">{{ 'Disabled'|trans }}</span>{% endif %}</td>
                     <td class="table__actions">
-                        <details class="menu-button" data-controller="dismiss">
-                            <summary class="icon-button" title="{{ 'Actions'|trans }}">{{ ux_icon('lucide:ellipsis', {class: 'icon'}) }}</summary>
-                            <div class="popover popover--right menu popover--form">
+                        {% set pop = 'pop-' ~ random(100000, 99999999) %}
+<span class="menu-button">
+                            <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'Actions'|trans }}">{{ ux_icon('lucide:ellipsis', {class: 'icon'}) }}</button>
+                            <div popover id="{{ pop }}" class="popover popover--right menu popover--form">
                                 <form class="stack-form" method="post" action="{{ path('app_admin_accounts_do') }}">
                                     <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
                                     <input type="hidden" name="address" value="{{ a.address }}">
@@ -93,7 +95,7 @@
                                     <button class="button button--small button--danger">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }} {{ 'Delete for good'|trans }}</button>
                                 </form>
                             </div>
-                        </details>
+                        </span>
                     </td>
                 </tr>
             {% else %}

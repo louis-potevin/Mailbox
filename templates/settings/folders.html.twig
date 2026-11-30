@@ -37,17 +37,18 @@
                         <span class="item__meta">{{ '{n, plural, one {# message} other {# messages}}'|trans({n: f.total}) }}{% if f.unseen %} · {{ '{n} unread'|trans({n: f.unseen}) }}{% endif %}{% if f.isSpecial %} · {{ 'system folder'|trans }}{% endif %}</span>
                     </div>
                     {% if not f.isSpecial %}
-                        <details class="menu-button" data-controller="dismiss">
-                            <summary class="icon-button" title="{{ 'Rename'|trans }}">{{ ux_icon('lucide:pencil', {class: 'icon'}) }}</summary>
-                            <form class="popover popover--right inline-form" method="post" action="{{ path('app_settings_folders') }}">
+                        {% set pop = 'pop-' ~ random(100000, 99999999) %}
+<span class="menu-button">
+                            <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'Rename'|trans }}">{{ ux_icon('lucide:pencil', {class: 'icon'}) }}</button>
+                            <form popover id="{{ pop }}" class="popover popover--right inline-form" method="post" action="{{ path('app_settings_folders') }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                                 <input type="hidden" name="do" value="rename">
                                 <input type="hidden" name="path" value="{{ f.path }}">
                                 <input class="input" name="name" value="{{ f.name }}" maxlength="100" required aria-label="{{ 'New name'|trans }}">
                                 <button class="button button--small button--primary">{{ 'Rename'|trans }}</button>
                             </form>
-                        </details>
-                        <form method="post" action="{{ path('app_settings_folders') }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete “{name}” and its {n, plural, one {# message} other {# messages}}?'|trans({name: f.fullName, n: f.total}) }}">
+                        </span>
+                        <form method="post" action="{{ path('app_settings_folders') }}" data-turbo-confirm="{{ 'Delete “{name}” and its {n, plural, one {# message} other {# messages}}?'|trans({name: f.fullName, n: f.total}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                             <input type="hidden" name="do" value="delete">
                             <input type="hidden" name="path" value="{{ f.path }}">

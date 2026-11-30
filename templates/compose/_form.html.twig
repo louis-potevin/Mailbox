@@ -68,19 +68,24 @@
             </div>
         </div>
 
-        <div class="editor" data-controller="editor">
-            <div class="editor__area" contenteditable="true" role="textbox" aria-multiline="true" aria-label="{{ 'Message'|trans }}"
-                 data-editor-target="area" {% if draft.to is not empty %}data-compose-target="focus"{% endif %}
-                 data-action="input->editor#sync keydown->editor#key paste->editor#paste">{{ draft.html|raw }}</div>
-            <button type="button" class="editor__more" data-editor-target="more" data-action="editor#unfold" title="{{ 'Show the quoted message'|trans }}" hidden>•••</button>
+        <div class="editor" data-controller="editor" data-editor-placeholder-value="{{ 'Write your message'|trans }}">
+            <div class="editor__area" data-editor-target="area" {% if draft.to is not empty %}data-focus{% endif %}></div>
             <textarea name="html" hidden data-editor-target="output">{{ draft.html }}</textarea>
+            {% if draft.quote %}
+                <textarea name="quote" hidden data-editor-target="quoteField">{{ draft.quote }}</textarea>
+                <button type="button" class="editor__more" data-editor-target="more" data-action="editor#unfold" title="{{ 'Show the quoted message'|trans }}" aria-expanded="false">•••</button>
+                <div class="editor__quote" data-editor-target="quote" hidden>
+                    <button type="button" class="link-button" data-action="editor#removeQuote">{{ 'Remove the quote'|trans }}</button>
+                    {# Cleaned by the server; the page's policy blocks its styles. #}
+                    {{ draft.quote|raw }}
+                </div>
+            {% endif %}
             <div class="editor__toolbar" role="toolbar" aria-label="{{ 'Formatting'|trans }}" data-compose-target="formatting" hidden>
-                {% for b in [['bold', 'Bold (Ctrl+B)', 'bold'], ['italic', 'Italic (Ctrl+I)', 'italic'], ['underline', 'Underline (Ctrl+U)', 'underline'], ['strikeThrough', 'Strikethrough', 'strikethrough'], ['insertUnorderedList', 'Bulleted list', 'list'], ['insertOrderedList', 'Numbered list', 'list-ordered']] %}
-                    <button type="button" class="icon-button icon-button--small" data-action="editor#exec" data-editor-command-param="{{ b[0] }}" title="{{ b[1]|trans }}">{{ ux_icon('lucide:' ~ b[2], {class: 'icon'}) }}</button>
+                {% for b in [['toggleBold', 'Bold (Ctrl+B)', 'bold', 'bold'], ['toggleItalic', 'Italic (Ctrl+I)', 'italic', 'italic'], ['toggleUnderline', 'Underline (Ctrl+U)', 'underline', 'underline'], ['toggleStrike', 'Strikethrough', 'strikethrough', 'strike'], ['toggleBulletList', 'Bulleted list', 'list', 'bulletList'], ['toggleOrderedList', 'Numbered list', 'list-ordered', 'orderedList'], ['toggleBlockquote', 'Quote', 'text-quote', 'blockquote']] %}
+                    <button type="button" class="icon-button icon-button--small" data-editor-target="button" data-mark="{{ b[3] }}" data-action="editor#run" data-editor-command-param="{{ b[0] }}" title="{{ b[1]|trans }}" aria-pressed="false">{{ ux_icon('lucide:' ~ b[2], {class: 'icon'}) }}</button>
                 {% endfor %}
-                <button type="button" class="icon-button icon-button--small" data-action="editor#quote" title="{{ 'Quote'|trans }}">{{ ux_icon('lucide:text-quote', {class: 'icon'}) }}</button>
-                <button type="button" class="icon-button icon-button--small" data-action="editor#link" title="{{ 'Link (Ctrl+K)'|trans }}">{{ ux_icon('lucide:link', {class: 'icon'}) }}</button>
-                <button type="button" class="icon-button icon-button--small" data-action="editor#exec" data-editor-command-param="removeFormat" title="{{ 'Clear formatting'|trans }}">{{ ux_icon('lucide:remove-formatting', {class: 'icon'}) }}</button>
+                <button type="button" class="icon-button icon-button--small" data-editor-target="button" data-mark="link" data-action="editor#link" title="{{ 'Link (Ctrl+K)'|trans }}" aria-pressed="false">{{ ux_icon('lucide:link', {class: 'icon'}) }}</button>
+                <button type="button" class="icon-button icon-button--small" data-action="editor#clear" title="{{ 'Clear formatting'|trans }}">{{ ux_icon('lucide:remove-formatting', {class: 'icon'}) }}</button>
             </div>
         </div>
 

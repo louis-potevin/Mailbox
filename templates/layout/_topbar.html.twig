@@ -10,9 +10,10 @@
                placeholder="{{ (current ?? null) ? 'Search in {folder}'|trans({folder: folder_name(current)}) : 'Search all mail'|trans }}"
                data-shortcut="/" data-shortcut-label="Search" aria-keyshortcuts="/">
         <kbd class="search__key" aria-hidden="true">/</kbd>
-        <details class="search__help" data-controller="dismiss">
-            <summary class="icon-button" title="{{ 'Search operators'|trans }}">{{ ux_icon('lucide:sliders-horizontal', {class: 'icon'}) }}</summary>
-            <div class="popover popover--right search__operators">
+        {% set pop = 'pop-' ~ random(100000, 99999999) %}
+<span class="search__help">
+            <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'Search operators'|trans }}">{{ ux_icon('lucide:sliders-horizontal', {class: 'icon'}) }}</button>
+            <div popover id="{{ pop }}" class="popover popover--right search__operators">
                 <p class="popover__title">{{ 'Search operators'|trans }}</p>
                 <dl>
                     <dt>from:alice</dt><dd>{{ 'Sender'|trans }}</dd>
@@ -27,18 +28,19 @@
                 </dl>
                 <a class="button button--small" href="{{ path('app_search', {q: query ?? ''}) }}">{{ ux_icon('lucide:globe', {class: 'icon'}) }} {{ 'Search all folders'|trans }}</a>
             </div>
-        </details>
+        </span>
     </form>
 
     <div class="topbar__actions">
         {{ include('layout/_quick.html.twig') }}
         <button class="icon-button" type="button" data-action="shortcuts#help" title="{{ 'Keyboard shortcuts (?)'|trans }}">{{ ux_icon('lucide:keyboard', {class: 'icon'}) }}</button>
         <a class="icon-button" href="{{ path('app_settings') }}" title="{{ 'Settings'|trans }}">{{ ux_icon('lucide:settings', {class: 'icon'}) }}</a>
-        <details class="account" data-controller="dismiss">
-            <summary class="account__button" aria-label="{{ 'Account'|trans }}">
+        {% set pop = 'pop-' ~ random(100000, 99999999) %}
+<span class="account">
+            <button type="button" popovertarget="{{ pop }}" class="account__button" aria-label="{{ 'Account'|trans }}">
                 <span class="avatar avatar--small">{{ (user_settings().displayName ?: app.user.address)|initials }}</span>
-            </summary>
-            <div class="popover popover--right account__menu">
+            </button>
+            <div popover id="{{ pop }}" class="popover popover--right account__menu">
                 <div class="account__who">
                     <span class="avatar">{{ (user_settings().displayName ?: app.user.address)|initials }}</span>
                     <div>
@@ -57,6 +59,6 @@
                     <a href="{{ logout_path() }}" data-turbo="false">{{ ux_icon('lucide:log-out', {class: 'icon'}) }} {{ 'Sign out'|trans }}</a>
                 </nav>
             </div>
-        </details>
+        </span>
     </div>
 </header>

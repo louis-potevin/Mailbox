@@ -59,7 +59,8 @@ final readonly class Composer
 
         if ('forward' === $mode) {
             $draft->subject = self::prefixed('Fwd: ', $original->subject);
-            $draft->html = $this->signature($settings, true).$this->forwardedBlock($original);
+            $draft->html = $this->signature($settings, true);
+            $draft->quote = $this->forwardedBlock($original);
             $draft->sourcePath = $path;
             $draft->sourceUid = $uid;
             foreach ($original->attachments as $file) {
@@ -92,7 +93,8 @@ final readonly class Composer
         $draft->cc = AddressList::format($cc);
         $draft->inReplyTo = $original->messageId;
         $draft->references = array_values(array_filter([...$original->references, $original->messageId]));
-        $draft->html = $this->signature($settings, true).$this->quotedBlock($original);
+        $draft->html = $this->signature($settings, true);
+        $draft->quote = $this->quotedBlock($original);
 
         return $draft;
     }
@@ -123,7 +125,7 @@ final readonly class Composer
         $draft->to = AddressList::format($message->to);
         $draft->cc = AddressList::format($message->cc);
         $draft->subject = $message->subject;
-        $draft->html = $message->html ?? nl2br(htmlspecialchars($message->text));
+        [$draft->html, $draft->quote] = self::splitQuote($message->html ?? nl2br(htmlspecialchars($message->text)));
         $draft->inReplyTo = array_last($message->references);
         $draft->references = $message->references;
         $draft->sourcePath = $drafts;
@@ -239,7 +241,8 @@ final readonly class Composer
             }
         }
 
-        $html = $this->sanitizer->html($draft->html);
+        $html = $this->sanitizer->html($draft->html).$this->sanitizer->html($draft->quote);
+        $html = $this->embedImages($email, $html);
         $email->html('' === $html ? '<p></p>' : $html)->text($this->sanitizer->text($html));
 
         $headers = $email->getHeaders();
@@ -273,6 +276,40 @@ final readonly class Composer
         }
 
         return $email;
+    }
+
+    /**
+     * Pictures placed in the text travel as parts of the message (cid:),
+     * which every mail program shows; data: URLs are often blocked.
+     */
+    private function embedImages(Email $email, string $html): string
+    {
+        $count = 0;
+
+        return (string) preg_replace_callback(
+            '#src="data:(image/(?:png|jpeg|gif|webp));base64,([^"]+)"#',
+            static function (array $m) use ($email, &$count): string {
+                $bytes = base64_decode(html_entity_decode($m[2], \ENT_QUOTES | \ENT_HTML5), true);
+                if (false === $bytes || \strlen($bytes) > self::MAX_ATTACHMENTS_BYTES) {
+                    return 'src=""';
+                }
+                $name = 'image-'.++$count.'.'.substr($m[1], 6);
+                $email->embed($bytes, $name, $m[1]);
+
+                return 'src="cid:'.$name.'"';
+            },
+            $html,
+        );
+    }
+
+    /**
+     * @return array{string, string} what the user wrote, and the quoted message
+     */
+    private static function splitQuote(string $html): array
+    {
+        $at = strpos($html, '<div data-quote=');
+
+        return false === $at ? [$html, ''] : [substr($html, 0, $at), substr($html, $at)];
     }
 
     private function signature(UserSettings $settings, bool $reply): string
@@ -310,7 +347,7 @@ final readonly class Composer
             $lines[] = 'Cc: '.implode(', ', array_map(strval(...), $original->cc));
         }
 
-        return '<div class="forwarded"><p>'.implode('<br>', array_map(htmlspecialchars(...), $lines)).'</p>'.$this->originalBody($original).'</div>';
+        return '<div data-quote="1"><p>'.implode('<br>', array_map(htmlspecialchars(...), $lines)).'</p>'.$this->originalBody($original).'</div>';
     }
 
     private function date(MessageView $message): string

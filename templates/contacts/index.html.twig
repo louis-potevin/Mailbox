@@ -55,7 +55,7 @@
                     {% if selected.id %}
                         <a class="button button--small button--primary" href="{{ path('app_compose', {to: selected.name ? selected.name ~ ' <' ~ selected.address ~ '>' : selected.address}) }}" data-turbo-frame="compose-dock">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} {{ 'Write'|trans }}</a>
                         <a class="button button--small" href="{{ path('app_search', {q: 'from:' ~ selected.address}) }}">{{ ux_icon('lucide:search', {class: 'icon'}) }} {{ 'Messages'|trans }}</a>
-                        <form method="post" action="{{ path('app_contacts_delete', {id: selected.id}) }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete {name} from your contacts?'|trans({name: selected.label}) }}">
+                        <form method="post" action="{{ path('app_contacts_delete', {id: selected.id}) }}" data-turbo-confirm="{{ 'Delete {name} from your contacts?'|trans({name: selected.label}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('contacts') }}">
                             <button class="icon-button" title="{{ 'Delete'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
                         </form>

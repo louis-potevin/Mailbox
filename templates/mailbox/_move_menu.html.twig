@@ -1,7 +1,8 @@
 {# Move menu for a form (bulk list or reading pane). #}
-<details class="menu-button" data-controller="dismiss">
-    <summary class="icon-button" title="{{ 'Move to'|trans }}" {% if shortcut ?? false %}data-shortcut="v" data-shortcut-label="Move to"{% endif %}>{{ ux_icon('lucide:folder-input', {class: 'icon'}) }}</summary>
-    <div class="popover menu">
+{% set pop = 'pop-' ~ random(100000, 99999999) %}
+<span class="menu-button">
+    <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'Move to'|trans }}" {% if shortcut ?? false %}data-shortcut="v" data-shortcut-label="Move to"{% endif %}>{{ ux_icon('lucide:folder-input', {class: 'icon'}) }}</button>
+    <div popover id="{{ pop }}" class="popover menu">
         <p class="popover__title">{{ 'Move to'|trans }}</p>
         {% for f in folders|filter(f => f.path != ((current ?? null) ? current.path : '') and not f.is('\\Drafts') and not f.is('\\Sent')) %}
             <button form="{{ form }}" name="move_to" value="{{ f.path }}">
@@ -9,4 +10,4 @@
             </button>
         {% endfor %}
     </div>
-</details>
+</span>

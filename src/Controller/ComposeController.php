@@ -154,6 +154,7 @@ final class ComposeController extends AbstractController
     {
         // Shown again after an error: clean what the browser sent.
         $draft->html = $this->sanitizer->html($draft->html);
+        $draft->quote = $this->sanitizer->html($draft->quote);
         $context = [
             'draft' => $draft,
             'error' => $error,

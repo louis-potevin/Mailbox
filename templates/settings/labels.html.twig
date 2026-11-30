@@ -42,9 +42,10 @@
                         <div class="item__main">
                             <a href="{{ path('app_label', {id: l.id}) }}"><strong>{{ l.name }}</strong></a>
                         </div>
-                        <details class="menu-button" data-controller="dismiss">
-                            <summary class="icon-button" title="{{ 'Edit'|trans }}">{{ ux_icon('lucide:pencil', {class: 'icon'}) }}</summary>
-                            <form class="popover popover--right stack-form" method="post" action="{{ path('app_settings_labels') }}">
+                        {% set pop = 'pop-' ~ random(100000, 99999999) %}
+<span class="menu-button">
+                            <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'Edit'|trans }}">{{ ux_icon('lucide:pencil', {class: 'icon'}) }}</button>
+                            <form popover id="{{ pop }}" class="popover popover--right stack-form" method="post" action="{{ path('app_settings_labels') }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                                 <input type="hidden" name="do" value="update">
                                 <input type="hidden" name="id" value="{{ l.id }}">
@@ -52,8 +53,8 @@
                                 {{ _self.hues(l.hue, 'hue') }}
                                 <button class="button button--small button--primary">{{ 'Save'|trans }}</button>
                             </form>
-                        </details>
-                        <form method="post" action="{{ path('app_settings_labels') }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete “{name}”? Messages keep their folders.'|trans({name: l.name}) }}">
+                        </span>
+                        <form method="post" action="{{ path('app_settings_labels') }}" data-turbo-confirm="{{ 'Delete “{name}”? Messages keep their folders.'|trans({name: l.name}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                             <input type="hidden" name="do" value="delete">
                             <input type="hidden" name="id" value="{{ l.id }}">

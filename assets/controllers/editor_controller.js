@@ -1,80 +1,108 @@
 import { Controller } from '@hotwired/stimulus';
+import { Editor } from '@tiptap/core';
+import { StarterKit } from '@tiptap/starter-kit';
+import { Placeholder } from '@tiptap/extension-placeholder';
+import { Image } from '@tiptap/extension-image';
 import { t } from '../i18n.js';
+import { promptUrl } from '../dialog.js';
+import { nonce } from '../csp.js';
 
+/* stimulusFetch: 'lazy' */
 /*
- * A small rich text editor (bold, italic, lists, quotes, links). The HTML is
- * copied to a hidden field; the server cleans it before sending.
+ * Rich text editor (Tiptap). Only what its schema knows can be written or
+ * pasted; the server cleans the result again. Pasted or dropped pictures
+ * are placed in the text. The quoted message stays outside the editor, so
+ * its formatting is kept as it was.
  */
+const MAX_IMAGE = 5 * 1024 * 1024;
+
 export default class extends Controller {
-    static targets = ['area', 'output', 'more'];
+    static targets = ['area', 'output', 'button', 'quote', 'more', 'quoteField'];
+    static values = { placeholder: String };
 
     connect() {
-        this.sync();
-        // The quoted message is folded until asked for.
-        const quote = this.areaTarget.querySelector('[data-quote]');
-        if (quote && !this.element.dataset.unfolded) {
-            quote.classList.add('is-folded');
-            this.moreTarget.hidden = false;
+        this.editor = new Editor({
+            element: this.areaTarget,
+            content: this.outputTarget.value,
+            injectNonce: nonce,
+            autofocus: this.areaTarget.hasAttribute('data-focus') && !this.element.closest('form').dataset.moved ? 'start' : false,
+            extensions: [
+                StarterKit.configure({ heading: false, codeBlock: false, horizontalRule: false, link: { openOnClick: false, protocols: ['http', 'https', 'mailto'] } }),
+                Placeholder.configure({ placeholder: this.placeholderValue }),
+                Image.configure({ allowBase64: true }),
+            ],
+            editorProps: {
+                attributes: { class: 'editor__text', role: 'textbox', 'aria-multiline': 'true', 'aria-label': this.placeholderValue },
+                handlePaste: (view, event) => this.images(event.clipboardData),
+                handleDrop: (view, event, slice, moved) => !moved && this.images(event.dataTransfer),
+                handleKeyDown: (view, event) => {
+                    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+                        event.preventDefault();
+                        this.link();
+                        return true;
+                    }
+                    return false;
+                },
+            },
+            onUpdate: () => {
+                this.outputTarget.value = this.editor.getHTML();
+                this.outputTarget.dispatchEvent(new Event('input', { bubbles: true }));
+            },
+            onTransaction: () => this.state(),
+        });
+    }
+
+    disconnect() {
+        this.outputTarget.value = this.editor.getHTML();
+        this.editor.destroy();
+    }
+
+    run({ params: { command } }) {
+        this.editor.chain().focus()[command]().run();
+    }
+
+    clear() {
+        this.editor.chain().focus().unsetAllMarks().clearNodes().run();
+    }
+
+    async link() {
+        if (this.editor.isActive('link')) {
+            this.editor.chain().focus().extendMarkRange('link').unsetLink().run();
+            return;
         }
-        if (this.element.dataset.placed) return;
-        this.element.dataset.placed = '1';
-        const range = document.createRange();
-        range.setStart(this.areaTarget, 0);
-        range.collapse(true);
-        this.caret = range;
-        this.areaTarget.addEventListener('focus', () => {
-            const selection = window.getSelection();
-            selection.removeAllRanges();
-            selection.addRange(this.caret);
-        }, { once: true });
+        const url = await promptUrl(t('Link address'));
+        if (!url) return;
+        const chain = this.editor.chain().focus();
+        if (this.editor.state.selection.empty) chain.insertContent({ type: 'text', text: url, marks: [{ type: 'link', attrs: { href: url } }] }).run();
+        else chain.setLink({ href: url }).run();
+    }
+
+    images(transfer) {
+        const files = [...(transfer?.files ?? [])].filter((file) => /^image\/(png|jpeg|gif|webp)$/.test(file.type) && file.size <= MAX_IMAGE);
+        // Other files are attachments.
+        if (files.length === 0 || files.length !== transfer.files.length) return false;
+        files.forEach(async (file) => {
+            const reader = new FileReader();
+            reader.addEventListener('load', () => this.editor.chain().focus().setImage({ src: reader.result, alt: file.name }).run(), { once: true });
+            reader.readAsDataURL(file);
+        });
+        return true;
+    }
+
+    /* Toolbar buttons show what applies at the cursor. */
+    state() {
+        this.buttonTargets.forEach((button) => button.setAttribute('aria-pressed', String(this.editor?.isActive(button.dataset.mark) ?? false)));
     }
 
     unfold() {
-        this.element.dataset.unfolded = '1';
-        this.areaTarget.querySelector('[data-quote]')?.classList.remove('is-folded');
-        this.moreTarget.hidden = true;
+        this.quoteTarget.hidden = !this.quoteTarget.hidden;
+        this.moreTarget.setAttribute('aria-expanded', String(!this.quoteTarget.hidden));
     }
 
-    exec({ params: { command } }) {
-        this.areaTarget.focus();
-        document.execCommand(command, false, null);
-        this.sync();
-    }
-
-    quote() {
-        this.areaTarget.focus();
-        document.execCommand('formatBlock', false, 'blockquote');
-        this.sync();
-    }
-
-    link() {
-        const url = window.prompt(t('Link address (https://…)'));
-        if (!url) return;
-        if (!/^(https?:\/\/|mailto:)/i.test(url.trim())) {
-            window.alert(t('Links must start with https://, http:// or mailto:'));
-            return;
-        }
-        this.areaTarget.focus();
-        document.execCommand('createLink', false, url.trim());
-        this.sync();
-    }
-
-    key(event) {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-            event.preventDefault();
-            this.link();
-        }
-    }
-
-    /* Pasted content arrives as plain text: no foreign styles or scripts. */
-    paste(event) {
-        const text = event.clipboardData?.getData('text/plain');
-        if (text === undefined) return;
-        event.preventDefault();
-        document.execCommand('insertText', false, text);
-    }
-
-    sync() {
-        this.outputTarget.value = this.areaTarget.innerHTML;
+    removeQuote() {
+        this.quoteFieldTarget.value = '';
+        this.quoteTarget.remove();
+        this.moreTarget.remove();
+        this.quoteFieldTarget.dispatchEvent(new Event('input', { bubbles: true }));
     }
 }

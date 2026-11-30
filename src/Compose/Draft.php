@@ -19,6 +19,9 @@ final class Draft
     /** Body from the editor (sanitized before use). */
     public string $html = '';
 
+    /** Quoted or forwarded message, kept out of the editor (sanitized before use). */
+    public string $quote = '';
+
     /** Message-ID this one answers, and the thread's References. */
     public ?string $inReplyTo = null;
     /** @var list<string> */
@@ -55,7 +58,8 @@ final class Draft
         $draft->cc = self::line($p->getString('cc'));
         $draft->bcc = self::line($p->getString('bcc'));
         $draft->subject = mb_substr(self::line($p->getString('subject')), 0, 300);
-        $draft->html = mb_substr($p->getString('html'), 0, 2_000_000);
+        $draft->html = mb_substr($p->getString('html'), 0, 40_000_000);
+        $draft->quote = mb_substr($p->getString('quote'), 0, 2_000_000);
         $draft->inReplyTo = self::messageId($p->getString('in_reply_to'));
         $draft->references = array_values(array_filter(array_map(self::messageId(...), explode(' ', $p->getString('references')))));
         $draft->replyPath = $p->getString('reply_path') ?: null;

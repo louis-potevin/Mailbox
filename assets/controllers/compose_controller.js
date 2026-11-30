@@ -1,5 +1,6 @@
 import { Controller } from '@hotwired/stimulus';
 import { t } from '../i18n.js';
+import { confirmDialog } from '../dialog.js';
 
 /*
  * The compose form. It saves the draft while the user writes, and when it
@@ -91,9 +92,14 @@ export default class extends Controller {
 
     /* Any submit button: wait for a running save, then close for good. */
     async submitting(event) {
-        if (event.submitter?.value === 'discard' && this.element.dataset.dirty && document.body.dataset.confirm !== 'off' && !window.confirm(t('Discard this message?'))) {
+        if (event.submitter?.value === 'discard' && this.element.dataset.touched && !this.element.dataset.settled) {
             event.preventDefault();
             event.stopImmediatePropagation();
+            const { submitter } = event;
+            if (await confirmDialog(t('Discard this message?'))) {
+                this.element.dataset.settled = '1';
+                this.element.requestSubmit(submitter);
+            }
             return;
         }
         // Nothing written: closing leaves no draft behind.

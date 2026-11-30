@@ -63,7 +63,7 @@
         {% if row_folder.allows('trash') %}
             <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:trash" formaction="{{ action }}" title="{{ 'Move to Trash'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
         {% else %}
-            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:delete" formaction="{{ action }}" title="{{ 'Delete for good'|trans }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete for good? It cannot be recovered.'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:delete" formaction="{{ action }}" title="{{ 'Delete for good'|trans }}" data-turbo-confirm="{{ 'Delete for good? It cannot be recovered.'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
         {% endif %}
     </div>
 </li>

@@ -1,8 +1,9 @@
 {# Label menu: applies a label (or removes it when already there). #}
 {% set existing = existing ?? [] %}
-<details class="menu-button" data-controller="dismiss">
-    <summary class="icon-button" title="{{ 'Labels'|trans }}" {% if shortcut ?? false %}data-shortcut="l" data-shortcut-label="Labels"{% endif %}>{{ ux_icon('lucide:tag', {class: 'icon'}) }}</summary>
-    <div class="popover menu">
+{% set pop = 'pop-' ~ random(100000, 99999999) %}
+<span class="menu-button">
+    <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'Labels'|trans }}" {% if shortcut ?? false %}data-shortcut="l" data-shortcut-label="Labels"{% endif %}>{{ ux_icon('lucide:tag', {class: 'icon'}) }}</button>
+    <div popover id="{{ pop }}" class="popover menu">
         <p class="popover__title">{{ 'Labels'|trans }}</p>
         {% for l in user_labels() %}
             {% set has = l.keyword in existing %}
@@ -15,4 +16,4 @@
         <hr>
         <a href="{{ path('app_settings_labels') }}">{{ ux_icon('lucide:settings-2', {class: 'icon'}) }} {{ 'Manage labels'|trans }}</a>
     </div>
-</details>
+</span>

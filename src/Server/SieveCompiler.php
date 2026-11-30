@@ -104,7 +104,7 @@ final class SieveCompiler
 
     /**
      * @param array<'field'|'operator'|'value', string> $condition
-     * @param list<string>                                          $requires
+     * @param list<string>                              $requires
      */
     private function test(array $condition, array &$requires): ?string
     {
@@ -143,7 +143,7 @@ final class SieveCompiler
 
     /**
      * @param array<'type'|'value', string> $action
-     * @param list<string>                       $requires
+     * @param list<string>                  $requires
      */
     private function action(array $action, array &$requires, callable $folderName): ?string
     {

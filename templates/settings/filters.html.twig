@@ -38,7 +38,7 @@
                         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                         <button class="switch-button" role="switch" aria-checked="{{ f.enabled ? 'true' : 'false' }}" title="{{ f.enabled ? 'Turn off'|trans : 'Turn on'|trans }}"><span></span></button>
                     </form>
-                    <form method="post" action="{{ path('app_settings_filters_do', {id: f.id, do: 'delete'}) }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete “{name}”?'|trans({name: f.name}) }}">
+                    <form method="post" action="{{ path('app_settings_filters_do', {id: f.id, do: 'delete'}) }}" data-turbo-confirm="{{ 'Delete “{name}”?'|trans({name: f.name}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                         <button class="icon-button" title="{{ 'Delete'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
                     </form>

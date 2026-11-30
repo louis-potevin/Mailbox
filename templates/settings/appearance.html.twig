@@ -109,7 +109,7 @@
                         </div>
                         <a class="icon-button" href="{{ path('app_settings_theme_edit', {id: theme.id}) }}" title="{{ 'Edit'|trans }}">{{ ux_icon('lucide:pencil', {class: 'icon'}) }}</a>
                         <a class="icon-button" href="{{ path('app_settings_theme_export', {id: theme.id}) }}" title="{{ 'Export as JSON'|trans }}" data-turbo="false">{{ ux_icon('lucide:download', {class: 'icon'}) }}</a>
-                        <form method="post" action="{{ path('app_settings_theme_delete', {id: theme.id}) }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete “{name}”?'|trans({name: theme.name}) }}">
+                        <form method="post" action="{{ path('app_settings_theme_delete', {id: theme.id}) }}" data-turbo-confirm="{{ 'Delete “{name}”?'|trans({name: theme.name}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                             <button class="icon-button" title="{{ 'Delete'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
                         </form>
