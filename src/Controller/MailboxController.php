@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\Label;
 use App\Imap\SearchCriteria;
+use App\Mail\FolderView;
 use App\Mail\MailboxReader;
 use App\Mail\MailboxWriter;
 use App\Mail\SearchQuery;
@@ -42,16 +43,33 @@ final class MailboxController extends AbstractController
     {
         $folder = $this->reader->folder($path) ?? throw new NotFoundHttpException(sprintf('No folder "%s".', $path));
         $query = SearchQuery::parse($request->query->getString('q'));
-        $page = $this->reader->page($path, $request->query->getInt('page', 1), $query->isEmpty() ? null : $this->criteria($query));
 
-        return $this->renderList($request, [
+        return $this->renderList($request, $this->folderView($folder, $request, $query));
+    }
+
+    /**
+     * @return array<string, mixed> the list of a folder: filter, search, page
+     */
+    private function folderView(FolderView $folder, Request $request, SearchQuery $query): array
+    {
+        $filter = \in_array($request->query->getString('filter'), ['unread', 'starred'], true) ? $request->query->getString('filter') : 'all';
+        $criteria = $this->criteria($query);
+        if ('all' !== $filter) {
+            $criteria->flag('unread' === $filter ? 'UNSEEN' : 'FLAGGED');
+        }
+        // A search shows the messages it found, not whole conversations.
+        $conversations = $query->isEmpty() && 'all' === $filter && !$folder->is('\\Drafts')
+            && $this->settings->forAddress($this->address())->conversationView;
+
+        return [
             'view' => 'folder',
             'title' => $folder->isInbox() ? 'Inbox' : $folder->name,
             'current' => $folder,
             'query' => $query->raw,
-            'page' => $page,
-            'route' => ['app_folder', ['path' => $path]],
-        ]);
+            'filter' => $filter,
+            'page' => $this->reader->page($folder->path, $request->query->getInt('page', 1), $criteria, $conversations),
+            'route' => ['app_folder', array_filter(['path' => $folder->path, 'q' => $query->raw, 'filter' => 'all' === $filter ? null : $filter])],
+        ];
     }
 
     #[Route('/starred', name: 'app_starred', methods: ['GET'])]
@@ -111,10 +129,16 @@ final class MailboxController extends AbstractController
         } catch (\InvalidArgumentException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
-        $folder = $this->reader->folder($path);
         $conversation = $settings->conversationView ? $this->reader->conversation($path, $message) : [];
+        // Opening a conversation reads all of it.
+        if ('always' === $settings->markAsRead) {
+            $unread = array_filter($conversation, static fn ($m) => !$m->seen && $m->folder === $path && $m->uid !== $uid);
+            $this->reader->markSeen($path, array_map(static fn ($m) => $m->uid, array_values($unread)));
+        }
+        $folder = $this->reader->folder($path);
+        $threadUids = array_values(array_unique([$uid, ...array_map(static fn ($m) => $m->uid, array_filter($conversation, static fn ($m) => $m->folder === $path))]));
 
-        $context = ['message' => $message, 'folder' => $folder, 'folders' => $this->reader->folders(), 'show_images' => $showImages, 'conversation' => $conversation];
+        $context = ['thread_uids' => $threadUids, 'message' => $message, 'folder' => $folder, 'folders' => $this->reader->folders(), 'show_images' => $showImages, 'conversation' => $conversation];
 
         // Opened in the reading pane: only the pane is replaced, the list and
         // the folders stay as they are.
@@ -124,16 +148,25 @@ final class MailboxController extends AbstractController
         if (null === $folder) {
             throw new NotFoundHttpException();
         }
-        $page = $this->reader->page($path, $request->query->getInt('page', 1));
 
-        return $this->renderList($request, [
-            'view' => 'folder',
-            'title' => $folder->isInbox() ? 'Inbox' : $folder->name,
-            'current' => $folder,
-            'query' => '',
-            'page' => $page,
-            'route' => ['app_folder', ['path' => $path]],
-        ] + $context);
+        return $this->renderList($request, $this->folderView($folder, $request, SearchQuery::parse('')) + $context);
+    }
+
+    /**
+     * One message of a conversation, unfolded in the reading pane.
+     */
+    #[Route('/part/{uid}/{path}', name: 'app_message_part', requirements: ['uid' => '\d+', 'path' => '.+'], methods: ['GET'])]
+    public function part(int $uid, string $path, Request $request): Response
+    {
+        $settings = $this->settings->forAddress($this->address());
+        $showImages = $request->query->getBoolean('images') || $settings->alwaysShowImages;
+        try {
+            $message = $this->reader->message($path, $uid, $showImages, 'always' === $settings->markAsRead);
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+
+        return $this->render('mailbox/_part.html.twig', ['message' => $message, 'folder' => $this->reader->folder($path), 'show_images' => $showImages]);
     }
 
     #[Route('/attachment/{uid}/{index}/{path}', name: 'app_attachment', requirements: ['uid' => '\d+', 'path' => '.+', 'index' => '\d+'], methods: ['GET'])]
@@ -216,10 +249,11 @@ final class MailboxController extends AbstractController
         // A button of one row sends "single" (uid:action); the toolbar sends
         // the selected uids and "action".
         $single = $payload->getString('single');
-        if (1 === preg_match('/^(\d+):([a-z-]+)$/', $single, $m)) {
-            [$uids, $action] = [[(int) $m[1]], $m[2]];
+        if (1 === preg_match('/^(\d+(?:,\d+)*):([a-z-]+)$/', $single, $m)) {
+            [$uids, $action] = [array_map('intval', explode(',', $m[1])), $m[2]];
         } else {
-            $uids = array_map('intval', $payload->all('uids'));
+            // A selected line may stand for a whole conversation ("12,15").
+            $uids = array_map('intval', explode(',', implode(',', array_filter($payload->all('uids'), 'is_string'))));
             $action = $payload->getString('action');
         }
         $target = $payload->getString('target') ?: null;
@@ -232,9 +266,10 @@ final class MailboxController extends AbstractController
 
         // From the reading pane: after a move, open the next message; after
         // a change that keeps it in place, show it again.
-        $fromReader = 'next' === $payload->getString('then') && 1 === \count($uids);
+        $fromReader = 'next' === $payload->getString('then') && [] !== $uids;
+        $opened = $payload->getInt('opened') ?: ($uids[0] ?? 0);
         $moves = \in_array($action, ['archive', 'trash', 'junk', 'not-junk', 'delete', 'move', 'restore'], true);
-        $next = $fromReader && $moves ? $this->neighbour($path, $uids[0]) : null;
+        $next = $fromReader && $moves ? $this->neighbour($path, $uids) : null;
 
         try {
             $done = $this->writer->apply($path, $uids, $action, $target);
@@ -248,7 +283,7 @@ final class MailboxController extends AbstractController
             return $this->redirectToRoute('app_message', ['uid' => $next, 'path' => $path], Response::HTTP_SEE_OTHER);
         }
         if ($fromReader && !$moves && 'unread' !== $action) {
-            return $this->redirectToRoute('app_message', ['uid' => $uids[0], 'path' => $path], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_message', ['uid' => $opened, 'path' => $path], Response::HTTP_SEE_OTHER);
         }
 
         return $this->redirect(self::isLocal($back) ? $back : $this->generateUrl('app_folder', ['path' => $path]), Response::HTTP_SEE_OTHER);
@@ -275,7 +310,7 @@ final class MailboxController extends AbstractController
      */
     private function renderList(Request $request, array $context): Response
     {
-        $context += ['message' => null, 'folder' => null, 'show_images' => false, 'conversation' => [], 'label' => null];
+        $context += ['message' => null, 'folder' => null, 'show_images' => false, 'conversation' => [], 'thread_uids' => [], 'label' => null, 'filter' => 'all'];
         $context['folders'] = $this->reader->folders();
 
         return $this->render('mailbox/index.html.twig', $context);
@@ -291,21 +326,23 @@ final class MailboxController extends AbstractController
     /**
      * The message shown after acting on one: the next older one, or the
      * newer one at the end of the list.
+     *
+     * @param list<int> $uids
      */
-    private function neighbour(string $path, int $uid): ?int
+    private function neighbour(string $path, array $uids): ?int
     {
         try {
-            $page = $this->reader->page($path, 1);
+            $page = $this->reader->page($path, 1, null, $this->settings->forAddress($this->address())->conversationView);
         } catch (\InvalidArgumentException) {
             return null;
         }
-        $uids = array_map(static fn ($m) => $m->uid, $page->messages);
-        $index = array_search($uid, $uids, true);
-        if (false === $index) {
-            return null;
+        foreach ($page->messages as $i => $line) {
+            if ([] !== array_intersect([$line->uid, ...$line->threadUids], $uids)) {
+                return ($page->messages[$i + 1] ?? $page->messages[$i - 1] ?? null)?->uid;
+            }
         }
 
-        return $uids[$index + 1] ?? $uids[$index - 1] ?? null;
+        return null;
     }
 
     private function ownLabel(int $id): Label

@@ -196,6 +196,33 @@ final class ImapClient
     }
 
     /**
+     * Matching messages grouped into conversations (THREAD=REFS, RFC 5256),
+     * the most recently active first. One message per group when the server
+     * cannot thread.
+     *
+     * @return list<list<int>> UIDs of each conversation, oldest first
+     */
+    public function threads(SearchCriteria $criteria): array
+    {
+        if (!$this->has('THREAD=REFS')) {
+            return array_map(static fn (int $uid) => [$uid], $this->searchUids($criteria));
+        }
+        [$text, $values] = $criteria->compile();
+        $response = $this->command('UID THREAD REFS UTF-8 '.$text, $values);
+        $threads = [];
+        foreach ($response->first('THREAD') ?? [] as $tree) {
+            $uids = [];
+            $flat = (array) $tree;
+            array_walk_recursive($flat, static function (mixed $uid) use (&$uids): void { $uids[] = (int) $uid; });
+            sort($uids);
+            $threads[] = $uids;
+        }
+
+        // The server puts the most recently active last.
+        return array_reverse($threads);
+    }
+
+    /**
      * @param list<int>    $uids
      * @param list<string> $items FETCH items, e.g. ['FLAGS', 'BODYSTRUCTURE']
      *

@@ -26,6 +26,9 @@ final class SeedData
         ];
     }
 
+    /** Labels of every account, with their hue. */
+    public const LABELS = ['Famille' => 5, 'Travail' => 8, 'À payer' => 1];
+
     /** Folders created in every mailbox, besides the special ones. */
     public const FOLDERS = ['Projets', 'Projets/Mailbox', 'Factures', 'Voyages'];
 
@@ -44,11 +47,11 @@ final class SeedData
                 'text' => "Bonjour,\n\nAu sommaire aujourd'hui : l'hiver arrive plus tôt que prévu, un nouveau musée ouvre à Bordeaux, et nos conseils pour bien préparer les fêtes.\n\nBonne lecture !"],
             ['from' => ['no-reply@sncf-connect.example', 'SNCF Connect'], 'subject' => 'Votre e-billet Paris → Angoulême', 'age' => 20, 'folder' => 'Voyages', 'seen' => true, 'attach' => ['e-billet.pdf'],
                 'text' => "Bonjour,\n\nVoici votre e-billet pour le trajet Paris Montparnasse → Angoulême.\nDépart vendredi 6 décembre à 17h52, voiture 12, place 64.\n\nPrésentez ce billet à bord, sur votre téléphone ou imprimé.\n\nBon voyage !"],
-            ['from' => ['factures@free-mobile.example', 'Free Mobile'], 'subject' => 'Votre facture de novembre', 'age' => 52, 'folder' => 'Factures', 'seen' => true, 'attach' => ['facture-novembre.pdf'],
+            ['from' => ['factures@free-mobile.example', 'Free Mobile'], 'subject' => 'Votre facture de novembre', 'label' => 'À payer', 'age' => 52, 'folder' => 'Factures', 'seen' => true, 'attach' => ['facture-novembre.pdf'],
                 'text' => "Bonjour,\n\nVotre facture de novembre d'un montant de 9,99 € est disponible.\nElle sera prélevée le 5 décembre sur votre compte.\n\nL'équipe Free Mobile"],
             ['from' => ['security@pass.example', 'Proton Pass'], 'subject' => 'Nouvelle connexion sur Linux', 'age' => 30, 'folder' => 'INBOX', 'seen' => true,
                 'text' => "Nous avons remarqué une nouvelle connexion à votre compte depuis Firefox sur Linux, en France.\n\nSi c'est bien vous, vous pouvez ignorer ce message. Sinon, changez votre mot de passe immédiatement."],
-            ['from' => ['digest@notion.example', 'Notion'], 'subject' => 'Weekly digest: 3 pages updated', 'age' => 70, 'folder' => 'INBOX', 'seen' => true,
+            ['from' => ['digest@notion.example', 'Notion'], 'subject' => 'Weekly digest: 3 pages updated', 'label' => 'Travail', 'age' => 70, 'folder' => 'INBOX', 'seen' => true,
                 'text' => "Here is what happened in your workspace this week:\n\n- Product plan was edited by Hugo\n- Roadmap Q1 has 4 new comments\n- Meeting notes (Monday) was created"],
             ['from' => ['commandes@librairie.example', 'La Librairie du Centre'], 'subject' => 'Votre commande n°48213 est prête', 'age' => 96, 'folder' => 'INBOX', 'seen' => true, 'flagged' => true,
                 'text' => "Bonjour,\n\nVotre commande est arrivée en magasin :\n- « L'Art de la simplicité », Dominique Loreau\n- « Clean Code », Robert C. Martin\n\nVous pouvez venir la retirer du mardi au samedi, de 10h à 19h."],
@@ -58,7 +61,7 @@ final class SeedData
                 'text' => "Bonjour,\n\nVotre relevé de compte du mois de novembre est disponible dans votre espace client et en pièce jointe."],
             ['from' => ['newsletter@design.example', 'Design Weekly'], 'subject' => 'Dark mode done right: 7 lessons', 'age' => 150, 'folder' => 'INBOX', 'seen' => true, 'html' => 'design',
                 'text' => "This week: how to design a dark mode that is not just inverted colours, why contrast ratios matter, and a free icon set."],
-            ['from' => ['photos@cloud.example', 'Mes Photos'], 'subject' => 'Vos souvenirs d\'il y a un an', 'age' => 260, 'folder' => 'INBOX', 'seen' => true, 'attach' => ['souvenir.png'],
+            ['from' => ['photos@cloud.example', 'Mes Photos'], 'subject' => 'Vos souvenirs d\'il y a un an', 'label' => 'Famille', 'age' => 260, 'folder' => 'INBOX', 'seen' => true, 'attach' => ['souvenir.png'],
                 'text' => "Il y a un an, vous étiez à la montagne. Revivez ce moment avec vos photos du 30 novembre dernier."],
             ['from' => ['airfrance@voyage.example', 'Compagnie Aérienne'], 'subject' => 'Confirmation de réservation – Lisbonne', 'age' => 400, 'folder' => 'Voyages', 'seen' => true, 'flagged' => true, 'attach' => ['reservation-lisbonne.pdf'],
                 'text' => "Votre vol pour Lisbonne est confirmé.\nAller : 14 février, 7h35. Retour : 18 février, 19h10.\nRéférence de réservation : QX7P2L."],

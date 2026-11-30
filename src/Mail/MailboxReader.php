@@ -98,15 +98,29 @@ final class MailboxReader
      *
      * @throws \InvalidArgumentException when the folder does not exist
      */
-    public function page(string $folderPath, int $page, ?SearchCriteria $criteria = null): MessagePage
+    public function page(string $folderPath, int $page, ?SearchCriteria $criteria = null, bool $conversations = false): MessagePage
     {
         $client = $this->select($folderPath);
-        $uids = $client->searchUids($criteria ?? SearchCriteria::all());
-        $total = \count($uids);
+        $criteria ??= SearchCriteria::all();
+        $groups = $conversations ? $client->threads($criteria) : array_map(static fn (int $uid) => [$uid], $client->searchUids($criteria));
+        $total = \count($groups);
         $page = max(1, min($page, max(1, (int) ceil($total / self::PER_PAGE))));
-        $pageUids = \array_slice($uids, ($page - 1) * self::PER_PAGE, self::PER_PAGE);
+        $groups = \array_slice($groups, ($page - 1) * self::PER_PAGE, self::PER_PAGE);
 
-        return new MessagePage($this->summaries($client, $pageUids, $folderPath), $page, self::PER_PAGE, $total);
+        $byUid = [];
+        foreach ($this->summaries($client, array_merge(...$groups ?: [[]]), $folderPath) as $summary) {
+            $byUid[$summary->uid] = $summary;
+        }
+        $lines = [];
+        foreach ($groups as $uids) {
+            $messages = array_values(array_filter(array_map(static fn (int $uid) => $byUid[$uid] ?? null, $uids)));
+            usort($messages, static fn (MessageSummary $a, MessageSummary $b) => $a->date <=> $b->date);
+            if ([] !== $messages) {
+                $lines[] = MessageSummary::conversation($messages);
+            }
+        }
+
+        return new MessagePage($lines, $page, self::PER_PAGE, $total);
     }
 
     /**
@@ -225,6 +239,17 @@ final class MailboxReader
     }
 
     /**
+     * @param list<int> $uids
+     */
+    public function markSeen(string $folderPath, array $uids): void
+    {
+        if ([] !== $uids) {
+            $this->select($folderPath)->store($uids, ['\\Seen'], true);
+            $this->folders = null;
+        }
+    }
+
+    /**
      * An attachment's content, decoded.
      *
      * @return array{filename: string, mimeType: string, content: string}
@@ -267,8 +292,11 @@ final class MailboxReader
         if ([] === $ids) {
             return [];
         }
-        // The folder of the message, plus Sent for the user's own replies.
-        $folders = array_unique(array_filter([$folderPath, $this->special('\\Sent')?->path]));
+        // The folder of the message, and both sides of an exchange.
+        $folders = array_unique(array_filter([$folderPath, 'INBOX', $this->special('\\Sent')?->path]));
+        if ($this->folder($folderPath)?->is('\\Trash') || $this->folder($folderPath)?->is('\\Junk')) {
+            $folders = [$folderPath];
+        }
         $client = $this->mailbox->client();
         $found = [];
         foreach ($folders as $path) {

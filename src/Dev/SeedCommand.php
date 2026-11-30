@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Dev;
 
+use App\Entity\Contact;
+use App\Entity\Label;
 use App\Mail\ImapConnector;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -32,8 +35,10 @@ final class SeedCommand extends Command
     private array $queue = [];
     private \DateTimeImmutable $now;
 
-    public function __construct(private readonly ImapConnector $imap)
-    {
+    public function __construct(
+        private readonly ImapConnector $imap,
+        private readonly EntityManagerInterface $em,
+    ) {
         parent::__construct();
         $this->now = new \DateTimeImmutable();
     }
@@ -69,12 +74,13 @@ final class SeedCommand extends Command
             }
         }
 
+        $keywords = $this->addressBook($accounts);
         $count = 0;
         foreach ($accounts as $address => $account) {
             foreach (SeedData::external() as $i => $m) {
                 $email = $this->email($m, $address, $account['name'])->from(new Address(...$m['from']));
                 $email->getHeaders()->addIdHeader('Message-ID', sprintf('ext%d.%s@seed.mail.test', $i, md5($address)));
-                $this->append($address, $m['folder'], $email, $m['age'], $this->flags($m));
+                $this->append($address, $m['folder'], $email, $m['age'], isset($m['label']) ? [...$this->flags($m), $keywords[$address][$m['label']]] : $this->flags($m));
                 ++$count;
             }
             foreach (SeedData::drafts() as $i => $d) {
@@ -132,6 +138,35 @@ final class SeedCommand extends Command
         ));
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * Contacts (the other accounts) and labels of every account.
+     *
+     * @param array<string, array{name: string}> $accounts
+     *
+     * @return array<string, array<string, string>> IMAP keyword by account and label
+     */
+    private function addressBook(array $accounts): array
+    {
+        $keywords = [];
+        foreach ($accounts as $owner => $_) {
+            foreach ($accounts as $address => $account) {
+                if ($address !== $owner && null === $this->em->getRepository(Contact::class)->findOneBy(['owner' => $owner, 'address' => $address])) {
+                    $this->em->persist(new Contact($owner, $address, $account['name']));
+                }
+            }
+            foreach (SeedData::LABELS as $name => $hue) {
+                $label = $this->em->getRepository(Label::class)->findOneBy(['owner' => $owner, 'name' => $name]) ?? new Label($owner);
+                $label->name = $name;
+                $label->hue = $hue;
+                $this->em->persist($label);
+                $keywords[$owner][$name] = $label->keyword;
+            }
+        }
+        $this->em->flush();
+
+        return $keywords;
     }
 
     /**
