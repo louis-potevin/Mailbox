@@ -31,3 +31,19 @@ They stay. If your mailbox exceeds the space of the free plan, it is full: it re
 ## Payment refused
 
 The provider tries again for several days. Check your card. Without payment, the account returns to the free plan.
+
+## Experimental tools
+
+Settings › Experimental turns on or off the tools still being tried out, if your plan includes them.
+
+- **Send later**: next to the Send button. Waiting messages are in *Scheduled*; their time can be changed, or cancelled.
+- **Snooze**: the message goes to *Snoozed* and comes back unread when you chose, while the mailbox is open here.
+- **Misleading links**: a warning when a link shows one address and opens another.
+
+## Mailboxes received continuously
+
+The plan sets how many other mailboxes can send their new messages here. A single copy is always possible.
+
+## API requests
+
+Each plan has its limits per hour, day and month: see [the API](api).

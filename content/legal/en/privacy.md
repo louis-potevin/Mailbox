@@ -25,6 +25,8 @@ We keep what is needed for your mail to work. No advertising, no profiling, no a
 | Contacts, labels, filters, settings | Provide the service | Contract | Until they are deleted, or the account is |
 | Two-step verification: key, other address, phone | Protect the account | Contract | Until removed |
 | Signed-in browsers: IP address, type | Security, show you your sign-ins | Legitimate interest | 90 days |
+| Passkeys: public key, name, last use | Sign you in without a password | Contract | Until removed |
+| Scheduled messages, sealed | Send them when you chose | Contract | Until they leave |
 | Connected mailboxes: servers, encrypted password | Open them for you | Contract | Until removed |
 | Transfers: encrypted passwords | Copy while you are away | Contract | Until the transfer ends |
 | API tokens: hash, last use, IP address | Access for your programs | Contract | Until revoked |
@@ -35,9 +37,9 @@ We keep what is needed for your mail to work. No advertising, no profiling, no a
 
 ## What we cannot read
 
-Your password. The passwords of your connected mailboxes while you are away. The tokens of your programs.
+Your stored messages: they are encrypted on arrival with a key that only your password, passkeys and recovery key open. Your password. The passwords of your connected mailboxes while you are away. The tokens of your programs.
 
-Messages are stored readable by the server: this is necessary for search, filters and anti-spam. The service is not end-to-end encryption.
+This is not end-to-end encryption: the server sees a message in clear while receiving it, filtering spam, compressing it, then sending it. Contacts, labels, filters and settings are not encrypted in this way. A scheduled message is sealed with a key of the server until it leaves. If an authority asks, we can therefore only hand over stored messages in their encrypted form.
 
 ## Recipients
 

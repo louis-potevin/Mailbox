@@ -42,7 +42,9 @@ final class CleanupController extends AbstractController
         $folder = $this->reader->folder($path) ?? throw new NotFoundHttpException();
         $presets = [];
         foreach (self::PRESETS as [$query, $title, $help, $icon]) {
-            $count = $this->cleaner->count($path, SearchQuery::parse($query)->criteria(static fn (): null => null));
+            $rest = trim(str_replace('has:unsubscribe', '', $query));
+            $criteria = SearchQuery::parse($rest)->criteria(static fn (): null => null);
+            $count = $rest === $query ? $this->cleaner->count($path, $criteria) : $this->cleaner->countNewsletters($path, $criteria);
             $presets[] = ['query' => $query, 'title' => $title, 'help' => $help, 'icon' => $icon, 'count' => $count];
         }
 

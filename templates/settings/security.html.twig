@@ -168,7 +168,7 @@
     {% if agent %}
     <section class="setting" id="passkeys">
         <h2>{{ 'Passkeys'|trans }}</h2>
-        <p class="setting__help">{{ 'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.'|trans }} <a href="{{ path('app_docs', {page: 'security'}) }}#passkeys">{{ 'How it works'|trans }}</a></p>
+        <p class="setting__help">{{ 'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.'|trans }} <a href="{{ path('app_docs', {page: 'security'}) }}">{{ 'How it works'|trans }}</a></p>
         {% if passkeys is not empty %}<ul class="item-list">
             {% for k in passkeys %}<li class="item">{{ ux_icon('lucide:fingerprint-pattern', {class: 'icon item__icon'}) }}<div class="item__main"><strong>{{ k.name }}</strong><span class="item__meta">{{ 'Created on {date}'|trans({date: k.createdAt|format_date('medium')}) }} · {{ k.usedAt ? 'used on {date}'|trans({date: k.usedAt|format_date('medium')}) : 'never used'|trans }}</span></div>
                 <form method="post" action="{{ path('app_passkey_delete', {id: k.id}) }}" data-turbo-confirm="{{ 'Remove this passkey?'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--small button--ghost">{{ 'Remove'|trans }}</button></form></li>{% endfor %}

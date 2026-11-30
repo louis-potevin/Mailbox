@@ -12,7 +12,7 @@ Vérifiez l’adresse complète (`vous@{domain}`), puis le mot de passe avec l�
 
 ## J’ai oublié mon mot de passe
 
-Il n’est stocké nulle part : personne ne peut le retrouver. Un administrateur peut en définir un nouveau, après s’être assuré que c’est vous.
+Il n’est stocké nulle part : personne ne peut le retrouver. Si vous avez une clé d’accès, connectez-vous avec elle. Sinon, un administrateur peut en définir un nouveau, après s’être assuré que c’est vous ; vos messages demanderont alors votre [clé de récupération](encryption).
 
 ## J’ai perdu mon téléphone (code de vérification)
 
@@ -40,7 +40,7 @@ Le texte du retour donne la raison. « User unknown » : l’adresse n’existe 
 
 ## L’envoi est bloqué : trop de messages
 
-100 messages par heure. Attendez, ou demandez à un administrateur.
+Chaque [offre](plans) a sa limite par heure. Attendez un peu.
 
 ## Une pièce jointe est refusée
 

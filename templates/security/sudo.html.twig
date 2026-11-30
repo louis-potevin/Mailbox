@@ -4,7 +4,7 @@
 
 {% block body %}
     {% set inst = instance() %}
-    <div class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</div>
+    <header class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</header>
     <main class="auth">
         <div class="auth__card">
             <div class="auth__brand">{{ ux_icon('lucide:shield-check', {class: 'icon'}) }}<div><h1>{{ 'Confirm it is you'|trans }}</h1><small>{{ app.user.address }}</small></div></div>
@@ -23,7 +23,7 @@
                     <p class="field__error" data-passkey-target="status" role="alert" hidden></p>
                 </div>
             {% endif %}
-            <ul class="auth__choices"><li><a href="{{ path('app_mailbox') }}">{{ 'Back to mail'|trans }}</a></li></ul>
+            <ul class="auth__choices">{% set way = back starts with '/admin' ? ['app_admin', 'Back to administration'] : (back starts with '/settings' ? ['app_settings_account', 'Back to settings'] : ['app_mailbox', 'Back to mail']) %}<li><a href="{{ path(way[0]) }}">{{ way[1]|trans }}</a></li></ul>
         </div>
     </main>
 {% endblock %}

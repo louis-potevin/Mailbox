@@ -3,7 +3,7 @@
 {% block title %}{{ 'Account deletion'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block body %}
-    <div class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</div>
+    <header class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</header>
     <main class="auth">
         <div class="auth__card">
             <div class="auth__brand">{{ ux_icon('lucide:calendar', {class: 'icon'}) }}<div><h1>{{ 'This account will be deleted'|trans }}</h1><small>{{ app.user.address }}</small></div></div>

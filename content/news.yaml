@@ -5,6 +5,9 @@
       fr: ['Vos messages sont chiffrés', 'Chaque message est chiffré pour vous à son arrivée : les administrateurs ne peuvent pas le lire. Créez votre clé de récupération dans Réglages › Sécurité.']
       en: ['Your messages are encrypted', 'Each message is encrypted for you when it arrives: administrators cannot read it. Create your recovery key in Settings › Security.']
     - kind: new
+      fr: ['Clés d’accès', 'Connectez-vous avec votre doigt, votre visage ou le code de votre appareil. À créer dans Réglages › Sécurité.']
+      en: ['Passkeys', 'Sign in with your finger, your face or the code of your device. Create one in Settings › Security.']
+    - kind: new
       fr: ['Recevoir une autre boîte en continu', 'Connectez une adresse Gmail, Yahoo, Orange… : ses anciens messages sont copiés et les nouveaux continuent d’arriver ici.']
       en: ['Receive another mailbox continuously', 'Connect a Gmail, Yahoo or other address: its messages are copied and the new ones keep arriving here.']
     - kind: new

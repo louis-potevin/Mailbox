@@ -6,6 +6,14 @@ description: Double authentification, mots de passe d’application, navigateurs
 
 Tout est dans Réglages › Sécurité.
 
+## Clés d’accès
+
+Une clé d’accès (*passkey*) vous connecte avec votre doigt, votre visage ou le code de votre appareil, sans mot de passe. Elle ne marche que sur ce site : un faux site ne peut rien en tirer. Aucun code n’est demandé ensuite, car l’appareil a déjà vérifié que c’est vous.
+
+Créez-la dans Réglages › Sécurité › Clés d’accès. Elle déverrouille aussi vos [messages chiffrés](encryption), ce qui demande un navigateur et un appareil récents (extension WebAuthn « PRF »). Si l’appareil ne sait pas le faire, la création est refusée et rien ne change.
+
+Gardez votre mot de passe et votre clé de récupération : ils servent si vous perdez l’appareil.
+
 ## Double authentification
 
 Après votre mot de passe, un code prouve que c’est vous. Trois méthodes, combinables :

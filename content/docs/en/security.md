@@ -6,6 +6,14 @@ description: Two-step verification, application passwords, signed-in browsers, a
 
 Everything is in Settings › Security.
 
+## Passkeys
+
+A passkey signs you in with your finger, your face or the code of your device, without a password. It only works on this site: a fake one gets nothing from it. No code is asked afterwards, since the device already checked that it is you.
+
+Create one in Settings › Security › Passkeys. It also unlocks your [encrypted messages](encryption), which needs a recent browser and device (WebAuthn “PRF” extension). If the device cannot do it, creation is refused and nothing changes.
+
+Keep your password and recovery key: they help if you lose the device.
+
 ## Two-step verification
 
 After your password, a code proves that it is you. Three methods, which can be combined:

@@ -23,6 +23,8 @@ Nous conservons ce qu’il faut pour que votre courrier marche. Ni publicité, n
 | Contacts, libellés, filtres, réglages | Fournir le service | Contrat | Jusqu’à leur suppression, ou celle du compte |
 | Double authentification : clé, autre adresse, téléphone | Protéger le compte | Contrat | Jusqu’à leur retrait |
 | Navigateurs connectés : adresse IP, type | Sécurité, vous montrer vos connexions | Intérêt légitime | 90 jours |
+| Clés d’accès : clé publique, nom, dernière utilisation | Vous connecter sans mot de passe | Contrat | Jusqu’à leur retrait |
+| Messages programmés, scellés | Les envoyer à l’heure choisie | Contrat | Jusqu’à leur départ |
 | Boîtes connectées : serveurs, mot de passe chiffré | Les ouvrir pour vous | Contrat | Jusqu’à leur retrait |
 | Transferts : mots de passe chiffrés | Copier en votre absence | Contrat | Jusqu’à la fin du transfert |
 | Jetons d’API : empreinte, dernière utilisation, adresse IP | Accès de vos programmes | Contrat | Jusqu’à leur révocation |
@@ -33,9 +35,9 @@ Nous conservons ce qu’il faut pour que votre courrier marche. Ni publicité, n
 
 ## Ce que nous ne pouvons pas lire
 
-Votre mot de passe. Les mots de passe de vos boîtes connectées en votre absence. Les jetons de vos programmes.
+Vos messages enregistrés : ils sont chiffrés à leur arrivée avec une clé que seuls votre mot de passe, vos clés d’accès et votre clé de récupération ouvrent. Votre mot de passe. Les mots de passe de vos boîtes connectées en votre absence. Les jetons de vos programmes.
 
-Les messages sont conservés lisibles par le serveur : c’est nécessaire pour la recherche, les filtres et l’antispam. Le service n’est pas un chiffrement de bout en bout.
+Ce n’est pas un chiffrement de bout en bout : le serveur voit un message en clair le temps de le recevoir, de le filtrer contre le spam, de le compresser, puis de l’envoyer. Contacts, libellés, filtres et réglages ne sont pas chiffrés de cette façon. Un message programmé est scellé avec une clé du serveur jusqu’à son départ. En cas de demande d’une autorité, nous ne pouvons donc remettre le contenu des messages enregistrés que sous sa forme chiffrée.
 
 ## Destinataires
 

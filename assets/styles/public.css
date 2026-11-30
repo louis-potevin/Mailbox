@@ -194,8 +194,12 @@
 }
 .docs__toc a[aria-current] { color: var(--mb-accent); font-weight: 500; }
 
-.news-date { display: grid; gap: 6px; padding: 0 20px 16px; }
+.news-date { display: grid; gap: 6px; padding: 0 0 16px 10px; }
 .news__date { color: var(--mb-text-muted); }
 .news__note { padding: 20px 0; border-top: 1px solid var(--mb-border); }
 .news__note h2 { margin: 6px 0; padding: 0; border: 0; }
 .news__note p { margin: 0; }
+.compare__scroll { padding-block: 24px; margin-top: 0; }
+.compare .tip__text { bottom: auto; top: 50%; left: 100%; transform: translateY(-50%); }
+.compare td .mark { vertical-align: middle; }
+@media (max-width: 48rem) { .compare .tip__text { max-width: 170px; } .compare .table th[scope="row"] { min-width: 170px; } }

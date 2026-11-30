@@ -16,12 +16,10 @@ final readonly class MailboxCleaner
     /** The newest messages a report looks at. */
     public const int LIMIT = 20000;
 
-    private const string HEADERS = 'BODY.PEEK[HEADER.FIELDS (FROM LIST-UNSUBSCRIBE)]';
-    private const string HEADERS_KEY = 'BODY[HEADER.FIELDS (FROM LIST-UNSUBSCRIBE)]';
-
     public function __construct(
         private MailboxSession $mailbox,
         private MailboxWriter $writer,
+        private SenderIndex $index,
     ) {
     }
 
@@ -36,11 +34,10 @@ final readonly class MailboxCleaner
         /** @var array<string, SenderStat> $stats */
         $stats = [];
         $bytes = 0;
-        // By portions: thousands of headers at once would fill the memory.
+        $index = $this->index->of($client, $folder, $uids);
         foreach (array_chunk($uids, 1000) as $chunk) {
-            foreach ($client->fetch($chunk, ['FLAGS', 'INTERNALDATE', 'RFC822.SIZE', self::HEADERS]) as $row) {
-                $headers = self::string($row[self::HEADERS_KEY] ?? null);
-                [$address, $name] = self::sender($headers);
+            foreach ($client->fetch($chunk, ['FLAGS', 'INTERNALDATE', 'RFC822.SIZE']) as $uid => $row) {
+                [$address, $name, $unsubscribe] = $index[$uid] ?? ['', '', ''];
                 $stat = $stats[$address] ??= new SenderStat($address, $name);
                 $size = (int) ($row['RFC822.SIZE'] ?? 0);
                 $bytes += $size;
@@ -52,7 +49,7 @@ final readonly class MailboxCleaner
                     $stat->latest = $date;
                     $stat->name = '' !== $name ? $name : $stat->name;
                 }
-                if (1 === preg_match('/^List-Unsubscribe:.*?<\s*(https:\/\/[^<>\s]{1,1000})\s*>/ims', $headers, $m)) {
+                if (1 === preg_match('/<\s*(https:\/\/[^<>\s]{1,1000})\s*>/i', $unsubscribe, $m)) {
                     $stat->unsubscribe ??= $m[1];
                 }
             }
@@ -72,15 +69,22 @@ final readonly class MailboxCleaner
         $client = $this->select($folder);
         $address = mb_strtolower($address);
         $exact = [];
-        foreach (array_chunk($client->searchUids(SearchCriteria::all()->text('FROM', $address)), 1000) as $chunk) {
-            foreach ($client->fetch($chunk, [self::HEADERS]) as $uid => $row) {
-                if (self::sender(self::string($row[self::HEADERS_KEY] ?? null))[0] === $address) {
-                    $exact[] = $uid;
-                }
+        foreach ($this->index->of($client, $folder, $client->searchUids(SearchCriteria::all())) as $uid => [$from]) {
+            if ($from === $address) {
+                $exact[] = $uid;
             }
         }
 
         return $this->writer->apply($folder, $exact, $action);
+    }
+
+    /** Messages with an unsubscribe link, among those that match. */
+    public function countNewsletters(string $folder, SearchCriteria $criteria): int
+    {
+        $client = $this->select($folder);
+        $matching = array_flip($client->searchUids($criteria));
+
+        return \count(array_filter($this->index->of($client, $folder, $client->searchUids(SearchCriteria::all())), static fn (array $row, int $uid): bool => '' !== $row[2] && isset($matching[$uid]), \ARRAY_FILTER_USE_BOTH));
     }
 
     public function count(string $folder, SearchCriteria $criteria): int

@@ -12,7 +12,7 @@ Check the full address (`you@{domain}`), then the password with the eye icon. Af
 
 ## I forgot my password
 
-It is stored nowhere: nobody can recover it. An administrator can set a new one, after making sure it is you.
+It is stored nowhere: nobody can recover it. If you have a passkey, sign in with it. Otherwise an administrator can set a new one, after making sure it is you; your messages will then ask for your [recovery key](encryption).
 
 ## I lost my phone (verification code)
 
@@ -40,7 +40,7 @@ Avoid subjects in capitals and messages with only an image or a link. If everyon
 
 ## Sending is blocked: too many messages
 
-100 messages per hour. Wait, or ask an administrator.
+Each [plan](plans) has its limit per hour. Wait a little.
 
 ## An attachment is refused
 

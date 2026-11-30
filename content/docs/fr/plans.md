@@ -31,3 +31,19 @@ Ils restent. Si votre boîte dépasse l’espace de l’offre gratuite, elle est
 ## Paiement refusé
 
 Le prestataire réessaie plusieurs jours. Vérifiez votre carte. Sans paiement, le compte revient à l’offre gratuite.
+
+## Outils expérimentaux
+
+Réglages › Expérimental active ou désactive les outils encore à l’essai, si votre offre les comprend.
+
+- **Envoyer plus tard** : à côté du bouton Envoyer. Les messages en attente sont dans *Programmés* ; on peut changer l’heure ou annuler.
+- **Mettre en attente** : le message part dans *En attente* et revient non lu au moment choisi, quand la boîte est ouverte ici.
+- **Liens trompeurs** : un avertissement quand un lien affiche une adresse et en ouvre une autre.
+
+## Boîtes reçues en continu
+
+L’offre fixe combien d’autres boîtes peuvent envoyer ici leurs nouveaux messages. Une copie unique est toujours possible.
+
+## Requêtes de l’API
+
+Chaque offre a ses limites par heure, jour et mois : voir [l’API](api).

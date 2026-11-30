@@ -4,6 +4,8 @@
 
 | Risk | Protection |
 | --- | --- |
+| An administrator, or a copy of the disk | Messages encrypted per account (Dovecot mail_crypt, X25519). The private key opens with a random key locked by the password (scrypt), the recovery key, and each session, application, token and passkey. Indexes keep no subject, address or text. |
+| Phishing | Passkeys: bound to this site, with the device's own check. The same device secret (WebAuthn PRF) unlocks the messages. |
 | Stolen database or session files | No passwords: sign-in is checked by IMAP. The password of an open session is encrypted with a key only the browser holds (HttpOnly, SameSite=Strict cookie). |
 | Guessed or stolen passwords | 5 tries per 15 minutes and address; Argon2id hashes on the server. Two-step verification (application, mail, SMS, recovery codes), with few tries and codes that work once. |
 | Mail applications that ignore the second step | Once protected, the mail server only knows a password derived from the account's with a key of the application; mail applications use their own, revocable and limited. |
@@ -32,13 +34,14 @@
 - `APP_SECRET` protects second-step secrets, derived passwords and tokens. Back
   it up: without it, protected accounts need a new password from an
   administrator (`mailbox-user passwd`), and tokens must be created again.
-- Passkeys are not supported yet.
+- Passkeys need a device with the PRF extension: without it the messages could not be opened.
+- With mail in transit (SMTP, spam filter, queue) the server sees messages in clear. A root administrator who changes the software can capture future sign-ins.
+- Scheduled messages and continuous transfers leave sealed secrets on the server (`APP_SECRET`) while they last.
 - Codes by SMS depend on the phone network and can be hijacked.
 - Showing remote images loads them from the reader's browser, which tells the
   sender its address; there is no image proxy.
-- Mail is not encrypted at rest; use disk encryption.
-- Scheduled sending and snoozing are missing: sending needs the user's
-  password, which is deliberately not stored.
+- Contacts, labels, filters and settings are not encrypted per account; use disk encryption too.
+- Snoozed messages come back when the mailbox is opened here, since nothing on the server can open it.
 - The agent's token gives full control of the accounts: keep the mail and web
   containers on the same host, and the token out of logs and backups.
 

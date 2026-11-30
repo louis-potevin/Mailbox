@@ -18,7 +18,7 @@ final readonly class Documentation
 {
     private const array MENU = [
         'Using it' => ['start', 'reading', 'writing', 'organize', 'cleanup', 'contacts', 'appearance', 'shortcuts'],
-        'Your account' => ['mailboxes', 'transfer', 'apps', 'security', 'plans', 'data'],
+        'Your account' => ['mailboxes', 'transfer', 'apps', 'security', 'encryption', 'plans', 'data'],
         'Help' => ['troubleshooting', 'glossary'],
         'For developers' => ['api', 'guides', 'reference', 'errors', 'oauth', 'mcp', 'changelog'],
         'Running the service' => ['hosting', 'administration', 'dns', 'maintenance'],

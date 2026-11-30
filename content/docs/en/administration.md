@@ -37,3 +37,17 @@ Every administration action: who, what, when, from where. Kept for a year.
 ## Sending reputation
 
 A stolen account that sends spam gets the whole server blocked. Keep sending limits low, watch the queue, and handle the complaints received at `abuse@{domain}`.
+
+## Encryption and passwords
+
+Messages are encrypted for their owner: resetting a password does not open them. The person needs their recovery key, former password or a passkey. Tell them first. Searching someone else's messages, or copying them readable, is not possible.
+
+At each delivery Dovecot writes an error “Private key not available … header Subject”: it has no effect, the message is stored. It tries to note the subject in its log and does not have the key.
+
+## Release notes
+
+Administration › Release notes: write short notes, with a title, a description and a date. A date to come shows them on that day.
+
+## Experimental tools and API
+
+Administration › Access sets, for each experimental tool, whether it is off for everyone, available, or on by default. Limits of the API per minute are there too; those per hour, day and month are in each plan.
