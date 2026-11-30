@@ -1,5 +1,7 @@
 framework:
     asset_mapper:
+        # Every current browser has import maps: no polyfill from a CDN.
+        importmap_polyfill: false
         # The paths to make available to the asset mapper.
         paths:
             - assets/

@@ -1,8 +1,6 @@
 import './stimulus_bootstrap.js';
 import '@hotwired/turbo';
 import { StreamActions } from '@hotwired/turbo';
-import './styles/fonts.css';
-import './styles/app.css';
 
 /* After a reply: show it in its conversation, if it is still open. */
 StreamActions['reload-message'] = function () {

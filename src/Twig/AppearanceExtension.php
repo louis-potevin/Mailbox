@@ -6,6 +6,7 @@ namespace App\Twig;
 
 use App\Entity\UserSettings;
 use App\Repository\UserSettingsRepository;
+use App\Security\ContentSecurityPolicy;
 use App\Security\MailUser;
 use Symfony\Bundle\SecurityBundle\Security;
 use Twig\Attribute\AsTwigFunction;
@@ -20,10 +21,17 @@ final class AppearanceExtension
     public function __construct(
         private readonly Security $security,
         private readonly UserSettingsRepository $repository,
+        private readonly ContentSecurityPolicy $csp,
     ) {
     }
 
-    #[AsTwigFunction(name: 'user_settings')]
+    #[AsTwigFunction('csp_nonce')]
+    public function nonce(): string
+    {
+        return $this->csp->nonce();
+    }
+
+    #[AsTwigFunction('user_settings')]
     public function settings(): UserSettings
     {
         if (null === $this->settings) {
