@@ -419,7 +419,7 @@ final class MailboxReader
                 if (null !== $part->charset && 0 !== strcasecmp($part->charset, 'utf-8')) {
                     $text = @mb_convert_encoding($text, 'UTF-8', $part->charset) ?: $text;
                 }
-                $previews[$uid] = 'html' === $part->subtype ? html_entity_decode(strip_tags(preg_replace('#<(style|script)\b.*?</\1>#is', '', $text) ?? ''), \ENT_QUOTES | \ENT_HTML5, 'UTF-8') : $text;
+                $previews[$uid] = 'html' === $part->subtype ? html_entity_decode(strip_tags((string) preg_replace(['#<(style|script)\b.*?</\1>#is', '#<(?:/?(?:p|div|li|tr|td|h[1-6]|blockquote)|br)\b[^>]*>#i'], ['', ' '], $text)), \ENT_QUOTES | \ENT_HTML5, 'UTF-8') : $text;
             }
         }
 

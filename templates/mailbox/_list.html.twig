@@ -107,6 +107,7 @@
         <button type="button" class="link-button" data-action="selection#clear">{{ 'Clear'|trans }}</button>
     </div>
 
+    {% if unknown|default([]) is not empty %}<p class="list__notice">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'Not known, searched as words: {list}'|trans({list: unknown|join(', ')}) }}</span></p>{% endif %}
     {% if current and page.pageCount > 1 %}
         <p class="list__notice" data-selection-target="offer" hidden>
             <span>{{ 'Every line of this page is selected.'|trans }}</span>

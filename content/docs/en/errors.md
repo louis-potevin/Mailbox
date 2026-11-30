@@ -30,6 +30,14 @@ Errors are problem documents ([RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)
 
 `400`, `415` or `422`. The request cannot be understood or done; `detail` says why. Trying again will not help.
 
+## method-not-allowed
+
+`405`. This address does not take this method.
+
+## too-large
+
+`413`. Attachments are limited to 25 MB in all, before base64.
+
 ## rate-limited
 
 `429`. Wait for the number of seconds in `Retry-After`.

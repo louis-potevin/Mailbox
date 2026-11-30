@@ -14,7 +14,7 @@
                 <fieldset class="scopes">
                     <legend>{{ 'It will be able to'|trans }}</legend>
                     {% for scope in scopes %}
-                        <label class="checkbox checkbox--text"><input type="checkbox" name="granted[]" value="{{ scope.value }}" checked> <span>{{ scope.label|trans }}{% if scope.isSensitive %} <span class="tag tag--danger">{{ 'Sensitive'|trans }}</span>{% endif %}</span></label>
+                        <label class="checkbox checkbox--text"><input type="checkbox" name="granted[]" value="{{ scope.value }}" {{ scope.isSensitive ? '' : 'checked' }}> <span>{{ scope.label|trans }}{% if scope.isSensitive %} <span class="tag tag--danger">{{ 'Sensitive'|trans }}</span>{% endif %}</span></label>
                     {% endfor %}
                 </fieldset>
                 <p class="field__help">{{ 'You can end this access at any time in Settings › Developers.'|trans }}</p>

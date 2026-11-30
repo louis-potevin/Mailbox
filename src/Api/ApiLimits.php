@@ -53,4 +53,21 @@ final readonly class ApiLimits
 
         return ['retry' => $retry, 'policy' => implode(',', $policy), 'left' => implode(',', $left)];
     }
+
+    /**
+     * Without counting one.
+     *
+     * @return array<string, array{limit: int, used: int}>
+     */
+    public function usage(string $owner): array
+    {
+        $usage = [];
+        $windows = ['minute' => 60, 'hour' => 3600, 'day' => 86400, 'month' => 2592000];
+        foreach ($this->plans->apiRates($owner) as $name => $limit) {
+            $factory = new RateLimiterFactory(['id' => 'api_'.$name.'_'.$limit, 'policy' => 'fixed_window', 'limit' => max(1, $limit), 'interval' => $windows[$name].' seconds'], new CacheStorage($this->cache), $this->locks);
+            $usage[$name] = ['limit' => $limit, 'used' => 0 === $limit ? 0 : max(0, $limit - $factory->create($owner)->consume(0)->getRemainingTokens())];
+        }
+
+        return $usage;
+    }
 }

@@ -55,6 +55,10 @@ final readonly class McpServer
         if ('initialize' === $method || (null === $declared && (null === $version || \in_array($version, self::LEGACY, true)))) {
             return $this->legacy($id, $method, $params, $user);
         }
+        $declaredVersion = $version ?? $declared;
+        if (!\in_array($declaredVersion, [self::CURRENT, ...self::LEGACY], true)) {
+            return [400, self::error($id, -32022, 'Unsupported protocol version', ['supported' => [self::CURRENT, ...self::LEGACY], 'requested' => $declaredVersion])];
+        }
         if ($declared !== $version) {
             return [400, self::error($id, -32020, 'Header mismatch: MCP-Protocol-Version does not match _meta.')];
         }
@@ -69,7 +73,7 @@ final readonly class McpServer
         }
         [$status, $response] = match ($method) {
             'server/discover' => [200, self::result($id, ['supportedVersions' => [self::CURRENT, ...self::LEGACY], 'capabilities' => ['tools' => new \stdClass()], 'instructions' => $this->instructions(), 'ttlMs' => 3600000, 'cacheScope' => 'public'])],
-            'tools/list' => [200, self::result($id, ['tools' => Tools::describe(), 'ttlMs' => 3600000, 'cacheScope' => 'public'])],
+            'tools/list' => [200, self::result($id, ['tools' => Tools::describe($user), 'ttlMs' => 600000, 'cacheScope' => 'private'])],
             'tools/call' => $this->call($id, $params, $user),
             default => [404, self::error($id, -32601, 'Method not found')],
         };
@@ -97,7 +101,7 @@ final readonly class McpServer
                 'instructions' => $this->instructions(),
             ])],
             'ping' => [200, self::result($id, [])],
-            'tools/list' => [200, self::result($id, ['tools' => Tools::describe()])],
+            'tools/list' => [200, self::result($id, ['tools' => Tools::describe($user)])],
             'tools/call' => $this->call($id, $params, $user),
             default => [200, self::error($id, -32601, 'Method not found')],
         };

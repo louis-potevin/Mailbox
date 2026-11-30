@@ -103,6 +103,7 @@ final class MailboxController extends AbstractController
             'title' => $folder->isInbox() ? 'folder.Inbox' : (null !== $folder->specialUse ? 'folder.'.ltrim($folder->specialUse, '\\') : $folder->name),
             'current' => $folder,
             'query' => $query->raw,
+            'unknown' => $query->unknown(),
             'filter' => $filter,
             'page' => $this->reader->page($folder->path, Input::int($request->query, 'page', 1), $criteria, $conversations, $settings->pageSize),
             'conversations' => $conversations,
@@ -152,6 +153,7 @@ final class MailboxController extends AbstractController
             'title' => 'Search',
             'current' => null,
             'query' => $query->raw,
+            'unknown' => $query->unknown(),
             'page' => $this->reader->searchEverywhere($this->criteria($query)),
             'route' => ['app_search', ['q' => $query->raw]],
         ]);

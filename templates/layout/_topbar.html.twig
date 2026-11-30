@@ -7,7 +7,7 @@
     <form class="search" role="search" method="get" action="{{ search_action }}" data-turbo-frame="_top">
         {{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }}
         <label class="visually-hidden" for="search">{{ 'Search mail'|trans }}</label>
-        <input id="search" type="search" name="q" value="{{ query ?? '' }}" autocomplete="off" spellcheck="false"
+        <input id="search" type="search" name="q" value="{{ (view ?? '') in ['folder', 'search'] ? query ?? '' }}" autocomplete="off" spellcheck="false"
                placeholder="{{ (current ?? null) ? 'Search in {folder}'|trans({folder: folder_name(current)}) : 'Search all mail'|trans }}"
                data-shortcut="/" data-shortcut-label="Search" aria-keyshortcuts="/">
         <kbd class="search__key" aria-hidden="true">/</kbd>
@@ -25,6 +25,8 @@
                     <dt>has:attachment</dt><dd>{{ 'With attachments'|trans }}</dd>
                     <dt>label:work</dt><dd>{{ 'With a label'|trans }}</dd>
                     <dt>after:2026-11-01</dt><dd>{{ 'Received after (or before:)'|trans }}</dd>
+                    <dt>-from:alice</dt><dd>{{ 'Without'|trans }}</dd>
+                    <dt>bill OR invoice</dt><dd>{{ 'Either'|trans }}</dd>
                     <dt>larger:5M</dt><dd>{{ 'Bigger than'|trans }}</dd>
                 </dl>
                 <a class="button button--small" href="{{ path('app_search', {q: query ?? ''}) }}">{{ ux_icon('lucide:globe', {class: 'icon'}) }} {{ 'Search all folders'|trans }}</a>

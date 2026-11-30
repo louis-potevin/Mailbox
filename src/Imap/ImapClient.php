@@ -181,8 +181,9 @@ final class ImapClient
     {
         [$text, $values] = $criteria->compile();
         if ($this->has('SORT')) {
-            $response = $this->command('UID SORT (REVERSE DATE) UTF-8 '.$text, $values);
-            $uids = $response->first('SORT') ?? [];
+            // Turned round here: in the same second, the last one first as well.
+            $response = $this->command('UID SORT (DATE) UTF-8 '.$text, $values);
+            $uids = array_reverse($response->first('SORT') ?? []);
         } else {
             $response = $this->command('UID SEARCH CHARSET UTF-8 '.$text, $values);
             $uids = $response->first('SEARCH') ?? [];

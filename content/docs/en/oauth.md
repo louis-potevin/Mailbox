@@ -45,7 +45,7 @@ curl {base}/oauth/token -d grant_type=authorization_code -d code=… \
   -d code_verifier=… -d resource={api}
 ```
 
-The code is valid for one minute, once. Access tokens last an hour. Refresh tokens last 90 days and work once: each answer gives a new one. Using one twice ends the access.
+The code is valid for one minute, once. Access tokens last an hour, or until the next refresh: a new one replaces the former at once. Refresh tokens last 90 days and work once: each answer gives a new one. Using one twice ends the access.
 
 `resource` is `{api}` for the API, or `{mcp}` for [MCP](mcp): a token only works where it was meant to.
 

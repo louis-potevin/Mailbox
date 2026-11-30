@@ -54,10 +54,13 @@ final readonly class Tools
     /**
      * @return list<array<string, mixed>> as tools/list gives them
      */
-    public static function describe(): array
+    public static function describe(?ApiUser $user = null): array
     {
         $tools = [];
         foreach (self::all() as $name => $t) {
+            if (null !== $user && !$user->can($t['scope'])) {
+                continue;
+            }
             $tools[] = [
                 'name' => $name,
                 'title' => $t['title'],
@@ -68,6 +71,29 @@ final readonly class Tools
         }
 
         return $tools;
+    }
+
+    /**
+     * @param array<string, mixed> $a
+     *
+     * @return array<string, mixed>
+     */
+    private function deleted(array $a, ApiUser $user): array
+    {
+        $this->api->act(self::ids($a), 'delete', null, $user);
+
+        return ['deleted' => \count(self::ids($a))];
+    }
+
+    /**
+     * @param array<string, string> $moved
+     * @param array<string, mixed>  $a
+     *
+     * @return array<string, mixed>
+     */
+    private static function changed(array $moved, array $a): array
+    {
+        return ['changed' => \count(self::ids($a)), 'new_ids' => (object) $moved];
     }
 
     /**
@@ -87,9 +113,9 @@ final readonly class Tools
             'top_senders' => $this->api->senders($folder, self::int($a, 'limit', 20)),
             'create_draft' => $this->api->write($a, false, $user),
             'send_message' => $this->api->write($a, true, $user),
-            'organize_messages' => ['changed' => $this->api->act(self::ids($a), 'delete' === self::string($a, 'action') ? '' : self::string($a, 'action'), $target, $user)],
+            'organize_messages' => self::changed($this->api->act(self::ids($a), 'delete' === self::string($a, 'action') ? '' : self::string($a, 'action'), $target, $user), $a),
             'clean_up' => $this->api->actOnAll($folder, self::string($a, 'query'), 'delete' === self::string($a, 'action') ? '' : self::string($a, 'action'), $target, false !== ($a['dry_run'] ?? true), $user),
-            'delete_forever' => ['deleted' => $this->api->act(self::ids($a), 'delete', null, $user)],
+            'delete_forever' => $this->deleted($a, $user),
             'search_contacts' => ['contacts' => $this->api->contacts(self::string($a, 'query'))],
             'save_contact' => $this->api->saveContact(null, $a),
             default => throw new \LogicException('Unknown tool.'),

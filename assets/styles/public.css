@@ -239,3 +239,12 @@
   .site__head .button { font-size: 14px; white-space: nowrap; }
 }
 @media (max-width: 26rem) { .site__head .button--ghost:has(+ .button--primary) { display: none; } }
+
+.code-box { position: relative; }
+.code-box__copy { position: absolute; top: 8px; right: 8px; opacity: 0; transition: opacity .12s; }
+.code-box:hover .code-box__copy, .code-box__copy:focus-visible { opacity: 1; }
+@media (hover: none) { .code-box__copy { opacity: 1; } }
+.docs__fold { display: contents; }
+.docs__fold > summary { display: none; }
+@media (min-width: 48.01rem) { .docs__fold::details-content { display: contents; content-visibility: visible; } }
+@media (max-width: 48rem) { .docs__fold { display: block; } .docs__fold > summary { display: block; padding: 8px 0; font-weight: 500; cursor: pointer; } }

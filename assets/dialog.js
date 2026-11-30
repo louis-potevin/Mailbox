@@ -39,9 +39,11 @@ function ask({ message, input = null, action, danger = false }) {
     return promise;
 }
 
-export async function confirmDialog(message) {
+/* The button repeats the action asked for, not "Continue". */
+export async function confirmDialog(message, form = null, submitter = null) {
+    const label = (submitter?.textContent?.trim() || submitter?.title || '').replace(/\s+/g, ' ').replace(/\s*\([^)]*\)$/, '');
     if (document.body.dataset.confirm === 'off') return true;
-    return (await ask({ message, action: t('Continue'), danger: true })) !== null;
+    return (await ask({ message, action: label && label.length <= 40 ? label : t('Continue'), danger: true })) !== null;
 }
 
 export function promptUrl(message, value = '') {

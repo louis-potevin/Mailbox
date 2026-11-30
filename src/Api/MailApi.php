@@ -20,6 +20,7 @@ use App\Mail\MailboxSession;
 use App\Mail\MailboxWriter;
 use App\Mail\MessageSummary;
 use App\Mail\MessageView;
+use App\Mail\Outcome;
 use App\Mail\SearchQuery;
 use App\Mail\SenderStat;
 use App\Repository\ContactRepository;
@@ -85,6 +86,9 @@ final class MailApi
      */
     public function createFolder(string $name, ?string $parent): array
     {
+        if (array_any($this->reader->folders(), static fn (FolderView $f): bool => mb_strtolower($f->fullName()) === mb_strtolower($name) && null === $parent)) {
+            throw new ApiProblem(409, 'conflict', 'A folder with this name already exists.');
+        }
         $path = $this->guard(fn (): string => $this->writer->createFolder($name, null === $parent ? null : $this->resolveFolder($parent)->path));
 
         return ['id' => self::encode($path), 'name' => $name];
@@ -139,7 +143,9 @@ final class MailApi
      */
     public function search(string $folderId, string $query, int $limit, ?string $cursor): array
     {
-        $limit = max(1, min($limit, self::MAX_LIMIT));
+        if ($limit < 1 || $limit > self::MAX_LIMIT) {
+            throw ApiProblem::invalid('limit: from 1 to '.self::MAX_LIMIT.'.');
+        }
         $folder = $this->resolveFolder($folderId);
         $client = $this->mailbox->client();
         $validity = $client->select($folder->path)->uidValidity;
@@ -211,15 +217,19 @@ final class MailApi
     {
         [$path, $uid] = $this->resolveMessage($id);
 
-        return $this->guard(fn (): array => $this->reader->attachment($path, $uid, $index), true);
+        try {
+            return $this->reader->attachment($path, $uid, $index);
+        } catch (\InvalidArgumentException) {
+            throw ApiProblem::notFound('This attachment');
+        }
     }
 
     /**
      * @param list<string> $ids
      *
-     * @return int how many messages
+     * @return array<string, string> former identifier => new one, of those moved
      */
-    public function act(array $ids, string $action, ?string $target, ApiUser $user): int
+    public function act(array $ids, string $action, ?string $target, ApiUser $user): array
     {
         if ([] === $ids || \count($ids) > 1000) {
             throw ApiProblem::invalid('Give 1 to 1000 message identifiers.');
@@ -230,11 +240,19 @@ final class MailApi
             [$path, $uid] = $this->resolveMessage($id);
             $groups[$path][] = $uid;
         }
+        $moved = [];
         foreach ($groups as $path => $uids) {
-            $this->guard(fn () => $this->writer->apply((string) $path, $uids, $action, $target));
+            $done = $this->guard(fn (): Outcome => $this->writer->apply((string) $path, $uids, $action, $target));
+            // Where they are now, when the server tells.
+            if (null !== $done->folder && \count($done->uids) === \count($uids)) {
+                sort($uids);
+                foreach ($uids as $i => $uid) {
+                    $moved[$this->messageId((string) $path, $uid)] = $this->messageId($done->folder, $done->uids[$i]);
+                }
+            }
         }
 
-        return \count($ids);
+        return $moved;
     }
 
     /**
@@ -294,7 +312,10 @@ final class MailApi
             if (isset($input['subject'])) {
                 $draft->subject = mb_substr(trim((string) preg_replace('/[\r\n\0]+/', ' ', self::text($input, 'subject'))), 0, 300);
             }
-            $draft->html = isset($input['html']) ? self::text($input, 'html') : nl2br(htmlspecialchars(self::text($input, 'text')), false);
+            if (isset($input['html'], $input['text'])) {
+                throw ApiProblem::invalid('Give "html" or "text", not both: the text of an HTML message is made from it.');
+            }
+            $draft->html = isset($input['html']) ? self::text($input, 'html') : '<p>'.nl2br(htmlspecialchars(self::text($input, 'text')), false).'</p>';
             foreach ($this->attachments($input['attachments'] ?? []) as [$name, $type, $bytes]) {
                 $file = tempnam(sys_get_temp_dir(), 'mbx');
                 if (false === $file || false === file_put_contents($file, $bytes)) {
@@ -312,9 +333,9 @@ final class MailApi
             if (!$this->sendLimit->allows($address)) {
                 throw new ApiProblem(429, 'send-limited', 'Too many messages sent in the last hour.', ['Retry-After' => '600']);
             }
-            $this->composer->send($draft, $settings);
+            $messageId = $this->composer->send($draft, $settings);
 
-            return ['status' => 'sent', 'to' => $draft->to, 'subject' => $draft->subject];
+            return ['status' => 'sent', 'message_id' => $messageId, 'to' => $draft->to, 'subject' => $draft->subject];
         } catch (ComposeException $e) {
             throw ApiProblem::invalid(strtr($e->getMessage(), array_combine(array_map(static fn (string $k): string => '{'.$k.'}', array_keys($e->parameters)), array_map(strval(...), $e->parameters))), $e);
         } finally {
@@ -338,6 +359,9 @@ final class MailApi
     public function createLabel(string $name): array
     {
         $label = new Label($this->mailbox->owner());
+        if (1 === preg_match('/[\x00-\x1f\x7f]/', $name)) {
+            throw ApiProblem::invalid('name: no control characters.');
+        }
         $label->name = trim($name);
         $label->hue = random_int(0, 11);
         $this->check($label);
@@ -432,6 +456,11 @@ final class MailApi
 
     private function criteria(string $query): SearchCriteria
     {
+        $unknown = SearchQuery::parse($query)->unknown();
+        if ([] !== $unknown) {
+            throw ApiProblem::invalid('q: not known: '.implode(', ', $unknown).'.');
+        }
+
         return SearchQuery::parse($query)->criteria(fn (string $name): ?string => $this->labels->findByName($this->mailbox->owner(), $name)?->keyword);
     }
 

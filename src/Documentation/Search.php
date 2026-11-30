@@ -104,7 +104,7 @@ final class Search
         foreach ($words as $other => $n) {
             $other = (string) $other;
             $size = \strlen($other);
-            if ($length >= 3 && $size >= 3 && (str_starts_with($other, $word) || ($size >= 4 && str_starts_with($word, $other)))) {
+            if ($length >= 3 && $size >= 3 && (str_starts_with($other, $word) || ($size >= 4 && $size > 0.6 * $length && str_starts_with($word, $other)))) {
                 $best = max($best, 0.8 - 0.04 * min(8, abs($size - $length)));
             } elseif ($length >= 5 && $best < 0.5 && abs($size - $length) <= 2 && $other[0] === $word[0] && levenshtein($word, $other) <= ($length >= 8 ? 2 : 1)) {
                 $best = 0.5;

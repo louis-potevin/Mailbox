@@ -26,8 +26,8 @@
         <a class="brand" href="{{ path('app_home', {_locale: locale|default(app.request.locale)}) }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a>
         <nav class="site__nav" aria-label="{{ 'Pages'|trans }}">
             {% if plans_enabled() %}<a href="{{ path('app_pricing_locale', {_locale: app.request.locale}) }}" {% if here == '/pricing' %}aria-current="true"{% endif %}>{{ 'Plans'|trans }}</a>{% endif %}
-            <a href="{{ path('app_help_locale', {_locale: app.request.locale}) }}" {% if here starts with '/docs' %}aria-current="true"{% endif %}>{{ 'Help'|trans }}</a>
-            {% if instance().apiEnabled %}<a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'api'}) }}">{{ 'Developers'|trans }}</a>{% endif %}
+            {% set dev = here in ['/docs/api', '/docs/guides', '/docs/reference', '/docs/errors', '/docs/oauth', '/docs/mcp', '/docs/changelog'] %}<a href="{{ path('app_help_locale', {_locale: app.request.locale}) }}" {% if here starts with '/docs' and not dev %}aria-current="true"{% endif %}>{{ 'Help'|trans }}</a>
+            {% if instance().apiEnabled %}<a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'api'}) }}" {% if here in ['/docs/api', '/docs/guides', '/docs/reference', '/docs/errors', '/docs/oauth', '/docs/mcp', '/docs/changelog'] %}aria-current="true"{% endif %}>{{ 'Developers'|trans }}</a>{% endif %}
         </nav>
         <span class="spacer"></span>
         {% if app.user %}{{ include('layout/_quick.html.twig') }}{% else %}{{ include('public/_choices.html.twig') }}{% endif %}

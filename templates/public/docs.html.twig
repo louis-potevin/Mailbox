@@ -20,15 +20,15 @@
 <div class="docs">
     {% if not inside() %}<nav class="docs__menu" aria-label="{{ 'Documentation'|trans }}">
         {{ include('public/_search.html.twig') }}
-        <div class="docs__list">
+        <details class="docs__fold" data-controller="fold" open><summary>{{ 'All pages'|trans }}</summary><div class="docs__list">
         {% for group, pages in menu %}
             <p>{{ group|trans }}</p>
             <ul>{% for name, title in pages %}<li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: name}) }}" {% if name == page %}aria-current="page"{% endif %}>{{ title }}</a></li>{% endfor %}</ul>
         {% endfor %}
-        </div>
+        </div></details>
     </nav>{% endif %}
 
-    <{{ inside() ? 'div' : 'main' }} class="docs__page">
+    <{{ inside() ? 'div' : 'main' }} class="docs__page" data-controller="code">
         {% if inside() %}<div class="docs__search">{{ include('public/_search.html.twig') }}</div>{% endif %}
         {% if page == 'reference' %}
             <h1>{{ content.title }}</h1>

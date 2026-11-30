@@ -151,7 +151,8 @@ final readonly class Composer
      *
      * @throws ComposeException with a message for the user
      */
-    public function send(Draft $draft, UserSettings $settings): void
+    /** @return string its Message-ID */
+    public function send(Draft $draft, UserSettings $settings): string
     {
         if ([] !== $draft->rejected) {
             throw new ComposeException('These files could not be attached: {list}', ['list' => implode(', ', $draft->rejected)]);
@@ -176,6 +177,8 @@ final readonly class Composer
         }
 
         $this->finish($draft);
+
+        return (string) $email->getHeaders()->getHeaderBody('Message-ID');
     }
 
     /**

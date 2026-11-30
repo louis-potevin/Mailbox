@@ -45,7 +45,7 @@ curl {base}/oauth/token -d grant_type=authorization_code -d code=… \
   -d code_verifier=… -d resource={api}
 ```
 
-Le code est valable une minute, une fois. Les jetons d’accès durent une heure. Les jetons de renouvellement durent 90 jours et servent une fois : chaque réponse en donne un nouveau. En utiliser un deux fois coupe l’accès.
+Le code est valable une minute, une fois. Les jetons d’accès durent une heure, ou jusqu’au prochain rafraîchissement : le nouveau remplace aussitôt l’ancien. Les jetons de renouvellement durent 90 jours et servent une fois : chaque réponse en donne un nouveau. En utiliser un deux fois coupe l’accès.
 
 `resource` vaut `{api}` pour l’API, ou `{mcp}` pour [MCP](mcp) : un jeton ne marche que là où il a été prévu.
 

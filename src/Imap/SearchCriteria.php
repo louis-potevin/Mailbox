@@ -93,6 +93,29 @@ final class SearchCriteria
         return $this;
     }
 
+    /** This and the other one; or this, but not the other one. */
+    public function with(self $other, bool $negated = false): self
+    {
+        if (!$other->isEmpty()) {
+            $this->parts[] = $negated ? 'NOT ('.implode(' ', $other->parts).')' : implode(' ', $other->parts);
+            array_push($this->values, ...$other->values);
+        }
+
+        return $this;
+    }
+
+    public static function either(self $a, self $b): self
+    {
+        if ($a->isEmpty() || $b->isEmpty()) {
+            return new self();
+        }
+        $either = new self();
+        $either->parts[] = 'OR ('.implode(' ', $a->parts).') ('.implode(' ', $b->parts).')';
+        $either->values = [...$a->values, ...$b->values];
+
+        return $either;
+    }
+
     public function isEmpty(): bool
     {
         return [] === $this->parts;

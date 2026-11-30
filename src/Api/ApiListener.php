@@ -24,6 +24,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
  */
 final readonly class ApiListener
 {
+    private const int MAX_BODY = 36_000_000;
     private const string USAGE = '_api_usage';
 
     public function __construct(
@@ -50,6 +51,9 @@ final readonly class ApiListener
     #[AsEventListener(event: KernelEvents::REQUEST, priority: 5)]
     public function onRequest(RequestEvent $event): void
     {
+        if ($event->isMainRequest() && self::isApi($event->getRequest()) && (int) $event->getRequest()->headers->get('Content-Length') > self::MAX_BODY) {
+            throw new ApiProblem(413, 'too-large', 'A request is limited to 36 MB: 25 MB of attachments, in base64.');
+        }
         $user = ApiUser::of($event->getRequest());
         if (!$event->isMainRequest() || null === $user) {
             return;
@@ -97,7 +101,7 @@ final readonly class ApiListener
             $e instanceof MailSessionExpired => [401, 'unauthorized', 'The mail server no longer accepts this token.', []],
             $e instanceof MailServerUnavailable => [503, 'unavailable', 'The mail server is unavailable.', ['Retry-After' => '30']],
             $e instanceof HttpExceptionInterface => [$e->getStatusCode(), match ($e->getStatusCode()) {
-                404 => 'not-found', 405 => 'method-not-allowed', default => 'invalid',
+                404 => 'not-found', 405 => 'method-not-allowed', 413 => 'too-large', default => 'invalid',
             }, match ($e->getStatusCode()) {
                 404 => 'Nothing here.', 405 => 'This method is not allowed here.', default => $e->getMessage() ?: 'The request is not valid.',
             }, $e->getHeaders()],

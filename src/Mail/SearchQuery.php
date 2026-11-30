@@ -12,13 +12,14 @@ use App\Imap\SearchCriteria;
  *   invoice from:alice "exact words" has:attachment is:unread
  *   subject:report before:2026-11-01 after:2026-10-01 larger:5M label:work
  *
- * Unknown operators are searched as plain text. Values only ever reach the
+ * A minus before a term leaves it out; OR between two takes either. Unknown
+ * operators are searched as plain text, and told. Values only ever reach the
  * server through SearchCriteria (quoted or literal).
  */
 final readonly class SearchQuery
 {
     /**
-     * @param list<array{0: string, 1: string}> $terms [operator or "", value]
+     * @param list<array{string, string, bool, bool}> $terms [operator or "", value, left out, either with the one before]
      */
     private function __construct(public string $raw, private array $terms)
     {
@@ -27,15 +28,25 @@ final readonly class SearchQuery
     public static function parse(?string $input): self
     {
         $input = mb_substr(trim((string) $input), 0, 500);
-        preg_match_all('/(?:([a-z_]+):)?(?:"([^"]*)"|(\S+))/iu', $input, $matches, \PREG_SET_ORDER);
+        preg_match_all('/(-(?=\S))?(?:([a-z_]+):)?(?:"([^"]*)"|(\S+))/iu', $input, $matches, \PREG_SET_ORDER);
         $terms = [];
+        $or = false;
         foreach ($matches as $m) {
-            $operator = strtolower($m[1] ?? '');
-            $value = '' !== ($m[2] ?? '') ? $m[2] : ($m[3] ?? '');
+            $operator = strtolower($m[2] ?? '');
+            $value = '' !== ($m[3] ?? '') ? $m[3] : ($m[4] ?? '');
             if ('' === $value) {
                 continue;
             }
-            $terms[] = [$operator, $value];
+            if ('OR' === $m[0]) {
+                $or = [] !== $terms;
+                continue;
+            }
+            // An address of a site, an hour: not an operator.
+            if (str_starts_with($value, '//')) {
+                [$operator, $value] = ['', $operator.':'.$value];
+            }
+            $terms[] = [$operator, $value, '' !== ($m[1] ?? ''), $or];
+            $or = false;
         }
 
         return new self($input, $terms);
@@ -51,8 +62,9 @@ final readonly class SearchQuery
      */
     public function criteria(callable $labelKeyword): SearchCriteria
     {
-        $criteria = SearchCriteria::all();
-        foreach ($this->terms as [$operator, $value]) {
+        $groups = [];
+        foreach ($this->terms as [$operator, $value, $negated, $or]) {
+            $criteria = SearchCriteria::all();
             match ($operator) {
                 'from' => $criteria->text('FROM', $value),
                 'to' => $criteria->text('TO', $value),
@@ -81,9 +93,44 @@ final readonly class SearchQuery
                 'label' => null !== ($keyword = $labelKeyword($value)) ? $criteria->keyword($keyword) : $criteria->text('TEXT', $value),
                 default => $criteria->text('TEXT', '' === $operator ? $value : $operator.':'.$value),
             };
+            if ($negated) {
+                $criteria = SearchCriteria::all()->with($criteria, true);
+            }
+            if ($or && null !== ($before = array_pop($groups))) {
+                $criteria = SearchCriteria::either($before, $criteria);
+            }
+            $groups[] = $criteria;
+        }
+        $all = SearchCriteria::all();
+        foreach ($groups as $group) {
+            $all->with($group);
         }
 
-        return $criteria;
+        return $all;
+    }
+
+    /**
+     * @return list<string> operators and values that mean nothing here, as typed
+     */
+    public function unknown(): array
+    {
+        $unknown = [];
+        foreach ($this->terms as [$operator, $value]) {
+            $known = match ($operator) {
+                '', 'from', 'to', 'cc', 'subject', 'label' => true,
+                'has' => \in_array(strtolower($value), ['attachment', 'unsubscribe'], true),
+                'is' => \in_array(strtolower($value), ['unread', 'read', 'unstarred', 'starred', 'flagged', 'answered', 'replied'], true),
+                'before', 'after' => null !== self::day($value),
+                'older_than', 'newer_than' => null !== self::ago($value),
+                'smaller', 'larger' => null !== self::bytes($value),
+                default => false,
+            };
+            if (!$known) {
+                $unknown[] = $operator.':'.$value;
+            }
+        }
+
+        return $unknown;
     }
 
     private static function day(string $value): ?\DateTimeImmutable

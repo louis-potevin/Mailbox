@@ -30,6 +30,14 @@ Les erreurs sont des documents « problem » ([RFC 9457](https://www.rfc-editor.
 
 `400`, `415` ou `422`. La requête ne peut pas être comprise ou exécutée ; `detail` dit pourquoi. Réessayer ne servira à rien.
 
+## method-not-allowed
+
+`405`. Cette adresse n’accepte pas cette méthode.
+
+## too-large
+
+`413`. Les pièces jointes sont limitées à 25 Mo en tout, avant le base64.
+
 ## rate-limited
 
 `429`. Attendez le nombre de secondes indiqué par `Retry-After`.

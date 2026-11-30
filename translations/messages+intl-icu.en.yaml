@@ -166,3 +166,5 @@
 "Temporary password of {address}": "Temporary password of {address}"
 "Will be deleted on {date}": "Will be deleted on {date}"
 "Delete the plan {name}?": "Delete the plan {name}?"
+"Not known, searched as words: {list}": "Not known, searched as words: {list}"
+"Revoke {name}? What uses it stops at once.": "Revoke {name}? What uses it stops at once."

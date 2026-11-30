@@ -1044,3 +1044,6 @@ button.list__pages:hover { background: var(--mb-hover); }
   .app:has(.has-message) .fab, body:has(#compose-dock .compose) .fab { display: none; }
 }
 .notice ul a { display: inline-block; padding: 4px 0; }
+.usage { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 12px 24px; margin: 0; }
+.usage dt { color: var(--mb-text-muted); font-size: .8125rem; }
+.usage dd { margin: 4px 0 0; }

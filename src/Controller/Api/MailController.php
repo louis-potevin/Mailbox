@@ -128,7 +128,10 @@ final readonly class MailController
                 return new JsonResponse(['matched' => \count($ids), 'applied' => false]);
             }
 
-            return new JsonResponse(['matched' => $this->api->act(array_values(array_filter($ids, is_string(...))), JsonBody::string($body, 'action'), $target, self::user($request)), 'applied' => true]);
+            $ids = array_values(array_filter($ids, is_string(...)));
+            $moved = $this->api->act($ids, JsonBody::string($body, 'action'), $target, self::user($request));
+
+            return new JsonResponse(['matched' => \count($ids), 'applied' => true, 'new_ids' => (object) $moved]);
         }
         // Without identifiers: everything that matches a search.
         if (!\is_string($body['q'] ?? null)) {
