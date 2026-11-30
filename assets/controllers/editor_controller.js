@@ -25,7 +25,7 @@ export default class extends Controller {
             element: this.areaTarget,
             content: this.outputTarget.value,
             injectNonce: nonce,
-            autofocus: this.areaTarget.hasAttribute('data-focus') && !this.element.closest('form').dataset.moved ? 'start' : false,
+            autofocus: this.areaTarget.hasAttribute('data-focus') && !this.element.closest('form').dataset.moved ? (this.areaTarget.dataset.focus || 'start') : false,
             extensions: [
                 StarterKit.configure({ heading: false, codeBlock: false, horizontalRule: false, link: { openOnClick: false, protocols: ['http', 'https', 'mailto'] } }),
                 Placeholder.configure({ placeholder: this.placeholderValue }),

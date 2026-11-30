@@ -42,7 +42,7 @@
     {% set own = folders|filter(f => not f.isSpecial) %}
     <div class="nav__section">
         <span>{{ 'Folders'|trans }}</span>
-        <a class="icon-button icon-button--small" href="{{ path('app_settings_folders') }}" title="{{ 'Manage folders'|trans }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</a>
+        {% set pop = 'pop-' ~ random(100000, 99999999) %}<span class="menu-button"><button type="button" class="icon-button icon-button--small" popovertarget="{{ pop }}" title="{{ 'New folder'|trans }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</button><form popover id="{{ pop }}" class="popover popover--right popover--form" method="post" action="{{ path('app_settings_folders') }}" data-turbo-frame="_top"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="do" value="create"><input type="hidden" name="back" value="{{ app.request.requestUri }}"><label for="{{ pop }}-n">{{ 'New folder'|trans }}</label><input class="input" id="{{ pop }}-n" name="name" maxlength="40" pattern="[^\/]+" title="{{ 'Without the sign /'|trans }}" required placeholder="{{ 'Name'|trans }}"><div class="inline-form"><button class="button button--primary button--small">{{ 'Create'|trans }}</button> <a class="button button--small button--ghost" href="{{ path('app_settings_folders') }}">{{ 'Manage'|trans }}</a></div></form></span>
     </div>
     {% if own is empty %}
         <p class="nav__empty">{{ 'No folders yet.'|trans }}</p>
@@ -62,7 +62,7 @@
 
     <div class="nav__section">
         <span>{{ 'Labels'|trans }}</span>
-        <a class="icon-button icon-button--small" href="{{ path('app_settings_labels') }}" title="{{ 'Manage labels'|trans }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</a>
+        {% set pop = 'pop-' ~ random(100000, 99999999) %}<span class="menu-button"><button type="button" class="icon-button icon-button--small" popovertarget="{{ pop }}" title="{{ 'New label'|trans }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</button><form popover id="{{ pop }}" class="popover popover--right popover--form" method="post" action="{{ path('app_settings_labels') }}" data-turbo-frame="_top"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="do" value="create"><input type="hidden" name="back" value="{{ app.request.requestUri }}"><input type="hidden" name="hue" value="{{ random(0, 11) }}"><label for="{{ pop }}-n">{{ 'New label'|trans }}</label><input class="input" id="{{ pop }}-n" name="name" maxlength="40" required placeholder="{{ 'Name'|trans }}"><div class="inline-form"><button class="button button--primary button--small">{{ 'Create'|trans }}</button> <a class="button button--small button--ghost" href="{{ path('app_settings_labels') }}">{{ 'Manage'|trans }}</a></div></form></span>
     </div>
     {% set labels = user_labels() %}
     {% if labels is empty %}

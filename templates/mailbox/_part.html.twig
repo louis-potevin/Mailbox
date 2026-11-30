@@ -3,16 +3,16 @@
 {% set sender = message.sender %}
 <turbo-frame id="{{ dom_id('part', message.folderPath, message.uid) }}" class="part">
                 <div class="message__sender">
-                    <span class="avatar" aria-hidden="true">{{ (sender ? sender.label : '?')|initials }}</span>
+                    <span class="avatar" aria-hidden="true">{{ (sender ? sender|who : '?')|initials }}</span>
                     <div class="who">
                         <div class="who__name">
-                            <strong>{{ sender ? sender.label : '(unknown sender)'|trans }}</strong>
+                            <strong>{{ sender ? sender|who : '(unknown sender)'|trans }}</strong>
                             {% if message.authentication == 'pass' %}<span class="verified" title="{{ 'Sender verified: this message really comes from {domain}'|trans({domain: sender ? sender.address|split('@')|last : ''}) }}">{{ ux_icon('lucide:badge-check', {class: 'icon'}) }}<span class="visually-hidden">{{ 'Sender verified'|trans }}</span></span>{% endif %}
                             {% if sender and sender.name %}<span class="who__address">&lt;{{ sender.address }}&gt;</span>{% endif %}
                         </div>
                         <details class="who__details">
                             <summary>
-                                {{ 'to'|trans }} {% for a in message.to|merge(message.cc) %}{{ a.address|lower == me ? 'me'|trans : (a.name ?: a.address) }}{% if not loop.last %}, {% endif %}{% else %}{{ '(no recipient)'|trans }}{% endfor %}
+                                {{ 'to'|trans }} {% for a in message.to|merge(message.cc) %}{{ a.address|lower == me ? 'me'|trans : a|who }}{% if not loop.last %}, {% endif %}{% else %}{{ '(no recipient)'|trans }}{% endfor %}
                                 {{ ux_icon('lucide:chevron-down', {class: 'icon'}) }}
                             </summary>
                             <dl class="headers">
@@ -33,7 +33,7 @@
                         {% endif %}
                     </div>
                     {% if message.date %}
-                        <time class="message__date" datetime="{{ message.date|date('c') }}" title="{{ message.date|format_datetime('full', 'short') }}">{{ message.date|mail_date }}{% if message.date|date('Y-m-d') != 'now'|date('Y-m-d') %}, {{ message.date|date('H:i') }}{% endif %}</time>
+                        <time class="message__date" datetime="{{ message.date|date('c') }}" title="{{ message.date|format_datetime('full', 'short') }}">{{ message.date|mail_date }}{% if message.date|date('Y-m-d') != 'now'|date('Y-m-d') %}, {{ message.date|mail_time }}{% endif %}</time>
                     {% endif %}
                 </div>
             {% if message.authentication == 'fail' %}

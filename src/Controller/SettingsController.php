@@ -10,6 +10,7 @@ use App\Entity\Label;
 use App\Entity\MailFilter;
 use App\Entity\UserSettings;
 use App\Http\Input;
+use App\Http\LocalUrl;
 use App\Mail\MailboxReader;
 use App\Mail\MailboxWriter;
 use App\Repository\BlockedSenderRepository;
@@ -297,7 +298,7 @@ final class SettingsController extends AbstractController
                 $this->addFlash('error', $e->getMessage());
             }
 
-            return $this->redirectToRoute('app_settings_folders', status: Response::HTTP_SEE_OTHER);
+            return $this->redirect(LocalUrl::check($request->getPayload()->getString('back')) ?? $this->generateUrl('app_settings_folders'), Response::HTTP_SEE_OTHER);
         }
 
         return $this->section('folders', ['all_folders' => $this->reader->folders()]);
@@ -335,7 +336,7 @@ final class SettingsController extends AbstractController
                 }
             }
 
-            return $this->redirectToRoute('app_settings_labels', status: Response::HTTP_SEE_OTHER);
+            return $this->redirect(LocalUrl::check($request->getPayload()->getString('back')) ?? $this->generateUrl('app_settings_labels'), Response::HTTP_SEE_OTHER);
         }
 
         return $this->section('labels', ['labels' => $this->labels->forOwner($address)]);
@@ -378,7 +379,7 @@ final class SettingsController extends AbstractController
                 }
             }
 
-            return $this->redirectToRoute('app_settings_blocked', status: Response::HTTP_SEE_OTHER);
+            return $this->redirect(LocalUrl::check($request->getPayload()->getString('back')) ?? $this->generateUrl('app_settings_blocked'), Response::HTTP_SEE_OTHER);
         }
 
         return $this->section('blocked', [

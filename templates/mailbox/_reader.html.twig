@@ -2,8 +2,9 @@
     {% if message is null %}
         <div class="bar"></div>
         <div class="reader__placeholder">
-            <p>{{ (current ?? null) ? (current.unseen ? '{n, plural, one {# unread message} other {# unread messages}}'|trans({n: current.unseen}) : 'Nothing unread'|trans) : 'Select a message to read it'|trans }}</p>
-            {% if user_settings().keyboardShortcuts %}<p class="reader__hint"><kbd>j</kbd> <kbd>k</kbd> {{ 'move ·'|trans }} <kbd>o</kbd> {{ 'open ·'|trans }} <kbd>c</kbd> {{ 'write ·'|trans }} <kbd>?</kbd> {{ 'all shortcuts'|trans }}</p>{% endif %}
+            {% if gone|default(false) %}<p>{{ 'This message was moved or deleted.'|trans }}</p>{% endif %}
+            <p>{{ (current ?? null) and current.total == 0 ? '' : (current ?? null) ? (current.unseen ? '{n, plural, one {# unread message} other {# unread messages}}'|trans({n: current.unseen}) : 'Nothing unread'|trans) : 'Select a message to read it'|trans }}</p>
+            {% if user_settings().keyboardShortcuts and not ((current ?? null) and current.total == 0) %}<p class="reader__hint"><kbd>j</kbd> <kbd>k</kbd> {{ 'move ·'|trans }} <kbd>o</kbd> {{ 'open ·'|trans }} <kbd>c</kbd> {{ 'write ·'|trans }} <kbd>?</kbd> {{ 'all shortcuts'|trans }}</p>{% endif %}
         </div>
     {% else %}
         {% set in_trash = folder and folder.is('\\Trash') %}
@@ -61,7 +62,7 @@
                         {% set sender = message.sender %}
                         {% if sender %}
                             <a href="{{ path('app_contacts', {new: 1, address: sender.address, name: sender.name}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }} {{ 'Add to contacts'|trans }}</a>
-                            <a href="{{ path('app_settings_blocked', {pattern: sender.address}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:ban', {class: 'icon'}) }} {{ 'Block {address}'|trans({address: sender.address}) }}</a>
+                            <form method="post" action="{{ path('app_settings_blocked') }}" data-turbo-frame="_top" data-turbo-confirm="{{ 'Block {address}? Its messages will go to Junk.'|trans({address: sender.address}) }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="pattern" value="{{ sender.address }}"><input type="hidden" name="action" value="junk"><input type="hidden" name="back" value="{{ path('app_message', {uid: message.uid, path: message.folderPath}) }}"><button>{{ ux_icon('lucide:ban', {class: 'icon'}) }} {{ 'Block {address}'|trans({address: sender.address}) }}</button></form>
                             <a href="{{ path('app_settings_filters_new', {from: sender.address}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:filter', {class: 'icon'}) }} {{ 'Filter messages like this'|trans }}</a>
                         {% endif %}
                     </div>
@@ -71,9 +72,12 @@
             <header class="message__head">
                 <h2 class="message__subject">{{ message.subject ?: '(no subject)'|trans }}</h2>
                 {% for l in labels_of(message.keywords) %}<span class="chip" data-hue="{{ l.hue }}">{{ l.name }}</span>{% endfor %}
-                {% if folder and not folder.isInbox %}<span class="chip chip--folder">{{ folder.fullName }}</span>{% endif %}
+                {% if folder and not folder.isInbox %}<span class="chip chip--folder">{{ folder_name(folder, true) }}</span>{% endif %}
             </header>
 
+            {% if pending|default(null) %}
+                <p class="notice">{{ ux_icon('lucide:square-pen', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ 'You started an answer to this message.'|trans }}</span> <a href="{{ path('app_compose', {draft: pending}) }}" data-turbo-frame="compose-dock">{{ 'Go on writing'|trans }}</a></p>
+            {% endif %}
             {% if in_trash %}
                 <p class="notice">
                     {{ ux_icon('lucide:trash-2', {class: 'icon', 'aria-hidden': 'true'}) }}
@@ -90,10 +94,10 @@
                 {% if item is null or (item.uid == message.uid and item.folder == message.folderPath) %}
                     {{ include('mailbox/_part.html.twig') }}
                 {% else %}
-                    <details class="fold">
+                    <details class="fold" {% if loop.last %}open{% endif %}>
                         <summary>
-                            <span class="avatar avatar--small" aria-hidden="true">{{ item.from.label|initials }}</span>
-                            <strong>{{ item.from.address|lower == app.user.mailAddress|lower ? 'Me'|trans : item.from.label }}</strong>
+                            <span class="avatar avatar--small" aria-hidden="true">{{ item.from|who|initials }}</span>
+                            <strong>{{ item.from.address|lower == app.user.mailAddress|lower ? 'Me'|trans : item.from|who }}</strong>
                             <span class="fold__preview">{{ item.preview }}</span>
                             {% if item.hasAttachments %}{{ ux_icon('lucide:paperclip', {class: 'icon'}) }}{% endif %}
                             <time>{{ item.date|mail_date }}</time>

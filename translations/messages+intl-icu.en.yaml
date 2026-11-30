@@ -168,3 +168,6 @@
 "Delete the plan {name}?": "Delete the plan {name}?"
 "Not known, searched as words: {list}": "Not known, searched as words: {list}"
 "Revoke {name}? What uses it stops at once.": "Revoke {name}? What uses it stops at once."
+"done.changed": "{n, plural, one {# message changed} other {# messages changed}}"
+"back on {date}": "back on {date}"
+"Block {address}? Its messages will go to Junk.": "Block {address}? Its messages will go to Junk."

@@ -30,6 +30,9 @@
                 <dt><kbd>!</kbd></dt><dd>{{ 'Report as junk'|trans }}</dd>
                 <dt><kbd>s</kbd></dt><dd>{{ 'Star'|trans }}</dd>
                 <dt><kbd>Shift</kbd> <kbd>U</kbd></dt><dd>{{ 'Mark as unread'|trans }}</dd>
+                <dt><kbd>z</kbd></dt><dd>{{ 'Undo'|trans }}</dd>
+                <dt><kbd>l</kbd></dt><dd>{{ 'Labels'|trans }}</dd>
+                <dt><kbd>v</kbd></dt><dd>{{ 'Move to'|trans }}</dd>
                 <dt><kbd>x</kbd></dt><dd>{{ 'Select message'|trans }}</dd>
             </dl>
         </section>
@@ -40,9 +43,9 @@
                 <dt><kbd>Ctrl</kbd> <kbd>B</kbd></dt><dd>{{ 'Bold'|trans }}</dd>
                 <dt><kbd>Ctrl</kbd> <kbd>I</kbd></dt><dd>{{ 'Italic'|trans }}</dd>
                 <dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>{{ 'Link'|trans }}</dd>
-                <dt><kbd>Esc</kbd></dt><dd>{{ 'Close menus and dialogs'|trans }}</dd>
+                <dt><kbd>Esc</kbd></dt><dd>{{ 'Close menus, clear the selection'|trans }}</dd>
             </dl>
         </section>
     </div>
-    <p class="dialog__foot">{{ 'Shortcuts can be turned off in'|trans }} <a href="{{ path('app_settings_reading') }}">{{ 'Settings › Reading'|trans }}</a>.</p>
+    <p class="dialog__foot">{{ 'In the list, they act on the lines selected, else on the one pointed at.'|trans }} {{ 'Shortcuts can be turned off in'|trans }} <a href="{{ path('app_settings_reading') }}">{{ 'Settings › Reading'|trans }}</a>.</p>
 </dialog>

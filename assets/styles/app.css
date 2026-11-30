@@ -1047,3 +1047,30 @@ button.list__pages:hover { background: var(--mb-hover); }
 .usage { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 12px 24px; margin: 0; }
 .usage dt { color: var(--mb-text-muted); font-size: .8125rem; }
 .usage dd { margin: 4px 0 0; }
+
+/* ---------- 24. From user tests -------------------------------------------------- */
+
+.skip { position: absolute; z-index: 60; left: 8px; top: -60px; padding: 8px 14px; border-radius: var(--mb-radius); background: var(--mb-accent); color: var(--mb-accent-text); }
+.skip:focus { top: 8px; }
+#main:focus { outline: none; }
+.compose__title { border: 0; padding: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.compose__status.is-error { color: var(--mb-danger); font-weight: 500; }
+.compose--inline .compose__field:has(> .recipients > [name="to"]) { padding-right: 92px; }
+.compose--dock .editor__toolbar, .compose--page .editor__toolbar { position: sticky; bottom: 0; margin-top: auto; background: var(--mb-surface); }
+.compose--page .editor { min-height: 50vh; }
+#compose-others { position: fixed; z-index: 44; right: calc(24px + min(35rem, 100vw - 48px) + 8px); bottom: 0; display: flex; flex-direction: row-reverse; gap: 8px; }
+body:not(:has(#compose-dock .compose)) #compose-others { right: 24px; }
+#compose-others .compose { position: static; width: 15rem; height: 39px; border: 1px solid var(--mb-text-muted); border-bottom: 0; border-radius: 8px 8px 0 0; overflow: hidden; }
+#compose-others .compose__content, #compose-others .compose__bar > :not(.compose__title):not([value="save"]) { display: none; }
+.message__sender:has(details[open]) { align-items: flex-start; }
+.sidebar .menu-button { flex: none; }
+@media (max-width: 56rem) {
+  .toasts { left: 12px; right: 12px; bottom: 84px; }
+  .bulk { gap: 0; }
+  .bulk__count { order: -2; white-space: nowrap; }
+  .bulk > .link-button { order: -1; }
+  .bulk > .spacer { display: none; }
+  #compose-others { right: 0; left: 0; bottom: 0; flex-direction: column-reverse; gap: 0; }
+  body:has(#compose-dock .compose:not(.is-minimized)) #compose-others { display: none; }
+  #compose-others .compose { width: auto; border-radius: 0; }
+}

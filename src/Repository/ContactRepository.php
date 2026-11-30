@@ -81,4 +81,17 @@ class ContactRepository extends ServiceEntityRepository
         }
         $this->getEntityManager()->flush();
     }
+
+    /**
+     * @return array<string, string> address => name, of those who have one
+     */
+    public function names(string $owner): array
+    {
+        $names = [];
+        foreach ($this->createQueryBuilder('c')->select('c.address, c.name')->where("c.owner = :owner AND c.name <> ''")->setParameter('owner', mb_strtolower($owner))->getQuery()->getArrayResult() as $row) {
+            $names[(string) $row['address']] = (string) $row['name'];
+        }
+
+        return $names;
+    }
 }

@@ -7,6 +7,7 @@
  #}
 {% block body %}
     {% set prefs = user_settings() %}
+    <a class="skip" href="#main" data-turbo="false">{{ 'Go to the content'|trans }}</a>
     <div class="app" data-controller="drawer shortcuts live" data-live-url-value="{{ path('app_live') }}" data-live-inbox-value="{{ path('app_folder', {path: 'INBOX'}) }}" data-live-notify-value="{{ prefs.desktopNotifications ? 'true' : 'false' }}" data-shortcuts-enabled-value="{{ prefs.keyboardShortcuts ? 'true' : 'false' }}">
         {{ include('layout/_topbar.html.twig') }}
 
@@ -15,7 +16,7 @@
         </aside>
         <div class="drawer-backdrop" data-action="click->drawer#close" hidden data-drawer-target="backdrop"></div>
 
-        <main class="main {% block main_class %}{% endblock %}" id="main">
+        <main class="main {% block main_class %}{% endblock %}" id="main" tabindex="-1">
             {% block content %}{% endblock %}
         </main>
 
@@ -23,5 +24,6 @@
         {{ include('layout/_shortcuts.html.twig') }}
     </div>
     <turbo-frame id="compose-dock" data-turbo-permanent role="region" aria-label="{{ 'Writing'|trans }}"></turbo-frame>
+    <div id="compose-others" data-turbo-permanent role="region" aria-label="{{ 'Other messages being written'|trans }}"></div>
     <div id="outbox" data-turbo-permanent role="region" aria-label="{{ 'Outbox'|trans }}"></div>
 {% endblock %}

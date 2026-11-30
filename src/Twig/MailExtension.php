@@ -7,7 +7,9 @@ namespace App\Twig;
 use App\Entity\InstanceSettings;
 use App\Entity\Label;
 use App\Entity\MailFilter;
+use App\Mail\Address;
 use App\Mail\FolderView;
+use App\Repository\ContactRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\LabelRepository;
 use App\Security\MailUser;
@@ -25,6 +27,9 @@ use Twig\TwigFunction;
  */
 final class MailExtension extends AbstractExtension
 {
+    /** @var array<string, array<string, string>> owner => address => name */
+    private array $names = [];
+
     private const array FOLDER_ICONS = [
         '\\Drafts' => 'lucide:file-pen',
         '\\Sent' => 'lucide:send',
@@ -40,6 +45,7 @@ final class MailExtension extends AbstractExtension
     public function __construct(
         private readonly Security $security,
         private readonly LabelRepository $labelRepository,
+        private readonly ContactRepository $contacts,
         private readonly InstanceSettingsRepository $instanceRepository,
         private readonly TranslatorInterface $translator,
         private readonly ThemeCatalog $themes,
@@ -53,6 +59,8 @@ final class MailExtension extends AbstractExtension
             new TwigFilter('initials', self::initials(...)),
             new TwigFilter('avatar_hue', self::avatarHue(...)),
             new TwigFilter('mail_date', $this->mailDate(...)),
+            new TwigFilter('mail_time', $this->mailTime(...)),
+            new TwigFilter('who', $this->who(...)),
             new TwigFilter('file_size', $this->fileSize(...)),
             new TwigFilter('mail_text', self::mailText(...), ['is_safe' => ['html']]),
         ];
@@ -107,6 +115,28 @@ final class MailExtension extends AbstractExtension
      * Short date for lists: "14:32" today, "Yesterday", "Mon" this week,
      * "28 Nov" this year, "28/11/2025" before.
      */
+    /** 16:05 or 4:05 PM, as the language wants it. */
+    public function mailTime(\DateTimeInterface $date): string
+    {
+        $locale = $this->translator->getLocale();
+
+        return (string) new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::SHORT, $this->timezone)->format($date);
+    }
+
+    /** The name in the message, else the one in the contacts, else the address. */
+    public function who(Address $address): string
+    {
+        if ('' !== $address->name) {
+            return $address->name;
+        }
+        $user = $this->security->getUser();
+        if ($user instanceof MailUser && !isset($this->names[$user->dataKey()])) {
+            $this->names[$user->dataKey()] = $this->contacts->names($user->dataKey());
+        }
+
+        return $user instanceof MailUser ? ($this->names[$user->dataKey()][mb_strtolower($address->address)] ?? $address->address) : $address->address;
+    }
+
     public function mailDate(?\DateTimeInterface $date, ?\DateTimeInterface $now = null): string
     {
         if (null === $date) {
@@ -119,7 +149,7 @@ final class MailExtension extends AbstractExtension
         $days = (int) $today->diff($day)->format('%r%a');
 
         return match (true) {
-            0 === $days, $days > 0 => $local->format('H:i'),
+            0 === $days, $days > 0 => $this->mailTime($local),
             -1 === $days => $this->translator->trans('Yesterday'),
             $days > -7 => $this->format($local, 'EEE'),
             $local->format('Y') === $today->format('Y') => $this->format($local, 'd MMM'),

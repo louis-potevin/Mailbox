@@ -16,10 +16,26 @@ export default class extends Controller {
                 .forEach((row) => row.classList.toggle('row--unread', message.dataset.seen === '0'));
         };
         document.addEventListener('turbo:frame-load', this.loaded);
+        // After an action, the keyboard goes on from the same place.
+        this.leaving = (event) => {
+            if (!['bulk', 'reader-form'].includes(event.target.id)) return;
+            const at = this.rowTargets.findIndex((row) => row.matches('.is-focused, .row--open'));
+            if (at >= 0) sessionStorage.setItem('mailbox.at', JSON.stringify([location.pathname.split('/')[1], at, Date.now()]));
+        };
+        document.addEventListener('turbo:submit-start', this.leaving);
+        const [, at, when] = JSON.parse(sessionStorage.getItem('mailbox.at') ?? '[0,-1,0]');
+        sessionStorage.removeItem('mailbox.at');
+        const row = Date.now() - when < 8000 && !this.element.querySelector('.row--open') ? this.rowTargets[Math.min(at, this.rowTargets.length - 1)] : null;
+        if (row && at >= 0 && document.activeElement === document.body) {
+            row.classList.add('is-focused');
+            row.querySelector('.row__link')?.focus({ preventScroll: true });
+            row.scrollIntoView({ block: 'nearest' });
+        }
     }
 
     disconnect() {
         document.removeEventListener('turbo:frame-load', this.loaded);
+        document.removeEventListener('turbo:submit-start', this.leaving);
     }
 
     open(event) {

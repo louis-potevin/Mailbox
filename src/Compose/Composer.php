@@ -6,11 +6,13 @@ namespace App\Compose;
 
 use App\Contacts\Suggestions;
 use App\Entity\UserSettings;
+use App\Imap\Exception\CommandFailed;
 use App\Imap\SearchCriteria;
 use App\Mail\Address;
 use App\Mail\MailboxReader;
 use App\Mail\MailboxSession;
 use App\Mail\MessageView;
+use App\Mail\Outcome;
 use App\Repository\ContactRepository;
 use App\Space\SafeHost;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -21,6 +23,8 @@ use Symfony\Component\Mailer\Transport\TransportInterface;
 use Symfony\Component\Mime\Address as MimeAddress;
 use Symfony\Component\Mime\Email;
 use Symfony\Contracts\Translation\TranslatorInterface;
+
+use function Symfony\Component\Translation\t;
 
 /**
  * Prepares, saves and sends the messages users write.
@@ -178,7 +182,7 @@ final readonly class Composer
 
         $this->finish($draft);
 
-        return (string) $email->getHeaders()->getHeaderBody('Message-ID');
+        return trim((string) $email->getHeaders()->get('Message-ID')?->getBodyAsString(), '<>');
     }
 
     /**
@@ -280,6 +284,37 @@ final readonly class Composer
         }
 
         return $uid;
+    }
+
+    /** Put aside, not lost: undone from the notice, or found in Trash. */
+    public function discard(?int $uid): ?Outcome
+    {
+        if (null === $uid) {
+            return null;
+        }
+        $client = $this->mailbox->client();
+        $drafts = $this->draftsPath();
+        $trash = $this->specialPath('\\Trash', 'Trash');
+        $client->select($drafts);
+        $moved = $client->move([$uid], $trash);
+
+        return new Outcome(t('Draft moved to Trash'), $trash, $moved, $drafts);
+    }
+
+    /** @return int|null the draft that answers this message */
+    public function pendingReply(string $messageId): ?int
+    {
+        if ('' === $messageId) {
+            return null;
+        }
+        $client = $this->mailbox->client();
+        try {
+            $client->select($this->draftsPath());
+        } catch (CommandFailed) {
+            return null;
+        }
+
+        return $client->searchUids(SearchCriteria::all()->header('In-Reply-To', '<'.trim($messageId, '<>').'>'))[0] ?? null;
     }
 
     public function deleteDraft(?int $uid): void

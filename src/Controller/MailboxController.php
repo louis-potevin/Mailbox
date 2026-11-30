@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Beta\Feature;
 use App\Beta\Features;
 use App\Compose\ComposeException;
+use App\Compose\Composer;
 use App\Entity\Label;
 use App\Entity\UserSettings;
 use App\Http\Input;
@@ -21,6 +22,7 @@ use App\Mail\Outcome;
 use App\Mail\SearchQuery;
 use App\Mail\Snoozer;
 use App\Repository\LabelRepository;
+use App\Repository\SnoozeRepository;
 use App\Repository\UserSettingsRepository;
 use App\Schedule\Scheduler;
 use App\Security\MailUser;
@@ -48,6 +50,8 @@ final class MailboxController extends AbstractController
         private readonly Features $features,
         private readonly Scheduler $scheduler,
         private readonly Snoozer $snoozer,
+        private readonly Composer $composer,
+        private readonly SnoozeRepository $snoozes,
     ) {
     }
 
@@ -107,6 +111,7 @@ final class MailboxController extends AbstractController
             'filter' => $filter,
             'page' => $this->reader->page($folder->path, Input::int($request->query, 'page', 1), $criteria, $conversations, $settings->pageSize),
             'conversations' => $conversations,
+            'until' => Snoozer::FOLDER === $folder->path ? $this->snoozes->untilByUid($this->owner()) : [],
             'route' => ['app_folder', array_filter(['path' => $folder->path, 'q' => $query->raw, 'filter' => 'all' === $filter ? null : $filter])],
         ];
     }
@@ -167,7 +172,16 @@ final class MailboxController extends AbstractController
         try {
             $message = $this->reader->message($path, $uid, $showImages, 'always' === $settings->markAsRead && !self::isPrefetch($request));
         } catch (\InvalidArgumentException $e) {
-            throw new NotFoundHttpException($e->getMessage(), $e);
+            // Moved or deleted meanwhile: its folder rather than an error.
+            if (null === $this->reader->folder($path)) {
+                throw new NotFoundHttpException($e->getMessage(), $e);
+            }
+            if ('reader' === $request->headers->get('Turbo-Frame')) {
+                return $this->render('mailbox/_reader.html.twig', ['message' => null, 'current' => $this->reader->folder($path), 'gone' => true]);
+            }
+            $this->addFlash('error', 'This message was moved or deleted.');
+
+            return $this->redirectToRoute('app_folder', ['path' => $path]);
         }
         $conversation = $settings->conversationView ? $this->reader->conversation($path, $message) : [];
         // Opening a conversation reads all of it.
@@ -178,7 +192,7 @@ final class MailboxController extends AbstractController
         $folder = $this->reader->folder($path);
         $threadUids = array_values(array_unique([$uid, ...array_map(static fn (MessageSummary $m): int => $m->uid, array_filter($conversation, static fn (MessageSummary $m): bool => $m->folder === $path))]));
 
-        $context = ['thread_uids' => $threadUids, 'message' => $message, 'folder' => $folder, 'folders' => $this->reader->folders(), 'show_images' => $showImages, 'conversation' => $conversation, 'moments' => $this->features->isOn(Feature::Snooze, $this->user()->getAddress()) ? $this->scheduler->suggestions() : []];
+        $context = ['thread_uids' => $threadUids, 'message' => $message, 'folder' => $folder, 'folders' => $this->reader->folders(), 'show_images' => $showImages, 'conversation' => $conversation, 'pending' => $this->composer->pendingReply((string) $message->messageId), 'moments' => $this->features->isOn(Feature::Snooze, $this->user()->getAddress()) ? $this->scheduler->suggestions() : []];
 
         // Opened in the reading pane: only the pane is replaced, the list and
         // the folders stay as they are.
@@ -340,6 +354,46 @@ final class MailboxController extends AbstractController
         }
 
         return $this->redirect(LocalUrl::check($back) ?? $this->generateUrl('app_folder', ['path' => $path]), Response::HTTP_SEE_OTHER);
+    }
+
+    /** The same on lines of several folders: starred, a label, a search. */
+    #[Route('/actions-many', name: 'app_message_actions', methods: ['POST'], priority: 2)]
+    public function actions(Request $request): RedirectResponse
+    {
+        $payload = $request->getPayload();
+        if (!$this->isCsrfTokenValid('mail-action', $payload->getString('_token'))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
+        }
+        [$action, $target] = [$payload->getString('action'), null];
+        foreach (['move_to' => 'move', 'label_add' => 'label', 'label_remove' => 'unlabel'] as $field => $menuAction) {
+            if ('' !== $payload->getString($field)) {
+                [$action, $target] = [$menuAction, $payload->getString($field)];
+            }
+        }
+        $groups = [];
+        foreach (array_filter($payload->all('uids'), is_string(...)) as $line) {
+            if (1 === preg_match('/^(\d+(?:,\d+)*)\|(.+)$/', $line, $m)) {
+                $groups[$m[2]] = [...($groups[$m[2]] ?? []), ...array_map(intval(...), explode(',', $m[1]))];
+            }
+        }
+        $count = 0;
+        $error = null;
+        foreach ($groups as $path => $uids) {
+            try {
+                $this->writer->apply((string) $path, $uids, $action, $target);
+                $count += \count($uids);
+            } catch (\InvalidArgumentException $e) {
+                $error = $e->getMessage();
+            }
+        }
+        if ($count > 0) {
+            $this->addFlash('done', t('done.changed', ['n' => $count]));
+        }
+        if (null !== $error) {
+            $this->addFlash('error', $error);
+        }
+
+        return $this->redirect(LocalUrl::check($payload->getString('back')) ?? $this->generateUrl('app_mailbox'), Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/read-all/{path}', name: 'app_folder_read_all', requirements: ['path' => '.+'], methods: ['POST'])]

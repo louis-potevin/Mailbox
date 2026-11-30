@@ -1,14 +1,15 @@
+{% set until = until|default([]) %}
 {% set is_sent = current and (current.is('\\Sent') or current.is('\\Drafts')) %}
 {% set row_folder = current ?: (folders|filter(f => f.path == item.folder)|first) %}
 {% set is_draft = item.draft and row_folder.is('\\Drafts') %}
 {% set me = app.user.mailAddress|lower %}
 {% set who = is_sent ? (item.to|first) : item.from %}
 {% if is_sent %}
-    {% set who_label = item.to|map(a => a.label)|join(', ') ?: '(no recipient)'|trans %}
+    {% set who_label = item.to|map(a => a|who)|join(', ') ?: '(no recipient)'|trans %}
 {% elseif item.count > 1 %}
     {% set who_label = item.participants|map(n => item.participants|length > 1 ? n|split(' ')|first : n)|join(', ') %}
 {% else %}
-    {% set who_label = item.from.address|lower == me ? 'Me'|trans : (item.from.label ?: '(unknown sender)'|trans) %}
+    {% set who_label = item.from.address|lower == me ? 'Me'|trans : (item.from|who ?: '(unknown sender)'|trans) %}
 {% endif %}
 {% set opened = message and message.folderPath == item.folder and (message.uid == item.uid or message.uid in item.threadUids) %}
 {% set href = is_draft ? path('app_compose', {draft: item.uid}) : path('app_message', {uid: item.uid, path: item.folder}) %}
@@ -17,8 +18,8 @@
 
 <li class="row{{ item.seen ? '' : ' row--unread' }}{{ opened ? ' row--open' : '' }}" data-uid="{{ item.uid }}" data-uids="{{ uids }}" data-folder="{{ item.folder }}" data-message-list-target="row" draggable="{{ row_folder.allows('move') ? 'true' : 'false' }}">
     <label class="row__select">
-        <span class="avatar" aria-hidden="true">{{ (who ? who.label : '?')|initials }}</span>
-        <input type="checkbox" name="uids[]" value="{{ uids }}" form="bulk" data-selection-target="item" data-action="selection#update" {% if mixed %}disabled{% endif %}>
+        <span class="avatar" aria-hidden="true">{{ (who ? who|who : '?')|initials }}</span>
+        <input type="checkbox" name="uids[]" value="{{ uids }}{% if mixed %}|{{ item.folder }}{% endif %}" form="bulk" data-selection-target="item" data-action="selection#update">
         <span class="visually-hidden">{{ 'Select'|trans }}</span>
     </label>
 
@@ -36,6 +37,7 @@
         </div>
         <div class="row__line">
             {% if mixed %}<span class="chip chip--folder">{{ folder_name(row_folder) }}</span>{% endif %}
+            {% if until[item.uid] is defined %}<span class="chip">{{ ux_icon('lucide:alarm-clock', {class: 'icon'}) }} {{ 'back on {date}'|trans({date: until[item.uid]|format_datetime('short', 'short')}) }}</span>{% endif %}
             {% for l in labels_of(item.keywords) %}<span class="chip" data-hue="{{ l.hue }}">{{ l.name }}</span>{% endfor %}
             <span class="row__subject">{{ item.subject ?: '(no subject)'|trans }}</span>
             {% if user_settings().showPreview and item.preview %}<span class="row__preview">{{ item.preview }}</span>{% endif %}

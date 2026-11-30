@@ -113,13 +113,19 @@ final class ComposeController extends AbstractController
                     $done = 'Draft saved';
                     break;
                 case 'discard':
-                    $this->composer->deleteDraft($draft->draftUid);
-                    $done = 'Draft discarded';
+                    $done = $this->composer->discard($draft->draftUid) ?? 'Draft discarded';
                     break;
                 default:
                     throw new BadRequestHttpException('Unknown action.');
             }
         } catch (ComposeException $e) {
+            // The page is closed: nobody would see the error. Nothing written is lost.
+            if ('send' === $action && $request->getPayload()->getBoolean('leaving')) {
+                $this->composer->save($draft, $settings);
+
+                return new Response(status: Response::HTTP_NO_CONTENT);
+            }
+
             return $this->form($draft, $variant, $this->translator->trans($e->getMessage(), $e->parameters), Response::HTTP_UNPROCESSABLE_ENTITY, $request);
         }
 
@@ -133,6 +139,7 @@ final class ComposeController extends AbstractController
                 'done' => $done,
                 'reload' => $sent && null !== $draft->replyUid ? ['uid' => $draft->replyUid, 'path' => $draft->replyPath] : null,
                 'drafts' => $this->reader->special('\\Drafts'),
+                'gone' => 'save' === $action ? null : $draft->draftUid,
             ]);
         }
         if (null !== $done) {

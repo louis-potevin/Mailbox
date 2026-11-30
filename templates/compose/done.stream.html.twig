@@ -1,4 +1,5 @@
 <turbo-stream action="remove" target="{{ form_id }}"></turbo-stream>
 {% if done %}<turbo-stream action="append" target="toasts"><template>{{ include('layout/_toast.html.twig', {kind: 'done', text: done}) }}</template></turbo-stream>{% endif %}
 {% if drafts %}<turbo-stream action="replace" target="{{ dom_id('count', drafts.path) }}"><template>{{ include('mailbox/_count.html.twig', {folder: drafts}) }}</template></turbo-stream>{% endif %}
+{% if gone and drafts %}<turbo-stream action="remove" targets='.row[data-folder="{{ drafts.path|e('css') }}"][data-uid="{{ gone }}"]'></turbo-stream>{% endif %}
 {% if reload %}<turbo-stream action="reload-message" target="reader" data-uid="{{ reload.uid }}" data-folder="{{ reload.path }}" data-src="{{ path('app_message', {uid: reload.uid, path: reload.path}) }}"></turbo-stream>{% endif %}

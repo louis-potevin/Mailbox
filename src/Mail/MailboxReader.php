@@ -336,6 +336,7 @@ final class MailboxReader
         }
         $client = $this->mailbox->client();
         $found = [];
+        $known = [];
         foreach ($folders as $path) {
             $client->select($path);
             $uids = [];
@@ -343,7 +344,18 @@ final class MailboxReader
                 array_push($uids, ...$client->searchUids(SearchCriteria::all()->header('Message-ID', '<'.$id.'>')));
                 array_push($uids, ...$client->searchUids(SearchCriteria::all()->header('References', '<'.$id.'>')));
             }
-            array_push($found, ...$this->summaries($client, array_values(array_unique($uids)), $path));
+            $uids = array_values(array_unique($uids));
+            // What one sent to oneself is in two folders: once is enough.
+            $key = 'BODY[HEADER.FIELDS (MESSAGE-ID)]';
+            $own = [];
+            foreach ([] === $uids ? [] : $client->fetch($uids, ['BODY.PEEK[HEADER.FIELDS (MESSAGE-ID)]']) as $uid => $row) {
+                $id = \is_scalar($row[$key] ?? null) ? trim((string) $row[$key]) : '';
+                if ('' === $id || !isset($known[$id]) || $path === $folderPath && $uid === $message->uid) {
+                    $own[] = (int) $uid;
+                    $known[$id] = true;
+                }
+            }
+            array_push($found, ...$this->summaries($client, $own, $path));
         }
         $client->select($folderPath);
         if (\count($found) < 2) {

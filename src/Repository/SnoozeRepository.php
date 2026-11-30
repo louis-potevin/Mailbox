@@ -59,4 +59,17 @@ class SnoozeRepository extends ServiceEntityRepository
         }
         $this->getEntityManager()->flush();
     }
+
+    /**
+     * @return array<int, \DateTimeImmutable>
+     */
+    public function untilByUid(string $owner): array
+    {
+        $until = [];
+        foreach ($this->findBy(['owner' => $owner]) as $snooze) {
+            $until[$snooze->uid] = $snooze->until;
+        }
+
+        return $until;
+    }
 }

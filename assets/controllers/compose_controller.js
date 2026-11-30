@@ -8,14 +8,19 @@ import { confirmDialog } from '../dialog.js';
  * across page changes) so that sending can be undone.
  */
 export default class extends Controller {
-    static targets = ['draftUid', 'status', 'sendButton', 'countdown', 'ccRow', 'bccRow', 'variantField', 'focus', 'formatting'];
+    static targets = ['draftUid', 'status', 'sendButton', 'countdown', 'ccRow', 'bccRow', 'variantField', 'focus', 'formatting', 'title', 'subject'];
     static values = { autosaveUrl: String, undoSeconds: Number, variant: String };
 
     connect() {
         this.abort = new AbortController();
         const { signal } = this.abort;
         window.addEventListener('pagehide', () => this.flush(true), { signal });
-        window.addEventListener('beforeunload', (event) => { if (this.element.dataset.pending) event.preventDefault(); }, { signal });
+        window.addEventListener('beforeunload', (event) => { if (this.element.dataset.pending && !this.fits()) event.preventDefault(); }, { signal });
+        // Another message opens here: this one makes room, it is not closed.
+        document.addEventListener('turbo:before-frame-render', (event) => {
+            if (event.target.id === 'compose-dock' && event.target.contains(this.element) && this.element.dataset.touched) this.aside();
+        }, { signal });
+        window.addEventListener('online', () => { if (this.element.dataset.failed) this.retry(); }, { signal });
         // A server error must not swallow the message (nor replace the page).
         this.element.addEventListener('turbo:before-fetch-response', (event) => {
             if (event.detail.fetchResponse.response.status >= 500) event.preventDefault();
@@ -97,10 +102,28 @@ export default class extends Controller {
 
     /* Last chance to save, when the page or the form goes away. */
     flush(leaving = false) {
+        // Sending was asked for: it does not wait for the end of the countdown.
+        if (leaving && this.element.dataset.pending && !this.element.dataset.done && this.fits()) {
+            const data = this.payload();
+            data.set('action', 'send');
+            data.set('leaving', '1');
+            if (navigator.sendBeacon(this.element.action, data)) {
+                this.element.dataset.done = '1';
+                return;
+            }
+        }
         const waiting = leaving && this.element.dataset.pending;
         if (this.element.dataset.done || (!waiting && (!this.element.dataset.dirty || this.element.dataset.pending))) return;
         delete this.element.dataset.dirty;
         navigator.sendBeacon(this.autosaveUrlValue, this.payload());
+    }
+
+    /* Small enough to leave with the page. */
+    fits() {
+        if (this.element.querySelector('input[type=file]')?.files.length) return false;
+        let size = 0;
+        for (const value of this.payload().values()) size += typeof value === 'string' ? value.length : 1e9;
+        return size < 50_000;
     }
 
     /* Any submit button: wait for a running save, then close for good. */
@@ -138,7 +161,7 @@ export default class extends Controller {
 
     // ---- Sending
 
-    send(event) {
+    async send(event) {
         event.preventDefault();
         const tooLarge = this.element.querySelector('.compose__too-large:not([hidden])');
         if (tooLarge) {
@@ -146,7 +169,9 @@ export default class extends Controller {
             return;
         }
         this.dispatch('commit', { prefix: 'compose' });
+        if (!await this.sure()) return;
         clearTimeout(this.saveTimer);
+        delete this.element.dataset.failed;
         const outbox = document.getElementById('outbox');
         if (this.undoSecondsValue <= 0 || this.variantValue === 'page' || !outbox) {
             this.element.requestSubmit(this.sendButtonTarget);
@@ -154,6 +179,15 @@ export default class extends Controller {
         }
         this.element.dataset.pending = '1';
         this.move(outbox, true);
+    }
+
+    /* What people forget. */
+    async sure() {
+        const button = this.sendButtonTarget;
+        const text = (this.element.querySelector('.editor__text')?.innerText ?? '').replace(/^--\s[\s\S]*$/m, '');
+        const files = this.element.querySelector('input[type=file]')?.files.length || this.element.querySelector('[name="keep[]"]:checked');
+        if (!files && /pi[èe]ces?\s+jointes?|ci-joint|\battach(ed|ment)/i.test(text) && !await confirmDialog(t('Your message speaks of an attachment, but has none. Send it?'), null, button)) return false;
+        return this.subjectTarget.value.trim() !== '' || confirmDialog(t('Send without a subject?'), null, button);
     }
 
     countdown() {
@@ -177,7 +211,20 @@ export default class extends Controller {
         this.element.dataset.dirty = '1';
         this.element.classList.remove('is-sending');
         this.toDock();
+        this.element.dataset.failed = '1';
+        this.statusTarget.classList.add('is-error');
         this.statusTarget.textContent = t('Not sent: your message is still here.');
+    }
+
+    /* The network is back: the countdown starts again, and can be stopped. */
+    retry() {
+        delete this.element.dataset.failed;
+        this.statusTarget.classList.remove('is-error');
+        this.statusTarget.textContent = '';
+        const outbox = document.getElementById('outbox');
+        if (!outbox || this.undoSecondsValue <= 0) return this.sendNow();
+        this.element.dataset.pending = '1';
+        this.move(outbox, true);
     }
 
     cancel() {
@@ -217,7 +264,29 @@ export default class extends Controller {
     }
 
     restore() {
+        const dock = document.getElementById('compose-dock');
+        if (!dock.contains(this.element)) {
+            const other = dock.querySelector('form.compose');
+            if (other) {
+                other.classList.add('is-minimized');
+                other.dataset.moved = '1';
+                document.getElementById('compose-others').append(other);
+            }
+            this.element.classList.remove('is-minimized');
+            this.move(dock, false);
+            return;
+        }
         this.element.classList.remove('is-minimized');
+    }
+
+    aside() {
+        this.element.classList.add('is-minimized');
+        this.element.classList.remove('is-maximized');
+        this.move(document.getElementById('compose-others'), true);
+    }
+
+    retitle() {
+        this.titleTarget.textContent = this.subjectTarget.value.trim() || this.titleTarget.dataset.heading;
     }
 
     maximize() {
