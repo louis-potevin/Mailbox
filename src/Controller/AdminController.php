@@ -15,6 +15,7 @@ use App\Repository\BlockedSenderRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\InvitationRepository;
 use App\Repository\TwoFactorRepository;
+use App\Security\SessionEnder;
 use App\Security\TwoFactor\TwoFactorManager;
 use App\Server\AccountCloser;
 use App\Server\AccountData;
@@ -48,6 +49,7 @@ final class AdminController extends AbstractController
 {
     public function __construct(
         private readonly MailServerAgent $agent,
+        private readonly SessionEnder $sessionEnder,
         private readonly InstanceSettingsRepository $instance,
         private readonly BlockedSenderRepository $blocked,
         private readonly AuditEntryRepository $auditEntries,
@@ -150,6 +152,8 @@ final class AdminController extends AbstractController
                         throw new \InvalidArgumentException('Passwords need at least 12 characters.');
                     }
                     $this->agent->setPassword($address, $password);
+                    // Whoever was signed in with the former one is signed out.
+                    $this->sessionEnder->endAll($address, null);
                     $this->audit->record('account.password', $address);
                     $this->addFlash('saved', '' === $p->getString('password') ? t('New password for {address}: {password}', ['address' => $address, 'password' => $password]) : 'Password changed');
                     break;

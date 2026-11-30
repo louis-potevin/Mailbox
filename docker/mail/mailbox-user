@@ -75,6 +75,8 @@ case "$cmd" in
   passwd)
     must_exist "$address"; hash=$(hash_password)
     U=$address H=$hash awk -F: 'BEGIN{OFS=":"} $1==ENVIRON["U"]{$2=ENVIRON["H"]} {print}' "$users" | replace "$users"
+    # The former password must not open the account any more.
+    mailbox-agent keys retire "$address"
     doveadm kick "$address" >/dev/null 2>&1 || true
     echo "password changed for $address" ;;
   quota)

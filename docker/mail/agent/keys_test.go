@@ -39,3 +39,17 @@ func TestKeyPattern(t *testing.T) {
 		}
 	}
 }
+
+func TestFormerPasswordsOnlyRecover(t *testing.T) {
+	old, err := lock(strings.Repeat("ab", 32), "ancien-mot-de-passe", true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	locks := map[string]string{"former": old}
+	if _, ok := openLock(locks, "main", "ancien-mot-de-passe"); ok {
+		t.Error("a former password must not sign in")
+	}
+	if _, ok := openLock(locks, "former", "ancien-mot-de-passe"); !ok {
+		t.Error("a former password must open the messages")
+	}
+}

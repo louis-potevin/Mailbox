@@ -32,7 +32,9 @@ import (
 // each application password. Without one of them the messages cannot be read,
 // administrator or not.
 //
-// One file per account, one line per lock: "main|recovery salt locked".
+// One file per account, one line per lock: "main|former|recovery salt locked".
+// Only "main" signs in. "former" is the password from before a reset: it opens
+// the messages again for their owner, and nothing else.
 // Application passwords carry theirs (apps.go).
 
 const keysDirectory = "/var/lib/mailbox/keys"
@@ -127,7 +129,7 @@ func readLocks(address string) (map[string]string, error) {
 
 func writeLocks(address string, locks map[string]string) error {
 	var b strings.Builder
-	for _, kind := range []string{"main", "recovery"} {
+	for _, kind := range []string{"main", "former", "recovery"} {
 		if locks[kind] != "" {
 			fmt.Fprintf(&b, "%s %s\n", kind, locks[kind])
 		}
@@ -156,7 +158,7 @@ func openLock(locks map[string]string, kind, password string) (string, bool) {
 	if len(f) != 2 {
 		return "", false
 	}
-	key, err := unlock(f[0], f[1], password, kind == "main")
+	key, err := unlock(f[0], f[1], password, kind != "recovery")
 	return key, err == nil
 }
 
@@ -264,7 +266,7 @@ func recoverKey(_ context.Context, in unlockRequest) (keyReply, error) {
 	}
 	key, ok := openLock(locks, "recovery", strings.ToLower(strings.NewReplacer(" ", "", "-", "").Replace(in.Secret)))
 	if !ok {
-		key, ok = openLock(locks, "main", in.Secret)
+		key, ok = openLock(locks, "former", in.Secret)
 	}
 	if !ok {
 		return keyReply{}, userError("wrong secret")
@@ -272,6 +274,7 @@ func recoverKey(_ context.Context, in unlockRequest) (keyReply, error) {
 	if locks["main"], err = lock(key, in.Password, true); err != nil {
 		return keyReply{}, err
 	}
+	delete(locks, "former")
 	return keyReply{key}, writeLocks(in.Address, locks)
 }
 
@@ -378,6 +381,26 @@ func relock(address, key, password string) error {
 	if locks["main"], err = lock(key, password, true); err != nil {
 		return err
 	}
+	delete(locks, "former")
+	return writeLocks(address, locks)
+}
+
+// retire follows a password set by someone else: the former one must not sign
+// in any more, but still lets its owner open the messages.
+func retire(address string) error {
+	keysLock.Lock()
+	defer keysLock.Unlock()
+	locks, err := readLocks(address)
+	if os.IsNotExist(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if locks["main"] != "" {
+		locks["former"] = locks["main"]
+		delete(locks, "main")
+	}
 	return writeLocks(address, locks)
 }
 
@@ -388,11 +411,14 @@ func hasKeys(address string) bool {
 
 // keysCommand is for mailbox-user: "keys init ADDRESS", password on stdin.
 func keysCommand(args []string) error {
-	if len(args) != 2 || args[0] != "init" {
-		return errors.New("usage: mailbox-agent keys init ADDRESS")
+	if len(args) != 2 || args[0] != "init" && args[0] != "retire" {
+		return errors.New("usage: mailbox-agent keys init|retire ADDRESS")
 	}
 	if err := checkAddress(args[1]); err != nil {
 		return err
+	}
+	if args[0] == "retire" {
+		return retire(args[1])
 	}
 	input, err := io.ReadAll(io.LimitReader(os.Stdin, 4096))
 	if err != nil {

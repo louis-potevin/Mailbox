@@ -185,11 +185,12 @@ func setPassword(ctx context.Context, in passwordChange) (empty, error) {
 		if !keyPattern(in.Key) {
 			return empty{}, errLocked
 		}
-		if err := relock(in.Address, in.Key, in.Password); err != nil {
-			return empty{}, err
-		}
 	}
-	return accountCommand(ctx, in.Password+"\n", "passwd", in.Address)
+	if _, err := accountCommand(ctx, in.Password+"\n", "passwd", in.Address); err != nil || in.Key == "" {
+		return empty{}, err
+	}
+	// The owner changed it: the new one opens the messages.
+	return empty{}, relock(in.Address, in.Key, in.Password)
 }
 
 type enabledChange struct {
