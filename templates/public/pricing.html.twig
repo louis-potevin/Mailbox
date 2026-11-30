@@ -1,12 +1,13 @@
 {% extends 'public/_layout.html.twig' %}
 {% set here = '/pricing' %}
+{% set section = 'plan' %}
 
 {% block title %}{{ 'Plans'|trans }} · {{ instance().name }}{% endblock %}
 {% block description %}{{ 'A free mailbox, and plans for those who need more: storage, other mailboxes, transfers.'|trans }}{% endblock %}
 
 {% block main %}
 {% import '_plan.html.twig' as plans %}
-<main class="home">
+<{{ inside() ? 'div' : 'main' }} class="home">
     <section class="pricing-head">
         <h1>{{ 'Free to use. Paid to do more.'|trans }}</h1>
         <p>{{ 'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.'|trans }}</p>
@@ -42,5 +43,5 @@
             <details><summary>{{ q|trans }}</summary><p>{{ a|trans }}</p></details>
         {% endfor %}
     </section>
-</main>
+</{{ inside() ? 'div' : 'main' }}>
 {% endblock %}

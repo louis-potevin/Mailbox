@@ -3,7 +3,13 @@
 
 {% block title %}{{ 'Contacts'|trans }} · {{ instance().name }}{% endblock %}
 
-{% block sidebar %}{% if came_from_elsewhere() %}{% set way = back() %}<a class="button button--block" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ way.label|trans }}</a>{% else %}{{ include('mailbox/_sidebar.html.twig') }}{% endif %}{% endblock %}
+{% block sidebar %}
+    {% if came_from() == 'settings' %}{{ include('settings/_nav.html.twig', {section: 'contacts'}) }}
+    {% else %}
+        {% if came_from_elsewhere() %}{% set way = back() %}<a class="button button--block sidebar__back" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ way.label|trans }}</a>{% endif %}
+        {{ include('mailbox/_sidebar.html.twig') }}
+    {% endif %}
+{% endblock %}
 
 {% block main_class %}main--mail{% if selected %} has-message{% endif %}{% endblock %}
 

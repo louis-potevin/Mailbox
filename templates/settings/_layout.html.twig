@@ -3,52 +3,7 @@
 {% block title %}{{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block sidebar %}
-    {% set way = back() %}<a class="button button--block" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ way.label|trans }}</a>
-    {% set groups = {
-        'Personal': [
-            ['appearance', 'app_settings_appearance', 'lucide:palette', 'Appearance'],
-            ['account', 'app_settings_account', 'lucide:user', 'Account'],
-            ['security', 'app_settings_security', 'lucide:shield-check', 'Security'],
-            ['mailboxes', 'app_settings_mailboxes', 'lucide:mails', 'Mailboxes'],
-            ['transfer', 'app_settings_transfer', 'lucide:import', 'Transfer'],
-            ['plan', 'app_settings_plan', 'lucide:badge-check', 'Plan'],
-            ['reading', 'app_settings_reading', 'lucide:book-open', 'Reading'],
-            ['data', 'app_settings_data', 'lucide:database', 'Your data'],
-        ],
-        'Organisation': [
-            ['folders', 'app_settings_folders', 'lucide:folder-tree', 'Folders'],
-            ['labels', 'app_settings_labels', 'lucide:tag', 'Labels'],
-            ['filters', 'app_settings_filters', 'lucide:filter', 'Filters'],
-            ['blocked', 'app_settings_blocked', 'lucide:ban', 'Blocked senders'],
-        ],
-        'Automation': [
-            ['vacation', 'app_settings_vacation', 'lucide:plane', 'Automatic reply'],
-            ['beta', 'app_settings_beta', 'lucide:flask-conical', 'Experimental'],
-            ['developers', 'app_settings_developers', 'lucide:code-xml', 'Developers'],
-        ],
-    } %}
-    <nav class="nav" aria-label="{{ 'Settings'|trans }}">
-        {% for group, items in groups|filter((items, group) => not space() or group != 'Automation') %}
-            <div class="nav__section"><span>{{ group|trans }}</span></div>
-            <ul class="nav__list">
-                {% for item in items|filter(i => (not space() or i[0] in ['appearance', 'account', 'reading', 'folders', 'labels']) and (i[0] != 'plan' or plans_enabled()) and (i[0] != 'beta' or beta_offered())) %}
-                    <li>
-                        <a class="nav__item" href="{{ path(item[1]) }}" {% if section == item[0] or (section in ['themes'] and item[0] == 'appearance') or (section == 'filter' and item[0] == 'filters') %}aria-current="page"{% endif %}>
-                            {{ ux_icon(item[2], {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ item[3]|trans }}</span>
-                        </a>
-                    </li>
-                {% endfor %}
-            </ul>
-        {% endfor %}
-        <div class="nav__section"><span>{{ 'Other'|trans }}</span></div>
-        <ul class="nav__list">
-            <li><a class="nav__item" href="{{ path('app_contacts') }}">{{ ux_icon('lucide:users', {class: 'icon'}) }} <span class="nav__label">{{ 'Contacts'|trans }}</span></a></li>
-            <li><a class="nav__item" href="/news">{{ ux_icon('lucide:newspaper', {class: 'icon'}) }} <span class="nav__label">{{ 'What is new'|trans }}</span>{% if unread_news() %} <span class="dot-new"></span>{% endif %}</a></li>
-            {% if is_granted('ROLE_ADMIN') %}
-                <li><a class="nav__item" href="{{ path('app_admin') }}">{{ ux_icon('lucide:shield', {class: 'icon'}) }} <span class="nav__label">{{ 'Administration'|trans }}</span></a></li>
-            {% endif %}
-        </ul>
-    </nav>
+    {{ include('settings/_nav.html.twig') }}
 {% endblock %}
 
 {% block main_class %}main--page{% endblock %}

@@ -4,8 +4,20 @@
 {% block title %}{{ query ? query ~ ' · ' }}{{ 'Help centre'|trans }} · {{ instance().name }}{% endblock %}
 {% block description %}{{ 'Guides, answers to common problems, API documentation.'|trans }}{% endblock %}
 
+{% block inside_menu %}
+    <nav class="nav" aria-label="{{ 'Help'|trans }}">
+        <ul class="nav__list"><li><a class="nav__item" href="{{ path('app_help_locale', {_locale: app.request.locale}) }}" {% if here == '/docs' %}aria-current="page"{% endif %}>{{ ux_icon('lucide:life-buoy', {class: 'icon'}) }} <span class="nav__label">{{ 'Help centre'|trans }}</span></a></li></ul>
+        {% for group, pages in menu %}
+            <div class="nav__section"><span>{{ group|trans }}</span></div>
+            <ul class="nav__list">{% for name, title in pages %}<li><a class="nav__item" href="{{ path('app_docs_locale', {_locale: app.request.locale, page: name}) }}" {% if here == '/docs/' ~ name %}aria-current="page"{% endif %}><span class="nav__label">{{ title }}</span></a></li>{% endfor %}</ul>
+        {% endfor %}
+        <div class="nav__section"><span>{{ 'Other'|trans }}</span></div>
+        <ul class="nav__list"><li><a class="nav__item" href="{{ path('app_legal_locale', {_locale: app.request.locale, page: 'terms'}) }}"><span class="nav__label">{{ 'Legal'|trans }}</span></a></li></ul>
+    </nav>
+{% endblock %}
+
 {% block main %}
-<main class="help">
+<{{ inside() ? 'div' : 'main' }} class="help">
     <section class="help__head">
         <h1>{{ 'How can we help?'|trans }}</h1>
         {{ include('public/_search.html.twig', {big: true}) }}
@@ -39,5 +51,5 @@
             </div>
         {% endfor %}
     </section>
-</main>
+</{{ inside() ? 'div' : 'main' }}>
 {% endblock %}

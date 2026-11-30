@@ -1,5 +1,6 @@
 {% extends 'public/_layout.html.twig' %}
 {% set here = '/news' %}
+{% set section = 'news' %}
 {% set locale = app.request.locale %}
 {% set kinds = {new: 'New', improved: 'Improved', fixed: 'Fixed', important: 'Important'} %}
 
@@ -7,7 +8,7 @@
 {% block description %}{{ 'The changes that matter, day by day.'|trans }}{% endblock %}
 
 {% block main %}
-<div class="docs">
+<div class="docs{{ inside() ? ' docs--news' }}">
     <nav class="docs__menu" aria-label="{{ 'Dates'|trans }}">
         <form class="news-date" method="get" action="{{ path('app_news_locale', {_locale: locale}) }}">
             <label for="news-date">{{ 'Go to a date'|trans }}</label>
@@ -19,7 +20,7 @@
             <ul>{% for d in days %}<li><a href="{{ path('app_news_locale', {_locale: locale, date: d}) }}" {% if d == date %}aria-current="page"{% endif %}>{{ d|format_date('long') }}</a></li>{% endfor %}</ul>
         </div>
     </nav>
-    <main class="docs__page">
+    <{{ inside() ? 'div' : 'main' }} class="docs__page">
         <article class="prose news">
             <h1>{{ 'What is new'|trans }}</h1>
             {% if date %}
@@ -29,6 +30,6 @@
                 {% endfor %}
             {% else %}<p>{{ 'Nothing yet.'|trans }}</p>{% endif %}
         </article>
-    </main>
+    </{{ inside() ? 'div' : 'main' }}>
 </div>
 {% endblock %}

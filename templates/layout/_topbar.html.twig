@@ -66,8 +66,8 @@
                     {% if is_granted('ROLE_ADMIN') and not here %}
                         <a href="{{ path('app_admin') }}">{{ ux_icon('lucide:shield', {class: 'icon'}) }} {{ 'Administration'|trans }}</a>
                     {% endif %}
-                    <a href="/news" data-turbo="false">{{ ux_icon('lucide:newspaper', {class: 'icon'}) }} {{ 'What is new'|trans }}{% if unread_news() %} <span class="dot-new"></span>{% endif %}</a>
-                    <a href="/docs" data-turbo="false">{{ ux_icon('lucide:life-buoy', {class: 'icon'}) }} {{ 'Help'|trans }}</a>
+                    <a href="/news" {% if here %}data-turbo="false"{% endif %}>{{ ux_icon('lucide:newspaper', {class: 'icon'}) }} {{ 'What is new'|trans }}{% if unread_news() %} <span class="dot-new"></span>{% endif %}</a>
+                    <a href="/docs" {% if here %}data-turbo="false"{% endif %}>{{ ux_icon('lucide:life-buoy', {class: 'icon'}) }} {{ 'Help'|trans }}</a>
                     <hr>
                     <a href="{{ logout_path() }}" data-turbo="false">{{ ux_icon('lucide:log-out', {class: 'icon'}) }} {{ 'Sign out'|trans }}</a>
                 </nav>

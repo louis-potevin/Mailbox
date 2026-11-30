@@ -23,9 +23,9 @@ final readonly class Trail
     /** @var array<string, string> part => beginning of its routes */
     private const array PARTS = [
         'admin' => '/^app_admin/',
-        'settings' => '/^app_(settings|security_setup|plan_end|transfer_new)/',
+        'settings' => '/^app_(settings|security_setup|plan_end|transfer_new|news|pricing)/',
         'contacts' => '/^app_contacts$/',
-        'help' => '/^app_(help|docs|legal|pricing|news|root|home)/',
+        'help' => '/^app_(help|docs|legal|root|home)/',
         'mail' => '/^app_(folder|message|starred|label|search|cleanup|compose|scheduled)$/',
     ];
 
@@ -63,15 +63,25 @@ final readonly class Trail
     /**
      * @return array{url: string|null, label: string} url is null for the mail, where one starts
      */
-    public function back(): array
+    public function back(?string $part = null): array
     {
         $request = $this->requests->getMainRequest();
-        $part = null === $request ? null : self::part($request->attributes->getString('_route'));
+        $part ??= null === $request ? null : self::part($request->attributes->getString('_route'));
         $trail = null !== $request && $request->hasPreviousSession() ? $request->getSession()->get(self::KEY) : null;
         $from = \is_array($trail) && null !== $part ? ($trail['from'][$part] ?? null) : null;
         $url = null !== $from ? LocalUrl::check((string) ($trail['parts'][$from] ?? '')) : null;
 
         return null === $url ? ['url' => \is_array($trail) && isset($trail['parts']['mail']) ? LocalUrl::check((string) $trail['parts']['mail']) : null, 'label' => self::LABELS['mail']] : ['url' => $url, 'label' => self::LABELS[$from] ?? self::LABELS['mail']];
+    }
+
+    /** The part one came from, if any. */
+    public function from(): ?string
+    {
+        $request = $this->requests->getMainRequest();
+        $part = null === $request ? null : self::part($request->attributes->getString('_route'));
+        $trail = null !== $request && $request->hasPreviousSession() ? $request->getSession()->get(self::KEY) : null;
+
+        return \is_array($trail) && null !== $part ? ($trail['from'][$part] ?? null) : null;
     }
 
     /** Whether one came from outside the mail. */
@@ -105,9 +115,9 @@ final readonly class Trail
         $path = (string) preg_replace('#^/s/[0-9a-f]{16}(?=/)#', '', (string) parse_url($url, \PHP_URL_PATH));
         $part = match (true) {
             str_starts_with($path, '/admin') => 'admin',
-            str_starts_with($path, '/settings') => 'settings',
+            1 === preg_match('#^/(settings|((en|fr)/)?(news|pricing))(/|$)#', $path) => 'settings',
             str_starts_with($path, '/contacts') => 'contacts',
-            1 === preg_match('#^/(en/|fr/)?(docs|legal|pricing|news)#', $path) => 'help',
+            1 === preg_match('#^/(en/|fr/)?(docs|legal)#', $path) => 'help',
             1 === preg_match('#^/(folder|message|starred|label|search|cleanup|scheduled)#', $path) => 'mail',
             default => null,
         };

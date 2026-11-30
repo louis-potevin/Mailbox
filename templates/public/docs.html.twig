@@ -4,9 +4,21 @@
 {% block title %}{{ content.title }} · {{ 'Documentation'|trans }} · {{ instance().name }}{% endblock %}
 {% block description %}{{ content.description }}{% endblock %}
 
+{% block inside_menu %}
+    <nav class="nav" aria-label="{{ 'Help'|trans }}">
+        <ul class="nav__list"><li><a class="nav__item" href="{{ path('app_help_locale', {_locale: app.request.locale}) }}" {% if here == '/docs' %}aria-current="page"{% endif %}>{{ ux_icon('lucide:life-buoy', {class: 'icon'}) }} <span class="nav__label">{{ 'Help centre'|trans }}</span></a></li></ul>
+        {% for group, pages in menu %}
+            <div class="nav__section"><span>{{ group|trans }}</span></div>
+            <ul class="nav__list">{% for name, title in pages %}<li><a class="nav__item" href="{{ path('app_docs_locale', {_locale: app.request.locale, page: name}) }}" {% if here == '/docs/' ~ name %}aria-current="page"{% endif %}><span class="nav__label">{{ title }}</span></a></li>{% endfor %}</ul>
+        {% endfor %}
+        <div class="nav__section"><span>{{ 'Other'|trans }}</span></div>
+        <ul class="nav__list"><li><a class="nav__item" href="{{ path('app_legal_locale', {_locale: app.request.locale, page: 'terms'}) }}"><span class="nav__label">{{ 'Legal'|trans }}</span></a></li></ul>
+    </nav>
+{% endblock %}
+
 {% block main %}
 <div class="docs">
-    <nav class="docs__menu" aria-label="{{ 'Documentation'|trans }}">
+    {% if not inside() %}<nav class="docs__menu" aria-label="{{ 'Documentation'|trans }}">
         {{ include('public/_search.html.twig') }}
         <div class="docs__list">
         {% for group, pages in menu %}
@@ -14,9 +26,10 @@
             <ul>{% for name, title in pages %}<li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: name}) }}" {% if name == page %}aria-current="page"{% endif %}>{{ title }}</a></li>{% endfor %}</ul>
         {% endfor %}
         </div>
-    </nav>
+    </nav>{% endif %}
 
-    <main class="docs__page">
+    <{{ inside() ? 'div' : 'main' }} class="docs__page">
+        {% if inside() %}<div class="docs__search">{{ include('public/_search.html.twig') }}</div>{% endif %}
         {% if page == 'reference' %}
             <h1>{{ content.title }}</h1>
             <p>{{ 'Base address:'|trans }} <code>{{ api }}</code> · <a href="{{ path('app_openapi') }}">OpenAPI 3.1</a> · <a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'api'}) }}">{{ 'Tokens and limits'|trans }}</a></p>
@@ -46,7 +59,7 @@
             {% if previous %}<a rel="prev" href="{{ path('app_docs_locale', {_locale: app.request.locale, page: previous}) }}"><small>{{ 'Previous'|trans }}</small>{{ titles[previous] }}</a>{% endif %}
             {% if next %}<a rel="next" href="{{ path('app_docs_locale', {_locale: app.request.locale, page: next}) }}"><small>{{ 'Next'|trans }}</small>{{ titles[next] }}</a>{% endif %}
         </nav>
-    </main>
+    </{{ inside() ? 'div' : 'main' }}>
 
     <aside class="docs__toc" data-controller="toc">
         {% set sections = page == 'reference' ? groups|map((g, k) => {id: k, title: g.title}) : content.sections %}

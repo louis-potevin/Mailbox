@@ -1,0 +1,17 @@
+{% extends 'layout/app.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/public.css') }}" data-turbo-track="dynamic">
+{% endblock %}
+
+{% block sidebar %}
+    {% if section is defined %}{{ include('settings/_nav.html.twig') }}
+    {% else %}
+        {% set way = back() %}<a class="button button--block" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ way.label|trans }}</a>
+        {% block inside_menu %}{% endblock %}
+    {% endif %}
+{% endblock %}
+
+{% block main_class %}main--page{% endblock %}
+
+{% block content %}<div class="site site--inside">{{ block('main') }}</div>{% endblock %}

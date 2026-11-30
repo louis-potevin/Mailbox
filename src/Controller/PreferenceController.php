@@ -73,6 +73,8 @@ final class PreferenceController extends AbstractController
         $settings->touch();
         $this->settings->save($settings);
         $response = $this->back($request);
+        // Help and news have an address per language: the one without follows the choice.
+        $response->setTargetUrl((string) preg_replace('#^/(en|fr)(?=/)#', '', $response->getTargetUrl()));
         // The sign-in page speaks the same language.
         'auto' === $language ? $response->headers->clearCookie(LocaleListener::COOKIE) : $response->headers->setCookie(self::cookie($language, $request));
 

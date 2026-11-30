@@ -4,15 +4,24 @@
 {% block title %}{{ content.title }} · {{ instance().name }}{% endblock %}
 {% block description %}{{ content.description }}{% endblock %}
 
+{% block inside_menu %}
+    <nav class="nav" aria-label="{{ 'Legal pages'|trans }}">
+        <div class="nav__section"><span>{{ 'Legal'|trans }}</span></div>
+        <ul class="nav__list">{% for name, title in menu %}<li><a class="nav__item" href="{{ path('app_legal_locale', {_locale: app.request.locale, page: name}) }}" {% if name == page %}aria-current="page"{% endif %}><span class="nav__label">{{ title }}</span></a></li>{% endfor %}</ul>
+        <div class="nav__section"><span>{{ 'Other'|trans }}</span></div>
+        <ul class="nav__list"><li><a class="nav__item" href="{{ path('app_help_locale', {_locale: app.request.locale}) }}">{{ ux_icon('lucide:life-buoy', {class: 'icon'}) }} <span class="nav__label">{{ 'Help centre'|trans }}</span></a></li></ul>
+    </nav>
+{% endblock %}
+
 {% block main %}
 <div class="docs">
-    <nav class="docs__menu" aria-label="{{ 'Legal pages'|trans }}">
+    {% if not inside() %}<nav class="docs__menu" aria-label="{{ 'Legal pages'|trans }}">
         <div class="docs__list">
         <p>{{ 'Legal'|trans }}</p>
         <ul>{% for name, title in menu %}<li><a href="{{ path('app_legal_locale', {_locale: app.request.locale, page: name}) }}" {% if name == page %}aria-current="page"{% endif %}>{{ title }}</a></li>{% endfor %}</ul>
         </div>
-    </nav>
-    <main class="docs__page"><article class="prose">{{ content.html|raw }}</article></main>
+    </nav>{% endif %}
+    <{{ inside() ? 'div' : 'main' }} class="docs__page"><article class="prose">{{ content.html|raw }}</article></{{ inside() ? 'div' : 'main' }}>
     <aside class="docs__toc" data-controller="toc">{% if content.sections|length > 1 %}<nav aria-label="{{ 'On this page'|trans }}"><p>{{ 'On this page'|trans }}</p><ul>{% for s in content.sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>{% endif %}</aside>
 </div>
 {% endblock %}
