@@ -81,7 +81,7 @@
     {% endif %}
     <ul class="nav__list nav__list--tools">
         <li><a class="nav__item" href="{{ path('app_contacts') }}" {% if (view ?? '') == 'contacts' %}aria-current="page"{% endif %} data-shortcut="g c">{{ ux_icon('lucide:users', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Contacts'|trans }}</span></a></li>
-        <li><a class="nav__item" href="{{ path('app_cleanup') }}" {% if (view ?? '') == 'cleanup' %}aria-current="page"{% endif %}>{{ ux_icon('lucide:sparkles', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Clean up'|trans }}</span></a></li>
+        <li><a class="nav__item" href="{{ path('app_cleanup') }}" {% if (view ?? '') == 'cleanup' %}aria-current="page"{% endif %}>{{ ux_icon('lucide:brush-cleaning', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Clean up'|trans }}</span></a></li>
     </ul>
     {% if quota ?? null %}
         {% set pct = min(100, (quota.used / quota.limit * 100)|round) %}

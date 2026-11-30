@@ -117,6 +117,8 @@ export default class extends Controller {
                 event.preventDefault();
                 this.active = (this.active + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
                 options.forEach((o, i) => o.setAttribute('aria-selected', i === this.active ? 'true' : 'false'));
+                options[this.active].scrollIntoView({ block: 'nearest' });
+                this.inputTarget.setAttribute('aria-activedescendant', options[this.active].id);
                 return;
             case 'Enter':
             case 'Tab':
@@ -142,34 +144,49 @@ export default class extends Controller {
         }
     }
 
+    /* While typing; and before, on focus: the people one writes to most. */
     suggest() {
         clearTimeout(this.timer);
         const q = this.inputTarget.value.trim();
-        if (q.length < 1) {
-            this.close();
-            return;
-        }
         this.timer = setTimeout(async () => {
+            this.abort?.abort();
+            this.abort = new AbortController();
             try {
-                const response = await fetch(`${this.urlValue}?q=${encodeURIComponent(q)}`, { headers: { Accept: 'application/json' } });
-                const found = (await response.json()).filter((c) => !this.addresses.some((e) => e.address === c.address));
-                this.show(found);
-            } catch {
-                this.close();
+                const response = await fetch(`${this.urlValue}?q=${encodeURIComponent(q)}`, { headers: { Accept: 'application/json' }, signal: this.abort.signal });
+                if (!response.ok || response.redirected) return this.close();
+                const taken = new Set([...this.form.querySelectorAll('[data-recipients-target=value]')].flatMap((v) => this.parse(v.value).map((e) => e.address.toLowerCase())));
+                // The answer to an earlier text, or of a field already left.
+                if (this.inputTarget.value.trim() !== q || document.activeElement !== this.inputTarget) return;
+                this.show((await response.json()).filter((c) => !taken.has(c.address)), q);
+            } catch (error) {
+                if (error.name !== 'AbortError') this.close();
             }
-        }, 120);
+        }, q ? 100 : 0);
     }
 
-    show(found) {
-        this.active = found.length ? 0 : -1;
+    mark(text, q) {
+        const span = document.createElement('span');
+        const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+        const at = q ? fold(text).indexOf(fold(q)) : -1;
+        if (at < 0 || fold(text).length !== text.length) { span.textContent = text; return span; }
+        const b = document.createElement('mark');
+        b.textContent = text.slice(at, at + q.length);
+        span.append(text.slice(0, at), b, text.slice(at + q.length));
+        return span;
+    }
+
+    show(found, q = '') {
+        // Without a text typed, Enter and Tab must not pick someone by mistake.
+        this.active = found.length && q ? 0 : -1;
         this.listTarget.replaceChildren(...found.map((contact, i) => {
             const li = document.createElement('li');
             li.setAttribute('role', 'option');
-            li.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+            li.setAttribute('aria-selected', i === this.active ? 'true' : 'false');
+            li.id = `${this.listTarget.id}-${i}`;
             const name = document.createElement('strong');
-            name.textContent = contact.name || contact.address;
+            name.append(this.mark(contact.name || contact.address, q));
             const address = document.createElement('span');
-            address.textContent = contact.name ? contact.address : '';
+            if (contact.name) address.append(this.mark(contact.address, q));
             li.append(name, address);
             li.addEventListener('mousedown', (event) => {
                 event.preventDefault();
@@ -177,6 +194,7 @@ export default class extends Controller {
                 this.inputTarget.value = '';
                 this.close();
                 this.inputTarget.focus();
+                this.suggest();
             });
             return li;
         }));
@@ -185,7 +203,9 @@ export default class extends Controller {
     }
 
     close() {
+        clearTimeout(this.timer);
         this.listTarget.hidden = true;
+        this.inputTarget.removeAttribute('aria-activedescendant');
         this.inputTarget.setAttribute('aria-expanded', 'false');
         this.active = -1;
     }

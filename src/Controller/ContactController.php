@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Contacts\Suggestions;
 use App\Entity\Contact;
 use App\Mail\MailboxReader;
 use App\Repository\ContactRepository;
@@ -90,11 +91,9 @@ final class ContactController extends AbstractController
      * Address autocompletion for the compose form.
      */
     #[Route('/suggest', name: 'app_contacts_suggest', methods: ['GET'])]
-    public function suggest(Request $request): JsonResponse
+    public function suggest(Request $request, Suggestions $suggestions): JsonResponse
     {
-        $found = $this->contacts->suggest($this->address(), mb_substr($request->query->getString('q'), 0, 100));
-
-        return new JsonResponse(array_map(static fn (Contact $c): array => ['address' => $c->address, 'name' => $c->name], $found));
+        return new JsonResponse($suggestions->find($this->address(), mb_substr($request->query->getString('q'), 0, 100)), headers: ['Cache-Control' => 'private, no-store']);
     }
 
     /**

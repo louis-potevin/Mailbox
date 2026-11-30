@@ -970,3 +970,6 @@ button.list__pages:hover { background: var(--mb-hover); }
 .nav__row:hover .nav__empty-button, .nav__empty-button:focus-visible { opacity: 1; }
 .nav__row:hover .nav__count { visibility: hidden; }
 @media (hover: none) { .nav__empty-button { display: none; } }
+
+.recipients__suggestions mark { background: none; color: var(--mb-accent); font-weight: 600; }
+.recipients__suggestions { max-height: 20rem; overflow-y: auto; }

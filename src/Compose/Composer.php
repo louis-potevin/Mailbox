@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Compose;
 
+use App\Contacts\Suggestions;
 use App\Entity\UserSettings;
 use App\Imap\SearchCriteria;
 use App\Mail\Address;
@@ -35,6 +36,7 @@ final readonly class Composer
         private MailboxReader $reader,
         private BodySanitizer $sanitizer,
         private ContactRepository $contacts,
+        private Suggestions $suggestions,
         private TranslatorInterface $translator,
         #[Autowire(param: 'mailbox.smtp_host')] private string $smtpHost,
         #[Autowire(param: 'mailbox.smtp_port')] private int $smtpPort,
@@ -183,6 +185,7 @@ final readonly class Composer
             }
         }
         $this->deleteDraft($draft->draftUid);
+        $this->suggestions->forget($this->mailbox->address());
         $this->contacts->remember($this->mailbox->address(), [
             ...AddressList::parse($draft->to)[0], ...AddressList::parse($draft->cc)[0], ...AddressList::parse($draft->bcc)[0],
         ]);

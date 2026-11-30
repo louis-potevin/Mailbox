@@ -49,7 +49,7 @@
                         <ul class="recipients__chips" data-recipients-target="chips"></ul>
                         <input id="{{ id }}-{{ field }}" class="recipients__input" type="text" autocomplete="off" spellcheck="false"
                                data-recipients-target="input"
-                               data-action="keydown->recipients#key input->recipients#suggest blur->recipients#commit paste->recipients#paste"
+                               data-action="keydown->recipients#key focus->recipients#suggest input->recipients#suggest blur->recipients#commit paste->recipients#paste"
                                {% if field == 'to' and draft.to is empty %}data-compose-target="focus"{% endif %}
                                role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="{{ id }}-{{ field }}-list">
                         <ul class="recipients__suggestions popover" id="{{ id }}-{{ field }}-list" role="listbox" data-recipients-target="list" hidden></ul>

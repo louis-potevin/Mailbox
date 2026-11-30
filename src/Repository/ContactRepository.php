@@ -59,27 +59,6 @@ class ContactRepository extends ServiceEntityRepository
     }
 
     /**
-     * Address suggestions while typing: most contacted first.
-     *
-     * @return list<Contact>
-     */
-    public function suggest(string $owner, string $prefix, int $limit = 8): array
-    {
-        $prefix = addcslashes(mb_strtolower(trim($prefix)), '%_');
-        if ('' === $prefix) {
-            return [];
-        }
-
-        return $this->createQueryBuilder('c')
-            ->where('c.owner = :owner')->setParameter('owner', mb_strtolower($owner))
-            ->andWhere('c.address LIKE :start OR LOWER(c.name) LIKE :start OR LOWER(c.name) LIKE :word')
-            ->setParameter('start', $prefix.'%')->setParameter('word', '% '.$prefix.'%')
-            ->orderBy('c.favorite', 'DESC')->addOrderBy('c.timesContacted', 'DESC')
-            ->setMaxResults($limit)
-            ->getQuery()->getResult();
-    }
-
-    /**
      * Records that the user wrote to these addresses (creating contacts).
      *
      * @param list<Address> $addresses
