@@ -9,21 +9,29 @@ Each example assumes a token in `TOKEN` and the address `{api}`.
 ## Back up a whole mailbox
 
 ```python
-import os, pathlib, requests
+import os, pathlib, time, requests
 
 mail = requests.Session()
 mail.headers["Authorization"] = f"Bearer {os.environ['TOKEN']}"
-base = "{api}"
+root = "{api}"
 
-for folder in mail.get(f"{base}/folders").json()["data"]:
+def get(path, **params):
+    while True:
+        answer = mail.get(root + path, params=params)
+        if answer.status_code != 429:
+            answer.raise_for_status()
+            return answer
+        time.sleep(int(answer.headers["Retry-After"]))
+
+for folder in get("/folders").json()["data"]:
     cursor = ""
     while cursor is not None:
-        page = mail.get(f"{base}/messages", params={"folder": folder["id"], "limit": 100, "cursor": cursor}).json()
+        page = get("/messages", folder=folder["id"], limit=100, cursor=cursor).json()
         for m in page["data"]:
             path = pathlib.Path("backup", folder["id"], m["id"] + ".eml")
             if not path.exists():
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(mail.get(f"{base}/messages/{m['id']}/raw").content)
+                path.write_bytes(get(f"/messages/{m['id']}/raw").content)
         cursor = page["next_cursor"]
 ```
 
@@ -82,7 +90,7 @@ Recipient, subject and quote are filled in.
 
 ```python
 import base64
-call("POST", f"{base}/messages", json={
+call("POST", f"{root}/messages", json={
     "to": ["camille@example.org"], "subject": "Invoice", "text": "Attached.",
     "attachments": [{"filename": "invoice.pdf", "content_type": "application/pdf", "content": base64.b64encode(open("invoice.pdf", "rb").read()).decode()}],
 })
@@ -93,7 +101,7 @@ call("POST", f"{base}/messages", json={
 ```python
 seen = set()
 while True:
-    for m in call("GET", f"{base}/messages", params={"q": "is:unread newer_than:1d"}).json()["data"]:
+    for m in call("GET", f"{root}/messages", params={"q": "is:unread newer_than:1d"}).json()["data"]:
         if m["id"] not in seen:
             seen.add(m["id"])
             print(m["from"]["address"], "-", m["subject"])

@@ -37,7 +37,7 @@ We keep what is needed for your mail to work. No advertising, no profiling, no a
 
 ## What we cannot read
 
-Your stored messages: they are encrypted on arrival with a key that only your password, passkeys and recovery key open. Your password. The passwords of your connected mailboxes while you are away. The tokens of your programs.
+Your stored messages: they are encrypted on arrival with a key that only your password, passkeys, application passwords and tokens, and recovery key open. Your password. The passwords of your connected mailboxes while you are away, except those received continuously: the server keeps one, sealed, while this lasts. The tokens of your programs.
 
 This is not end-to-end encryption: the server sees a message in clear while receiving it, filtering spam, compressing it, then sending it. Contacts, labels, filters and settings are not encrypted in this way. A scheduled message is sealed with a key of the server until it leaves. If an authority asks, we can therefore only hand over stored messages in their encrypted form.
 

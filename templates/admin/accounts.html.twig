@@ -30,6 +30,13 @@
     </header>
     {{ include('admin/_agent.html.twig', {error: agent_error}) }}
 
+    {% for secret in app.flashes('secret') %}
+        <section class="reveal" role="status">
+            <h2>{{ 'Temporary password of {address}'|trans({address: secret.address}) }}</h2>
+            <p>{{ 'Give it to its owner by a safe way. It will not be shown again.'|trans }}{% if secret.reset %} {{ 'To read their messages, they will need their recovery key, their former password or a passkey.'|trans }}{% endif %}</p>
+            <div data-controller="copy"><p class="reveal__secret"><code data-copy-target="source">{{ secret.password }}</code></p><button type="button" class="button button--small" data-action="copy#copy">{{ ux_icon('lucide:copy', {class: 'icon'}) }} {{ 'Copy'|trans }}</button></div>
+        </section>
+    {% endfor %}
     <form class="list__filter list__filter--boxed" method="get">
         {{ ux_icon('lucide:search', {class: 'icon'}) }}
         <input type="search" name="q" value="{{ search }}" placeholder="{{ 'Filter accounts'|trans }}" aria-label="{{ 'Filter accounts'|trans }}">
@@ -58,7 +65,7 @@
                         {% endif %}
                     </td>
                     <td>{{ a.messages }}</td>
-                    <td>{% if a.enabled %}<span class="tag tag--success">{{ 'Active'|trans }}</span>{% else %}<span class="tag tag--danger">{{ 'Disabled'|trans }}</span>{% endif %}{% if a.address in with_2fa %} <span class="tag" title="{{ 'Two-step verification'|trans }}">2FA</span>{% endif %}{% if deletions[a.address] is defined %} <span class="tag tag--danger">{{ 'Deleted on {date}'|trans({date: deletions[a.address].purgeAt|format_date('medium')}) }}</span>{% endif %}</td>
+                    <td>{% if a.enabled %}<span class="tag tag--success">{{ 'Active'|trans }}</span>{% else %}<span class="tag tag--danger">{{ 'Disabled'|trans }}</span>{% endif %}{% if a.address in with_2fa %} <span class="tag" title="{{ 'Two-step verification'|trans }}">2FA</span>{% endif %}{% if deletions[a.address] is defined %} <span class="tag tag--danger">{{ 'Will be deleted on {date}'|trans({date: deletions[a.address].purgeAt|format_date('medium')}) }}</span>{% endif %}</td>
                     <td class="table__actions">
                         {% set pop = 'pop-' ~ random(100000, 99999999) %}
 <span class="menu-button">

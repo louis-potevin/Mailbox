@@ -36,6 +36,7 @@ final class UnlockController extends AbstractController
         private readonly SecurityNotifier $notifier,
         private readonly AuditLog $audit,
         private readonly Passkeys $passkeys,
+        private readonly UserSettingsRepository $userSettings,
     ) {
     }
 
@@ -59,6 +60,10 @@ final class UnlockController extends AbstractController
                     }
                     $key = $this->agent->restartMailKey($user->getAddress(), $password);
                     $this->passkeys->forgetAll($user->getAddress());
+                    // The former recovery key opens nothing of the new messages.
+                    $own = $this->userSettings->forAddress($user->getAddress());
+                    $own->recoveryKeyAt = null;
+                    $this->userSettings->save($own);
                     $this->audit->record('keys.restart', $user->getAddress());
                     $this->notifier->alert($user->getAddress(), 'New encryption keys', 'Your account has new encryption keys. Messages received before can no longer be read.');
                 } else {

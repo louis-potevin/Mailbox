@@ -9,6 +9,7 @@ use App\Entity\CustomTheme;
 use App\Entity\Label;
 use App\Entity\MailFilter;
 use App\Entity\UserSettings;
+use App\Http\Input;
 use App\Mail\MailboxReader;
 use App\Mail\MailboxWriter;
 use App\Repository\BlockedSenderRepository;
@@ -134,7 +135,7 @@ final class SettingsController extends AbstractController
         $this->checkToken($request);
         $payload = $request->getPayload();
         $address = $this->owner();
-        $id = $payload->getInt('id');
+        $id = Input::int($payload, 'id');
         $theme = $id > 0 ? $this->ownTheme($id) : null;
         $scheme = Scheme::tryFrom($payload->getString('scheme')) ?? throw new BadRequestHttpException('Unknown scheme.');
         $tokens = [];
@@ -242,7 +243,7 @@ final class SettingsController extends AbstractController
             $settings->signature = rtrim(str_replace("\r\n", "\n", $p->getString('signature')));
             $settings->signatureOnReplies = $p->getBoolean('signature_on_replies');
             $settings->defaultReply = $p->getString('default_reply');
-            $settings->undoSendSeconds = $p->getInt('undo_send_seconds');
+            $settings->undoSendSeconds = Input::int($p, 'undo_send_seconds');
             $settings->language = $p->getString('language', $settings->language);
 
             return $this->saveSettings($settings, 'account', 'Account saved');
@@ -313,14 +314,14 @@ final class SettingsController extends AbstractController
             $p = $request->getPayload();
             $do = $p->getString('do');
             if ('delete' === $do) {
-                $label = $this->ownLabel($p->getInt('id'));
+                $label = $this->ownLabel(Input::int($p, 'id'));
                 $this->writer->forgetKeyword($label->keyword);
                 $this->labels->remove($label);
                 $this->addFlash('done', 'Label deleted');
             } else {
-                $label = 'update' === $do ? $this->ownLabel($p->getInt('id')) : new Label($address);
+                $label = 'update' === $do ? $this->ownLabel(Input::int($p, 'id')) : new Label($address);
                 $label->name = trim($p->getString('name'));
-                $label->hue = $p->getInt('hue');
+                $label->hue = Input::int($p, 'hue');
                 $errors = $this->validator->validate($label);
                 $same = $this->labels->findByName($address, $label->name);
                 if (\count($errors) > 0) {
@@ -350,7 +351,7 @@ final class SettingsController extends AbstractController
             $this->checkToken($request);
             $p = $request->getPayload();
             if ('delete' === $p->getString('do')) {
-                $entry = $this->blocked->find($p->getInt('id'));
+                $entry = $this->blocked->find(Input::int($p, 'id'));
                 if (null === $entry || $entry->owner !== mb_strtolower($address)) {
                     throw new NotFoundHttpException();
                 }
@@ -416,7 +417,7 @@ final class SettingsController extends AbstractController
         $this->checkToken($request);
         $p = $request->getPayload();
         $address = $this->owner();
-        $filter = $p->getInt('id') > 0 ? $this->ownFilter($p->getInt('id')) : new MailFilter($address);
+        $filter = Input::int($p, 'id') > 0 ? $this->ownFilter(Input::int($p, 'id')) : new MailFilter($address);
         $filter->name = trim($p->getString('name'));
         $filter->enabled = $p->getBoolean('enabled');
         $filter->matchAll = 'all' === $p->getString('match');

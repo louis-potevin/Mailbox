@@ -95,7 +95,7 @@ class UserSettings
     public array $beta = [];
 
     /** Date of the last release notes read. */
-    #[ORM\Column(length: 10, options: ['default' => ''])]
+    #[ORM\Column(length: 20, options: ['default' => ''])]
     public string $newsSeen = '';
 
     /** Terms of use accepted when registering. */

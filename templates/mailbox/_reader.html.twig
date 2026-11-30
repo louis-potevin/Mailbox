@@ -60,6 +60,7 @@
                         <a href="{{ path('app_message', {uid: message.uid, path: message.folderPath}) }}" target="_blank" rel="noopener" data-turbo="false">{{ ux_icon('lucide:external-link', {class: 'icon'}) }} {{ 'Open in a new tab'|trans }}</a>
                         {% set sender = message.sender %}
                         {% if sender %}
+                            <a href="{{ path('app_contacts', {new: 1, address: sender.address, name: sender.name}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }} {{ 'Add to contacts'|trans }}</a>
                             <a href="{{ path('app_settings_blocked', {pattern: sender.address}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:ban', {class: 'icon'}) }} {{ 'Block {address}'|trans({address: sender.address}) }}</a>
                             <a href="{{ path('app_settings_filters_new', {from: sender.address}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:filter', {class: 'icon'}) }} {{ 'Filter messages like this'|trans }}</a>
                         {% endif %}

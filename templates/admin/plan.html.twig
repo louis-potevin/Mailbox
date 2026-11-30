@@ -30,4 +30,5 @@
         <p class="field__help">{{ 'Prices shown here must match those of Stripe, which takes the payment. A price change does not apply to current subscriptions.'|trans }}</p>
         <div class="form__actions"><button class="button button--primary">{{ 'Save'|trans }}</button></div>
     </form>
+    {% if plan.id %}<form class="item-list--after" method="post" action="{{ path('app_admin_plan_delete', {id: plan.id}) }}" data-turbo-confirm="{{ 'Delete the plan {name}?'|trans({name: plan.name}) }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><button class="button button--danger-outline">{{ 'Delete this plan'|trans }}</button></form>{% endif %}
 {% endblock %}

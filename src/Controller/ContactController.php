@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Contacts\Suggestions;
 use App\Entity\Contact;
+use App\Http\Input;
 use App\Mail\MailboxReader;
 use App\Repository\ContactRepository;
 use App\Security\MailUser;
@@ -35,10 +36,12 @@ final class ContactController extends AbstractController
         $search = $request->query->getString('q');
         $all = $this->contacts->forOwner($this->owner(), $search);
         $selected = null;
-        if ($request->query->getInt('id') > 0) {
-            $selected = $this->own($request->query->getInt('id'));
+        if (Input::int($request->query, 'id') > 0) {
+            $selected = $this->own(Input::int($request->query, 'id'));
         } elseif ($request->query->getBoolean('new')) {
             $selected = new Contact($this->owner());
+            $selected->address = mb_substr($request->query->getString('address'), 0, 254);
+            $selected->name = mb_substr($request->query->getString('name'), 0, 120);
         }
 
         return $this->page($all, $selected, $search);
@@ -49,7 +52,7 @@ final class ContactController extends AbstractController
     {
         $this->checkToken($request);
         $p = $request->getPayload();
-        $id = $p->getInt('id');
+        $id = Input::int($p, 'id');
         $contact = $id > 0 ? $this->own($id) : new Contact($this->owner());
         $contact->address = mb_strtolower(trim($p->getString('address')));
         $contact->name = trim($p->getString('name'));

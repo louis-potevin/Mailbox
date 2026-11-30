@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Billing\Billing;
 use App\Billing\Stripe;
 use App\Entity\Plan;
+use App\Http\Input;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\PlanRepository;
 use App\Repository\SubscriptionRepository;
@@ -78,7 +79,7 @@ final class AdminPlanController extends AbstractController
 
     #[Route('/plans/{id}', name: 'app_admin_plan', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     #[Route('/plans/new', name: 'app_admin_plan_new', methods: ['GET', 'POST'])]
-    public function edit(Request $request, ?int $id = null): Response
+    public function edit(Request $request, Billing $billing, ?int $id = null): Response
     {
         $plan = null === $id ? new Plan() : $this->plans->find($id) ?? throw new NotFoundHttpException();
         $errors = [];
@@ -91,18 +92,18 @@ final class AdminPlanController extends AbstractController
             $plan->tagline = trim($p->getString('tagline'));
             $plan->monthly = self::cents($p->getString('monthly'));
             $plan->yearly = self::cents($p->getString('yearly'));
-            $plan->quotaMb = $p->getInt('quota_mb');
-            $plan->spaces = $p->getInt('spaces');
-            $plan->sendPerHour = $p->getInt('send_per_hour');
-            $plan->transfers = $p->getInt('transfers');
-            $plan->apiPerHour = $p->getInt('api_per_hour');
-            $plan->apiPerDay = $p->getInt('api_per_day');
-            $plan->apiPerMonth = $p->getInt('api_per_month');
+            $plan->quotaMb = Input::int($p, 'quota_mb');
+            $plan->spaces = Input::int($p, 'spaces');
+            $plan->sendPerHour = Input::int($p, 'send_per_hour');
+            $plan->transfers = Input::int($p, 'transfers');
+            $plan->apiPerHour = Input::int($p, 'api_per_hour');
+            $plan->apiPerDay = Input::int($p, 'api_per_day');
+            $plan->apiPerMonth = Input::int($p, 'api_per_month');
             $plan->beta = $p->getBoolean('beta');
             $plan->api = $p->getBoolean('api');
             $plan->highlighted = $p->getBoolean('highlighted');
             $plan->active = $p->getBoolean('active');
-            $plan->position = $p->getInt('position');
+            $plan->position = Input::int($p, 'position');
             $plan->stripeMonthly = trim($p->getString('stripe_monthly'));
             $plan->stripeYearly = trim($p->getString('stripe_yearly'));
             foreach ($this->validator->validate($plan) as $violation) {
@@ -110,7 +111,8 @@ final class AdminPlanController extends AbstractController
             }
             if ([] === $errors) {
                 $this->plans->save($plan);
-                $this->audit->record('plan.save', $plan->name, ['monthly' => $plan->monthly, 'yearly' => $plan->yearly]);
+                $billing->applyToAll($plan);
+                $this->audit->record('plan.save', $plan->name, ['monthly' => $plan->monthly / 100, 'yearly' => $plan->yearly / 100, 'quota_mb' => $plan->quotaMb, 'api' => $plan->apiPerHour.'/'.$plan->apiPerDay.'/'.$plan->apiPerMonth, 'beta' => $plan->beta]);
                 $this->addFlash('saved', 'Saved');
 
                 return $this->back('plans');
@@ -120,17 +122,39 @@ final class AdminPlanController extends AbstractController
         return $this->section('plan', ['plan' => $plan, 'errors' => $errors, 'settings' => $this->instance->current()], [] === $errors ? 200 : 422);
     }
 
+    /** A plan nobody has any more. */
+    #[Route('/plans/{id}/delete', name: 'app_admin_plan_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsCsrfTokenValid('admin')]
+    public function delete(int $id, SubscriptionRepository $subscriptions): RedirectResponse
+    {
+        $plan = $this->plans->find($id) ?? throw new NotFoundHttpException();
+        if (null !== $subscriptions->findOneBy(['plan' => $plan])) {
+            $this->addFlash('error', 'Accounts have this plan: give them another one first, or hide it.');
+        } elseif ($plan->id === $this->plans->free()?->id) {
+            $this->addFlash('error', 'This is the plan of accounts without another: it stays.');
+        } else {
+            $this->audit->record('plan.delete', $plan->name);
+            $this->plans->remove($plan);
+            $this->addFlash('done', 'Plan deleted');
+        }
+
+        return $this->back('plans');
+    }
+
     #[Route('/plans/give', name: 'app_admin_plan_give', methods: ['POST'])]
     #[IsCsrfTokenValid('admin')]
     public function give(Request $request, Billing $billing): RedirectResponse
     {
         $p = $request->getPayload();
         $address = mb_strtolower(trim($p->getString('address')));
-        $plan = $p->getInt('plan') > 0 ? $this->plans->find($p->getInt('plan')) : null;
+        $plan = Input::int($p, 'plan') > 0 ? $this->plans->find(Input::int($p, 'plan')) : null;
         $until = \DateTimeImmutable::createFromFormat('!Y-m-d', $p->getString('until')) ?: null;
         try {
             if (false === filter_var($address, \FILTER_VALIDATE_EMAIL) || !str_ends_with($address, '@'.$this->domain)) {
                 throw new \InvalidArgumentException('Enter a valid address.');
+            }
+            if ($this->agent->isConfigured() && !array_any($this->agent->accounts($address, 0, 50)['accounts'], static fn (array $a): bool => $a['address'] === $address)) {
+                throw new \InvalidArgumentException('No account has this address.');
             }
             $billing->give($address, $plan, $until);
             $this->audit->record('plan.give', $address, ['plan' => $plan?->name, 'until' => $until?->format('Y-m-d')]);

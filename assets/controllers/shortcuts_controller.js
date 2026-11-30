@@ -51,6 +51,7 @@ export default class extends Controller {
                 if (box && !box.disabled) { box.click(); }
                 break;
             }
+            case 'Escape': document.querySelector('.bulk:not([hidden]) [data-action="selection#clear"]')?.click(); break;
             default: {
                 const element = this.find(key);
                 if (!element) return;
@@ -64,7 +65,29 @@ export default class extends Controller {
     find(key) {
         const selector = `[data-shortcut="${CSS.escape(key)}"]`;
         const reader = document.querySelector('#reader');
+        const action = { e: 'archive', '#': 'trash', '!': 'junk', s: 'flag', U: 'unread' }[key];
+        if (action) {
+            // Those selected, then the line pointed at, then the open message.
+            const bulk = document.querySelector('.bulk:not([hidden])');
+            if (bulk) return bulk.querySelector(`[name=action][value="${action}"]`) || (key === '#' ? bulk.querySelector('[name=action][value=delete]') : null);
+            const row = document.querySelector('.row.is-focused:not(.row--open)');
+            if (row) return this.rowAction(row, key === 's' ? ['flag', 'unflag'] : [action]);
+        }
         return reader?.querySelector(selector) || document.querySelector(selector);
+    }
+
+    /* A button of the line, or one made for what the line does not show. */
+    rowAction(row, actions) {
+        const own = [...row.querySelectorAll('.row__actions [name=single]')].find((b) => actions.includes(b.value.split(':').pop()));
+        if (own) return own;
+        const model = row.querySelector('.row__actions [name=single]');
+        if (!model) return null;
+        const button = model.cloneNode(false);
+        button.removeAttribute('id');
+        button.value = `${row.dataset.uids}:${actions[0]}`;
+        button.hidden = true;
+        row.append(button);
+        return button;
     }
 
     rows() {
@@ -84,5 +107,9 @@ export default class extends Controller {
         rows.forEach((row) => row.classList.remove('is-focused'));
         rows[index].classList.add('is-focused');
         rows[index].scrollIntoView({ block: 'nearest' });
+        const link = rows[index].querySelector('.row__link');
+        link?.focus({ preventScroll: true });
+        // A message is open: the next one takes its place, so that keys act on what is seen.
+        if (current && current !== rows[index] && document.querySelector('#reader .message') && link?.dataset.turboFrame === 'reader') link.click();
     }
 }

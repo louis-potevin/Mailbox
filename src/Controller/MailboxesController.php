@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Billing\Plans;
 use App\Entity\ConnectedAccount;
 use App\Entity\UserSettings;
+use App\Http\Input;
 use App\Mail\Exception\InvalidCredentials;
 use App\Mail\Exception\MailServerUnavailable;
 use App\Mail\ImapConnector;
@@ -130,7 +131,7 @@ final class MailboxesController extends AbstractController
     {
         $p = $request->getPayload();
         $account->label = mb_substr(trim($p->getString('label')), 0, 40);
-        $account->hue = max(0, min(11, $p->getInt('hue')));
+        $account->hue = max(0, min(11, Input::int($p, 'hue')));
         self::servers($request, $account);
         $password = $p->getString('password');
         $key = $this->credentials->key($request, $account->owner);
@@ -164,9 +165,9 @@ final class MailboxesController extends AbstractController
         $account->address = mb_strtolower(trim($p->getString('address')));
         $account->username = trim($p->getString('username')) ?: $account->address;
         $account->imapHost = mb_strtolower(trim($p->getString('imap_host')));
-        $account->imapPort = $p->getInt('imap_port', 993);
+        $account->imapPort = Input::int($p, 'imap_port', 993);
         $account->smtpHost = mb_strtolower(trim($p->getString('smtp_host')));
-        $account->smtpPort = $p->getInt('smtp_port', 465);
+        $account->smtpPort = Input::int($p, 'smtp_port', 465);
     }
 
     /**

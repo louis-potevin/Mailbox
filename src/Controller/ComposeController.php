@@ -11,6 +11,7 @@ use App\Compose\BodySanitizer;
 use App\Compose\ComposeException;
 use App\Compose\Composer;
 use App\Compose\Draft;
+use App\Http\Input;
 use App\Mail\MailboxReader;
 use App\Repository\UserSettingsRepository;
 use App\Schedule\Scheduler;
@@ -45,18 +46,18 @@ final class ComposeController extends AbstractController
     {
         $settings = $this->settings->forAddress($this->owner());
         $query = $request->query;
-        if ($query->getInt('reply') > 0 && !$this->canReply($query->getString('path', 'INBOX'))) {
+        if (Input::int($query, 'reply') > 0 && !$this->canReply($query->getString('path', 'INBOX'))) {
             $this->addFlash('error', 'Restore this message before answering it.');
 
-            return $this->redirectToRoute('app_message', ['uid' => $query->getInt('reply'), 'path' => $query->getString('path', 'INBOX')]);
+            return $this->redirectToRoute('app_message', ['uid' => Input::int($query, 'reply'), 'path' => $query->getString('path', 'INBOX')]);
         }
         try {
             $draft = match (true) {
-                $query->getInt('draft') > 0 => $this->composer->load($query->getInt('draft')),
-                $query->getInt('reply') > 0 => $this->composer->prefill(
+                Input::int($query, 'draft') > 0 => $this->composer->load(Input::int($query, 'draft')),
+                Input::int($query, 'reply') > 0 => $this->composer->prefill(
                     \in_array($query->getString('mode'), ['reply', 'all', 'forward'], true) ? $query->getString('mode') : 'reply',
                     $query->getString('path', 'INBOX'),
-                    $query->getInt('reply'),
+                    Input::int($query, 'reply'),
                     $settings,
                 ),
                 default => $this->composer->blank($settings, $query->getString('to'), $query->getString('subject')),
@@ -160,7 +161,10 @@ final class ComposeController extends AbstractController
             return new JsonResponse(['error' => $this->translator->trans($e->getMessage(), $e->parameters)], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        return new JsonResponse(['draftUid' => $uid, 'savedAt' => new \DateTimeImmutable()->format(\DATE_ATOM)]);
+        // Its files are now in the new draft: the former one is gone.
+        $kept = null !== $draft->sourceUid && [] !== $draft->keep ? array_column($this->composer->load($uid)->sourceAttachments, 'index') : [];
+
+        return new JsonResponse(['draftUid' => $uid, 'kept' => $kept, 'sourcePath' => $this->reader->special('\\Drafts')?->path, 'savedAt' => new \DateTimeImmutable()->format(\DATE_ATOM)]);
     }
 
     /** Not for mailboxes held elsewhere: their server would have to do it. */

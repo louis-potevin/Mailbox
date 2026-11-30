@@ -6,6 +6,7 @@ namespace App\Twig;
 
 use App\Billing\Plans;
 use App\Entity\ConnectedAccount;
+use App\Entity\Plan;
 use App\Repository\ConnectedAccountRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Security\MailUser;
@@ -47,6 +48,14 @@ final readonly class SpaceExtension
         $user = $this->security->getUser();
 
         return $user instanceof MailUser ? $user->space() : null;
+    }
+
+    #[AsTwigFunction('current_plan')]
+    public function currentPlan(): ?Plan
+    {
+        $user = $this->security->getUser();
+
+        return $user instanceof MailUser ? $this->plans->of($user->getAddress()) : null;
     }
 
     #[AsTwigFunction('agent_configured')]

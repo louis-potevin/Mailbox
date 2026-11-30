@@ -9,6 +9,7 @@ use App\Beta\Features;
 use App\Compose\ComposeException;
 use App\Entity\Label;
 use App\Entity\UserSettings;
+use App\Http\Input;
 use App\Http\LocalUrl;
 use App\Imap\ImapClient;
 use App\Imap\SearchCriteria;
@@ -72,7 +73,7 @@ final class MailboxController extends AbstractController
         if (!$this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token'))) {
             throw new BadRequestHttpException('Invalid CSRF token.');
         }
-        $size = $request->getPayload()->getInt('size');
+        $size = Input::int($request->getPayload(), 'size');
         if (\in_array($size, UserSettings::PAGE_SIZES, true)) {
             $settings = $this->settings->forAddress($this->owner());
             $settings->pageSize = $size;
@@ -103,7 +104,7 @@ final class MailboxController extends AbstractController
             'current' => $folder,
             'query' => $query->raw,
             'filter' => $filter,
-            'page' => $this->reader->page($folder->path, $request->query->getInt('page', 1), $criteria, $conversations, $settings->pageSize),
+            'page' => $this->reader->page($folder->path, Input::int($request->query, 'page', 1), $criteria, $conversations, $settings->pageSize),
             'conversations' => $conversations,
             'route' => ['app_folder', array_filter(['path' => $folder->path, 'q' => $query->raw, 'filter' => 'all' === $filter ? null : $filter])],
         ];
@@ -304,7 +305,7 @@ final class MailboxController extends AbstractController
         // From the reading pane: after a move, open the next message; after
         // a change that keeps it in place, show it again.
         $fromReader = 'next' === $payload->getString('then');
-        $opened = $payload->getInt('opened') ?: ($uids[0] ?? 0);
+        $opened = Input::int($payload, 'opened') ?: ($uids[0] ?? 0);
         $moves = \in_array($action, ['archive', 'trash', 'junk', 'not-junk', 'delete', 'move', 'restore'], true);
         $moves = $moves || '' !== $payload->getString('snooze').$payload->getString('snooze_go');
         $next = $fromReader && $moves ? $this->neighbour($path, $uids) : null;
@@ -357,7 +358,7 @@ final class MailboxController extends AbstractController
     #[Route('/live', name: 'app_live', methods: ['GET'])]
     public function live(Request $request): JsonResponse
     {
-        $this->snoozer->wake();
+        $woken = $this->snoozer->wake();
         $counts = [];
         $inbox = null;
         foreach ($this->reader->folders() as $folder) {
@@ -365,13 +366,14 @@ final class MailboxController extends AbstractController
             $inbox ??= $folder->isInbox() ? $folder : null;
         }
         // The client sends the last UID it knows; without one it only learns it.
-        $since = $request->query->getInt('since');
+        $since = Input::int($request->query, 'since');
         [$last, $new] = $this->reader->arrivals($since);
 
         return new JsonResponse([
             'counts' => $counts,
             'unseen' => $inbox->unseen ?? 0,
             'last' => $last,
+            'woken' => $woken,
             'new' => array_map(static fn (MessageSummary $m) => ['uid' => $m->uid, 'from' => $m->from->label(), 'subject' => $m->subject], $new),
         ], headers: ['Cache-Control' => 'no-store']);
     }

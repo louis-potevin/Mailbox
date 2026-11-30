@@ -141,10 +141,13 @@ final readonly class MailboxWriter
     {
         $me = mb_strtolower($this->mailbox->address());
         $destinations = [];
+        // What one sent to oneself was received as well: that copy says so.
+        $key = 'BODY[HEADER.FIELDS (DELIVERED-TO RECEIVED)]';
+        $received = array_filter($client->fetch($uids, ['BODY.PEEK[HEADER.FIELDS (DELIVERED-TO RECEIVED)]']), static fn (array $row): bool => \is_scalar($row[$key] ?? null) && '' !== trim((string) $row[$key]));
         foreach ($this->reader->summaries($client, $uids, $folderPath) as $summary) {
             $to = match (true) {
                 $summary->draft => $this->specialPath('\\Drafts', 'Drafts'),
-                mb_strtolower($summary->from->address) === $me => $this->specialPath('\\Sent', 'Sent'),
+                mb_strtolower($summary->from->address) === $me && !isset($received[$summary->uid]) => $this->specialPath('\\Sent', 'Sent'),
                 default => 'INBOX',
             };
             $destinations[$to][] = $summary->uid;

@@ -60,19 +60,26 @@ final readonly class News
 
     public function isUnread(string $address): bool
     {
-        $latest = array_key_first($this->all('en'));
-
-        return null !== $latest && $latest > $this->settings->forAddress($address)->newsSeen;
+        return $this->latest() > $this->settings->forAddress($address)->newsSeen;
     }
 
     public function markSeen(string $address): void
     {
-        $latest = array_key_first($this->all('en'));
+        $latest = $this->latest();
         $settings = $this->settings->forAddress($address);
-        if (null !== $latest && $latest > $settings->newsSeen) {
+        if ($latest > $settings->newsSeen) {
             $settings->newsSeen = $latest;
             $this->settings->save($settings);
         }
+    }
+
+    /** The last day, and how many notes it has: one more the same day is new. */
+    private function latest(): string
+    {
+        $days = $this->all('en');
+        $day = array_key_first($days);
+
+        return null === $day ? '' : \sprintf('%s.%03d', $day, \count($days[$day]));
     }
 
     public function changed(): void

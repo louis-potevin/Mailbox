@@ -40,11 +40,11 @@ final readonly class Snoozer
     }
 
     /** Those whose moment has come. */
-    public function wake(): void
+    public function wake(): int
     {
         $due = $this->snoozes->due($this->mailbox->owner());
         if ([] === $due) {
-            return;
+            return 0;
         }
         $uids = array_map(static fn (Snooze $s): int => $s->uid, $due);
         try {
@@ -58,8 +58,10 @@ final readonly class Snoozer
             }
         } catch (ImapException) {
             // Tried again at the next page.
-            return;
+            return 0;
         }
         $this->snoozes->forget($due);
+
+        return \count($there);
     }
 }

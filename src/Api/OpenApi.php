@@ -70,9 +70,9 @@ final readonly class OpenApi
         $paths = [];
         foreach (self::groups() as $group) {
             foreach ($group['operations'] as $op) {
-                $json = static fn (?string $text): array => null === $text ? [] : ['content' => ['application/json' => ['example' => json_decode($text, true)]]];
+                $json = static fn (?string $text): array => null === $text ? [] : ['content' => ['application/json' => ['schema' => self::schema(json_decode($text)), 'example' => json_decode($text, true)]]];
                 $responses = [(string) $op['status'] => ['description' => 'Success'] + $json($op['response'])];
-                foreach ([401 => 'Missing or wrong token', 403 => 'Missing scope', 404 => 'Not found', 422 => 'Invalid', 429 => 'Too many requests'] as $status => $text) {
+                foreach ([401 => 'Missing or wrong token', 409 => 'Already exists', 413 => 'Too large', 415 => 'Not JSON', 403 => 'Missing scope', 404 => 'Not found', 422 => 'Invalid', 429 => 'Too many requests'] as $status => $text) {
                     $responses[(string) $status] = ['description' => $text, 'content' => ['application/problem+json' => ['schema' => ['$ref' => '#/components/schemas/Problem']]]];
                 }
                 $paths[$op['path']][strtolower($op['method'])] = array_filter([
@@ -81,7 +81,7 @@ final readonly class OpenApi
                     'description' => $op['description'],
                     'tags' => [$group['title']],
                     'security' => [['token' => null === $op['scope'] ? [] : [$op['scope']]]],
-                    'parameters' => array_map(static fn (array $p): array => ['name' => $p[0], 'in' => $p[1], 'description' => $p[2], 'required' => 'path' === $p[1], 'schema' => ['type' => 'string'] + (null === $p[3] || '' === $p[3] ? [] : ['default' => $p[3]])], $op['parameters']),
+                    'parameters' => array_map(static fn (array $p): array => ['name' => $p[0], 'in' => $p[1], 'description' => $p[2], 'required' => 'path' === $p[1], 'schema' => ['type' => \in_array($p[0], ['limit', 'index'], true) ? 'integer' : 'string'] + (null === $p[3] || '' === $p[3] ? [] : ['default' => ctype_digit((string) $p[3]) ? (int) $p[3] : $p[3]])], $op['parameters']),
                     'requestBody' => null === $op['body'] ? null : ['required' => true] + $json($op['body']),
                     'responses' => $responses,
                 ], static fn (mixed $v): bool => null !== $v && '' !== $v && [] !== $v);
@@ -108,5 +108,23 @@ final readonly class OpenApi
     private static function op(string $method, string $path, string $title, string $description, ?Scope $scope, array $parameters, ?string $body, ?string $response, int $status = 200): array
     {
         return ['id' => strtolower(trim((string) preg_replace('/[^a-z]+/i', '_', $title), '_')), 'method' => $method, 'path' => $path, 'title' => $title, 'description' => $description, 'scope' => $scope?->value, 'parameters' => $parameters, 'body' => $body, 'response' => $response, 'status' => $status];
+    }
+
+    /**
+     * Types of an example. Nothing is required: fields may be added or left out.
+     *
+     * @return array<string, mixed>
+     */
+    private static function schema(mixed $example): array
+    {
+        return match (true) {
+            $example instanceof \stdClass => ['type' => 'object', 'properties' => array_map(self::schema(...), get_object_vars($example)) ?: new \stdClass()],
+            \is_array($example) => ['type' => 'array', 'items' => [] === $example ? new \stdClass() : self::schema($example[0])],
+            \is_bool($example) => ['type' => 'boolean'],
+            \is_int($example) => ['type' => 'integer'],
+            \is_float($example) => ['type' => 'number'],
+            null === $example => ['type' => ['string', 'null']],
+            default => ['type' => 'string'],
+        };
     }
 }

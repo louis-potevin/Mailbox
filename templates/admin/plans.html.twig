@@ -38,7 +38,7 @@
         <form class="inline-form" method="post" action="{{ path('app_admin_plan_give') }}">
             <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
             <label class="visually-hidden" for="give-a">{{ 'Address'|trans }}</label><input class="input" id="give-a" type="email" name="address" placeholder="name@{{ domain }}" required>
-            <label class="visually-hidden" for="give-p">{{ 'Plan'|trans }}</label><select class="input" id="give-p" name="plan"><option value="0">{{ 'None (free)'|trans }}</option>{% for p in plans|filter(p => not p.isFree) %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+            <label class="visually-hidden" for="give-p">{{ 'Plan'|trans }}</label><select class="input" id="give-p" name="plan"><option value="0">{{ 'None (free)'|trans }}</option>{% for p in plans|filter(p => not p.isFree or not p.active) %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
             <label class="visually-hidden" for="give-u">{{ 'Until'|trans }}</label><input class="input" id="give-u" type="date" name="until">
             <button class="button">{{ 'Give'|trans }}</button>
         </form>

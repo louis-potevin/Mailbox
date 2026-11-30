@@ -35,7 +35,7 @@ Nous conservons ce qu’il faut pour que votre courrier marche. Ni publicité, n
 
 ## Ce que nous ne pouvons pas lire
 
-Vos messages enregistrés : ils sont chiffrés à leur arrivée avec une clé que seuls votre mot de passe, vos clés d’accès et votre clé de récupération ouvrent. Votre mot de passe. Les mots de passe de vos boîtes connectées en votre absence. Les jetons de vos programmes.
+Vos messages enregistrés : ils sont chiffrés à leur arrivée avec une clé que seuls votre mot de passe, vos clés d’accès, vos mots de passe d’application et jetons, et votre clé de récupération ouvrent. Votre mot de passe. Les mots de passe de vos boîtes connectées en votre absence, sauf celles reçues en continu : le serveur en garde un, scellé, tant que la réception dure. Les jetons de vos programmes.
 
 Ce n’est pas un chiffrement de bout en bout : le serveur voit un message en clair le temps de le recevoir, de le filtrer contre le spam, de le compresser, puis de l’envoyer. Contacts, libellés, filtres et réglages ne sont pas chiffrés de cette façon. Un message programmé est scellé avec une clé du serveur jusqu’à son départ. En cas de demande d’une autorité, nous ne pouvons donc remettre le contenu des messages enregistrés que sous sa forme chiffrée.
 

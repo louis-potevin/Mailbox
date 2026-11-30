@@ -30,23 +30,30 @@ export default class extends Controller {
         try {
             const response = await fetch(`${this.urlValue}?since=${since}`, { headers: { Accept: 'application/json' }, signal: this.abort.signal });
             if (!response.ok || response.redirected) return;
-            const { counts, unseen, last, new: fresh } = await response.json();
+            const { counts, unseen, last, woken, new: all } = await response.json();
             sessionStorage.setItem(`mailbox.last${this.urlValue}`, last);
             for (const [id, count] of Object.entries(counts)) {
                 const element = document.getElementById(id);
                 if (element) element.textContent = count || '';
             }
             document.title = unseen ? `(${unseen}) ${this.title}` : this.title;
+            // Those of the list are seen already.
+            const fresh = all.filter((m) => !document.querySelector(`.row[data-folder="INBOX"][data-uids~="${m.uid}"], .row[data-folder="INBOX"][data-uid="${m.uid}"]`));
+            if (woken) this.tell(woken);
             if (fresh.length) this.announce(fresh);
         } catch { /* Offline: the next check will tell. */ }
     }
 
-    announce(fresh) {
-        this.arrived += fresh.length;
+    tell(n) {
+        this.arrived += n;
         if (this.hasBarTarget && location.pathname === this.inboxValue) {
             this.barTarget.hidden = false;
             this.barTarget.firstElementChild.textContent = this.arrived === 1 ? t('1 new message') : t('{n} new messages', { n: this.arrived });
         }
+    }
+
+    announce(fresh) {
+        this.tell(fresh.length);
         if (!this.notifyValue || !document.hidden || Notification.permission !== 'granted') return;
         const [first] = fresh;
         const notification = new Notification(fresh.length === 1 ? first.from : t('{n} new messages', { n: fresh.length }), { body: fresh.length === 1 ? first.subject : fresh.map((m) => m.from).join(', '), tag: 'mailbox' });

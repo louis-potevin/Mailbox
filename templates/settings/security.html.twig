@@ -20,7 +20,7 @@
     {% elseif shown and shown.kind == 'key' %}
         <section class="reveal" role="status">
             <h2>{{ 'Recovery key of your messages'|trans }}</h2>
-            <p>{{ 'Write it down, away from this computer. If your password is ever reset, it is the only way to read your messages again. It will not be shown again.'|trans }}</p>
+            <p>{{ 'Write it down, away from this computer. If your password is ever reset, it opens your messages again; otherwise only your former password or a passkey can. It will not be shown again.'|trans }}</p>
             <div data-controller="copy"><p class="reveal__secret"><code data-copy-target="source">{{ shown.values[0] }}</code></p><button type="button" class="button button--small" data-action="copy#copy">{{ ux_icon('lucide:copy', {class: 'icon'}) }} {{ 'Copy'|trans }}</button></div>
         </section>
     {% elseif shown and shown.kind == 'app' %}
@@ -184,7 +184,7 @@
 
     <section class="setting" id="encryption">
         <h2>{{ 'Encryption of your messages'|trans }} <span class="tag tag--success">{{ 'On'|trans }}</span></h2>
-        <p class="setting__help">{{ 'Each message is encrypted for you when it arrives. Only your password, your application passwords and your recovery key open them: the people who run this service cannot read them, even if asked to.'|trans }} <a href="{{ path('app_docs', {page: 'encryption'}) }}">{{ 'How it works, and its limits'|trans }}</a></p>
+        <p class="setting__help">{{ 'Each message is encrypted for you when it arrives. Only your password, your passkeys, your application passwords and tokens, and your recovery key open them: the people who run this service cannot read them, even if asked to.'|trans }} <a href="{{ path('app_docs', {page: 'encryption'}) }}">{{ 'How it works, and its limits'|trans }}</a></p>
         {% set made = user_settings().recoveryKeyAt %}
         {% if not made %}<p class="notice notice--warning">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} <span>{{ 'Create your recovery key now. Without it, a forgotten password means losing every message.'|trans }}</span></p>{% endif %}
         <form method="post" action="{{ path('app_security_recovery_key') }}" {% if made %}data-turbo-confirm="{{ 'Create a new recovery key? The former one will stop working.'|trans }}"{% endif %}><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button {{ made ? '' : 'button--primary' }}">{{ (made ? 'New recovery key' : 'Create my recovery key')|trans }}</button>{% if made %} <span class="muted">{{ 'Created on {date}'|trans({date: made|format_date('medium')}) }}</span>{% endif %}</form>

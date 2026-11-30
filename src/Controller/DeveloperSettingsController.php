@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Api\PublicUrl;
 use App\Api\Scope;
 use App\Api\TokenManager;
+use App\Http\Input;
 use App\Repository\ApiTokenRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Security\MailUser;
@@ -62,7 +63,7 @@ final class DeveloperSettingsController extends AbstractController
         $p = $request->getPayload();
         $name = mb_substr(trim($p->getString('name')), 0, 80);
         $scopes = Scope::filter($p->all('scopes'));
-        $days = $p->getInt('days');
+        $days = Input::int($p, 'days');
         try {
             if (!$this->available()) {
                 throw new \InvalidArgumentException('The API is turned off on this service.');

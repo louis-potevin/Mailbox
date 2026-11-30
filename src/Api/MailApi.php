@@ -34,6 +34,8 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
  */
 final class MailApi
 {
+    public const array MESSAGE_FIELDS = ['to', 'cc', 'bcc', 'subject', 'text', 'html', 'attachments', 'reply_to_message', 'reply_all'];
+    public const array CONTACT_FIELDS = ['address', 'name', 'organization', 'phone', 'notes', 'favorite'];
     public const int MAX_LIMIT = 100;
     public const array ROLES = ['inbox' => 'INBOX', 'drafts' => '\\Drafts', 'sent' => '\\Sent', 'archive' => '\\Archive', 'junk' => '\\Junk', 'trash' => '\\Trash'];
     /** action => what the writer calls it */
@@ -144,7 +146,10 @@ final class MailApi
         $uids = $client->searchUids($this->criteria($query));
         $start = 0;
         if (null !== $cursor && '' !== $cursor) {
-            [$after, $offset] = array_map(intval(...), explode('.', self::decode($cursor), 2) + ['0', '0']);
+            if (1 !== preg_match('/^\d+\.\d+$/', self::decode($cursor))) {
+                throw ApiProblem::invalid('Unknown cursor: use the one of the former page as it is.');
+            }
+            [$after, $offset] = array_map(intval(...), explode('.', self::decode($cursor), 2));
             // New or deleted messages shift the list: continue after the last
             // message given, or from the same place if it is gone.
             $at = array_search($after, $uids, true);
@@ -261,8 +266,17 @@ final class MailApi
      *
      * @return array<string, mixed>
      */
-    public function write(array $input, bool $send): array
+    public function write(array $input, bool $send, ApiUser $user): array
     {
+        // The answer quotes the message: whoever asks must be allowed to read it.
+        if (isset($input['reply_to_message']) && !$user->can(Scope::MailRead)) {
+            throw new ApiProblem(403, 'insufficient-scope', 'Answering a message quotes it: this token lacks the scope "mail:read".');
+        }
+        foreach (['reply_all'] as $field) {
+            if (isset($input[$field]) && !\is_bool($input[$field])) {
+                throw ApiProblem::invalid($field.': true or false is required.');
+            }
+        }
         $address = $this->mailbox->address();
         $settings = $this->settings->forAddress($address);
         $draft = new Draft();

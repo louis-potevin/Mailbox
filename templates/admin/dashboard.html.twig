@@ -7,6 +7,14 @@
     </header>
     {{ include('admin/_agent.html.twig', {error: status_error}) }}
 
+    {% set inst = instance() %}
+    {% set todo = [] %}
+    {% if not inst.operatorName or not inst.operatorAddress or not inst.hostingProvider %}{% set todo = todo|merge([['app_admin_legal', 'Complete the legal details: visitors see gaps in the legal pages.']]) %}{% endif %}
+    {% if not inst.supportAddress %}{% set todo = todo|merge([['app_admin_branding', 'Give a support address: people who are stuck have nobody to write to.']]) %}{% endif %}
+    {% if status and not status.outbound %}{% set todo = todo|merge([['app_admin_dns', 'Outgoing mail is off: check the DNS records, then allow it.']]) %}{% endif %}
+    {% if todo is not empty %}
+        <section class="notice notice--warning">{{ ux_icon('lucide:list-checks', {class: 'icon'}) }}<div><p><strong>{{ 'Still to do'|trans }}</strong></p><ul>{% for t in todo %}<li><a href="{{ path(t[0]) }}">{{ t[1]|trans }}</a></li>{% endfor %}</ul></div></section>
+    {% endif %}
     {% set used = status.stored ?? 0 %}
     <div class="stats">
         <a class="stat" href="{{ path('app_admin_accounts') }}">

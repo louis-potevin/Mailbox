@@ -163,3 +163,6 @@
 "done.snoozed": "{n, plural, one {# message snoozed} other {# messages snoozed}}"
 "folder.Snoozed": "Snoozed"
 "used on {date}": "used on {date}"
+"Temporary password of {address}": "Temporary password of {address}"
+"Will be deleted on {date}": "Will be deleted on {date}"
+"Delete the plan {name}?": "Delete the plan {name}?"

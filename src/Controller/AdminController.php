@@ -9,6 +9,7 @@ use App\Entity\BlockedSender;
 use App\Entity\InstanceSettings;
 use App\Entity\Invitation;
 use App\Entity\TwoFactor;
+use App\Http\Input;
 use App\Repository\AccountDeletionRepository;
 use App\Repository\AuditEntryRepository;
 use App\Repository\BlockedSenderRepository;
@@ -87,7 +88,7 @@ final class AdminController extends AbstractController
     public function accounts(Request $request): Response
     {
         $search = mb_strtolower(trim($request->query->getString('q')));
-        $page = max(1, $request->query->getInt('page', 1));
+        $page = max(1, Input::int($request->query, 'page', 1));
         [$list, $error] = $this->tryAgent(fn (): array => $this->agent->accounts($search, 50 * ($page - 1)));
         $accounts = $list['accounts'] ?? [];
         $addresses = array_column($accounts, 'address');
@@ -140,11 +141,14 @@ final class AdminController extends AbstractController
                     if (!str_ends_with($address, '@'.$this->domain)) {
                         throw new \InvalidArgumentException('Accounts must be on the domain of this instance.');
                     }
-                    $this->agent->createAccount($address, $password, max(0, $p->getInt('quota_mb', $this->instance->current()->defaultQuotaMb)));
+                    $this->agent->createAccount($address, $password, max(0, Input::int($p, 'quota_mb', $this->instance->current()->defaultQuotaMb)));
                     // Nothing of a previous owner of this address.
                     $this->accountData->erase($address);
-                    $this->audit->record('account.create', $address, ['quota_mb' => $p->getInt('quota_mb')]);
-                    $this->addFlash('saved', $generated ? t('{address} created. Temporary password: {password}', ['address' => $address, 'password' => $password]) : t('{address} created', ['address' => $address]));
+                    $this->audit->record('account.create', $address, ['quota_mb' => Input::int($p, 'quota_mb')]);
+                    $this->addFlash('saved', t('{address} created', ['address' => $address]));
+                    if ($generated) {
+                        $this->addFlash('secret', ['address' => $address, 'password' => $password, 'reset' => false]);
+                    }
                     break;
                 case 'password':
                     $password = $p->getString('password') ?: self::generatePassword();
@@ -155,7 +159,10 @@ final class AdminController extends AbstractController
                     // Whoever was signed in with the former one is signed out.
                     $this->sessionEnder->endAll($address, null);
                     $this->audit->record('account.password', $address);
-                    $this->addFlash('saved', '' === $p->getString('password') ? t('New password for {address}: {password}', ['address' => $address, 'password' => $password]) : 'Password changed');
+                    $this->addFlash('saved', 'Password changed');
+                    if ('' === $p->getString('password')) {
+                        $this->addFlash('secret', ['address' => $address, 'password' => $password, 'reset' => true]);
+                    }
                     break;
                 case 'disable':
                 case 'enable':
@@ -167,8 +174,8 @@ final class AdminController extends AbstractController
                     $this->addFlash('saved', t('{address} '.$do.'d', ['address' => $address]));
                     break;
                 case 'quota':
-                    $this->agent->setQuota($address, max(0, $p->getInt('quota_mb')));
-                    $this->audit->record('account.quota', $address, ['quota_mb' => $p->getInt('quota_mb')]);
+                    $this->agent->setQuota($address, max(0, Input::int($p, 'quota_mb')));
+                    $this->audit->record('account.quota', $address, ['quota_mb' => Input::int($p, 'quota_mb')]);
                     $this->addFlash('saved', 'Quota updated');
                     break;
                 case 'delete':
@@ -216,10 +223,10 @@ final class AdminController extends AbstractController
             $settings->homePage = $p->getBoolean('home_page');
             $settings->indexable = $p->getBoolean('indexable');
             $settings->apiEnabled = $p->getBoolean('api_enabled');
-            $settings->apiPerMinute = $p->getInt('api_per_minute');
-            $settings->apiPerHour = $p->getInt('api_per_hour');
-            $settings->apiPerDay = $p->getInt('api_per_day');
-            $settings->apiPerMonth = $p->getInt('api_per_month');
+            $settings->apiPerMinute = Input::int($p, 'api_per_minute');
+            $settings->apiPerHour = Input::int($p, 'api_per_hour');
+            $settings->apiPerDay = Input::int($p, 'api_per_day');
+            $settings->apiPerMonth = Input::int($p, 'api_per_month');
             $beta = $p->all('beta');
             foreach (Feature::cases() as $feature) {
                 $state = $beta[$feature->value] ?? 'opt-in';
@@ -252,8 +259,8 @@ final class AdminController extends AbstractController
     {
         $this->checkToken($request);
         $p = $request->getPayload();
-        if ($p->getInt('revoke') > 0) {
-            $invitation = $this->invitations->find($p->getInt('revoke'));
+        if (Input::int($p, 'revoke') > 0) {
+            $invitation = $this->invitations->find(Input::int($p, 'revoke'));
             if (null !== $invitation) {
                 $this->invitations->remove($invitation);
                 $this->audit->record('invitation.revoke', $invitation->note);
@@ -278,7 +285,7 @@ final class AdminController extends AbstractController
             $this->checkToken($request);
             $p = $request->getPayload();
             if ('delete' === $p->getString('do')) {
-                $entry = $this->blocked->find($p->getInt('id'));
+                $entry = $this->blocked->find(Input::int($p, 'id'));
                 if (null === $entry || null !== $entry->owner) {
                     throw new NotFoundHttpException();
                 }
@@ -321,14 +328,14 @@ final class AdminController extends AbstractController
             $this->checkToken($request);
             $p = $request->getPayload();
             $before = self::serverValues($settings);
-            $settings->maxMessageSizeMb = $p->getInt('max_message_size_mb');
-            $settings->defaultQuotaMb = $p->getInt('default_quota_mb');
+            $settings->maxMessageSizeMb = Input::int($p, 'max_message_size_mb');
+            $settings->defaultQuotaMb = Input::int($p, 'default_quota_mb');
             $settings->outboundEnabled = $p->getBoolean('outbound_enabled');
             $settings->relayHost = trim($p->getString('relay_host'));
-            $settings->maxRecipientsPerMessage = $p->getInt('max_recipients');
-            $settings->maxMessagesPerHour = $p->getInt('max_messages_per_hour');
+            $settings->maxRecipientsPerMessage = Input::int($p, 'max_recipients');
+            $settings->maxMessagesPerHour = Input::int($p, 'max_messages_per_hour');
             $settings->greylisting = $p->getBoolean('greylisting');
-            $settings->spamThreshold = $p->getInt('spam_threshold');
+            $settings->spamThreshold = Input::int($p, 'spam_threshold');
             if (null !== $response = $this->saveInstance($settings, 'server')) {
                 return $response;
             }

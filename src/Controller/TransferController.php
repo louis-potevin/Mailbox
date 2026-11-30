@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Billing\Plans;
 use App\Entity\ConnectedAccount;
 use App\Entity\TransferJob;
+use App\Http\Input;
 use App\Mail\ImapConnector;
 use App\Repository\ConnectedAccountRepository;
 use App\Repository\TransferJobRepository;
@@ -94,7 +95,7 @@ final class TransferController extends AbstractController
                 }
                 MailboxesController::tryConnection($imap, $limiter, $source, $password);
                 $continuous = $p->getBoolean('continuous') && $this->transfers->canAdd($owner);
-                $months = $p->getInt('months');
+                $months = Input::int($p, 'months');
                 $since = $months > 0 ? new \DateTimeImmutable('today -'.min($months, 240).' months') : null;
                 if (!$known) {
                     $old = $this->accounts->findOneBy(['owner' => $owner, 'address' => $source->address, 'mode' => ConnectedAccount::SOURCE]);

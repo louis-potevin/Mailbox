@@ -69,6 +69,7 @@ export default class extends Controller {
                 const response = await fetch(this.autosaveUrlValue, { method: 'POST', body: this.payload(), headers: { Accept: 'application/json' } });
                 const result = await response.json();
                 if (result.draftUid) {
+                    this.follow(result);
                     this.draftUidTarget.value = result.draftUid;
                     this.statusTarget.textContent = t('Saved {time}', { time: new Date(result.savedAt).toLocaleTimeString(document.documentElement.lang, { hour: '2-digit', minute: '2-digit' }) });
                 } else if (result.error) {
@@ -80,6 +81,18 @@ export default class extends Controller {
             }
         })();
         await this.saving;
+    }
+
+    /* Files kept from a message are now in the draft just saved. */
+    follow({ draftUid, kept, sourcePath }) {
+        const boxes = [...this.element.querySelectorAll('[name="keep[]"]')];
+        if (!kept?.length || !sourcePath) return;
+        const checked = boxes.filter((box) => box.checked);
+        if (checked.length !== kept.length) return;
+        boxes.filter((box) => !box.checked).forEach((box) => box.closest('li').remove());
+        checked.forEach((box, i) => { box.value = kept[i]; });
+        this.element.querySelector('[name=source_path]').value = sourcePath;
+        this.element.querySelector('[name=source_uid]').value = draftUid;
     }
 
     /* Last chance to save, when the page or the form goes away. */

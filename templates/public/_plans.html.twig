@@ -8,7 +8,7 @@
                     <p class="muted">{{ p.tagline|trans }}</p>
                     <p class="plan__price">{% if p.isFree %}<strong>{{ 0|price }}</strong> <span>{{ 'for good'|trans }}</span>{% else %}<span class="when-year"><strong>{{ (p.yearly / 12)|round|price }}</strong> {{ 'per month, paid yearly ({price})'|trans({price: p.yearly|price}) }}</span><span class="when-month"><strong>{{ p.monthly|price }}</strong> {{ 'per month'|trans }}</span>{% endif %}</p>
                     <ul class="plan__lines">{{ plans.lines(p) }}</ul>
-                    {% if is_granted('ROLE_USER') %}<a class="button {{ p.highlighted ? 'button--primary' }} button--block" href="{{ path('app_settings_plan', {plan: p.id}) }}">{{ (p.isFree ? 'My plan' : 'Choose')|trans }}</a>
+                    {% if is_granted('ROLE_USER') %}{% set mine = current_plan() and current_plan().id == p.id %}<a class="button {{ p.highlighted and not mine ? 'button--primary' }} button--block" {% if mine %}aria-current="true"{% endif %} href="{{ path('app_settings_plan', mine or p.isFree ? {} : {plan: p.id}) }}">{{ (mine ? 'My plan' : (p.isFree ? 'See my plan' : 'Choose'))|trans }}</a>
                     {% elseif instance().registration == 'open' %}<a class="button {{ p.highlighted ? 'button--primary' }} button--block" href="{{ path('app_register') }}">{{ (p.isFree ? 'Create a free account' : 'Start free, upgrade later')|trans }}</a>
                     {% else %}<a class="button {{ p.highlighted ? 'button--primary' }} button--block" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>{% endif %}
                 </div>

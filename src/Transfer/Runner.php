@@ -89,6 +89,10 @@ final readonly class Runner
         $targets = $to->listMailboxes();
         $known = null;
         $folders = self::folders($from->listMailboxes());
+        if ($job->continuous) {
+            // Unfinished messages are written over there.
+            $folders = array_values(array_filter($folders, static fn (Mailbox $m): bool => !$m->hasFlag('\\Drafts')));
+        }
         $this->count($job, $from, $folders);
         foreach ($folders as $folder) {
             $info = $from->select($folder->path, true);

@@ -8,6 +8,7 @@ use App\Billing\Billing;
 use App\Billing\Plans;
 use App\Billing\Stripe;
 use App\Billing\StripeException;
+use App\Http\Input;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\PlanRepository;
 use App\Security\ContentSecurityPolicy;
@@ -52,7 +53,7 @@ final class PlanController extends AbstractController
             'payable' => $this->billing->isAvailable(),
             'test' => $this->stripe->isTest(),
             'interval' => 'month' === $request->query->getString('interval') ? 'month' : 'year',
-            'wanted' => $request->query->getInt('plan'),
+            'wanted' => Input::int($request->query, 'plan'),
             'paid' => $request->query->getBoolean('paid'),
         ]);
     }
@@ -62,7 +63,7 @@ final class PlanController extends AbstractController
     public function checkout(Request $request, #[CurrentUser] MailUser $user): RedirectResponse
     {
         $p = $request->getPayload();
-        $plan = $this->offers->find($p->getInt('plan')) ?? throw new NotFoundHttpException();
+        $plan = $this->offers->find(Input::int($p, 'plan')) ?? throw new NotFoundHttpException();
         try {
             if (!$p->getBoolean('terms')) {
                 throw new StripeException('Accept the terms of sale to continue.');

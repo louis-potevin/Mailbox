@@ -130,6 +130,7 @@ final readonly class Composer
         $draft->draftUid = $draftUid;
         $draft->to = AddressList::format($message->to);
         $draft->cc = AddressList::format($message->cc);
+        $draft->bcc = 1 === preg_match('/^Bcc:[ \t]*(.*(?:\r?\n[ \t].*)*)/im', (string) strstr($this->reader->source($drafts, $draftUid)."\r\n\r\n", "\r\n\r\n", true), $m) ? mb_decode_mimeheader(trim((string) preg_replace('/\s+/', ' ', $m[1]))) : '';
         $draft->subject = $message->subject;
         [$draft->html, $draft->quote] = self::splitQuote($message->html ?? nl2br(htmlspecialchars($message->text)));
         $draft->inReplyTo = array_last($message->references);
@@ -193,7 +194,15 @@ final readonly class Composer
             throw new ComposeException('Add at least one recipient.');
         }
 
-        return ['subject' => $draft->subject, 'recipients' => $recipients, 'raw' => base64_encode($email->toString()), 'draft' => base64_encode($this->build($draft, $settings, forSending: false)->toString())];
+        return ['subject' => $draft->subject, 'recipients' => $recipients, 'raw' => base64_encode($email->toString()), 'draft' => base64_encode(self::draftSource($this->build($draft, $settings, forSending: false)))];
+    }
+
+    /** Bcc never travels: in a draft it has to stay. */
+    private static function draftSource(Email $email): string
+    {
+        $bcc = array_map(static fn (MimeAddress $a): string => $a->toString(), $email->getBcc());
+
+        return ([] === $bcc ? '' : 'Bcc: '.implode(",\r\n ", $bcc)."\r\n").$email->toString();
     }
 
     public function restoreDraft(string $raw): void
@@ -258,7 +267,7 @@ final readonly class Composer
         $email = $this->build($draft, $settings, forSending: false);
         $client = $this->mailbox->client();
         $drafts = $this->draftsPath();
-        $uid = $client->append($drafts, $email->toString(), ['\\Seen', '\\Draft']);
+        $uid = $client->append($drafts, self::draftSource($email), ['\\Seen', '\\Draft']);
         $this->deleteDraft($draft->draftUid);
         if (null === $uid) {
             // Server without UIDPLUS: find it by its Message-ID.

@@ -325,7 +325,7 @@ input[type="range"] { width: 100%; accent-color: var(--mb-accent); }
 [data-reading-pane="off"] .main--mail { grid-template-columns: 1fr; }
 [data-reading-pane="off"] .main--mail:not(.has-message) .reader { display: none; }
 [data-reading-pane="off"] .main--mail.has-message .list { display: none; }
-.main--page { overflow-y: auto; }
+.main--page { position: relative; overflow-y: auto; }
 
 /* The command bar: the list's half and the message's half line up. */
 .bar {
@@ -750,7 +750,7 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
 .table tr.is-off td { color: var(--mb-text-muted); }
 .table__who { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
 .table__actions { width: 1%; white-space: nowrap; text-align: right; }
-.table__actions form { display: inline; }
+.table__actions > form { display: inline; }
 .table__actions .popover { text-align: left; }
 .table__empty { text-align: center; color: var(--mb-text-muted); padding: 2rem !important; }
 
@@ -906,7 +906,7 @@ button.list__pages:hover { background: var(--mb-hover); }
 .menu__form .input { width: auto; max-width: 9.5rem; }
 .nav__list--tools { margin-top: 20px; }
 .table .table__number { text-align: right; font-variant-numeric: tabular-nums; }
-.table__actions form { display: flex; justify-content: flex-end; gap: 2px; }
+.table__actions > form, .table__actions > .menu-button > form:not([popover]) { display: flex; justify-content: flex-end; gap: 2px; }
 
 /* ---------- 19. Security --------------------------------------------------------- */
 
@@ -1035,3 +1035,11 @@ button.list__pages:hover { background: var(--mb-hover); }
 .plan__lines li { display: grid; grid-template-columns: 22px 1fr 24px; align-items: center; gap: 8px; }
 .plan__lines .is-absent { color: var(--mb-text-muted); }
 .sidebar__back { margin-bottom: 8px; }
+.table__actions .popover { white-space: normal; max-width: 22rem; }
+.message__toolbar { flex-wrap: wrap; height: auto; min-height: var(--mb-bar, 48px); }
+.fab { display: none; }
+@media (max-width: 56rem) {
+  .fab { position: fixed; z-index: 20; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--mb-accent); color: var(--mb-on-accent, #fff); box-shadow: 0 4px 16px rgb(0 0 0 / 25%); }
+  .fab .icon { width: 24px; height: 24px; }
+  .app:has(.has-message) .fab, body:has(#compose-dock .compose) .fab { display: none; }
+}

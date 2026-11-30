@@ -48,7 +48,7 @@ final readonly class MailController
     #[RequiresScope(Scope::MailModify)]
     public function createFolder(Request $request): JsonResponse
     {
-        $body = JsonBody::of($request);
+        $body = JsonBody::of($request, ['name', 'parent_id']);
 
         return new JsonResponse($this->api->createFolder(JsonBody::string($body, 'name'), JsonBody::string($body, 'parent_id', false) ?: null), 201);
     }
@@ -57,7 +57,7 @@ final readonly class MailController
     #[RequiresScope(Scope::MailModify)]
     public function renameFolder(string $id, Request $request): JsonResponse
     {
-        return new JsonResponse($this->api->renameFolder($id, JsonBody::string(JsonBody::of($request), 'name')));
+        return new JsonResponse($this->api->renameFolder($id, JsonBody::string(JsonBody::of($request, ['name']), 'name')));
     }
 
     #[Route('/folders/{id}', name: 'api_folder_delete', methods: ['DELETE'])]
@@ -103,26 +103,31 @@ final readonly class MailController
     #[RequiresScope(Scope::MailSend)]
     public function send(Request $request, Idempotency $idempotency): JsonResponse
     {
-        $body = JsonBody::of($request);
+        $body = JsonBody::of($request, MailApi::MESSAGE_FIELDS);
 
-        return $idempotency->once($request, self::user($request)->token->owner, fn (): JsonResponse => new JsonResponse($this->api->write($body, true), 201));
+        return $idempotency->once($request, self::user($request)->token->owner, fn (): JsonResponse => new JsonResponse($this->api->write($body, true, self::user($request)), 201));
     }
 
     #[Route('/drafts', name: 'api_draft_create', methods: ['POST'])]
     #[RequiresScope(Scope::MailModify)]
     public function draft(Request $request): JsonResponse
     {
-        return new JsonResponse($this->api->write(JsonBody::of($request), false), 201);
+        return new JsonResponse($this->api->write(JsonBody::of($request, MailApi::MESSAGE_FIELDS), false, self::user($request)), 201);
     }
 
     #[Route('/messages/actions', name: 'api_messages_act', methods: ['POST'])]
     #[RequiresScope(Scope::MailModify)]
     public function act(Request $request): JsonResponse
     {
-        $body = JsonBody::of($request);
+        $body = JsonBody::of($request, ['ids', 'q', 'folder', 'action', 'target', 'dry_run']);
+        $dryRun = JsonBody::bool($body, 'dry_run');
         $ids = $body['ids'] ?? null;
         $target = isset($body['target']) && \is_scalar($body['target']) ? (string) $body['target'] : null;
         if (\is_array($ids)) {
+            if ($dryRun) {
+                return new JsonResponse(['matched' => \count($ids), 'applied' => false]);
+            }
+
             return new JsonResponse(['matched' => $this->api->act(array_values(array_filter($ids, is_string(...))), JsonBody::string($body, 'action'), $target, self::user($request)), 'applied' => true]);
         }
         // Without identifiers: everything that matches a search.
@@ -130,7 +135,7 @@ final readonly class MailController
             throw ApiProblem::invalid('Give "ids", or "q" (empty for the whole folder).');
         }
 
-        return new JsonResponse($this->api->actOnAll(JsonBody::string($body, 'folder'), $body['q'], JsonBody::string($body, 'action'), $target, true === ($body['dry_run'] ?? false), self::user($request)));
+        return new JsonResponse($this->api->actOnAll(JsonBody::string($body, 'folder'), $body['q'], JsonBody::string($body, 'action'), $target, $dryRun, self::user($request)));
     }
 
     #[Route('/messages/{id}', name: 'api_message', methods: ['GET'])]
@@ -182,7 +187,7 @@ final readonly class MailController
     #[RequiresScope(Scope::MailModify)]
     public function createLabel(Request $request): JsonResponse
     {
-        return new JsonResponse($this->api->createLabel(JsonBody::string(JsonBody::of($request), 'name')), 201);
+        return new JsonResponse($this->api->createLabel(JsonBody::string(JsonBody::of($request, ['name']), 'name')), 201);
     }
 
     #[Route('/labels/{id}', name: 'api_label_delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]
@@ -207,7 +212,7 @@ final readonly class MailController
     #[RequiresScope(Scope::ContactsWrite)]
     public function createContact(Request $request): JsonResponse
     {
-        return new JsonResponse($this->api->saveContact(null, JsonBody::of($request)), 201);
+        return new JsonResponse($this->api->saveContact(null, JsonBody::of($request, MailApi::CONTACT_FIELDS)), 201);
     }
 
     #[Route('/contacts/{id}', name: 'api_contact', requirements: ['id' => '\d+'], methods: ['GET'])]
@@ -221,7 +226,7 @@ final readonly class MailController
     #[RequiresScope(Scope::ContactsWrite)]
     public function updateContact(int $id, Request $request): JsonResponse
     {
-        return new JsonResponse($this->api->saveContact($id, JsonBody::of($request)));
+        return new JsonResponse($this->api->saveContact($id, JsonBody::of($request, MailApi::CONTACT_FIELDS)));
     }
 
     #[Route('/contacts/{id}', name: 'api_contact_delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]

@@ -19,7 +19,7 @@
                 <form class="auth__form" method="post" data-turbo="false">
                     <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                     <input type="hidden" name="do" value="restart">
-                    <p>{{ 'You can start again with new keys: you will receive and send as before, but the messages of until now will never be readable again, by anyone.'|trans }}</p>
+                    <p>{{ 'You can start again with new keys: you will receive and send as before, but the messages of until now leave your mailbox and will never be readable again, by anyone.'|trans }}</p>
                     <div class="field"><label for="confirm">{{ 'Type {address}'|trans({address: app.user.address}) }}</label><input class="input" id="confirm" name="confirm" autocomplete="off" required></div>
                     <button class="button button--danger button--block">{{ 'Give up the old messages'|trans }}</button>
                 </form>

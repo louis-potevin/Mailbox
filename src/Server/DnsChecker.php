@@ -34,7 +34,7 @@ final readonly class DnsChecker
      */
     public function parameters(): array
     {
-        return ['domain' => $this->domain, 'host' => $this->hostname, 'selector' => $this->selector];
+        return ['{domain}' => $this->domain, '{host}' => $this->hostname, '{selector}' => $this->selector];
     }
 
     /**

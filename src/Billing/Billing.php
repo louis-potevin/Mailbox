@@ -198,6 +198,16 @@ final readonly class Billing
     }
 
     /** The storage of the plan. Never less than what is used is taken away: the mailbox is only full. */
+    /** The storage of a plan changed: for those who have it. */
+    public function applyToAll(Plan $plan): void
+    {
+        foreach ($this->subscriptions->findBy(['plan' => $plan]) as $subscription) {
+            if ($subscription->isInForce()) {
+                $this->apply($subscription->owner);
+            }
+        }
+    }
+
     private function apply(string $owner): void
     {
         $plan = $this->current->of($owner);

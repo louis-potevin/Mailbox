@@ -12,7 +12,7 @@ use App\Contacts\Suggestions;
  */
 final class Search
 {
-    private const array STOP = ['le', 'la', 'les', 'un', 'une', 'des', 'de', 'du', 'et', 'ou', 'a', 'au', 'aux', 'en', 'je', 'mon', 'ma', 'mes', 'me', 'ne', 'pas', 'plus', 'que', 'qui', 'est', 'ce', 'sur', 'pour', 'dans', 'comment', 'peux', 'puis', 'the', 'an', 'of', 'to', 'in', 'on', 'is', 'it', 'my', 'i', 'and', 'or', 'how', 'do', 'can', 'not', 'for', 'with', 'what', 'why', 'cannot', 'does', 's', 'l', 'd', 'n', 'j', 't', 'm', 'c', 'qu'];
+    private const array STOP = ['le', 'la', 'les', 'un', 'une', 'des', 'de', 'du', 'et', 'ou', 'a', 'au', 'aux', 'en', 'je', 'mon', 'ma', 'mes', 'me', 'ne', 'pas', 'plus', 'que', 'qui', 'est', 'ce', 'sur', 'pour', 'dans', 'comment', 'peux', 'puis', 'the', 'an', 'of', 'to', 'in', 'on', 'is', 'it', 'my', 'i', 'and', 'or', 'how', 'do', 'can', 'not', 'for', 'with', 'what', 'why', 'cannot', 'does', 'veux', 'voudrais', 'faire', 'fait', 'sont', 'ils', 'elles', 'vos', 'votre', 'tous', 'tout', 'toutes', 'ai', 'want', 'all', 'are', 'mails', 'mail', 'email', 'emails', 's', 'l', 'd', 'n', 'j', 't', 'm', 'c', 'qu'];
 
     /** Words people use for what the documentation calls otherwise. */
     private const array SYNONYMS = [
@@ -22,9 +22,18 @@ final class Search
         'importer' => ['transfert', 'transferer', 'import'], 'migrer' => ['transferer', 'demenagement'], 'migrate' => ['transfer'], 'import' => ['transfer', 'importer'],
         'payer' => ['paiement', 'offre', 'abonner'], 'prix' => ['offre', 'paiement'], 'price' => ['plan', 'payment'], 'facture' => ['factures', 'paiement'], 'invoice' => ['invoices', 'payment'], 'rembourser' => ['retracter', 'rembourse'], 'refund' => ['withdraw', 'refunded'],
         'connexion' => ['connecter'], 'login' => ['connecter', 'sign'], 'signin' => ['sign'], 'connecter' => ['connexion'], 'pirate' => ['connexion', 'vole'], 'hacked' => ['sign', 'recognise'],
+        'vacances' => ['automatique', 'absence', 'reponse'], 'absence' => ['automatique', 'reponse'], 'vacation' => ['automatic', 'reply'], 'holiday' => ['automatic', 'reply'],
+        'anciens' => ['transfert', 'copie'], 'recuperer' => ['transfert', 'recuperation'], 'old' => ['transfer'], 'ramener' => ['transferer'], 'demenager' => ['transferer'],
+        'sauvegarder' => ['exporter', 'export', 'donnees'], 'sauvegarde' => ['export'], 'telecharger' => ['export'], 'backup' => ['export'], 'download' => ['export'],
+        'lus' => ['chiffrement'], 'lire' => ['lecture'], 'espionner' => ['chiffrement'], 'prive' => ['chiffrement'], 'private' => ['encryption'], 'vider' => ['corbeille', 'nettoyer'], 'empty' => ['trash'],
+        'telephone' => ['logiciel'], 'android' => ['logiciel', 'program'], 'empreinte' => ['acces'], 'fingerprint' => ['passkeys'], 'passkey' => ['acces'],
         'theme' => ['apparence', 'appearance'], 'sombre' => ['theme', 'apparence'], 'dark' => ['theme', 'appearance'], 'outlook' => ['fournisseur', 'provider', 'logiciel', 'program'], 'thunderbird' => ['logiciel', 'program'], 'iphone' => ['logiciel', 'telephone', 'program'],
         'supprimer' => ['corbeille', 'suppression'], 'delete' => ['trash'], 'lent' => ['lent', 'affiche'], 'stockage' => ['espace', 'place', 'pleine'], 'storage' => ['space', 'full'],
     ];
+
+    /** For those who program or run the service: after the answers for everyone. */
+    private const array TECHNICAL = ['api', 'guides', 'reference', 'errors', 'oauth', 'mcp', 'changelog', 'hosting', 'administration', 'dns', 'maintenance'];
+    private const array TECHNICAL_WORDS = ['api', 'token', 'jeton', 'oauth', 'mcp', 'curl', 'python', 'openapi', 'webhook', 'docker', 'dns', 'dkim', 'spf', 'dmarc', 'sdk', 'json', '429', '401', '403', '422', 'idempotency', 'installer', 'install', 'serveur', 'server', 'administrateur', 'administrator'];
 
     /**
      * @return list<string>
@@ -62,7 +71,8 @@ final class Search
             }
             if ($found > 0) {
                 // Sections with every word before those with one, often.
-                $scores[$i] = $score * ($found / \count($words)) ** 2;
+                $technical = \in_array($section['page'], self::TECHNICAL, true) && [] === array_intersect($words, self::TECHNICAL_WORDS);
+                $scores[$i] = $score * ($found / \count($words)) ** 2 * ($technical ? 0.35 : 1);
             }
         }
         arsort($scores);

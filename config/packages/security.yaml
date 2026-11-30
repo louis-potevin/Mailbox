@@ -51,7 +51,7 @@ security:
         - { path: ^/(api/openapi\.json|\.well-known/|oauth/(token|revoke|register)$), roles: PUBLIC_ACCESS }
         - { path: ^/logout$, roles: PUBLIC_ACCESS }
         - { path: ^/2fa, roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }
-        - { path: ^/theme\.css$, roles: PUBLIC_ACCESS }
+        - { path: '^/themes?\.css$', roles: PUBLIC_ACCESS }
         - { path: ^/manifest\.webmanifest$, roles: PUBLIC_ACCESS }
         - { path: ^/color-mode/, roles: PUBLIC_ACCESS }
         - { path: '^/((en|fr)/)?news$', roles: PUBLIC_ACCESS }
