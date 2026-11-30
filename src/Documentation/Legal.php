@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Documentation;
 
+use App\Repository\InstanceSettingsRepository;
+
 /** Legal pages: who runs the service, the rules, the data. */
 final readonly class Legal
 {
@@ -12,8 +14,10 @@ final readonly class Legal
 
     private const array PAGES = ['notice', 'terms', 'sale', 'privacy', 'cookies', 'acceptable', 'dpa', 'accessibility'];
 
-    public function __construct(private MarkdownPages $markdown)
-    {
+    public function __construct(
+        private MarkdownPages $markdown,
+        private InstanceSettingsRepository $instance,
+    ) {
     }
 
     /**
@@ -23,6 +27,10 @@ final readonly class Legal
     {
         $menu = [];
         foreach (self::PAGES as $name) {
+            // Nothing is sold without plans.
+            if ('sale' === $name && !$this->instance->current()->plansEnabled) {
+                continue;
+            }
             $menu[$name] = $this->markdown->page('legal', $locale, $name)->title ?? $name;
         }
 
