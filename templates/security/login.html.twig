@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Sign in · {{ instance().name }}{% endblock %}
+{% block title %}{{ 'Sign in'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block body %}
     {% set inst = instance() %}
@@ -26,25 +26,28 @@
 
             <form class="auth__form" method="post" action="{{ path('app_login') }}" data-turbo="false">
                 <div class="field">
-                    <label for="address">Email address</label>
+                    <label for="address">{{ 'Email address'|trans }}</label>
                     <input class="input" type="email" id="address" name="address" value="{{ last_address }}" autocomplete="username" required {% if not last_address %}autofocus{% endif %}>
                 </div>
                 <div class="field" data-controller="reveal">
-                    <label for="password">Password</label>
+                    <label for="password">{{ 'Password'|trans }}</label>
                     <div class="input-group input-group--button">
                         <input class="input" type="password" id="password" name="password" autocomplete="current-password" required {% if last_address %}autofocus{% endif %} data-reveal-target="input">
-                        <button type="button" class="icon-button" data-action="reveal#toggle" aria-label="Show the password" aria-pressed="false" data-reveal-target="button">{{ ux_icon('lucide:eye', {class: 'icon'}) }}</button>
+                        <button type="button" class="icon-button" data-action="reveal#toggle" aria-label="{{ 'Show the password'|trans }}" aria-pressed="false" data-reveal-target="button">{{ ux_icon('lucide:eye', {class: 'icon'}) }}</button>
                     </div>
                 </div>
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-                <button class="button button--primary button--block button--large" type="submit">Sign in</button>
+                <button class="button button--primary button--block button--large" type="submit">{{ 'Sign in'|trans }}</button>
             </form>
 
             <p class="auth__foot">
                 {{ ux_icon('lucide:lock', {class: 'icon'}) }}
-                Your password is checked by the mail server and never stored.
-                {% if inst.supportAddress %}<br>Trouble signing in? Write to <a href="mailto:{{ inst.supportAddress }}">{{ inst.supportAddress }}</a>.{% endif %}
+                {{ 'Your password is checked by the mail server and never stored.'|trans }}
+                {% if inst.supportAddress %}<br>{{ 'Trouble signing in? Write to'|trans }} <a href="mailto:{{ inst.supportAddress }}">{{ inst.supportAddress }}</a>.{% endif %}
             </p>
         </div>
+        <nav class="auth__languages" aria-label="{{ 'Language'|trans }}">
+            {% for code, name in {en: 'English', fr: 'Français'} %}<a href="{{ path('app_locale', {locale: code}) }}" lang="{{ code }}" {% if app.request.locale == code %}aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}
+        </nav>
     </main>
 {% endblock %}

@@ -19,6 +19,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Turbo\TurboBundle;
 
 #[Route('/compose')]
@@ -29,6 +30,7 @@ final class ComposeController extends AbstractController
         private readonly MailboxReader $reader,
         private readonly UserSettingsRepository $settings,
         private readonly BodySanitizer $sanitizer,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -96,7 +98,7 @@ final class ComposeController extends AbstractController
                     throw new BadRequestHttpException('Unknown action.');
             }
         } catch (ComposeException $e) {
-            return $this->form($draft, $variant, $e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY, $request);
+            return $this->form($draft, $variant, $this->translator->trans($e->getMessage(), $e->parameters), Response::HTTP_UNPROCESSABLE_ENTITY, $request);
         }
 
         // In place (dock or inline): close the form, tell what happened, and
@@ -134,7 +136,7 @@ final class ComposeController extends AbstractController
         try {
             $uid = $this->composer->save($draft, $this->settings->forAddress($this->address()));
         } catch (ComposeException $e) {
-            return new JsonResponse(['error' => $e->getMessage()], Response::HTTP_UNPROCESSABLE_ENTITY);
+            return new JsonResponse(['error' => $this->translator->trans($e->getMessage(), $e->parameters)], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         return new JsonResponse(['draftUid' => $uid, 'savedAt' => (new \DateTimeImmutable())->format(\DATE_ATOM)]);

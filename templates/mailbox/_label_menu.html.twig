@@ -1,18 +1,18 @@
 {# Label menu: applies a label (or removes it when already there). #}
 {% set existing = existing ?? [] %}
 <details class="menu-button" data-controller="dismiss">
-    <summary class="icon-button" title="Labels" {% if shortcut ?? false %}data-shortcut="l" data-shortcut-label="Labels"{% endif %}>{{ ux_icon('lucide:tag', {class: 'icon'}) }}</summary>
+    <summary class="icon-button" title="{{ 'Labels'|trans }}" {% if shortcut ?? false %}data-shortcut="l" data-shortcut-label="Labels"{% endif %}>{{ ux_icon('lucide:tag', {class: 'icon'}) }}</summary>
     <div class="popover menu">
-        <p class="popover__title">Labels</p>
+        <p class="popover__title">{{ 'Labels'|trans }}</p>
         {% for l in user_labels() %}
             {% set has = l.keyword in existing %}
             <button form="{{ form }}" name="{{ has ? 'label_remove' : 'label_add' }}" value="{{ l.keyword }}">
                 <span class="dot" data-hue="{{ l.hue }}"></span> {{ l.name }} {% if has %}{{ ux_icon('lucide:check', {class: 'icon menu__check'}) }}{% endif %}
             </button>
         {% else %}
-            <p class="menu__empty">No labels yet.</p>
+            <p class="menu__empty">{{ 'No labels yet.'|trans }}</p>
         {% endfor %}
         <hr>
-        <a href="{{ path('app_settings_labels') }}">{{ ux_icon('lucide:settings-2', {class: 'icon'}) }} Manage labels</a>
+        <a href="{{ path('app_settings_labels') }}">{{ ux_icon('lucide:settings-2', {class: 'icon'}) }} {{ 'Manage labels'|trans }}</a>
     </div>
 </details>

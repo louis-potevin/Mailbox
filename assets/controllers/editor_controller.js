@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
+import { t } from '../i18n.js';
 
 /*
  * A small rich text editor (bold, italic, lists, quotes, links). The HTML is
@@ -47,10 +48,10 @@ export default class extends Controller {
     }
 
     link() {
-        const url = window.prompt('Link address (https://…)');
+        const url = window.prompt(t('Link address (https://…)'));
         if (!url) return;
         if (!/^(https?:\/\/|mailto:)/i.test(url.trim())) {
-            window.alert('Links must start with https://, http:// or mailto:');
+            window.alert(t('Links must start with https://, http:// or mailto:'));
             return;
         }
         this.areaTarget.focus();

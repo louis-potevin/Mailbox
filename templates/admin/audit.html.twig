@@ -2,15 +2,15 @@
 
 {% block admin %}
     <header class="page__head">
-        <h1>Audit log</h1>
-        <p class="page__intro">Every administrative action, newest first. Entries cannot be edited.</p>
+        <h1>{{ 'Audit log'|trans }}</h1>
+        <p class="page__intro">{{ 'Every administrative action, newest first. Entries cannot be edited.'|trans }}</p>
     </header>
     <form class="list__filter list__filter--boxed" method="get">
         {{ ux_icon('lucide:search', {class: 'icon'}) }}
-        <input type="search" name="q" value="{{ search }}" placeholder="Filter by person, action or target" aria-label="Filter">
+        <input type="search" name="q" value="{{ search }}" placeholder="{{ 'Filter by person, action or target'|trans }}" aria-label="{{ 'Filter'|trans }}">
     </form>
     <table class="table">
-        <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th><th>Details</th><th>From</th></tr></thead>
+        <thead><tr><th>{{ 'When'|trans }}</th><th>{{ 'Who'|trans }}</th><th>{{ 'Action'|trans }}</th><th>{{ 'Target'|trans }}</th><th>{{ 'Details'|trans }}</th><th>{{ 'From'|trans }}</th></tr></thead>
         <tbody>
             {% for e in entries %}
                 <tr>
@@ -22,7 +22,7 @@
                     <td class="muted">{{ e.ip ?: '—' }}</td>
                 </tr>
             {% else %}
-                <tr><td colspan="6" class="table__empty">No entries.</td></tr>
+                <tr><td colspan="6" class="table__empty">{{ 'No entries.'|trans }}</td></tr>
             {% endfor %}
         </tbody>
     </table>

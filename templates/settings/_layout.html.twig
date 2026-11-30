@@ -1,13 +1,9 @@
 {% extends 'layout/app.html.twig' %}
 
-{% block title %}Settings · {{ instance().name }}{% endblock %}
-
-{% block stylesheets %}
-    <link rel="stylesheet" href="{{ path('app_themes_css', {v: user_settings().updatedAt|date('U')}) }}" data-turbo-track="dynamic">
-{% endblock %}
+{% block title %}{{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block sidebar %}
-    <a class="button button--block" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} Back to mail</a>
+    <a class="button button--block" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ 'Back to mail'|trans }}</a>
     {% set groups = {
         'Personal': [
             ['appearance', 'app_settings_appearance', 'lucide:palette', 'Appearance'],
@@ -24,24 +20,24 @@
             ['vacation', 'app_settings_vacation', 'lucide:plane', 'Automatic reply'],
         ],
     } %}
-    <nav class="nav" aria-label="Settings">
+    <nav class="nav" aria-label="{{ 'Settings'|trans }}">
         {% for group, items in groups %}
-            <div class="nav__section"><span>{{ group }}</span></div>
+            <div class="nav__section"><span>{{ group|trans }}</span></div>
             <ul class="nav__list">
                 {% for item in items %}
                     <li>
                         <a class="nav__item" href="{{ path(item[1]) }}" {% if section == item[0] or (section in ['themes'] and item[0] == 'appearance') or (section == 'filter' and item[0] == 'filters') %}aria-current="page"{% endif %}>
-                            {{ ux_icon(item[2], {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ item[3] }}</span>
+                            {{ ux_icon(item[2], {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ item[3]|trans }}</span>
                         </a>
                     </li>
                 {% endfor %}
             </ul>
         {% endfor %}
-        <div class="nav__section"><span>Other</span></div>
+        <div class="nav__section"><span>{{ 'Other'|trans }}</span></div>
         <ul class="nav__list">
-            <li><a class="nav__item" href="{{ path('app_contacts') }}">{{ ux_icon('lucide:users', {class: 'icon'}) }} <span class="nav__label">Contacts</span></a></li>
+            <li><a class="nav__item" href="{{ path('app_contacts') }}">{{ ux_icon('lucide:users', {class: 'icon'}) }} <span class="nav__label">{{ 'Contacts'|trans }}</span></a></li>
             {% if is_granted('ROLE_ADMIN') %}
-                <li><a class="nav__item" href="{{ path('app_admin') }}">{{ ux_icon('lucide:shield', {class: 'icon'}) }} <span class="nav__label">Administration</span></a></li>
+                <li><a class="nav__item" href="{{ path('app_admin') }}">{{ ux_icon('lucide:shield', {class: 'icon'}) }} <span class="nav__label">{{ 'Administration'|trans }}</span></a></li>
             {% endif %}
         </ul>
     </nav>

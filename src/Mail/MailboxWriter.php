@@ -6,6 +6,9 @@ namespace App\Mail;
 
 use App\Imap\Exception\CommandFailed;
 use App\Imap\ImapClient;
+use Symfony\Component\Translation\TranslatableMessage;
+
+use function Symfony\Component\Translation\t;
 
 /**
  * Changes to the signed-in mailbox: flags, moves, deletion, folders.
@@ -25,11 +28,11 @@ final class MailboxWriter
      *
      * @param list<int> $uids
      *
-     * @return string what happened, for the confirmation message
+     * @return TranslatableMessage what happened, for the confirmation message
      *
      * @throws \InvalidArgumentException on an unknown action, folder or label
      */
-    public function apply(string $folderPath, array $uids, string $action, ?string $target = null): string
+    public function apply(string $folderPath, array $uids, string $action, ?string $target = null): TranslatableMessage
     {
         $uids = array_values(array_filter(array_map('intval', $uids), static fn (int $uid) => $uid > 0));
         if ([] === $uids) {
@@ -37,23 +40,22 @@ final class MailboxWriter
         }
         $folder = $this->reader->folder($folderPath) ?? throw new \InvalidArgumentException('Unknown folder.');
         if (!$folder->allows($action)) {
-            throw new \InvalidArgumentException(sprintf('This is not possible in %s.', $folder->isInbox() ? 'Inbox' : $folder->name));
+            throw new \InvalidArgumentException('This is not possible in this folder.');
         }
         $client = $this->select($folderPath);
         $count = \count($uids);
-        $messages = 1 === $count ? 'Message' : $count.' messages';
 
         switch ($action) {
             case 'read':
             case 'unread':
                 $client->store($uids, ['\\Seen'], 'read' === $action);
 
-                return sprintf('%s marked as %s', $messages, $action);
+                return self::done('marked '.$action, $count);
             case 'flag':
             case 'unflag':
                 $client->store($uids, ['\\Flagged'], 'flag' === $action);
 
-                return sprintf('%s %s', $messages, 'flag' === $action ? 'starred' : 'unstarred');
+                return self::done('flag' === $action ? 'starred' : 'unstarred', $count);
             case 'label':
             case 'unlabel':
                 if (null === $target || 1 !== preg_match('/^\$label_[a-f0-9]{8}$/', $target)) {
@@ -61,28 +63,28 @@ final class MailboxWriter
                 }
                 $client->store($uids, [$target], 'label' === $action);
 
-                return 'label' === $action ? 'Label applied' : 'Label removed';
+                return t('label' === $action ? 'Label applied' : 'Label removed');
             case 'archive':
-                return $this->moveTo($client, $folderPath, $uids, $this->specialPath('\\Archive', 'Archive'), $messages.' archived');
+                return $this->moveTo($client, $folderPath, $uids, $this->specialPath('\\Archive', 'Archive'), self::done('archived', $count));
             case 'junk':
-                return $this->moveTo($client, $folderPath, $uids, $this->specialPath('\\Junk', 'Junk'), $messages.' moved to Junk');
+                return $this->moveTo($client, $folderPath, $uids, $this->specialPath('\\Junk', 'Junk'), self::done('moved to junk', $count));
             case 'not-junk':
-                return $this->moveTo($client, $folderPath, $uids, 'INBOX', $messages.' moved to Inbox');
+                return $this->moveTo($client, $folderPath, $uids, 'INBOX', self::done('moved to inbox', $count));
             case 'restore':
-                return $this->restore($client, $folderPath, $uids, $messages);
+                return $this->restore($client, $folderPath, $uids);
             case 'trash':
-                return $this->moveTo($client, $folderPath, $uids, $this->specialPath('\\Trash', 'Trash'), $messages.' moved to Trash');
+                return $this->moveTo($client, $folderPath, $uids, $this->specialPath('\\Trash', 'Trash'), self::done('moved to trash', $count));
             case 'delete':
                 $client->expunge($uids);
 
-                return $messages.' deleted for good';
+                return self::done('deleted', $count);
             case 'move':
                 $to = null === $target ? null : $this->reader->folder($target);
                 if (null === $to) {
                     throw new \InvalidArgumentException('Unknown folder.');
                 }
 
-                return $this->moveTo($client, $folderPath, $uids, $to->path, sprintf('%s moved to %s', $messages, $to->isInbox() ? 'Inbox' : $to->fullName()));
+                return $this->moveTo($client, $folderPath, $uids, $to->path, self::done('moved', $count, $to->isInbox() ? 'Inbox' : $to->fullName()));
         }
 
         throw new \InvalidArgumentException(sprintf('Unknown action "%s".', $action));
@@ -94,7 +96,7 @@ final class MailboxWriter
      *
      * @param list<int> $uids
      */
-    private function restore(ImapClient $client, string $folderPath, array $uids, string $messages): string
+    private function restore(ImapClient $client, string $folderPath, array $uids): TranslatableMessage
     {
         $me = mb_strtolower($this->mailbox->address());
         $destinations = [];
@@ -112,9 +114,8 @@ final class MailboxWriter
         if ([] === $destinations) {
             throw new \InvalidArgumentException('This message is no longer in Trash.');
         }
-        $only = 1 === \count($destinations) ? (string) array_key_first($destinations) : null;
 
-        return sprintf('%s restored%s', $messages, null === $only ? '' : ' to '.('INBOX' === $only ? 'Inbox' : $only));
+        return self::done('restored', \count($uids));
     }
 
     /**
@@ -143,7 +144,7 @@ final class MailboxWriter
             $delimiter = $folder->delimiter;
         }
         if (str_contains($name, $delimiter)) {
-            throw new \InvalidArgumentException(sprintf('A folder name cannot contain "%s".', $delimiter));
+            throw new \InvalidArgumentException('This character separates folders and cannot be used in a name.');
         }
         $path = (null === $parent ? '' : $parent.$delimiter).mb_convert_encoding($name, 'UTF7-IMAP', 'UTF-8');
         try {
@@ -163,7 +164,7 @@ final class MailboxWriter
         }
         $newName = self::validName($newName);
         if (str_contains($newName, $folder->delimiter)) {
-            throw new \InvalidArgumentException(sprintf('A folder name cannot contain "%s".', $folder->delimiter));
+            throw new \InvalidArgumentException('This character separates folders and cannot be used in a name.');
         }
         $parent = 0 === $folder->depth ? '' : substr($path, 0, (int) strrpos($path, $folder->delimiter) + 1);
         $newPath = $parent.mb_convert_encoding($newName, 'UTF7-IMAP', 'UTF-8');
@@ -205,7 +206,7 @@ final class MailboxWriter
     /**
      * @param list<int> $uids
      */
-    private function moveTo(ImapClient $client, string $from, array $uids, string $to, string $done): string
+    private function moveTo(ImapClient $client, string $from, array $uids, string $to, TranslatableMessage $done): TranslatableMessage
     {
         if ($from === $to) {
             return $done;
@@ -240,6 +241,12 @@ final class MailboxWriter
         }
 
         return $client;
+    }
+
+    /** "3 messages archived": see the "done.*" keys of the catalogues. */
+    private static function done(string $what, int $count, string $folder = ''): TranslatableMessage
+    {
+        return t('done.'.$what, ['n' => $count, 'folder' => $folder]);
     }
 
     private static function validName(string $name): string

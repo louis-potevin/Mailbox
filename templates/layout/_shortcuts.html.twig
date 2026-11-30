@@ -1,47 +1,47 @@
 <dialog class="dialog" data-shortcuts-target="dialog" aria-labelledby="shortcuts-title">
     <header class="dialog__head">
-        <h2 id="shortcuts-title">Keyboard shortcuts</h2>
-        <form method="dialog"><button class="icon-button" aria-label="Close">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button></form>
+        <h2 id="shortcuts-title">{{ 'Keyboard shortcuts'|trans }}</h2>
+        <form method="dialog"><button class="icon-button" aria-label="{{ 'Close'|trans }}">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button></form>
     </header>
     <div class="shortcuts-grid">
         <section>
-            <h3>Navigation</h3>
+            <h3>{{ 'Navigation'|trans }}</h3>
             <dl>
-                <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous message</dd>
-                <dt><kbd>o</kbd> <kbd>Enter</kbd></dt><dd>Open message</dd>
-                <dt><kbd>u</kbd></dt><dd>Back to the list</dd>
-                <dt><kbd>/</kbd></dt><dd>Search</dd>
-                <dt><kbd>g</kbd> <kbd>i</kbd></dt><dd>Go to Inbox</dd>
-                <dt><kbd>g</kbd> <kbd>s</kbd></dt><dd>Go to Starred</dd>
-                <dt><kbd>g</kbd> <kbd>t</kbd></dt><dd>Go to Sent</dd>
-                <dt><kbd>g</kbd> <kbd>d</kbd></dt><dd>Go to Drafts</dd>
+                <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>{{ 'Next / previous message'|trans }}</dd>
+                <dt><kbd>o</kbd> <kbd>Enter</kbd></dt><dd>{{ 'Open message'|trans }}</dd>
+                <dt><kbd>u</kbd></dt><dd>{{ 'Back to the list'|trans }}</dd>
+                <dt><kbd>/</kbd></dt><dd>{{ 'Search'|trans }}</dd>
+                <dt><kbd>g</kbd> <kbd>i</kbd></dt><dd>{{ 'Go to Inbox'|trans }}</dd>
+                <dt><kbd>g</kbd> <kbd>s</kbd></dt><dd>{{ 'Go to Starred'|trans }}</dd>
+                <dt><kbd>g</kbd> <kbd>t</kbd></dt><dd>{{ 'Go to Sent'|trans }}</dd>
+                <dt><kbd>g</kbd> <kbd>d</kbd></dt><dd>{{ 'Go to Drafts'|trans }}</dd>
             </dl>
         </section>
         <section>
-            <h3>Actions</h3>
+            <h3>{{ 'Actions'|trans }}</h3>
             <dl>
-                <dt><kbd>c</kbd></dt><dd>New message</dd>
-                <dt><kbd>r</kbd></dt><dd>Reply</dd>
-                <dt><kbd>a</kbd></dt><dd>Reply all</dd>
-                <dt><kbd>f</kbd></dt><dd>Forward</dd>
-                <dt><kbd>e</kbd></dt><dd>Archive</dd>
-                <dt><kbd>#</kbd></dt><dd>Delete</dd>
-                <dt><kbd>!</kbd></dt><dd>Report as junk</dd>
-                <dt><kbd>s</kbd></dt><dd>Star</dd>
-                <dt><kbd>Shift</kbd> <kbd>U</kbd></dt><dd>Mark as unread</dd>
-                <dt><kbd>x</kbd></dt><dd>Select message</dd>
+                <dt><kbd>c</kbd></dt><dd>{{ 'New message'|trans }}</dd>
+                <dt><kbd>r</kbd></dt><dd>{{ 'Reply'|trans }}</dd>
+                <dt><kbd>a</kbd></dt><dd>{{ 'Reply all'|trans }}</dd>
+                <dt><kbd>f</kbd></dt><dd>{{ 'Forward'|trans }}</dd>
+                <dt><kbd>e</kbd></dt><dd>{{ 'Archive'|trans }}</dd>
+                <dt><kbd>#</kbd></dt><dd>{{ 'Delete'|trans }}</dd>
+                <dt><kbd>!</kbd></dt><dd>{{ 'Report as junk'|trans }}</dd>
+                <dt><kbd>s</kbd></dt><dd>{{ 'Star'|trans }}</dd>
+                <dt><kbd>Shift</kbd> <kbd>U</kbd></dt><dd>{{ 'Mark as unread'|trans }}</dd>
+                <dt><kbd>x</kbd></dt><dd>{{ 'Select message'|trans }}</dd>
             </dl>
         </section>
         <section>
-            <h3>Writing</h3>
+            <h3>{{ 'Writing'|trans }}</h3>
             <dl>
-                <dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Send</dd>
-                <dt><kbd>Ctrl</kbd> <kbd>B</kbd></dt><dd>Bold</dd>
-                <dt><kbd>Ctrl</kbd> <kbd>I</kbd></dt><dd>Italic</dd>
-                <dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Link</dd>
-                <dt><kbd>Esc</kbd></dt><dd>Close menus and dialogs</dd>
+                <dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>{{ 'Send'|trans }}</dd>
+                <dt><kbd>Ctrl</kbd> <kbd>B</kbd></dt><dd>{{ 'Bold'|trans }}</dd>
+                <dt><kbd>Ctrl</kbd> <kbd>I</kbd></dt><dd>{{ 'Italic'|trans }}</dd>
+                <dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>{{ 'Link'|trans }}</dd>
+                <dt><kbd>Esc</kbd></dt><dd>{{ 'Close menus and dialogs'|trans }}</dd>
             </dl>
         </section>
     </div>
-    <p class="dialog__foot">Shortcuts can be turned off in <a href="{{ path('app_settings_reading') }}">Settings › Reading</a>.</p>
+    <p class="dialog__foot">{{ 'Shortcuts can be turned off in'|trans }} <a href="{{ path('app_settings_reading') }}">{{ 'Settings › Reading'|trans }}</a>.</p>
 </dialog>

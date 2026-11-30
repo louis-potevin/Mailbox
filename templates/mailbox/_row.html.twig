@@ -4,11 +4,11 @@
 {% set me = app.user.address|lower %}
 {% set who = is_sent ? (item.to|first) : item.from %}
 {% if is_sent %}
-    {% set who_label = item.to|map(a => a.label)|join(', ') ?: '(no recipient)' %}
+    {% set who_label = item.to|map(a => a.label)|join(', ') ?: '(no recipient)'|trans %}
 {% elseif item.count > 1 %}
     {% set who_label = item.participants|map(n => item.participants|length > 1 ? n|split(' ')|first : n)|join(', ') %}
 {% else %}
-    {% set who_label = item.from.address|lower == me ? 'Me' : (item.from.label ?: '(unknown sender)') %}
+    {% set who_label = item.from.address|lower == me ? 'Me'|trans : (item.from.label ?: '(unknown sender)'|trans) %}
 {% endif %}
 {% set opened = message and message.folderPath == item.folder and (message.uid == item.uid or message.uid in item.threadUids) %}
 {% set href = is_draft ? path('app_compose', {draft: item.uid}) : path('app_message', {uid: item.uid, path: item.folder}) %}
@@ -19,25 +19,25 @@
     <label class="row__select">
         <span class="avatar" aria-hidden="true">{{ (who ? who.label : '?')|initials }}</span>
         <input type="checkbox" name="uids[]" value="{{ uids }}" form="bulk" data-selection-target="item" data-action="selection#update" {% if mixed %}disabled{% endif %}>
-        <span class="visually-hidden">Select</span>
+        <span class="visually-hidden">{{ 'Select'|trans }}</span>
     </label>
 
     <div class="row__body">
         <div class="row__line">
             <span class="row__from">{{ who_label }}</span>
             {% if item.count > 1 %}<span class="row__count">{{ item.count }}</span>{% endif %}
-            {% if is_draft %}<span class="row__draft">Draft</span>{% endif %}
+            {% if is_draft %}<span class="row__draft">{{ 'Draft'|trans }}</span>{% endif %}
             <span class="row__meta">
-                {% if item.hasAttachments %}{{ ux_icon('lucide:paperclip', {class: 'icon', 'aria-label': 'Has attachments'}) }}{% endif %}
-                {% if item.answered and not is_sent %}{{ ux_icon('lucide:reply', {class: 'icon', 'aria-label': 'Answered'}) }}{% endif %}
-                {% if item.flagged %}{{ ux_icon('lucide:star', {class: 'icon is-starred', 'aria-label': 'Starred'}) }}{% endif %}
+                {% if item.hasAttachments %}{{ ux_icon('lucide:paperclip', {class: 'icon', 'aria-label': 'Has attachments'|trans}) }}{% endif %}
+                {% if item.answered and not is_sent %}{{ ux_icon('lucide:reply', {class: 'icon', 'aria-label': 'Answered'|trans}) }}{% endif %}
+                {% if item.flagged %}{{ ux_icon('lucide:star', {class: 'icon is-starred', 'aria-label': 'Starred'|trans}) }}{% endif %}
                 <time class="row__date" datetime="{{ item.date ? item.date|date('c') : '' }}" title="{{ item.date ? item.date|format_datetime('full', 'short') : '' }}">{{ item.date|mail_date }}</time>
             </span>
         </div>
         <div class="row__line">
-            {% if mixed %}<span class="chip chip--folder">{{ row_folder.isInbox ? 'Inbox' : row_folder.name }}</span>{% endif %}
+            {% if mixed %}<span class="chip chip--folder">{{ folder_name(row_folder) }}</span>{% endif %}
             {% for l in labels_of(item.keywords) %}<span class="chip" data-hue="{{ l.hue }}">{{ l.name }}</span>{% endfor %}
-            <span class="row__subject">{{ item.subject ?: '(no subject)' }}</span>
+            <span class="row__subject">{{ item.subject ?: '(no subject)'|trans }}</span>
             {% if user_settings().showPreview and item.preview %}<span class="row__preview">{{ item.preview }}</span>{% endif %}
         </div>
     </div>
@@ -46,24 +46,24 @@
        {% if is_draft %}data-turbo-frame="compose-dock"
        {% elseif user_settings().readingPane != 'off' %}data-turbo-frame="reader" data-turbo-action="advance" data-action="message-list#open"{% endif %}
        {% if opened %}aria-current="true"{% endif %}>
-        <span class="visually-hidden">{{ item.seen ? '' : 'Unread, ' }}{{ who_label }}: {{ item.subject ?: '(no subject)' }}</span>
+        <span class="visually-hidden">{{ item.seen ? '' : ('Unread'|trans ~ ', ') }}{{ who_label }}: {{ item.subject ?: '(no subject)'|trans }}</span>
     </a>
 
     <div class="row__actions">
         {% if row_folder.allows('flag') %}
-            <button class="icon-button icon-button--small{{ item.flagged ? ' is-starred' }}" form="bulk" name="single" value="{{ item.flagged ? uids : item.uid }}:{{ item.flagged ? 'unflag' : 'flag' }}" formaction="{{ action }}" title="{{ item.flagged ? 'Remove star' : 'Star' }}">{{ ux_icon('lucide:star', {class: 'icon'}) }}</button>
+            <button class="icon-button icon-button--small{{ item.flagged ? ' is-starred' }}" form="bulk" name="single" value="{{ item.flagged ? uids : item.uid }}:{{ item.flagged ? 'unflag' : 'flag' }}" formaction="{{ action }}" title="{{ item.flagged ? 'Remove star'|trans : 'Star'|trans }}">{{ ux_icon('lucide:star', {class: 'icon'}) }}</button>
         {% endif %}
         {% if row_folder.allows('read') %}{{ include('mailbox/_read_toggle.html.twig', {uid: item.uid, uids: uids, folder_path: item.folder, seen: item.seen}, with_context: false) }}{% endif %}
         {% if row_folder.allows('restore') %}
-            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:restore" formaction="{{ action }}" title="Restore">{{ ux_icon('lucide:undo-2', {class: 'icon'}) }}</button>
+            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:restore" formaction="{{ action }}" title="{{ 'Restore'|trans }}">{{ ux_icon('lucide:undo-2', {class: 'icon'}) }}</button>
         {% endif %}
         {% if row_folder.allows('archive') %}
-            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:archive" formaction="{{ action }}" title="Archive">{{ ux_icon('lucide:archive', {class: 'icon'}) }}</button>
+            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:archive" formaction="{{ action }}" title="{{ 'Archive'|trans }}">{{ ux_icon('lucide:archive', {class: 'icon'}) }}</button>
         {% endif %}
         {% if row_folder.allows('trash') %}
-            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:trash" formaction="{{ action }}" title="Move to Trash">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:trash" formaction="{{ action }}" title="{{ 'Move to Trash'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
         {% else %}
-            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:delete" formaction="{{ action }}" title="Delete for good" data-controller="confirm" data-confirm-message-value="Delete for good? It cannot be recovered.">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:delete" formaction="{{ action }}" title="{{ 'Delete for good'|trans }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete for good? It cannot be recovered.'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
         {% endif %}
     </div>
 </li>

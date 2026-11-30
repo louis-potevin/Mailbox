@@ -1,11 +1,11 @@
 {% extends 'layout/app.html.twig' %}
 
-{% block title %}Administration · {{ instance().name }}{% endblock %}
+{% block title %}{{ 'Administration'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block sidebar %}
-    <a class="button button--block" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} Back to mail</a>
-    <nav class="nav" aria-label="Administration">
-        <div class="nav__section"><span>Administration</span></div>
+    <a class="button button--block" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ 'Back to mail'|trans }}</a>
+    <nav class="nav" aria-label="{{ 'Administration'|trans }}">
+        <div class="nav__section"><span>{{ 'Administration'|trans }}</span></div>
         <ul class="nav__list">
             {% for item in [
                 ['dashboard', 'app_admin', 'lucide:layout-dashboard', 'Overview'],
@@ -18,7 +18,7 @@
             ] %}
                 <li>
                     <a class="nav__item" href="{{ path(item[1]) }}" {% if section == item[0] %}aria-current="page"{% endif %}>
-                        {{ ux_icon(item[2], {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ item[3] }}</span>
+                        {{ ux_icon(item[2], {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ item[3]|trans }}</span>
                     </a>
                 </li>
             {% endfor %}

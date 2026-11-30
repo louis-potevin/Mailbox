@@ -1,6 +1,6 @@
 {% extends 'settings/_layout.html.twig' %}
 
-{% block title %}Appearance · Settings · {{ instance().name }}{% endblock %}
+{% block title %}{{ 'Appearance'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
 
 {% macro theme_card(theme, name, selected) %}
     <label class="theme-card">
@@ -10,35 +10,35 @@
             <span class="theme-preview__list"><i></i><i></i><i></i></span>
             <span class="theme-preview__accent"></span>
         </span>
-        <span class="theme-card__name">{{ theme.name }}</span>
+        <span class="theme-card__name">{{ theme.name|trans }}</span>
     </label>
 {% endmacro %}
 
 {% block settings %}
     {% set settings = user_settings() %}
     <header class="page__head">
-        <h1>Appearance</h1>
-        <p class="page__intro">Changes are saved and applied as soon as you make them.</p>
+        <h1>{{ 'Appearance'|trans }}</h1>
+        <p class="page__intro">{{ 'Changes are saved and applied as soon as you make them.'|trans }}</p>
     </header>
 
     <form method="post" action="{{ path('app_settings_appearance') }}" data-controller="autosave" data-action="change->autosave#save">
         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
 
         <section class="setting">
-            <h2>Colour mode</h2>
-            <div class="segmented" role="radiogroup" aria-label="Colour mode">
+            <h2>{{ 'Colour mode'|trans }}</h2>
+            <div class="segmented" role="radiogroup" aria-label="{{ 'Colour mode'|trans }}">
                 {% for mode, label in {system: 'Match my device', light: 'Light', dark: 'Dark'} %}
                     <label>
                         <input type="radio" name="color_mode" value="{{ mode }}" {{ settings.colorMode == mode ? 'checked' }}>
-                        <span>{{ ux_icon(mode == 'system' ? 'lucide:monitor' : (mode == 'light' ? 'lucide:sun' : 'lucide:moon'), {class: 'icon'}) }} {{ label }}</span>
+                        <span>{{ ux_icon(mode == 'system' ? 'lucide:monitor' : (mode == 'light' ? 'lucide:sun' : 'lucide:moon'), {class: 'icon'}) }} {{ label|trans }}</span>
                     </label>
                 {% endfor %}
             </div>
         </section>
 
         <section class="setting">
-            <h2>Light theme</h2>
-            <p class="setting__help">Used in light mode{{ settings.colorMode == 'system' ? ', and when your device is set to light' }}.</p>
+            <h2>{{ 'Light theme'|trans }}</h2>
+            <p class="setting__help">{{ 'Used in light mode.'|trans }}</p>
             <div class="theme-grid">
                 {% for theme in light_themes %}
                     {{ _self.theme_card(theme, 'light_theme', settings.lightTheme == theme.id) }}
@@ -47,8 +47,8 @@
         </section>
 
         <section class="setting">
-            <h2>Dark theme</h2>
-            <p class="setting__help">Used in dark mode{{ settings.colorMode == 'system' ? ', and when your device is set to dark' }}.</p>
+            <h2>{{ 'Dark theme'|trans }}</h2>
+            <p class="setting__help">{{ 'Used in dark mode.'|trans }}</p>
             <div class="theme-grid">
                 {% for theme in dark_themes %}
                     {{ _self.theme_card(theme, 'dark_theme', settings.darkTheme == theme.id) }}
@@ -57,47 +57,47 @@
         </section>
 
         <section class="setting">
-            <h2>Density</h2>
-            <div class="segmented" role="radiogroup" aria-label="Density">
+            <h2>{{ 'Density'|trans }}</h2>
+            <div class="segmented" role="radiogroup" aria-label="{{ 'Density'|trans }}">
                 {% for value, label in {compact: 'Compact', comfortable: 'Comfortable', spacious: 'Spacious'} %}
                     <label>
                         <input type="radio" name="density" value="{{ value }}" {{ settings.density == value ? 'checked' }}>
-                        <span>{{ label }}</span>
+                        <span>{{ label|trans }}</span>
                     </label>
                 {% endfor %}
             </div>
         </section>
 
         <section class="setting">
-            <h2>Reading pane</h2>
-            <div class="segmented" role="radiogroup" aria-label="Reading pane">
+            <h2>{{ 'Reading pane'|trans }}</h2>
+            <div class="segmented" role="radiogroup" aria-label="{{ 'Reading pane'|trans }}">
                 {% for value, label in {right: 'Right', bottom: 'Below', off: 'Off'} %}
                     <label>
                         <input type="radio" name="reading_pane" value="{{ value }}" {{ settings.readingPane == value ? 'checked' }}>
-                        <span>{{ ux_icon(value == 'right' ? 'lucide:panel-right' : (value == 'bottom' ? 'lucide:panel-bottom' : 'lucide:panel-right-close'), {class: 'icon'}) }} {{ label }}</span>
+                        <span>{{ ux_icon(value == 'right' ? 'lucide:panel-right' : (value == 'bottom' ? 'lucide:panel-bottom' : 'lucide:panel-right-close'), {class: 'icon'}) }} {{ label|trans }}</span>
                     </label>
                 {% endfor %}
             </div>
         </section>
 
-        <noscript><button class="button button--primary" type="submit">Save</button></noscript>
+        <noscript><button class="button button--primary" type="submit">{{ 'Save'|trans }}</button></noscript>
     </form>
 
     <section class="setting">
         <div class="setting__head">
             <div>
-                <h2>Your themes</h2>
-                <p class="setting__help">Make a theme from any colour, font and corner style, then use it as your light or dark theme.</p>
+                <h2>{{ 'Your themes'|trans }}</h2>
+                <p class="setting__help">{{ 'Make a theme from any colour, font and corner style, then use it as your light or dark theme.'|trans }}</p>
             </div>
             {% if instance().allowCustomThemes %}
                 <div class="button-row">
-                    <a class="button button--small" href="{{ path('app_settings_theme_new', {scheme: 'light'}) }}">{{ ux_icon('lucide:sun', {class: 'icon'}) }} New light theme</a>
-                    <a class="button button--small" href="{{ path('app_settings_theme_new', {scheme: 'dark'}) }}">{{ ux_icon('lucide:moon', {class: 'icon'}) }} New dark theme</a>
+                    <a class="button button--small" href="{{ path('app_settings_theme_new', {scheme: 'light'}) }}">{{ ux_icon('lucide:sun', {class: 'icon'}) }} {{ 'New light theme'|trans }}</a>
+                    <a class="button button--small" href="{{ path('app_settings_theme_new', {scheme: 'dark'}) }}">{{ ux_icon('lucide:moon', {class: 'icon'}) }} {{ 'New dark theme'|trans }}</a>
                 </div>
             {% endif %}
         </div>
         {% if own_themes is empty %}
-            <p class="empty-line">You have not made a theme yet.</p>
+            <p class="empty-line">{{ 'You have not made a theme yet.'|trans }}</p>
         {% else %}
             <ul class="item-list">
                 {% for theme in own_themes %}
@@ -105,13 +105,13 @@
                         <span class="theme-swatch theme-preview--{{ theme.themeId }}" aria-hidden="true"></span>
                         <div class="item__main">
                             <strong>{{ theme.name }}</strong>
-                            <span class="item__meta">{{ theme.scheme.value|capitalize }} · edited {{ theme.updatedAt|mail_date }}</span>
+                            <span class="item__meta">{{ theme.scheme.value|capitalize|trans }} · {{ theme.updatedAt|mail_date }}</span>
                         </div>
-                        <a class="icon-button" href="{{ path('app_settings_theme_edit', {id: theme.id}) }}" title="Edit">{{ ux_icon('lucide:pencil', {class: 'icon'}) }}</a>
-                        <a class="icon-button" href="{{ path('app_settings_theme_export', {id: theme.id}) }}" title="Export as JSON" data-turbo="false">{{ ux_icon('lucide:download', {class: 'icon'}) }}</a>
-                        <form method="post" action="{{ path('app_settings_theme_delete', {id: theme.id}) }}" data-controller="confirm" data-confirm-message-value="Delete the theme “{{ theme.name }}”?">
+                        <a class="icon-button" href="{{ path('app_settings_theme_edit', {id: theme.id}) }}" title="{{ 'Edit'|trans }}">{{ ux_icon('lucide:pencil', {class: 'icon'}) }}</a>
+                        <a class="icon-button" href="{{ path('app_settings_theme_export', {id: theme.id}) }}" title="{{ 'Export as JSON'|trans }}" data-turbo="false">{{ ux_icon('lucide:download', {class: 'icon'}) }}</a>
+                        <form method="post" action="{{ path('app_settings_theme_delete', {id: theme.id}) }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete “{name}”?'|trans({name: theme.name}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
-                            <button class="icon-button" title="Delete">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+                            <button class="icon-button" title="{{ 'Delete'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
                         </form>
                     </li>
                 {% endfor %}
@@ -121,7 +121,7 @@
             <form class="inline-form" method="post" action="{{ path('app_settings_theme_import') }}" enctype="multipart/form-data" data-turbo="false">
                 <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                 <label class="button button--small button--ghost file-button">
-                    {{ ux_icon('lucide:upload', {class: 'icon'}) }} Import a theme (.json)
+                    {{ ux_icon('lucide:upload', {class: 'icon'}) }} {{ 'Import a theme (.json)'|trans }}
                     <input type="file" name="file" accept="application/json,.json" data-controller="autosubmit" data-action="change->autosubmit#submit">
                 </label>
             </form>

@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
+import { t } from '../i18n.js';
 
 /*
  * Checkboxes of the message list. While messages are selected, their toolbar
@@ -21,7 +22,7 @@ export default class extends Controller {
         const count = this.itemTargets.filter((box) => box.checked).length;
         this.itemTargets.forEach((box) => box.closest('.row')?.classList.toggle('is-selected', box.checked));
         this.bulkTarget.hidden = count === 0;
-        this.labelTarget.textContent = `${count} selected`;
+        this.labelTarget.textContent = t('{n} selected', { n: count });
         this.element.classList.toggle('is-selecting', count > 0);
         this.allTarget.checked = count > 0 && count === this.itemTargets.length;
         this.allTarget.indeterminate = count > 0 && count < this.itemTargets.length;

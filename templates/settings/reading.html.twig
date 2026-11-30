@@ -1,30 +1,30 @@
 {% extends 'settings/_layout.html.twig' %}
 {% import '_forms.html.twig' as forms %}
 
-{% block title %}Reading · Settings · {{ instance().name }}{% endblock %}
+{% block title %}{{ 'Reading'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block settings %}
     <header class="page__head">
-        <h1>Reading</h1>
-        <p class="page__intro">How messages are listed and opened.</p>
+        <h1>{{ 'Reading'|trans }}</h1>
+        <p class="page__intro">{{ 'How messages are listed and opened.'|trans }}</p>
     </header>
 
     <form class="form" method="post" action="{{ path('app_settings_reading') }}">
         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
 
         <section class="setting">
-            <h2>Message list</h2>
+            <h2>{{ 'Message list'|trans }}</h2>
             {{ forms.toggle('show_preview', 'Show a preview line', settings.showPreview, 'The first words of each message under its subject.') }}
             {{ forms.toggle('conversation_view', 'Group conversations', settings.conversationView, 'Show the other messages of a conversation when you open one.') }}
         </section>
 
         <section class="setting">
-            <h2>Opening messages</h2>
+            <h2>{{ 'Opening messages'|trans }}</h2>
             <div class="field">
-                <span class="field__label">Mark as read</span>
-                <div class="segmented" role="radiogroup" aria-label="Mark as read">
+                <span class="field__label">{{ 'Mark as read'|trans }}</span>
+                <div class="segmented" role="radiogroup" aria-label="{{ 'Mark as read'|trans }}">
                     {% for value, label in {always: 'When opened', never: 'Only when I ask'} %}
-                        <label><input type="radio" name="mark_as_read" value="{{ value }}" {{ settings.markAsRead == value ? 'checked' }}><span>{{ label }}</span></label>
+                        <label><input type="radio" name="mark_as_read" value="{{ value }}" {{ settings.markAsRead == value ? 'checked' }}><span>{{ label|trans }}</span></label>
                     {% endfor %}
                 </div>
             </div>
@@ -32,13 +32,13 @@
         </section>
 
         <section class="setting">
-            <h2>Safety and speed</h2>
+            <h2>{{ 'Safety and speed'|trans }}</h2>
             {{ forms.toggle('confirm_delete', 'Ask before deleting for good', settings.confirmDelete) }}
             {{ forms.toggle('keyboard_shortcuts', 'Keyboard shortcuts', settings.keyboardShortcuts, 'Press ? anywhere to see them.') }}
         </section>
 
         <div class="form__actions">
-            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} Save</button>
+            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ 'Save'|trans }}</button>
         </div>
     </form>
 {% endblock %}

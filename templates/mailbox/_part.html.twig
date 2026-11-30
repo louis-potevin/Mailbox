@@ -6,21 +6,21 @@
                     <span class="avatar" aria-hidden="true">{{ (sender ? sender.label : '?')|initials }}</span>
                     <div class="who">
                         <div class="who__name">
-                            <strong>{{ sender ? sender.label : '(unknown sender)' }}</strong>
+                            <strong>{{ sender ? sender.label : '(unknown sender)'|trans }}</strong>
                             {% if sender and sender.name %}<span class="who__address">&lt;{{ sender.address }}&gt;</span>{% endif %}
                         </div>
                         <details class="who__details">
                             <summary>
-                                to {% for a in message.to|merge(message.cc) %}{{ a.address|lower == me ? 'me' : (a.name ?: a.address) }}{% if not loop.last %}, {% endif %}{% else %}(no recipient){% endfor %}
+                                {{ 'to'|trans }} {% for a in message.to|merge(message.cc) %}{{ a.address|lower == me ? 'me'|trans : (a.name ?: a.address) }}{% if not loop.last %}, {% endif %}{% else %}{{ '(no recipient)'|trans }}{% endfor %}
                                 {{ ux_icon('lucide:chevron-down', {class: 'icon'}) }}
                             </summary>
                             <dl class="headers">
-                                <dt>From</dt><dd>{% for a in message.from %}{{ a }}{% endfor %}</dd>
-                                {% if message.replyTo is not empty %}<dt>Reply to</dt><dd>{{ message.replyTo|join(', ') }}</dd>{% endif %}
-                                <dt>To</dt><dd>{{ message.to|join(', ') ?: '—' }}</dd>
-                                {% if message.cc is not empty %}<dt>Cc</dt><dd>{{ message.cc|join(', ') }}</dd>{% endif %}
-                                {% if message.date %}<dt>Date</dt><dd>{{ message.date|format_datetime('full', 'short') }}</dd>{% endif %}
-                                <dt>Folder</dt><dd>{{ folder ? (folder.isInbox ? 'Inbox' : folder.fullName) : message.folderPath }}</dd>
+                                <dt>{{ 'From'|trans }}</dt><dd>{% for a in message.from %}{{ a }}{% endfor %}</dd>
+                                {% if message.replyTo is not empty %}<dt>{{ 'Reply to'|trans }}</dt><dd>{{ message.replyTo|join(', ') }}</dd>{% endif %}
+                                <dt>{{ 'To'|trans }}</dt><dd>{{ message.to|join(', ') ?: '—' }}</dd>
+                                {% if message.cc is not empty %}<dt>{{ 'Cc'|trans }}</dt><dd>{{ message.cc|join(', ') }}</dd>{% endif %}
+                                {% if message.date %}<dt>{{ 'Date'|trans }}</dt><dd>{{ message.date|format_datetime('full', 'short') }}</dd>{% endif %}
+                                <dt>{{ 'Folder'|trans }}</dt><dd>{{ folder ? folder_name(folder, true) : message.folderPath }}</dd>
                             </dl>
                         </details>
                     </div>
@@ -31,19 +31,19 @@
             {% if message.hasBlockedImages %}
                 <p class="notice">
                     {{ ux_icon('lucide:image-off', {class: 'icon', 'aria-hidden': 'true'}) }}
-                    <span>Remote images are hidden to protect your privacy: they can tell the sender you opened this message.</span>
-                    <a href="{{ path('app_message_part', {uid: message.uid, path: message.folderPath, images: 1}) }}">Show images</a>
+                    <span>{{ 'Remote images are hidden to protect your privacy: they can tell the sender you opened this message.'|trans }}</span>
+                    <a href="{{ path('app_message_part', {uid: message.uid, path: message.folderPath, images: 1}) }}">{{ 'Show images'|trans }}</a>
                 </p>
             {% endif %}
 
             {% if message.attachments is not empty %}
-                <ul class="attachments" aria-label="Attachments">
+                <ul class="attachments" aria-label="{{ 'Attachments'|trans }}">
                     {% for file in message.attachments %}
                         <li class="attachment">
                             {{ ux_icon(file.icon, {class: 'icon attachment__icon', 'aria-hidden': 'true'}) }}
                             <a class="attachment__name" href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index, view: file.isImage or file.mimeType == 'application/pdf' ? 1 : null}) }}" target="_blank" rel="noopener" data-turbo="false">{{ file.filename }}</a>
                             <span class="attachment__size">{{ file.size|file_size }}</span>
-                            <a class="icon-button icon-button--small" href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index}) }}" data-turbo="false" title="Download">{{ ux_icon('lucide:download', {class: 'icon'}) }}</a>
+                            <a class="icon-button icon-button--small" href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index}) }}" data-turbo="false" title="{{ 'Download'|trans }}">{{ ux_icon('lucide:download', {class: 'icon'}) }}</a>
                         </li>
                     {% endfor %}
                 </ul>
@@ -55,7 +55,7 @@
                        Policy: no scripts (sandbox without allow-scripts), no
                        remote loads unless asked. Same origin only lets the
                        page size the frame to its content. #}
-                    <iframe title="Message body" class="message__frame"
+                    <iframe title="{{ 'Message body'|trans }}" class="message__frame"
                             src="{{ path('app_message_body', {uid: message.uid, path: message.folderPath, images: show_images ? 1 : null}) }}"
                             sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                             referrerpolicy="no-referrer" loading="eager"

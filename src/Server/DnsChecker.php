@@ -30,6 +30,14 @@ final class DnsChecker
     }
 
     /**
+     * @return array<string, string> placeholders of the checks' texts
+     */
+    public function parameters(): array
+    {
+        return ['domain' => $this->domain, 'host' => $this->hostname, 'selector' => $this->selector];
+    }
+
+    /**
      * @param string|null $dkimKey public key published by the mail server ("v=DKIM1; k=rsa; p=…")
      *
      * @return list<DnsCheck>
@@ -58,13 +66,13 @@ final class DnsChecker
         $found = array_map(static fn (array $r) => sprintf('%d %s', $r['pri'], $r['target']), $records);
         $targets = array_map(static fn (array $r) => strtolower(rtrim($r['target'], '.')), $records);
         $expected = sprintf('%s. 3600 IN MX 10 %s.', $domain, $host);
-        $why = 'Tells other servers where to deliver mail for '.$domain.'.';
+        $why = 'Tells other servers where to deliver mail for {domain}.';
 
         return match (true) {
             [] === $records => new DnsCheck('MX', DnsCheck::ERROR, 'No MX record: nobody can send you mail.', [], $expected, $why),
             !\in_array(strtolower($host), $targets, true) => new DnsCheck('MX', DnsCheck::ERROR, 'MX points elsewhere: mail goes to another server.', $found, $expected, $why),
             \count($targets) > 1 => new DnsCheck('MX', DnsCheck::WARNING, 'Several MX records: check that all of them are yours.', $found, null, $why),
-            default => new DnsCheck('MX', DnsCheck::OK, 'Mail for '.$domain.' is delivered to '.$host.'.', $found, null, $why),
+            default => new DnsCheck('MX', DnsCheck::OK, 'Mail for {domain} is delivered to {host}.', $found, null, $why),
         };
     }
 
@@ -76,15 +84,15 @@ final class DnsChecker
         $why = 'The mail server name must resolve to its public address.';
 
         return [] === $ips
-            ? new DnsCheck('A / AAAA', DnsCheck::ERROR, $host.' has no address.', [], sprintf('%s. 3600 IN A <public IPv4 of the server>', $host), $why)
-            : new DnsCheck('A / AAAA', DnsCheck::OK, $host.' resolves.', $ips, null, $why);
+            ? new DnsCheck('A / AAAA', DnsCheck::ERROR, '{host} has no address.', [], sprintf('%s. 3600 IN A <public IPv4 of the server>', $host), $why)
+            : new DnsCheck('A / AAAA', DnsCheck::OK, '{host} resolves.', $ips, null, $why);
     }
 
     private function spf(string $domain): DnsCheck
     {
         $spf = array_values(array_filter($this->txt($domain), static fn (string $t) => str_starts_with(strtolower($t), 'v=spf1')));
         $expected = sprintf('%s. 3600 IN TXT "v=spf1 mx -all"', $domain);
-        $why = 'Lists the servers allowed to send mail for '.$domain.'; without it, mail is often marked as spam.';
+        $why = 'Lists the servers allowed to send mail for {domain}; without it, mail is often marked as spam.';
 
         return match (true) {
             [] === $spf => new DnsCheck('SPF', DnsCheck::ERROR, 'No SPF record.', [], $expected, $why),
@@ -100,11 +108,11 @@ final class DnsChecker
         $name = sprintf('%s._domainkey.%s', $this->selector, $domain);
         $found = array_values(array_filter($this->txt($name), static fn (string $t) => str_contains($t, 'p=')));
         $expected = sprintf('%s. 3600 IN TXT "%s"', $name, $key ?? 'v=DKIM1; k=rsa; p=<public key from the mail server>');
-        $why = 'Signs outgoing mail so receivers can check it really comes from '.$domain.'.';
+        $why = 'Signs outgoing mail so receivers can check it really comes from {domain}.';
         $normalize = static fn (string $v) => preg_replace('/\s+/', '', $v);
 
         return match (true) {
-            [] === $found => new DnsCheck('DKIM', DnsCheck::ERROR, 'No DKIM key published for selector "'.$this->selector.'".', [], $expected, $why),
+            [] === $found => new DnsCheck('DKIM', DnsCheck::ERROR, 'No DKIM key published for selector {selector}.', [], $expected, $why),
             null !== $key && $normalize($found[0]) !== $normalize($key) => new DnsCheck('DKIM', DnsCheck::ERROR, 'The published key differs from the server\'s key.', $found, $expected, $why),
             default => new DnsCheck('DKIM', DnsCheck::OK, 'DKIM key published.', $found, null, $why),
         };
@@ -141,8 +149,8 @@ final class DnsChecker
         }
 
         return $ok
-            ? new DnsCheck('PTR (reverse)', DnsCheck::OK, 'Reverse DNS matches '.$host.'.', $found, null, $why)
-            : new DnsCheck('PTR (reverse)', DnsCheck::WARNING, 'Reverse DNS does not return '.$host.'.', $found, sprintf('<reverse of %s> PTR %s.', $ips[0], $host), $why);
+            ? new DnsCheck('PTR (reverse)', DnsCheck::OK, 'Reverse DNS matches {host}.', $found, null, $why)
+            : new DnsCheck('PTR (reverse)', DnsCheck::WARNING, 'Reverse DNS does not return {host}.', $found, sprintf('<reverse of %s> PTR %s.', $ips[0], $host), $why);
     }
 
     private function srv(string $domain, string $host): DnsCheck

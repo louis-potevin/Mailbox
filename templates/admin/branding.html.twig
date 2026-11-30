@@ -3,41 +3,41 @@
 
 {% block admin %}
     <header class="page__head">
-        <h1>Branding</h1>
-        <p class="page__intro">How this instance presents itself to its users.</p>
+        <h1>{{ 'Branding'|trans }}</h1>
+        <p class="page__intro">{{ 'How this instance presents itself to its users.'|trans }}</p>
     </header>
 
     <form class="form" method="post" action="{{ path('app_admin_branding') }}">
         <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
         <section class="setting">
-            <h2>Identity</h2>
+            <h2>{{ 'Identity'|trans }}</h2>
             <div class="field-grid">
                 <div class="field">
-                    <label for="name">Name</label>
+                    <label for="name">{{ 'Name'|trans }}</label>
                     <input class="input" id="name" name="name" value="{{ settings.name }}" maxlength="40" required>
-                    <p class="field__help">Shown in the sidebar, the tab title and the sign-in page.</p>
+                    <p class="field__help">{{ 'Shown in the sidebar, the tab title and the sign-in page.'|trans }}</p>
                     {{ forms.error(errors, 'name') }}
                 </div>
                 <div class="field">
-                    <label for="tagline">Tagline</label>
-                    <input class="input" id="tagline" name="tagline" value="{{ settings.tagline }}" maxlength="120" placeholder="e.g. Mail for the Martin family">
+                    <label for="tagline">{{ 'Tagline'|trans }}</label>
+                    <input class="input" id="tagline" name="tagline" value="{{ settings.tagline }}" maxlength="120" placeholder="{{ 'e.g. Mail for the Martin family'|trans }}">
                 </div>
                 <div class="field">
-                    <label for="support_address">Help address</label>
+                    <label for="support_address">{{ 'Help address'|trans }}</label>
                     <input class="input" type="email" id="support_address" name="support_address" value="{{ settings.supportAddress }}" placeholder="admin@{{ domain }}">
-                    <p class="field__help">Offered on the sign-in page to people who cannot sign in.</p>
+                    <p class="field__help">{{ 'Offered on the sign-in page to people who cannot sign in.'|trans }}</p>
                     {{ forms.error(errors, 'supportAddress') }}
                 </div>
             </div>
             <div class="field">
-                <label for="login_notice">Notice on the sign-in page</label>
-                <textarea class="input" id="login_notice" name="login_notice" rows="2" maxlength="500" placeholder="e.g. Maintenance on Sunday from 8 to 9 am.">{{ settings.loginNotice }}</textarea>
+                <label for="login_notice">{{ 'Notice on the sign-in page'|trans }}</label>
+                <textarea class="input" id="login_notice" name="login_notice" rows="2" maxlength="500" placeholder="{{ 'e.g. Maintenance on Sunday from 8 to 9 am.'|trans }}">{{ settings.loginNotice }}</textarea>
             </div>
         </section>
 
         <section class="setting">
-            <h2>Default themes</h2>
-            <p class="setting__help">For people who have not chosen one.</p>
+            <h2>{{ 'Default themes'|trans }}</h2>
+            <p class="setting__help">{{ 'For people who have not chosen one.'|trans }}</p>
             <div class="field-grid">
                 {% for field, scheme in {default_light_theme: 'light', default_dark_theme: 'dark'} %}
                     <div class="field">
@@ -54,7 +54,7 @@
         </section>
 
         <div class="form__actions">
-            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} Save</button>
+            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ 'Save'|trans }}</button>
         </div>
     </form>
 {% endblock %}

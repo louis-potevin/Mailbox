@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
+import { t } from '../i18n.js';
 
 /*
  * The compose form. It saves the draft while the user writes, and when it
@@ -57,12 +58,12 @@ export default class extends Controller {
                 const result = await response.json();
                 if (result.draftUid) {
                     this.draftUidTarget.value = result.draftUid;
-                    this.statusTarget.textContent = `Saved ${new Date(result.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+                    this.statusTarget.textContent = t('Saved {time}', { time: new Date(result.savedAt).toLocaleTimeString(document.documentElement.lang, { hour: '2-digit', minute: '2-digit' }) });
                 } else if (result.error) {
                     this.statusTarget.textContent = result.error;
                 }
             } catch {
-                this.statusTarget.textContent = 'Not saved: connection lost';
+                this.statusTarget.textContent = t('Not saved: connection lost');
                 this.element.dataset.dirty = '1';
             }
         })();
@@ -78,7 +79,7 @@ export default class extends Controller {
 
     /* Any submit button: wait for a running save, then close for good. */
     async submitting(event) {
-        if (event.submitter?.value === 'discard' && this.element.dataset.dirty && document.body.dataset.confirm !== 'off' && !window.confirm('Discard this message?')) {
+        if (event.submitter?.value === 'discard' && this.element.dataset.dirty && document.body.dataset.confirm !== 'off' && !window.confirm(t('Discard this message?'))) {
             event.preventDefault();
             event.stopImmediatePropagation();
             return;

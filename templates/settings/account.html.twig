@@ -1,91 +1,100 @@
 {% extends 'settings/_layout.html.twig' %}
 {% import '_forms.html.twig' as forms %}
 
-{% block title %}Account · Settings · {{ instance().name }}{% endblock %}
+{% block title %}{{ 'Account'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block settings %}
     <header class="page__head">
-        <h1>Account</h1>
-        <p class="page__intro">How you appear to the people you write to, and how you write.</p>
+        <h1>{{ 'Account'|trans }}</h1>
+        <p class="page__intro">{{ 'How you appear to the people you write to, and how you write.'|trans }}</p>
     </header>
 
     <form class="form" method="post" action="{{ path('app_settings_account') }}">
         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
 
         <section class="setting">
-            <h2>Identity</h2>
+            <h2>{{ 'Identity'|trans }}</h2>
             <div class="field-grid">
                 <div class="field">
-                    <label for="display_name">Display name</label>
-                    <input class="input" id="display_name" name="display_name" value="{{ settings.displayName }}" maxlength="120" placeholder="e.g. Alice Martin">
-                    <p class="field__help">Recipients see “{{ settings.displayName ?: 'Your Name' }} &lt;{{ app.user.address }}&gt;”.</p>
+                    <label for="display_name">{{ 'Display name'|trans }}</label>
+                    <input class="input" id="display_name" name="display_name" value="{{ settings.displayName }}" maxlength="120" placeholder="{{ 'e.g. Alice Martin'|trans }}">
+                    <p class="field__help">{{ 'Recipients see “{name}”.'|trans({name: (settings.displayName ?: 'Your Name'|trans) ~ ' <' ~ app.user.address ~ '>'}) }}</p>
                     {{ forms.error(errors, 'displayName') }}
                 </div>
                 <div class="field">
-                    <label>Address</label>
+                    <label>{{ 'Address'|trans }}</label>
                     <input class="input" value="{{ app.user.address }}" disabled>
                 </div>
             </div>
         </section>
 
         <section class="setting">
-            <h2>Signature</h2>
+            <h2>{{ 'Language'|trans }}</h2>
+            <div class="segmented" role="radiogroup" aria-label="{{ 'Language'|trans }}">
+                {% for code, name in {auto: 'Same as browser'|trans, en: 'English', fr: 'Français'} %}
+                    <label><input type="radio" name="language" value="{{ code }}" {{ settings.language == code ? 'checked' }}><span>{{ name }}</span></label>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="setting">
+            <h2>{{ 'Signature'|trans }}</h2>
             <div class="field">
-                <label class="visually-hidden" for="signature">Signature</label>
-                <textarea class="input" id="signature" name="signature" rows="4" maxlength="4000" placeholder="Alice Martin&#10;Product designer">{{ settings.signature }}</textarea>
+                <label class="visually-hidden" for="signature">{{ 'Signature'|trans }}</label>
+                <textarea class="input" id="signature" name="signature" rows="4" maxlength="4000" placeholder="Alice Martin&#10;Designer">{{ settings.signature }}</textarea>
                 {{ forms.error(errors, 'signature') }}
             </div>
             {{ forms.toggle('signature_on_replies', 'Add it to replies and forwards', settings.signatureOnReplies) }}
         </section>
 
         <section class="setting">
-            <h2>Sending</h2>
+            <h2>{{ 'Sending'|trans }}</h2>
             <div class="field">
-                <span class="field__label">Undo send</span>
-                <div class="segmented" role="radiogroup" aria-label="Undo send">
+                <span class="field__label">{{ 'Undo send'|trans }}</span>
+                <div class="segmented" role="radiogroup" aria-label="{{ 'Undo send'|trans }}">
                     {% for seconds in [0, 5, 10, 20, 30] %}
-                        <label><input type="radio" name="undo_send_seconds" value="{{ seconds }}" {{ settings.undoSendSeconds == seconds ? 'checked' }}><span>{{ seconds == 0 ? 'Off' : seconds ~ ' s' }}</span></label>
+                        <label><input type="radio" name="undo_send_seconds" value="{{ seconds }}" {{ settings.undoSendSeconds == seconds ? 'checked' }}><span>{{ seconds == 0 ? 'Off'|trans : seconds ~ ' s' }}</span></label>
                     {% endfor %}
                 </div>
-                <p class="field__help">Time during which you can cancel a message after pressing Send.</p>
+                <p class="field__help">{{ 'Time during which you can cancel a message after pressing Send.'|trans }}</p>
             </div>
             <div class="field">
-                <span class="field__label">Default reply</span>
-                <div class="segmented" role="radiogroup" aria-label="Default reply">
+                <span class="field__label">{{ 'Default reply'|trans }}</span>
+                <div class="segmented" role="radiogroup" aria-label="{{ 'Default reply'|trans }}">
                     {% for value, label in {reply: 'Reply', 'reply-all': 'Reply all'} %}
-                        <label><input type="radio" name="default_reply" value="{{ value }}" {{ settings.defaultReply == value ? 'checked' }}><span>{{ label }}</span></label>
+                        <label><input type="radio" name="default_reply" value="{{ value }}" {{ settings.defaultReply == value ? 'checked' }}><span>{{ label|trans }}</span></label>
                     {% endfor %}
                 </div>
             </div>
         </section>
 
         <div class="form__actions">
-            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} Save</button>
+            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ 'Save'|trans }}</button>
         </div>
     </form>
 
     <section class="setting">
-        <h2>Password</h2>
+        <h2>{{ 'Password'|trans }}</h2>
         {% if agent %}
             <form class="form form--narrow" method="post" action="{{ path('app_settings_password') }}" data-turbo="false">
                 <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                 <div class="field">
-                    <label for="current_password">Current password</label>
+                    <label for="current_password">{{ 'Current password'|trans }}</label>
                     <input class="input" type="password" id="current_password" name="current_password" autocomplete="current-password" required>
                 </div>
                 <div class="field">
-                    <label for="new_password">New password</label>
+                    <label for="new_password">{{ 'New password'|trans }}</label>
                     <input class="input" type="password" id="new_password" name="new_password" autocomplete="new-password" minlength="12" required>
-                    <p class="field__help">At least 12 characters. A sentence of several words is easy to remember and hard to guess.</p>
+                    <p class="field__help">{{ 'At least 12 characters. A sentence of several words is easy to remember and hard to guess.'|trans }}</p>
                 </div>
                 <div class="field">
-                    <label for="confirm_password">New password again</label>
+                    <label for="confirm_password">{{ 'New password again'|trans }}</label>
                     <input class="input" type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" minlength="12" required>
                 </div>
-                <div class="form__actions"><button class="button">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} Change password</button></div>
+                <div class="form__actions"><button class="button">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} {{ 'Change password'|trans }}</button></div>
             </form>
         {% else %}
-            <p class="setting__help">Your password is managed by your mail provider.</p>
+            <p class="setting__help">{{ 'Your password is managed by your mail provider.'|trans }}</p>
         {% endif %}
     </section>
 {% endblock %}

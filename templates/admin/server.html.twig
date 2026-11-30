@@ -3,8 +3,8 @@
 
 {% block admin %}
     <header class="page__head">
-        <h1>Mail server</h1>
-        <p class="page__intro">Settings applied to Postfix and Dovecot through the mail server agent.</p>
+        <h1>{{ 'Mail server'|trans }}</h1>
+        <p class="page__intro">{{ 'Settings applied to Postfix and Dovecot through the mail server agent.'|trans }}</p>
     </header>
     {{ include('admin/_agent.html.twig') }}
 
@@ -12,57 +12,57 @@
         <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
 
         <section class="setting">
-            <h2>Limits</h2>
+            <h2>{{ 'Limits'|trans }}</h2>
             <div class="field-grid">
                 <div class="field">
-                    <label for="max_message_size_mb">Largest message (MB)</label>
+                    <label for="max_message_size_mb">{{ 'Largest message (MB)'|trans }}</label>
                     <input class="input" type="number" id="max_message_size_mb" name="max_message_size_mb" min="1" max="200" value="{{ settings.maxMessageSizeMb }}">
-                    <p class="field__help">Received and sent, attachments included. Most providers accept 25 MB.</p>
+                    <p class="field__help">{{ 'Received and sent, attachments included. Most providers accept 25 MB.'|trans }}</p>
                     {{ forms.error(errors, 'maxMessageSizeMb') }}
                 </div>
                 <div class="field">
-                    <label for="default_quota_mb">Default quota for new accounts (MB)</label>
+                    <label for="default_quota_mb">{{ 'Default quota for new accounts (MB)'|trans }}</label>
                     <input class="input" type="number" id="default_quota_mb" name="default_quota_mb" min="0" value="{{ settings.defaultQuotaMb }}">
-                    <p class="field__help">0 for unlimited.</p>
+                    <p class="field__help">{{ '0 for unlimited.'|trans }}</p>
                     {{ forms.error(errors, 'defaultQuotaMb') }}
                 </div>
                 <div class="field">
-                    <label for="max_recipients">Recipients per message</label>
+                    <label for="max_recipients">{{ 'Recipients per message'|trans }}</label>
                     <input class="input" type="number" id="max_recipients" name="max_recipients" min="1" max="10000" value="{{ settings.maxRecipientsPerMessage }}">
                     {{ forms.error(errors, 'maxRecipientsPerMessage') }}
                 </div>
                 <div class="field">
-                    <label for="max_messages_per_hour">Messages per account per hour</label>
+                    <label for="max_messages_per_hour">{{ 'Messages per account per hour'|trans }}</label>
                     <input class="input" type="number" id="max_messages_per_hour" name="max_messages_per_hour" min="1" value="{{ settings.maxMessagesPerHour }}">
-                    <p class="field__help">Limits the damage of a stolen password.</p>
+                    <p class="field__help">{{ 'Limits the damage of a stolen password.'|trans }}</p>
                     {{ forms.error(errors, 'maxMessagesPerHour') }}
                 </div>
             </div>
         </section>
 
         <section class="setting">
-            <h2>Outgoing mail</h2>
-            {{ forms.toggle('outbound_enabled', 'Deliver mail to other domains', settings.outboundEnabled, 'Turn off to keep mail inside ' ~ domain ~ ' (tests, or while DNS is not ready).') }}
+            <h2>{{ 'Outgoing mail'|trans }}</h2>
+            {{ forms.toggle('outbound_enabled', 'Deliver mail to other domains', settings.outboundEnabled, 'Turn off to keep mail inside the domain (tests, or while DNS is not ready).') }}
             <div class="field">
-                <label for="relay_host">Relay host</label>
+                <label for="relay_host">{{ 'Relay host'|trans }}</label>
                 <input class="input input--mono" id="relay_host" name="relay_host" value="{{ settings.relayHost }}" placeholder="[smtp-relay.example.org]:587">
-                <p class="field__help">Send through another server (needed when your network blocks port 25). Empty: deliver directly.</p>
+                <p class="field__help">{{ 'Send through another server (needed when your network blocks port 25). Empty: deliver directly.'|trans }}</p>
                 {{ forms.error(errors, 'relayHost') }}
             </div>
         </section>
 
         <section class="setting">
-            <h2>Spam</h2>
+            <h2>{{ 'Spam'|trans }}</h2>
             {{ forms.toggle('greylisting', 'Greylisting', settings.greylisting, 'Asks unknown servers to retry later: stops most spam robots, delays first messages by a few minutes.') }}
             <div class="field">
-                <label for="spam_threshold">Junk threshold <output>{{ settings.spamThreshold }}</output></label>
+                <label for="spam_threshold">{{ 'Junk threshold'|trans }} <output>{{ settings.spamThreshold }}</output></label>
                 <input type="range" id="spam_threshold" name="spam_threshold" min="1" max="15" value="{{ settings.spamThreshold }}" data-controller="range-output" data-action="input->range-output#show">
-                <p class="field__help">Lower is stricter: more messages go to Junk.</p>
+                <p class="field__help">{{ 'Lower is stricter: more messages go to Junk.'|trans }}</p>
             </div>
         </section>
 
         <div class="form__actions">
-            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} Save and apply</button>
+            <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ 'Save and apply'|trans }}</button>
         </div>
     </form>
 {% endblock %}

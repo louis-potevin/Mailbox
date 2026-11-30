@@ -1,34 +1,34 @@
 {% extends 'settings/_layout.html.twig' %}
 {% import '_forms.html.twig' as forms %}
 
-{% block title %}Blocked senders · Settings · {{ instance().name }}{% endblock %}
+{% block title %}{{ 'Blocked senders'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block settings %}
     <header class="page__head">
-        <h1>Blocked senders</h1>
-        <p class="page__intro">Messages from these addresses or domains never reach your inbox.</p>
+        <h1>{{ 'Blocked senders'|trans }}</h1>
+        <p class="page__intro">{{ 'Messages from these addresses or domains never reach your inbox.'|trans }}</p>
     </header>
     {{ forms.agent_notice(agent, 'Blocked senders') }}
 
     <section class="setting">
-        <h2>Block a sender</h2>
+        <h2>{{ 'Block a sender'|trans }}</h2>
         <form class="inline-form" method="post" action="{{ path('app_settings_blocked') }}">
             <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
-            <label class="visually-hidden" for="pattern">Address or domain</label>
+            <label class="visually-hidden" for="pattern">{{ 'Address or domain'|trans }}</label>
             <input class="input" id="pattern" name="pattern" value="{{ prefill }}" placeholder="name@example.org or example.org" required {% if prefill %}autofocus{% endif %}>
-            <label class="visually-hidden" for="block-action">What to do</label>
+            <label class="visually-hidden" for="block-action">{{ 'What to do'|trans }}</label>
             <select class="input" id="block-action" name="action">
-                <option value="junk">Move to Junk</option>
-                <option value="discard">Delete without notice</option>
+                <option value="junk">{{ 'Move to Junk'|trans }}</option>
+                <option value="discard">{{ 'Delete without notice'|trans }}</option>
             </select>
-            <button class="button button--primary">{{ ux_icon('lucide:ban', {class: 'icon'}) }} Block</button>
+            <button class="button button--primary">{{ ux_icon('lucide:ban', {class: 'icon'}) }} {{ 'Block'|trans }}</button>
         </form>
     </section>
 
     <section class="setting">
-        <h2>Blocked ({{ entries|length }})</h2>
+        <h2>{{ 'Blocked'|trans }} ({{ entries|length }})</h2>
         {% if entries is empty %}
-            <p class="empty-line">Nobody is blocked. You can also block a sender from the “More” menu of a message.</p>
+            <p class="empty-line">{{ 'Nobody is blocked. You can also block a sender from the “More” menu of a message.'|trans }}</p>
         {% else %}
             <ul class="item-list">
                 {% for e in entries %}
@@ -36,13 +36,13 @@
                         {{ ux_icon(e.isDomain ? 'lucide:globe' : 'lucide:at-sign', {class: 'icon item__icon'}) }}
                         <div class="item__main">
                             <strong>{{ e.pattern }}</strong>
-                            <span class="item__meta">{{ e.action == 'discard' ? 'Deleted' : 'Moved to Junk' }} · since {{ e.createdAt|mail_date }}</span>
+                            <span class="item__meta">{{ e.action == 'discard' ? 'Deleted'|trans : 'Moved to Junk'|trans }} · {{ e.createdAt|mail_date }}</span>
                         </div>
                         <form method="post" action="{{ path('app_settings_blocked') }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                             <input type="hidden" name="do" value="delete">
                             <input type="hidden" name="id" value="{{ e.id }}">
-                            <button class="button button--small button--ghost">Unblock</button>
+                            <button class="button button--small button--ghost">{{ 'Unblock'|trans }}</button>
                         </form>
                     </li>
                 {% endfor %}

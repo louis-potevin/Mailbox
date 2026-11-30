@@ -43,6 +43,13 @@ class UserSettings
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
+    public const LANGUAGES = ['auto', 'en', 'fr'];
+
+    /** "auto" follows the browser. */
+    #[ORM\Column(length: 5, options: ['default' => 'auto'])]
+    #[Assert\Choice(choices: self::LANGUAGES)]
+    public string $language = 'auto';
+
     // ---- Account and writing (public: validated by the Validator)
 
     /** Name shown to recipients ("Alice Martin <alice@…>"). */

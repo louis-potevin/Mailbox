@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-color-mode="{{ user_settings().colorMode }}">
+<html lang="{{ app.request.locale }}" data-color-mode="{{ user_settings().colorMode }}">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Mailbox{% endblock %}</title>
         {% set prefs = user_settings() %}
-        <link rel="stylesheet" href="{{ path('app_theme_css', {v: prefs.updatedAt|date('U')}) }}" data-turbo-track="dynamic">
+        <link id="theme-css" rel="stylesheet" href="{{ path('app_theme_css', {v: prefs.updatedAt|date('U')}) }}" data-turbo-track="dynamic">
+        {% if app.user %}<link rel="stylesheet" href="{{ path('app_themes_css', {v: prefs.updatedAt|date('U')}) }}" data-turbo-track="dynamic">{% endif %}
+        {% set texts = {} %}
+        {% for key in ['All main colour pairs are readable.', 'Are you sure?', 'Copied', 'Copy', 'Dates and previews', 'Discard this message?', 'Folder names', 'Hide the password', 'Link address (https://…)', 'Links', 'Links must start with https://, http:// or mailto:', 'Not saved: connection lost', 'Show the password', 'Text on buttons', 'Text on the message list', 'Remove {name}', 'Saved {time}', 'Too large: {size} of {max} allowed', 'Hard to read: {list}', '{n} selected'] %}{% set texts = texts|merge({(key): key|trans}) %}{% endfor %}
+        <script type="application/json" id="i18n">{{ texts|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}</script>
         {% block stylesheets %}{% endblock %}
         {% block javascripts %}{{ importmap('app') }}{% endblock %}
     </head>

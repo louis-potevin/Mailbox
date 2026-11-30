@@ -1,29 +1,29 @@
 {% extends 'layout/app.html.twig' %}
 {% import '_forms.html.twig' as forms %}
 
-{% block title %}Contacts · {{ instance().name }}{% endblock %}
+{% block title %}{{ 'Contacts'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block sidebar %}{{ include('mailbox/_sidebar.html.twig') }}{% endblock %}
 
 {% block main_class %}main--mail{% if selected %} has-message{% endif %}{% endblock %}
 
 {% block content %}
-    <section class="list" aria-label="Contacts">
+    <section class="list" aria-label="{{ 'Contacts'|trans }}">
         <header class="bar list__bar">
-            <h1 class="list__title">Contacts</h1>
+            <h1 class="list__title">{{ 'Contacts'|trans }}</h1>
             <span class="spacer"></span>
             <span class="list__pages">{{ contacts|length }}</span>
-            <a class="icon-button icon-button--small" href="{{ path('app_contacts', {new: 1}) }}" title="New contact">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }}</a>
+            <a class="icon-button icon-button--small" href="{{ path('app_contacts', {new: 1}) }}" title="{{ 'New contact'|trans }}">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }}</a>
         </header>
         <form class="list__filter" method="get" action="{{ path('app_contacts') }}">
             {{ ux_icon('lucide:search', {class: 'icon'}) }}
-            <input type="search" name="q" value="{{ search }}" placeholder="Filter contacts" aria-label="Filter contacts">
+            <input type="search" name="q" value="{{ search }}" placeholder="{{ 'Filter contacts'|trans }}" aria-label="{{ 'Filter contacts'|trans }}">
         </form>
         {% if contacts is empty %}
             <div class="empty">
                 {{ ux_icon('lucide:users', {class: 'icon empty__icon'}) }}
-                <p class="empty__title">{{ search ? 'Nobody matches' : 'No contacts yet' }}</p>
-                <p class="empty__text">People you write to are added here automatically.</p>
+                <p class="empty__title">{{ search ? 'Nobody matches'|trans : 'No contacts yet'|trans }}</p>
+                <p class="empty__text">{{ 'People you write to are added here automatically.'|trans }}</p>
             </div>
         {% else %}
             <ul class="rows">
@@ -41,31 +41,31 @@
         {% endif %}
     </section>
 
-    <section class="reader" aria-label="Contact">
+    <section class="reader" aria-label="{{ 'Contact'|trans }}">
         {% if selected is null %}
             <div class="reader__placeholder">
                 {{ ux_icon('lucide:contact', {class: 'icon'}) }}
-                <p>Select someone to see or edit their details.</p>
+                <p>{{ 'Select someone to see or edit their details.'|trans }}</p>
             </div>
         {% else %}
             <article class="contact">
                 <div class="bar message__toolbar">
-                    <a class="icon-button message__back" href="{{ path('app_contacts') }}" title="Back">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }}</a>
+                    <a class="icon-button message__back" href="{{ path('app_contacts') }}" title="{{ 'Back'|trans }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }}</a>
                     <span class="spacer"></span>
                     {% if selected.id %}
-                        <a class="button button--small button--primary" href="{{ path('app_compose', {to: selected.name ? selected.name ~ ' <' ~ selected.address ~ '>' : selected.address}) }}" data-turbo-frame="compose-dock">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} Write</a>
-                        <a class="button button--small" href="{{ path('app_search', {q: 'from:' ~ selected.address}) }}">{{ ux_icon('lucide:search', {class: 'icon'}) }} Messages</a>
-                        <form method="post" action="{{ path('app_contacts_delete', {id: selected.id}) }}" data-controller="confirm" data-confirm-message-value="Delete {{ selected.label }} from your contacts?">
+                        <a class="button button--small button--primary" href="{{ path('app_compose', {to: selected.name ? selected.name ~ ' <' ~ selected.address ~ '>' : selected.address}) }}" data-turbo-frame="compose-dock">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} {{ 'Write'|trans }}</a>
+                        <a class="button button--small" href="{{ path('app_search', {q: 'from:' ~ selected.address}) }}">{{ ux_icon('lucide:search', {class: 'icon'}) }} {{ 'Messages'|trans }}</a>
+                        <form method="post" action="{{ path('app_contacts_delete', {id: selected.id}) }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete {name} from your contacts?'|trans({name: selected.label}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('contacts') }}">
-                            <button class="icon-button" title="Delete">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+                            <button class="icon-button" title="{{ 'Delete'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
                         </form>
                     {% endif %}
                 </div>
                 <header class="contact__head">
                     <span class="avatar avatar--large">{{ (selected.label ?: '?')|initials }}</span>
                     <div>
-                        <h2>{{ selected.id ? selected.label : 'New contact' }}</h2>
-                        {% if selected.timesContacted %}<p class="contact__meta">You wrote to {{ selected.name ?: 'them' }} {{ selected.timesContacted }} {{ selected.timesContacted == 1 ? 'time' : 'times' }}{% if selected.lastContacted %}, last {{ selected.lastContacted|mail_date }}{% endif %}.</p>{% endif %}
+                        <h2>{{ selected.id ? selected.label : 'New contact'|trans }}</h2>
+                        {% if selected.timesContacted %}<p class="contact__meta">{{ 'You wrote to them {n, plural, one {once} other {# times}}.'|trans({n: selected.timesContacted}) }}{% if selected.lastContacted %} {{ 'Last time: {date}.'|trans({date: selected.lastContacted|mail_date}) }}{% endif %}</p>{% endif %}
                     </div>
                 </header>
                 <form class="form contact__form" method="post" action="{{ path('app_contacts_save') }}">
@@ -73,29 +73,29 @@
                     <input type="hidden" name="id" value="{{ selected.id }}">
                     <div class="field-grid">
                         <div class="field">
-                            <label for="c-name">Name</label>
+                            <label for="c-name">{{ 'Name'|trans }}</label>
                             <input class="input" id="c-name" name="name" value="{{ selected.name }}" maxlength="120">
                         </div>
                         <div class="field">
-                            <label for="c-address">Address</label>
+                            <label for="c-address">{{ 'Address'|trans }}</label>
                             <input class="input" id="c-address" type="email" name="address" value="{{ selected.address }}" required>
                             {{ forms.error(errors, 'address') }}
                         </div>
                         <div class="field">
-                            <label for="c-org">Organisation</label>
+                            <label for="c-org">{{ 'Organisation'|trans }}</label>
                             <input class="input" id="c-org" name="organization" value="{{ selected.organization }}" maxlength="120">
                         </div>
                         <div class="field">
-                            <label for="c-phone">Phone</label>
+                            <label for="c-phone">{{ 'Phone'|trans }}</label>
                             <input class="input" id="c-phone" type="tel" name="phone" value="{{ selected.phone }}" maxlength="40">
                         </div>
                     </div>
                     <div class="field">
-                        <label for="c-notes">Notes</label>
+                        <label for="c-notes">{{ 'Notes'|trans }}</label>
                         <textarea class="input" id="c-notes" name="notes" rows="3" maxlength="2000">{{ selected.notes }}</textarea>
                     </div>
                     {{ forms.toggle('favorite', 'Favourite', selected.favorite, 'Suggested first when you type an address.') }}
-                    <div class="form__actions"><button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} Save</button></div>
+                    <div class="form__actions"><button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ 'Save'|trans }}</button></div>
                 </form>
             </article>
         {% endif %}

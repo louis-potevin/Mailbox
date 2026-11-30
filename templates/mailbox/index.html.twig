@@ -1,6 +1,6 @@
 {% extends 'layout/app.html.twig' %}
 
-{% block title %}{{ message ? (message.subject ?: '(no subject)') : title }} · {{ instance().name }}{% endblock %}
+{% block title %}{{ message ? (message.subject ?: '(no subject)'|trans) : title|trans }} · {{ instance().name }}{% endblock %}
 
 {% block sidebar %}{{ include('mailbox/_sidebar.html.twig') }}{% endblock %}
 
@@ -8,7 +8,7 @@
 
 {% block content %}
     {{ include('mailbox/_list.html.twig') }}
-    <section class="reader" aria-label="Reading pane">
+    <section class="reader" aria-label="{{ 'Reading pane'|trans }}">
         {{ include('mailbox/_reader.html.twig') }}
     </section>
 {% endblock %}

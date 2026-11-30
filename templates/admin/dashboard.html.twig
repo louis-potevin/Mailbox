@@ -2,7 +2,7 @@
 
 {% block admin %}
     <header class="page__head">
-        <h1>Overview</h1>
+        <h1>{{ 'Overview'|trans }}</h1>
         <p class="page__intro">{{ instance().name }} on {{ domain }}.</p>
     </header>
     {{ include('admin/_agent.html.twig', {error: status_error}) }}
@@ -10,46 +10,46 @@
     {% set used = accounts|reduce((sum, a) => sum + a.usage, 0) %}
     <div class="stats">
         <a class="stat" href="{{ path('app_admin_accounts') }}">
-            <span class="stat__label">{{ ux_icon('lucide:users', {class: 'icon'}) }} Accounts</span>
+            <span class="stat__label">{{ ux_icon('lucide:users', {class: 'icon'}) }} {{ 'Accounts'|trans }}</span>
             <span class="stat__value">{{ accounts|length }}</span>
-            <span class="stat__meta">{{ accounts|filter(a => not a.enabled)|length }} disabled</span>
+            <span class="stat__meta">{{ '{n} disabled'|trans({n: accounts|filter(a => not a.enabled)|length}) }}</span>
         </a>
         <div class="stat">
-            <span class="stat__label">{{ ux_icon('lucide:hard-drive', {class: 'icon'}) }} Mail stored</span>
+            <span class="stat__label">{{ ux_icon('lucide:hard-drive', {class: 'icon'}) }} {{ 'Mail stored'|trans }}</span>
             <span class="stat__value">{{ used|file_size }}</span>
-            <span class="stat__meta">{% if status and status.disk is defined %}{{ status.disk.free|file_size }} free on disk{% else %}—{% endif %}</span>
+            <span class="stat__meta">{% if status and status.disk is defined %}{{ '{size} free on disk'|trans({size: status.disk.free|file_size}) }}{% else %}—{% endif %}</span>
         </div>
         <div class="stat">
-            <span class="stat__label">{{ ux_icon('lucide:inbox', {class: 'icon'}) }} Delivery queue</span>
+            <span class="stat__label">{{ ux_icon('lucide:inbox', {class: 'icon'}) }} {{ 'Delivery queue'|trans }}</span>
             <span class="stat__value">{{ status ? status.queue : '—' }}</span>
-            <span class="stat__meta">{{ status and status.queue > 0 ? 'messages waiting' : 'nothing waiting' }}</span>
+            <span class="stat__meta">{{ status and status.queue > 0 ? 'messages waiting'|trans : 'nothing waiting'|trans }}</span>
         </div>
         <a class="stat" href="{{ path('app_admin_blocklist') }}">
-            <span class="stat__label">{{ ux_icon('lucide:shield-ban', {class: 'icon'}) }} Blocked for everyone</span>
+            <span class="stat__label">{{ ux_icon('lucide:shield-ban', {class: 'icon'}) }} {{ 'Blocked for everyone'|trans }}</span>
             <span class="stat__value">{{ blocked_count }}</span>
-            <span class="stat__meta">senders and domains</span>
+            <span class="stat__meta">{{ 'senders and domains'|trans }}</span>
         </a>
     </div>
 
     <div class="columns">
         <section class="card">
-            <header class="card__head"><h2>Mail server</h2><a href="{{ path('app_admin_server') }}">Settings</a></header>
+            <header class="card__head"><h2>{{ 'Mail server'|trans }}</h2><a href="{{ path('app_admin_server') }}">{{ 'Settings'|trans }}</a></header>
             {% if status %}
                 <dl class="facts">
                     <dt>Postfix</dt><dd>{{ status.postfix ?? '—' }}</dd>
                     <dt>Dovecot</dt><dd>{{ status.dovecot ?? '—' }}</dd>
-                    <dt>Outgoing mail</dt><dd>{{ status.outbound ? 'Enabled' : 'Blocked (development)' }}</dd>
-                    <dt>TLS certificate</dt><dd>{{ status.certificate ?? '—' }}</dd>
-                    <dt>Uptime</dt><dd>{{ status.uptime ?? '—' }}</dd>
+                    <dt>{{ 'Outgoing mail'|trans }}</dt><dd>{{ status.outbound ? 'Enabled'|trans : 'Blocked (development)'|trans }}</dd>
+                    <dt>{{ 'TLS certificate'|trans }}</dt><dd>{{ status.certificate ?? '—' }}</dd>
+                    <dt>{{ 'Uptime'|trans }}</dt><dd>{{ status.uptime ?? '—' }}</dd>
                 </dl>
             {% else %}
-                <p class="empty-line">Not available.</p>
+                <p class="empty-line">{{ 'Not available.'|trans }}</p>
             {% endif %}
         </section>
         <section class="card">
-            <header class="card__head"><h2>Recent activity</h2><a href="{{ path('app_admin_audit') }}">Audit log</a></header>
+            <header class="card__head"><h2>{{ 'Recent activity'|trans }}</h2><a href="{{ path('app_admin_audit') }}">{{ 'Audit log'|trans }}</a></header>
             {% if recent is empty %}
-                <p class="empty-line">No administrative action yet.</p>
+                <p class="empty-line">{{ 'No administrative action yet.'|trans }}</p>
             {% else %}
                 <ul class="timeline">
                     {% for e in recent %}

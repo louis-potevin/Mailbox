@@ -1,7 +1,7 @@
 {% extends 'settings/_layout.html.twig' %}
 {% import '_forms.html.twig' as forms %}
 
-{% block title %}{{ theme ? theme.name : 'New theme' }} · Settings · {{ instance().name }}{% endblock %}
+{% block title %}{{ theme ? theme.name : 'New theme'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
 
 {% set groups = {
     'Surfaces': ['bg', 'sidebar', 'surface', 'surface-raised', 'border', 'selection'],
@@ -19,9 +19,9 @@
 
 {% block settings %}
     <header class="page__head">
-        <a class="back-link" href="{{ path('app_settings_appearance') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} Appearance</a>
-        <h1>{{ theme ? 'Edit theme' : 'New ' ~ scheme.value ~ ' theme' }}</h1>
-        <p class="page__intro">Every change shows in the preview. Saving applies the theme to your {{ scheme.value }} mode.</p>
+        <a class="back-link" href="{{ path('app_settings_appearance') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ 'Appearance'|trans }}</a>
+        <h1>{{ theme ? 'Edit theme'|trans : ('New ' ~ scheme.value ~ ' theme')|trans }}</h1>
+        <p class="page__intro">{{ 'Every change shows in the preview. Saving applies the theme.'|trans }}</p>
     </header>
 
     <form class="theme-editor" method="post" action="{{ path('app_settings_theme_save') }}" data-controller="theme-editor" data-action="input->theme-editor#update change->theme-editor#update">
@@ -31,14 +31,14 @@
 
         <div class="theme-editor__controls">
             <div class="field">
-                <label for="theme-name">Name</label>
+                <label for="theme-name">{{ 'Name'|trans }}</label>
                 <input class="input" id="theme-name" name="name" value="{{ name }}" maxlength="60" required>
                 {{ forms.error(errors, 'name') }}
             </div>
 
             {% if not theme %}
                 <div class="field">
-                    <span class="field__label">Start from</span>
+                    <span class="field__label">{{ 'Start from'|trans }}</span>
                     <div class="chip-row">
                         {% for b in builtins %}
                             <a class="chip chip--link" href="{{ path('app_settings_theme_new', {scheme: scheme.value, from: b.id}) }}">{{ b.name }}</a>
@@ -49,14 +49,14 @@
 
             {% for group, keys in groups %}
                 <fieldset class="token-group">
-                    <legend>{{ group }}</legend>
+                    <legend>{{ group|trans }}</legend>
                     {% for key in keys %}
                         {% set field = 'token_' ~ key|replace({'-': '_'}) %}
                         <div class="token-field{{ errors[key] is defined ? ' has-error' }}">
-                            <input type="color" value="{{ values[key] matches '/^#[0-9a-f]{6}$/i' ? values[key] : '#888888' }}" data-theme-editor-target="picker" data-for="{{ field }}" aria-label="{{ key|replace({'-': ' '})|capitalize }} colour picker">
+                            <input type="color" value="{{ values[key] matches '/^#[0-9a-f]{6}$/i' ? values[key] : '#888888' }}" data-theme-editor-target="picker" data-for="{{ field }}" aria-label="{{ (names[key] ?? key|replace({'-': ' '})|capitalize)|trans }}">
                             <div class="token-field__text">
-                                <label for="{{ field }}">{{ names[key] ?? key|replace({'-': ' '})|capitalize }}</label>
-                                <span>{{ help[key] }}</span>
+                                <label for="{{ field }}">{{ (names[key] ?? key|replace({'-': ' '})|capitalize)|trans }}</label>
+                                <span>{{ help[key]|trans }}</span>
                             </div>
                             <input class="input input--mono" id="{{ field }}" name="{{ field }}" value="{{ values[key] }}" data-token="{{ key }}" data-theme-editor-target="token" spellcheck="false" autocomplete="off">
                         </div>
@@ -66,30 +66,30 @@
             {% endfor %}
 
             <fieldset class="token-group">
-                <legend>Shape and type</legend>
+                <legend>{{ 'Shape and type'|trans }}</legend>
                 <div class="field">
-                    <label for="token_font">Font</label>
+                    <label for="token_font">{{ 'Font'|trans }}</label>
                     <select class="input" id="token_font" name="token_font" data-token="font" data-theme-editor-target="token">
                         {% for key in ['plex', 'system', 'humanist', 'geometric', 'serif', 'mono'] %}
-                            <option value="{{ key }}" {{ values['font'] == key ? 'selected' }}>{{ key == 'plex' ? 'IBM Plex Sans' : key|capitalize }}</option>
+                            <option value="{{ key }}" {{ values['font'] == key ? 'selected' }}>{{ key == 'plex' ? 'IBM Plex Sans' : key|capitalize|trans }}</option>
                         {% endfor %}
                     </select>
                 </div>
                 <div class="field">
-                    <label for="token_font_size">Text size <output data-theme-editor-target="sizeOut">{{ values['font-size'] }}</output></label>
-                    <input type="range" min="12" max="20" step="1" value="{{ values['font-size']|replace({'px': ''}) }}" data-theme-editor-target="size" aria-label="Text size">
+                    <label for="token_font_size">{{ 'Text size'|trans }} <output data-theme-editor-target="sizeOut">{{ values['font-size'] }}</output></label>
+                    <input type="range" min="12" max="20" step="1" value="{{ values['font-size']|replace({'px': ''}) }}" data-theme-editor-target="size" aria-label="{{ 'Text size'|trans }}">
                     <input type="hidden" id="token_font_size" name="token_font_size" value="{{ values['font-size'] }}" data-token="font-size" data-theme-editor-target="token">
                 </div>
                 <div class="field">
-                    <label for="token_radius">Corners <output data-theme-editor-target="radiusOut">{{ values['radius'] }}</output></label>
-                    <input type="range" min="0" max="20" step="1" value="{{ values['radius']|replace({'px': ''}) }}" data-theme-editor-target="radius" aria-label="Corner radius">
+                    <label for="token_radius">{{ 'Corners'|trans }} <output data-theme-editor-target="radiusOut">{{ values['radius'] }}</output></label>
+                    <input type="range" min="0" max="20" step="1" value="{{ values['radius']|replace({'px': ''}) }}" data-theme-editor-target="radius" aria-label="{{ 'Corner radius'|trans }}">
                     <input type="hidden" id="token_radius" name="token_radius" value="{{ values['radius'] }}" data-token="radius" data-theme-editor-target="token">
                 </div>
                 <div class="field">
-                    <label for="token_shadow">Shadows</label>
+                    <label for="token_shadow">{{ 'Shadows'|trans }}</label>
                     <select class="input" id="token_shadow" name="token_shadow" data-token="shadow" data-theme-editor-target="token">
                         {% for key in ['none', 'soft', 'strong'] %}
-                            <option value="{{ key }}" {{ values['shadow'] == key ? 'selected' }}>{{ key|capitalize }}</option>
+                            <option value="{{ key }}" {{ values['shadow'] == key ? 'selected' }}>{{ key|capitalize|trans }}</option>
                         {% endfor %}
                     </select>
                 </div>
@@ -98,32 +98,32 @@
             <p class="contrast" data-theme-editor-target="contrast" aria-live="polite"></p>
 
             <div class="form__actions">
-                <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} Save and apply</button>
-                <a class="button button--ghost" href="{{ path('app_settings_appearance') }}">Cancel</a>
+                <button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ 'Save and apply'|trans }}</button>
+                <a class="button button--ghost" href="{{ path('app_settings_appearance') }}">{{ 'Cancel'|trans }}</a>
             </div>
         </div>
 
-        <div class="theme-editor__preview" aria-label="Preview" data-theme-editor-target="preview">
+        <div class="theme-editor__preview" aria-label="{{ 'Preview'|trans }}" data-theme-editor-target="preview">
             <div class="mock">
                 <div class="mock__sidebar">
                     <div class="mock__brand">{{ ux_icon('lucide:mail', {class: 'icon'}) }} {{ instance().name }}</div>
-                    <span class="mock__button">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} New message</span>
-                    <span class="mock__folder is-active">{{ ux_icon('lucide:inbox', {class: 'icon'}) }} Inbox <b>3</b></span>
-                    <span class="mock__folder">{{ ux_icon('lucide:star', {class: 'icon'}) }} Starred</span>
-                    <span class="mock__folder">{{ ux_icon('lucide:send', {class: 'icon'}) }} Sent</span>
-                    <span class="mock__folder">{{ ux_icon('lucide:archive', {class: 'icon'}) }} Archive</span>
+                    <span class="mock__button">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} {{ 'New message'|trans }}</span>
+                    <span class="mock__folder is-active">{{ ux_icon('lucide:inbox', {class: 'icon'}) }} {{ 'Inbox'|trans }} <b>3</b></span>
+                    <span class="mock__folder">{{ ux_icon('lucide:star', {class: 'icon'}) }} {{ 'Starred'|trans }}</span>
+                    <span class="mock__folder">{{ ux_icon('lucide:send', {class: 'icon'}) }} {{ 'Sent'|trans }}</span>
+                    <span class="mock__folder">{{ ux_icon('lucide:archive', {class: 'icon'}) }} {{ 'Archive'|trans }}</span>
                 </div>
                 <div class="mock__main">
-                    <div class="mock__search">{{ ux_icon('lucide:search', {class: 'icon'}) }} Search mail</div>
+                    <div class="mock__search">{{ ux_icon('lucide:search', {class: 'icon'}) }} {{ 'Search mail'|trans }}</div>
                     <div class="mock__card">
-                        <div class="mock__row is-selected"><span class="avatar avatar--small" data-hue="4">AM</span><div><b>Alice Martin</b><span>Quarterly report</span></div><time>11:27</time></div>
-                        <div class="mock__row is-unread"><span class="avatar avatar--small" data-hue="9">CD</span><div><b>Camille Durand</b><span>Dinner on Saturday?</span></div><time>09:15</time></div>
-                        <div class="mock__row"><span class="avatar avatar--small" data-hue="1">SN</span><div><b>SNCF Connect</b><span>Your e-ticket</span></div><time>Mon</time></div>
+                        <div class="mock__row is-selected"><span class="avatar avatar--small" data-hue="4">AM</span><div><b>Alice Martin</b><span>{{ 'Quarterly report'|trans }}</span></div><time>11:27</time></div>
+                        <div class="mock__row is-unread"><span class="avatar avatar--small" data-hue="9">CD</span><div><b>Camille Durand</b><span>{{ 'Dinner on Saturday?'|trans }}</span></div><time>09:15</time></div>
+                        <div class="mock__row"><span class="avatar avatar--small" data-hue="1">SN</span><div><b>SNCF Connect</b><span>{{ 'Your e-ticket'|trans }}</span></div><time>{{ 'now'|date_modify('-3 days')|mail_date }}</time></div>
                         <div class="mock__reader">
-                            <strong>Quarterly report</strong>
-                            <p>Here is the final version, with the figures we discussed on Monday. <a href="#preview">Open the report</a></p>
-                            <span class="mock__chips"><span class="tag tag--success">Sent</span><span class="tag tag--warning">Starred</span><span class="tag tag--danger">Junk</span></span>
-                            <span class="mock__actions"><span class="mock__primary">Reply</span><span class="mock__secondary">Forward</span></span>
+                            <strong>{{ 'Quarterly report'|trans }}</strong>
+                            <p>{{ 'Here is the final version, with the figures we discussed on Monday.'|trans }} <a href="#preview">{{ 'Open the report'|trans }}</a></p>
+                            <span class="mock__chips"><span class="tag tag--success">{{ 'Sent'|trans }}</span><span class="tag tag--warning">{{ 'Starred'|trans }}</span><span class="tag tag--danger">{{ 'Junk'|trans }}</span></span>
+                            <span class="mock__actions"><span class="mock__primary">{{ 'Reply'|trans }}</span><span class="mock__secondary">{{ 'Forward'|trans }}</span></span>
                         </div>
                     </div>
                 </div>

@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
+import { t } from '../i18n.js';
 
 /*
  * An address field as chips, with suggestions from the contacts. The real
@@ -66,7 +67,7 @@ export default class extends Controller {
             const remove = document.createElement('button');
             remove.type = 'button';
             remove.className = 'recipient__remove';
-            remove.setAttribute('aria-label', `Remove ${entry.address}`);
+            remove.setAttribute('aria-label', t('Remove {name}', { name: entry.address }));
             remove.textContent = '×';
             remove.addEventListener('click', () => this.remove(index));
             li.append(label, remove);

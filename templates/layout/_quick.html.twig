@@ -1,0 +1,40 @@
+{# Theme and language, one click away on every page. #}
+{% set prefs = user_settings() %}
+<details class="menu-button" data-controller="dismiss">
+    <summary class="icon-button" title="{{ 'Theme'|trans }}">{{ ux_icon('lucide:palette', {class: 'icon'}) }}</summary>
+    <form class="popover popover--right quick-theme" method="post" action="{{ path('app_preference_theme') }}" data-controller="quick-theme" data-action="change->quick-theme#apply submit->quick-theme#apply">
+        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+        <input type="hidden" name="back" value="{{ app.request.requestUri }}">
+        <div class="segmented" role="radiogroup" aria-label="{{ 'Colour mode'|trans }}">
+            {% for mode, m in {system: ['Auto', 'monitor'], light: ['Light', 'sun'], dark: ['Dark', 'moon']} %}
+                <label><input type="radio" name="color_mode" value="{{ mode }}" {{ prefs.colorMode == mode ? 'checked' }}><span>{{ ux_icon('lucide:' ~ m[1], {class: 'icon'}) }} {{ m[0]|trans }}</span></label>
+            {% endfor %}
+        </div>
+        {% for scheme, themes in theme_choices() %}
+            {% set selected = scheme == 'light' ? prefs.lightTheme : prefs.darkTheme %}
+            <fieldset>
+                <legend>{{ (scheme == 'light' ? 'Light theme' : 'Dark theme')|trans }}</legend>
+                {% for theme in themes %}
+                    <label class="theme-choice">
+                        <input type="radio" name="{{ scheme }}_theme" value="{{ theme.id }}" {{ selected == theme.id ? 'checked' }}>
+                        <span class="theme-swatch theme-preview--{{ theme.id }}" aria-hidden="true"></span>
+                        <span>{{ theme.name|trans }}</span>
+                        {{ ux_icon('lucide:check', {class: 'icon'}) }}
+                    </label>
+                {% endfor %}
+            </fieldset>
+        {% endfor %}
+        <a class="quick-theme__more" href="{{ path('app_settings_appearance') }}">{{ 'All appearance settings'|trans }}</a>
+        <noscript><button class="button">{{ 'Save'|trans }}</button></noscript>
+    </form>
+</details>
+<details class="menu-button" data-controller="dismiss">
+    <summary class="icon-button language-button" title="{{ 'Language'|trans }}">{{ app.request.locale|upper }}</summary>
+    <form class="popover popover--right menu" method="post" action="{{ path('app_preference_language') }}" data-turbo="false">
+        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+        <input type="hidden" name="back" value="{{ app.request.requestUri }}">
+        {% for code, name in {auto: 'Same as browser'|trans, en: 'English', fr: 'Français'} %}
+            <button name="language" value="{{ code }}" {% if code != 'auto' %}lang="{{ code }}"{% endif %}>{{ name }} {% if prefs.language == code %}{{ ux_icon('lucide:check', {class: 'icon menu__check'}) }}{% endif %}</button>
+        {% endfor %}
+    </form>
+</details>

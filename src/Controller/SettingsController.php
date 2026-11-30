@@ -32,6 +32,8 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
+use function Symfony\Component\Translation\t;
+
 /**
  * Every personal setting, one section per page. Each form posts back to its
  * page with a CSRF token; changes are validated before they are saved.
@@ -171,7 +173,7 @@ final class SettingsController extends AbstractController
             $settings->setColorMode($scheme->value);
         }
         $this->settings->save($settings);
-        $this->addFlash('saved', sprintf('Theme “%s” saved and applied', $theme->getName()));
+        $this->addFlash('saved', t('Theme “{name}” saved and applied', ['name' => $theme->getName()]));
 
         return $this->redirectToRoute('app_settings_theme_edit', ['id' => $theme->getId()], Response::HTTP_SEE_OTHER);
     }
@@ -241,6 +243,7 @@ final class SettingsController extends AbstractController
             $settings->signatureOnReplies = $p->getBoolean('signature_on_replies');
             $settings->defaultReply = $p->getString('default_reply');
             $settings->undoSendSeconds = $p->getInt('undo_send_seconds');
+            $settings->language = $p->getString('language', $settings->language);
 
             return $this->saveSettings($settings, 'account', 'Account saved');
         }
@@ -377,7 +380,7 @@ final class SettingsController extends AbstractController
                 }
                 $this->blocked->remove($entry);
                 $this->agent->syncUserRules($address);
-                $this->addFlash('done', sprintf('%s unblocked', $entry->pattern));
+                $this->addFlash('done', t('{address} unblocked', ['address' => $entry->pattern]));
             } else {
                 $entry = new BlockedSender($address, $address);
                 $entry->setPattern($p->getString('pattern'));
@@ -394,7 +397,7 @@ final class SettingsController extends AbstractController
                 } else {
                     $this->blocked->save($entry);
                     $this->agent->syncUserRules($address);
-                    $this->addFlash('saved', sprintf('%s blocked', $entry->pattern));
+                    $this->addFlash('saved', t('{address} blocked', ['address' => $entry->pattern]));
                 }
             }
 

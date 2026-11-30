@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
+import { t } from '../i18n.js';
 
 /* Attachments by button or drag and drop, listed before sending. */
 export default class extends Controller {
@@ -55,7 +56,7 @@ export default class extends Controller {
             const remove = document.createElement('button');
             remove.type = 'button';
             remove.className = 'recipient__remove';
-            remove.setAttribute('aria-label', `Remove ${file.name}`);
+            remove.setAttribute('aria-label', t('Remove {name}', { name: file.name }));
             remove.textContent = '×';
             remove.addEventListener('click', () => this.remove(index));
             li.append(name, size, remove);
@@ -63,7 +64,7 @@ export default class extends Controller {
         });
         this.listTarget.replaceChildren(...this.kept, ...items);
         this.zoneTarget.hidden = total <= this.maxValue;
-        this.zoneTarget.textContent = `Too large: ${this.size(total)} of ${this.size(this.maxValue)} allowed`;
+        this.zoneTarget.textContent = t('Too large: {size} of {max} allowed', { size: this.size(total), max: this.size(this.maxValue) });
         this.element.dispatchEvent(new Event('input', { bubbles: true }));
     }
 

@@ -22,6 +22,8 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
+use function Symfony\Component\Translation\t;
+
 final class MailboxController extends AbstractController
 {
     public function __construct(
@@ -63,7 +65,7 @@ final class MailboxController extends AbstractController
 
         return [
             'view' => 'folder',
-            'title' => $folder->isInbox() ? 'Inbox' : $folder->name,
+            'title' => $folder->isInbox() ? 'folder.Inbox' : (null !== $folder->specialUse ? 'folder.'.ltrim($folder->specialUse, '\\') : $folder->name),
             'current' => $folder,
             'query' => $query->raw,
             'filter' => $filter,
@@ -300,7 +302,7 @@ final class MailboxController extends AbstractController
             throw new BadRequestHttpException('Only Trash and Junk can be emptied.');
         }
         $count = $this->writer->emptyFolder($path);
-        $this->addFlash('done', sprintf('%d %s deleted for good', $count, 1 === $count ? 'message' : 'messages'));
+        $this->addFlash('done', t('done.deleted', ['n' => $count]));
 
         return $this->redirectToRoute('app_folder', ['path' => $path], Response::HTTP_SEE_OTHER);
     }

@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
+import { t } from '../i18n.js';
 
 /*
  * Theme editor: every change is shown in the preview at once, and the
@@ -68,9 +69,9 @@ export default class extends Controller {
         const problems = [];
         for (const [fg, bg, label, minimum] of PAIRS) {
             const ratio = this.ratio(values[fg], values[bg]);
-            if (ratio !== null && ratio < minimum) problems.push(`${label}: ${ratio.toFixed(1)}:1 (needs ${minimum}:1)`);
+            if (ratio !== null && ratio < minimum) problems.push(`${t(label)}: ${ratio.toFixed(1)}:1 (< ${minimum}:1)`);
         }
-        this.contrastTarget.textContent = problems.length ? `Hard to read — ${problems.join(' · ')}` : 'All main colour pairs are readable.';
+        this.contrastTarget.textContent = problems.length ? t('Hard to read: {list}', { list: problems.join(' · ') }) : t('All main colour pairs are readable.');
         this.contrastTarget.classList.toggle('is-bad', problems.length > 0);
     }
 

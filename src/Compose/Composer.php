@@ -16,6 +16,7 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mime\Address as MimeAddress;
 use Symfony\Component\Mime\Email;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Prepares, saves and sends the messages users write.
@@ -34,6 +35,7 @@ final class Composer
         private readonly MailboxReader $reader,
         private readonly BodySanitizer $sanitizer,
         private readonly ContactRepository $contacts,
+        private readonly TranslatorInterface $translator,
         #[Autowire(param: 'mailbox.smtp_host')] private readonly string $smtpHost,
         #[Autowire(param: 'mailbox.smtp_port')] private readonly int $smtpPort,
         #[Autowire(param: 'mailbox.tls_verify')] private readonly bool $verifyTls,
@@ -159,7 +161,8 @@ final class Composer
         try {
             $sent = Transport::fromDsn($dsn)->send($email);
         } catch (TransportExceptionInterface $e) {
-            throw new ComposeException(self::explain($e), 0, $e);
+            [$text, $parameters] = self::explain($e);
+            throw new ComposeException($text, $parameters, $e);
         }
 
         $client = $this->mailbox->client();
@@ -222,10 +225,10 @@ final class Composer
         foreach (['to' => $draft->to, 'cc' => $draft->cc, 'bcc' => $draft->bcc] as $field => $value) {
             [$valid, $invalid] = AddressList::parse($value);
             if ($forSending && [] !== $invalid) {
-                throw new ComposeException(sprintf('Check the address%s: %s', \count($invalid) > 1 ? 'es' : '', implode(', ', $invalid)));
+                throw new ComposeException('Check the address: {list}', ['list' => implode(', ', $invalid)]);
             }
             if (\count($valid) > AddressList::MAX) {
-                throw new ComposeException(sprintf('At most %d recipients per field.', AddressList::MAX));
+                throw new ComposeException('At most {n} recipients per field.', ['n' => AddressList::MAX]);
             }
             $mime = array_map(static fn (Address $a) => new MimeAddress($a->address, $a->name), $valid);
             if ([] !== $mime) {
@@ -263,7 +266,7 @@ final class Composer
             $email->attachFromPath($upload->getPathname(), self::uploadName($upload->getClientOriginalName()), $upload->getMimeType() ?? 'application/octet-stream');
         }
         if ($total > self::MAX_ATTACHMENTS_BYTES) {
-            throw new ComposeException(sprintf('Attachments are limited to %d MB per message.', self::MAX_ATTACHMENTS_BYTES / 1024 / 1024));
+            throw new ComposeException('Attachments are limited to {n} MB per message.', ['n' => (int) (self::MAX_ATTACHMENTS_BYTES / 1024 / 1024)]);
         }
 
         return $email;
@@ -282,29 +285,38 @@ final class Composer
     private function quotedBlock(MessageView $original): string
     {
         $sender = $original->sender();
-        $intro = sprintf(
-            'On %s, %s wrote:',
-            $original->date?->setTimezone(new \DateTimeZone($this->timezone))->format('D j M Y \a\t H:i') ?? 'an unknown date',
-            htmlspecialchars(null === $sender ? 'someone' : (string) $sender),
-        );
+        $intro = htmlspecialchars($this->translator->trans('On {date}, {name} wrote:', [
+            'date' => $this->date($original),
+            'name' => (string) ($sender ?? '?'),
+        ]));
 
         return '<div data-quote="1"><p>'.$intro.'</p><blockquote>'.$this->originalBody($original).'</blockquote></div>';
     }
 
     private function forwardedBlock(MessageView $original): string
     {
+        $t = $this->translator;
         $lines = [
-            '---------- Forwarded message ----------',
-            'From: '.implode(', ', array_map('strval', $original->from)),
-            'Date: '.($original->date?->setTimezone(new \DateTimeZone($this->timezone))->format('D j M Y \a\t H:i') ?? ''),
-            'Subject: '.$original->subject,
-            'To: '.implode(', ', array_map('strval', $original->to)),
+            '---------- '.$t->trans('Forwarded message').' ----------',
+            $t->trans('From').': '.implode(', ', array_map('strval', $original->from)),
+            $t->trans('Date').': '.$this->date($original),
+            $t->trans('Subject').': '.$original->subject,
+            $t->trans('To').': '.implode(', ', array_map('strval', $original->to)),
         ];
         if ([] !== $original->cc) {
             $lines[] = 'Cc: '.implode(', ', array_map('strval', $original->cc));
         }
 
         return '<div class="forwarded"><p>'.implode('<br>', array_map(static fn (string $l) => htmlspecialchars($l), $lines)).'</p>'.$this->originalBody($original).'</div>';
+    }
+
+    private function date(MessageView $message): string
+    {
+        if (null === $message->date) {
+            return '?';
+        }
+
+        return (string) (new \IntlDateFormatter($this->translator->getLocale(), \IntlDateFormatter::MEDIUM, \IntlDateFormatter::SHORT, $this->timezone))->format($message->date);
     }
 
     private function originalBody(MessageView $original): string
@@ -345,17 +357,21 @@ final class Composer
         return '' === $name ? 'attachment' : mb_substr($name, 0, 200);
     }
 
-    private static function explain(TransportExceptionInterface $e): string
+    /**
+     * @return array{0: string, 1: array<string, string>} message and its parameters
+     */
+    private static function explain(TransportExceptionInterface $e): array
     {
         $text = $e->getMessage();
+        $reply = ['reply' => self::serverReply($text)];
 
         return match (true) {
-            str_contains($text, '535') || stripos($text, 'authentication') !== false => 'The mail server refused your credentials. Sign out and in again.',
-            str_contains($text, '553') || str_contains($text, 'not owned by user') => 'The mail server does not let you send from this address.',
-            str_contains($text, '550') || str_contains($text, '554') => 'The mail server refused a recipient: '.self::serverReply($text),
-            str_contains($text, '552') => 'The message is too large for the mail server.',
-            stripos($text, 'Connection') !== false => 'Cannot reach the mail server to send. Try again in a moment.',
-            default => 'The message could not be sent: '.self::serverReply($text),
+            str_contains($text, '535') || false !== stripos($text, 'authentication') => ['The mail server refused your credentials. Sign out and in again.', []],
+            str_contains($text, '553') || str_contains($text, 'not owned by user') => ['The mail server does not let you send from this address.', []],
+            str_contains($text, '550') || str_contains($text, '554') => ['The mail server refused a recipient: {reply}', $reply],
+            str_contains($text, '552') => ['The message is too large for the mail server.', []],
+            false !== stripos($text, 'Connection') => ['Cannot reach the mail server to send. Try again in a moment.', []],
+            default => ['The message could not be sent: {reply}', $reply],
         };
     }
 

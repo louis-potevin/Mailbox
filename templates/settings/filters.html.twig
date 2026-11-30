@@ -1,23 +1,23 @@
 {% extends 'settings/_layout.html.twig' %}
 {% import '_forms.html.twig' as forms %}
 
-{% block title %}Filters · Settings · {{ instance().name }}{% endblock %}
+{% block title %}{{ 'Filters'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block settings %}
     <header class="page__head page__head--actions">
         <div>
-            <h1>Filters</h1>
-            <p class="page__intro">Rules applied by the server when a message arrives, in this order, even when Mailbox is closed.</p>
+            <h1>{{ 'Filters'|trans }}</h1>
+            <p class="page__intro">{{ 'Rules applied by the server when a message arrives, in this order, even when Mailbox is closed.'|trans }}</p>
         </div>
-        <a class="button button--primary" href="{{ path('app_settings_filters_new') }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }} New filter</a>
+        <a class="button button--primary" href="{{ path('app_settings_filters_new') }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }} {{ 'New filter'|trans }}</a>
     </header>
     {{ forms.agent_notice(agent, 'Filters') }}
 
     {% if filters is empty %}
         <div class="empty">
             {{ ux_icon('lucide:filter', {class: 'icon empty__icon'}) }}
-            <p class="empty__title">No filters yet</p>
-            <p class="empty__text">Sort newsletters, invoices or notifications automatically. Tip: open a message, then “More › Filter messages like this”.</p>
+            <p class="empty__title">{{ 'No filters yet'|trans }}</p>
+            <p class="empty__text">{{ 'Sort newsletters, invoices or notifications automatically. Tip: open a message, then “More › Filter messages like this”.'|trans }}</p>
         </div>
     {% else %}
         <ol class="item-list">
@@ -26,21 +26,21 @@
                     <span class="item__index">{{ loop.index }}</span>
                     <div class="item__main">
                         <a href="{{ path('app_settings_filters_edit', {id: f.id}) }}"><strong>{{ f.name }}</strong></a>
-                        <span class="item__meta">{{ f.summary }}</span>
+                        <span class="item__meta">{{ filter_summary(f) }}</span>
                     </div>
                     {% for move in ['up', 'down'] %}
                         <form method="post" action="{{ path('app_settings_filters_do', {id: f.id, do: move}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
-                            <button class="icon-button icon-button--small" title="Move {{ move }}" {% if (move == 'up' and loop.parent.loop.first) or (move == 'down' and loop.parent.loop.last) %}disabled{% endif %}>{{ ux_icon(move == 'up' ? 'lucide:arrow-up' : 'lucide:arrow-down', {class: 'icon'}) }}</button>
+                            <button class="icon-button icon-button--small" title="{{ ('Move ' ~ move)|trans }}" {% if (move == 'up' and loop.parent.loop.first) or (move == 'down' and loop.parent.loop.last) %}disabled{% endif %}>{{ ux_icon(move == 'up' ? 'lucide:arrow-up' : 'lucide:arrow-down', {class: 'icon'}) }}</button>
                         </form>
                     {% endfor %}
                     <form method="post" action="{{ path('app_settings_filters_do', {id: f.id, do: 'toggle'}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
-                        <button class="switch-button" role="switch" aria-checked="{{ f.enabled ? 'true' : 'false' }}" title="{{ f.enabled ? 'Turn off' : 'Turn on' }}"><span></span></button>
+                        <button class="switch-button" role="switch" aria-checked="{{ f.enabled ? 'true' : 'false' }}" title="{{ f.enabled ? 'Turn off'|trans : 'Turn on'|trans }}"><span></span></button>
                     </form>
-                    <form method="post" action="{{ path('app_settings_filters_do', {id: f.id, do: 'delete'}) }}" data-controller="confirm" data-confirm-message-value="Delete the filter “{{ f.name }}”?">
+                    <form method="post" action="{{ path('app_settings_filters_do', {id: f.id, do: 'delete'}) }}" data-controller="confirm" data-confirm-message-value="{{ 'Delete “{name}”?'|trans({name: f.name}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
-                        <button class="icon-button" title="Delete">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+                        <button class="icon-button" title="{{ 'Delete'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
                     </form>
                 </li>
             {% endfor %}

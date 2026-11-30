@@ -127,7 +127,7 @@ select.input { padding-right: 2rem; }
 .input-group--button .input { border-radius: var(--mb-radius); padding-right: 2.6rem; }
 .input-group--button .icon-button { position: absolute; right: 0.15rem; top: 50%; transform: translateY(-50%); }
 
-.field { display: grid; gap: 0.35rem; }
+.field { display: grid; gap: 0.35rem; align-content: start; }
 .field label, .field__label { font-weight: 600; font-size: 0.92em; }
 .field label output { margin-left: 0.35rem; color: var(--mb-text-muted); font-weight: 500; }
 .field__help { color: var(--mb-text-muted); font-size: 0.86em; }
@@ -830,4 +830,30 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
   .token-field { grid-template-columns: auto minmax(0, 1fr); }
   .token-field > .input { grid-column: 1 / -1; }
   .table { display: block; overflow-x: auto; }
+}
+
+/* ---------- 16. Theme and language menus ---------------------------------------- */
+
+.language-button { font-size: 12px; font-weight: 600; cursor: pointer; }
+.quick-theme { width: 17rem; padding: 12px; display: grid; gap: 12px; max-height: min(36rem, 80vh); }
+.quick-theme .segmented { width: 100%; }
+.quick-theme .segmented label { flex: 1; }
+.quick-theme .segmented span { width: 100%; justify-content: center; padding: 4px 6px; }
+.quick-theme fieldset { margin: 0; padding: 0; border: 0; }
+.quick-theme legend { padding: 0 0 4px; color: var(--mb-text-muted); font-size: 0.93em; font-weight: 500; }
+.quick-theme__more { font-size: 0.93em; }
+.theme-choice { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 8px; border-radius: var(--mb-radius); cursor: pointer; }
+.theme-choice:hover { background: var(--mb-accent-soft); }
+.theme-choice input { position: absolute; opacity: 0; }
+.theme-choice .icon { margin-left: auto; color: var(--mb-accent); visibility: hidden; }
+.theme-choice input:checked ~ .icon { visibility: visible; }
+.theme-choice:has(:focus-visible) { outline: 2px solid var(--mb-focus); }
+.auth { align-content: center; gap: 16px; }
+.auth__languages { display: flex; gap: 4px; }
+.auth__languages a { padding: 4px 10px; border-radius: var(--mb-radius); color: var(--mb-text-muted); text-decoration: none; }
+.auth__languages a[aria-current] { color: var(--mb-text); font-weight: 500; }
+
+@media (max-width: 56rem) {
+  .topbar .popover { position: fixed; top: calc(var(--mb-header) + 4px); left: 8px; right: 8px; width: auto; max-width: none; }
+  .topbar__actions { gap: 0; }
 }

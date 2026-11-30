@@ -25,6 +25,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
+use function Symfony\Component\Translation\t;
+
 /**
  * Administration of the instance: accounts, instance-wide block list,
  * server settings, DNS, branding, audit log. Every change is recorded.
@@ -107,11 +109,11 @@ final class AdminController extends AbstractController
                         throw new \InvalidArgumentException('Passwords need at least 12 characters.');
                     }
                     if (!str_ends_with($address, '@'.$this->domain)) {
-                        throw new \InvalidArgumentException(sprintf('Accounts must be on %s.', $this->domain));
+                        throw new \InvalidArgumentException('Accounts must be on the domain of this instance.');
                     }
                     $this->agent->createAccount($address, $password, max(0, $p->getInt('quota_mb', $this->instance->current()->defaultQuotaMb)));
                     $this->audit->record('account.create', $address, ['quota_mb' => $p->getInt('quota_mb')]);
-                    $this->addFlash('saved', $generated ? sprintf('%s created. Temporary password: %s', $address, $password) : sprintf('%s created', $address));
+                    $this->addFlash('saved', $generated ? t('{address} created. Temporary password: {password}', ['address' => $address, 'password' => $password]) : t('{address} created', ['address' => $address]));
                     break;
                 case 'password':
                     $password = $p->getString('password') ?: self::generatePassword();
@@ -120,7 +122,7 @@ final class AdminController extends AbstractController
                     }
                     $this->agent->setPassword($address, $password);
                     $this->audit->record('account.password', $address);
-                    $this->addFlash('saved', '' === $p->getString('password') ? sprintf('New password for %s: %s', $address, $password) : 'Password changed');
+                    $this->addFlash('saved', '' === $p->getString('password') ? t('New password for {address}: {password}', ['address' => $address, 'password' => $password]) : 'Password changed');
                     break;
                 case 'disable':
                 case 'enable':
@@ -129,7 +131,7 @@ final class AdminController extends AbstractController
                     }
                     $this->agent->setEnabled($address, 'enable' === $do);
                     $this->audit->record('account.'.$do, $address);
-                    $this->addFlash('saved', sprintf('%s %sd', $address, $do));
+                    $this->addFlash('saved', t('{address} '.$do.'d', ['address' => $address]));
                     break;
                 case 'quota':
                     $this->agent->setQuota($address, max(0, $p->getInt('quota_mb')));
@@ -145,7 +147,7 @@ final class AdminController extends AbstractController
                     }
                     $this->agent->deleteAccount($address);
                     $this->audit->record('account.delete', $address);
-                    $this->addFlash('done', sprintf('%s deleted', $address));
+                    $this->addFlash('done', t('{address} deleted', ['address' => $address]));
                     break;
                 default:
                     throw new BadRequestHttpException('Unknown operation.');
@@ -172,7 +174,7 @@ final class AdminController extends AbstractController
                 }
                 $this->blocked->remove($entry);
                 $this->audit->record('blocklist.remove', $entry->pattern);
-                $this->addFlash('done', sprintf('%s unblocked for everyone', $entry->pattern));
+                $this->addFlash('done', t('{address} unblocked for everyone', ['address' => $entry->pattern]));
             } else {
                 $entry = new BlockedSender(null, (string) $this->getUser()?->getUserIdentifier());
                 $entry->setPattern($p->getString('pattern'));
@@ -188,7 +190,7 @@ final class AdminController extends AbstractController
                 } else {
                     $this->blocked->save($entry);
                     $this->audit->record('blocklist.add', $entry->pattern, ['action' => $entry->action]);
-                    $this->addFlash('saved', sprintf('%s blocked for everyone', $entry->pattern));
+                    $this->addFlash('saved', t('{address} blocked for everyone', ['address' => $entry->pattern]));
                 }
             }
             $this->pushBlocklist();
@@ -225,7 +227,7 @@ final class AdminController extends AbstractController
                 $this->agent->applySettings($settings);
                 $this->addFlash('saved', 'Server settings saved and applied');
             } catch (AgentException $e) {
-                $this->addFlash('error', 'Saved, but not applied: '.$e->getMessage());
+                $this->addFlash('error', t('Saved, but not applied: {reason}', ['reason' => t($e->getMessage())]));
             }
 
             return $this->redirectToRoute('app_admin_server', status: Response::HTTP_SEE_OTHER);
@@ -245,6 +247,7 @@ final class AdminController extends AbstractController
             'checks' => $this->dns->run($status['dkim'] ?? null),
             'domain' => $this->dns->domain(),
             'hostname' => $this->dns->hostname(),
+            'parameters' => $this->dns->parameters(),
         ]);
     }
 
@@ -328,7 +331,7 @@ final class AdminController extends AbstractController
                 $this->blocked->forOwner(null),
             ));
         } catch (AgentException $e) {
-            $this->addFlash('error', 'Saved, but the mail server was not updated: '.$e->getMessage());
+            $this->addFlash('error', t('Saved, but not applied: {reason}', ['reason' => t($e->getMessage())]));
         }
     }
 

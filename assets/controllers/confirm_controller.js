@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
+import { t } from '../i18n.js';
 
 /*
  * Asks before an irreversible action. On a form, guards its submission; on
@@ -10,7 +11,7 @@ export default class extends Controller {
     connect() {
         this.guard = (event) => {
             if (document.body.dataset.confirm === 'off') return;
-            if (!window.confirm(this.messageValue || 'Are you sure?')) {
+            if (!window.confirm(this.messageValue || t('Are you sure?'))) {
                 event.preventDefault();
                 event.stopImmediatePropagation();
             }

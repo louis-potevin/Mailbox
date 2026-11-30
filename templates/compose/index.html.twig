@@ -1,6 +1,6 @@
 {% extends 'layout/app.html.twig' %}
 
-{% block title %}{{ {reply: 'Reply', all: 'Reply all', forward: 'Forward'}[draft.mode] ?? 'New message' }} · {{ instance().name }}{% endblock %}
+{% block title %}{{ ({reply: 'Reply', all: 'Reply all', forward: 'Forward'}[draft.mode] ?? 'New message')|trans }} · {{ instance().name }}{% endblock %}
 
 {% block sidebar %}{{ include('mailbox/_sidebar.html.twig') }}{% endblock %}
 

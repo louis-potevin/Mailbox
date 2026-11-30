@@ -6,12 +6,15 @@ namespace App\Twig;
 
 use App\Entity\InstanceSettings;
 use App\Entity\Label;
+use App\Entity\MailFilter;
 use App\Mail\FolderView;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\LabelRepository;
 use App\Security\MailUser;
+use App\Theme\ThemeCatalog;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
@@ -37,6 +40,8 @@ final class MailExtension extends AbstractExtension
         private readonly Security $security,
         private readonly LabelRepository $labelRepository,
         private readonly InstanceSettingsRepository $instanceRepository,
+        private readonly TranslatorInterface $translator,
+        private readonly ThemeCatalog $themes,
         #[Autowire(env: 'MAILBOX_TIMEZONE')] private readonly string $timezone,
     ) {
     }
@@ -47,7 +52,7 @@ final class MailExtension extends AbstractExtension
             new TwigFilter('initials', self::initials(...)),
             new TwigFilter('avatar_hue', self::avatarHue(...)),
             new TwigFilter('mail_date', $this->mailDate(...)),
-            new TwigFilter('file_size', self::fileSize(...)),
+            new TwigFilter('file_size', $this->fileSize(...)),
             new TwigFilter('mail_text', self::mailText(...), ['is_safe' => ['html']]),
         ];
     }
@@ -56,6 +61,9 @@ final class MailExtension extends AbstractExtension
     {
         return [
             new TwigFunction('dom_id', self::domId(...)),
+            new TwigFunction('folder_name', $this->folderName(...)),
+            new TwigFunction('filter_summary', $this->filterSummary(...)),
+            new TwigFunction('theme_choices', $this->themeChoices(...)),
             new TwigFunction('folder_icon', self::folderIcon(...)),
             new TwigFunction('user_labels', $this->userLabels(...)),
             new TwigFunction('labels_of', $this->labelsOf(...)),
@@ -111,9 +119,9 @@ final class MailExtension extends AbstractExtension
 
         return match (true) {
             0 === $days, $days > 0 => $local->format('H:i'),
-            -1 === $days => 'Yesterday',
-            $days > -7 => $local->format('D'),
-            $local->format('Y') === $today->format('Y') => $local->format('j M'),
+            -1 === $days => $this->translator->trans('Yesterday'),
+            $days > -7 => $this->format($local, 'EEE'),
+            $local->format('Y') === $today->format('Y') => $this->format($local, 'd MMM'),
             default => $local->format('d/m/Y'),
         };
     }
@@ -164,17 +172,63 @@ final class MailExtension extends AbstractExtension
         return $out;
     }
 
-    public static function fileSize(int|float|null $bytes): string
+    public function fileSize(int|float|null $bytes): string
     {
         $bytes = (float) $bytes;
         foreach (['B', 'KB', 'MB', 'GB'] as $unit) {
             if ($bytes < 1024 || 'GB' === $unit) {
-                return ('B' === $unit ? (string) (int) $bytes : number_format($bytes, $bytes < 10 ? 1 : 0)).' '.$unit;
+                $number = new \NumberFormatter($this->translator->getLocale(), \NumberFormatter::DECIMAL);
+                $number->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 'B' !== $unit && $bytes < 10 ? 1 : 0);
+
+                return $number->format($bytes).' '.$this->translator->trans($unit);
             }
             $bytes /= 1024;
         }
 
         return '';
+    }
+
+    private function format(\DateTimeInterface $date, string $pattern): string
+    {
+        $formatter = new \IntlDateFormatter($this->translator->getLocale(), \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, $this->timezone, null, $pattern);
+
+        return rtrim((string) $formatter->format($date), '.');
+    }
+
+    /**
+     * Name of a folder: special ones are translated, the others are the
+     * user's own words.
+     */
+    public function folderName(FolderView $folder, bool $full = false): string
+    {
+        return match (true) {
+            $folder->isInbox() => $this->translator->trans('folder.Inbox'),
+            null !== $folder->specialUse => $this->translator->trans('folder.'.ltrim($folder->specialUse, '\\')),
+            default => $full ? $folder->fullName() : $folder->name,
+        };
+    }
+
+    public function filterSummary(MailFilter $filter): string
+    {
+        $t = $this->translator;
+        $conditions = array_map(static fn (array $c) => sprintf('%s %s “%s”', mb_strtolower($t->trans(MailFilter::FIELDS[$c['field']] ?? $c['field'])), $t->trans(MailFilter::OPERATORS[$c['operator']] ?? $c['operator']), $c['value']), $filter->conditions);
+        $actions = array_map(static fn (array $a) => mb_strtolower($t->trans(MailFilter::ACTIONS[$a['type']] ?? $a['type'])).('' !== $a['value'] && 'label' !== $a['type'] ? ' '.$a['value'] : ''), $filter->actions);
+
+        return sprintf('%s → %s', implode(' '.$t->trans($filter->matchAll ? 'and' : 'or').' ', $conditions), implode(', ', $actions));
+    }
+
+    /**
+     * @return array<string, list<\App\Theme\Theme>> themes the user can choose, by scheme
+     */
+    public function themeChoices(): array
+    {
+        $user = $this->security->getUser();
+        $choices = ['light' => [], 'dark' => []];
+        foreach ($this->themes->available($user instanceof MailUser ? $user->getAddress() : null) as $theme) {
+            $choices[$theme->scheme->value][] = $theme;
+        }
+
+        return $choices;
     }
 
     public static function folderIcon(FolderView $folder): string

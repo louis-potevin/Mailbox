@@ -22,28 +22,28 @@
     <input type="hidden" name="references" value="{{ draft.references|join(' ') }}">
 
     <header class="compose__bar">
-        <span class="compose__title" data-action="click->compose#restore">{{ heading }}</span>
+        <span class="compose__title" data-action="click->compose#restore">{{ heading|trans }}</span>
         {% if variant == 'page' %}
-            <a class="icon-button" href="{{ path('app_mailbox') }}" title="Close">{{ ux_icon('lucide:x', {class: 'icon'}) }}</a>
+            <a class="icon-button" href="{{ path('app_mailbox') }}" title="{{ 'Close'|trans }}">{{ ux_icon('lucide:x', {class: 'icon'}) }}</a>
         {% else %}
-            <button type="button" class="icon-button compose__only-inline" data-action="compose#popOut" title="Open in a window">{{ ux_icon('lucide:picture-in-picture-2', {class: 'icon'}) }}</button>
-            <button type="button" class="icon-button compose__only-dock" data-action="compose#minimize" title="Minimise">{{ ux_icon('lucide:minus', {class: 'icon'}) }}</button>
-            <button type="button" class="icon-button compose__only-dock" data-action="compose#maximize" title="Enlarge">{{ ux_icon('lucide:maximize-2', {class: 'icon'}) }}</button>
-            <button class="icon-button" name="action" value="save" formnovalidate title="Close and keep the draft">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>
+            <button type="button" class="icon-button compose__only-inline" data-action="compose#popOut" title="{{ 'Open in a window'|trans }}">{{ ux_icon('lucide:picture-in-picture-2', {class: 'icon'}) }}</button>
+            <button type="button" class="icon-button compose__only-dock" data-action="compose#minimize" title="{{ 'Minimise'|trans }}">{{ ux_icon('lucide:minus', {class: 'icon'}) }}</button>
+            <button type="button" class="icon-button compose__only-dock" data-action="compose#maximize" title="{{ 'Enlarge'|trans }}">{{ ux_icon('lucide:maximize-2', {class: 'icon'}) }}</button>
+            <button class="icon-button" name="action" value="save" formnovalidate title="{{ 'Close and keep the draft'|trans }}">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>
         {% endif %}
     </header>
 
     <div class="compose__content">
-        {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error }}</span></p>{% endif %}
+        {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
 
         <div class="compose__fields">
             {% if prefs.displayName %}
-                <div class="compose__field compose__field--from"><span class="compose__label">From</span><span>{{ prefs.displayName }} <span class="muted">{{ app.user.address }}</span></span></div>
+                <div class="compose__field compose__field--from"><span class="compose__label">{{ 'From'|trans }}</span><span>{{ prefs.displayName }} <span class="muted">{{ app.user.address }}</span></span></div>
             {% endif %}
             {% for field in ['to', 'cc', 'bcc'] %}
                 {% set value = attribute(draft, field) %}
                 <div class="compose__field" {% if field != 'to' and value is empty %}hidden{% endif %} data-compose-target="{{ field }}Row">
-                    <label class="compose__label" for="{{ id }}-{{ field }}">{{ field|capitalize }}</label>
+                    <label class="compose__label" for="{{ id }}-{{ field }}">{{ field|capitalize|trans }}</label>
                     <div class="recipients" data-controller="recipients" data-recipients-url-value="{{ path('app_contacts_suggest') }}">
                         <input type="hidden" name="{{ field }}" value="{{ value }}" data-recipients-target="value">
                         <ul class="recipients__chips" data-recipients-target="chips"></ul>
@@ -56,38 +56,38 @@
                     </div>
                     {% if field == 'to' %}
                         <span class="compose__toggles">
-                            {% if draft.cc is empty %}<button type="button" class="link-button" data-action="compose#show" data-compose-row-param="cc">Cc</button>{% endif %}
-                            {% if draft.bcc is empty %}<button type="button" class="link-button" data-action="compose#show" data-compose-row-param="bcc">Bcc</button>{% endif %}
+                            {% if draft.cc is empty %}<button type="button" class="link-button" data-action="compose#show" data-compose-row-param="cc">{{ 'Cc'|trans }}</button>{% endif %}
+                            {% if draft.bcc is empty %}<button type="button" class="link-button" data-action="compose#show" data-compose-row-param="bcc">{{ 'Bcc'|trans }}</button>{% endif %}
                         </span>
                     {% endif %}
                 </div>
             {% endfor %}
             <div class="compose__field compose__field--subject">
-                <label class="compose__label" for="{{ id }}-subject">Subject</label>
+                <label class="compose__label" for="{{ id }}-subject">{{ 'Subject'|trans }}</label>
                 <input id="{{ id }}-subject" class="compose__subject" name="subject" value="{{ draft.subject }}" maxlength="300" autocomplete="off">
             </div>
         </div>
 
         <div class="editor" data-controller="editor">
-            <div class="editor__area" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message"
+            <div class="editor__area" contenteditable="true" role="textbox" aria-multiline="true" aria-label="{{ 'Message'|trans }}"
                  data-editor-target="area" {% if draft.to is not empty %}data-compose-target="focus"{% endif %}
                  data-action="input->editor#sync keydown->editor#key paste->editor#paste">{{ draft.html|raw }}</div>
-            <button type="button" class="editor__more" data-editor-target="more" data-action="editor#unfold" title="Show the quoted message" hidden>•••</button>
+            <button type="button" class="editor__more" data-editor-target="more" data-action="editor#unfold" title="{{ 'Show the quoted message'|trans }}" hidden>•••</button>
             <textarea name="html" hidden data-editor-target="output">{{ draft.html }}</textarea>
-            <div class="editor__toolbar" role="toolbar" aria-label="Formatting" data-compose-target="formatting" hidden>
+            <div class="editor__toolbar" role="toolbar" aria-label="{{ 'Formatting'|trans }}" data-compose-target="formatting" hidden>
                 {% for b in [['bold', 'Bold (Ctrl+B)', 'bold'], ['italic', 'Italic (Ctrl+I)', 'italic'], ['underline', 'Underline (Ctrl+U)', 'underline'], ['strikeThrough', 'Strikethrough', 'strikethrough'], ['insertUnorderedList', 'Bulleted list', 'list'], ['insertOrderedList', 'Numbered list', 'list-ordered']] %}
-                    <button type="button" class="icon-button icon-button--small" data-action="editor#exec" data-editor-command-param="{{ b[0] }}" title="{{ b[1] }}">{{ ux_icon('lucide:' ~ b[2], {class: 'icon'}) }}</button>
+                    <button type="button" class="icon-button icon-button--small" data-action="editor#exec" data-editor-command-param="{{ b[0] }}" title="{{ b[1]|trans }}">{{ ux_icon('lucide:' ~ b[2], {class: 'icon'}) }}</button>
                 {% endfor %}
-                <button type="button" class="icon-button icon-button--small" data-action="editor#quote" title="Quote">{{ ux_icon('lucide:text-quote', {class: 'icon'}) }}</button>
-                <button type="button" class="icon-button icon-button--small" data-action="editor#link" title="Link (Ctrl+K)">{{ ux_icon('lucide:link', {class: 'icon'}) }}</button>
-                <button type="button" class="icon-button icon-button--small" data-action="editor#exec" data-editor-command-param="removeFormat" title="Clear formatting">{{ ux_icon('lucide:remove-formatting', {class: 'icon'}) }}</button>
+                <button type="button" class="icon-button icon-button--small" data-action="editor#quote" title="{{ 'Quote'|trans }}">{{ ux_icon('lucide:text-quote', {class: 'icon'}) }}</button>
+                <button type="button" class="icon-button icon-button--small" data-action="editor#link" title="{{ 'Link (Ctrl+K)'|trans }}">{{ ux_icon('lucide:link', {class: 'icon'}) }}</button>
+                <button type="button" class="icon-button icon-button--small" data-action="editor#exec" data-editor-command-param="removeFormat" title="{{ 'Clear formatting'|trans }}">{{ ux_icon('lucide:remove-formatting', {class: 'icon'}) }}</button>
             </div>
         </div>
 
         <ul class="attachments" data-attachments-target="list">
             {% for file in draft.sourceAttachments %}
                 <li class="attachment">
-                    <label class="checkbox"><input type="checkbox" name="keep[]" value="{{ file.index }}" {% if file.index in draft.keep %}checked{% endif %}><span class="visually-hidden">Keep</span></label>
+                    <label class="checkbox"><input type="checkbox" name="keep[]" value="{{ file.index }}" {% if file.index in draft.keep %}checked{% endif %}><span class="visually-hidden">{{ 'Keep'|trans }}</span></label>
                     <span class="attachment__name">{{ file.filename }}</span>
                     <span class="attachment__size">{{ file.size|file_size }}</span>
                 </li>
@@ -97,18 +97,18 @@
         <p class="compose__too-large" data-attachments-target="zone" hidden></p>
 
         <footer class="compose__foot">
-            <button class="button button--primary" name="action" value="send" data-compose-target="sendButton" data-action="compose#send" title="Send (Ctrl+Enter)">Send</button>
-            <button type="button" class="icon-button" data-action="compose#format" title="Formatting" aria-expanded="false">{{ ux_icon('lucide:type', {class: 'icon'}) }}</button>
-            <button type="button" class="icon-button" data-action="attachments#pick" title="Attach files">{{ ux_icon('lucide:paperclip', {class: 'icon'}) }}</button>
+            <button class="button button--primary" name="action" value="send" data-compose-target="sendButton" data-action="compose#send" title="{{ 'Send (Ctrl+Enter)'|trans }}">{{ 'Send'|trans }}</button>
+            <button type="button" class="icon-button" data-action="compose#format" title="{{ 'Formatting'|trans }}" aria-expanded="false">{{ ux_icon('lucide:type', {class: 'icon'}) }}</button>
+            <button type="button" class="icon-button" data-action="attachments#pick" title="{{ 'Attach files'|trans }}">{{ ux_icon('lucide:paperclip', {class: 'icon'}) }}</button>
             <span class="spacer"></span>
             <span class="compose__status" data-compose-target="status" aria-live="polite"></span>
-            <button class="icon-button" name="action" value="discard" formnovalidate title="Discard">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+            <button class="icon-button" name="action" value="discard" formnovalidate title="{{ 'Discard'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
         </footer>
     </div>
 
     <div class="undo-bar" role="status">
-        <span>Sending in <strong data-compose-target="countdown"></strong> s</span>
-        <button type="button" data-action="compose#cancel">Undo</button>
-        <button type="button" data-action="compose#sendNow">Send now</button>
+        <span>{{ 'Sending in'|trans }} <strong data-compose-target="countdown"></strong> s</span>
+        <button type="button" data-action="compose#cancel">{{ 'Undo'|trans }}</button>
+        <button type="button" data-action="compose#sendNow">{{ 'Send now'|trans }}</button>
     </div>
 </form>

@@ -1,17 +1,17 @@
 {# Mail navigation: compose, special folders, own folders, labels. #}
 {% set active_path = (current ?? null) ? current.path : null %}
 <a class="button button--primary button--compose" href="{{ path('app_compose') }}" data-turbo-frame="compose-dock" data-shortcut="c" data-shortcut-label="New message">
-    {{ ux_icon('lucide:square-pen', {class: 'icon'}) }} New message
+    {{ ux_icon('lucide:square-pen', {class: 'icon'}) }} {{ 'New message'|trans }}
 </a>
 
-<nav class="nav" aria-label="Folders">
+<nav class="nav" aria-label="{{ 'Folders'|trans }}">
     <ul class="nav__list">
         {% for folder in folders|filter(f => f.isSpecial) %}
             <li>
                 <a class="nav__item" href="{{ path('app_folder', {path: folder.path}) }}" {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %}
                    {% if folder.isInbox %}data-shortcut="g i"{% elseif folder.is('\\Sent') %}data-shortcut="g t"{% elseif folder.is('\\Drafts') %}data-shortcut="g d"{% endif %}>
                     {{ ux_icon(folder_icon(folder), {class: 'icon', 'aria-hidden': 'true'}) }}
-                    <span class="nav__label">{{ folder.isInbox ? 'Inbox' : folder.name }}</span>
+                    <span class="nav__label">{{ folder_name(folder) }}</span>
                     {{ include('mailbox/_count.html.twig') }}
                 </a>
             </li>
@@ -19,7 +19,7 @@
                 <li>
                     <a class="nav__item" href="{{ path('app_starred') }}" {% if (view ?? '') == 'starred' %}aria-current="page"{% endif %} data-shortcut="g s">
                         {{ ux_icon('lucide:star', {class: 'icon', 'aria-hidden': 'true'}) }}
-                        <span class="nav__label">Starred</span>
+                        <span class="nav__label">{{ 'Starred'|trans }}</span>
                     </a>
                 </li>
             {% endif %}
@@ -28,11 +28,11 @@
 
     {% set own = folders|filter(f => not f.isSpecial) %}
     <div class="nav__section">
-        <span>Folders</span>
-        <a class="icon-button icon-button--small" href="{{ path('app_settings_folders') }}" title="Manage folders">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</a>
+        <span>{{ 'Folders'|trans }}</span>
+        <a class="icon-button icon-button--small" href="{{ path('app_settings_folders') }}" title="{{ 'Manage folders'|trans }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</a>
     </div>
     {% if own is empty %}
-        <p class="nav__empty">No folders yet.</p>
+        <p class="nav__empty">{{ 'No folders yet.'|trans }}</p>
     {% else %}
         <ul class="nav__list">
             {% for folder in own %}
@@ -48,12 +48,12 @@
     {% endif %}
 
     <div class="nav__section">
-        <span>Labels</span>
-        <a class="icon-button icon-button--small" href="{{ path('app_settings_labels') }}" title="Manage labels">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</a>
+        <span>{{ 'Labels'|trans }}</span>
+        <a class="icon-button icon-button--small" href="{{ path('app_settings_labels') }}" title="{{ 'Manage labels'|trans }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</a>
     </div>
     {% set labels = user_labels() %}
     {% if labels is empty %}
-        <p class="nav__empty">Labels group messages across folders. <a href="{{ path('app_settings_labels') }}">Create one</a></p>
+        <p class="nav__empty">{{ 'Labels group messages across folders.'|trans }} <a href="{{ path('app_settings_labels') }}">{{ 'Create one'|trans }}</a></p>
     {% else %}
         <ul class="nav__list">
             {% for item in labels %}

@@ -1,0 +1,6 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+"Remove {name}": "Retirer {name}"
+"Saved {time}": "Enregistré à {time}"
+"Too large: {size} of {max} allowed": "Trop gros : {size} sur {max} autorisés"
+"Hard to read: {list}": "Difficile à lire : {list}"
+"{n} selected": "{n} sélectionné(s)"
