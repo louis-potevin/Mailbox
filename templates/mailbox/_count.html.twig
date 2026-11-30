@@ -1,0 +1,5 @@
+{# Counter of a folder in the sidebar; replaced when a message is read. #}
+<span id="{{ dom_id('count', folder.path) }}" class="nav__count{{ folder.is('\\Drafts') ? ' nav__count--muted' }}">
+    {%- if folder.is('\\Drafts') -%}{{ folder.total ?: '' }}
+    {%- elseif not folder.is('\\Sent') and not folder.is('\\Trash') -%}{{ folder.unseen ?: '' }}{%- endif -%}
+</span>

@@ -5,9 +5,10 @@
 {% set href = item.draft and item.folder == (current ? current.path : '') and current.is('\\Drafts')
     ? path('app_compose', {draft: item.uid})
     : path('app_message', {uid: item.uid, path: item.folder}) %}
+{% set row_folder = current ?: (folders|filter(f => f.path == item.folder)|first) %}
 {% set row_action = mixed ? path('app_message_action', {path: item.folder}) : null %}
 
-<li class="row{{ item.seen ? '' : ' row--unread' }}{{ opened ? ' row--open' : '' }}" data-uid="{{ item.uid }}" data-message-list-target="row">
+<li class="row{{ item.seen ? '' : ' row--unread' }}{{ opened ? ' row--open' : '' }}" data-uid="{{ item.uid }}" data-folder="{{ item.folder }}" data-message-list-target="row">
     <label class="checkbox row__check">
         <input type="checkbox" name="uids[]" value="{{ item.uid }}" form="bulk" data-selection-target="item" data-action="selection#update" {% if mixed %}disabled{% endif %}>
         <span class="visually-hidden">Select</span>
@@ -35,15 +36,22 @@
     </div>
 
     <div class="row__actions">
-        <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ item.uid }}:{{ item.seen ? 'unread' : 'read' }}" {% if row_action %}formaction="{{ row_action }}"{% endif %} title="{{ item.seen ? 'Mark as unread' : 'Mark as read' }}">{{ ux_icon(item.seen ? 'lucide:mail' : 'lucide:mail-open', {class: 'icon'}) }}</button>
-        {% if not (current and current.is('\\Archive')) %}
+        {% if row_folder.allows('read') %}{{ include('mailbox/_read_toggle.html.twig', {uid: item.uid, folder_path: item.folder, seen: item.seen}, with_context: false) }}{% endif %}
+        {% if row_folder.allows('restore') %}
+            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ item.uid }}:restore" {% if row_action %}formaction="{{ row_action }}"{% endif %} title="Restore">{{ ux_icon('lucide:undo-2', {class: 'icon'}) }}</button>
+        {% endif %}
+        {% if row_folder.allows('archive') %}
             <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ item.uid }}:archive" {% if row_action %}formaction="{{ row_action }}"{% endif %} title="Archive">{{ ux_icon('lucide:archive', {class: 'icon'}) }}</button>
         {% endif %}
-        <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ item.uid }}:trash" {% if row_action %}formaction="{{ row_action }}"{% endif %} title="Delete">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+        {% if row_folder.allows('trash') %}
+            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ item.uid }}:trash" {% if row_action %}formaction="{{ row_action }}"{% endif %} title="Move to Trash">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+        {% else %}
+            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ item.uid }}:delete" {% if row_action %}formaction="{{ row_action }}"{% endif %} title="Delete for good" data-controller="confirm" data-confirm-message-value="Delete this message for good? It cannot be recovered.">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+        {% endif %}
     </div>
-    <button class="row__star{{ item.flagged ? ' is-on' : '' }}" form="bulk" name="single" value="{{ item.uid }}:{{ item.flagged ? 'unflag' : 'flag' }}" {% if row_action %}formaction="{{ row_action }}"{% endif %} aria-pressed="{{ item.flagged ? 'true' : 'false' }}" title="{{ item.flagged ? 'Unstar' : 'Star' }}">
+    {% if row_folder.allows('flag') %}<button class="row__star{{ item.flagged ? ' is-on' : '' }}" form="bulk" name="single" value="{{ item.uid }}:{{ item.flagged ? 'unflag' : 'flag' }}" {% if row_action %}formaction="{{ row_action }}"{% endif %} aria-pressed="{{ item.flagged ? 'true' : 'false' }}" title="{{ item.flagged ? 'Unstar' : 'Star' }}">
         {{ ux_icon('lucide:star', {class: 'icon'}) }}
-    </button>
+    </button>{% endif %}
 
     <a class="row__link" href="{{ href }}"
        {% if not item.draft and user_settings().readingPane != 'off' %}data-turbo-frame="reader" data-turbo-action="advance"{% endif %}

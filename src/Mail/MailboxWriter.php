@@ -35,6 +35,10 @@ final class MailboxWriter
         if ([] === $uids) {
             throw new \InvalidArgumentException('No message selected.');
         }
+        $folder = $this->reader->folder($folderPath) ?? throw new \InvalidArgumentException('Unknown folder.');
+        if (!$folder->allows($action)) {
+            throw new \InvalidArgumentException(sprintf('This is not possible in %s.', $folder->isInbox() ? 'Inbox' : $folder->name));
+        }
         $client = $this->select($folderPath);
         $count = \count($uids);
         $messages = 1 === $count ? 'Message' : $count.' messages';
@@ -63,31 +67,54 @@ final class MailboxWriter
             case 'junk':
                 return $this->moveTo($client, $folderPath, $uids, $this->specialPath('\\Junk', 'Junk'), $messages.' moved to Junk');
             case 'not-junk':
-            case 'restore':
                 return $this->moveTo($client, $folderPath, $uids, 'INBOX', $messages.' moved to Inbox');
+            case 'restore':
+                return $this->restore($client, $folderPath, $uids, $messages);
             case 'trash':
-                $trash = $this->specialPath('\\Trash', 'Trash');
-                if ($trash === $folderPath) {
-                    $client->expunge($uids);
-
-                    return $messages.' deleted for good';
-                }
-
-                return $this->moveTo($client, $folderPath, $uids, $trash, $messages.' moved to Trash');
+                return $this->moveTo($client, $folderPath, $uids, $this->specialPath('\\Trash', 'Trash'), $messages.' moved to Trash');
             case 'delete':
                 $client->expunge($uids);
 
                 return $messages.' deleted for good';
             case 'move':
-                $folder = null === $target ? null : $this->reader->folder($target);
-                if (null === $folder) {
+                $to = null === $target ? null : $this->reader->folder($target);
+                if (null === $to) {
                     throw new \InvalidArgumentException('Unknown folder.');
                 }
 
-                return $this->moveTo($client, $folderPath, $uids, $folder->path, sprintf('%s moved to %s', $messages, $folder->isInbox() ? 'Inbox' : $folder->fullName()));
+                return $this->moveTo($client, $folderPath, $uids, $to->path, sprintf('%s moved to %s', $messages, $to->isInbox() ? 'Inbox' : $to->fullName()));
         }
 
         throw new \InvalidArgumentException(sprintf('Unknown action "%s".', $action));
+    }
+
+    /**
+     * Takes messages out of Trash: drafts go back to Drafts, the user's own
+     * messages to Sent, the others to Inbox.
+     *
+     * @param list<int> $uids
+     */
+    private function restore(ImapClient $client, string $folderPath, array $uids, string $messages): string
+    {
+        $me = mb_strtolower($this->mailbox->address());
+        $destinations = [];
+        foreach ($this->reader->summaries($client, $uids, $folderPath) as $summary) {
+            $to = match (true) {
+                $summary->draft => $this->specialPath('\\Drafts', 'Drafts'),
+                mb_strtolower($summary->from->address) === $me => $this->specialPath('\\Sent', 'Sent'),
+                default => 'INBOX',
+            };
+            $destinations[$to][] = $summary->uid;
+        }
+        foreach ($destinations as $to => $group) {
+            $client->move($group, (string) $to);
+        }
+        if ([] === $destinations) {
+            throw new \InvalidArgumentException('This message is no longer in Trash.');
+        }
+        $only = 1 === \count($destinations) ? (string) array_key_first($destinations) : null;
+
+        return sprintf('%s restored%s', $messages, null === $only ? '' : ' to '.('INBOX' === $only ? 'Inbox' : $only));
     }
 
     /**

@@ -36,6 +36,11 @@ final class ComposeController extends AbstractController
     {
         $settings = $this->settings->forAddress($this->address());
         $query = $request->query;
+        if ($query->getInt('reply') > 0 && !$this->canReply($query->getString('path', 'INBOX'))) {
+            $this->addFlash('error', 'Restore this message before answering it.');
+
+            return $this->redirectToRoute('app_message', ['uid' => $query->getInt('reply'), 'path' => $query->getString('path', 'INBOX')]);
+        }
         try {
             $draft = match (true) {
                 $query->getInt('draft') > 0 => $this->composer->load($query->getInt('draft')),
@@ -110,6 +115,12 @@ final class ComposeController extends AbstractController
         }
 
         return new JsonResponse(['draftUid' => $uid, 'savedAt' => (new \DateTimeImmutable())->format(\DATE_ATOM)]);
+    }
+
+    private function canReply(string $path): bool
+    {
+        return $this->reader->folder($path)?->allowsReply()
+            ?? throw new NotFoundHttpException(sprintf('No folder "%s".', $path));
     }
 
     private function form(Draft $draft, ?string $error = null, int $status = 200): Response

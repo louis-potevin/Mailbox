@@ -39,6 +39,38 @@ final class FolderView
         return $specialUse === $this->specialUse;
     }
 
+    /**
+     * What can be done to a message of this folder. Enforced by
+     * MailboxWriter, and used by the templates to show only that.
+     *
+     * Trash is the only place (with Junk) where messages are deleted for
+     * good; everywhere else, deleting means moving to Trash.
+     *
+     * @return list<string>
+     */
+    public function actions(): array
+    {
+        return match (true) {
+            $this->is('\\Trash') => ['read', 'unread', 'restore', 'move', 'delete'],
+            $this->is('\\Junk') => ['read', 'unread', 'not-junk', 'move', 'trash', 'delete'],
+            $this->is('\\Drafts') => ['flag', 'unflag', 'trash'],
+            $this->is('\\Sent') => ['read', 'unread', 'flag', 'unflag', 'label', 'unlabel', 'archive', 'move', 'trash'],
+            $this->is('\\Archive') => ['read', 'unread', 'flag', 'unflag', 'label', 'unlabel', 'junk', 'move', 'trash'],
+            default => ['read', 'unread', 'flag', 'unflag', 'label', 'unlabel', 'archive', 'junk', 'move', 'trash'],
+        };
+    }
+
+    public function allows(string $action): bool
+    {
+        return \in_array($action, $this->actions(), true);
+    }
+
+    /** Messages in Trash have to be restored before they can be answered. */
+    public function allowsReply(): bool
+    {
+        return !$this->is('\\Trash') && !$this->is('\\Drafts');
+    }
+
     /** Display name of the whole path: "Projets › Mailbox". */
     public function fullName(): string
     {

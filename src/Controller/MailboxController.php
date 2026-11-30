@@ -119,7 +119,7 @@ final class MailboxController extends AbstractController
         // Opened in the reading pane: only the pane is replaced, the list and
         // the folders stay as they are.
         if ('reader' === $request->headers->get('Turbo-Frame')) {
-            return $this->render('mailbox/_reader.html.twig', $context);
+            return $this->render('mailbox/_reader.html.twig', $context + ['in_frame' => true]);
         }
         if (null === $folder) {
             throw new NotFoundHttpException();

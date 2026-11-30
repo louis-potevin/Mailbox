@@ -26,27 +26,26 @@
             </h1>
             <span class="list__meta">
                 {% if query %}“{{ query }}”{% if current %} in {{ current.isInbox ? 'Inbox' : current.name }}{% else %} in all folders{% endif %} · {% endif %}
-                {% if view == 'folder' and not query and current.unseen > 0 %}{{ current.unseen }} unread · {% endif %}
+                {% if view == 'folder' and not query %}<span id="{{ dom_id('unread', current.path) }}">{{ current.unseen ? current.unseen ~ ' unread · ' }}</span>{% endif %}
                 {{ page.total }} {{ page.total == 1 ? 'message' : 'messages' }}
             </span>
         </div>
 
         <div class="list__bulk" data-selection-target="bulk" hidden>
             <span class="list__selected" data-selection-target="label">0 selected</span>
-            {% if not in_trash %}
-                <button class="icon-button" form="bulk" name="action" value="archive" title="Archive">{{ ux_icon('lucide:archive', {class: 'icon'}) }}</button>
+            {% set can = current ? current.actions : [] %}
+            {% for action in [
+                ['restore', 'Restore', 'lucide:undo-2'], ['archive', 'Archive', 'lucide:archive'], ['trash', 'Move to Trash', 'lucide:trash-2'],
+                ['not-junk', 'Not junk', 'lucide:shield-check'], ['junk', 'Report as junk', 'lucide:shield-alert'],
+                ['read', 'Mark as read', 'lucide:mail-open'], ['unread', 'Mark as unread', 'lucide:mail'], ['flag', 'Star', 'lucide:star'],
+            ]|filter(a => a[0] in can) %}
+                <button class="icon-button" form="bulk" name="action" value="{{ action[0] }}" title="{{ action[1] }}">{{ ux_icon(action[2], {class: 'icon'}) }}</button>
+            {% endfor %}
+            {% if 'move' in can %}{{ include('mailbox/_move_menu.html.twig', {form: 'bulk'}) }}{% endif %}
+            {% if 'label' in can %}{{ include('mailbox/_label_menu.html.twig', {form: 'bulk'}) }}{% endif %}
+            {% if 'delete' in can %}
+                <button class="icon-button" form="bulk" name="action" value="delete" title="Delete for good" data-controller="confirm" data-confirm-message-value="Delete the selected messages for good? They cannot be recovered.">{{ ux_icon('lucide:trash', {class: 'icon'}) }}</button>
             {% endif %}
-            <button class="icon-button" form="bulk" name="action" value="trash" title="{{ in_trash ? 'Delete for good' : 'Delete' }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
-            {% if in_junk %}
-                <button class="icon-button" form="bulk" name="action" value="not-junk" title="Not junk">{{ ux_icon('lucide:shield-check', {class: 'icon'}) }}</button>
-            {% elseif not in_trash %}
-                <button class="icon-button" form="bulk" name="action" value="junk" title="Report as junk">{{ ux_icon('lucide:shield-alert', {class: 'icon'}) }}</button>
-            {% endif %}
-            <button class="icon-button" form="bulk" name="action" value="read" title="Mark as read">{{ ux_icon('lucide:mail-open', {class: 'icon'}) }}</button>
-            <button class="icon-button" form="bulk" name="action" value="unread" title="Mark as unread">{{ ux_icon('lucide:mail', {class: 'icon'}) }}</button>
-            <button class="icon-button" form="bulk" name="action" value="flag" title="Star">{{ ux_icon('lucide:star', {class: 'icon'}) }}</button>
-            {{ include('mailbox/_move_menu.html.twig', {form: 'bulk'}) }}
-            {{ include('mailbox/_label_menu.html.twig', {form: 'bulk'}) }}
         </div>
 
         <div class="list__tools" data-selection-target="tools">

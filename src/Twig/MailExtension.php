@@ -55,11 +55,18 @@ final class MailExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
+            new TwigFunction('dom_id', self::domId(...)),
             new TwigFunction('folder_icon', self::folderIcon(...)),
             new TwigFunction('user_labels', $this->userLabels(...)),
             new TwigFunction('labels_of', $this->labelsOf(...)),
             new TwigFunction('instance', $this->instance(...)),
         ];
+    }
+
+    /** Identifier of an element, safe whatever the folder is called. */
+    public static function domId(string $kind, string $folderPath, ?int $uid = null): string
+    {
+        return sprintf('%s-%s%s', $kind, hash('crc32b', $folderPath), null === $uid ? '' : '-'.$uid);
     }
 
     /**

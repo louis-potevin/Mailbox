@@ -12,7 +12,7 @@
         {% set current = folder %}
         {% set folders = folders ?? [] %}
         {% set reply = user_settings().defaultReply %}
-        <article class="message">
+        <article class="message" data-uid="{{ message.uid }}" data-folder="{{ message.folderPath }}" data-seen="{{ message.seen ? 1 : 0 }}">
             <form id="reader-form" method="post" action="{{ path('app_message_action', {path: message.folderPath}) }}" data-turbo-frame="_top">
                 <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
                 <input type="hidden" name="uids[]" value="{{ message.uid }}">
@@ -21,32 +21,36 @@
 
             <div class="message__toolbar" role="toolbar" aria-label="Message actions">
                 <a class="icon-button message__back" href="{{ path('app_folder', {path: message.folderPath}) }}" title="Back to the list (u)" data-turbo-frame="_top" data-shortcut="u" data-shortcut-label="Back to the list">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }}</a>
-                {% if not (folder and folder.is('\\Archive')) and not in_trash %}
-                    <button class="icon-button" form="reader-form" name="action" value="archive" title="Archive (e)" data-shortcut="e">{{ ux_icon('lucide:archive', {class: 'icon'}) }}</button>
-                {% endif %}
-                <button class="icon-button" form="reader-form" name="action" value="trash" title="{{ in_trash ? 'Delete for good' : 'Delete' }} (#)" data-shortcut="#">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
-                {% if in_junk %}
-                    <button class="icon-button" form="reader-form" name="action" value="not-junk" title="Not junk">{{ ux_icon('lucide:shield-check', {class: 'icon'}) }}</button>
-                {% elseif in_trash %}
-                    <button class="icon-button" form="reader-form" name="action" value="restore" title="Restore to Inbox">{{ ux_icon('lucide:undo-2', {class: 'icon'}) }}</button>
-                {% else %}
-                    <button class="icon-button" form="reader-form" name="action" value="junk" title="Report as junk (!)" data-shortcut="!">{{ ux_icon('lucide:shield-alert', {class: 'icon'}) }}</button>
+                {% set can = folder ? folder.actions : [] %}
+                {% for action in [
+                    ['restore', 'Restore', 'lucide:undo-2', ''], ['archive', 'Archive', 'lucide:archive', 'e'], ['trash', 'Move to Trash', 'lucide:trash-2', '#'],
+                    ['not-junk', 'Not junk', 'lucide:shield-check', ''], ['junk', 'Report as junk', 'lucide:shield-alert', '!'],
+                ]|filter(a => a[0] in can) %}
+                    <button class="icon-button" form="reader-form" name="action" value="{{ action[0] }}" title="{{ action[1] }}{{ action[3] ? ' (' ~ action[3] ~ ')' }}" {% if action[3] %}data-shortcut="{{ action[3] }}"{% endif %}>{{ ux_icon(action[2], {class: 'icon'}) }}</button>
+                {% endfor %}
+                {% if 'delete' in can %}
+                    <button class="icon-button" form="reader-form" name="action" value="delete" title="Delete for good" data-controller="confirm" data-confirm-message-value="Delete this message for good? It cannot be recovered.">{{ ux_icon('lucide:trash', {class: 'icon'}) }}</button>
                 {% endif %}
                 <span class="toolbar__divider"></span>
-                <button class="icon-button" form="reader-form" name="single" value="{{ message.uid }}:unread" title="Mark as unread (Shift+U)" data-shortcut="U">{{ ux_icon('lucide:mail', {class: 'icon'}) }}</button>
-                {% if folders is not empty %}
+                {% if 'unread' in can %}
+                    {% set toggle = message.seen ? 'unread' : 'read' %}
+                    <button class="icon-button" form="reader-form" name="single" value="{{ message.uid }}:{{ toggle }}" title="Mark as {{ toggle }}{{ message.seen ? ' (Shift+U)' }}" {% if message.seen %}data-shortcut="U"{% endif %}>{{ ux_icon(message.seen ? 'lucide:mail' : 'lucide:mail-open', {class: 'icon'}) }}</button>
+                {% endif %}
+                {% if 'move' in can and folders is not empty %}
                     {{ include('mailbox/_move_menu.html.twig', {form: 'reader-form', shortcut: true}) }}
                 {% endif %}
-                {{ include('mailbox/_label_menu.html.twig', {form: 'reader-form', existing: message.keywords, shortcut: true}) }}
+                {% if 'label' in can %}{{ include('mailbox/_label_menu.html.twig', {form: 'reader-form', existing: message.keywords, shortcut: true}) }}{% endif %}
 
                 <span class="spacer"></span>
 
-                <button class="icon-button{{ message.flagged ? ' is-starred' : '' }}" form="reader-form" name="single" value="{{ message.uid }}:{{ message.flagged ? 'unflag' : 'flag' }}" aria-pressed="{{ message.flagged ? 'true' : 'false' }}" title="{{ message.flagged ? 'Unstar' : 'Star' }} (s)" data-shortcut="s">
+                {% if 'flag' in can %}<button class="icon-button{{ message.flagged ? ' is-starred' : '' }}" form="reader-form" name="single" value="{{ message.uid }}:{{ message.flagged ? 'unflag' : 'flag' }}" aria-pressed="{{ message.flagged ? 'true' : 'false' }}" title="{{ message.flagged ? 'Unstar' : 'Star' }} (s)" data-shortcut="s">
                     {{ ux_icon('lucide:star', {class: 'icon'}) }}
-                </button>
+                </button>{% endif %}
+                {% if folder and folder.allowsReply %}
                 <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'reply'}) }}" data-turbo-frame="_top" title="Reply (r)" data-shortcut="r">{{ ux_icon('lucide:reply', {class: 'icon'}) }}</a>
                 <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'all'}) }}" data-turbo-frame="_top" title="Reply all (a)" data-shortcut="a">{{ ux_icon('lucide:reply-all', {class: 'icon'}) }}</a>
                 <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'forward'}) }}" data-turbo-frame="_top" title="Forward (f)" data-shortcut="f">{{ ux_icon('lucide:forward', {class: 'icon'}) }}</a>
+                {% endif %}
                 <details class="menu-button" data-controller="dismiss">
                     <summary class="icon-button" title="More">{{ ux_icon('lucide:ellipsis-vertical', {class: 'icon'}) }}</summary>
                     <div class="popover popover--right menu">
@@ -57,7 +61,6 @@
                             <a href="{{ path('app_settings_blocked', {pattern: sender.address}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:ban', {class: 'icon'}) }} Block {{ sender.address }}</a>
                             <a href="{{ path('app_settings_filters_new', {from: sender.address}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:filter', {class: 'icon'}) }} Filter messages like this</a>
                         {% endif %}
-                        <button form="reader-form" name="action" value="delete" data-controller="confirm" data-confirm-message-value="Delete this message for good? It cannot be recovered.">{{ ux_icon('lucide:trash', {class: 'icon'}) }} Delete for good</button>
                     </div>
                 </details>
             </div>
@@ -98,7 +101,13 @@
                 </div>
             </header>
 
-            {% if in_junk %}
+            {% if in_trash %}
+                <p class="notice">
+                    {{ ux_icon('lucide:trash-2', {class: 'icon', 'aria-hidden': 'true'}) }}
+                    <span>This message is in Trash.</span>
+                    <button class="link-button" form="reader-form" name="action" value="restore">Restore</button>
+                </p>
+            {% elseif in_junk %}
                 <p class="notice notice--warning">
                     {{ ux_icon('lucide:shield-alert', {class: 'icon', 'aria-hidden': 'true'}) }}
                     <span>This message was filed as junk. Be careful with its links and attachments, and never send a password in reply.</span>
@@ -159,6 +168,7 @@
                 {% endif %}
             </div>
 
+            {% if folder and folder.allowsReply %}
             <div class="message__replies">
                 <a class="button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'reply'}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:reply', {class: 'icon'}) }} Reply</a>
                 {% if (message.to|length) + (message.cc|length) > 1 %}
@@ -166,6 +176,14 @@
                 {% endif %}
                 <a class="button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'forward'}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:forward', {class: 'icon'}) }} Forward</a>
             </div>
+            {% endif %}
         </article>
+
+        {# Opened in the pane, the list stays: bring its state up to date. #}
+        {% if in_frame ?? false %}
+            <turbo-stream action="replace" target="{{ dom_id('read', message.folderPath, message.uid) }}"><template>{{ include('mailbox/_read_toggle.html.twig', {uid: message.uid, folder_path: message.folderPath, seen: message.seen}, with_context: false) }}</template></turbo-stream>
+            <turbo-stream action="replace" target="{{ dom_id('count', folder.path) }}"><template>{{ include('mailbox/_count.html.twig') }}</template></turbo-stream>
+            <turbo-stream action="update" target="{{ dom_id('unread', folder.path) }}"><template>{{ folder.unseen ? folder.unseen ~ ' unread · ' }}</template></turbo-stream>
+        {% endif %}
     {% endif %}
 </turbo-frame>

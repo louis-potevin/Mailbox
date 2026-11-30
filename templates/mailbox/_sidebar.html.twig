@@ -12,11 +12,7 @@
                    {% if folder.isInbox %}data-shortcut="g i"{% elseif folder.is('\\Sent') %}data-shortcut="g t"{% elseif folder.is('\\Drafts') %}data-shortcut="g d"{% endif %}>
                     {{ ux_icon(folder_icon(folder), {class: 'icon', 'aria-hidden': 'true'}) }}
                     <span class="nav__label">{{ folder.isInbox ? 'Inbox' : folder.name }}</span>
-                    {% if folder.is('\\Drafts') and folder.total > 0 %}
-                        <span class="nav__count nav__count--muted">{{ folder.total }}</span>
-                    {% elseif folder.unseen > 0 and not folder.is('\\Sent') and not folder.is('\\Trash') %}
-                        <span class="nav__count" aria-label="{{ folder.unseen }} unread">{{ folder.unseen }}</span>
-                    {% endif %}
+                    {{ include('mailbox/_count.html.twig') }}
                 </a>
             </li>
             {% if folder.isInbox %}
@@ -44,7 +40,7 @@
                     <a class="nav__item nav__item--depth-{{ min(folder.depth, 3) }}" href="{{ path('app_folder', {path: folder.path}) }}" {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %} title="{{ folder.fullName }}">
                         {{ ux_icon('lucide:folder', {class: 'icon', 'aria-hidden': 'true'}) }}
                         <span class="nav__label">{{ folder.name }}</span>
-                        {% if folder.unseen > 0 %}<span class="nav__count">{{ folder.unseen }}</span>{% endif %}
+                        {{ include('mailbox/_count.html.twig') }}
                     </a>
                 </li>
             {% endfor %}
