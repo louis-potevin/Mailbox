@@ -9,7 +9,7 @@
         <h1>{{ account.address ?: 'New transfer'|trans }}</h1>
     </header>
     {% if note == 'unsupported' %}<p class="notice notice--warning">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ 'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.'|trans }}</span></p>
-        {% elseif note == 'app-password' %}<p class="notice">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'This provider wants a password made for applications: create one in its security settings, and use it here.'|trans }}</span></p>{% endif %}
+        {% elseif note == 'app-password' %}<p class="notice">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'This provider wants a password made for applications: create one in its security settings, and use it here.'|trans }}{% set at = account.address|split('@')|last %}{% set links = {'gmail.com': 'https://myaccount.google.com/apppasswords', 'googlemail.com': 'https://myaccount.google.com/apppasswords', 'yahoo.com': 'https://login.yahoo.com/account/security', 'yahoo.fr': 'https://login.yahoo.com/account/security', 'icloud.com': 'https://account.apple.com/account/manage', 'me.com': 'https://account.apple.com/account/manage'} %}{% if links[at] is defined %} <a href="{{ links[at] }}" target="_blank" rel="noopener noreferrer">{{ 'Create it at {site}'|trans({site: at}) }}</a>{% endif %}</span></p>{% endif %}
     {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
     <form class="form" method="post" action="{{ app.request.requestUri }}" data-turbo="false">
         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">

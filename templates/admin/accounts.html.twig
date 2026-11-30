@@ -12,9 +12,10 @@
             <form popover id="{{ pop }}" class="popover popover--right stack-form popover--form" method="post" action="{{ path('app_admin_accounts_do') }}">
                 <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
                 <input type="hidden" name="do" value="create">
-                <div class="field">
+                {% set asked = app.flashes('asked')|first|default({}) %}
+                <div class="field" {% if asked %}data-controller="autopop"{% endif %}>
                     <label for="new-address">{{ 'Address'|trans }}</label>
-                    <div class="input-group"><input class="input" id="new-address" name="address" required placeholder="{{ 'firstname'|trans }}"><span>@{{ domain }}</span></div>
+                    <div class="input-group"><input class="input" id="new-address" name="address" required placeholder="{{ 'firstname'|trans }}" value="{{ asked.address|default('') }}"><span>@{{ domain }}</span></div>
                 </div>
                 <div class="field">
                     <label for="new-password">{{ 'Password'|trans }}</label>
@@ -22,7 +23,7 @@
                 </div>
                 <div class="field">
                     <label for="new-quota">{{ 'Quota (MB, 0 = unlimited)'|trans }}</label>
-                    <input class="input" id="new-quota" type="number" name="quota_mb" min="0" value="{{ default_quota }}">
+                    <input class="input" id="new-quota" type="number" name="quota_mb" min="0" value="{{ asked.quota|default(default_quota) }}">
                 </div>
                 <button class="button button--primary">{{ 'Create'|trans }}</button>
             </form>
@@ -44,7 +45,7 @@
 
     <table class="table">
         <thead>
-            <tr><th>{{ 'Account'|trans }}</th><th>{{ 'Storage'|trans }}</th><th>{{ 'Messages'|trans }}</th><th>{{ 'Status'|trans }}</th><th><span class="visually-hidden">{{ 'Actions'|trans }}</span></th></tr>
+            <tr><th>{{ 'Account'|trans }}</th><th>{{ 'Storage'|trans }}</th><th>{{ 'Messages'|trans }}</th>{% if plans_enabled() %}<th>{{ 'Plan'|trans }}</th>{% endif %}<th>{{ 'Status'|trans }}</th><th><span class="visually-hidden">{{ 'Actions'|trans }}</span></th></tr>
         </thead>
         <tbody>
             {% for a in accounts %}
@@ -64,7 +65,7 @@
                             {{ a.usage|file_size }} <span class="muted">{{ '/ unlimited'|trans }}</span>
                         {% endif %}
                     </td>
-                    <td>{{ a.messages }}</td>
+                    <td>{{ a.messages }}</td>{% if plans_enabled() %}<td>{{ (plan_of(a.address).name ?? '—')|trans }}</td>{% endif %}
                     <td>{% if a.enabled %}<span class="tag tag--success">{{ 'Active'|trans }}</span>{% else %}<span class="tag tag--danger">{{ 'Disabled'|trans }}</span>{% endif %}{% if a.address in with_2fa %} <span class="tag" title="{{ 'Two-step verification'|trans }}">2FA</span>{% endif %}{% if deletions[a.address] is defined %} <span class="tag tag--danger">{{ 'Will be deleted on {date}'|trans({date: deletions[a.address].purgeAt|format_date('medium')}) }}</span>{% endif %}</td>
                     <td class="table__actions">
                         {% set pop = 'pop-' ~ random(100000, 99999999) %}
@@ -76,7 +77,7 @@
                                     <input type="hidden" name="address" value="{{ a.address }}">
                                     <input type="hidden" name="do" value="password">
                                     <p class="popover__title">{{ 'Reset password'|trans }}</p>
-                                    <p class="field__help">{{ 'Their messages stay locked until they give their recovery key or former password.'|trans }}</p>
+                                    <p class="field__help">{{ 'Their messages stay locked until they give their recovery key or former password.'|trans }} <strong>{{ (has_recovery_key(a.address) ? 'This person has a recovery key.' : 'This person has no recovery key: warn them first.')|trans }}</strong></p>
                                     <input class="input" type="password" name="password" minlength="12" autocomplete="new-password" placeholder="{{ 'Empty: generate one'|trans }}" aria-label="{{ 'New password'|trans }}">
                                     <button class="button button--small">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} {{ 'Set password'|trans }}</button>
                                 </form>
@@ -89,11 +90,11 @@
                                     <div class="inline-form"><input class="input" type="number" name="quota_mb" min="0" value="{{ a.quota }}" aria-label="{{ 'Quota in MB'|trans }}"><button class="button button--small">{{ 'Set'|trans }}</button></div>
                                 </form>
                                 <hr>
-                                <form method="post" action="{{ path('app_admin_accounts_do') }}">
+                                {% if a.address != app.user.userIdentifier %}<form method="post" action="{{ path('app_admin_accounts_do') }}">
                                     <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
                                     <input type="hidden" name="address" value="{{ a.address }}">
                                     <button name="do" value="{{ a.enabled ? 'disable' : 'enable' }}">{{ ux_icon(a.enabled ? 'lucide:user-x' : 'lucide:user-check', {class: 'icon'}) }} {{ a.enabled ? 'Disable sign-in'|trans : 'Enable sign-in'|trans }}</button>
-                                </form>
+                                </form>{% endif %}
                                 {% if a.address in with_2fa %}
                                     <form method="post" action="{{ path('app_admin_accounts_do') }}" data-turbo-confirm="{{ 'Turn off two-step verification for {address}? Make sure it is really its owner asking.'|trans({address: a.address}) }}">
                                         <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
@@ -108,14 +109,14 @@
                                         <button name="do" value="keep">{{ ux_icon('lucide:undo-2', {class: 'icon'}) }} {{ 'Cancel the deletion'|trans }}</button>
                                     </form>
                                 {% endif %}
-                                <form class="stack-form" method="post" action="{{ path('app_admin_accounts_do') }}">
+                                {% if a.address != app.user.userIdentifier %}<form class="stack-form" method="post" action="{{ path('app_admin_accounts_do') }}">
                                     <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
                                     <input type="hidden" name="address" value="{{ a.address }}">
                                     <input type="hidden" name="do" value="delete">
                                     <p class="popover__title popover__title--danger">{{ 'Delete account and all its mail'|trans }}</p>
                                     <input class="input" name="confirm" placeholder="{{ 'Type {address}'|trans({address: a.address}) }}" aria-label="{{ 'Type the address to confirm'|trans }}" autocomplete="off">
                                     <button class="button button--small button--danger">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }} {{ 'Delete for good'|trans }}</button>
-                                </form>
+                                </form>{% endif %}
                             </div>
                         </span>
                     </td>

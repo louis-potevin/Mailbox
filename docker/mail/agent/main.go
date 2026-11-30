@@ -90,6 +90,7 @@ func routes() http.Handler {
 	mux.Handle("POST /keys/recover", handle(recoverKey))
 	mux.Handle("POST /keys/restart", handle(restartKeys))
 	mux.Handle("POST /keys/recovery", handle(setRecovery))
+	mux.Handle("POST /keys/recovery/delete", handle(dropRecovery))
 	mux.Handle("POST /notices", handle(sendNotice))
 	mux.Handle("POST /messages", handleUpTo(24<<20, sendScheduled))
 	mux.Handle("PUT /sieve", handle(putSieve))

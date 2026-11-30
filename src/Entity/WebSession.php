@@ -60,6 +60,11 @@ class WebSession
     /** "Firefox, Linux" */
     public function device(): string
     {
+        return self::describe($this->userAgent);
+    }
+
+    public static function describe(string $userAgent): string
+    {
         $find = static function (array $names, string $in): string {
             foreach ($names as $pattern => $name) {
                 if (str_contains($in, $pattern)) {
@@ -69,8 +74,8 @@ class WebSession
 
             return '';
         };
-        $browser = $find(['Edg/' => 'Edge', 'OPR/' => 'Opera', 'Vivaldi' => 'Vivaldi', 'Firefox/' => 'Firefox', 'Chrome/' => 'Chrome', 'Safari/' => 'Safari', 'curl/' => 'curl'], $this->userAgent);
-        $system = $find(['iPhone' => 'iPhone', 'iPad' => 'iPad', 'Android' => 'Android', 'Windows' => 'Windows', 'Mac OS' => 'macOS', 'CrOS' => 'ChromeOS', 'Linux' => 'Linux'], $this->userAgent);
+        $browser = $find(['Edg/' => 'Edge', 'OPR/' => 'Opera', 'Vivaldi' => 'Vivaldi', 'Firefox/' => 'Firefox', 'Chrome/' => 'Chrome', 'Safari/' => 'Safari', 'curl/' => 'curl'], $userAgent);
+        $system = $find(['iPhone' => 'iPhone', 'iPad' => 'iPad', 'Android' => 'Android', 'Windows' => 'Windows', 'Mac OS' => 'macOS', 'CrOS' => 'ChromeOS', 'Linux' => 'Linux'], $userAgent);
 
         return implode(', ', array_filter([$browser, $system])) ?: 'Unknown device';
     }

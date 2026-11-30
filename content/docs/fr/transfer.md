@@ -1,14 +1,14 @@
 ---
-title: Transférer une autre boîte
+title: Recevoir une autre boîte
 description: Copier tous ses messages d’un autre fournisseur, une fois ou en continu.
 ---
-# Transférer une autre boîte
+# Recevoir une autre boîte
 
 Un transfert copie les messages d’une autre boîte dans la vôtre. Rien n’est supprimé ni modifié là-bas.
 
 ## Démarrer
 
-Réglages › Transfert. Choisissez une boîte déjà connectée, ou tapez une adresse et son mot de passe. Vous pouvez fermer le navigateur : le transfert continue, et un message vous prévient à la fin.
+Réglages › Recevoir une autre boîte. Choisissez une boîte déjà connectée, ou tapez une adresse et son mot de passe. Vous pouvez fermer le navigateur : le transfert continue, et un message vous prévient à la fin.
 
 ## Ce qui est copié
 

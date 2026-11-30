@@ -84,7 +84,7 @@ final readonly class DnsChecker
         $why = 'The mail server name must resolve to its public address.';
 
         return [] === $ips
-            ? new DnsCheck('A / AAAA', DnsCheck::ERROR, '{host} has no address.', [], \sprintf('%s. 3600 IN A <public IPv4 of the server>', $host), $why)
+            ? new DnsCheck('A / AAAA', DnsCheck::ERROR, '{host} has no address.', [], \sprintf('%s. 3600 IN A <IPv4>', $host), $why)
             : new DnsCheck('A / AAAA', DnsCheck::OK, '{host} resolves.', $ips, null, $why);
     }
 

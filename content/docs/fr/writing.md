@@ -40,7 +40,7 @@ Réglages › Compte. La signature peut être ajoutée aux réponses. Chaque bo�
 
 ## Réponse automatique
 
-Réglages › Réponse automatique répond à ceux qui vous écrivent pendant une absence, une fois par personne et par période.
+Réglages › Réponse automatique répond à ceux qui vous écrivent pendant une absence, une fois par jour au plus à chaque personne.
 
 ## Combien de messages peut-on envoyer ?
 

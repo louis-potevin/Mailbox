@@ -96,6 +96,8 @@ final class PlanController extends AbstractController
     {
         $subscription = $this->billing->subscription($user->getAddress());
         if (true !== $subscription?->isPaid() || !$subscription->isInForce() || ('withdraw' === $do && !$subscription->canWithdraw())) {
+            $this->addFlash('saved', 'withdraw' === $do && true === $subscription?->isPaid() ? 'The 14 days to withdraw are over. You can cancel instead.' : 'You pay for no subscription: there is nothing to end.');
+
             return $this->redirectToRoute('app_settings_plan');
         }
 

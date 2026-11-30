@@ -9,6 +9,7 @@ use App\Entity\ConnectedAccount;
 use App\Entity\Plan;
 use App\Repository\ConnectedAccountRepository;
 use App\Repository\InstanceSettingsRepository;
+use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
 use App\Server\MailServerAgent;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -25,6 +26,7 @@ final readonly class SpaceExtension
         private InstanceSettingsRepository $instance,
         private RequestStack $requests,
         private MailServerAgent $agent,
+        private UserSettingsRepository $settings,
     ) {
     }
 
@@ -56,6 +58,18 @@ final readonly class SpaceExtension
         $user = $this->security->getUser();
 
         return $user instanceof MailUser ? $this->plans->of($user->getAddress()) : null;
+    }
+
+    #[AsTwigFunction('plan_of')]
+    public function planOf(string $address): ?Plan
+    {
+        return $this->plans->of($address);
+    }
+
+    #[AsTwigFunction('has_recovery_key')]
+    public function hasRecoveryKey(string $address): bool
+    {
+        return null !== $this->settings->forAddress($address)->recoveryKeyAt;
     }
 
     #[AsTwigFunction('agent_configured')]

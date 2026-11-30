@@ -1,14 +1,14 @@
 ---
-title: Transfer another mailbox
+title: Receive another mailbox
 description: Copy all your messages from another provider, once or continuously.
 ---
-# Transfer another mailbox
+# Receive another mailbox
 
 A transfer copies the messages of another mailbox into yours. Nothing is deleted or changed over there.
 
 ## Start
 
-Settings › Transfer. Choose a mailbox that is already connected, or type an address and its password. You can close the browser: the transfer goes on, and a message tells you when it ends.
+Settings › Receive another mailbox. Choose a mailbox that is already connected, or type an address and its password. You can close the browser: the transfer goes on, and a message tells you when it ends.
 
 ## What is copied
 

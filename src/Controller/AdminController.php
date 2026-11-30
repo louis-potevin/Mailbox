@@ -16,12 +16,14 @@ use App\Repository\BlockedSenderRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\InvitationRepository;
 use App\Repository\TwoFactorRepository;
+use App\Repository\UserSettingsRepository;
 use App\Security\SessionEnder;
 use App\Security\TwoFactor\TwoFactorManager;
 use App\Server\AccountCloser;
 use App\Server\AccountData;
 use App\Server\AgentException;
 use App\Server\AuditLog;
+use App\Server\Changes;
 use App\Server\DnsChecker;
 use App\Server\MailServerAgent;
 use App\Theme\BuiltinThemes;
@@ -51,6 +53,8 @@ final class AdminController extends AbstractController
     public function __construct(
         private readonly MailServerAgent $agent,
         private readonly SessionEnder $sessionEnder,
+        private readonly Changes $changes,
+        private readonly UserSettingsRepository $userSettings,
         private readonly InstanceSettingsRepository $instance,
         private readonly BlockedSenderRepository $blocked,
         private readonly AuditEntryRepository $auditEntries,
@@ -144,6 +148,9 @@ final class AdminController extends AbstractController
                     $this->agent->createAccount($address, $password, max(0, Input::int($p, 'quota_mb', $this->instance->current()->defaultQuotaMb)));
                     // Nothing of a previous owner of this address.
                     $this->accountData->erase($address);
+                    $own = $this->userSettings->forAddress($address);
+                    $own->welcomed = false;
+                    $this->userSettings->save($own);
                     $this->audit->record('account.create', $address, ['quota_mb' => Input::int($p, 'quota_mb')]);
                     $this->addFlash('saved', t('{address} created', ['address' => $address]));
                     if ($generated) {
@@ -204,6 +211,9 @@ final class AdminController extends AbstractController
             }
         } catch (\InvalidArgumentException $e) {
             $this->addFlash('error', $e->getMessage());
+            if ('create' === $do) {
+                $this->addFlash('asked', ['address' => $p->getString('address'), 'quota' => $p->getString('quota_mb')]);
+            }
         }
 
         return $this->redirectToRoute('app_admin_accounts', status: Response::HTTP_SEE_OTHER);
@@ -242,16 +252,17 @@ final class AdminController extends AbstractController
                 $errors['twoFactorPolicy'] = 'Set up two-step verification for your own account first.';
             }
             if ([] !== $errors) {
-                return $this->section('access', ['features' => Feature::cases(), 'settings' => $settings, 'errors' => $errors, 'invitations' => $this->invitations->pending(), 'shown' => null], 422);
+                return $this->section('access', ['features' => Feature::cases(), 'settings' => $settings, 'errors' => $errors, 'invitations' => $this->invitations->pending(), 'used' => $this->invitations->used(), 'shown' => null], 422);
             }
+            $changes = $this->changes->of($settings);
             $this->instance->save($settings);
-            $this->audit->record('access.update', 'instance', ['two_factor' => $settings->twoFactorPolicy, 'registration' => $settings->registration, 'api' => $settings->apiEnabled, 'api_per_minute' => $settings->apiPerMinute]);
+            $this->audit->record('access.update', 'instance', $changes);
             $this->addFlash('saved', 'Saved');
 
             return $this->redirectToRoute('app_admin_access', status: Response::HTTP_SEE_OTHER);
         }
 
-        return $this->section('access', ['features' => Feature::cases(), 'settings' => $settings, 'errors' => [], 'invitations' => $this->invitations->pending(), 'shown' => $request->getSession()->remove('admin.invitation')]);
+        return $this->section('access', ['features' => Feature::cases(), 'settings' => $settings, 'errors' => [], 'invitations' => $this->invitations->pending(), 'used' => $this->invitations->used(), 'shown' => $request->getSession()->remove('admin.invitation')]);
     }
 
     #[Route('/invitations', name: 'app_admin_invitations', methods: ['POST'])]
@@ -327,7 +338,6 @@ final class AdminController extends AbstractController
         if ($request->isMethod('POST')) {
             $this->checkToken($request);
             $p = $request->getPayload();
-            $before = self::serverValues($settings);
             $settings->maxMessageSizeMb = Input::int($p, 'max_message_size_mb');
             $settings->defaultQuotaMb = Input::int($p, 'default_quota_mb');
             $settings->outboundEnabled = $p->getBoolean('outbound_enabled');
@@ -336,10 +346,11 @@ final class AdminController extends AbstractController
             $settings->maxMessagesPerHour = Input::int($p, 'max_messages_per_hour');
             $settings->greylisting = $p->getBoolean('greylisting');
             $settings->spamThreshold = Input::int($p, 'spam_threshold');
+            $changes = $this->changes->of($settings);
             if (null !== $response = $this->saveInstance($settings, 'server')) {
                 return $response;
             }
-            $this->audit->record('server.settings', $this->domain, array_diff_assoc(self::serverValues($settings), $before));
+            $this->audit->record('server.settings', $this->domain, $changes);
             try {
                 $this->agent->applySettings($settings);
                 $this->addFlash('saved', 'Server settings saved and applied');
@@ -389,10 +400,11 @@ final class AdminController extends AbstractController
                     Scheme::Light === $scheme ? $settings->defaultLightTheme = $id : $settings->defaultDarkTheme = $id;
                 }
             }
+            $changes = $this->changes->of($settings);
             if (null !== $response = $this->saveInstance($settings, 'branding')) {
                 return $response;
             }
-            $this->audit->record('instance.branding', $settings->name);
+            $this->audit->record('instance.branding', $settings->name, $changes);
             $this->addFlash('saved', 'Branding saved');
 
             return $this->redirectToRoute('app_admin_branding', status: Response::HTTP_SEE_OTHER);
@@ -407,8 +419,31 @@ final class AdminController extends AbstractController
     public function audit(Request $request): Response
     {
         $search = $request->query->getString('q');
+        $day = \DateTimeImmutable::createFromFormat('!Y-m-d', $request->query->getString('day')) ?: null;
+        if ('csv' === $request->query->getString('as')) {
+            return $this->auditCsv($search, $day);
+        }
+        $page = max(1, Input::int($request->query, 'page', 1));
+        $entries = $this->auditEntries->recent(51, $search, $day, ($page - 1) * 50);
 
-        return $this->section('audit', ['entries' => $this->auditEntries->recent(200, $search), 'search' => $search]);
+        return $this->section('audit', ['entries' => \array_slice($entries, 0, 50), 'more' => \count($entries) > 50, 'page' => $page, 'search' => $search, 'day' => $day]);
+    }
+
+    private function auditCsv(string $search, ?\DateTimeImmutable $day): Response
+    {
+        $out = fopen('php://temp', 'w+');
+        if (false === $out) {
+            throw new \RuntimeException('No room for the file.');
+        }
+        // A text that begins like a formula stays a text in a spreadsheet.
+        $safe = static fn (string $v): string => 1 === preg_match('/^[=+\-@\t\r]/', $v) ? "'".$v : $v;
+        fputcsv($out, ['date', 'who', 'action', 'target', 'details', 'ip'], escape: '');
+        foreach ($this->auditEntries->recent(10000, $search, $day) as $e) {
+            fputcsv($out, array_map($safe, [$e->at->format(\DATE_ATOM), $e->actor, $e->action, $e->target, implode(', ', array_map(static fn (string $k, mixed $v): string => $k.': '.(\is_bool($v) ? ($v ? 'yes' : 'no') : (string) $v), array_keys($e->details), $e->details)), $e->ip]), escape: '');
+        }
+        rewind($out);
+
+        return new Response((string) stream_get_contents($out), 200, ['Content-Type' => 'text/csv; charset=utf-8', 'Content-Disposition' => 'attachment; filename="audit.csv"']);
     }
 
     // ---- Helpers --------------------------------------------------------------------------
@@ -466,18 +501,6 @@ final class AdminController extends AbstractController
         } catch (AgentException $e) {
             return [null, $e->getMessage()];
         }
-    }
-
-    /**
-     * @return array<string, scalar>
-     */
-    private static function serverValues(InstanceSettings $s): array
-    {
-        return [
-            'max_message_size_mb' => $s->maxMessageSizeMb, 'default_quota_mb' => $s->defaultQuotaMb, 'outbound' => $s->outboundEnabled,
-            'relay_host' => $s->relayHost, 'max_recipients' => $s->maxRecipientsPerMessage, 'max_per_hour' => $s->maxMessagesPerHour,
-            'greylisting' => $s->greylisting, 'spam_threshold' => $s->spamThreshold,
-        ];
     }
 
     /** 20 characters from an alphabet without look-alikes (about 115 bits). */

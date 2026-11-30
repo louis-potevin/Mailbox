@@ -59,6 +59,7 @@ final class MailExtension extends AbstractExtension
             new TwigFilter('initials', self::initials(...)),
             new TwigFilter('avatar_hue', self::avatarHue(...)),
             new TwigFilter('mail_date', $this->mailDate(...)),
+            new TwigFilter('long_day', $this->longDay(...)),
             new TwigFilter('mail_time', $this->mailTime(...)),
             new TwigFilter('who', $this->who(...)),
             new TwigFilter('file_size', $this->fileSize(...)),
@@ -115,6 +116,15 @@ final class MailExtension extends AbstractExtension
      * Short date for lists: "14:32" today, "Yesterday", "Mon" this week,
      * "28 Nov" this year, "28/11/2025" before.
      */
+    /** "1er janvier 2027", as it is written. */
+    public function longDay(\DateTimeInterface $date): string
+    {
+        $locale = $this->translator->getLocale();
+        $text = (string) new \IntlDateFormatter($locale, \IntlDateFormatter::LONG, \IntlDateFormatter::NONE, $this->timezone)->format($date);
+
+        return 'fr' === $locale ? (string) preg_replace('/^1 /', '1er ', $text) : $text;
+    }
+
     /** 16:05 or 4:05 PM, as the language wants it. */
     public function mailTime(\DateTimeInterface $date): string
     {

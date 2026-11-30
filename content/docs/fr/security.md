@@ -24,7 +24,7 @@ Après votre mot de passe, un code prouve que c’est vous. Trois méthodes, com
 | Code par mail, vers une autre adresse | Aussi sûre que cette autre boîte |
 | Code par SMS (si le service le propose) | Mieux que rien : les SMS peuvent être détournés |
 
-Gardez les dix **codes de récupération** en lieu sûr : chacun ouvre votre compte une fois si vous perdez votre téléphone. Un navigateur de confiance peut se passer du code pendant 30 jours.
+Gardez les dix **codes de secours** en lieu sûr : chacun ouvre votre compte une fois si vous perdez votre téléphone. Un navigateur de confiance peut se passer du code pendant 30 jours.
 
 ## Logiciels de mail
 
@@ -38,4 +38,4 @@ La liste montre chaque navigateur, son adresse et sa dernière utilisation. Chac
 
 Réglages › Vos données exporte tous vos messages et contacts, et supprime votre compte. Un compte supprimé est effacé au bout de {days} jours ; se connecter avant permet de le garder. Personne ne peut réenregistrer l’adresse.
 
-Votre mot de passe n’est jamais stocké ici : le serveur de mail le vérifie, et une session ouverte le garde chiffré avec une clé que seul votre navigateur possède.
+Seule une empreinte de votre mot de passe est gardée, par le serveur de mail qui le vérifie. Une session ouverte le garde chiffré avec une clé que seul votre navigateur possède.

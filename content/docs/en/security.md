@@ -38,4 +38,4 @@ The list shows each browser with its address and when it was last used. Any of t
 
 Settings › Your data exports every message and contact, and deletes your account. A deleted account is erased after {days} days; signing in before then keeps it. Nobody can register the address again.
 
-Your password is never stored here: the mail server checks it, and an open session keeps it encrypted with a key that only your browser has.
+Only a fingerprint of your password is kept, by the mail server that checks it. An open session keeps it encrypted with a key that only your browser has.

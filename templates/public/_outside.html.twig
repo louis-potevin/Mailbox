@@ -34,8 +34,8 @@
         {% if is_granted('ROLE_USER') %}
             <a class="button button--primary" href="{{ path('app_mailbox') }}">{{ 'Open my mailbox'|trans }}</a>
         {% else %}
-            <a class="button button--ghost" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>
-            {% if instance().registration == 'open' %}<a class="button button--primary" href="{{ path('app_register') }}">{{ 'Create an account'|trans }}</a>{% endif %}
+            <a class="button button--ghost" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_login')}) }}" data-turbo="false">{{ 'Sign in'|trans }}</a>
+            {% if instance().registration == 'open' %}<a class="button button--primary" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_register')}) }}" data-turbo="false">{{ 'Create an account'|trans }}</a>{% endif %}
         {% endif %}
     </header>
 

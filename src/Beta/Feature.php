@@ -24,7 +24,7 @@ enum Feature: string
     {
         return match ($this) {
             self::Schedule => 'Write now, and choose the day and time your message leaves.',
-            self::Snooze => 'Put a message aside: it comes back to Inbox, unread, when you chose.',
+            self::Snooze => 'Put a message aside: it comes back to Inbox, unread, when you chose, while the mailbox is open here.',
             self::Links => 'A warning above messages whose links lead elsewhere than what they show.',
         };
     }

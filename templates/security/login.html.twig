@@ -16,11 +16,12 @@
             </div>
 
             {% if inst.loginNotice %}
-                <p class="notice">{{ ux_icon('lucide:megaphone', {class: 'icon'}) }} <span>{{ inst.loginNotice }}</span></p>
+                <p class="notice">{{ ux_icon('lucide:megaphone', {class: 'icon'}) }} <span>{{ inst.loginNotice|nl2br }}</span></p>
             {% endif %}
             {% for message in app.flashes('notice') %}
                 <p class="notice" role="status">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ message|trans }}</span></p>
             {% endfor %}
+            {% if asked_page and not error %}<p class="notice" role="status">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'Sign in to open this page.'|trans }}</span></p>{% endif %}
             {% if error %}
                 <p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error.messageKey|trans(error.messageData, 'security') }}</span></p>
             {% endif %}
@@ -50,6 +51,7 @@
                 </div>
             {% endif %}
 
+            <p class="auth__foot"><a href="{{ path('app_help', {q: 'I forgot my password'|trans}) }}">{{ 'Forgotten password?'|trans }}</a></p>
             <p class="auth__foot">
                 {{ ux_icon('lucide:lock', {class: 'icon'}) }}
                 {{ 'Your password is checked by the mail server and never stored.'|trans }}

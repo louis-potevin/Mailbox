@@ -107,4 +107,22 @@ final class UnlockController extends AbstractController
 
         return $this->redirectToRoute('app_settings_security', status: Response::HTTP_SEE_OTHER);
     }
+
+    #[Route('/settings/security/recovery-key/delete', name: 'app_security_recovery_key_delete', methods: ['POST'])]
+    #[RequiresSudo]
+    #[IsCsrfTokenValid('settings')]
+    public function dropRecoveryKey(#[CurrentUser] MailUser $user, MailKey $mailKey): Response
+    {
+        $key = $mailKey->current();
+        if (null !== $key) {
+            $this->agent->dropRecoveryKey($user->getAddress(), $key);
+            $own = $this->userSettings->forAddress($user->getAddress());
+            $own->recoveryKeyAt = null;
+            $this->userSettings->save($own);
+            $this->notifier->alert($user->getAddress(), 'Recovery key deleted', 'The recovery key of your messages was deleted.');
+            $this->addFlash('done', 'Recovery key deleted');
+        }
+
+        return $this->redirectToRoute('app_settings_security', status: Response::HTTP_SEE_OTHER);
+    }
 }

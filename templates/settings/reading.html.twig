@@ -9,7 +9,7 @@
         <p class="page__intro">{{ 'How messages are listed and opened.'|trans }}</p>
     </header>
 
-    <form class="form" method="post" action="{{ path('app_settings_reading') }}">
+    <form class="form" method="post" action="{{ path('app_settings_reading') }}" data-controller="autosubmit" data-action="change->autosubmit#submit">
         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
 
         <section class="setting">

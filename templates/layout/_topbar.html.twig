@@ -62,6 +62,7 @@
                     <hr>
                 </nav>
                 <nav class="menu">
+                    <a href="{{ path('app_settings') }}">{{ ux_icon('lucide:settings', {class: 'icon'}) }} {{ 'Settings'|trans }}</a>
                     <a href="{{ path('app_settings_account') }}">{{ ux_icon('lucide:user', {class: 'icon'}) }} {{ 'Account'|trans }}</a>
                     <a href="{{ path('app_settings_appearance') }}">{{ ux_icon('lucide:palette', {class: 'icon'}) }} {{ 'Appearance'|trans }}</a>
                     <a href="{{ path('app_contacts') }}">{{ ux_icon('lucide:users', {class: 'icon'}) }} {{ 'Contacts'|trans }}</a>

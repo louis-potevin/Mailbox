@@ -6,6 +6,8 @@ namespace App\Controller;
 
 use App\Billing\Plans;
 use App\Documentation\Legal;
+use App\Entity\UserSettings;
+use App\Http\Input;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\InvitationRepository;
 use App\Repository\UserSettingsRepository;
@@ -59,6 +61,10 @@ final class RegistrationController extends AbstractController
         if ('closed' === $mode || ('invite' === $mode && null === $invitation)) {
             return $this->render('security/register.html.twig', ['closed' => true, 'mode' => $mode], new Response(status: 'closed' === $mode ? 404 : 403));
         }
+        $plan = Input::int($request->query, 'plan');
+        if ($plan > 0 && $this->plans->enabled()) {
+            $request->getSession()->set('_security.main.target_path', $this->generateUrl('app_settings_plan', ['plan' => $plan]));
+        }
         $p = $request->getPayload();
         $name = mb_strtolower(trim($p->getString('name')));
         $error = null;
@@ -73,7 +79,7 @@ final class RegistrationController extends AbstractController
             $address = $name.'@'.$this->domain;
             $password = $p->getString('password');
             $error = match (true) {
-                1 !== preg_match('/^[a-z0-9](?:[a-z0-9._-]{1,28}[a-z0-9])$/', $name) || 1 === preg_match('/[._-]{2}/', $name) => 'Use 3 to 30 letters, digits, dots or dashes.',
+                1 !== preg_match('/^[a-z0-9](?:[a-z0-9._-]{1,28}[a-z0-9])$/', $name) || 1 === preg_match('/[._-]{2}/', $name) => 'Use 3 to 30 letters without accents, digits, dots or dashes.',
                 \in_array($name, self::RESERVED, true) || \in_array(str_replace(['.', '_', '-'], '', $name), self::RESERVED, true) || $this->closer->wasUsed($address) => 'This address is not available.',
                 mb_strlen($password) < 12 => 'Use at least 12 characters.',
                 str_contains(mb_strtolower($password), $name) => 'Your password must not contain your address.',
@@ -87,6 +93,9 @@ final class RegistrationController extends AbstractController
                     $this->agent->createAccount($address, $password, $this->plans->firstQuota());
                     $this->data->erase($address);
                     $settings = $this->settings->forAddress($address);
+                    // The language they chose, on their other devices as well.
+                    $settings->language = \in_array($request->getLocale(), UserSettings::LANGUAGES, true) ? $request->getLocale() : 'auto';
+                    $settings->welcomed = false;
                     $settings->termsVersion = Legal::VERSION;
                     $settings->displayName = mb_substr(trim($p->getString('display_name')), 0, 120);
                     $this->settings->save($settings);
@@ -105,6 +114,6 @@ final class RegistrationController extends AbstractController
             }
         }
 
-        return $this->render('security/register.html.twig', ['closed' => false, 'mode' => $mode, 'error' => $error, 'name' => $name, 'display_name' => $p->getString('display_name'), 'domain' => $this->domain], new Response(status: null === $error ? 200 : 422));
+        return $this->render('security/register.html.twig', ['closed' => false, 'mode' => $mode, 'error' => $error, 'name' => $name, 'display_name' => $p->getString('display_name'), 'terms' => $p->getBoolean('terms'), 'plan' => $plan > 0, 'domain' => $this->domain], new Response(status: null === $error ? 200 : 422));
     }
 }

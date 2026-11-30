@@ -44,4 +44,12 @@ class InvitationRepository extends ServiceEntityRepository
     {
         return array_values(array_filter($this->findBy(['usedBy' => null], ['expiresAt' => 'DESC']), static fn (Invitation $i): bool => $i->isUsable()));
     }
+
+    /**
+     * @return list<Invitation> the last ones that made an account
+     */
+    public function used(): array
+    {
+        return array_values($this->createQueryBuilder('i')->where('i.usedBy IS NOT NULL')->orderBy('i.expiresAt', 'DESC')->setMaxResults(20)->getQuery()->getResult());
+    }
 }

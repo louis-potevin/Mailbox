@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Server;
 
+use App\Entity\WebSession;
 use App\Repository\UserSettingsRepository;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -21,6 +23,7 @@ final readonly class SecurityNotifier
         private TranslatorInterface $translator,
         private RequestStack $requests,
         private LoggerInterface $logger,
+        #[Autowire(env: 'MAILBOX_TIMEZONE')] private string $timezone,
     ) {
     }
 
@@ -55,10 +58,12 @@ final readonly class SecurityNotifier
         $locale = 'auto' === $language ? null : $language;
         $request = $this->requests->getCurrentRequest();
         $context = null === $request ? '' : "\n\n".$this->translator->trans("When: {date}\nFrom: {ip}, {browser}", [
-            'date' => new \DateTimeImmutable()->format('Y-m-d H:i T'),
+            'date' => (string) new \IntlDateFormatter($locale ?? $this->translator->getLocale(), \IntlDateFormatter::LONG, \IntlDateFormatter::SHORT, $this->timezone)->format(new \DateTimeImmutable()),
             'ip' => (string) $request->getClientIp(),
-            'browser' => mb_substr(mb_scrub((string) $request->headers->get('User-Agent')), 0, 150),
+            'browser' => $this->translator->trans(WebSession::describe(mb_scrub((string) $request->headers->get('User-Agent'))), locale: $locale),
         ], locale: $locale);
+        // Names of methods and devices are words of the interface.
+        $parameters = array_map(fn (string|int $v): string|int => \is_string($v) ? $this->translator->trans($v, locale: $locale) : $v, $parameters);
         $footer = "\n\n".$this->translator->trans('If it was not you, change your password in Settings › Security and sign out the other devices.', locale: $locale);
         try {
             $this->mailer->send(

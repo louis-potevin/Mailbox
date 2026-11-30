@@ -98,6 +98,10 @@ class UserSettings
     #[ORM\Column(length: 20, options: ['default' => ''])]
     public string $newsSeen = '';
 
+    /** Whether the first steps were done, or put away. */
+    #[ORM\Column(options: ['default' => true])]
+    public bool $welcomed = true;
+
     /** Terms of use accepted when registering. */
     #[ORM\Column(length: 10, options: ['default' => ''])]
     public string $termsVersion = '';

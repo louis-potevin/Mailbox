@@ -16,7 +16,7 @@ Il n’est stocké nulle part : personne ne peut le retrouver. Si vous avez une 
 
 ## J’ai perdu mon téléphone (code de vérification)
 
-Sur l’écran du code, **Utiliser un code de récupération**, ou une autre méthode si vous en avez configuré. Sans rien de cela, contactez un administrateur.
+Sur l’écran du code, **Utiliser un code de secours**, ou une autre méthode si vous en avez configuré. Sans rien de cela, contactez un administrateur.
 
 ## Le code de l’application est refusé
 

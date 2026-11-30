@@ -14,7 +14,7 @@
                 <div class="field"><label for="textFr">{{ 'Description in French'|trans }}</label><textarea class="input" id="textFr" name="textFr" rows="4" maxlength="500" required>{{ note.textFr }}</textarea>{{ forms.error(errors, 'textFr') }}</div>
                 <div class="field"><label for="textEn">{{ 'Description in English'|trans }}</label><textarea class="input" id="textEn" name="textEn" rows="4" maxlength="500">{{ note.textEn }}</textarea>{{ forms.error(errors, 'textEn') }}</div>
             </div>
-            <p class="field__help">{{ 'Without English, the French text is shown to everyone.'|trans }}</p>
+            <p class="field__help">{{ 'Without English, the French text is shown to everyone.'|trans }} {{ 'Plain text: no bold, no links; new lines are kept.'|trans }}</p>
         </section>
         <div class="form__actions"><button class="button button--primary">{{ 'Save'|trans }}</button></div>
     </form>

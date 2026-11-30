@@ -32,6 +32,7 @@
             </tbody>
         </table></div>
     </section>
+    <p class="pricing__promise"><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'encryption'}) }}">{{ 'What encryption covers, and what it does not'|trans }}</a></p>
     <section class="questions" aria-labelledby="questions">
         <h2 id="questions">{{ 'Questions'|trans }}</h2>
         {% for q, a in {

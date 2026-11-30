@@ -12,6 +12,7 @@ use App\Repository\InstanceSettingsRepository;
 use App\Repository\PlanRepository;
 use App\Repository\SubscriptionRepository;
 use App\Server\AuditLog;
+use App\Server\Changes;
 use App\Server\MailServerAgent;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -32,6 +33,7 @@ final class AdminPlanController extends AbstractController
     private const array LEGAL = ['operatorName', 'operatorStatus', 'operatorAddress', 'operatorPhone', 'publicationDirector', 'hostingProvider', 'mediator', 'governingLaw'];
 
     public function __construct(
+        private readonly Changes $changes,
         private readonly PlanRepository $plans,
         private readonly SubscriptionRepository $subscriptions,
         private readonly InstanceSettingsRepository $instance,
@@ -46,7 +48,7 @@ final class AdminPlanController extends AbstractController
     #[Route('/plans', name: 'app_admin_plans', methods: ['GET'])]
     public function index(): Response
     {
-        return $this->section('plans', [
+        return $this->section('plans', ['addresses' => $this->agent->isConfigured() ? array_column($this->agent->accounts('', 0, 500)['accounts'], 'address') : [],
             'plans' => $this->plans->ordered(),
             'settings' => $this->instance->current(),
             'stripe' => $this->stripe->isConfigured(),
@@ -110,9 +112,10 @@ final class AdminPlanController extends AbstractController
                 $errors[$violation->getPropertyPath()] = (string) $violation->getMessage();
             }
             if ([] === $errors) {
+                $changes = $this->changes->of($plan);
                 $this->plans->save($plan);
                 $billing->applyToAll($plan);
-                $this->audit->record('plan.save', $plan->name, ['monthly' => $plan->monthly / 100, 'yearly' => $plan->yearly / 100, 'quota_mb' => $plan->quotaMb, 'api' => $plan->apiPerHour.'/'.$plan->apiPerDay.'/'.$plan->apiPerMonth, 'beta' => $plan->beta]);
+                $this->audit->record('plan.save', $plan->name, $changes);
                 $this->addFlash('saved', 'Saved');
 
                 return $this->back('plans');
@@ -157,7 +160,7 @@ final class AdminPlanController extends AbstractController
                 throw new \InvalidArgumentException('No account has this address.');
             }
             $billing->give($address, $plan, $until);
-            $this->audit->record('plan.give', $address, ['plan' => $plan?->name, 'until' => $until?->format('Y-m-d')]);
+            $this->audit->record('plan.give', $address, ['plan' => $plan->name ?? 'none', 'until' => $until?->format('Y-m-d')]);
             $this->addFlash('saved', 'Saved');
         } catch (\InvalidArgumentException $e) {
             $this->addFlash('error', $e->getMessage());
@@ -179,8 +182,9 @@ final class AdminPlanController extends AbstractController
                 $settings->{$field} = trim($p->getString($field));
             }
             if (0 === \count($this->validator->validate($settings))) {
+                $changes = $this->changes->of($settings);
                 $this->instance->save($settings);
-                $this->audit->record('legal.update', 'instance');
+                $this->audit->record('legal.update', 'instance', $changes);
                 $this->addFlash('saved', 'Saved');
 
                 return $this->back('legal');

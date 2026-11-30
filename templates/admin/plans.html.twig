@@ -37,14 +37,14 @@
         <h2>{{ 'Give a plan'|trans }}</h2>
         <form class="inline-form" method="post" action="{{ path('app_admin_plan_give') }}">
             <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
-            <label class="visually-hidden" for="give-a">{{ 'Address'|trans }}</label><input class="input" id="give-a" type="email" name="address" placeholder="name@{{ domain }}" required>
+            <label class="visually-hidden" for="give-a">{{ 'Address'|trans }}</label><input class="input" id="give-a" type="email" name="address" placeholder="name@{{ domain }}" list="addresses" required><datalist id="addresses">{% for a in addresses|default([]) %}<option value="{{ a }}"></option>{% endfor %}</datalist>
             <label class="visually-hidden" for="give-p">{{ 'Plan'|trans }}</label><select class="input" id="give-p" name="plan"><option value="0">{{ 'None (free)'|trans }}</option>{% for p in plans|filter(p => not p.isFree or not p.active) %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
             <label class="visually-hidden" for="give-u">{{ 'Until'|trans }}</label><input class="input" id="give-u" type="date" name="until">
             <button class="button">{{ 'Give'|trans }}</button>
         </form>
         {% if subscriptions is not empty %}
             <ul class="item-list item-list--after">
-                {% for s in subscriptions %}<li class="item"><div class="item__main"><strong>{{ s.owner }}</strong><span class="item__meta">{{ s.plan ? s.plan.name : '-' }} · {{ s.status == 'given' ? 'given'|trans : s.status }}{% if s.periodEnd %} · {{ s.periodEnd|format_date('medium') }}{% endif %}{% if s.ending %} · {{ 'cancelled'|trans }}{% endif %}</span></div></li>{% endfor %}
+                {% for s in subscriptions %}<li class="item"><div class="item__main"><strong>{{ s.owner }}</strong><span class="item__meta">{{ s.plan ? s.plan.name : '-' }} · {{ s.status == 'given' ? 'given'|trans : s.status }}{% if s.periodEnd %} · {{ s.periodEnd|format_date('medium') }}{% endif %}{% if s.ending %} · {{ 'cancelled'|trans }}{% endif %}</span></div>{% if s.status == 'given' %}<form method="post" action="{{ path('app_admin_plan_give') }}" data-turbo-confirm="{{ 'Take the plan of {address} away?'|trans({address: s.owner}) }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><input type="hidden" name="address" value="{{ s.owner }}"><input type="hidden" name="plan" value="0"><button class="button button--small button--ghost">{{ 'Take away'|trans }}</button></form>{% endif %}</li>{% endfor %}
             </ul>
         {% endif %}
     </section>

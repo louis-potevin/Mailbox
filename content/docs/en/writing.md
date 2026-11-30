@@ -40,7 +40,7 @@ Settings › Account. The signature can be added to replies. Each connected mail
 
 ## Automatic reply
 
-Settings › Automatic reply answers those who write to you during an absence, once per person and per period.
+Settings › Automatic reply answers those who write to you during an absence, at most once a day to each person.
 
 ## How many messages can I send?
 

@@ -26,7 +26,7 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 final class SecurityController extends AbstractController
 {
     #[Route('/login', name: 'app_login', methods: ['GET', 'POST'])]
-    public function login(AuthenticationUtils $auth, Passkeys $passkeys): Response
+    public function login(Request $request, AuthenticationUtils $auth, Passkeys $passkeys): Response
     {
         if (null !== $this->getUser()) {
             return $this->redirectToRoute('app_mailbox');
@@ -35,6 +35,7 @@ final class SecurityController extends AbstractController
         return $this->render('security/login.html.twig', [
             'passkeys' => $passkeys->isAvailable(),
             'passkeys_here' => $passkeys->isPossibleHere(),
+            'asked_page' => 1 === preg_match('#/(settings|contacts|admin|folder|message|cleanup|compose|oauth)#', (string) $request->getSession()->get('_security.main.target_path')),
             'last_address' => $auth->getLastUsername(),
             'error' => $auth->getLastAuthenticationError(),
         ]);

@@ -75,6 +75,7 @@
                 {% endfor %}
             </ul>
         {% endif %}
+        {% if used|default([]) is not empty %}<details class="disclosure"><summary>{{ 'Used ({n})'|trans({n: used|length}) }}</summary><ul class="item-list">{% for i in used %}<li class="item">{{ ux_icon('lucide:check', {class: 'icon item__icon'}) }}<div class="item__main"><strong>{{ i.note ?: 'Invitation'|trans }}</strong><span class="item__meta">{{ 'Used by {address}'|trans({address: i.usedBy}) }} · {{ i.createdBy }}</span></div></li>{% endfor %}</ul></details>{% endif %}
         <form class="inline-form" method="post" action="{{ path('app_admin_invitations') }}">
             <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
             <label class="visually-hidden" for="note">{{ 'For whom'|trans }}</label>

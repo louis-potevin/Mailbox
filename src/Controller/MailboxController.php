@@ -71,6 +71,18 @@ final class MailboxController extends AbstractController
     }
 
     /** Messages per page, chosen from the list itself. */
+    #[Route('/welcome-done', name: 'app_welcome_done', methods: ['POST'])]
+    public function welcomeDone(Request $request): RedirectResponse
+    {
+        if ($this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token'))) {
+            $settings = $this->settings->forAddress($this->owner());
+            $settings->welcomed = true;
+            $this->settings->save($settings);
+        }
+
+        return $this->redirectToRoute('app_mailbox', status: Response::HTTP_SEE_OTHER);
+    }
+
     #[Route('/page-size', name: 'app_page_size', methods: ['POST'])]
     public function pageSize(Request $request): RedirectResponse
     {

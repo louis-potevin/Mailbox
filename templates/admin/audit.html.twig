@@ -8,17 +8,19 @@
     <form class="list__filter list__filter--boxed" method="get">
         {{ ux_icon('lucide:search', {class: 'icon'}) }}
         <input type="search" name="q" value="{{ search }}" placeholder="{{ 'Filter by person, action or target'|trans }}" aria-label="{{ 'Filter'|trans }}">
+        <label class="visually-hidden" for="day">{{ 'Day'|trans }}</label><input type="date" id="day" name="day" value="{{ day ? day|date('Y-m-d') }}" data-controller="autosubmit" data-action="change->autosubmit#submit">
     </form>
+    <p><a class="button button--small" data-turbo="false" href="{{ path('app_admin_audit', {q: search, day: day ? day|date('Y-m-d') : null, as: 'csv'}) }}">{{ ux_icon('lucide:download', {class: 'icon'}) }} {{ 'Download (CSV)'|trans }}</a></p>
     <table class="table">
         <thead><tr><th>{{ 'When'|trans }}</th><th>{{ 'Who'|trans }}</th><th>{{ 'Action'|trans }}</th><th>{{ 'Target'|trans }}</th><th>{{ 'Details'|trans }}</th><th>{{ 'From'|trans }}</th></tr></thead>
         <tbody>
             {% for e in entries %}
                 <tr>
-                    <td class="muted" title="{{ e.at|format_datetime('full', 'medium') }}">{{ e.at|mail_date }} {{ e.at|date('H:i') }}</td>
+                    <td class="muted" title="{{ e.at|format_datetime('full', 'medium') }}">{{ e.at|format_date('medium') }}, {{ e.at|mail_time }}</td>
                     <td>{{ e.actor }}</td>
-                    <td><span class="tag">{{ e.action }}</span></td>
-                    <td><code>{{ e.target }}</code></td>
-                    <td class="muted">{% for k, v in e.details %}{{ k }}: {{ v is same as(true) ? 'yes' : (v is same as(false) ? 'no' : v) }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
+                    <td><span class="tag" title="{{ e.action }}">{{ ('audit.' ~ e.action)|trans }}</span></td>
+                    <td>{{ e.target ?: '—' }}</td>
+                    <td class="muted">{% for k, v in e.details|filter(v => v is not null and v is not same as('')) %}{{ k }}: {{ v is same as(true) ? 'yes' : (v is same as(false) ? 'no' : v) }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
                     <td class="muted">{{ e.ip ?: '—' }}</td>
                 </tr>
             {% else %}
@@ -26,4 +28,5 @@
             {% endfor %}
         </tbody>
     </table>
+    <p class="actions-line">{% if page > 1 %}<a class="button button--small" href="{{ path('app_admin_audit', {q: search, day: day ? day|date('Y-m-d') : null, page: page - 1}) }}">{{ 'Newer'|trans }}</a>{% endif %} {% if more %}<a class="button button--small" href="{{ path('app_admin_audit', {q: search, day: day ? day|date('Y-m-d') : null, page: page + 1}) }}">{{ 'Older'|trans }}</a>{% endif %}</p>
 {% endblock %}

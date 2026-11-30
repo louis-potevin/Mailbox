@@ -8,7 +8,7 @@
         <h1>{{ new ? 'Add a mailbox'|trans : account.title }}</h1>
     </header>
     {% if note == 'unsupported' %}<p class="notice notice--warning">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ 'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.'|trans }}</span></p>
-        {% elseif note == 'app-password' %}<p class="notice">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'This provider wants a password made for applications: create one in its security settings, and use it here.'|trans }}</span></p>{% endif %}
+        {% elseif note == 'app-password' %}<p class="notice">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'This provider wants a password made for applications: create one in its security settings, and use it here.'|trans }}{% set at = account.address|split('@')|last %}{% set links = {'gmail.com': 'https://myaccount.google.com/apppasswords', 'googlemail.com': 'https://myaccount.google.com/apppasswords', 'yahoo.com': 'https://login.yahoo.com/account/security', 'yahoo.fr': 'https://login.yahoo.com/account/security', 'icloud.com': 'https://account.apple.com/account/manage', 'me.com': 'https://account.apple.com/account/manage'} %}{% if links[at] is defined %} <a href="{{ links[at] }}" target="_blank" rel="noopener noreferrer">{{ 'Create it at {site}'|trans({site: at}) }}</a>{% endif %}</span></p>{% endif %}
     {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
     <form class="form" method="post" action="{{ app.request.requestUri }}" data-turbo="false">
         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
@@ -29,7 +29,7 @@
         </section>
         <section class="setting">
             <details class="disclosure" {{ new and not note and account.imapHost == '' or error ? 'open' }}>
-                <summary>{{ 'Servers'|trans }}{% if account.imapHost %} <span class="muted">({{ account.imapHost }})</span>{% endif %}</summary>
+                <summary>{{ 'Servers'|trans }}{% if account.imapHost %} <span class="muted">({{ new and not note ? 'to be checked: '|trans }}{{ account.imapHost }})</span>{% endif %}</summary>
                 <div class="field"><label for="username">{{ 'User name'|trans }}</label><input class="input" id="username" name="username" value="{{ account.username }}" autocapitalize="none" spellcheck="false" autocomplete="off"><p class="field__help">{{ 'Usually the whole address.'|trans }}</p></div>
                 <div class="field-grid">
                     <div class="field"><label for="imap_host">{{ 'Receiving server (IMAP)'|trans }}</label><input class="input" id="imap_host" name="imap_host" value="{{ account.imapHost }}" autocapitalize="none" spellcheck="false" required></div>

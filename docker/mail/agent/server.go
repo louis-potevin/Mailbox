@@ -88,7 +88,7 @@ func getStatus(ctx context.Context, _ empty) (status, error) {
 	}
 	s.Certificate = strings.TrimPrefix(text("openssl", "x509", "-enddate", "-noout", "-in", "/etc/mail-tls/fullchain.pem"), "notAfter=")
 	if info, err := os.Stat("/var/spool/postfix/pid/master.pid"); err == nil {
-		s.Uptime = info.ModTime().UTC().Format("2006-01-02 15:04 UTC")
+		s.Uptime = info.ModTime().UTC().Format(time.RFC3339)
 	}
 	s.DKIM = dkimRecord()
 	return s, nil

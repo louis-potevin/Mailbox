@@ -83,7 +83,7 @@ final readonly class TwoFactorManager
             $codes = $this->setRecoveryCodes($settings);
         }
         $this->save($settings);
-        $this->notifier->alert($address, 'Two-step verification changed', 'A verification method was added to your account: {method}.', ['method' => $method]);
+        $this->notifier->alert($address, 'Two-step verification changed', 'A verification method was added to your account: {method}.', ['method' => ['totp' => 'Authenticator application', 'email' => 'Code by mail', 'sms' => 'Code by SMS'][$method]]);
 
         return $codes;
     }
@@ -115,7 +115,7 @@ final readonly class TwoFactorManager
             ++$settings->trustedVersion;
         }
         $this->save($settings);
-        $this->notifier->alert($address, 'Two-step verification changed', 'A verification method was removed from your account: {method}.', ['method' => $method]);
+        $this->notifier->alert($address, 'Two-step verification changed', 'A verification method was removed from your account: {method}.', ['method' => ['totp' => 'Authenticator application', 'email' => 'Code by mail', 'sms' => 'Code by SMS'][$method]]);
 
         return $settings->isEnabled();
     }

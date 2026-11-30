@@ -32,7 +32,7 @@
         {% if spaces|length < allowed %}
             <form class="inline-form" method="get" action="{{ path('app_settings_mailboxes_new') }}">
                 <label class="visually-hidden" for="address">{{ 'Address'|trans }}</label>
-                <input class="input" type="email" id="address" name="address" placeholder="name@example.org" autocomplete="off" required>
+                <input class="input" type="email" id="address" name="address" placeholder="{{ 'name@example.org'|trans }}" autocomplete="off" required>
                 <button class="button button--primary">{{ 'Continue'|trans }}</button>
             </form>
             <p class="field__help">{{ '{n} of {max} mailboxes used.'|trans({n: spaces|length, max: allowed}) }} {{ 'Any provider with IMAP, or your own server.'|trans }}</p>

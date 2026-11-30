@@ -17,10 +17,10 @@
         {% if plan %}<ul class="plan__lines">{{ plans.lines(plan) }}</ul>{% endif %}
         {% if subscription and subscription.isInForce %}
             <p class="setting__help">
-                {%- if subscription.status == 'given' -%}{{ subscription.periodEnd ? 'Offered until {date}.'|trans({date: subscription.periodEnd|format_date('long')}) : 'Offered by the people who run this service.'|trans }}
-                {%- elseif subscription.ending -%}{{ 'Cancelled: it ends on {date}.'|trans({date: subscription.periodEnd|format_date('long')}) }}
+                {%- if subscription.status == 'given' -%}{{ subscription.periodEnd ? 'Offered until {date}. After that, your account has the free plan: nothing is erased.'|trans({date: subscription.periodEnd|long_day}) : 'Offered by the people who run this service.'|trans }}
+                {%- elseif subscription.ending -%}{{ 'Cancelled: it ends on {date}.'|trans({date: subscription.periodEnd|long_day}) }}
                 {%- elseif subscription.status == 'past_due' -%}{{ 'The last payment was refused. Check your card.'|trans }}
-                {%- elseif subscription.periodEnd -%}{{ 'Next payment on {date}.'|trans({date: subscription.periodEnd|format_date('long')}) }}{%- endif -%}
+                {%- elseif subscription.periodEnd -%}{{ 'Next payment on {date}.'|trans({date: subscription.periodEnd|long_day}) }}{%- endif -%}
             </p>
             {% if subscription.isPaid %}
                 <div class="actions-line">
@@ -36,7 +36,7 @@
     {% if not (subscription and subscription.isPaid and subscription.isInForce) %}
         <section class="setting">
             <h2>{{ 'Change plan'|trans }}</h2>
-            {% if not payable %}<p class="setting__help">{{ 'Payment is not open yet. Ask the people who run this service.'|trans }}</p>{% endif %}
+            {% if not payable %}<p class="setting__help">{{ 'Payment is not open yet. Ask the people who run this service.'|trans }}{% if instance().supportAddress %} <a href="mailto:{{ instance().supportAddress }}">{{ instance().supportAddress }}</a>{% endif %}</p>{% endif %}
             <div class="plans plans--settings" data-interval="{{ interval }}">
                 {% for p in offers|filter(p => not p.isFree) %}
                     <form class="plan {{ p.highlighted ? 'plan--highlighted' }}" method="post" action="{{ path('app_plan_checkout') }}" data-turbo="false">

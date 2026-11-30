@@ -15,7 +15,7 @@
             <h2>{{ 'Connect a mailbox'|trans }}</h2>
             {% if spaces is not empty %}
                 <ul class="item-list">
-                    {% for a in spaces %}
+                    {% for a in spaces|filter(a => jobs|filter(j => j.address == a.address and j.status != 'done')|length == 0) %}
                         <li class="item"><span class="space-mark" data-hue="{{ a.hue }}" aria-hidden="true">{{ a.title|initials }}</span><div class="item__main"><strong>{{ a.title }}</strong><span class="item__meta">{{ a.address }}</span></div><a class="button button--small" href="{{ path('app_transfer_new', {from: a.id}) }}">{{ 'Transfer'|trans }}</a></li>
                     {% endfor %}
                 </ul>

@@ -39,11 +39,14 @@ class AuditEntryRepository extends ServiceEntityRepository
     /**
      * @return list<AuditEntry>
      */
-    public function recent(int $limit = 100, string $search = ''): array
+    public function recent(int $limit = 100, string $search = '', ?\DateTimeImmutable $day = null, int $offset = 0): array
     {
-        $qb = $this->createQueryBuilder('a')->orderBy('a.at', 'DESC')->setMaxResults($limit);
+        $qb = $this->createQueryBuilder('a')->orderBy('a.at', 'DESC')->addOrderBy('a.id', 'DESC')->setMaxResults($limit)->setFirstResult($offset);
+        if (null !== $day) {
+            $qb->andWhere('a.at >= :day AND a.at < :next')->setParameter('day', $day, 'datetime_immutable')->setParameter('next', $day->modify('+1 day'), 'datetime_immutable');
+        }
         if ('' !== trim($search)) {
-            $qb->where('a.actor LIKE :q OR a.action LIKE :q OR a.target LIKE :q')->setParameter('q', '%'.addcslashes(trim($search), '%_').'%');
+            $qb->andWhere('a.actor LIKE :q OR a.action LIKE :q OR a.target LIKE :q')->setParameter('q', '%'.addcslashes(trim($search), '%_').'%');
         }
 
         return $qb->getQuery()->getResult();

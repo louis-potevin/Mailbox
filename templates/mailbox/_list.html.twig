@@ -81,7 +81,20 @@
         {% endif %}
     </header>
 
-    {% if current and current.isInbox and not query and filter == 'all' and not space() and not user_settings().recoveryKeyAt and agent_configured() %}
+    {% set me = user_settings() %}
+    {% if current and current.isInbox and not space() and not me.welcomed %}
+        <section class="welcome" aria-labelledby="welcome">
+            <h2 id="welcome">{{ 'Welcome: four things to start well'|trans }}</h2>
+            <ul>
+                <li class="{{ me.recoveryKeyAt ? 'is-done' }}"><a href="{{ path('app_settings_security') }}#encryption" data-turbo-frame="_top">{{ ux_icon(me.recoveryKeyAt ? 'lucide:check' : 'lucide:key-round', {class: 'icon'}) }} {{ 'Create my recovery key'|trans }}</a></li>
+                <li><a href="{{ path('app_settings_transfer') }}" data-turbo-frame="_top">{{ ux_icon('lucide:import', {class: 'icon'}) }} {{ 'Bring my old messages here'|trans }}</a></li>
+                <li class="{{ me.signature ? 'is-done' }}"><a href="{{ path('app_settings_account') }}" data-turbo-frame="_top">{{ ux_icon(me.signature ? 'lucide:check' : 'lucide:user', {class: 'icon'}) }} {{ 'Write my name and signature'|trans }}</a></li>
+                <li><a href="{{ path('app_docs', {page: 'apps'}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:smartphone', {class: 'icon'}) }} {{ 'Read my mail on my phone'|trans }}</a></li>
+            </ul>
+            <form method="post" action="{{ path('app_welcome_done') }}" data-turbo-frame="_top"><input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}"><button class="link-button">{{ 'Put this away'|trans }}</button></form>
+        </section>
+    {% endif %}
+    {% if current and current.isInbox and not query and filter == 'all' and me.welcomed and not space() and not user_settings().recoveryKeyAt and agent_configured() %}
         <p class="list__notice">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} <span>{{ 'Create your recovery key: without it, a forgotten password means losing every message.'|trans }}</span> <a class="button button--small" href="{{ path('app_settings_security') }}#encryption" data-turbo-frame="_top">{{ 'Create it'|trans }}</a></p>
     {% endif %}
     {% if current and current.isInbox and not space() and user_settings().vacationEnabled %}

@@ -3,7 +3,7 @@
 {% block admin %}
     <header class="page__head">
         <h1>{{ 'Overview'|trans }}</h1>
-        <p class="page__intro">{{ instance().name }} on {{ domain }}.</p>
+        <p class="page__intro">{{ '{name} on {domain}.'|trans({name: instance().name, domain: domain}) }}</p>
     </header>
     {{ include('admin/_agent.html.twig', {error: status_error}) }}
 
@@ -48,7 +48,7 @@
                     <dt>Dovecot</dt><dd>{{ status.dovecot ?? '—' }}</dd>
                     <dt>{{ 'Outgoing mail'|trans }}</dt><dd>{{ status.outbound ? 'Enabled'|trans : 'Blocked (development)'|trans }}</dd>
                     <dt>{{ 'TLS certificate'|trans }}</dt><dd>{{ status.certificate ?? '—' }}</dd>
-                    <dt>{{ 'Uptime'|trans }}</dt><dd>{{ status.uptime ?? '—' }}</dd>
+                    <dt>{{ 'Uptime'|trans }}</dt><dd>{{ status.uptime|default('') ? status.uptime|format_datetime('medium', 'short') : '—' }}</dd>
                 </dl>
             {% else %}
                 <p class="empty-line">{{ 'Not available.'|trans }}</p>

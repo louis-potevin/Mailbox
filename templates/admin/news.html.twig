@@ -9,9 +9,9 @@
     <section class="setting">
         <h2>{{ 'Your notes'|trans }}</h2>
         <ul class="item-list">
-            {% for n in notes %}<li class="item"><div class="item__main"><strong>{{ n.titleFr }}</strong><span class="item__meta">{{ n.date|format_date('long') }}{% if n.date|date('Y-m-d') > 'now'|date('Y-m-d') %} · {{ 'not shown yet'|trans }}{% endif %}</span></div>
+            {% for n in notes %}<li class="item"><div class="item__main"><span class="tag">{{ {new: 'New', improved: 'Improved', fixed: 'Fixed', important: 'Important'}[n.kind]|default('New')|trans }}</span> <strong>{{ n.titleFr }}</strong><span class="item__meta">{{ n.date|format_date('long') }}{% if n.date|date('Y-m-d') > 'now'|date('Y-m-d') %} · {{ 'not shown yet'|trans }}{% endif %}</span></div>
                 <a class="button button--small button--ghost" href="{{ path('app_admin_note', {id: n.id}) }}">{{ 'Change'|trans }}</a>
-                <form method="post" action="{{ path('app_admin_note_delete', {id: n.id}) }}" data-turbo-confirm="{{ 'Delete this note?'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><button class="button button--small button--ghost">{{ 'Delete'|trans }}</button></form></li>
+                <form method="post" action="{{ path('app_admin_note_delete', {id: n.id}) }}" data-turbo-confirm="{{ 'Delete the note “{title}”?'|trans({title: n.titleFr}) }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><button class="button button--small button--ghost">{{ 'Delete'|trans }}</button></form></li>
             {% else %}<li class="item"><div class="item__main"><span class="item__meta">{{ 'No note yet.'|trans }}</span></div></li>{% endfor %}
         </ul>
         <a class="button" href="{{ path('app_admin_note_new') }}">{{ 'New note'|trans }}</a>

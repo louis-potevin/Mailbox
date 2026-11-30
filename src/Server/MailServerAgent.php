@@ -179,6 +179,11 @@ final readonly class MailServerAgent
         return (string) $this->call('POST', '/keys/recovery', ['address' => $address, 'key' => $mailKey])['key'];
     }
 
+    public function dropRecoveryKey(string $address, #[\SensitiveParameter] string $mailKey): void
+    {
+        $this->call('POST', '/keys/recovery/delete', ['address' => $address, 'key' => $mailKey]);
+    }
+
     /** A message of the service itself, from no-reply. */
     public function notify(string $to, string $name, string $subject, string $text): void
     {

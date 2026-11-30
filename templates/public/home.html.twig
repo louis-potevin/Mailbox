@@ -12,8 +12,8 @@
             <p>{{ 'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.'|trans({domain: '@' ~ domain}) }}</p>
             <p class="hero__actions">
                 {% if is_granted('ROLE_USER') %}<a class="button button--primary button--large" href="{{ path('app_mailbox') }}">{{ 'Open my mailbox'|trans }}</a>
-                {% elseif settings.registration == 'open' and agent %}<a class="button button--primary button--large" href="{{ path('app_register') }}">{{ 'Create an account'|trans }}</a> <a class="button button--large" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>
-                {% else %}<a class="button button--primary button--large" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>{% endif %}
+                {% elseif settings.registration == 'open' and agent %}<a class="button button--primary button--large" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_register')}) }}" data-turbo="false">{{ 'Create an account'|trans }}</a> <a class="button button--large" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_login')}) }}" data-turbo="false">{{ 'Sign in'|trans }}</a>
+                {% else %}<a class="button button--primary button--large" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_login')}) }}" data-turbo="false">{{ 'Sign in'|trans }}</a>{% endif %}
                 {% if offers %}<a class="button button--ghost button--large" href="{{ path('app_pricing_locale', {_locale: app.request.locale}) }}">{{ 'See the plans'|trans }}</a>{% endif %}
             </p>
             {% if offers and not is_granted('ROLE_USER') %}<p class="hero__note">{{ 'Free, without a card. {size} to start.'|trans({size: (offers|first.quotaMb * 1048576)|file_size}) }}</p>{% endif %}
@@ -93,7 +93,7 @@
     <section class="promises" aria-labelledby="facts">
         <h2 id="facts">{{ 'Private, and you can check.'|trans }}</h2>
         <dl>
-            <dt>{{ 'Your messages'|trans }}</dt><dd>{{ 'Encrypted for you on arrival. We cannot read or retrieve them, even if asked to.'|trans }}</dd>
+            <dt>{{ 'Your messages'|trans }}</dt><dd>{{ 'Encrypted for you on arrival. We cannot read or retrieve those stored, even if asked to.'|trans }} <a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'encryption'}) }}">{{ 'And its limits'|trans }}</a></dd>
             <dt>{{ 'Your password'|trans }}</dt><dd>{{ 'Checked by the mail server, never stored. A copy of our database opens no mailbox.'|trans }}</dd>
             <dt>{{ 'Passkeys'|trans }}</dt><dd>{{ 'Your finger or your face opens your mailbox, and a fake site gets nothing.'|trans }}</dd>
             <dt>{{ 'Two-step verification'|trans }}</dt><dd>{{ 'By application, mail or SMS, with recovery codes. Mail programs get their own passwords.'|trans }}</dd>
@@ -156,8 +156,8 @@ curl {{ api }}/messages/actions \
     <section class="closing">
         <h2>{{ 'Ready when you are.'|trans }}</h2>
         {% if is_granted('ROLE_USER') %}<a class="button button--primary button--large" href="{{ path('app_mailbox') }}">{{ 'Open my mailbox'|trans }}</a>
-        {% elseif settings.registration == 'open' and agent %}<a class="button button--primary button--large" href="{{ path('app_register') }}">{{ 'Create an account'|trans }}</a>
-        {% else %}<a class="button button--primary button--large" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>{% endif %}
+        {% elseif settings.registration == 'open' and agent %}<a class="button button--primary button--large" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_register')}) }}" data-turbo="false">{{ 'Create an account'|trans }}</a>
+        {% else %}<a class="button button--primary button--large" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_login')}) }}" data-turbo="false">{{ 'Sign in'|trans }}</a>{% endif %}
     </section>
 </main>
 {% endblock %}

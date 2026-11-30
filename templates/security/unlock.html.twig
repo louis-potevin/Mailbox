@@ -24,6 +24,7 @@
                     <button class="button button--danger button--block">{{ 'Give up the old messages'|trans }}</button>
                 </form>
             </details>
+            <p class="auth__foot"><a href="{{ path('app_docs', {page: 'encryption'}) }}">{{ 'Why this page, and what to do'|trans }}</a>{% if instance().supportAddress %} · <a href="mailto:{{ instance().supportAddress }}">{{ instance().supportAddress }}</a>{% endif %}</p>
             <ul class="auth__choices"><li><a href="{{ path('app_logout', {_csrf_token: csrf_token('logout')}) }}" data-turbo="false">{{ 'Sign out'|trans }}</a></li></ul>
         </div>
     </main>

@@ -26,7 +26,7 @@
             {% if date %}
                 <p class="news__date"><time datetime="{{ date }}">{{ date|format_date('full') }}</time>{% if asked and asked != date %} · {{ 'Nothing on the day you chose: these are the closest notes.'|trans }}{% endif %}</p>
                 {% for n in notes %}
-                    <section class="news__note"><p><span class="tag{{ n.kind == 'important' ? ' tag--warning' : (n.kind == 'new' ? ' tag--success') }}">{{ (kinds[n.kind] ?? 'New')|trans }}</span></p><h2>{{ n.title }}</h2><p>{{ n.text }}</p></section>
+                    <section class="news__note"><p><span class="tag{{ n.kind == 'important' ? ' tag--warning' : (n.kind == 'new' ? ' tag--success') }}">{{ (kinds[n.kind] ?? 'New')|trans }}</span></p><h2>{{ n.title }}</h2><p>{{ n.text|nl2br }}</p></section>
                 {% endfor %}
             {% else %}<p>{{ 'Nothing yet.'|trans }}</p>{% endif %}
         </article>

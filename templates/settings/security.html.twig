@@ -21,7 +21,8 @@
         <section class="reveal" role="status">
             <h2>{{ 'Recovery key of your messages'|trans }}</h2>
             <p>{{ 'Write it down, away from this computer. If your password is ever reset, it opens your messages again; otherwise only your former password or a passkey can. It will not be shown again.'|trans }}</p>
-            <div data-controller="copy"><p class="reveal__secret"><code data-copy-target="source">{{ shown.values[0] }}</code></p><button type="button" class="button button--small" data-action="copy#copy">{{ ux_icon('lucide:copy', {class: 'icon'}) }} {{ 'Copy'|trans }}</button></div>
+            <div data-controller="copy" data-copy-name-value="{{ 'recovery-key'|trans }}-{{ app.user.address }}.txt" data-copy-head-value="{{ 'Recovery key of your messages'|trans }}, {{ app.user.address }}, {{ instance().name }}"><p class="reveal__secret"><code data-copy-target="source">{{ shown.values[0] }}</code></p><button type="button" class="button button--small" data-action="copy#copy">{{ ux_icon('lucide:copy', {class: 'icon'}) }} {{ 'Copy'|trans }}</button> <button type="button" class="button button--small" data-action="copy#save">{{ ux_icon('lucide:download', {class: 'icon'}) }} {{ 'Save as a file'|trans }}</button> <button type="button" class="button button--small" data-action="copy#print">{{ ux_icon('lucide:printer', {class: 'icon'}) }} {{ 'Print'|trans }}</button></div>
+            <form method="get" action="{{ path('app_settings_security') }}" data-turbo="false"><label class="checkbox checkbox--text"><input type="checkbox" required> <span>{{ 'I have kept it somewhere safe.'|trans }}</span></label> <button class="button button--primary button--small">{{ 'Done'|trans }}</button></form>
         </section>
     {% elseif shown and shown.kind == 'app' %}
         <section class="reveal" role="status">
@@ -188,6 +189,7 @@
         {% set made = user_settings().recoveryKeyAt %}
         {% if not made %}<p class="notice notice--warning">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} <span>{{ 'Create your recovery key now. Without it, a forgotten password means losing every message.'|trans }}</span></p>{% endif %}
         <form method="post" action="{{ path('app_security_recovery_key') }}" {% if made %}data-turbo-confirm="{{ 'Create a new recovery key? The former one will stop working.'|trans }}"{% endif %}><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button {{ made ? '' : 'button--primary' }}">{{ (made ? 'New recovery key' : 'Create my recovery key')|trans }}</button>{% if made %} <span class="muted">{{ 'Created on {date}'|trans({date: made|format_date('medium')}) }}</span>{% endif %}</form>
+        {% if made %}<form method="post" action="{{ path('app_security_recovery_key_delete') }}" data-turbo-confirm="{{ 'Delete the recovery key? A forgotten password would then lose every message.'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="link-button">{{ 'Delete the recovery key'|trans }}</button></form>{% endif %}
     </section>
 
     <section class="setting" id="apps">
@@ -218,16 +220,27 @@
     <section class="setting">
         <h2>{{ 'Signed-in browsers'|trans }}</h2>
         <ul class="item-list">
-            {% for s in sessions %}
+            {% for s in sessions|slice(0, 8) %}
                 <li class="item">
                     {{ ux_icon(s.device matches '/iPhone|Android/' ? 'lucide:smartphone' : 'lucide:monitor', {class: 'icon item__icon'}) }}
-                    <div class="item__main"><strong>{{ s.device }}</strong><span class="item__meta">{{ s.ip }} · {{ s.seenAt|mail_date }}</span></div>
+                    <div class="item__main"><strong>{{ s.device|trans }}</strong><span class="item__meta">{{ s.ip }} · {{ s.seenAt|mail_date }}</span></div>
                     {% if s.id == current_session %}<span class="tag tag--success">{{ 'This one'|trans }}</span>{% else %}
                         <form method="post" action="{{ path('app_security_sessions') }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="id" value="{{ s.id }}"><button class="button button--small button--ghost">{{ 'Sign out'|trans }}</button></form>
                     {% endif %}
                 </li>
             {% endfor %}
         </ul>
+        {% if sessions|length > 8 %}<details class="disclosure"><summary>{{ '{n} others'|trans({n: sessions|length - 8}) }}</summary><ul class="item-list">
+            {% for s in sessions|slice(8) %}
+                <li class="item">
+                    {{ ux_icon(s.device matches '/iPhone|Android/' ? 'lucide:smartphone' : 'lucide:monitor', {class: 'icon item__icon'}) }}
+                    <div class="item__main"><strong>{{ s.device|trans }}</strong><span class="item__meta">{{ s.ip }} · {{ s.seenAt|mail_date }}</span></div>
+                    {% if s.id == current_session %}<span class="tag tag--success">{{ 'This one'|trans }}</span>{% else %}
+                        <form method="post" action="{{ path('app_security_sessions') }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="id" value="{{ s.id }}"><button class="button button--small button--ghost">{{ 'Sign out'|trans }}</button></form>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul></details>{% endif %}
         {% if sessions|length > 1 %}
             <form method="post" action="{{ path('app_security_sessions') }}" data-turbo-confirm="{{ 'Sign out every other device?'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button">{{ 'Sign out everywhere else'|trans }}</button></form>
         {% endif %}

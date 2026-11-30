@@ -75,7 +75,7 @@ final class AdminNewsController extends AbstractController
                 $this->notes->save($note);
                 $this->news->changed();
                 $this->audit->record('news.save', $note->titleFr);
-                $this->addFlash('done', 'Settings saved');
+                $this->addFlash('done', 'Note saved');
 
                 return $this->redirectToRoute('app_admin_news', status: Response::HTTP_SEE_OTHER);
             }

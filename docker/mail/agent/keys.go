@@ -367,6 +367,24 @@ func setRecovery(_ context.Context, in keyRequest) (keyReply, error) {
 	return keyReply{phrase.String()}, writeLocks(in.Address, locks)
 }
 
+// dropRecovery forgets the recovery key, for its owner.
+func dropRecovery(_ context.Context, in keyRequest) (empty, error) {
+	if err := checkAddress(in.Address); err != nil {
+		return empty{}, err
+	}
+	if !keyPattern(in.Key) {
+		return empty{}, errLocked
+	}
+	keysLock.Lock()
+	defer keysLock.Unlock()
+	locks, err := readLocks(in.Address)
+	if err != nil {
+		return empty{}, err
+	}
+	delete(locks, "recovery")
+	return empty{}, writeLocks(in.Address, locks)
+}
+
 // relock follows a change of password by someone who has the mail key.
 func relock(address, key, password string) error {
 	keysLock.Lock()
