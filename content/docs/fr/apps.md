@@ -6,7 +6,7 @@ description: Réglages pour Thunderbird, Apple Mail, Outlook, les téléphones e
 
 Tout logiciel qui parle IMAP et SMTP convient. Thunderbird trouve ces réglages tout seul.
 
-| | Réception (IMAP) | Envoi (SMTP) |
+| Réglage | Réception (IMAP) | Envoi (SMTP) |
 | --- | --- | --- |
 | Serveur | `{host}` | `{host}` |
 | Port | 993 | 587 |

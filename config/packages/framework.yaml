@@ -7,6 +7,9 @@ framework:
     trusted_proxies: '%env(default::TRUSTED_PROXIES)%'
     trusted_headers: [x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-forwarded-port]
 
+    # Our own listener decides, page by page (IndexingListener).
+    disallow_search_engine_index: false
+
     # Note that the session will be started ONLY if you read or write from it.
     session:
         cookie_httponly: true

@@ -36,7 +36,7 @@ Un programme sans OAuth peut envoyer un [jeton d’API](api) dans l’en-tête `
 
 ## Outils
 
-| Outil | Portée | |
+| Outil | Portée | Effet |
 | --- | --- | --- |
 | `list_folders` `search_messages` `read_message` `top_senders` | `mail:read` | Lecture seule |
 | `create_draft` `organize_messages` `clean_up` | `mail:modify` | Réversible : brouillons, lu, libellés, corbeille |

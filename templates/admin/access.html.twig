@@ -33,6 +33,7 @@
                     <label><input type="radio" name="two_factor_policy" value="{{ value }}" {{ settings.twoFactorPolicy == value ? 'checked' }}><span>{{ label|trans }}</span></label>
                 {% endfor %}
             </div>
+            {{ forms.error(errors, 'twoFactorPolicy') }}
         </section>
         <section class="setting">
             <h2>{{ 'Public pages'|trans }}</h2>

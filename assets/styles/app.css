@@ -951,3 +951,8 @@ button.list__pages:hover { background: var(--mb-hover); }
 
 .input-suffix { display: flex; align-items: center; gap: 8px; }
 .input-suffix > span { color: var(--mb-text-muted); white-space: nowrap; }
+
+.item__meta a { text-decoration: underline; }
+.button--danger { color: var(--mb-on-danger, #fff); }
+@media (prefers-color-scheme: dark) { :root[data-color-mode="system"] { --mb-on-danger: #1a0506; } }
+:root[data-color-mode="dark"] { --mb-on-danger: #1a0506; }

@@ -11,8 +11,15 @@ and administration.
   layouts, English and French, installable as an application.
 - **Private**: remote images blocked, HTML mail isolated under a strict
   policy, forged senders flagged; passwords are never stored.
+- **Safe**: two-step verification (application, mail, SMS), recovery codes,
+  application passwords, signed-in browsers, security alerts.
+- **Quick to clean**: act on thousands of messages at once, by sender, age or
+  size, with undo.
+- **Open**: REST API with scoped tokens, OAuth 2.1, MCP server for AI
+  assistants, full export, account deletion.
 - **Administration**: accounts and quotas, block lists, server settings, spam
-  filtering, DNS checks with the records to publish, branding, audit log.
+  filtering, DNS checks with the records to publish, branding, registration, limits,
+  audit log.
 
 It also works as a webmail for any IMAP/SMTP provider (the administration of
 the server is then turned off).

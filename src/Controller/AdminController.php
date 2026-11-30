@@ -215,6 +215,10 @@ final class AdminController extends AbstractController
             foreach ($this->validator->validate($settings) as $violation) {
                 $errors[$violation->getPropertyPath()] = (string) $violation->getMessage();
             }
+            // Or they would lock themselves out of this page.
+            if ('optional' !== $settings->twoFactorPolicy && true !== $this->twoFactor->forOwner((string) $this->getUser()?->getUserIdentifier())?->isEnabled()) {
+                $errors['twoFactorPolicy'] = 'Set up two-step verification for your own account first.';
+            }
             if ([] !== $errors) {
                 return $this->section('access', ['settings' => $settings, 'errors' => $errors, 'invitations' => $this->invitations->pending(), 'shown' => null], 422);
             }

@@ -14,7 +14,7 @@
     <meta property="og:title" content="{{ block('title')|striptags|trim }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ base }}/{{ locale }}{{ here }}">
-    <meta property="og:image" content="{{ base }}{{ asset('images/inbox-light.webp') }}">
+    <meta property="og:image" content="{{ base }}{{ asset('images/inbox-' ~ app.request.locale ~ '-light.webp') }}">
     <meta property="og:locale" content="{{ locale == 'fr' ? 'fr_FR' : 'en_US' }}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="{{ asset('styles/public.css') }}" data-turbo-track="reload">
@@ -24,7 +24,7 @@
 <div class="site">
     <header class="site__head">
         <a class="brand" href="{{ path('app_home', {_locale: locale|default(app.request.locale)}) }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a>
-        <nav class="site__nav" aria-label="{{ 'Site'|trans }}">
+        <nav class="site__nav" aria-label="{{ 'Pages'|trans }}">
             <a href="{{ path('app_docs_locale', {_locale: app.request.locale}) }}" {% if here starts with '/docs' %}aria-current="true"{% endif %}>{{ 'Documentation'|trans }}</a>
             {% if instance().apiEnabled %}<a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'api'}) }}">{{ 'API'|trans }}</a>{% endif %}
         </nav>

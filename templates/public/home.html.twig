@@ -18,8 +18,8 @@
             </p>
         </div>
         <picture class="shot ">
-                <source srcset="{{ asset('images/inbox-dark.webp') }}" media="(prefers-color-scheme: dark)">
-                <img src="{{ asset('images/inbox-light.webp') }}" width="1440" height="900" alt="{{ 'The inbox: folders, messages, and an open conversation'|trans }}" fetchpriority="high">
+                <source srcset="{{ asset('images/inbox-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/inbox-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The inbox: folders, messages, and an open conversation'|trans }}" fetchpriority="high">
             </picture>
     </section>
 
@@ -30,12 +30,12 @@
             <a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'cleanup'}) }}">{{ 'How to clean up'|trans }}</a>
         </div>
         <picture class="shot ">
-                <source srcset="{{ asset('images/cleanup-dark.webp') }}" media="(prefers-color-scheme: dark)">
-                <img src="{{ asset('images/cleanup-light.webp') }}" width="1440" height="900" alt="{{ 'The clean-up page: senders by number of messages'|trans }}" loading="lazy">
+                <source srcset="{{ asset('images/cleanup-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/cleanup-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The clean-up page: senders by number of messages'|trans }}" loading="lazy">
             </picture>
     </section>
 
-    <section class="facts" aria-labelledby="facts">
+    <section class="promises" aria-labelledby="facts">
         <h2 id="facts">{{ 'Private, and you can check.'|trans }}</h2>
         <dl>
             <dt>{{ 'Your password'|trans }}</dt><dd>{{ 'Checked by the mail server, never stored. A copy of our database opens no mailbox.'|trans }}</dd>
@@ -53,8 +53,8 @@
             <p>{{ 'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.'|trans }}</p>
         </div>
         <picture class="shot ">
-                <source srcset="{{ asset('images/themes-dark.webp') }}" media="(prefers-color-scheme: dark)">
-                <img src="{{ asset('images/themes-light.webp') }}" width="1440" height="900" alt="{{ 'The theme editor with its live preview'|trans }}" loading="lazy">
+                <source srcset="{{ asset('images/themes-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/themes-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The theme editor with its live preview'|trans }}" loading="lazy">
             </picture>
     </section>
 
@@ -65,7 +65,7 @@
             <p>{{ 'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.'|trans }}</p>
             <p class="links"><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'api'}) }}">{{ 'API'|trans }}</a> <a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'mcp'}) }}">MCP</a> <a href="{{ path('app_openapi') }}">OpenAPI</a></p>
         </div>
-        <pre class="code"><code># {{ 'Archive last year’s newsletters'|trans }}
+        <pre class="code" tabindex="0"><code># {{ 'Archive last year’s newsletters'|trans }}
 curl {{ api }}/messages/actions \
   -H "Authorization: Bearer $TOKEN" --json '{
     "folder": "inbox",

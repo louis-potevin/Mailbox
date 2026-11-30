@@ -36,7 +36,7 @@ A program without OAuth support can send an [API token](api) in the `Authorizati
 
 ## Tools
 
-| Tool | Scope | |
+| Tool | Scope | Effect |
 | --- | --- | --- |
 | `list_folders` `search_messages` `read_message` `top_senders` | `mail:read` | Read only |
 | `create_draft` `organize_messages` `clean_up` | `mail:modify` | Reversible: drafts, read state, labels, Trash |

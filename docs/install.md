@@ -61,7 +61,22 @@ When the checks pass, set `MAIL_OUTBOUND=yes` and run `up -d` again. Test with
 an address at another provider, and look at the headers it received: SPF, DKIM
 and DMARC should say `pass`.
 
+## 6. Open the service to others
+
+In **Administration › Access**: who can create an account (closed by default),
+who must use two-step verification, the public pages, and the API limits. Set
+`MAILBOX_URL` to the public address: links, OAuth and MCP rely on it.
+
+Codes by SMS need a provider in `SMS_DSN`: `ovhcloud://` and `twilio://` are
+included, see the [Symfony list](https://symfony.com/doc/current/notifier.html#sms-channel)
+for others.
+
+A service open to the public usually needs a privacy policy and contact
+details; they depend on your country and are not included.
+
 ## Backups and updates
+
+Keep a copy of `.env.compose` apart: `APP_SECRET` cannot be replaced.
 
 Back up the `state` (accounts, keys), `mail` and `app` (preferences, contacts)
 volumes. To update: `git pull`, then `up -d --build`; the database is migrated

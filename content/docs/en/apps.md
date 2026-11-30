@@ -6,7 +6,7 @@ description: Settings for Thunderbird, Apple Mail, Outlook, phones and other pro
 
 Any program that speaks IMAP and SMTP works. Thunderbird finds these settings by itself.
 
-| | Incoming (IMAP) | Outgoing (SMTP) |
+| Setting | Incoming (IMAP) | Outgoing (SMTP) |
 | --- | --- | --- |
 | Server | `{host}` | `{host}` |
 | Port | 993 | 587 |

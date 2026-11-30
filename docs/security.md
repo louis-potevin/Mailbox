@@ -5,7 +5,13 @@
 | Risk | Protection |
 | --- | --- |
 | Stolen database or session files | No passwords: sign-in is checked by IMAP. The password of an open session is encrypted with a key only the browser holds (HttpOnly, SameSite=Strict cookie). |
-| Guessed passwords | 5 tries per 15 minutes and address; Argon2id hashes on the server. |
+| Guessed or stolen passwords | 5 tries per 15 minutes and address; Argon2id hashes on the server. Two-step verification (application, mail, SMS, recovery codes), with few tries and codes that work once. |
+| Mail applications that ignore the second step | Once protected, the mail server only knows a password derived from the account's with a key of the application; mail applications use their own, revocable and limited. |
+| A browser left open | Security pages ask for the password again; signed-in browsers can be ended; changes are announced by mail. |
+| Stolen API tokens | Narrow scopes, expiry, limits per account. Stored as digests; each token unseals its own random mail server password, so the database opens no mailbox and revoking acts on the mail server. Recognisable form for secret scanners. |
+| Malicious applications (OAuth) | PKCE S256, exact redirect addresses, codes used once, rotating refresh tokens with theft detection, tokens bound to a resource, consent that names the real site. Client documents are fetched without redirects and never from private networks. |
+| Prompt injection (MCP) | Scopes chosen by the user, drafts before sending, `dry_run` by default on mass actions, tools that say messages are data. It cannot be excluded: see the documentation. |
+| Spam accounts | Registration closed by default; invitations; limits per network; reserved and retired addresses. |
 | Hostile HTML mail | Allow-list sanitizer, then a sandboxed frame without scripts, on its own URL with its own policy. Remote images only when asked. |
 | Injected scripts (XSS) | Strict Content Security Policy with nonces, no inline code or styles, escaped templates. |
 | Forged requests (CSRF) | Origin check and double-submitted token on every change. |
@@ -19,8 +25,15 @@
 
 ## Known limits
 
-- **No two-factor authentication.** It would only be worth having together
-  with application passwords, as IMAP apps sign in with the password alone.
+- Until the user presses **Protect mail applications**, the second step only
+  guards the web application: IMAP and SMTP still accept the password alone.
+- With an external provider (no agent), two-step verification only guards the
+  web application, and there are no application passwords nor API.
+- `APP_SECRET` protects second-step secrets, derived passwords and tokens. Back
+  it up: without it, protected accounts need a new password from an
+  administrator (`mailbox-user passwd`), and tokens must be created again.
+- Passkeys are not supported yet.
+- Codes by SMS depend on the phone network and can be hijacked.
 - Showing remote images loads them from the reader's browser, which tells the
   sender its address; there is no image proxy.
 - Mail is not encrypted at rest; use disk encryption.

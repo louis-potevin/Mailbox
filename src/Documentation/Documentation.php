@@ -91,7 +91,8 @@ final readonly class Documentation
         $environment->addExtension(new HeadingPermalinkExtension());
         $rendered = new MarkdownConverter($environment)->convert($source);
         $matter = $rendered instanceof RenderedContentWithFrontMatter ? (array) $rendered->getFrontMatter() : [];
-        $html = $rendered->getContent();
+        // Long lines scroll: with the keyboard too.
+        $html = str_replace('<pre>', '<pre tabindex="0">', $rendered->getContent());
         preg_match_all('#<h2[^>]*id="([^"]+)"[^>]*>(.*?)<a #s', $html, $m, \PREG_SET_ORDER);
 
         return new Page((string) ($matter['title'] ?? $name), (string) ($matter['description'] ?? ''), $html, array_map(static fn (array $h): array => ['id' => $h[1], 'title' => html_entity_decode(strip_tags($h[2]), \ENT_QUOTES | \ENT_HTML5)], $m));

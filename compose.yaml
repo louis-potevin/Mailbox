@@ -38,6 +38,9 @@ services:
       MAILBOX_AGENT_URL: http://127.0.0.1:8025
       MAILBOX_AGENT_TOKEN: ${AGENT_TOKEN}
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      MAILBOX_URL: ${URL:?}
+      SMS_DSN: ${SMS_DSN:-null://null}
+      MAILBOX_DELETION_DAYS: ${DELETION_DAYS:-14}
     volumes: ["app:/app/var", "caddy:/data"]
 
 volumes: {state: , mail: , app: , caddy: }

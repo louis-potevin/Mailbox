@@ -29,8 +29,8 @@
                             {% if op.parameters %}<dl class="op__params">{% for p in op.parameters %}<dt><code>{{ p[0] }}</code></dt><dd>{{ p[2]|doc_inline }}{% if p[3] %} <span class="muted">({{ p[3] }})</span>{% endif %}</dd>{% endfor %}</dl>{% endif %}
                         </div>
                         <div class="op__samples">
-                            {% if op.body %}<p class="code__title">{{ 'Request'|trans }}</p><pre class="code"><code>{{ op.body|doc_json }}</code></pre>{% endif %}
-                            <p class="code__title">{{ 'Response'|trans }} {{ op.status }}</p>{% if op.response %}<pre class="code"><code>{{ op.response|doc_json }}</code></pre>{% endif %}
+                            {% if op.body %}<p class="code__title">{{ 'Request'|trans }}</p><pre class="code" tabindex="0"><code>{{ op.body|doc_json }}</code></pre>{% endif %}
+                            <p class="code__title">{{ 'Response'|trans }} {{ op.status }}</p>{% if op.response %}<pre class="code" tabindex="0"><code>{{ op.response|doc_json }}</code></pre>{% endif %}
                         </div>
                     </section>
                 {% endfor %}
