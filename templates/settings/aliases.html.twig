@@ -1,0 +1,39 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}{{ 'Addresses'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <h1>{{ 'Addresses'|trans }}</h1>
+        <p class="page__intro">{{ 'Other addresses of yours: one for shops, one for work… All arrive in this mailbox, and you can write from each. One that gets too much mail can be given up.'|trans }}</p>
+    </header>
+    {% if not agent %}
+        <p class="notice"><span>{{ 'Your account is managed by your mail provider.'|trans }}</span></p>
+    {% else %}
+    <section class="setting">
+        <ul class="item-list">
+            <li class="item">{{ ux_icon('lucide:at-sign', {class: 'icon item__icon'}) }}<div class="item__main"><strong>{{ app.user.address }}</strong><span class="item__meta">{{ 'Your main address'|trans }}</span></div></li>
+            {% for a in aliases %}
+                <li class="item">{{ ux_icon('lucide:at-sign', {class: 'icon item__icon'}) }}<div class="item__main"><strong>{{ a.address }}</strong><span class="item__meta">{{ a.note ?: 'Since {date}'|trans({date: a.createdAt|format_date('medium')}) }}{% if loop.index > allowed %} · <span class="tag tag--warning">{{ 'Receives only: beyond your plan'|trans }}</span>{% endif %}</span></div>
+                    <form method="post" data-turbo-confirm="{{ 'Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.'|trans({address: a.address}) }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="do" value="delete"><input type="hidden" name="id" value="{{ a.id }}"><button class="button button--small button--ghost">{{ 'Give up'|trans }}</button></form></li>
+            {% endfor %}
+        </ul>
+    </section>
+    <section class="setting">
+        <h2>{{ 'New address'|trans }}</h2>
+        {% if aliases|length < allowed %}
+            {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
+            <form class="form form--narrow" method="post">
+                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                <div class="field"><label for="name">{{ 'Address'|trans }}</label><div class="input-suffix"><input class="input" id="name" name="name" value="{{ name }}" minlength="3" maxlength="30" autocapitalize="none" spellcheck="false" autocomplete="off" required><span>@{{ domain }}</span></div><p class="field__help">{{ 'Letters without accents, digits, dots or dashes.'|trans }}</p></div>
+                <div class="field"><label for="note">{{ 'What for (a note for you)'|trans }}</label><input class="input" id="note" name="note" value="{{ note }}" maxlength="80"></div>
+                <div class="form__actions"><button class="button button--primary">{{ 'Create the address'|trans }}</button></div>
+            </form>
+            <p class="field__help">{{ '{n} of {max} addresses used.'|trans({n: aliases|length, max: allowed}) }}</p>
+        {% else %}
+            <p class="setting__help">{{ (allowed ? 'All the addresses of your plan are used.' : 'Your plan has one address.')|trans }}</p>
+            {% if plans_enabled() %}<a class="button button--primary" href="{{ path('app_settings_plan') }}">{{ 'See the plans'|trans }}</a>{% endif %}
+        {% endif %}
+    </section>
+    {% endif %}
+{% endblock %}

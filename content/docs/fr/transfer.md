@@ -18,7 +18,7 @@ Un message déjà présent n’est pas copié deux fois : vous pouvez relancer u
 
 ## Une fois ou en continu
 
-En continu, les nouveaux messages de l’autre boîte arrivent ici toutes les 2 minutes, jusqu’à ce que vous l’arrêtiez : c’est le réglage proposé. Le nombre de boîtes reçues en continu dépend de votre [offre](plans).
+En continu, les nouveaux messages de l’autre boîte arrivent ici d’eux-mêmes, jusqu’à ce que vous l’arrêtiez : c’est le réglage proposé. Le nombre de boîtes reçues en continu, et toutes les combien de minutes, dépend de votre [offre](plans).
 
 ## Le libellé
 

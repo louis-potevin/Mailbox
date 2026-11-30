@@ -14,6 +14,7 @@ use App\Mail\MailboxSession;
 use App\Mail\MessageView;
 use App\Mail\Outcome;
 use App\Repository\ContactRepository;
+use App\Server\Aliases;
 use App\Space\SafeHost;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
@@ -45,6 +46,7 @@ final readonly class Composer
         private ContactRepository $contacts,
         private Suggestions $suggestions,
         private SafeHost $hosts,
+        private Aliases $aliases,
         private TranslatorInterface $translator,
         #[Autowire(param: 'mailbox.smtp_host')] private string $smtpHost,
         #[Autowire(param: 'mailbox.smtp_port')] private int $smtpPort,
@@ -62,7 +64,15 @@ final readonly class Composer
     {
         $original = $this->reader->message($path, $uid, false, false);
         $me = mb_strtolower($this->mailbox->address());
+        $own = [$me, ...$this->senders()];
         $draft = new Draft();
+        // Written to one of the other addresses: answered from it.
+        foreach ([...$original->to, ...$original->cc] as $address) {
+            if (\in_array(mb_strtolower($address->address), $this->senders(), true)) {
+                $draft->from = mb_strtolower($address->address);
+                break;
+            }
+        }
         $draft->mode = $mode;
         $draft->replyPath = $path;
         $draft->replyUid = $uid;
@@ -84,7 +94,7 @@ final readonly class Composer
         $draft->subject = self::prefixed('Re: ', $original->subject);
         $replyTo = [] !== $original->replyTo ? $original->replyTo : $original->from;
         // Answering one's own sent message goes to its recipients.
-        if (1 === \count($replyTo) && mb_strtolower($replyTo[0]->address) === $me) {
+        if (1 === \count($replyTo) && \in_array(mb_strtolower($replyTo[0]->address), $own, true)) {
             $replyTo = $original->to;
         }
         $to = $replyTo;
@@ -93,7 +103,7 @@ final readonly class Composer
             $seen = array_map(static fn (Address $a): string => mb_strtolower($a->address), $to);
             foreach ([...$original->to, ...$original->cc] as $address) {
                 $key = mb_strtolower($address->address);
-                if ($key !== $me && !\in_array($key, $seen, true)) {
+                if (!\in_array($key, $own, true) && !\in_array($key, $seen, true)) {
                     $cc[] = $address;
                     $seen[] = $key;
                 }
@@ -132,6 +142,7 @@ final readonly class Composer
         $message = $this->reader->message($drafts, $draftUid, true, false);
         $draft = new Draft();
         $draft->draftUid = $draftUid;
+        $draft->from = mb_strtolower($message->sender()->address ?? '');
         $draft->to = AddressList::format($message->to);
         $draft->cc = AddressList::format($message->cc);
         $draft->bcc = 1 === preg_match('/^Bcc:[ \t]*(.*(?:\r?\n[ \t].*)*)/im', (string) strstr($this->reader->source($drafts, $draftUid)."\r\n\r\n", "\r\n\r\n", true), $m) ? mb_decode_mimeheader(trim((string) preg_replace('/\s+/', ' ', $m[1]))) : '';
@@ -329,7 +340,7 @@ final readonly class Composer
 
     private function build(Draft $draft, UserSettings $settings, bool $forSending): Email
     {
-        $address = $this->mailbox->address();
+        $address = \in_array($draft->from, $this->senders(), true) ? $draft->from : $this->mailbox->address();
         $email = new Email()
             ->from(new MimeAddress($address, $settings->displayName))
             ->subject($draft->subject);
@@ -389,6 +400,14 @@ final readonly class Composer
      * Pictures placed in the text travel as parts of the message (cid:),
      * which every mail program shows; data: URLs are often blocked.
      */
+    /**
+     * @return list<string> the other addresses one may write from
+     */
+    public function senders(): array
+    {
+        return null === $this->mailbox->space() ? $this->aliases->sendable($this->mailbox->address()) : [];
+    }
+
     private function embedImages(Email $email, string $html): string
     {
         $count = 0;

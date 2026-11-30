@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Billing\Plans;
 use App\Entity\BlockedSender;
 use App\Entity\CustomTheme;
 use App\Entity\Label;
@@ -54,6 +55,7 @@ final class SettingsController extends AbstractController
         private readonly MailboxWriter $writer,
         private readonly ValidatorInterface $validator,
         private readonly MailServerAgent $agent,
+        private readonly Plans $plans,
     ) {
     }
 
@@ -438,6 +440,9 @@ final class SettingsController extends AbstractController
                 $errors['actions'] = 'Choose the folder to move to.';
             }
         }
+        if (null === $filter->id && \count($this->filters->forOwner($address)) >= $this->plans->filters($this->accountAddress())) {
+            $errors['name'] = 'Your plan has no room for another filter.';
+        }
         if ([] !== $errors) {
             return $this->filterForm($filter, $errors, Response::HTTP_UNPROCESSABLE_ENTITY);
         }
@@ -609,6 +614,14 @@ final class SettingsController extends AbstractController
         }
 
         return $label;
+    }
+
+    private function accountAddress(): string
+    {
+        $user = $this->getUser();
+        \assert($user instanceof MailUser);
+
+        return $user->getAddress();
     }
 
     private function ownFilter(int $id): MailFilter

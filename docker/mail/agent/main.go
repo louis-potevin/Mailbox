@@ -84,6 +84,8 @@ func routes() http.Handler {
 	mux.Handle("POST /accounts/enabled", handle(setEnabled))
 	mux.Handle("POST /accounts/quota", handle(setQuota))
 	mux.Handle("POST /accounts/delete", handle(deleteAccount))
+	mux.Handle("POST /aliases", handle(createAlias))
+	mux.Handle("POST /aliases/delete", handle(deleteAlias))
 	mux.Handle("POST /app-passwords", handle(createApp))
 	mux.Handle("POST /app-passwords/delete", handle(deleteApp))
 	mux.Handle("POST /keys/open", handle(openKey))

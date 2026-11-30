@@ -12,6 +12,9 @@ use Symfony\Component\HttpFoundation\Request;
  */
 final class Draft
 {
+    /** One of the account's addresses; empty for the main one. */
+    public string $from = '';
+
     public string $to = '';
     public string $cc = '';
     public string $bcc = '';
@@ -54,6 +57,7 @@ final class Draft
     {
         $p = $request->getPayload();
         $draft = new self();
+        $draft->from = mb_strtolower(self::line($p->getString('from')));
         $draft->to = self::line($p->getString('to'));
         $draft->cc = self::line($p->getString('cc'));
         $draft->bcc = self::line($p->getString('bcc'));

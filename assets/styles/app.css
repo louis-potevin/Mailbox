@@ -1089,3 +1089,4 @@ body:not(:has(#compose-dock .compose)) #compose-others { right: 24px; }
   .table td:first-child { min-width: 9rem; }
 }
 @media (max-width: 56rem) { .table { position: relative; } }
+.compose__from { flex: 1; min-width: 0; border: 0; background: none; color: inherit; font: inherit; }

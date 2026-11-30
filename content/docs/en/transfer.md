@@ -18,7 +18,7 @@ A message already present is not copied twice: you can restart a transfer safely
 
 ## Once or continuously
 
-Continuously, new messages arrive every 2 minutes, until you stop it. It is a way to centralize everything. It depends on your [plan](plans).
+Continuously, new messages arrive regularly (how often depends on the plan), until you stop it. It is a way to centralize everything. It depends on your [plan](plans).
 
 ## The label
 

@@ -54,6 +54,21 @@ final class Plans
         return $this->enabled() ? $this->of($owner)->transfers ?? 0 : self::SPACES_WITHOUT_PLANS;
     }
 
+    public function receiveMinutes(string $owner): int
+    {
+        return $this->of($owner)->receiveMinutes ?? 2;
+    }
+
+    public function aliases(string $owner): int
+    {
+        return $this->enabled() ? $this->of($owner)->aliases ?? 0 : 50;
+    }
+
+    public function filters(string $owner): int
+    {
+        return $this->enabled() ? $this->of($owner)->filters ?? 0 : 1000;
+    }
+
     public function beta(string $owner): bool
     {
         return !$this->enabled() || true === $this->of($owner)?->beta;

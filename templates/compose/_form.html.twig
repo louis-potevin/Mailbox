@@ -37,7 +37,9 @@
         {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
 
         <div class="compose__fields">
-            {% if prefs.displayName or space() %}
+            {% if senders|default([]) is not empty %}
+                <div class="compose__field compose__field--senders"><label class="compose__label" for="{{ id }}-from">{{ 'From'|trans }}</label><select class="compose__from" id="{{ id }}-from" name="from"><option value="">{{ app.user.mailAddress }}</option>{% for a in senders %}<option {{ draft.from == a ? 'selected' }}>{{ a }}</option>{% endfor %}</select></div>
+            {% elseif prefs.displayName or space() %}
                 <div class="compose__field compose__field--from"><span class="compose__label">{{ 'From'|trans }}</span><span>{{ prefs.displayName }} <span class="muted">{{ app.user.mailAddress }}</span></span></div>
             {% endif %}
             {% for field in ['to', 'cc', 'bcc'] %}

@@ -10,7 +10,7 @@
 <{{ inside() ? 'div' : 'main' }} class="home">
     <section class="pricing-head">
         <h1>{{ 'Free to use. Paid to do more.'|trans }}</h1>
-        <p>{{ 'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.'|trans }}</p>
+        <p>{{ 'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room, addresses and mailboxes.'|trans }}</p>
         {{ include('public/_plans.html.twig') }}
         <p class="pricing__promise">{{ 'Prices include tax. 14 days to change your mind, fully refunded. Cancelled in two clicks.'|trans }}{% if not payable %} {{ 'Payment is not open yet.'|trans }}{% endif %}</p>
     </section>
@@ -20,14 +20,17 @@
             <thead><tr><td></td>{% for p in offers %}<th scope="col">{{ p.name|trans }}</th>{% endfor %}</tr></thead>
             <tbody>
                 <tr><th scope="row">{{ 'Storage'|trans }} {{ plans.tip('Room for your messages and their attachments. They are compressed and encrypted for you alone.') }}</th>{% for p in offers %}<td>{{ (p.quotaMb * 1048576)|file_size }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'More addresses on this service'|trans }} {{ plans.tip('Addresses of yours besides the main one, for shops, work or lists. All arrive in the same mailbox, and you can write from each.') }}</th>{% for p in offers %}<td>{% if p.aliases %}{{ p.aliases }}{% else %}{{ plans.mark(false) }}{% endif %}</td>{% endfor %}</tr>
                 <tr><th scope="row">{{ 'Other mailboxes, each apart'|trans }} {{ plans.tip('Open your other addresses (Gmail, work…) here, each in its own space with its contacts and settings.') }}</th>{% for p in offers %}<td>{% if p.spaces %}{{ p.spaces }}{% else %}{{ plans.mark(false) }}{% endif %}</td>{% endfor %}</tr>
-                <tr><th scope="row">{{ 'Mailboxes received here continuously'|trans }} {{ plans.tip('The messages of another mailbox are copied into this one, and new ones keep arriving every 2 minutes.') }}</th>{% for p in offers %}<td>{% if p.transfers %}{{ p.transfers }}{% else %}{{ plans.mark(false) }}{% endif %}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'Mailboxes received here continuously'|trans }} {{ plans.tip('The messages of another mailbox are copied into this one, and new ones keep arriving. The more often it looks, the sooner they are here.') }}</th>{% for p in offers %}<td>{% if p.transfers %}{{ p.transfers }}{% else %}{{ plans.mark(false) }}{% endif %}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'They arrive'|trans }} {{ plans.tip('The messages of another mailbox are copied into this one, and new ones keep arriving. The more often it looks, the sooner they are here.') }}</th>{% for p in offers %}<td>{% if p.transfers %}{{ '{m, plural, one {every minute} other {every # minutes}}'|trans({m: p.receiveMinutes}) }}{% else %}{{ plans.mark(false) }}{% endif %}</td>{% endfor %}</tr>
                 <tr><th scope="row">{{ 'Copy of another mailbox, once'|trans }} {{ plans.tip('To move here: folders, dates and read state are kept. As many times as you like.') }}</th>{% for p in offers %}<td>{{ plans.mark(true) }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'Filters'|trans }} {{ plans.tip('Rules that sort by themselves what arrives: folder, label, star, forward.') }}</th>{% for p in offers %}<td>{{ p.filters }}</td>{% endfor %}</tr>
                 <tr><th scope="row">{{ 'Messages sent per hour'|trans }} {{ plans.tip('A limit against abuse: ordinary use never reaches it.') }}</th>{% for p in offers %}<td>{{ p.sendPerHour }}</td>{% endfor %}</tr>
                 <tr><th scope="row">{{ 'API requests per hour'|trans }} {{ plans.tip('For developers and AI assistants: how many times programs can ask your mailbox for something.') }}</th>{% for p in offers %}<td>{% if p.api %}{{ p.apiPerHour|format_number }}{% else %}{{ plans.mark(false) }}{% endif %}</td>{% endfor %}</tr>
                 <tr><th scope="row">{{ 'API requests per day'|trans }} {{ plans.tip('The same, over 24 hours. Every answer of the API says what is left.') }}</th>{% for p in offers %}<td>{% if p.api %}{{ p.apiPerDay|format_number }}{% else %}{{ plans.mark(false) }}{% endif %}</td>{% endfor %}</tr>
                 <tr><th scope="row">{{ 'API requests per month'|trans }} {{ plans.tip('The same, over 30 days.') }}</th>{% for p in offers %}<td>{% if p.api %}{{ p.apiPerMonth|format_number }}{% else %}{{ plans.mark(false) }}{% endif %}</td>{% endfor %}</tr>
-                <tr><th scope="row">{{ 'Experimental tools'|trans }} {{ plans.tip('New tools before everyone else: send later, snooze, warning on misleading links. Each one is turned on or off in the settings.') }}</th>{% for p in offers %}<td>{{ plans.mark(p.beta) }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'Experimental tools'|trans }} {{ plans.tip('New features before everyone else, while they are being finished. Each one is turned on or off in the settings.') }}</th>{% for p in offers %}<td>{{ plans.mark(p.beta) }}</td>{% endfor %}</tr>
                 {% for line, help in {'Messages encrypted: not even we can read them': 'Each message is encrypted when it arrives. Only you can open it, with your password, a passkey or your recovery key. The help says what this does not cover.', 'Passkeys, two-step verification, application passwords': 'Sign in without a password, ask for a code besides it, and give each mail program its own password.', 'Clean-up, filters, labels, your own themes': 'Sort by itself what arrives, delete thousands of messages at once, and choose or make your colours.', 'Any mail program (IMAP, SMTP)': 'Thunderbird, Apple Mail, Outlook, K-9…: your mailbox works in all of them.', 'Full export at any time': 'Download your messages, contacts and settings in open formats, whenever you want.', 'No advertising, no trackers': 'Nothing is sold or analysed, and images that spy on you are blocked.'} %}<tr><th scope="row">{{ line|trans }} {{ plans.tip(help) }}</th>{% for p in offers %}<td>{{ plans.mark(true) }}</td>{% endfor %}</tr>{% endfor %}
             </tbody>
         </table></div>
@@ -38,7 +41,7 @@
         {% for q, a in {
             'What happens when I reach my storage?': 'You are warned before. Then new messages are refused until you free some room; nothing is erased.',
             'And if I stop paying?': 'Your mailbox and messages stay, on the free plan. Other mailboxes beyond it close without being erased.',
-            'Why can the free plan be generous?': 'Messages are compressed on disk without any loss, so a mailbox takes less room than what it holds. And paid plans keep the service going, not advertising.',
+            'How can the free plan be free?': 'It is enough for one mailbox, with the same security as the others. Paid plans keep the service going, not advertising.',
             'Who sees my card?': 'Only Stripe, which takes the payment. Its number never reaches us.',
         } %}
             <details><summary>{{ q|trans }}</summary><p>{{ a|trans }}</p></details>

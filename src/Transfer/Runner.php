@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Transfer;
 
+use App\Billing\Plans;
 use App\Entity\TransferJob;
 use App\Imap\Exception\CommandFailed;
 use App\Imap\Exception\ImapException;
@@ -32,6 +33,7 @@ final readonly class Runner
     public function __construct(
         private ImapConnector $imap,
         private Transfers $transfers,
+        private Plans $plans,
         private TransferJobRepository $jobs,
         private ConnectedAccountRepository $accounts,
         private SecurityNotifier $notifier,
@@ -182,7 +184,7 @@ final readonly class Runner
             return;
         }
         $job->status = TransferJob::WAITING;
-        $job->nextRunAt = new \DateTimeImmutable($finished ? '+'.Transfers::INTERVAL_MINUTES.' minutes' : 'now');
+        $job->nextRunAt = new \DateTimeImmutable($finished ? '+'.$this->plans->receiveMinutes($job->owner).' minutes' : 'now');
         $this->jobs->save($job);
     }
 

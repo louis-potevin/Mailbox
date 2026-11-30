@@ -201,6 +201,7 @@ final class ComposeController extends AbstractController
             'current' => null,
             'view' => 'compose',
             'moments' => $this->canSchedule() ? $this->scheduler->suggestions() : [],
+            'senders' => $this->composer->senders(),
             'max_mb' => Composer::MAX_ATTACHMENTS_BYTES / 1024 / 1024,
         ];
         if (null !== $request && 'page' !== $variant && TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {

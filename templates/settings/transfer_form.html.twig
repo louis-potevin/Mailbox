@@ -36,7 +36,7 @@
                 <select class="input" id="months" name="months"><option value="0">{{ 'All of them'|trans }}</option><option value="3">{{ 'Of the last 3 months'|trans }}</option><option value="12">{{ 'Of the last year'|trans }}</option><option value="36">{{ 'Of the last 3 years'|trans }}</option></select>
             </div>
             {{ forms.toggle('label', 'Label them with their address', true, 'To tell them apart, and find them all again.') }}
-            {% if continuous %}{{ forms.toggle('continuous', 'Keep receiving its messages here', true, 'New messages arrive every 2 minutes, until you stop it.') }}
+            {% if continuous %}{{ forms.toggle('continuous', 'Keep receiving its messages here', true, 'New messages keep arriving, until you stop it.') }}
             {% else %}<p class="field__help">{{ 'Your plan already receives {n, plural, one {# mailbox} other {# mailboxes}} continuously: this one will be copied once.'|trans({n: allowed}) }} {% if plans_enabled() %}<a href="{{ path('app_settings_plan') }}">{{ 'See the plans'|trans }}</a>{% endif %}</p>{% endif %}
         </section>
         <p class="notice">{{ ux_icon('lucide:lock', {class: 'icon'}) }} <span>{{ 'A transfer works while you are away, so its passwords are kept encrypted on the server until it ends, then erased.'|trans }}</span></p>

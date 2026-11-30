@@ -60,6 +60,20 @@ class Plan
     #[Assert\Range(min: 0, max: 1000000000)]
     public int $apiPerMonth = 50000;
 
+    /** Minutes between two looks at the mailboxes received continuously. */
+    #[ORM\Column(options: ['default' => 5])]
+    #[Assert\Range(min: 1, max: 1440)]
+    public int $receiveMinutes = 5;
+
+    /** Other addresses of the account, on this service. */
+    #[ORM\Column(options: ['default' => 0])]
+    #[Assert\Range(min: 0, max: 500)]
+    public int $aliases = 0;
+
+    #[ORM\Column(options: ['default' => 50])]
+    #[Assert\Range(min: 0, max: 1000)]
+    public int $filters = 50;
+
     /** Experimental tools. */
     #[ORM\Column(options: ['default' => false])]
     public bool $beta = false;

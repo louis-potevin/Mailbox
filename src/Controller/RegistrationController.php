@@ -13,6 +13,7 @@ use App\Repository\InvitationRepository;
 use App\Repository\UserSettingsRepository;
 use App\Server\AccountCloser;
 use App\Server\AccountData;
+use App\Server\AddressName;
 use App\Server\AgentException;
 use App\Server\AuditLog;
 use App\Server\MailServerAgent;
@@ -32,9 +33,6 @@ use Symfony\Component\Security\Http\SecurityRequestAttributes;
  */
 final class RegistrationController extends AbstractController
 {
-    /** Addresses people would trust, or that must exist for the server (RFC 2142). */
-    private const array RESERVED = ['abuse', 'account', 'accounts', 'admin', 'administrateur', 'administrator', 'api', 'autoconfig', 'autodiscover', 'billing', 'bounce', 'bounces', 'contact', 'daemon', 'dmarc', 'ftp', 'help', 'helpdesk', 'hostmaster', 'info', 'mail', 'mailbox', 'mailer', 'mailer-daemon', 'marketing', 'moderator', 'news', 'nobody', 'noc', 'no-reply', 'noreply', 'owner', 'password', 'postmaster', 'privacy', 'root', 'sales', 'secure', 'security', 'securite', 'service', 'smtp', 'spam', 'staff', 'support', 'sysadmin', 'system', 'team', 'usenet', 'uucp', 'webmaster', 'www'];
-
     public function __construct(
         private readonly InstanceSettingsRepository $instance,
         private readonly InvitationRepository $invitations,
@@ -79,8 +77,8 @@ final class RegistrationController extends AbstractController
             $address = $name.'@'.$this->domain;
             $password = $p->getString('password');
             $error = match (true) {
-                1 !== preg_match('/^[a-z0-9](?:[a-z0-9._-]{1,28}[a-z0-9])$/', $name) || 1 === preg_match('/[._-]{2}/', $name) => 'Use 3 to 30 letters without accents, digits, dots or dashes.',
-                \in_array($name, self::RESERVED, true) || \in_array(str_replace(['.', '_', '-'], '', $name), self::RESERVED, true) || $this->closer->wasUsed($address) => 'This address is not available.',
+                null !== ($refused = AddressName::refusal($name)) => $refused,
+                $this->closer->wasUsed($address) => 'This address is not available.',
                 mb_strlen($password) < 12 => 'Use at least 12 characters.',
                 str_contains(mb_strtolower($password), $name) => 'Your password must not contain your address.',
                 !$p->getBoolean('terms') => 'Accept the terms of use to continue.',

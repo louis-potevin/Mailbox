@@ -35,7 +35,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
  */
 final class MailApi
 {
-    public const array MESSAGE_FIELDS = ['to', 'cc', 'bcc', 'subject', 'text', 'html', 'attachments', 'reply_to_message', 'reply_all'];
+    public const array MESSAGE_FIELDS = ['from', 'to', 'cc', 'bcc', 'subject', 'text', 'html', 'attachments', 'reply_to_message', 'reply_all'];
     public const array CONTACT_FIELDS = ['address', 'name', 'organization', 'phone', 'notes', 'favorite'];
     public const int MAX_LIMIT = 100;
     public const array ROLES = ['inbox' => 'INBOX', 'drafts' => '\\Drafts', 'sent' => '\\Sent', 'archive' => '\\Archive', 'junk' => '\\Junk', 'trash' => '\\Trash'];
@@ -303,6 +303,13 @@ final class MailApi
             if (\is_string($input['reply_to_message'] ?? null)) {
                 [$path, $uid] = $this->resolveMessage($input['reply_to_message']);
                 $draft = $this->guard(fn (): Draft => $this->composer->prefill(true === ($input['reply_all'] ?? false) ? 'all' : 'reply', $path, $uid, $settings), true);
+            }
+            if (isset($input['from'])) {
+                $from = mb_strtolower(trim(self::text($input, 'from')));
+                if ($from !== mb_strtolower($address) && !\in_array($from, $this->composer->senders(), true)) {
+                    throw ApiProblem::invalid('from: not an address of this account.');
+                }
+                $draft->from = $from;
             }
             foreach (['to', 'cc', 'bcc'] as $field) {
                 if (isset($input[$field])) {

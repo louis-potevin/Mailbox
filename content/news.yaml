@@ -5,6 +5,9 @@
       fr: ['Vos messages sont chiffrés', 'Chaque message est chiffré pour vous à son arrivée : les administrateurs ne peuvent pas le lire. Créez votre clé de récupération dans Réglages › Sécurité.']
       en: ['Your messages are encrypted', 'Each message is encrypted for you when it arrives: administrators cannot read it. Create your recovery key in Settings › Security.']
     - kind: new
+      fr: ['Adresses supplémentaires', 'Avec une offre payante, ajoutez d’autres adresses à votre boîte et écrivez depuis chacune : Réglages › Adresses.']
+      en: ['More addresses', 'With a paid plan, add other addresses to your mailbox and write from each: Settings › Addresses.']
+    - kind: new
       fr: ['Clés d’accès', 'Connectez-vous avec votre doigt, votre visage ou le code de votre appareil. À créer dans Réglages › Sécurité.']
       en: ['Passkeys', 'Sign in with your finger, your face or the code of your device. Create one in Settings › Security.']
     - kind: new

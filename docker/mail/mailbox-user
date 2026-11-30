@@ -9,11 +9,15 @@
 #   mailbox-user del ADDRESS              mail is kept on disk
 #   mailbox-user purge ADDRESS            mail is deleted too
 #   mailbox-user list                     "address enabled|disabled quota_mb"
+#   mailbox-user alias ADDRESS ALIAS      mail for ALIAS goes to ADDRESS, who can send as it
+#   mailbox-user unalias ADDRESS ALIAS
 #   mailbox-user sync                     regenerate the Postfix maps
 set -euo pipefail
 
 users=/var/lib/mailbox/users
 denied=/var/lib/mailbox/denied
+aliases=/var/lib/mailbox/aliases
+touch "$aliases"
 
 # One change at a time.
 exec 9>/var/lib/mailbox/.lock
@@ -24,6 +28,8 @@ sync_maps() {
   # (each user, as their own address only).
   awk -F: 'NF {print $1, "OK"}' "$users" > /etc/postfix/vmailbox
   awk -F: 'NF {print $1, $1}' "$users" > /etc/postfix/sender_logins
+  # Other addresses of accounts that exist: received, and sent from.
+  awk -F: 'FILENAME==ARGV[1]{u[$1]=1; next} {split($0, f, " "); if (f[2] in u) print f[1], f[2]}' "$users" "$aliases" | tee /etc/postfix/aliases_virtual >> /etc/postfix/sender_logins
   if postfix status >/dev/null 2>&1; then postfix reload >/dev/null 2>&1; fi
 }
 fail() { echo "$1" >&2; exit 2; }
@@ -33,6 +39,7 @@ valid() {
   [[ "$1" != *..* ]] || fail "invalid address"
 }
 exists() { grep -qF -- "$1:" <(cut -d: -f1 "$users" | sed 's/$/:/'); }
+is_alias() { awk -v a="$1" '$1==a{f=1} END{exit !f}' "$aliases"; }
 must_exist() { exists "$1" || fail "$1 does not exist"; }
 hash_password() {
   local password
@@ -62,10 +69,10 @@ mark_encrypted() {
 number() { [[ "${1:-}" =~ ^[0-9]{1,7}$ ]] || fail "a number is expected"; }
 
 cmd=${1:-}; address=${2:-}
-case "$cmd" in add|passwd|quota|disable|enable|encrypted|del|purge) valid "$address" ;; esac
+case "$cmd" in add|passwd|quota|disable|enable|encrypted|del|purge|alias|unalias) valid "$address" ;; esac
 case "$cmd" in
   add)
-    if exists "$address"; then fail "$address already exists"; fi
+    if exists "$address" || is_alias "$address"; then fail "$address already exists"; fi
     number "${3:-0}"; IFS= read -r password; hash=$(hash_password <<< "$password")
     { cat "$users"; printf '%s:%s::::::%s\n' "$address" "$hash" "$(extra "${3:-0}")"; } | replace "$users"
     sync_maps
@@ -94,12 +101,19 @@ case "$cmd" in
     must_exist "$address"
     U=$address awk -F: '$1!=ENVIRON["U"]' "$users" | replace "$users"
     { grep -vxF -- "$address:" "$denied" || true; } | replace "$denied"
+    U=$address awk '$2!=ENVIRON["U"]' "$aliases" | replace "$aliases"
     sync_maps; doveadm kick "$address" >/dev/null 2>&1 || true
     rm -f -- "/var/lib/mailbox/apps/$address" "/var/lib/mailbox/keys/$address"
     if [ "$cmd" = purge ]; then rm -rf -- "/var/mail/vhosts/${address#*@}/${address%@*}" "/var/mail/vhosts/.locked/$address-"[0-9]*; fi
     echo "deleted $address" ;;
   list)
     awk -F: 'FILENAME==ARGV[1]{d[$1]=1; next} NF{q=0; if (match($8, /storage_size=[0-9]+/)) q=substr($8, RSTART+13, RLENGTH-13); print $1, ($1 in d ? "disabled" : "enabled"), q}' "$denied" "$users" ;;
+  alias)
+    must_exist "$address"; valid "${3:-}"
+    if exists "$3" || is_alias "$3"; then fail "$3 already exists"; fi
+    { cat "$aliases"; echo "$3 $address"; } | replace "$aliases"; sync_maps; echo "$3 goes to $address" ;;
+  unalias)
+    valid "${3:-}"; A=$3 U=$address awk '!($1==ENVIRON["A"] && $2==ENVIRON["U"])' "$aliases" | replace "$aliases"; sync_maps; echo "removed $3" ;;
   sync) sync_maps ;;
-  *) sed -n '2,13p' "$0"; exit 2 ;;
+  *) sed -n '2,15p' "$0"; exit 2 ;;
 esac

@@ -184,6 +184,16 @@ final readonly class MailServerAgent
         $this->call('POST', '/keys/recovery/delete', ['address' => $address, 'key' => $mailKey]);
     }
 
+    public function createAlias(string $address, string $alias): void
+    {
+        $this->call('POST', '/aliases', ['address' => $address, 'alias' => $alias]);
+    }
+
+    public function deleteAlias(string $address, string $alias): void
+    {
+        $this->call('POST', '/aliases/delete', ['address' => $address, 'alias' => $alias]);
+    }
+
     /** A message of the service itself, from no-reply. */
     public function notify(string $to, string $name, string $subject, string $text): void
     {

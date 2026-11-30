@@ -19,8 +19,6 @@ use App\Server\MailServerAgent;
 /** Creates and ends transfers, with the passwords they need. */
 final readonly class Transfers
 {
-    public const int INTERVAL_MINUTES = 2;
-
     public function __construct(
         private TransferJobRepository $jobs,
         private ConnectedAccountRepository $accounts,

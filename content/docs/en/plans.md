@@ -40,6 +40,10 @@ Settings › Experimental turns on or off the tools still being tried out, if yo
 - **Snooze**: the message goes to *Snoozed* and comes back unread when you chose, while the mailbox is open here.
 - **Misleading links**: a warning when a link shows one address and opens another.
 
+## More addresses
+
+Settings › Addresses adds other addresses to your account, depending on the plan. Their mail arrives in the same mailbox; when writing, choose the address in **From**. An answer leaves from the address written to. An address given up is never given again. The automatic reply only answers mail sent to the main address.
+
 ## Mailboxes received continuously
 
 The plan sets how many other mailboxes can send their new messages here. A single copy is always possible.

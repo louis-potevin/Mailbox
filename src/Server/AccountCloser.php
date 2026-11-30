@@ -7,6 +7,7 @@ namespace App\Server;
 use App\Entity\AccountDeletion;
 use App\Entity\RetiredAddress;
 use App\Repository\AccountDeletionRepository;
+use App\Repository\AliasRepository;
 use App\Repository\AppPasswordRepository;
 use App\Repository\RetiredAddressRepository;
 use App\Repository\ScheduledMessageRepository;
@@ -31,6 +32,7 @@ final readonly class AccountCloser
         private SessionEnder $sessions,
         private TransferJobRepository $jobs,
         private Transfers $transfers,
+        private AliasRepository $aliases,
         private ScheduledMessageRepository $scheduled,
         private SecurityNotifier $notifier,
         private SecretBox $box,
@@ -89,8 +91,16 @@ final readonly class AccountCloser
     /** Deletes the mailbox and all that is known of the account. */
     public function erase(string $address): void
     {
+        foreach ($this->aliases->forOwner($address) as $alias) {
+            $this->retire($alias->address);
+        }
         $this->agent->deleteAccount($address);
         $this->data->erase($address);
+        $this->retire($address);
+    }
+
+    public function retire(string $address): void
+    {
         $digest = $this->digest($address);
         if (null === $this->retired->find($digest)) {
             $this->retired->save(new RetiredAddress($digest));

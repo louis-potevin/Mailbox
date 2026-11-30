@@ -20,6 +20,8 @@ alias_database =
 # Dovecot's user list: Postfix rejects unknown recipients at the door instead
 # of accepting mail it cannot deliver (no backscatter).
 virtual_mailbox_maps = texthash:/etc/postfix/vmailbox
+# Other addresses of an account (mailbox-user alias).
+virtual_alias_maps = texthash:/etc/postfix/aliases_virtual
 virtual_transport = lmtp:unix:private/dovecot-lmtp
 
 # --- TLS -----------------------------------------------------------------

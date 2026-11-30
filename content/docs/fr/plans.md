@@ -40,6 +40,10 @@ Réglages › Expérimental active ou désactive les outils encore à l’essai,
 - **Mettre en attente** : le message part dans *En attente* et revient non lu au moment choisi, quand la boîte est ouverte ici.
 - **Liens trompeurs** : un avertissement quand un lien affiche une adresse et en ouvre une autre.
 
+## Adresses supplémentaires
+
+Réglages › Adresses ajoute d’autres adresses à votre compte, selon l’offre. Leurs messages arrivent dans la même boîte ; en écrivant, choisissez l’adresse dans **De**. Une réponse part de l’adresse à laquelle on vous a écrit. Une adresse abandonnée n’est jamais redonnée. La réponse automatique ne répond qu’aux messages envoyés à l’adresse principale.
+
 ## Boîtes reçues en continu
 
 L’offre fixe combien d’autres boîtes peuvent envoyer ici leurs nouveaux messages. Une copie unique est toujours possible.
