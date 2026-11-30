@@ -928,7 +928,10 @@ button.list__pages:hover { background: var(--mb-hover); }
 .auth__choices { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; justify-items: center; }
 .auth__choices a, .auth__choices button { display: inline-block; padding: 4px; }
 .auth .input--code { max-width: none; text-align: center; }
-.checkbox--text { display: flex; align-items: center; gap: 8px; }
+.checkbox.checkbox--text { display: flex; align-items: baseline; gap: 10px; width: auto; height: auto; min-width: 0; cursor: pointer; }
+.checkbox--text input { flex: none; translate: 0 2px; }
+.checkbox--text > span { min-width: 0; }
+.item__main > code { justify-self: start; }
 .notice--warning { border-color: var(--mb-warning); }
 .notice .inline-form { margin-top: 10px; }
 .breadcrumb { margin: 0 0 4px; font-size: 0.93em; }
@@ -956,3 +959,14 @@ button.list__pages:hover { background: var(--mb-hover); }
 .button--danger { color: var(--mb-on-danger, #fff); }
 @media (prefers-color-scheme: dark) { :root[data-color-mode="system"] { --mb-on-danger: #1a0506; } }
 :root[data-color-mode="dark"] { --mb-on-danger: #1a0506; }
+
+/* ---------- 21. Emptying a folder, contacts -------------------------------------- */
+
+.list__notice .button { flex: none; white-space: nowrap; }
+.button--danger-outline { border: 1px solid color-mix(in srgb, var(--mb-danger) 45%, transparent); background: transparent; color: color-mix(in srgb, var(--mb-danger) 80%, var(--mb-text)); }
+.button--danger-outline:hover { border-color: var(--mb-danger); background: color-mix(in srgb, var(--mb-danger) 10%, transparent); }
+.nav__row { position: relative; }
+.nav__empty-button { position: absolute; top: 50%; right: 4px; translate: 0 -50%; opacity: 0; }
+.nav__row:hover .nav__empty-button, .nav__empty-button:focus-visible { opacity: 1; }
+.nav__row:hover .nav__count { visibility: hidden; }
+@media (hover: none) { .nav__empty-button { display: none; } }

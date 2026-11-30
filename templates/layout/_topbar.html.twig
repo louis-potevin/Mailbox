@@ -34,6 +34,7 @@
     <div class="topbar__actions">
         {{ include('layout/_quick.html.twig') }}
         <button class="icon-button" type="button" data-action="shortcuts#help" title="{{ 'Keyboard shortcuts (?)'|trans }}">{{ ux_icon('lucide:keyboard', {class: 'icon'}) }}</button>
+        <a class="icon-button" href="{{ path('app_contacts') }}" title="{{ 'Contacts'|trans }}">{{ ux_icon('lucide:users', {class: 'icon'}) }}</a>
         <a class="icon-button" href="{{ path('app_settings') }}" title="{{ 'Settings'|trans }}">{{ ux_icon('lucide:settings', {class: 'icon'}) }}</a>
         {% set pop = 'pop-' ~ random(100000, 99999999) %}
 <span class="account">

@@ -20,7 +20,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 #[AsEventListener(event: KernelEvents::REQUEST, priority: 4)]
 final readonly class PolicyListener
 {
-    private const array ALLOWED = ['app_settings_security', 'app_sudo', 'app_logout', 'app_locale', 'app_theme_css', 'app_themes_css', 'app_manifest', 'app_settings_password', 'app_home', 'app_live'];
+    private const array ALLOWED = ['app_settings_security', 'app_sudo', 'app_logout', 'app_locale', 'app_theme_css', 'app_themes_css', 'app_manifest', 'app_settings_password', 'app_home', 'app_root', 'app_live'];
 
     public function __construct(
         private Security $security,

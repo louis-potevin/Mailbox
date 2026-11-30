@@ -13,13 +13,20 @@
     </form>
     <ul class="nav__list">
         {% for folder in folders|filter(f => f.isSpecial) %}
-            <li>
+            {% set emptiable = folder.total > 0 and (folder.is('\\Trash') or folder.is('\\Junk')) %}
+            <li{% if emptiable %} class="nav__row"{% endif %}>
                 <a class="nav__item" href="{{ path('app_folder', {path: folder.path}) }}" {% if not folder.is('\\Drafts') and not folder.is('\\Sent') %}data-folder="{{ folder.path }}"{% endif %} {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %}
                    {% if folder.isInbox %}data-shortcut="g i"{% elseif folder.is('\\Sent') %}data-shortcut="g t"{% elseif folder.is('\\Drafts') %}data-shortcut="g d"{% endif %}>
                     {{ ux_icon(folder_icon(folder), {class: 'icon', 'aria-hidden': 'true'}) }}
                     <span class="nav__label">{{ folder_name(folder) }}</span>
                     {{ include('mailbox/_count.html.twig') }}
                 </a>
+                {% if emptiable %}
+                    <form method="post" action="{{ path('app_folder_empty', {path: folder.path}) }}" data-turbo-frame="_top" data-turbo-confirm="{{ 'Delete the {n} messages of {folder} for good? They cannot be recovered.'|trans({n: folder.total|format_number, folder: folder_name(folder)}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+                        <button class="icon-button icon-button--small nav__empty-button" title="{{ 'Delete all ({n})'|trans({n: folder.total|format_number}) }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+                    </form>
+                {% endif %}
             </li>
             {% if folder.isInbox %}
                 <li>
@@ -73,6 +80,7 @@
         </ul>
     {% endif %}
     <ul class="nav__list nav__list--tools">
+        <li><a class="nav__item" href="{{ path('app_contacts') }}" {% if (view ?? '') == 'contacts' %}aria-current="page"{% endif %} data-shortcut="g c">{{ ux_icon('lucide:users', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Contacts'|trans }}</span></a></li>
         <li><a class="nav__item" href="{{ path('app_cleanup') }}" {% if (view ?? '') == 'cleanup' %}aria-current="page"{% endif %}>{{ ux_icon('lucide:sparkles', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Clean up'|trans }}</span></a></li>
     </ul>
     {% if quota ?? null %}

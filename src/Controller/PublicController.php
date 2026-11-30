@@ -33,12 +33,13 @@ final class PublicController extends AbstractController
     ) {
     }
 
+    #[Route('/', name: 'app_root', methods: ['GET'])]
     #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => 'en|fr'], methods: ['GET'])]
     public function home(MailServerAgent $agent): Response
     {
         $settings = $this->instance->current();
         if (!$settings->homePage) {
-            return $this->redirectToRoute('app_login');
+            return $this->redirectToRoute($this->isGranted('ROLE_USER') ? 'app_mailbox' : 'app_login');
         }
 
         return $this->render('public/home.html.twig', ['domain' => $this->domain, 'agent' => $agent->isConfigured(), 'settings' => $settings, 'mcp' => $this->url->mcp(), 'api' => $this->url->api()]);

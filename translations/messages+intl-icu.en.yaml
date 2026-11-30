@@ -116,3 +116,6 @@
 "An application was connected to your account: {name} ({scopes}).": "An application was connected to your account: {name} ({scopes})."
 "The access of {name} was used twice in a suspicious way. It was ended; connect the application again if you use it.": "The access of {name} was used twice in a suspicious way. It was ended; connect the application again if you use it."
 "A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.": "A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you."
+"Delete all ({n})": "Delete all ({n})"
+"Delete the {n} messages of {folder} for good? They cannot be recovered.": "Delete the {n} messages of {folder} for good? They cannot be recovered."
+"Why {name}": "Why {name}"

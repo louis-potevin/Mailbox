@@ -14,7 +14,6 @@ use App\Mail\MailboxReader;
 use App\Mail\MailboxWriter;
 use App\Mail\MessageSummary;
 use App\Mail\SearchQuery;
-use App\Repository\InstanceSettingsRepository;
 use App\Repository\LabelRepository;
 use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
@@ -42,13 +41,9 @@ final class MailboxController extends AbstractController
     ) {
     }
 
-    #[Route('/', name: 'app_mailbox', methods: ['GET'])]
-    public function index(InstanceSettingsRepository $instance): Response
+    #[Route('/mail', name: 'app_mailbox', methods: ['GET'])]
+    public function index(): RedirectResponse
     {
-        if (!$this->isGranted('ROLE_USER')) {
-            return $instance->current()->homePage ? $this->forward(PublicController::class.'::home') : $this->redirectToRoute('app_login');
-        }
-
         return $this->redirectToRoute('app_folder', ['path' => 'INBOX']);
     }
 

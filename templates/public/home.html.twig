@@ -23,6 +23,18 @@
             </picture>
     </section>
 
+    <section class="why" aria-labelledby="why">
+        <h2 id="why">{{ 'Why {name}'|trans({name: instance().name}) }}</h2>
+        <div class="why__list">
+            <div><h3>{{ 'Nothing is final'|trans }}</h3><p>{{ 'Take back a message for 30 seconds after sending it. Undo a move, even of thousands of messages.'|trans }}</p></div>
+            <div><h3>{{ 'You are not the product'|trans }}</h3><p>{{ 'No advertising, no profile, no tracker. Nothing here reads your mail to sell you something.'|trans }}</p></div>
+            <div><h3>{{ 'Everything is at hand'|trans }}</h3><p>{{ 'Read, answer and search without changing page. Common actions have a key.'|trans }}</p></div>
+            <div><h3>{{ 'It looks the way you want'|trans }}</h3><p>{{ 'Density, layout, themes: down to the last colour, with a live preview.'|trans }}</p></div>
+            <div><h3>{{ 'It speaks to everything'|trans }}</h3><p>{{ 'IMAP and SMTP for any program, an API for yours, MCP for AI assistants. You open each door, and you close it.'|trans }}</p></div>
+            <div><h3>{{ 'You can leave'|trans }}</h3><p>{{ 'Every message and contact in one archive, in formats that all programs read. Or run it on your own server.'|trans }}</p></div>
+        </div>
+    </section>
+
     <section class="feature">
         <div>
             <h2>{{ 'Eight thousand messages, one click.'|trans }}</h2>
@@ -32,6 +44,17 @@
         <picture class="shot ">
                 <source srcset="{{ asset('images/cleanup-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
                 <img src="{{ asset('images/cleanup-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The clean-up page: senders by number of messages'|trans }}" loading="lazy">
+            </picture>
+    </section>
+
+    <section class="feature feature--flip">
+        <div>
+            <h2>{{ 'Write without losing your place.'|trans }}</h2>
+            <p>{{ 'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.'|trans }}</p>
+        </div>
+        <picture class="shot">
+                <source srcset="{{ asset('images/compose-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/compose-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'A message being written over the inbox'|trans }}" loading="lazy">
             </picture>
     </section>
 
@@ -47,7 +70,7 @@
         </dl>
     </section>
 
-    <section class="feature feature--flip">
+    <section class="feature">
         <div>
             <h2>{{ 'Your colours, your layout.'|trans }}</h2>
             <p>{{ 'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.'|trans }}</p>
@@ -59,7 +82,7 @@
     </section>
 
     {% if settings.apiEnabled and agent %}
-    <section class="feature feature--code">
+    <section class="feature feature--code feature--flip">
         <div>
             <h2>{{ 'Yours to program.'|trans }}</h2>
             <p>{{ 'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.'|trans }}</p>
@@ -87,6 +110,12 @@ curl {{ api }}/messages/actions \
         } %}
             <details><summary>{{ q|trans }}</summary><p>{{ a|trans }}</p></details>
         {% endfor %}
+    </section>
+    <section class="closing">
+        <h2>{{ 'Ready when you are.'|trans }}</h2>
+        {% if is_granted('ROLE_USER') %}<a class="button button--primary button--large" href="{{ path('app_mailbox') }}">{{ 'Open my mailbox'|trans }}</a>
+        {% elseif settings.registration == 'open' and agent %}<a class="button button--primary button--large" href="{{ path('app_register') }}">{{ 'Create an account'|trans }}</a>
+        {% else %}<a class="button button--primary button--large" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>{% endif %}
     </section>
 </main>
 {% endblock %}

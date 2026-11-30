@@ -48,7 +48,7 @@ final class ThemeController extends AbstractController
             'name' => $name,
             'short_name' => $name,
             'start_url' => $this->generateUrl('app_mailbox'),
-            'scope' => $this->generateUrl('app_mailbox'),
+            'scope' => $this->generateUrl('app_root'),
             'display' => 'standalone',
             'background_color' => '#f4f5f7',
             'theme_color' => '#2f5fd0',
