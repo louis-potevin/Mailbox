@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Confirm it is you'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block body %}
+    {% set inst = instance() %}
+    <main class="auth">
+        <div class="auth__card">
+            <div class="auth__brand">{{ ux_icon('lucide:shield-check', {class: 'icon'}) }}<div><h1>{{ 'Confirm it is you'|trans }}</h1><small>{{ app.user.address }}</small></div></div>
+            <p class="muted">{{ 'This page changes the security of your account: type your password again.'|trans }}</p>
+            {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
+            <form class="auth__form" method="post" action="{{ path('app_sudo', {back: back}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('sudo') }}">
+                <input type="text" name="username" value="{{ app.user.address }}" autocomplete="username" hidden>
+                <div class="field"><label for="password">{{ 'Password'|trans }}</label><input class="input" type="password" id="password" name="password" autocomplete="current-password" required autofocus></div>
+                <button class="button button--primary button--block button--large">{{ 'Continue'|trans }}</button>
+            </form>
+            <ul class="auth__choices"><li><a href="{{ path('app_mailbox') }}">{{ 'Back to mail'|trans }}</a></li></ul>
+        </div>
+    </main>
+{% endblock %}

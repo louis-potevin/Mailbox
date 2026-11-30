@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Server;
 
+use App\Entity\AppPassword;
 use App\Entity\BlockedSender;
 use App\Entity\Contact;
 use App\Entity\CustomTheme;
 use App\Entity\Label;
 use App\Entity\MailFilter;
+use App\Entity\TwoFactor;
 use App\Entity\UserSettings;
+use App\Entity\WebSession;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
@@ -29,7 +32,7 @@ final readonly class AccountData
     {
         $address = mb_strtolower($address);
         $this->em->wrapInTransaction(function () use ($address): void {
-            foreach ([Contact::class, Label::class, MailFilter::class, BlockedSender::class, CustomTheme::class] as $entity) {
+            foreach ([Contact::class, Label::class, MailFilter::class, BlockedSender::class, CustomTheme::class, TwoFactor::class, AppPassword::class, WebSession::class] as $entity) {
                 $this->em->createQueryBuilder()->delete($entity, 'e')->where('e.owner = :owner')->setParameter('owner', $address)->getQuery()->execute();
             }
             $this->em->createQueryBuilder()->delete(UserSettings::class, 'e')->where('e.address = :owner')->setParameter('owner', $address)->getQuery()->execute();

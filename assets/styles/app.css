@@ -907,3 +907,29 @@ button.list__pages:hover { background: var(--mb-hover); }
 .nav__list--tools { margin-top: 20px; }
 .table .table__number { text-align: right; font-variant-numeric: tabular-nums; }
 .table__actions form { display: flex; justify-content: flex-end; gap: 2px; }
+
+/* ---------- 19. Security --------------------------------------------------------- */
+
+.reveal { margin-bottom: 24px; padding: 16px 20px; border: 1px solid var(--mb-accent); border-radius: var(--mb-radius); background: var(--mb-accent-soft); display: grid; gap: 10px; justify-items: start; }
+.reveal h2 { margin: 0; }
+.reveal p { margin: 0; }
+.reveal code { font-family: var(--mb-mono, ui-monospace, monospace); }
+.reveal__codes { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 32px; margin: 0; padding: 0; list-style: none; }
+.reveal__secret code { font-size: 1.2em; overflow-wrap: anywhere; }
+.reveal__facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; }
+.reveal__facts dt { color: var(--mb-text-muted); }
+.reveal__facts dd { margin: 0; }
+.item-list--after { margin-top: 16px; }
+.setup { display: grid; grid-template-columns: max-content 1fr; gap: 24px 32px; align-items: start; }
+.setup__qr { padding: 0; border: 1px solid var(--mb-border); border-radius: var(--mb-radius); background: #fff; line-height: 0; }
+.setup__steps { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 8px; }
+.setup__key { display: inline-block; overflow-wrap: anywhere; }
+.input--code { max-width: 14rem; font-size: 1.25em; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+.auth__choices { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; justify-items: center; }
+.auth__choices a, .auth__choices button { display: inline-block; padding: 4px; }
+.auth .input--code { max-width: none; text-align: center; }
+.checkbox--text { display: flex; align-items: center; gap: 8px; }
+.notice--warning { border-color: var(--mb-warning); }
+.notice .inline-form { margin-top: 10px; }
+.breadcrumb { margin: 0 0 4px; font-size: 0.93em; }
+@media (max-width: 40rem) { .setup { grid-template-columns: 1fr; } }

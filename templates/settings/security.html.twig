@@ -1,0 +1,230 @@
+{% extends 'settings/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block title %}{{ 'Security'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    {% set methods = two.methods %}
+    <header class="page__head">
+        <h1>{{ 'Security'|trans }}</h1>
+        <p class="page__intro">{{ 'Who can open your mailbox, and how.'|trans }}</p>
+    </header>
+
+    {% if shown and shown.kind == 'recovery' %}
+        <section class="reveal" role="status">
+            <h2>{{ 'Your recovery codes'|trans }}</h2>
+            <p>{{ 'Each one works once, if you lose your phone. Keep them somewhere safe: they will not be shown again.'|trans }}</p>
+            <ul class="reveal__codes" id="recovery-codes">{% for code in shown.values %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+            <div data-controller="copy"><pre hidden data-copy-target="source">{{ shown.values|join("\n") }}</pre><button type="button" class="button button--small" data-action="copy#copy">{{ ux_icon('lucide:copy', {class: 'icon'}) }} {{ 'Copy'|trans }}</button></div>
+        </section>
+    {% elseif shown and shown.kind == 'app' %}
+        <section class="reveal" role="status">
+            <h2>{{ 'Password for {name}'|trans({name: shown.values[0]}) }}</h2>
+            <p>{{ 'Type it in the application instead of your own password. It will not be shown again.'|trans }}</p>
+            <p class="reveal__secret"><code>{{ shown.values[1] }}</code></p>
+            <div data-controller="copy"><pre hidden data-copy-target="source">{{ shown.values[1] }}</pre><button type="button" class="button button--small" data-action="copy#copy">{{ ux_icon('lucide:copy', {class: 'icon'}) }} {{ 'Copy'|trans }}</button></div>
+            <dl class="reveal__facts">
+                <dt>IMAP</dt><dd>{{ server.imap }}</dd>
+                <dt>SMTP</dt><dd>{{ server.smtp }}</dd>
+                <dt>{{ 'User'|trans }}</dt><dd>{{ app.user.address }}</dd>
+            </dl>
+        </section>
+    {% endif %}
+
+    {% if required and methods is empty %}
+        <p class="notice notice--danger">{{ ux_icon('lucide:shield-alert', {class: 'icon'}) }} <span>{{ 'This service requires two-step verification. Set up a method to open your mailbox.'|trans }}</span></p>
+    {% endif %}
+
+    <section class="setting">
+        <h2>{{ 'Two-step verification'|trans }} {% if methods is not empty %}<span class="tag tag--success">{{ 'On'|trans }}</span>{% endif %}</h2>
+        <p class="setting__help">{{ 'After your password, a code from something only you have. Set up several methods, in case you lose one.'|trans }}</p>
+        <ul class="item-list">
+            {% if true %}
+            <li class="item">
+                {{ ux_icon('lucide:smartphone', {class: 'icon item__icon'}) }}
+                <div class="item__main">
+                    <strong>{{ 'Authenticator application'|trans }}</strong>
+                    <span class="item__meta">{{ 'Recommended: works offline, nothing to intercept.'|trans }}{% if 'totp' in methods and '' %} · {{ '' }}{% endif %}</span>
+                </div>
+                {% if 'totp' in methods %}
+                    <span class="tag tag--success">{{ 'On'|trans }}</span>
+                    <a class="button button--small button--ghost" href="{{ path('app_security_setup', {method: 'totp'}) }}">{{ 'Change'|trans }}</a>
+                    {% set pop = 'pop-' ~ random(100000, 99999999) %}
+                    <span class="menu-button">
+                        <button type="button" class="button button--small button--ghost" popovertarget="{{ pop }}">{{ 'Remove'|trans }}</button>
+                        <form popover id="{{ pop }}" class="popover popover--right popover--form" method="post" action="{{ path('app_security_disable', {method: 'totp'}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                            <label for="{{ pop }}-p">{{ 'Your password'|trans }}</label>
+                            <input class="input" id="{{ pop }}-p" type="password" name="password" autocomplete="current-password" required>
+                            <button class="button button--danger">{{ 'Remove'|trans }}</button>
+                        </form>
+                    </span>
+                {% else %}
+                    <a class="button button--small" href="{{ path('app_security_setup', {method: 'totp'}) }}">{{ 'Set up'|trans }}</a>
+                {% endif %}
+            </li>
+            {% endif %}
+            {% if can_mail or 'email' in methods %}
+            <li class="item">
+                {{ ux_icon('lucide:mail', {class: 'icon item__icon'}) }}
+                <div class="item__main">
+                    <strong>{{ 'Code by mail'|trans }}</strong>
+                    <span class="item__meta">{{ 'Sent to another address of yours.'|trans }}{% if 'email' in methods and two.maskedEmail %} · {{ two.maskedEmail }}{% endif %}</span>
+                </div>
+                {% if 'email' in methods %}
+                    <span class="tag tag--success">{{ 'On'|trans }}</span>
+                    <a class="button button--small button--ghost" href="{{ path('app_security_setup', {method: 'email'}) }}">{{ 'Change'|trans }}</a>
+                    {% set pop = 'pop-' ~ random(100000, 99999999) %}
+                    <span class="menu-button">
+                        <button type="button" class="button button--small button--ghost" popovertarget="{{ pop }}">{{ 'Remove'|trans }}</button>
+                        <form popover id="{{ pop }}" class="popover popover--right popover--form" method="post" action="{{ path('app_security_disable', {method: 'email'}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                            <label for="{{ pop }}-p">{{ 'Your password'|trans }}</label>
+                            <input class="input" id="{{ pop }}-p" type="password" name="password" autocomplete="current-password" required>
+                            <button class="button button--danger">{{ 'Remove'|trans }}</button>
+                        </form>
+                    </span>
+                {% else %}
+                    <a class="button button--small" href="{{ path('app_security_setup', {method: 'email'}) }}">{{ 'Set up'|trans }}</a>
+                {% endif %}
+            </li>
+            {% endif %}
+            {% if can_text or 'sms' in methods %}
+            <li class="item">
+                {{ ux_icon('lucide:message-square', {class: 'icon item__icon'}) }}
+                <div class="item__main">
+                    <strong>{{ 'Code by SMS'|trans }}</strong>
+                    <span class="item__meta">{{ 'Better than nothing, but text messages can be hijacked.'|trans }}{% if 'sms' in methods and two.maskedPhone %} · {{ two.maskedPhone }}{% endif %}</span>
+                </div>
+                {% if 'sms' in methods %}
+                    <span class="tag tag--success">{{ 'On'|trans }}</span>
+                    <a class="button button--small button--ghost" href="{{ path('app_security_setup', {method: 'sms'}) }}">{{ 'Change'|trans }}</a>
+                    {% set pop = 'pop-' ~ random(100000, 99999999) %}
+                    <span class="menu-button">
+                        <button type="button" class="button button--small button--ghost" popovertarget="{{ pop }}">{{ 'Remove'|trans }}</button>
+                        <form popover id="{{ pop }}" class="popover popover--right popover--form" method="post" action="{{ path('app_security_disable', {method: 'sms'}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                            <label for="{{ pop }}-p">{{ 'Your password'|trans }}</label>
+                            <input class="input" id="{{ pop }}-p" type="password" name="password" autocomplete="current-password" required>
+                            <button class="button button--danger">{{ 'Remove'|trans }}</button>
+                        </form>
+                    </span>
+                {% else %}
+                    <a class="button button--small" href="{{ path('app_security_setup', {method: 'sms'}) }}">{{ 'Set up'|trans }}</a>
+                {% endif %}
+            </li>
+            {% endif %}
+        </ul>
+
+        {% if methods is not empty %}
+            <ul class="item-list item-list--after">
+                {% if methods|length > 1 %}
+                    <li class="item">
+                        {{ ux_icon('lucide:list-ordered', {class: 'icon item__icon'}) }}
+                        <div class="item__main"><strong>{{ 'Asked first'|trans }}</strong></div>
+                        <form class="inline-form" method="post" action="{{ path('app_security_preferred') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                            <label class="visually-hidden" for="preferred">{{ 'Asked first'|trans }}</label>
+                            <select class="input" id="preferred" name="preferred" data-controller="autosubmit" data-action="autosubmit#submit">
+                                {% for m, label in {totp: 'Authenticator application', email: 'Code by mail', sms: 'Code by SMS'}|filter((l, m) => m in methods) %}<option value="{{ m }}" {{ two.preferredMethod == m ? 'selected' }}>{{ label|trans }}</option>{% endfor %}
+                            </select>
+                        </form>
+                    </li>
+                {% endif %}
+                <li class="item">
+                    {{ ux_icon('lucide:life-buoy', {class: 'icon item__icon'}) }}
+                    <div class="item__main"><strong>{{ 'Recovery codes'|trans }}</strong><span class="item__meta">{{ '{n, plural, =0 {None left: create new ones now.} one {# code left.} other {# codes left.}}'|trans({n: two.recoveryCodes|length}) }}</span></div>
+                    <form method="post" action="{{ path('app_security_recovery') }}" data-turbo-confirm="{{ 'Create new codes? The old ones will stop working.'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--small button--ghost">{{ 'New codes'|trans }}</button></form>
+                </li>
+                <li class="item">
+                    {{ ux_icon('lucide:monitor-check', {class: 'icon item__icon'}) }}
+                    <div class="item__main"><strong>{{ 'Trusted browsers'|trans }}</strong><span class="item__meta">{{ 'They do not ask for a code for 30 days.'|trans }}</span></div>
+                    <form method="post" action="{{ path('app_security_trusted') }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--small button--ghost">{{ 'Forget all'|trans }}</button></form>
+                </li>
+            </ul>
+            {% if agent and not two.derivedPassword %}
+                <div class="notice notice--warning">
+                    {{ ux_icon('lucide:shield-alert', {class: 'icon'}) }}
+                    <div>
+                        <p><strong>{{ 'Mail applications still accept your password alone.'|trans }}</strong> {{ 'They cannot ask for a code. Close this door: they will then need an application password, and those signed in with your password will stop working.'|trans }}</p>
+                        <form class="inline-form" method="post" action="{{ path('app_security_protect') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                            <label class="visually-hidden" for="protect-password">{{ 'Your password'|trans }}</label>
+                            <input class="input" id="protect-password" type="password" name="password" autocomplete="current-password" placeholder="{{ 'Your password'|trans }}" required>
+                            <button class="button button--primary">{{ 'Protect mail applications'|trans }}</button>
+                        </form>
+                    </div>
+                </div>
+            {% endif %}
+        {% endif %}
+    </section>
+
+    {% if agent %}
+    <section class="setting" id="apps">
+        <h2>{{ 'Application passwords'|trans }}</h2>
+        <p class="setting__help">{{ 'For Thunderbird, a phone, a printer… One per application: removing it disconnects only that one.'|trans }}</p>
+        {% if apps is not empty %}
+            <ul class="item-list">
+                {% for a in apps %}
+                    <li class="item">
+                        {{ ux_icon('lucide:key-round', {class: 'icon item__icon'}) }}
+                        <div class="item__main"><strong>{{ a.name }}</strong><span class="item__meta">{{ {all: 'Receive and send', imap: 'Receive only', smtp: 'Send only'}[a.usage]|trans }} · {{ a.createdAt|mail_date }}</span></div>
+                        <form method="post" action="{{ path('app_security_app_delete', {id: a.id}) }}" data-turbo-confirm="{{ 'Disconnect {name}?'|trans({name: a.name}) }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--small button--ghost">{{ 'Remove'|trans }}</button></form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <form class="inline-form" method="post" action="{{ path('app_security_app_create') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+            <label class="visually-hidden" for="app-name">{{ 'Application'|trans }}</label>
+            <input class="input" id="app-name" name="name" maxlength="80" placeholder="{{ 'e.g. Phone'|trans }}" required>
+            <label class="visually-hidden" for="app-usage">{{ 'Allowed'|trans }}</label>
+            <select class="input" id="app-usage" name="usage"><option value="all">{{ 'Receive and send'|trans }}</option><option value="imap">{{ 'Receive only'|trans }}</option><option value="smtp">{{ 'Send only'|trans }}</option></select>
+            <button class="button">{{ 'Create a password'|trans }}</button>
+        </form>
+    </section>
+    {% endif %}
+
+    <section class="setting">
+        <h2>{{ 'Signed-in browsers'|trans }}</h2>
+        <ul class="item-list">
+            {% for s in sessions %}
+                <li class="item">
+                    {{ ux_icon(s.device matches '/iPhone|Android/' ? 'lucide:smartphone' : 'lucide:monitor', {class: 'icon item__icon'}) }}
+                    <div class="item__main"><strong>{{ s.device }}</strong><span class="item__meta">{{ s.ip }} · {{ s.seenAt|mail_date }}</span></div>
+                    {% if s.id == current_session %}<span class="tag tag--success">{{ 'This one'|trans }}</span>{% else %}
+                        <form method="post" action="{{ path('app_security_sessions') }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="id" value="{{ s.id }}"><button class="button button--small button--ghost">{{ 'Sign out'|trans }}</button></form>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+        {% if sessions|length > 1 %}
+            <form method="post" action="{{ path('app_security_sessions') }}" data-turbo-confirm="{{ 'Sign out every other device?'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button">{{ 'Sign out everywhere else'|trans }}</button></form>
+        {% endif %}
+    </section>
+
+    <section class="setting">
+        <h2>{{ 'Password'|trans }}</h2>
+        {% if agent %}
+            <form class="form form--narrow" method="post" action="{{ path('app_settings_password') }}" data-turbo="false">
+                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                <div class="field">
+                    <label for="current_password">{{ 'Current password'|trans }}</label>
+                    <input class="input" type="password" id="current_password" name="current_password" autocomplete="current-password" required>
+                </div>
+                <div class="field">
+                    <label for="new_password">{{ 'New password'|trans }}</label>
+                    <input class="input" type="password" id="new_password" name="new_password" autocomplete="new-password" minlength="12" required>
+                    <p class="field__help">{{ 'At least 12 characters. A sentence of several words is easy to remember and hard to guess.'|trans }}</p>
+                </div>
+                <div class="field">
+                    <label for="confirm_password">{{ 'New password again'|trans }}</label>
+                    <input class="input" type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" minlength="12" required>
+                </div>
+                <div class="form__actions"><button class="button">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} {{ 'Change password'|trans }}</button></div>
+            </form>
+        {% else %}
+            <p class="setting__help">{{ 'Your password is managed by your mail provider.'|trans }}</p>
+        {% endif %}
+    </section>
+{% endblock %}

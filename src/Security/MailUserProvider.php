@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Security;
 
+use App\Repository\TwoFactorRepository;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -23,8 +24,11 @@ final readonly class MailUserProvider implements UserProviderInterface
     /**
      * @param list<string> $admins addresses with the ROLE_ADMIN role (MAILBOX_ADMINS)
      */
-    public function __construct(#[Autowire(param: 'mailbox.admins')] array $admins)
-    {
+    public function __construct(
+        #[Autowire(param: 'mailbox.admins')] array $admins,
+        private TwoFactorRepository $twoFactor,
+        private SecretBox $box,
+    ) {
         $this->admins = array_values(array_filter(array_map(static fn (string $a): string => mb_strtolower(trim($a)), $admins)));
     }
 
@@ -32,7 +36,7 @@ final readonly class MailUserProvider implements UserProviderInterface
     {
         $address = mb_strtolower($identifier);
 
-        return new MailUser($address, \in_array($address, $this->admins, true));
+        return new MailUser($address, \in_array($address, $this->admins, true), $this->twoFactor->forOwner($address), $this->box);
     }
 
     public function refreshUser(UserInterface $user): MailUser

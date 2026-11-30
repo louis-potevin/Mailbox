@@ -184,5 +184,9 @@ type addressOnly struct {
 }
 
 func deleteAccount(ctx context.Context, in addressOnly) (empty, error) {
-	return accountCommand(ctx, "", "purge", in.Address)
+	out, err := accountCommand(ctx, "", "purge", in.Address)
+	if err == nil {
+		err = changeApps(func(c string) string { return withoutApp(c, in.Address, "") })
+	}
+	return out, err
 }

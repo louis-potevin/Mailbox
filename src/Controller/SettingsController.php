@@ -251,33 +251,6 @@ final class SettingsController extends AbstractController
         return $this->section('account', ['settings' => $settings, 'errors' => [], 'agent' => $this->agent->isConfigured()]);
     }
 
-    #[Route('/password', name: 'app_settings_password', methods: ['POST'])]
-    public function password(Request $request): RedirectResponse
-    {
-        $this->checkToken($request);
-        $p = $request->getPayload();
-        $new = $p->getString('new_password');
-        $error = match (true) {
-            !$this->agent->isConfigured() => 'Passwords are managed by your mail provider.',
-            mb_strlen($new) < 12 => 'Use at least 12 characters.',
-            $new !== $p->getString('confirm_password') => 'The two new passwords are different.',
-            default => null,
-        };
-        if (null === $error) {
-            try {
-                $this->agent->changeOwnPassword($this->address(), $p->getString('current_password'), $new);
-                $this->addFlash('saved', 'Password changed. Use it next time you sign in.');
-            } catch (\InvalidArgumentException $e) {
-                $error = $e->getMessage();
-            }
-        }
-        if (null !== $error) {
-            $this->addFlash('error', $error);
-        }
-
-        return $this->redirectToRoute('app_settings_account', status: Response::HTTP_SEE_OTHER);
-    }
-
     // ---- Reading -------------------------------------------------------------------
 
     #[Route('/reading', name: 'app_settings_reading', methods: ['GET', 'POST'])]

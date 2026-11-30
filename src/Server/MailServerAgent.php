@@ -11,6 +11,7 @@ use App\Repository\BlockedSenderRepository;
 use App\Repository\ContactRepository;
 use App\Repository\MailFilterRepository;
 use App\Repository\UserSettingsRepository;
+use App\Security\MailPassword;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
@@ -34,6 +35,7 @@ final readonly class MailServerAgent
         private UserSettingsRepository $settings,
         private ContactRepository $contacts,
         private ImapConnector $imap,
+        private MailPassword $passwords,
         private LoggerInterface $logger,
         #[Autowire(param: 'mailbox.agent_url')] private string $url,
         #[Autowire(param: 'mailbox.agent_token')] private string $token,
@@ -68,7 +70,7 @@ final readonly class MailServerAgent
 
     public function setPassword(string $address, #[\SensitiveParameter] string $password): void
     {
-        $this->call('POST', '/accounts/password', ['address' => $address, 'password' => $password]);
+        $this->call('POST', '/accounts/password', ['address' => $address, 'password' => $this->passwords->effective($address, $password)]);
     }
 
     public function setEnabled(string $address, bool $enabled): void
@@ -95,12 +97,43 @@ final readonly class MailServerAgent
     public function changeOwnPassword(string $address, #[\SensitiveParameter] string $current, #[\SensitiveParameter] string $new): void
     {
         try {
-            $client = $this->imap->connect($address, $current);
+            $client = $this->imap->connect($address, $this->passwords->effective($address, $current));
             $client->logout();
         } catch (InvalidCredentials) {
             throw new \InvalidArgumentException('Your current password is not correct.');
         }
         $this->setPassword($address, $new);
+    }
+
+    /**
+     * Replaces what the mail server expects, without changing the account's
+     * password (see MailPassword).
+     */
+    public function setServerPassword(string $address, #[\SensitiveParameter] string $password): void
+    {
+        $this->call('POST', '/accounts/password', ['address' => $address, 'password' => $password]);
+    }
+
+    /**
+     * A password for one application, limited to a use.
+     *
+     * @param 'all'|'imap'|'smtp' $usage
+     */
+    public function createAppPassword(string $address, string $id, string $usage, #[\SensitiveParameter] string $password): void
+    {
+        $this->call('POST', '/app-passwords', ['address' => $address, 'id' => $id, 'usage' => $usage, 'password' => $password]);
+    }
+
+    /** @param string|null $id null for all those of the account */
+    public function deleteAppPassword(string $address, ?string $id): void
+    {
+        $this->call('POST', '/app-passwords/delete', ['address' => $address, 'id' => $id ?? '']);
+    }
+
+    /** A message of the service itself, from no-reply. */
+    public function notify(string $to, string $name, string $subject, string $text): void
+    {
+        $this->call('POST', '/notices', ['to' => $to, 'name' => $name, 'subject' => $subject, 'text' => $text]);
     }
 
     /**

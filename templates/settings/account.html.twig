@@ -73,28 +73,4 @@
         </div>
     </form>
 
-    <section class="setting">
-        <h2>{{ 'Password'|trans }}</h2>
-        {% if agent %}
-            <form class="form form--narrow" method="post" action="{{ path('app_settings_password') }}" data-turbo="false">
-                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
-                <div class="field">
-                    <label for="current_password">{{ 'Current password'|trans }}</label>
-                    <input class="input" type="password" id="current_password" name="current_password" autocomplete="current-password" required>
-                </div>
-                <div class="field">
-                    <label for="new_password">{{ 'New password'|trans }}</label>
-                    <input class="input" type="password" id="new_password" name="new_password" autocomplete="new-password" minlength="12" required>
-                    <p class="field__help">{{ 'At least 12 characters. A sentence of several words is easy to remember and hard to guess.'|trans }}</p>
-                </div>
-                <div class="field">
-                    <label for="confirm_password">{{ 'New password again'|trans }}</label>
-                    <input class="input" type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" minlength="12" required>
-                </div>
-                <div class="form__actions"><button class="button">{{ ux_icon('lucide:key-round', {class: 'icon'}) }} {{ 'Change password'|trans }}</button></div>
-            </form>
-        {% else %}
-            <p class="setting__help">{{ 'Your password is managed by your mail provider.'|trans }}</p>
-        {% endif %}
-    </section>
 {% endblock %}

@@ -1,0 +1,18 @@
+# Second step of signing in. Codes by mail and SMS are our own providers
+# (src/Security/TwoFactor); the application (TOTP) is the bundle's.
+scheb_two_factor:
+    persister: App\Security\TwoFactor\Persister
+    # A code works once, even within its 30 seconds.
+    code_reuse_cache: cache.app
+    code_reuse_cache_duration: 90
+    totp:
+        enabled: true
+        leeway: 15
+        form_renderer: App\Security\TwoFactor\CodeFormRenderer
+    backup_codes:
+        enabled: true
+    trusted_device:
+        enabled: true
+        lifetime: 2592000 # 30 days
+        cookie_name: mailbox_trusted
+        cookie_same_site: strict

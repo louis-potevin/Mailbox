@@ -16,9 +16,9 @@ state=/var/lib/mailbox
 
 # Users, certificate, keys and settings persist in the state volume.
 mkdir -p "$state"/{tls,dkim,valkey}
-touch "$state/users" "$state/denied" "$state/sender_blocklist"
-chown root:dovecot "$state/users" "$state/denied"
-chmod 0640 "$state/users" "$state/denied"
+touch "$state/users" "$state/denied" "$state/app-passwords" "$state/sender_blocklist"
+chown root:dovecot "$state/users" "$state/denied" "$state/app-passwords"
+chmod 0640 "$state/users" "$state/denied" "$state/app-passwords"
 ln -sfn "$state/users" /etc/dovecot/users
 ln -sfn "$state/denied" /etc/dovecot/denied
 ln -sfn "$state/tls" /etc/mail-tls

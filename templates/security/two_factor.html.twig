@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Verification'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block body %}
+    {% set inst = instance() %}
+    <main class="auth">
+        <div class="auth__card">
+            <div class="auth__brand">{{ ux_icon('lucide:shield-check', {class: 'icon'}) }}<div><h1>{{ 'Verification'|trans }}</h1><small>{{ address }}</small></div></div>
+            {% set recovery = app.request.query.getBoolean('recovery') %}
+            {% for type in ['notice', 'error'] %}{% for message in app.flashes(type) %}
+                <p class="notice {{ type == 'error' ? 'notice--danger' }}" role="status">{{ ux_icon(type == 'error' ? 'lucide:circle-alert' : 'lucide:info', {class: 'icon'}) }} <span>{{ message|trans }}</span></p>
+            {% endfor %}{% endfor %}
+            {% if authenticationError %}
+                <p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ ({code_invalid: 'This code is not correct, or too old.', code_reused: 'This code was already used: wait for the next one.'}[authenticationError] ?? authenticationError)|trans(authenticationErrorData) }}</span></p>
+            {% endif %}
+            <p class="muted">
+                {%- if recovery -%}{{ 'Type one of the recovery codes you kept.'|trans }}
+                {%- elseif twoFactorProvider == 'totp' -%}{{ 'Type the code shown by your authenticator application.'|trans }}
+                {%- elseif twoFactorProvider == 'email' -%}{{ 'A code was sent to {destination}.'|trans({destination: settings.maskedEmail}) }}
+                {%- else -%}{{ 'A code was sent to {destination}.'|trans({destination: settings.maskedPhone}) }}{%- endif -%}
+            </p>
+            <form class="auth__form" method="post" action="{{ path('2fa_login_check') }}" data-turbo="false">
+                <div class="field">
+                    <label for="code">{{ (recovery ? 'Recovery code' : 'Code')|trans }}</label>
+                    <input class="input input--code" id="code" name="{{ authCodeParameterName }}" {% if recovery %}autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20"{% else %}inputmode="numeric" autocomplete="one-time-code" maxlength="7"{% endif %} required autofocus>
+                </div>
+                {% if displayTrustedOption %}
+                    <label class="checkbox checkbox--text"><input type="checkbox" name="{{ trustedParameterName }}" value="1"> <span>{{ 'Do not ask again on this browser for 30 days'|trans }}</span></label>
+                {% endif %}
+                <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">
+                <button class="button button--primary button--block button--large">{{ 'Verify'|trans }}</button>
+            </form>
+            <ul class="auth__choices">
+                {% if not recovery and twoFactorProvider != 'totp' %}
+                    <li><form method="post" action="{{ path('app_2fa_resend') }}" data-turbo="false"><input type="hidden" name="_token" value="{{ csrf_token('two-factor') }}"><button class="link-button">{{ 'Send another code'|trans }}</button></form></li>
+                {% endif %}
+                {% for provider in availableTwoFactorProviders|filter(p => recovery or p != twoFactorProvider) %}
+                    <li><a href="{{ path('2fa_login', {preferProvider: provider}) }}">{{ {totp: 'Use the authenticator application', email: 'Get a code by mail', sms: 'Get a code by SMS'}[provider]|trans }}</a></li>
+                {% endfor %}
+                {% if not recovery %}<li><a href="{{ path('2fa_login', {recovery: 1}) }}">{{ 'Use a recovery code'|trans }}</a></li>{% endif %}
+                <li><a href="{{ logoutPath }}" data-turbo="false">{{ 'Cancel'|trans }}</a></li>
+            </ul>
+        </div>
+    </main>
+{% endblock %}

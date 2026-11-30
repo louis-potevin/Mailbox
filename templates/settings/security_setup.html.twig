@@ -1,0 +1,61 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}{{ 'Two-step verification'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <p class="breadcrumb"><a href="{{ path('app_settings_security') }}">{{ 'Security'|trans }}</a></p>
+        <h1>{{ {totp: 'Authenticator application', email: 'Code by mail', sms: 'Code by SMS'}[method]|trans }}</h1>
+    </header>
+
+    {% if method == 'totp' %}
+        <section class="setting setup">
+            <div class="setup__qr"><img src="{{ qr }}" width="244" height="244" alt="{{ 'QR code to scan with the application'|trans }}"></div>
+            <div>
+                <ol class="setup__steps">
+                    <li>{{ 'Open your authenticator application (Aegis, Ente Auth, Google Authenticator, a password manager…).'|trans }}</li>
+                    <li>{{ 'Scan this code, or'|trans }} <a href="{{ uri }}">{{ 'open it on this device'|trans }}</a>.</li>
+                    <li>{{ 'You can also type this key:'|trans }} <code class="setup__key">{{ secret }}</code></li>
+                </ol>
+                <form class="form form--narrow" method="post" action="{{ path('app_security_enable', {method: method}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                    <div class="field">
+                        <label for="code">{{ 'Code shown by the application'|trans }}</label>
+                        <input class="input input--code" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required autofocus>
+                    </div>
+                    <div class="form__actions"><button class="button button--primary">{{ 'Turn on'|trans }}</button></div>
+                </form>
+            </div>
+        </section>
+    {% else %}
+        <section class="setting">
+            <form class="form form--narrow" method="post" action="{{ path('app_security_destination', {method: method}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                <div class="field">
+                    {% if method == 'email' %}
+                        <label for="destination">{{ 'Another address of yours'|trans }}</label>
+                        <input class="input" id="destination" type="email" name="destination" value="{{ pending }}" autocomplete="off" placeholder="name@example.org" required>
+                        <p class="field__help">{{ 'Protect that mailbox well: whoever reads it can read the codes.'|trans }}</p>
+                    {% else %}
+                        <label for="destination">{{ 'Phone number, with its country code'|trans }}</label>
+                        <input class="input" id="destination" type="tel" name="destination" value="{{ pending }}" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+                        <p class="field__help">{{ 'It is used for these codes only.'|trans }}</p>
+                    {% endif %}
+                </div>
+                <div class="form__actions"><button class="button {{ pending ? '' : 'button--primary' }}">{{ (pending ? 'Send another code' : 'Send a code')|trans }}</button></div>
+            </form>
+        </section>
+        {% if pending %}
+            <section class="setting">
+                <form class="form form--narrow" method="post" action="{{ path('app_security_enable', {method: method}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                    <div class="field">
+                        <label for="code">{{ 'Code sent to {destination}'|trans({destination: pending}) }}</label>
+                        <input class="input input--code" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required autofocus>
+                    </div>
+                    <div class="form__actions"><button class="button button--primary">{{ 'Turn on'|trans }}</button></div>
+                </form>
+            </section>
+        {% endif %}
+    {% endif %}
+{% endblock %}

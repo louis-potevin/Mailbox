@@ -12,6 +12,8 @@ framework:
         cookie_httponly: true
         cookie_secure: auto
         cookie_samesite: lax
+        # Signed out after 12 hours without activity.
+        gc_maxlifetime: 43200
 
     csrf_protection: true
 

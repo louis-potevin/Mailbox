@@ -79,6 +79,12 @@ class InstanceSettings
     #[Assert\Range(min: 1, max: 30)]
     public int $spamThreshold = 6;
 
+    // ---- Security
+    /** Who must use two-step verification. */
+    #[ORM\Column(length: 10, options: ['default' => 'optional'])]
+    #[Assert\Choice(choices: ['optional', 'admins', 'everyone'])]
+    public string $twoFactorPolicy = 'optional';
+
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     public \DateTimeImmutable $updatedAt;
 

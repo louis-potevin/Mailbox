@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Mail;
 
 use App\Imap\ImapClient;
+use App\Mail\Exception\InvalidCredentials;
 use App\Mail\Exception\MailSessionExpired;
 use App\Security\CredentialVault;
 use App\Security\MailUser;
@@ -33,7 +34,12 @@ final class MailboxSession
             return $this->client;
         }
 
-        return $this->client = $this->imap->connect($this->address(), $this->password());
+        try {
+            return $this->client = $this->imap->connect($this->address(), $this->password());
+        } catch (InvalidCredentials) {
+            // The password changed, or the account was disabled.
+            throw new MailSessionExpired();
+        }
     }
 
     public function address(): string

@@ -7,6 +7,8 @@ namespace App\Security;
 use App\Mail\Exception\InvalidCredentials;
 use App\Mail\Exception\MailServerUnavailable;
 use App\Mail\ImapConnector;
+use App\Repository\TwoFactorRepository;
+use App\Server\MailServerAgent;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -32,10 +34,17 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
 
     public const string LOGIN_ROUTE = 'app_login';
 
+    /** Between the check and the success, in one request. */
+    private ?string $accepted = null;
+
     public function __construct(
         private readonly ImapConnector $imap,
         private readonly CredentialVault $vault,
+        private readonly MailPassword $passwords,
+        private readonly TwoFactorRepository $twoFactor,
+        private readonly Sudo $sudo,
         private readonly UrlGeneratorInterface $urls,
+        private readonly MailServerAgent $agent,
     ) {
     }
 
@@ -49,7 +58,7 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
             new UserBadge($address),
             new CustomCredentials(function (#[\SensitiveParameter] mixed $password, UserInterface $user): bool {
                 try {
-                    $this->imap->connect($user->getUserIdentifier(), (string) $password)->logout();
+                    $this->accepted = $this->check($user->getUserIdentifier(), (string) $password);
                 } catch (InvalidCredentials) {
                     throw new BadCredentialsException();
                 } catch (MailServerUnavailable) {
@@ -66,9 +75,37 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
     {
         $target = $this->getTargetPath($request->getSession(), $firewallName) ?? $this->urls->generate('app_mailbox');
         $response = new RedirectResponse($target);
-        $this->vault->store($request, $response, $request->getPayload()->getString('password'));
+        // What the mail server accepted: not always what was typed (MailPassword).
+        $this->vault->store($request, $response, $this->accepted ?? throw new \LogicException('Not checked.'));
+        $this->accepted = null;
+        $this->sudo->grant($request);
 
         return $response;
+    }
+
+    /**
+     * The password as the mail server wants it. If an administrator reset it
+     * on the server directly, it is put back in its protected form.
+     *
+     * @throws InvalidCredentials
+     */
+    private function check(string $address, #[\SensitiveParameter] string $password): string
+    {
+        $settings = $this->twoFactor->forOwner($address);
+        $expected = $this->passwords->effective($address, $password);
+        try {
+            $this->imap->connect($address, $expected)->logout();
+
+            return $expected;
+        } catch (InvalidCredentials $e) {
+            if (true !== $settings?->derivedPassword) {
+                throw $e;
+            }
+            $this->imap->connect($address, $password)->logout();
+            $this->agent->setServerPassword($address, $expected);
+
+            return $expected;
+        }
     }
 
     protected function getLoginUrl(Request $request): string

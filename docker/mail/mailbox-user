@@ -42,7 +42,15 @@ hash_password() {
 }
 replace() { # new content on stdin, written atomically
   local tmp; tmp=$(mktemp "$1.XXXXXX"); cat > "$tmp"
-  chown root:dovecot "$tmp"; chmod 0640 "$tmp"; mv -f "$tmp" "$1"
+  chown root:dovecot "$tmp"; chmod 0640 "$tmp"
+  # Dovecot reloads a file when its size or its time, in seconds, changes: two
+  # changes in the same second (hashes have the same length) must differ.
+  local before; before=$(stat -c %Y "$1" 2>/dev/null || echo 0)
+  if [ "$(stat -c %Y "$tmp")" -le "$before" ]; then touch -d "@$((before + 1))" "$tmp"; fi
+  mv -f "$tmp" "$1"
+  # It also looks at most once per second: when this returns, the change is
+  # in force (a new password works, a disabled account is refused).
+  sleep 1.1
 }
 extra() { [ "${1:-0}" -gt 0 ] && echo "userdb_quota_storage_size=${1}M" || true; }
 number() { [[ "${1:-}" =~ ^[0-9]{1,7}$ ]] || fail "a number is expected"; }

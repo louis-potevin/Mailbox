@@ -5,3 +5,22 @@ framework:
             policy: sliding_window
             limit: 100
             interval: '1 hour'
+        # Verification codes typed, per account.
+        two_factor_attempt:
+            policy: sliding_window
+            limit: 6
+            interval: '15 minutes'
+        # Verification codes sent, per account then per destination.
+        two_factor_send:
+            policy: sliding_window
+            limit: 8
+            interval: '1 hour'
+        two_factor_destination:
+            policy: sliding_window
+            limit: 10
+            interval: '1 day'
+        # Passwords typed to confirm a sensitive action.
+        sudo:
+            policy: sliding_window
+            limit: 6
+            interval: '15 minutes'
