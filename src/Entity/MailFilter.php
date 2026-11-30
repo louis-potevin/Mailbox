@@ -37,12 +37,12 @@ class MailFilter
     #[ORM\Column]
     public bool $matchAll = true;
 
-    /** @var list<array{field: string, operator: string, value: string}> */
+    /** @var list<array<'field'|'operator'|'value', string>> */
     #[ORM\Column(type: Types::JSON)]
     #[Assert\Count(min: 1, minMessage: 'Add at least one condition.')]
     public array $conditions = [];
 
-    /** @var list<array{type: string, value: string}> */
+    /** @var list<array<'type'|'value', string>> */
     #[ORM\Column(type: Types::JSON)]
     #[Assert\Count(min: 1, minMessage: 'Add at least one action.')]
     public array $actions = [];

@@ -4,6 +4,7 @@
 # podman volumes; `bin/dev destroy` removes all of it.
 #
 #   bin/dev up                 build images and start the pod
+#   bin/dev rebuild            recreate the containers (data is kept)
 #   bin/dev down               stop the pod (data is kept)
 #   bin/dev destroy            remove the pod and its volumes
 #   bin/dev user add <addr>    create a mail account (password on stdin)
@@ -30,6 +31,13 @@ pod_up() {
     -p 127.0.0.1:2525:25 -p 127.0.0.1:2587:587 -p 127.0.0.1:2993:993 >/dev/null
 }
 
+# Secret shared by the application and the mail server agent.
+agent_token() {
+  mkdir -p "$root/.secrets" && chmod 700 "$root/.secrets"
+  [ -s "$root/.secrets/agent-token" ] || (umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$root/.secrets/agent-token")
+  cat "$root/.secrets/agent-token"
+}
+
 case "${1:-}" in
   up)
     podman build -q -t localhost/mailbox-mail:dev "$root/docker/mail" >/dev/null
@@ -37,7 +45,7 @@ case "${1:-}" in
     pod_up
     if ! podman container exists mailbox-mail; then
       podman run -d --pod "$POD" --name mailbox-mail \
-        -e MAIL_DOMAIN="$MAIL_DOMAIN" \
+        -e MAIL_DOMAIN="$MAIL_DOMAIN" -e MAILBOX_AGENT_TOKEN="$(agent_token)" \
         -v mailbox-state:/var/lib/mailbox \
         -v mailbox-mail:/var/mail/vhosts \
         localhost/mailbox-mail:dev >/dev/null
@@ -45,6 +53,7 @@ case "${1:-}" in
     [ -d "$root/vendor" ] || "$0" composer install --no-interaction
     if ! podman container exists mailbox-web; then
       podman run -d --pod "$POD" --name mailbox-web \
+        -e MAILBOX_AGENT_URL=http://127.0.0.1:8025 -e MAILBOX_AGENT_TOKEN="$(agent_token)" \
         -v "$root:/app:Z" localhost/mailbox-web:dev >/dev/null
     fi
     podman pod start "$POD" >/dev/null
@@ -54,6 +63,7 @@ case "${1:-}" in
     echo "web: http://127.0.0.1:$WEB_PORT"
     echo "mail server for @$MAIL_DOMAIN: SMTP 127.0.0.1:2525, submission :2587, IMAPS :2993"
     ;;
+  rebuild) podman pod rm -f "$POD" >/dev/null 2>&1 || true; exec "$0" up ;;
   down) podman pod stop "$POD" >/dev/null && echo stopped ;;
   destroy)
     podman pod rm -f "$POD" >/dev/null 2>&1 || true
@@ -65,7 +75,7 @@ case "${1:-}" in
     # Accounts first (the list lives in src/Dev/SeedData.php), then messages.
     existing=$(podman exec mailbox-mail mailbox-user list)
     podman exec mailbox-web php bin/console app:dev:seed --accounts | while read -r addr pass; do
-      printf '%s\n' "$existing" | grep -qx "$addr" || printf '%s\n' "$pass" | podman exec -i mailbox-mail mailbox-user add "$addr"
+      printf '%s\n' "$existing" | grep -q "^$addr " || printf '%s\n' "$pass" | podman exec -i mailbox-mail mailbox-user add "$addr"
     done
     podman exec mailbox-web php bin/console app:dev:seed
     ;;

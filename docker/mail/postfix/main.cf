@@ -3,7 +3,7 @@
 # myhostname, mydomain and virtual_mailbox_domains are set at start-up from
 # MAIL_HOSTNAME and MAIL_DOMAIN (see entrypoint.sh).
 
-compatibility_level = 3.6
+compatibility_level = 3.10
 smtpd_banner = $myhostname ESMTP
 biff = no
 append_dot_mydomain = no
@@ -42,10 +42,12 @@ broken_sasl_auth_clients = no
 # --- Relay rules ---------------------------------------------------------
 # Never an open relay: on port 25, mail is only accepted for our own domain.
 smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
+smtpd_sender_restrictions = check_sender_access texthash:/var/lib/mailbox/sender_blocklist
 smtpd_recipient_restrictions = reject_non_fqdn_recipient, reject_unknown_recipient_domain, permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
 smtpd_helo_required = yes
 disable_vrfy_command = yes
-mynetworks = 127.0.0.0/8 [::1]/128
+# Nobody is trusted by address, not even localhost: sending takes a password.
+mynetworks =
 
 # An authenticated user can only send as one of their own addresses.
 smtpd_sender_login_maps = texthash:/etc/postfix/sender_logins
@@ -57,3 +59,11 @@ inet_interfaces = all
 inet_protocols = ipv4
 
 maillog_file = /dev/stdout
+
+# --- Rspamd ------------------------------------------------------------------
+# Spam, greylisting, DKIM, SPF and DMARC. Mail still flows if it is down.
+smtpd_milters = inet:127.0.0.1:11332
+non_smtpd_milters = inet:127.0.0.1:11332
+milter_protocol = 6
+milter_default_action = accept
+milter_mail_macros = i {mail_addr} {client_addr} {client_name} {auth_authen}

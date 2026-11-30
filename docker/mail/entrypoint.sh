@@ -1,55 +1,76 @@
-#!/bin/sh
-# Prepares and starts Dovecot and Postfix.
+#!/bin/bash
+# Prepares and starts the mail server: Dovecot, Rspamd, the agent, Postfix.
 #
-# Environment:
-#   MAIL_DOMAIN    domain of the addresses (required), e.g. mail.example.org
-#   MAIL_HOSTNAME  name of the server in SMTP greetings and the certificate
-#                  (defaults to MAIL_DOMAIN)
-#   MAIL_OUTBOUND  "yes" to deliver mail to other domains; anything else keeps
-#                  it in the queue's error path (development default: no mail
-#                  can leave the machine by mistake)
-set -eu
+#   MAIL_DOMAIN          domain of the addresses (required)
+#   MAIL_HOSTNAME        name in SMTP greetings and the certificate
+#   MAIL_OUTBOUND        "yes" allows mail to other domains. Anything else
+#                        forbids it, whatever the administration says: no mail
+#                        can leave a development machine by mistake.
+#   MAILBOX_AGENT_TOKEN  secret shared with the web application; without it
+#                        the agent does not start
+set -euo pipefail
 
 : "${MAIL_DOMAIN:?MAIL_DOMAIN is required}"
-MAIL_HOSTNAME="${MAIL_HOSTNAME:-$MAIL_DOMAIN}"
-MAIL_OUTBOUND="${MAIL_OUTBOUND:-no}"
+export MAIL_DOMAIN MAIL_HOSTNAME="${MAIL_HOSTNAME:-$MAIL_DOMAIN}" MAIL_OUTBOUND="${MAIL_OUTBOUND:-no}"
 state=/var/lib/mailbox
 
-# Users and certificates persist in the state volume.
-mkdir -p "$state/tls"
-touch "$state/users"
-chown root:dovecot "$state/users"
-chmod 0640 "$state/users"
+# Users, certificate, keys and settings persist in the state volume.
+mkdir -p "$state"/{tls,dkim,valkey}
+touch "$state/users" "$state/denied" "$state/sender_blocklist"
+chown root:dovecot "$state/users" "$state/denied"
+chmod 0640 "$state/users" "$state/denied"
 ln -sfn "$state/users" /etc/dovecot/users
+ln -sfn "$state/denied" /etc/dovecot/denied
 ln -sfn "$state/tls" /etc/mail-tls
 
 # Self-signed certificate when none is provided (development). In production,
 # put a real one (e.g. Let's Encrypt) in $state/tls.
 if [ ! -s "$state/tls/fullchain.pem" ]; then
-  openssl req -x509 -newkey rsa:3072 -nodes -days 825 \
+  openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 825 \
     -subj "/CN=$MAIL_HOSTNAME" -addext "subjectAltName=DNS:$MAIL_HOSTNAME" \
     -keyout "$state/tls/privkey.pem" -out "$state/tls/fullchain.pem" 2>/dev/null
   chmod 0600 "$state/tls/privkey.pem"
 fi
-
-postconf -e "myhostname = $MAIL_HOSTNAME" \
-            "mydomain = $MAIL_DOMAIN" \
-            "myorigin = \$mydomain" \
-            "virtual_mailbox_domains = $MAIL_DOMAIN"
-if [ "$MAIL_OUTBOUND" = yes ]; then
-  postconf -X default_transport
-else
-  postconf -e "default_transport = error:outbound mail is disabled (MAIL_OUTBOUND=no)"
+key="$state/dkim/$MAIL_DOMAIN.mail"
+if [ ! -s "$key.key" ]; then
+  rspamadm dkim_keygen -s mail -b 2048 -d "$MAIL_DOMAIN" -k "$key.key" > "$key.txt"
 fi
+chown -R _rspamd "$state/dkim"; chmod 0700 "$state/dkim"; chmod 0600 "$key.key"
 
-# Postfix maps derived from the user list.
+postconf -e "myhostname = $MAIL_HOSTNAME" "mydomain = $MAIL_DOMAIN" "myorigin = \$mydomain" \
+            "virtual_mailbox_domains = $MAIL_DOMAIN"
+printf 'hostname = "%s";\n' "$MAIL_HOSTNAME" > /etc/rspamd/local.d/options.inc
+# No lookups to the outside from a server that may not send outside.
+if [ "$MAIL_OUTBOUND" != yes ]; then
+  for m in rbl surbl asn; do echo 'enabled = false;' > "/etc/rspamd/local.d/$m.conf"; done
+  # Development: local addresses are checked like any other, and the GTUBE
+  # test pattern counts as spam.
+  printf 'local_addrs = [];\ngtube_patterns = "all";\n' >> /etc/rspamd/local.d/options.inc
+fi
 mailbox-user sync
+# Settings chosen in the administration (limits, relay, spam...).
+mailbox-agent apply
 
 # Postfix runs its services in a chroot: give it the files it needs there.
 for f in /etc/resolv.conf /etc/hosts /etc/services /etc/localtime /etc/nsswitch.conf; do
   [ -e "$f" ] && install -D -m 0644 "$f" "/var/spool/postfix$f"
 done
-
+# Creates the queue directories Dovecot puts its sockets in.
+postfix check
 chown vmail:vmail /var/mail/vhosts
-dovecot
-exec postfix start-fg
+install -d -o valkey -g valkey "$state/valkey"
+rm -f /run/dovecot/master.pid /var/spool/postfix/pid/master.pid
+
+# Every service in the foreground of this script: if one dies, the container
+# stops (and is restarted) instead of running half broken.
+pids=()
+run() { "$@" & pids+=($!); }
+run setpriv --reuid=valkey --regid=valkey --clear-groups valkey-server --bind 127.0.0.1 --port 6379 --dir "$state/valkey" --save 300 10 --loglevel warning
+run dovecot -F
+run rspamd -f -u _rspamd -g _rspamd
+run postfix start-fg
+if [ -n "${MAILBOX_AGENT_TOKEN:-}" ]; then run mailbox-agent serve; fi
+trap 'kill "${pids[@]}" 2>/dev/null || true' TERM INT
+wait -n || true
+kill "${pids[@]}" 2>/dev/null || true
+wait || true

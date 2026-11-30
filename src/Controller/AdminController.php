@@ -9,6 +9,7 @@ use App\Entity\InstanceSettings;
 use App\Repository\AuditEntryRepository;
 use App\Repository\BlockedSenderRepository;
 use App\Repository\InstanceSettingsRepository;
+use App\Server\AccountData;
 use App\Server\AgentException;
 use App\Server\AuditLog;
 use App\Server\DnsChecker;
@@ -43,6 +44,7 @@ final class AdminController extends AbstractController
         private readonly AuditEntryRepository $auditEntries,
         private readonly AuditLog $audit,
         private readonly DnsChecker $dns,
+        private readonly AccountData $accountData,
         private readonly ValidatorInterface $validator,
         #[Autowire(param: 'mailbox.domain')] private readonly string $domain,
     ) {
@@ -113,6 +115,8 @@ final class AdminController extends AbstractController
                         throw new \InvalidArgumentException('Accounts must be on the domain of this instance.');
                     }
                     $this->agent->createAccount($address, $password, max(0, $p->getInt('quota_mb', $this->instance->current()->defaultQuotaMb)));
+                    // Nothing of a previous owner of this address.
+                    $this->accountData->erase($address);
                     $this->audit->record('account.create', $address, ['quota_mb' => $p->getInt('quota_mb')]);
                     $this->addFlash('saved', $generated ? t('{address} created. Temporary password: {password}', ['address' => $address, 'password' => $password]) : t('{address} created', ['address' => $address]));
                     break;
@@ -147,6 +151,7 @@ final class AdminController extends AbstractController
                         throw new \InvalidArgumentException('Type the address to confirm the deletion.');
                     }
                     $this->agent->deleteAccount($address);
+                    $this->accountData->erase($address);
                     $this->audit->record('account.delete', $address);
                     $this->addFlash('done', t('{address} deleted', ['address' => $address]));
                     break;

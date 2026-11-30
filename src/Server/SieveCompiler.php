@@ -61,6 +61,8 @@ final class SieveCompiler
             if ([] === $tests || [] === $actions) {
                 continue;
             }
+            // Flags apply to the filing that follows them.
+            usort($actions, static fn (string $a, string $b): int => str_starts_with($b, 'addflag') <=> str_starts_with($a, 'addflag'));
             if ($filter->stop) {
                 $actions[] = 'stop;';
             }
@@ -101,7 +103,7 @@ final class SieveCompiler
     }
 
     /**
-     * @param array{field: string, operator: string, value: string} $condition
+     * @param array<'field'|'operator'|'value', string> $condition
      * @param list<string>                                          $requires
      */
     private function test(array $condition, array &$requires): ?string
@@ -140,7 +142,7 @@ final class SieveCompiler
     }
 
     /**
-     * @param array{type: string, value: string} $action
+     * @param array<'type'|'value', string> $action
      * @param list<string>                       $requires
      */
     private function action(array $action, array &$requires, callable $folderName): ?string

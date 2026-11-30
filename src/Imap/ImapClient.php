@@ -698,16 +698,17 @@ final class ImapClient
         }
         sort($uids);
         $ranges = [];
-        foreach ($uids as $uid) {
-            $last = array_key_last($ranges);
-            if (null !== $last && $ranges[$last][1] + 1 === $uid) {
-                $ranges[$last][1] = $uid;
-            } else {
-                $ranges[] = [$uid, $uid];
+        $start = $previous = null;
+        foreach ([...$uids, null] as $uid) {
+            if (null !== $previous && $previous + 1 !== $uid) {
+                $ranges[] = $start === $previous ? (string) $start : $start.':'.$previous;
+                $start = null;
             }
+            $start ??= $uid;
+            $previous = $uid;
         }
 
-        return implode(',', array_map(static fn (array $r): string => $r[0] === $r[1] ? (string) $r[0] : $r[0].':'.$r[1], $ranges));
+        return implode(',', $ranges);
     }
 
     /**

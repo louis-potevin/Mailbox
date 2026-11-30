@@ -9,6 +9,7 @@ use App\Theme\BuiltinThemes;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 /**
  * Preferences of one mailbox, keyed by its address.
@@ -115,7 +116,6 @@ class UserSettings
     public ?\DateTimeImmutable $vacationStart = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
-    #[Assert\Expression('this.vacationEnd === null or this.vacationStart === null or this.vacationEnd >= this.vacationStart', message: 'The end date must come after the start date.')]
     public ?\DateTimeImmutable $vacationEnd = null;
 
     #[ORM\Column]
@@ -190,6 +190,14 @@ class UserSettings
     public function getUpdatedAt(): \DateTimeImmutable
     {
         return $this->updatedAt;
+    }
+
+    #[Assert\Callback]
+    public function checkVacation(ExecutionContextInterface $context): void
+    {
+        if (null !== $this->vacationStart && null !== $this->vacationEnd && $this->vacationEnd < $this->vacationStart) {
+            $context->buildViolation('The end date must come after the start date.')->atPath('vacationEnd')->addViolation();
+        }
     }
 
     public function touch(): void

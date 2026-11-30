@@ -1,10 +1,16 @@
-# Mail server for Mailbox: Postfix (SMTP) + Dovecot (IMAP, LMTP, SASL).
+# Mail server for Mailbox: Postfix (SMTP), Dovecot (IMAP, LMTP, SASL, Sieve),
+# Rspamd (spam, DKIM, limits) and the agent the web application talks to.
 # Mirrors the setup described in docs/mail-server.md for a Debian host.
-FROM docker.io/library/debian:bookworm-slim
+FROM docker.io/library/golang:1-trixie AS agent
+WORKDIR /src
+COPY agent/ .
+RUN CGO_ENABLED=0 go vet ./... && CGO_ENABLED=0 go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /mailbox-agent .
 
+FROM docker.io/library/debian:trixie-slim
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      postfix dovecot-imapd dovecot-lmtpd ca-certificates openssl \
+      postfix dovecot-imapd dovecot-lmtpd dovecot-sieve rspamd valkey-server \
+      ca-certificates openssl procps \
  && rm -rf /var/lib/apt/lists/*
 
 # Mailboxes belong to one unprivileged system user.
@@ -12,14 +18,15 @@ RUN groupadd -g 5000 vmail \
  && useradd -u 5000 -g vmail -d /var/mail/vhosts -s /usr/sbin/nologin vmail \
  && mkdir -p /var/mail/vhosts && chown vmail:vmail /var/mail/vhosts
 
+COPY --from=agent /mailbox-agent /usr/local/bin/mailbox-agent
 COPY dovecot/dovecot.conf /etc/dovecot/dovecot.conf
-COPY postfix/main.cf /etc/postfix/main.cf
-COPY postfix/master.cf /etc/postfix/master.cf
-COPY mailbox-user /usr/local/bin/mailbox-user
-COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY sieve/ /etc/dovecot/sieve/
+COPY postfix/main.cf postfix/master.cf /etc/postfix/
+COPY rspamd/ /etc/rspamd/local.d/
+COPY mailbox-user entrypoint.sh /usr/local/bin/
+RUN sievec /etc/dovecot/sieve/before.sieve
 
-# Users, TLS files and mail live in volumes; see entrypoint.sh.
+# Users, keys, settings and mail live in volumes; see entrypoint.sh.
 VOLUME ["/var/lib/mailbox", "/var/mail/vhosts"]
 EXPOSE 25 587 993
-
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

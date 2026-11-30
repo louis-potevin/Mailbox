@@ -120,6 +120,9 @@ final readonly class MailServerAgent
             'outbound' => $settings->outboundEnabled,
             'relay_host' => $settings->relayHost,
             'recipient_limit' => $settings->maxRecipientsPerMessage,
+            'hourly_limit' => $settings->maxMessagesPerHour,
+            'greylisting' => $settings->greylisting,
+            'spam_threshold' => $settings->spamThreshold,
         ]);
     }
 

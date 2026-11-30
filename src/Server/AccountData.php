@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Server;
+
+use App\Entity\BlockedSender;
+use App\Entity\Contact;
+use App\Entity\CustomTheme;
+use App\Entity\Label;
+use App\Entity\MailFilter;
+use App\Entity\UserSettings;
+use Doctrine\ORM\EntityManagerInterface;
+
+/**
+ * What the application keeps about an account, besides its mail.
+ */
+final readonly class AccountData
+{
+    public function __construct(private EntityManagerInterface $em)
+    {
+    }
+
+    /**
+     * Forgets an account: someone given the same address later must not find
+     * the settings, contacts or rules of the previous owner.
+     */
+    public function erase(string $address): void
+    {
+        $address = mb_strtolower($address);
+        $this->em->wrapInTransaction(function () use ($address): void {
+            foreach ([Contact::class, Label::class, MailFilter::class, BlockedSender::class, CustomTheme::class] as $entity) {
+                $this->em->createQueryBuilder()->delete($entity, 'e')->where('e.owner = :owner')->setParameter('owner', $address)->getQuery()->execute();
+            }
+            $this->em->createQueryBuilder()->delete(UserSettings::class, 'e')->where('e.address = :owner')->setParameter('owner', $address)->getQuery()->execute();
+        });
+    }
+}
