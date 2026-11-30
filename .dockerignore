@@ -1,0 +1,11 @@
+**/.git
+.secrets
+session.txt
+var
+vendor
+assets/vendor
+public/assets
+legacy
+node_modules
+.env.local
+.env.*.local

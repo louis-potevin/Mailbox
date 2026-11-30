@@ -174,9 +174,9 @@ input[type="range"] { width: 100%; accent-color: var(--mb-accent); }
   background: var(--mb-bg); color: var(--mb-text-muted);
   font-size: 0.78em; font-weight: 600; white-space: nowrap;
 }
-.tag--success { background: color-mix(in srgb, var(--mb-success) 15%, transparent); color: var(--mb-success); }
+.tag--success { background: color-mix(in srgb, var(--mb-success) 15%, transparent); color: color-mix(in srgb, var(--mb-success) 70%, var(--mb-text)); }
 .tag--warning { background: color-mix(in srgb, var(--mb-warning) 18%, transparent); color: color-mix(in srgb, var(--mb-warning) 70%, var(--mb-text)); }
-.tag--danger { background: color-mix(in srgb, var(--mb-danger) 14%, transparent); color: var(--mb-danger); }
+.tag--danger { background: color-mix(in srgb, var(--mb-danger) 14%, transparent); color: color-mix(in srgb, var(--mb-danger) 75%, var(--mb-text)); }
 
 .chip {
   display: inline-flex; align-items: center; gap: 5px; flex: none;
@@ -556,7 +556,7 @@ a.attachment__name:hover { color: var(--mb-accent); text-decoration: underline; 
 .editor__quote { margin: 0 16px 10px; padding-top: 6px; border-top: 1px solid var(--mb-border); color: var(--mb-text-muted); font-size: 0.93em; overflow-x: auto; }
 .editor__quote .link-button { float: right; }
 .icon-button[data-mark][aria-pressed="true"] { background: var(--mb-selection); color: var(--mb-text); }
-.editor__more { align-self: start; margin: 0 16px 10px; padding: 0 8px; border: 0; border-radius: 3px; background: var(--mb-accent-soft); color: var(--mb-text-muted); font-size: 10px; line-height: 14px; letter-spacing: 1px; }
+.editor__more { align-self: start; margin: 0 16px 10px; padding: 0 8px; border: 0; border-radius: 3px; background: var(--mb-accent-soft); color: var(--mb-text-muted); font-size: 10px; line-height: 24px; letter-spacing: 1px; }
 .editor__more:hover { background: var(--mb-selection); }
 .editor__toolbar { display: flex; flex-wrap: wrap; padding: 4px 8px; border-top: 1px solid var(--mb-border); }
 
@@ -794,6 +794,7 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
 .auth__card { width: min(25rem, 100%); display: grid; gap: 1.2rem; padding: 2rem; background: var(--mb-surface); border: 1px solid var(--mb-border); border-radius: 8px; }
 .auth__brand { display: flex; align-items: center; gap: 10px; font-size: 1.3em; font-weight: 600; }
 .auth__brand > .icon { width: 26px; height: 26px; color: var(--mb-accent); }
+.auth__brand h1 { font-size: inherit; }
 .auth__brand div { display: grid; line-height: 1.2; }
 .auth__brand small { font-size: 0.6em; font-weight: 500; color: var(--mb-text-muted); letter-spacing: 0; }
 .auth__form { display: grid; gap: 1rem; }

@@ -1,60 +1,47 @@
-## Mailbox
-**Mailbox** est un projet visant à fournir une solution simple pour la réception d'e-mails, sans utiliser de CMS préconçus. Ce projet propose les fichiers de base nécessaires pour faire fonctionner le site. Actuellement, le site ne possède aucun design et se concentre uniquement sur la réception des e-mails. C'est à vous d'installer les différents éléments manquants pour compléter la fonctionnalité.
+# Mailbox
 
-## Fonctionnalités
-- Réception d'e-mails
-- Architecture sans CMS préconçus
+A self-hosted mail service: a fast, modern webmail with its own mail server
+and administration.
 
-## Installation
-Pour installer et configurer ce projet, suivez les étapes ci-dessous :
+- **Mail**: conversations, labels and folders, search operators
+  (`from:`, `has:attachment`, `is:unread`…), keyboard shortcuts, drag and drop,
+  undo, live updates and notifications, inline replies and a compose window
+  that stays while you move around, drafts saved as you write, undo send.
+- **Yours**: light and dark themes, a theme editor with live preview, density,
+  layouts, English and French, installable as an application.
+- **Private**: remote images blocked, HTML mail isolated under a strict
+  policy, forged senders flagged; passwords are never stored.
+- **Administration**: accounts and quotas, block lists, server settings, spam
+  filtering, DNS checks with the records to publish, branding, audit log.
 
-**Clonez le dépôt Git** :
+It also works as a webmail for any IMAP/SMTP provider (the administration of
+the server is then turned off).
 
-```bash
-git clone https://github.com/P2Wdisabled/Mailbox.git
-cd mailbox
+## Install
+
+See [docs/install.md](docs/install.md). In short, on a server with Docker or
+Podman:
+
+```sh
+cp .env.compose.example .env.compose   # then fill it in
+docker compose --env-file .env.compose up -d
 ```
 
-**Installez les dépendances **:
-Ce projet utilise des packages présents dans le dossier vendor. Vous pouvez les installer manuellement ou télécharger une release complète.
+## Develop
 
-Pour une installation manuelle, voici la liste des dossiers présents dans vendor :
+Everything runs in rootless Podman; nothing is installed on the machine.
 
-bin
-brick
-carbonphp
-composer
-dflydev
-doctrine
-dragonmantank
-egulias
-fruitcake
-graham-campbell
-guzzlehttp
-laravel
-league
-monolog
-nesbot
-nette
-nunomaduro
-phpoption
-psr
-ralouphie
-ramsey
-symfony
-tijsverkoyen
-vlucas
-voku
-webklex
-webmozart
-Optionnel : Pour éviter l'installation manuelle, téléchargez une des releases entièrement fonctionnelles.
+```sh
+bin/dev up        # http://127.0.0.1:8010 (MAILBOX_WEB_PORT to change)
+bin/dev seed      # four accounts with mail, passwords are printed
+bin/check         # style, types, templates, tests
+```
 
-## Utilisation
-**Configurer le serveur** :
-Assurez-vous que votre serveur est correctement configuré pour exécuter les scripts PHP nécessaires à la réception des e-mails.
+Built with Symfony 8.2 on PHP 8.5 (FrankenPHP), Turbo and Stimulus without a
+Node build, Doctrine on SQLite; Postfix, Dovecot, Rspamd, and an agent in Go.
 
-**Lancer le site** :
-Ouvrez votre navigateur et accédez à l'adresse de votre serveur pour voir le site en action.
+- [Product plan](docs/product.md)
+- [Security](docs/security.md): how it is protected, and its known limits
+- [Mail server](docs/mail-server.md)
 
-## Licence
-Ce projet est sous la licence Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Cela signifie que vous pouvez visionner le code et le partager tant que vous créditez l'auteur, mais vous ne pouvez pas le modifier ni l'utiliser à des fins commerciales. Pour plus de détails, veuillez consulter le fichier LICENSE.
+`legacy/` holds the first prototype, kept for reference.

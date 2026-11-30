@@ -1,3 +1,8 @@
+> The container in `docker/mail` is the reference: Debian 13, Postfix 3.10,
+> Dovecot 2.4, Rspamd and the agent. The steps below do the same by hand; take
+> the configuration files from that directory (Dovecot 2.4 does not read the
+> 2.3 syntax shown in older guides).
+
 # Mail server: Postfix + Dovecot
 
 Mailbox is a webmail client: it reads mail over IMAP and sends it over SMTP.

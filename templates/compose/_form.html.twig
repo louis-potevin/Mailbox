@@ -2,7 +2,7 @@
 {% set heading = {reply: 'Reply', all: 'Reply all', forward: 'Forward'}[draft.mode] ?? 'New message' %}
 {% set prefs = user_settings() %}
 {% set id = 'compose-' ~ random(1000000, 9999999) %}
-<form id="{{ id }}" class="compose compose--{{ variant }}" method="post" action="{{ path('app_compose_submit') }}" enctype="multipart/form-data"
+<form id="{{ id }}" aria-label="{{ heading|trans }}" class="compose compose--{{ variant }}" method="post" action="{{ path('app_compose_submit') }}" enctype="multipart/form-data"
       data-controller="compose attachments" {{ variant == 'page' ? 'data-turbo="false"' }}
       data-compose-variant-value="{{ variant }}"
       data-compose-autosave-url-value="{{ path('app_compose_autosave') }}"
@@ -21,7 +21,7 @@
     <input type="hidden" name="in_reply_to" value="{{ draft.inReplyTo }}">
     <input type="hidden" name="references" value="{{ draft.references|join(' ') }}">
 
-    <header class="compose__bar">
+    <div class="compose__bar">
         <span class="compose__title" data-action="click->compose#restore">{{ heading|trans }}</span>
         {% if variant == 'page' %}
             <a class="icon-button" href="{{ path('app_mailbox') }}" title="{{ 'Close'|trans }}">{{ ux_icon('lucide:x', {class: 'icon'}) }}</a>
@@ -31,7 +31,7 @@
             <button type="button" class="icon-button compose__only-dock" data-action="compose#maximize" title="{{ 'Enlarge'|trans }}">{{ ux_icon('lucide:maximize-2', {class: 'icon'}) }}</button>
             <button class="icon-button" name="action" value="save" formnovalidate title="{{ 'Close and keep the draft'|trans }}">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>
         {% endif %}
-    </header>
+    </div>
 
     <div class="compose__content">
         {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
@@ -101,14 +101,14 @@
         <input type="file" name="attachments[]" multiple hidden data-attachments-target="input" data-action="change->attachments#render">
         <p class="compose__too-large" data-attachments-target="zone" hidden></p>
 
-        <footer class="compose__foot">
+        <div class="compose__foot">
             <button class="button button--primary" name="action" value="send" data-compose-target="sendButton" data-action="compose#send" title="{{ 'Send (Ctrl+Enter)'|trans }}">{{ 'Send'|trans }}</button>
             <button type="button" class="icon-button" data-action="compose#format" title="{{ 'Formatting'|trans }}" aria-expanded="false">{{ ux_icon('lucide:type', {class: 'icon'}) }}</button>
             <button type="button" class="icon-button" data-action="attachments#pick" title="{{ 'Attach files'|trans }}">{{ ux_icon('lucide:paperclip', {class: 'icon'}) }}</button>
             <span class="spacer"></span>
             <span class="compose__status" data-compose-target="status" aria-live="polite"></span>
             <button class="icon-button" name="action" value="discard" formnovalidate title="{{ 'Discard'|trans }}">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
-        </footer>
+        </div>
     </div>
 
     <div class="undo-bar" role="status">

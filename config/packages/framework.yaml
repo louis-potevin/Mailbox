@@ -2,6 +2,11 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
+    # Set TRUSTED_PROXIES behind a reverse proxy: without it, every visitor
+    # would share the proxy's address (sign-in limits, audit log).
+    trusted_proxies: '%env(default::TRUSTED_PROXIES)%'
+    trusted_headers: [x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-forwarded-port]
+
     # Note that the session will be started ONLY if you read or write from it.
     session:
         cookie_httponly: true

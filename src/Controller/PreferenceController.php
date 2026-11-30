@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\UserSettings;
+use App\Http\LocalUrl;
 use App\Locale\LocaleListener;
 use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
@@ -106,9 +107,6 @@ final class PreferenceController extends AbstractController
 
     private function back(Request $request): RedirectResponse
     {
-        $url = $request->getPayload()->getString('back');
-        $local = str_starts_with($url, '/') && !str_starts_with($url, '//') && !str_contains($url, '\\');
-
-        return $this->redirect($local ? $url : $this->generateUrl('app_mailbox'), Response::HTTP_SEE_OTHER);
+        return $this->redirect(LocalUrl::check($request->getPayload()->getString('back')) ?? $this->generateUrl('app_mailbox'), Response::HTTP_SEE_OTHER);
     }
 }

@@ -1,0 +1,73 @@
+# Installing Mailbox
+
+## What you need
+
+- A server with a public address, Docker (or Podman) and the compose plugin.
+- A domain, and port 25 open both ways. Many hosts and all home connections
+  block it: receiving is then impossible, and sending needs a relay
+  (Administration › Mail server › Relay host).
+- A reverse proxy with HTTPS (Caddy, nginx, Traefik) for the web interface.
+
+## 1. Configure
+
+```sh
+git clone <this repository> mailbox && cd mailbox
+cp .env.compose.example .env.compose
+```
+
+Fill in `.env.compose`: your domain, the server's name, the administrators,
+and two secrets (`openssl rand -hex 32` each). Leave `MAIL_OUTBOUND=no` for
+now: nothing can leave the server.
+
+## 2. TLS certificate of the mail server
+
+A self-signed certificate is made at first start (`TLS_VERIFY=0` meanwhile).
+For a real one, copy it into the `state` volume and restart `mail`:
+
+```sh
+docker compose --env-file .env.compose cp fullchain.pem mail:/var/lib/mailbox/tls/fullchain.pem
+docker compose --env-file .env.compose cp privkey.pem   mail:/var/lib/mailbox/tls/privkey.pem
+docker compose --env-file .env.compose restart mail
+```
+
+Do it at each renewal (a hook of your ACME client), then set `TLS_VERIFY=1`.
+
+## 3. Start, and create the first account
+
+```sh
+docker compose --env-file .env.compose up -d
+echo 'a-long-password' | docker compose --env-file .env.compose exec -T mail mailbox-user add admin@example.org
+```
+
+Point your reverse proxy at `127.0.0.1:8000`, and set `TRUSTED_PROXIES` to the
+address it connects from: without it every visitor shares the proxy's address
+for sign-in limits. Example for Caddy:
+
+```
+mail.example.org {
+	reverse_proxy 127.0.0.1:8000
+}
+```
+
+## 4. DNS
+
+Sign in as an administrator, open **Administration › DNS records**: each
+missing record is shown, ready to copy, including the DKIM key of your server.
+Set the reverse DNS (PTR) at your host.
+
+## 5. Open to the world
+
+When the checks pass, set `MAIL_OUTBOUND=yes` and run `up -d` again. Test with
+an address at another provider, and look at the headers it received: SPF, DKIM
+and DMARC should say `pass`.
+
+## Backups and updates
+
+Back up the `state` (accounts, keys), `mail` and `app` (preferences, contacts)
+volumes. To update: `git pull`, then `up -d --build`; the database is migrated
+at start.
+
+## Webmail for an existing provider
+
+Run only `web`, with `MAILBOX_IMAP_HOST`, `MAILBOX_SMTP_HOST` (see `.env`) set
+to your provider and no `MAILBOX_AGENT_URL`.

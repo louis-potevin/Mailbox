@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\Label;
+use App\Http\LocalUrl;
 use App\Imap\SearchCriteria;
 use App\Mail\FolderView;
 use App\Mail\MailboxReader;
@@ -295,7 +296,7 @@ final class MailboxController extends AbstractController
             return $this->redirectToRoute('app_message', ['uid' => $opened, 'path' => $path], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->redirect(self::isLocal($back) ? $back : $this->generateUrl('app_folder', ['path' => $path]), Response::HTTP_SEE_OTHER);
+        return $this->redirect(LocalUrl::check($back) ?? $this->generateUrl('app_folder', ['path' => $path]), Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/read-all/{path}', name: 'app_folder_read_all', requirements: ['path' => '.+'], methods: ['POST'])]
@@ -407,11 +408,6 @@ final class MailboxController extends AbstractController
         \assert($user instanceof MailUser);
 
         return $user->getAddress();
-    }
-
-    private static function isLocal(string $url): bool
-    {
-        return str_starts_with($url, '/') && !str_starts_with($url, '//') && !str_contains($url, '\\');
     }
 
     private static function asciiName(string $name): string

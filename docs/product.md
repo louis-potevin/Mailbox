@@ -111,13 +111,13 @@ disabled.
 
 ## Architecture
 
-- **Symfony 7.4**, PHP 8.4, Twig, **Symfony UX Turbo + Stimulus**,
+- **Symfony 8.2**, PHP 8.5 (FrankenPHP), Twig, **Symfony UX Turbo + Stimulus**,
   AssetMapper (no Node build).
 - **Doctrine + SQLite** by default (preferences, themes, contacts, labels,
   rules, block lists, audit log); MySQL and PostgreSQL by changing
   `DATABASE_URL`.
 - **IMAP/SMTP** through webklex/php-imap and Symfony Mailer; any provider.
-- **Mail server agent**: a small HTTP API in the mail container, with a shared
+- **Mail server agent**: a small HTTP API in Go in the mail container, with a shared
   token, offering only named operations (accounts, aliases, block lists,
   settings) to the web application, which never touches mail server files.
 - **Design tokens** in CSS custom properties; themes stored as JSON and

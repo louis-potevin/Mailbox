@@ -22,3 +22,5 @@
 /.phpunit.cache/
 ###< phpunit/phpunit ###
 /config/schema.json
+/.env.compose
+/public/assets/

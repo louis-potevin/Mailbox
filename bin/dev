@@ -41,7 +41,7 @@ agent_token() {
 case "${1:-}" in
   up)
     podman build -q -t localhost/mailbox-mail:dev "$root/docker/mail" >/dev/null
-    podman build -q -t localhost/mailbox-web:dev "$root/docker/web" >/dev/null
+    podman build -q -t localhost/mailbox-web:dev --target dev -f "$root/docker/web/Containerfile" "$root" >/dev/null
     pod_up
     if ! podman container exists mailbox-mail; then
       podman run -d --pod "$POD" --name mailbox-mail \

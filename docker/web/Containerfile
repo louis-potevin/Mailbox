@@ -2,11 +2,34 @@
 #
 # Classic mode on purpose, not worker mode: each request starts from a clean
 # state, so nothing of one user's mailbox can stay in memory for the next.
-FROM docker.io/dunglas/frankenphp:1-php8.5
-
+FROM docker.io/dunglas/frankenphp:1-php8.5 AS base
 RUN install-php-extensions intl opcache
-COPY php.ini $PHP_INI_DIR/conf.d/mailbox.ini
-COPY Caddyfile /etc/frankenphp/Caddyfile
-
+COPY docker/web/php.ini $PHP_INI_DIR/conf.d/mailbox.ini
+COPY docker/web/Caddyfile /etc/frankenphp/Caddyfile
 WORKDIR /app
 EXPOSE 8000
+
+# Development: the source is mounted on /app (see bin/dev).
+FROM base AS dev
+
+# Production: everything is in the image, owned by root; the application runs
+# as an unprivileged user and only writes to /app/var (a volume).
+FROM base AS prod
+RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
+COPY --from=docker.io/library/composer:2 /usr/bin/composer /usr/local/bin/composer
+ENV APP_ENV=prod APP_DEBUG=0 COMPOSER_ALLOW_SUPERUSER=1
+# No privileged port is used: drop the capability, so that the container can
+# run without any.
+RUN setcap -r /usr/local/bin/frankenphp
+RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" && printf 'opcache.validate_timestamps=0\n' >> "$PHP_INI_DIR/conf.d/mailbox.ini"
+COPY . .
+RUN composer install --no-dev --no-interaction --no-progress --no-scripts --prefer-dist --classmap-authoritative \
+ && php bin/console importmap:install -q \
+ && php bin/console asset-map:compile -q \
+ && composer dump-env prod -q \
+ && rm -rf /usr/local/bin/composer tests docker legacy docs .git \
+ && mkdir -p var && chown -R www-data:www-data var /data /config
+COPY docker/web/start.sh /usr/local/bin/start
+USER www-data
+VOLUME ["/app/var"]
+CMD ["start"]

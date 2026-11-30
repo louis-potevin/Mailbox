@@ -34,6 +34,7 @@ export default class extends Controller {
         if (!width) return;
         const clamped = Math.round(Math.max(280, Math.min(width, window.innerWidth * 0.55)));
         document.documentElement.style.setProperty('--mb-list-width', `${clamped}px`);
+        this.element.ariaValueNow = clamped;
         if (save) localStorage.setItem(KEY, clamped);
     }
 

@@ -1,0 +1,43 @@
+# Mailbox with its own mail server.
+#   cp .env.compose.example .env.compose, fill it in, then:
+#   docker compose --env-file .env.compose up -d
+# (or podman compose). See docs/install.md.
+services:
+  mail:
+    build: docker/mail
+    restart: unless-stopped
+    environment:
+      MAIL_DOMAIN: ${MAIL_DOMAIN:?}
+      MAIL_HOSTNAME: ${MAIL_HOSTNAME:?}
+      MAIL_OUTBOUND: ${MAIL_OUTBOUND:-no}
+      MAILBOX_AGENT_TOKEN: ${AGENT_TOKEN:?}
+    ports: ["25:25", "587:587", "993:993", "${WEB_BIND:-127.0.0.1:8000}:8000"]
+    volumes: ["state:/var/lib/mailbox", "mail:/var/mail/vhosts"]
+    stop_grace_period: 30s
+
+  web:
+    build: {context: ., dockerfile: docker/web/Containerfile, target: prod}
+    restart: unless-stopped
+    # Shares the mail server's network: the agent and IMAP stay on loopback.
+    network_mode: service:mail
+    depends_on: [mail]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      APP_SECRET: ${APP_SECRET:?}
+      MAILBOX_DOMAIN: ${MAIL_DOMAIN}
+      MAILBOX_HOSTNAME: ${MAIL_HOSTNAME}
+      MAILBOX_ADMINS: ${ADMINS:?}
+      MAILBOX_TIMEZONE: ${TIMEZONE:-Europe/Paris}
+      # The certificate names MAIL_HOSTNAME, not localhost.
+      MAILBOX_IMAP_HOST: ${MAIL_HOSTNAME}
+      MAILBOX_SMTP_HOST: ${MAIL_HOSTNAME}
+      MAILBOX_TLS_VERIFY: ${TLS_VERIFY:-1}
+      MAILBOX_AGENT_URL: http://127.0.0.1:8025
+      MAILBOX_AGENT_TOKEN: ${AGENT_TOKEN}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+    volumes: ["app:/app/var", "caddy:/data"]
+
+volumes: {state: , mail: , app: , caddy: }

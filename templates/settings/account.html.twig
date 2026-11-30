@@ -22,8 +22,8 @@
                     {{ forms.error(errors, 'displayName') }}
                 </div>
                 <div class="field">
-                    <label>{{ 'Address'|trans }}</label>
-                    <input class="input" value="{{ app.user.address }}" disabled>
+                    <label for="own-address">{{ 'Address'|trans }}</label>
+                    <input class="input" id="own-address" value="{{ app.user.address }}" disabled>
                 </div>
             </div>
         </section>
