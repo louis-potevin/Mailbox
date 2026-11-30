@@ -83,7 +83,7 @@ final readonly class Suggestions
             $people = [];
             $add = static function (Address $a, float $score) use (&$people): void {
                 $address = mb_strtolower($a->address);
-                if (false === filter_var($address, \FILTER_VALIDATE_EMAIL) || 1 === preg_match('/^(no-?reply|ne-?pas-?repondre|do-?not-?reply|mailer-daemon|bounce|notifications?)\b/', $address)) {
+                if (false === filter_var($address, \FILTER_VALIDATE_EMAIL) || 1 === preg_match('/^(no-?reply|ne-?pas-?repondre|do-?not-?reply|mailer-daemon|bounce|notifications?|newsletters?|digest|mailing)\b/', $address)) {
                     return;
                 }
                 $people[$address] = [$a->name ?: ($people[$address][0] ?? ''), ($people[$address][1] ?? 0.0) + $score];

@@ -1,0 +1,7 @@
+{% macro lines(p) %}
+    <li>{{ '{size} of storage'|trans({size: (p.quotaMb * 1048576)|file_size}) }}</li>
+    <li>{{ '{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}'|trans({n: p.spaces}) }}</li>
+    <li>{{ (p.continuousTransfers ? 'Continuous transfers' : 'One-time transfers')|trans }}</li>
+    <li>{{ '{n} messages sent per hour'|trans({n: p.sendPerHour}) }}</li>
+    {% if p.api %}<li>{{ 'API and AI assistants'|trans }}</li>{% endif %}
+{% endmacro %}

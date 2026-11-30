@@ -1,0 +1,44 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}{{ 'Mailboxes'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <p class="breadcrumb"><a href="{{ path('app_settings_mailboxes') }}">{{ 'Mailboxes'|trans }}</a></p>
+        <h1>{{ new ? 'Add a mailbox'|trans : account.title }}</h1>
+    </header>
+    {% if note == 'unsupported' %}<p class="notice notice--warning">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ 'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.'|trans }}</span></p>
+        {% elseif note == 'app-password' %}<p class="notice">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'This provider wants a password made for applications: create one in its security settings, and use it here.'|trans }}</span></p>{% endif %}
+    {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
+    <form class="form" method="post" action="{{ app.request.requestUri }}" data-turbo="false">
+        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+        <section class="setting">
+            <h2>{{ 'Access'|trans }}</h2>
+            <div class="field-grid">
+                <div class="field"><label for="address">{{ 'Address'|trans }}</label><input class="input" type="email" id="address" name="address" value="{{ account.address }}" autocomplete="off" required></div>
+                <div class="field"><label for="password">{{ 'Password of this mailbox'|trans }}</label><input class="input" type="password" id="password" name="password" autocomplete="new-password" {{ new ? 'required autofocus' : '' }}>{% if not new %}<p class="field__help">{{ 'Leave empty to keep it.'|trans }}</p>{% endif %}</div>
+            </div>
+            <p class="field__help">{{ 'Encrypted with a key that only your password opens: it cannot be read from our servers while you are away.'|trans }}</p>
+        </section>
+        <section class="setting">
+            <h2>{{ 'How it looks here'|trans }}</h2>
+            <div class="field-grid">
+                <div class="field"><label for="label">{{ 'Name'|trans }}</label><input class="input" id="label" name="label" value="{{ account.label }}" maxlength="40" placeholder="{{ 'e.g. Work'|trans }}"></div>
+                <div class="field"><span class="field__label" id="hue-label">{{ 'Colour'|trans }}</span><div class="hues" role="radiogroup" aria-labelledby="hue-label">{% for h in hues %}<label title="{{ h + 1 }}"><input type="radio" name="hue" value="{{ h }}" {{ account.hue == h ? 'checked' }}><span class="dot dot--large" data-hue="{{ h }}"></span><span class="visually-hidden">{{ h + 1 }}</span></label>{% endfor %}</div></div>
+            </div>
+        </section>
+        <section class="setting">
+            <details class="disclosure" {{ new and not note and account.imapHost == '' or error ? 'open' }}>
+                <summary>{{ 'Servers'|trans }}{% if account.imapHost %} <span class="muted">({{ account.imapHost }})</span>{% endif %}</summary>
+                <div class="field"><label for="username">{{ 'User name'|trans }}</label><input class="input" id="username" name="username" value="{{ account.username }}" autocapitalize="none" spellcheck="false" autocomplete="off"><p class="field__help">{{ 'Usually the whole address.'|trans }}</p></div>
+                <div class="field-grid">
+                    <div class="field"><label for="imap_host">{{ 'Receiving server (IMAP)'|trans }}</label><input class="input" id="imap_host" name="imap_host" value="{{ account.imapHost }}" autocapitalize="none" spellcheck="false" required></div>
+                    <div class="field"><label for="imap_port">{{ 'Port'|trans }}</label><select class="input" id="imap_port" name="imap_port"><option value="993" {{ account.imapPort == 993 ? 'selected' }}>993 (TLS)</option><option value="143" {{ account.imapPort == 143 ? 'selected' }}>143 (STARTTLS)</option></select></div>
+                    <div class="field"><label for="smtp_host">{{ 'Sending server (SMTP)'|trans }}</label><input class="input" id="smtp_host" name="smtp_host" value="{{ account.smtpHost }}" autocapitalize="none" spellcheck="false"></div>
+                    <div class="field"><label for="smtp_port">{{ 'Port'|trans }}</label><select class="input" id="smtp_port" name="smtp_port">{% for port, name in {465: '465 (TLS)', 587: '587 (STARTTLS)', 2525: '2525 (STARTTLS)'} %}<option value="{{ port }}" {{ account.smtpPort == port ? 'selected' }}>{{ name }}</option>{% endfor %}</select></div>
+                </div>
+            </details>
+        </section>
+        <div class="form__actions"><button class="button button--primary" {{ note == 'unsupported' ? 'disabled' }}>{{ (new ? 'Connect' : 'Save')|trans }}</button><a class="button button--ghost" href="{{ path('app_settings_mailboxes') }}">{{ 'Cancel'|trans }}</a></div>
+    </form>
+{% endblock %}

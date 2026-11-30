@@ -86,6 +86,10 @@ class UserSettings
     #[ORM\Column]
     public bool $keyboardShortcuts = true;
 
+    /** Terms of use accepted when registering. */
+    #[ORM\Column(length: 10, options: ['default' => ''])]
+    public string $termsVersion = '';
+
     public const array PAGE_SIZES = [25, 50, 100, 200];
 
     /** Lines per page of the message list. */
@@ -212,5 +216,15 @@ class UserSettings
     public function touch(): void
     {
         $this->updatedAt = new \DateTimeImmutable();
+    }
+
+    /** For a new space: how things look and work, not who one is. */
+    public function inheritFrom(self $other): void
+    {
+        foreach (['language', 'colorMode', 'lightTheme', 'darkTheme', 'density', 'readingPane', 'conversationView', 'showPreview', 'markAsRead', 'alwaysShowImages', 'confirmDelete', 'keyboardShortcuts', 'pageSize', 'undoSendSeconds', 'defaultReply'] as $property) {
+            if (property_exists($this, $property)) {
+                $this->{$property} = $other->{$property};
+            }
+        }
     }
 }

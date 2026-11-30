@@ -1,0 +1,51 @@
+{% extends 'admin/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block admin %}
+    <header class="page__head">
+        <h1>{{ 'Plans'|trans }}</h1>
+        <p class="page__intro">{{ 'What accounts include, and for how much.'|trans }}</p>
+    </header>
+    <form class="form" method="post" action="{{ path('app_admin_plans_settings') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+        <section class="setting">
+            {{ forms.toggle('plans_enabled', 'Use plans', settings.plansEnabled, 'Without plans, every account can do everything.') }}
+            <div class="field form--narrow"><label for="currency">{{ 'Currency'|trans }}</label><input class="input" id="currency" name="currency" value="{{ settings.currency }}" maxlength="3"></div>
+            <p class="field__help">
+                {%- if stripe and test -%}{{ 'Stripe is connected, in test mode: no money is taken.'|trans }}
+                {%- elseif stripe -%}{{ 'Stripe is connected.'|trans }}
+                {%- else -%}{{ 'Stripe is not connected (STRIPE_SECRET_KEY): plans can only be given.'|trans }}{%- endif %}
+                <a href="{{ path('app_docs', {page: 'hosting'}) }}">{{ 'How to connect it'|trans }}</a>
+            </p>
+            <button class="button button--primary">{{ 'Save'|trans }}</button>
+        </section>
+    </form>
+    <section class="setting">
+        <table class="table">
+            <thead><tr><th>{{ 'Plan'|trans }}</th><th class="table__number">{{ 'Monthly'|trans }}</th><th class="table__number">{{ 'Yearly'|trans }}</th><th class="table__number">{{ 'Storage'|trans }}</th><th class="table__number">{{ 'Mailboxes'|trans }}</th><th>{{ 'Status'|trans }}</th><th><span class="visually-hidden">{{ 'Actions'|trans }}</span></th></tr></thead>
+            <tbody>
+                {% for p in plans %}
+                    <tr><td><strong>{{ p.name }}</strong></td><td class="table__number">{{ p.monthly|price }}</td><td class="table__number">{{ p.yearly|price }}</td><td class="table__number">{{ (p.quotaMb * 1048576)|file_size }}</td><td class="table__number">{{ p.spaces }}</td>
+                        <td>{% if not p.active %}<span class="tag">{{ 'Hidden'|trans }}</span>{% elseif p.isFree %}<span class="tag tag--success">{{ 'Default'|trans }}</span>{% elseif p.stripeMonthly or p.stripeYearly %}<span class="tag tag--success">{{ 'On sale'|trans }}</span>{% else %}<span class="tag tag--warning">{{ 'No Stripe price'|trans }}</span>{% endif %}</td>
+                        <td class="table__actions"><a class="button button--small button--ghost" href="{{ path('app_admin_plan', {id: p.id}) }}">{{ 'Change'|trans }}</a></td></tr>
+                {% else %}<tr><td colspan="7" class="table__empty">{{ 'No plan yet: turn plans on to get a start.'|trans }}</td></tr>{% endfor %}
+            </tbody>
+        </table>
+        <a class="button" href="{{ path('app_admin_plan_new') }}">{{ 'New plan'|trans }}</a>
+    </section>
+    <section class="setting">
+        <h2>{{ 'Give a plan'|trans }}</h2>
+        <form class="inline-form" method="post" action="{{ path('app_admin_plan_give') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+            <label class="visually-hidden" for="give-a">{{ 'Address'|trans }}</label><input class="input" id="give-a" type="email" name="address" placeholder="name@{{ domain }}" required>
+            <label class="visually-hidden" for="give-p">{{ 'Plan'|trans }}</label><select class="input" id="give-p" name="plan"><option value="0">{{ 'None (free)'|trans }}</option>{% for p in plans|filter(p => not p.isFree) %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+            <label class="visually-hidden" for="give-u">{{ 'Until'|trans }}</label><input class="input" id="give-u" type="date" name="until">
+            <button class="button">{{ 'Give'|trans }}</button>
+        </form>
+        {% if subscriptions is not empty %}
+            <ul class="item-list item-list--after">
+                {% for s in subscriptions %}<li class="item"><div class="item__main"><strong>{{ s.owner }}</strong><span class="item__meta">{{ s.plan ? s.plan.name : '-' }} · {{ s.status == 'given' ? 'given'|trans : s.status }}{% if s.periodEnd %} · {{ s.periodEnd|format_date('medium') }}{% endif %}{% if s.ending %} · {{ 'cancelled'|trans }}{% endif %}</span></div></li>{% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+{% endblock %}

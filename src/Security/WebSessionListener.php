@@ -6,10 +6,14 @@ namespace App\Security;
 
 use App\Entity\WebSession;
 use App\Repository\WebSessionRepository;
+use App\Server\AgentException;
+use App\Server\MailServerAgent;
 use App\Server\SecurityNotifier;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
@@ -28,6 +32,10 @@ final readonly class WebSessionListener
         private Security $security,
         private WebSessionRepository $sessions,
         private SecurityNotifier $notifier,
+        private MailServerAgent $agent,
+        private CredentialVault $vault,
+        private SessionEnder $ender,
+        private LoggerInterface $logger,
         private UrlGeneratorInterface $urls,
     ) {
     }
@@ -52,6 +60,7 @@ final readonly class WebSessionListener
             $new = new WebSession($id, $user->getAddress(), (string) $request->getClientIp(), (string) $request->headers->get('User-Agent'));
             $known = $this->sessions->knows($new);
             $this->sessions->save($new);
+            $this->givePassword($request, $new);
             if (!$known) {
                 $this->notifier->alert($user->getAddress(), 'New sign-in to your account', 'Your account was opened from a new device: {device}.', ['device' => $new->device()]);
             }
@@ -81,8 +90,22 @@ final readonly class WebSessionListener
         $id = $event->getRequest()->hasSession() ? $event->getRequest()->getSession()->get(self::KEY) : null;
         $open = \is_string($id) ? $this->sessions->open($id) : null;
         if (null !== $open) {
-            $open->endedAt = new \DateTimeImmutable();
-            $this->sessions->save($open);
+            $this->ender->end($open);
+        }
+    }
+
+    private function givePassword(Request $request, WebSession $session): void
+    {
+        if (!$this->agent->isConfigured()) {
+            return;
+        }
+        $password = bin2hex(random_bytes(24));
+        try {
+            $this->agent->createAppPassword($session->owner, $session->passwordId(), 'all', $password);
+            $this->vault->setSessionPassword($request, $password);
+        } catch (AgentException $e) {
+            // The account's own password does as well, more slowly.
+            $this->logger->warning('No session password: {error}', ['error' => $e->getMessage()]);
         }
     }
 }

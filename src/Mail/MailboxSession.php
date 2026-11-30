@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace App\Mail;
 
 use App\Api\ApiUser;
+use App\Entity\ConnectedAccount;
 use App\Imap\ImapClient;
 use App\Mail\Exception\InvalidCredentials;
 use App\Mail\Exception\MailSessionExpired;
+use App\Mail\Exception\SpaceClosed;
+use App\Security\AccountKeys;
+use App\Security\Credentials;
 use App\Security\CredentialVault;
 use App\Security\MailUser;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -26,6 +30,8 @@ final class MailboxSession
         private readonly Security $security,
         private readonly ImapConnector $imap,
         private readonly CredentialVault $vault,
+        private readonly Credentials $credentials,
+        private readonly AccountKeys $keys,
     ) {
     }
 
@@ -35,22 +41,39 @@ final class MailboxSession
             return $this->client;
         }
 
+        $space = $this->user()->space();
         try {
-            return $this->client = $this->imap->connect($this->address(), $this->password());
-        } catch (InvalidCredentials) {
+            return $this->client = null === $space ? $this->imap->connect($this->address(), $this->password()) : $this->imap->connectTo($space, $this->password());
+        } catch (InvalidCredentials $e) {
             // The password changed, or the account was disabled.
-            throw new MailSessionExpired();
+            throw null === $space ? new MailSessionExpired() : new SpaceClosed($space, 'This mailbox refused its password. Enter it again.', $e);
+        } catch (\InvalidArgumentException $e) {
+            throw new SpaceClosed($space, $e->getMessage(), $e);
         }
     }
 
+    /** Address of the mailbox being used. */
     public function address(): string
     {
-        $user = $this->security->getUser();
-        if (!$user instanceof MailUser) {
-            throw new MailSessionExpired();
-        }
+        return $this->user()->mailAddress();
+    }
 
-        return $user->getAddress();
+    /** Owner of contacts, labels and settings of this mailbox. */
+    public function owner(): string
+    {
+        return $this->user()->dataKey();
+    }
+
+    public function space(): ?ConnectedAccount
+    {
+        return $this->user()->space();
+    }
+
+    private function user(): MailUser
+    {
+        $user = $this->security->getUser();
+
+        return $user instanceof MailUser ? $user : throw new MailSessionExpired();
     }
 
     /**
@@ -63,7 +86,12 @@ final class MailboxSession
         if (null !== $api) {
             return $api->password();
         }
-        $password = null !== $request ? $this->vault->password($request) : null;
+        $space = $this->user()->space();
+        if (null !== $space && null !== $request) {
+            return $this->keys->unseal($this->credentials->key($request, $this->user()->getAddress()), $space->secret)
+                ?? throw new SpaceClosed($space, 'Your password was reset: enter the password of this mailbox again.');
+        }
+        $password = null !== $request ? $this->vault->mailPassword($request) : null;
         if (null === $password) {
             // Session or key cookie lost: the user has to sign in again.
             throw new MailSessionExpired();

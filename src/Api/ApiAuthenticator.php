@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Api;
 
+use App\Billing\Plans;
 use App\Entity\ApiToken;
 use App\Repository\AccountDeletionRepository;
 use App\Repository\ApiTokenRepository;
@@ -34,6 +35,7 @@ final class ApiAuthenticator extends AbstractAuthenticator
         private readonly AccountDeletionRepository $deletions,
         private readonly InstanceSettingsRepository $instance,
         private readonly PublicUrl $url,
+        private readonly Plans $plans,
         #[Target('api_failure')] private readonly RateLimiterFactoryInterface $failures,
     ) {
     }
@@ -62,6 +64,9 @@ final class ApiAuthenticator extends AbstractAuthenticator
                 throw new CustomUserMessageAuthenticationException('Too many wrong tokens from this address. Try again later.', code: 429);
             }
             throw new CustomUserMessageAuthenticationException('This token is not valid, or has expired.');
+        }
+        if (!$this->plans->api($token->owner)) {
+            throw new CustomUserMessageAuthenticationException('The plan of this account does not include the API.');
         }
         if (null !== $this->deletions->forOwner($token->owner)) {
             throw new CustomUserMessageAuthenticationException('This account is being deleted.');

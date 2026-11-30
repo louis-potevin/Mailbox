@@ -102,7 +102,7 @@ final class PreferenceController extends AbstractController
             throw new BadRequestHttpException('Invalid CSRF token.');
         }
 
-        return $this->settings->forAddress($user->getAddress());
+        return $this->settings->forAddress($user->dataKey());
     }
 
     private function back(Request $request): RedirectResponse

@@ -4,7 +4,7 @@
     {{ ux_icon('lucide:square-pen', {class: 'icon'}) }} {{ 'New message'|trans }}
 </a>
 
-<nav class="nav" aria-label="{{ 'Folders'|trans }}" data-controller="drop" data-action="dragover->drop#over dragleave->drop#leave drop->drop#drop">
+<nav class="nav" aria-label="{{ 'Folders'|trans }}" data-controller="drop" data-drop-base-value="{{ app.request.baseUrl }}" data-action="dragover->drop#over dragleave->drop#leave drop->drop#drop">
     <form method="post" hidden data-drop-target="form" data-turbo-frame="_top">
         <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
         <input type="hidden" name="back" value="{{ app.request.requestUri }}">
@@ -88,6 +88,7 @@
         <div class="quota">
             <span class="meter"><span class="meter__bar meter__bar--{{ pct > 90 ? 'danger' : (pct > 75 ? 'warning' : 'ok') }}" data-pct="{{ (pct / 5)|round(0, 'ceil') * 5 }}"></span></span>
             <span>{{ '{used} of {limit}'|trans({used: quota.used|file_size, limit: quota.limit|file_size}) }}</span>
+            {% if pct >= 80 %}<span><a href="{{ path('app_cleanup') }}">{{ 'Free some room'|trans }}</a>{% if plans_enabled() and not space() %} · <a href="{{ path('app_settings_plan') }}">{{ 'More storage'|trans }}</a>{% endif %}</span>{% endif %}
         </div>
     {% endif %}
 </nav>

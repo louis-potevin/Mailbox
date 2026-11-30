@@ -1,0 +1,41 @@
+---
+title: Reading your messages
+description: Conversations, hidden images, verified senders, attachments, printing.
+---
+# Reading your messages
+
+## Open a message
+
+Click a row: the message opens beside the list, and the list does not move. `j` and `k` go to the next or previous one, `u` returns to the list. Drag the bar between the two panes with the mouse; a double-click puts it back.
+
+## Conversations
+
+Messages of the same exchange are grouped, the most recent at the bottom. Click a folded message to open it. To see them separately: Settings › Reading › Group conversations.
+
+## Hidden images
+
+Images from other sites tell the sender that you opened their message, and from where. They are hidden. **Show images** shows them for this message; Settings › Reading lets you always show them.
+
+## Verified sender or not
+
+A green tick means the sender's domain is proven (SPF, DKIM and DMARC). A red banner means the proof failed: the message may come from someone else. No mark means the domain gives no proof.
+
+## Attachments
+
+Images and PDFs open in the browser, isolated. Other files are downloaded. Never open an unexpected file, even from someone close to you: their account may have been stolen.
+
+## Unsubscribe
+
+When the sender allows it, **Unsubscribe** appears next to their name. For spam, prefer **Report as junk**: unsubscribing confirms that your address is read.
+
+## Mark as read or unread
+
+A message becomes read when you open it, unless you choose "Only when I ask" in Settings › Reading. `Shift+U` marks it unread. The double tick above the list marks the whole folder as read.
+
+## Print and view the original
+
+The **⋮** menu of a message lets you print it, view the original with all its headers, or block the sender.
+
+## Notifications
+
+Settings › Reading › Desktop notifications. They arrive while the site is open in a tab, even in the background. The number of unread messages shows in the tab title.

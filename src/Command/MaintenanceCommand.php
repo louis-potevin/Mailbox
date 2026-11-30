@@ -7,7 +7,8 @@ namespace App\Command;
 use App\Api\TokenManager;
 use App\Repository\AccountDeletionRepository;
 use App\Repository\ApiTokenRepository;
-use App\Repository\WebSessionRepository;
+use App\Repository\AuditEntryRepository;
+use App\Security\SessionEnder;
 use App\Server\AccountCloser;
 use App\Server\AgentException;
 use App\Server\AuditLog;
@@ -21,7 +22,8 @@ final readonly class MaintenanceCommand
     public function __construct(
         private AccountDeletionRepository $deletions,
         private AccountCloser $closer,
-        private WebSessionRepository $sessions,
+        private SessionEnder $sessions,
+        private AuditEntryRepository $auditEntries,
         private ApiTokenRepository $tokens,
         private TokenManager $manager,
         private AuditLog $audit,
@@ -41,7 +43,8 @@ final readonly class MaintenanceCommand
                 $io->error($e->getMessage());
             }
         }
-        $this->sessions->purge();
+        $this->sessions->endIdle();
+        $this->auditEntries->purge();
         foreach ($this->tokens->dead() as $token) {
             try {
                 $this->manager->revoke($token);

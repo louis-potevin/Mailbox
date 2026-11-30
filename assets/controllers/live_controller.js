@@ -26,12 +26,12 @@ export default class extends Controller {
     }
 
     async check() {
-        const since = Number(sessionStorage.getItem('mailbox.last') ?? 0);
+        const since = Number(sessionStorage.getItem(`mailbox.last${this.urlValue}`) ?? 0);
         try {
             const response = await fetch(`${this.urlValue}?since=${since}`, { headers: { Accept: 'application/json' }, signal: this.abort.signal });
             if (!response.ok || response.redirected) return;
             const { counts, unseen, last, new: fresh } = await response.json();
-            sessionStorage.setItem('mailbox.last', last);
+            sessionStorage.setItem(`mailbox.last${this.urlValue}`, last);
             for (const [id, count] of Object.entries(counts)) {
                 const element = document.getElementById(id);
                 if (element) element.textContent = count || '';

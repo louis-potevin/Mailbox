@@ -1,9 +1,14 @@
 -- Application passwords: several per account, each limited to a use. The file
--- is written by the agent (see agent/apps.go): "address id usage {SHA256}hash".
-local FILE = "/var/lib/mailbox/app-passwords"
+-- of each account is written by the agent (see agent/apps.go), one line per
+-- password: "id usage {SHA256}hash".
+local DIRECTORY = "/var/lib/mailbox/apps/"
 
 function auth_password_verify(req, pass)
-  local file = io.open(FILE, "r")
+  -- The name becomes a path: only what an address can be.
+  if not req.user:match("^[a-z0-9][a-z0-9._+-]*@[a-z0-9.-]+$") or req.user:find("..", 1, true) then
+    return dovecot.auth.PASSDB_RESULT_USER_UNKNOWN, "no such password"
+  end
+  local file = io.open(DIRECTORY .. req.user, "r")
   if not file then
     return dovecot.auth.PASSDB_RESULT_USER_UNKNOWN, "no such password"
   end
@@ -12,8 +17,8 @@ function auth_password_verify(req, pass)
   local protocol = req.protocol or req.service or ""
   local found = false
   for line in file:lines() do
-    local address, _, usage, hash = line:match("^(%S+) (%S+) (%S+) (%S+)$")
-    if address == req.user and (usage == "all" or usage == protocol) then
+    local _, usage, hash = line:match("^(%S+) (%S+) (%S+)$")
+    if hash and (usage == "all" or usage == protocol) then
       if req:password_verify(hash, secret) == 1 then
         found = true
         break

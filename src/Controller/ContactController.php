@@ -33,12 +33,12 @@ final class ContactController extends AbstractController
     public function index(Request $request): Response
     {
         $search = $request->query->getString('q');
-        $all = $this->contacts->forOwner($this->address(), $search);
+        $all = $this->contacts->forOwner($this->owner(), $search);
         $selected = null;
         if ($request->query->getInt('id') > 0) {
             $selected = $this->own($request->query->getInt('id'));
         } elseif ($request->query->getBoolean('new')) {
-            $selected = new Contact($this->address());
+            $selected = new Contact($this->owner());
         }
 
         return $this->page($all, $selected, $search);
@@ -50,7 +50,7 @@ final class ContactController extends AbstractController
         $this->checkToken($request);
         $p = $request->getPayload();
         $id = $p->getInt('id');
-        $contact = $id > 0 ? $this->own($id) : new Contact($this->address());
+        $contact = $id > 0 ? $this->own($id) : new Contact($this->owner());
         $contact->address = mb_strtolower(trim($p->getString('address')));
         $contact->name = trim($p->getString('name'));
         $contact->organization = trim($p->getString('organization'));
@@ -74,7 +74,7 @@ final class ContactController extends AbstractController
             $messages['address'] = 'You already have a contact with this address.';
         }
 
-        return $this->page($this->contacts->forOwner($this->address()), $contact, '', $messages, Response::HTTP_UNPROCESSABLE_ENTITY);
+        return $this->page($this->contacts->forOwner($this->owner()), $contact, '', $messages, Response::HTTP_UNPROCESSABLE_ENTITY);
     }
 
     #[Route('/{id}/delete', name: 'app_contacts_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
@@ -93,7 +93,7 @@ final class ContactController extends AbstractController
     #[Route('/suggest', name: 'app_contacts_suggest', methods: ['GET'])]
     public function suggest(Request $request, Suggestions $suggestions): JsonResponse
     {
-        return new JsonResponse($suggestions->find($this->address(), mb_substr($request->query->getString('q'), 0, 100)), headers: ['Cache-Control' => 'private, no-store']);
+        return new JsonResponse($suggestions->find($this->owner(), mb_substr($request->query->getString('q'), 0, 100)), headers: ['Cache-Control' => 'private, no-store']);
     }
 
     /**
@@ -116,7 +116,7 @@ final class ContactController extends AbstractController
     private function own(int $id): Contact
     {
         $contact = $this->contacts->find($id);
-        if (null === $contact || $contact->owner !== mb_strtolower($this->address())) {
+        if (null === $contact || $contact->owner !== mb_strtolower($this->owner())) {
             throw new NotFoundHttpException();
         }
 
@@ -130,11 +130,12 @@ final class ContactController extends AbstractController
         }
     }
 
-    private function address(): string
+    /** Owner of what is shown: the account, or the space being used. */
+    private function owner(): string
     {
         $user = $this->getUser();
         \assert($user instanceof MailUser);
 
-        return $user->getAddress();
+        return $user->dataKey();
     }
 }

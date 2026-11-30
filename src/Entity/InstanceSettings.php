@@ -99,6 +99,50 @@ class InstanceSettings
     #[ORM\Column(options: ['default' => true])]
     public bool $indexable = true;
 
+    /** Plans and their limits; without them, every account can do everything. */
+    #[ORM\Column(options: ['default' => false])]
+    public bool $plansEnabled = false;
+
+    #[ORM\Column(length: 3, options: ['default' => 'EUR'])]
+    #[Assert\Currency]
+    public string $currency = 'EUR';
+
+    // ---- Who runs the service (legal pages)
+    #[ORM\Column(length: 120, options: ['default' => ''])]
+    #[Assert\Length(max: 120)]
+    public string $operatorName = '';
+
+    /** "SARL au capital de 1 000 €, RCS Paris 123 456 789, TVA FR…" */
+    #[ORM\Column(length: 300, options: ['default' => ''])]
+    #[Assert\Length(max: 300)]
+    public string $operatorStatus = '';
+
+    #[ORM\Column(length: 300, options: ['default' => ''])]
+    #[Assert\Length(max: 300)]
+    public string $operatorAddress = '';
+
+    #[ORM\Column(length: 40, options: ['default' => ''])]
+    #[Assert\Length(max: 40)]
+    public string $operatorPhone = '';
+
+    #[ORM\Column(length: 120, options: ['default' => ''])]
+    #[Assert\Length(max: 120)]
+    public string $publicationDirector = '';
+
+    /** Name, address and phone of the host. */
+    #[ORM\Column(length: 300, options: ['default' => ''])]
+    #[Assert\Length(max: 300)]
+    public string $hostingProvider = '';
+
+    /** Consumer mediator: name and website. */
+    #[ORM\Column(length: 300, options: ['default' => ''])]
+    #[Assert\Length(max: 300)]
+    public string $mediator = '';
+
+    #[ORM\Column(length: 120, options: ['default' => ''])]
+    #[Assert\Length(max: 120)]
+    public string $governingLaw = '';
+
     /** API and MCP server. */
     #[ORM\Column(options: ['default' => true])]
     public bool $apiEnabled = true;

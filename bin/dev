@@ -60,6 +60,7 @@ case "${1:-}" in
     # JavaScript packages (no Node: AssetMapper downloads them) and database.
     podman exec mailbox-web php bin/console importmap:install -q
     podman exec mailbox-web php bin/console doctrine:migrations:migrate -n -q --allow-no-migration
+    podman exec -d mailbox-web sh -c "pgrep -f app:worker >/dev/null || while true; do php bin/console app:worker -q || sleep 10; done"
     echo "web: http://127.0.0.1:$WEB_PORT"
     echo "mail server for @$MAIL_DOMAIN: SMTP 127.0.0.1:2525, submission :2587, IMAPS :2993"
     ;;

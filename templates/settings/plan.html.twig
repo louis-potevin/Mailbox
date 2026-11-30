@@ -1,0 +1,60 @@
+{% extends 'settings/_layout.html.twig' %}
+{% import '_plan.html.twig' as plans %}
+
+{% block title %}{{ 'Plan'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <h1>{{ 'Plan'|trans }}</h1>
+        <p class="page__intro">{{ enabled ? 'What your account includes.'|trans : 'This service has no plans: everything is included.'|trans }}</p>
+    </header>
+    {% if enabled %}
+    {% if test and payable %}<p class="notice">{{ ux_icon('lucide:flask-conical', {class: 'icon'}) }} <span>{{ 'Payments are in test mode: no money is taken.'|trans }}</span></p>{% endif %}
+    {% if paid %}<p class="notice" role="status">{{ ux_icon('lucide:check', {class: 'icon'}) }} <span>{{ 'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.'|trans }}</span></p>{% endif %}
+
+    <section class="setting">
+        <h2>{{ plan ? plan.name : 'None'|trans }}</h2>
+        {% if plan %}<ul class="plan__lines">{{ plans.lines(plan) }}</ul>{% endif %}
+        {% if subscription and subscription.isInForce %}
+            <p class="setting__help">
+                {%- if subscription.status == 'given' -%}{{ subscription.periodEnd ? 'Offered until {date}.'|trans({date: subscription.periodEnd|format_date('long')}) : 'Offered by the people who run this service.'|trans }}
+                {%- elseif subscription.ending -%}{{ 'Cancelled: it ends on {date}.'|trans({date: subscription.periodEnd|format_date('long')}) }}
+                {%- elseif subscription.status == 'past_due' -%}{{ 'The last payment was refused. Check your card.'|trans }}
+                {%- elseif subscription.periodEnd -%}{{ 'Next payment on {date}.'|trans({date: subscription.periodEnd|format_date('long')}) }}{%- endif -%}
+            </p>
+            {% if subscription.isPaid %}
+                <div class="actions-line">
+                    <form method="post" action="{{ path('app_plan_portal') }}" data-turbo="false"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button">{{ 'Card, invoices, change of plan'|trans }}</button></form>
+                    {% if subscription.ending %}<form method="post" action="{{ path('app_plan_do', {do: 'resume'}) }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--primary">{{ 'Keep my subscription'|trans }}</button></form>
+                    {% else %}<a class="button button--ghost" href="{{ path('app_plan_end', {do: 'cancel'}) }}">{{ 'Cancel the subscription'|trans }}</a>{% endif %}
+                    {% if subscription.canWithdraw %}<a class="button button--ghost" href="{{ path('app_plan_end', {do: 'withdraw'}) }}">{{ 'Withdraw from the contract'|trans }}</a>{% endif %}
+                </div>
+            {% endif %}
+        {% endif %}
+    </section>
+
+    {% if not (subscription and subscription.isPaid and subscription.isInForce) %}
+        <section class="setting">
+            <h2>{{ 'Change plan'|trans }}</h2>
+            {% if not payable %}<p class="setting__help">{{ 'Payment is not open yet. Ask the people who run this service.'|trans }}</p>{% endif %}
+            <div class="plans plans--settings" data-interval="{{ interval }}">
+                {% for p in offers|filter(p => not p.isFree) %}
+                    <form class="plan {{ p.highlighted ? 'plan--highlighted' }}" method="post" action="{{ path('app_plan_checkout') }}" data-turbo="false">
+                        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                        <input type="hidden" name="plan" value="{{ p.id }}">
+                        <h3>{{ p.name }}</h3>
+                        <p class="muted">{{ p.tagline|trans }}</p>
+                        <ul class="plan__lines">{{ plans.lines(p) }}</ul>
+                        <fieldset class="plan__choice"><legend class="visually-hidden">{{ 'Payment'|trans }}</legend>
+                            <label><input type="radio" name="interval" value="year" {{ interval == 'year' ? 'checked' }}> <span><strong>{{ p.yearly|price }}</strong> {{ 'per year'|trans }}{% if p.saving %} <span class="tag tag--success">−{{ p.saving }} %</span>{% endif %}</span></label>
+                            <label><input type="radio" name="interval" value="month" {{ interval == 'month' ? 'checked' }}> <span><strong>{{ p.monthly|price }}</strong> {{ 'per month'|trans }}</span></label>
+                        </fieldset>
+                        <label class="checkbox checkbox--text"><input type="checkbox" name="terms" value="1" required> <span>{{ 'I accept the'|trans }} <a href="{{ path('app_legal', {page: 'sale'}) }}" target="_blank">{{ 'terms of sale'|trans }}</a>{{ ', and ask for the service to start now. I can withdraw within 14 days.'|trans }}</span></label>
+                        <button class="button button--primary button--block" {{ payable ? '' : 'disabled' }}>{{ 'Subscribe and pay'|trans }}</button>
+                    </form>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+    {% endif %}
+{% endblock %}

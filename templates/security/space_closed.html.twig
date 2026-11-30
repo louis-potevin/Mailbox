@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ account.title }} · {{ instance().name }}{% endblock %}
+{% block body %}
+    <main class="auth">
+        <div class="auth__card">
+            <div class="auth__brand"><span class="dot" data-hue="{{ account.hue }}" aria-hidden="true"></span><div><h1>{{ account.title }}</h1><small>{{ account.address }}</small></div></div>
+            <p>{{ message|trans }}</p>
+            {% if password %}<a class="button button--primary" href="/settings/mailboxes/{{ account.id }}" data-turbo="false">{{ 'Enter the password'|trans }}</a>{% else %}<a class="button button--primary" href="{{ app.request.requestUri }}">{{ 'Try again'|trans }}</a>{% endif %}
+            <a class="button" href="/mail" data-turbo="false">{{ 'Back to my mailbox'|trans }}</a>
+        </div>
+    </main>
+{% endblock %}

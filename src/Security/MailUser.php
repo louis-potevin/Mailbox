@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Security;
 
+use App\Entity\ConnectedAccount;
 use App\Entity\TwoFactor;
 use OTPHP\TOTP;
 use Scheb\TwoFactorBundle\Model\BackupCodeInterface;
@@ -26,6 +27,7 @@ final class MailUser implements UserInterface, TwoFactorInterface, BackupCodeInt
         private readonly bool $admin = false,
         private ?TwoFactor $twoFactor = null,
         private ?SecretBox $box = null,
+        private ?ConnectedAccount $space = null,
     ) {
     }
 
@@ -43,6 +45,7 @@ final class MailUser implements UserInterface, TwoFactorInterface, BackupCodeInt
         [$this->address, $this->admin] = $data;
         $this->twoFactor = null;
         $this->box = null;
+        $this->space = null;
     }
 
     public function isAdmin(): bool
@@ -50,9 +53,31 @@ final class MailUser implements UserInterface, TwoFactorInterface, BackupCodeInt
         return $this->admin;
     }
 
+    /** Who is signed in, whatever the space. */
     public function getAddress(): string
     {
         return $this->address;
+    }
+
+    /** The other mailbox being used, or null for the account's own. */
+    public function space(): ?ConnectedAccount
+    {
+        return $this->space;
+    }
+
+    /** Address of the mailbox being used. */
+    public function mailAddress(): string
+    {
+        return $this->space->address ?? $this->address;
+    }
+
+    /**
+     * Owner of contacts, labels, settings...: each space has its own, and
+     * nothing of one shows in another.
+     */
+    public function dataKey(): string
+    {
+        return $this->space?->dataKey() ?? $this->address;
     }
 
     public function getUserIdentifier(): string

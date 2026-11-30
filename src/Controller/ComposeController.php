@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Billing\SendLimit;
 use App\Compose\BodySanitizer;
 use App\Compose\ComposeException;
 use App\Compose\Composer;
@@ -12,14 +13,12 @@ use App\Mail\MailboxReader;
 use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Turbo\TurboBundle;
@@ -39,7 +38,7 @@ final class ComposeController extends AbstractController
     #[Route('', name: 'app_compose', methods: ['GET'])]
     public function new(Request $request): Response
     {
-        $settings = $this->settings->forAddress($this->address());
+        $settings = $this->settings->forAddress($this->owner());
         $query = $request->query;
         if ($query->getInt('reply') > 0 && !$this->canReply($query->getString('path', 'INBOX'))) {
             $this->addFlash('error', 'Restore this message before answering it.');
@@ -65,11 +64,11 @@ final class ComposeController extends AbstractController
     }
 
     #[Route('', name: 'app_compose_submit', methods: ['POST'])]
-    public function submit(Request $request, #[Target('send_mail')] RateLimiterFactoryInterface $sendMailLimiter): Response
+    public function submit(Request $request, SendLimit $sendLimit): Response
     {
         $this->checkToken($request);
         $draft = Draft::fromRequest($request);
-        $settings = $this->settings->forAddress($this->address());
+        $settings = $this->settings->forAddress($this->owner());
         $action = $request->getPayload()->getString('action');
         $variant = self::variant($request->getPayload()->getString('variant'));
         $sent = false;
@@ -77,7 +76,7 @@ final class ComposeController extends AbstractController
         try {
             switch ($action) {
                 case 'send':
-                    if (!$sendMailLimiter->create($this->address())->consume()->isAccepted()) {
+                    if (!$sendLimit->allows($this->owner())) {
                         throw new ComposeException('You have sent many messages in the last hour. Wait a little before sending more.');
                     }
                     $this->composer->send($draft, $settings);
@@ -136,7 +135,7 @@ final class ComposeController extends AbstractController
             return new JsonResponse(['draftUid' => null]);
         }
         try {
-            $uid = $this->composer->save($draft, $this->settings->forAddress($this->address()));
+            $uid = $this->composer->save($draft, $this->settings->forAddress($this->owner()));
         } catch (ComposeException $e) {
             return new JsonResponse(['error' => $this->translator->trans($e->getMessage(), $e->parameters)], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
@@ -200,11 +199,12 @@ final class ComposeController extends AbstractController
         }
     }
 
-    private function address(): string
+    /** Owner of what is shown: the account, or the space being used. */
+    private function owner(): string
     {
         $user = $this->getUser();
         \assert($user instanceof MailUser);
 
-        return $user->getAddress();
+        return $user->dataKey();
     }
 }

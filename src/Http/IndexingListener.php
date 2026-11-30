@@ -12,7 +12,7 @@ use Symfony\Component\HttpKernel\Event\ResponseEvent;
 #[AsEventListener]
 final readonly class IndexingListener
 {
-    private const array PUBLIC = ['app_home', 'app_root', 'app_docs', 'app_docs_locale', 'app_robots', 'app_sitemap', 'app_llms', 'app_theme_css'];
+    private const array PUBLIC = ['app_home', 'app_root', 'app_docs', 'app_docs_locale', 'app_help', 'app_help_locale', 'app_legal', 'app_legal_locale', 'app_pricing', 'app_pricing_locale', 'app_robots', 'app_sitemap', 'app_llms', 'app_theme_css'];
 
     public function __construct(private InstanceSettingsRepository $instance)
     {

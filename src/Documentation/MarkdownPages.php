@@ -1,0 +1,102 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Documentation;
+
+use App\Api\PublicUrl;
+use App\Repository\InstanceSettingsRepository;
+use League\CommonMark\Environment\Environment;
+use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
+use League\CommonMark\Extension\FrontMatter\FrontMatterExtension;
+use League\CommonMark\Extension\FrontMatter\Output\RenderedContentWithFrontMatter;
+use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
+use League\CommonMark\Extension\Table\TableExtension;
+use League\CommonMark\MarkdownConverter;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+
+/** Pages written in Markdown, one folder per language, with the values of this instance. */
+final readonly class MarkdownPages
+{
+    public function __construct(
+        private PublicUrl $url,
+        private InstanceSettingsRepository $instance,
+        #[Autowire('%kernel.project_dir%/content')] private string $root,
+        #[Autowire(param: 'mailbox.domain')] private string $domain,
+        #[Autowire(param: 'mailbox.hostname')] private string $hostname,
+        #[Autowire(env: 'int:MAILBOX_DELETION_DAYS')] private int $days,
+    ) {
+    }
+
+    public function directory(string $kind, string $locale): string
+    {
+        return $this->root.'/'.$kind.'/'.('fr' === $locale ? 'fr' : 'en');
+    }
+
+    public function page(string $kind, string $locale, string $name): ?Page
+    {
+        $source = $this->source($kind, $locale, $name);
+        if (null === $source) {
+            return null;
+        }
+        $environment = new Environment([
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+            'renderer' => ['soft_break' => 'legal' === $kind ? "<br>\n" : "\n"],
+            'heading_permalink' => ['symbol' => '#', 'insert' => 'after', 'id_prefix' => '', 'fragment_prefix' => '', 'apply_id_to_heading' => true, 'min_heading_level' => 2, 'aria_hidden' => true],
+        ]);
+        $environment->addExtension(new CommonMarkCoreExtension());
+        $environment->addExtension(new FrontMatterExtension());
+        $environment->addExtension(new TableExtension());
+        $environment->addExtension(new HeadingPermalinkExtension());
+        $rendered = new MarkdownConverter($environment)->convert($source);
+        $matter = $rendered instanceof RenderedContentWithFrontMatter ? (array) $rendered->getFrontMatter() : [];
+        // Long lines scroll: with the keyboard too.
+        $html = str_replace('<pre>', '<pre tabindex="0">', $rendered->getContent());
+        preg_match_all('#<h2[^>]*id="([^"]+)"[^>]*>(.*?)<a #s', $html, $m, \PREG_SET_ORDER);
+
+        return new Page((string) ($matter['title'] ?? $name), (string) ($matter['description'] ?? ''), $html, array_map(static fn (array $h): array => ['id' => $h[1], 'title' => html_entity_decode(strip_tags($h[2]), \ENT_QUOTES | \ENT_HTML5)], $m));
+    }
+
+    /**
+     * The page cut at its headings, as text, to be searched.
+     *
+     * @return list<array{title: string, section: string, id: string, text: string}>
+     */
+    public function sections(string $kind, string $locale, string $name): array
+    {
+        $page = $this->page($kind, $locale, $name);
+        if (null === $page) {
+            return [];
+        }
+        $sections = [];
+        foreach (preg_split('#(?=<h2[ >])#', $page->html) ?: [] as $part) {
+            $id = 1 === preg_match('#^<h2[^>]*id="([^"]+)"#', $part, $m) ? $m[1] : '';
+            $heading = '' !== $id && 1 === preg_match('#^<h2[^>]*>(.*?)<a #s', $part, $h) ? html_entity_decode(strip_tags($h[1]), \ENT_QUOTES | \ENT_HTML5) : '';
+            $body = (string) preg_replace('#^<h[12].*?</h[12]>#s', '', $part);
+            $text = trim((string) preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(str_replace(['</td>', '</th>', '</li>', '</p>'], ' ', $body)), \ENT_QUOTES | \ENT_HTML5)));
+            $sections[] = ['title' => $page->title, 'section' => $heading, 'id' => $id, 'text' => '' === $id ? $page->description.' '.$text : $text];
+        }
+
+        return $sections;
+    }
+
+    private function source(string $kind, string $locale, string $name): ?string
+    {
+        $source = 1 === preg_match('/^[a-z]+$/', $name) ? @file_get_contents($this->directory($kind, $locale).'/'.$name.'.md') : false;
+        if (false === $source) {
+            return null;
+        }
+        $s = $this->instance->current();
+        $number = static fn (int $n): string => number_format($n, 0, '', 'fr' === $locale ? "\u{202f}" : ',');
+        // What the administrator wrote is text, never Markdown.
+        $text = static fn (string $value): string => '' === trim($value) ? ('fr' === $locale ? '**[à compléter]**' : '**[to be completed]**') : (string) preg_replace('/([\\\\`*_{}\[\]<>#|!])/', '\\\\$1', trim((string) preg_replace('/\s+/', ' ', $value)));
+
+        return strtr($source, [
+            '{base}' => $this->url->base(), '{api}' => $this->url->api(), '{mcp}' => $this->url->mcp(), '{domain}' => $this->domain, '{host}' => 'legal' === $kind ? $text($s->hostingProvider) : $this->hostname, '{days}' => (string) $this->days,
+            '{minute}' => $number($s->apiPerMinute), '{day}' => $number($s->apiPerDay), '{minute_raw}' => (string) $s->apiPerMinute, '{day_raw}' => (string) $s->apiPerDay,
+            '{operator}' => $text($s->operatorName), '{status}' => $text($s->operatorStatus), '{address}' => $text($s->operatorAddress), '{phone}' => $text($s->operatorPhone), '{director}' => $text($s->publicationDirector),
+            '{mediator}' => $text($s->mediator), '{law}' => $text($s->governingLaw), '{support}' => $text($s->supportAddress), '{name}' => $text($s->name),
+        ]);
+    }
+}

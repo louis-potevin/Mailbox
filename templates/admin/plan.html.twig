@@ -1,0 +1,29 @@
+{% extends 'admin/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block admin %}
+    <header class="page__head"><p class="breadcrumb"><a href="{{ path('app_admin_plans') }}">{{ 'Plans'|trans }}</a></p><h1>{{ plan.name ?: 'New plan'|trans }}</h1></header>
+    <form class="form" method="post" action="{{ app.request.requestUri }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+        <section class="setting">
+            <div class="field-grid">
+                <div class="field"><label for="name">{{ 'Name'|trans }}</label><input class="input" id="name" name="name" value="{{ plan.name }}" maxlength="30" required>{{ forms.error(errors, 'name') }}</div>
+                <div class="field"><label for="tagline">{{ 'Tagline'|trans }}</label><input class="input" id="tagline" name="tagline" value="{{ plan.tagline }}" maxlength="120"></div>
+                <div class="field"><label for="monthly">{{ 'Price per month ({currency}, tax included)'|trans({currency: settings.currency}) }}</label><input class="input" id="monthly" name="monthly" inputmode="decimal" value="{{ (plan.monthly / 100)|number_format(2, '.', '') }}"></div>
+                <div class="field"><label for="yearly">{{ 'Price per year ({currency}, tax included)'|trans({currency: settings.currency}) }}</label><input class="input" id="yearly" name="yearly" inputmode="decimal" value="{{ (plan.yearly / 100)|number_format(2, '.', '') }}"></div>
+                <div class="field"><label for="stripe_monthly">{{ 'Stripe price, monthly'|trans }}</label><input class="input" id="stripe_monthly" name="stripe_monthly" value="{{ plan.stripeMonthly }}" placeholder="price_…">{{ forms.error(errors, 'stripeMonthly') }}</div>
+                <div class="field"><label for="stripe_yearly">{{ 'Stripe price, yearly'|trans }}</label><input class="input" id="stripe_yearly" name="stripe_yearly" value="{{ plan.stripeYearly }}" placeholder="price_…">{{ forms.error(errors, 'stripeYearly') }}</div>
+                <div class="field"><label for="quota_mb">{{ 'Storage (MB)'|trans }}</label><input class="input" type="number" id="quota_mb" name="quota_mb" min="0" value="{{ plan.quotaMb }}">{{ forms.error(errors, 'quotaMb') }}</div>
+                <div class="field"><label for="spaces">{{ 'Other mailboxes'|trans }}</label><input class="input" type="number" id="spaces" name="spaces" min="0" max="100" value="{{ plan.spaces }}">{{ forms.error(errors, 'spaces') }}</div>
+                <div class="field"><label for="send_per_hour">{{ 'Messages sent per hour'|trans }}</label><input class="input" type="number" id="send_per_hour" name="send_per_hour" min="1" value="{{ plan.sendPerHour }}"></div>
+                <div class="field"><label for="position">{{ 'Order'|trans }}</label><input class="input" type="number" id="position" name="position" value="{{ plan.position }}"></div>
+            </div>
+            {{ forms.toggle('continuous', 'Continuous transfers', plan.continuousTransfers) }}
+            {{ forms.toggle('api', 'API and AI assistants', plan.api) }}
+            {{ forms.toggle('highlighted', 'Highlighted', plan.highlighted) }}
+            {{ forms.toggle('active', 'Offered', plan.active) }}
+        </section>
+        <p class="field__help">{{ 'Prices shown here must match those of Stripe, which takes the payment. A price change does not apply to current subscriptions.'|trans }}</p>
+        <div class="form__actions"><button class="button button--primary">{{ 'Save'|trans }}</button></div>
+    </form>
+{% endblock %}

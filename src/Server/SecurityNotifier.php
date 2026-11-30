@@ -25,6 +25,25 @@ final readonly class SecurityNotifier
     }
 
     /**
+     * News of the account, without the security advice.
+     *
+     * @param array<string, string|int> $parameters
+     */
+    public function notice(string $address, string $subject, string $text, array $parameters = []): void
+    {
+        if (!$this->mailer->isConfigured()) {
+            return;
+        }
+        $language = $this->settings->forAddress($address)->language;
+        $locale = 'auto' === $language ? null : $language;
+        try {
+            $this->mailer->send($address, $this->translator->trans($subject, $parameters, locale: $locale), $this->translator->trans($text, $parameters, locale: $locale));
+        } catch (AgentException $e) {
+            $this->logger->error('Notice not sent: {error}', ['error' => $e->getMessage()]);
+        }
+    }
+
+    /**
      * @param array<string, string|int> $parameters
      */
     public function alert(string $address, string $subject, string $text, array $parameters = []): void

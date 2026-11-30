@@ -1,0 +1,21 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}{{ 'Plan'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    {% set withdraw = do == 'withdraw' %}
+    <header class="page__head">
+        <p class="breadcrumb"><a href="{{ path('app_settings_plan') }}">{{ 'Plan'|trans }}</a></p>
+        <h1>{{ (withdraw ? 'Withdraw from the contract' : 'Cancel the subscription')|trans }}</h1>
+    </header>
+    <section class="setting">
+        <dl class="summary">
+            <dt>{{ 'Account'|trans }}</dt><dd>{{ app.user.address }}</dd>
+            <dt>{{ 'Plan'|trans }}</dt><dd>{{ subscription.plan ? subscription.plan.name : '-' }}</dd>
+            <dt>{{ 'Subscribed on'|trans }}</dt><dd>{{ subscription.startedAt|format_date('long') }}</dd>
+            <dt>{{ 'Effect'|trans }}</dt><dd>{{ withdraw ? 'Today. You are refunded by the same means within 14 days.'|trans : 'On {date}. You keep your plan until then; nothing more is taken.'|trans({date: subscription.periodEnd|format_date('long')}) }}</dd>
+        </dl>
+        <p class="setting__help">{{ 'Your mailbox and messages stay. Other mailboxes beyond the free plan close, without being erased.'|trans }}</p>
+        <form class="form__actions" method="post" action="{{ path('app_plan_do', {do: do}) }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--danger">{{ (withdraw ? 'Confirm the withdrawal' : 'Notify the cancellation')|trans }}</button><a class="button button--ghost" href="{{ path('app_settings_plan') }}">{{ 'Keep my subscription'|trans }}</a></form>
+    </section>
+{% endblock %}

@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Twig;
+
+use App\Billing\Plans;
+use App\Entity\ConnectedAccount;
+use App\Repository\ConnectedAccountRepository;
+use App\Repository\InstanceSettingsRepository;
+use App\Security\MailUser;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Twig\Attribute\AsTwigFilter;
+use Twig\Attribute\AsTwigFunction;
+
+final readonly class SpaceExtension
+{
+    public function __construct(
+        private Security $security,
+        private ConnectedAccountRepository $accounts,
+        private Plans $plans,
+        private InstanceSettingsRepository $instance,
+        private RequestStack $requests,
+    ) {
+    }
+
+    /**
+     * @return list<ConnectedAccount> the other mailboxes that can be opened
+     */
+    #[AsTwigFunction('spaces')]
+    public function spaces(): array
+    {
+        $user = $this->security->getUser();
+        if (!$user instanceof MailUser) {
+            return [];
+        }
+
+        return \array_slice($this->accounts->spaces($user->getAddress()), 0, $this->plans->spaces($user->getAddress()));
+    }
+
+    #[AsTwigFunction('space')]
+    public function space(): ?ConnectedAccount
+    {
+        $user = $this->security->getUser();
+
+        return $user instanceof MailUser ? $user->space() : null;
+    }
+
+    #[AsTwigFunction('plans_enabled')]
+    public function plansEnabled(): bool
+    {
+        return $this->plans->enabled();
+    }
+
+    /** Cents, in the currency of the instance: "3 €", "2,50 €". */
+    #[AsTwigFilter('price')]
+    public function price(int $cents): string
+    {
+        $formatter = new \NumberFormatter($this->requests->getCurrentRequest()?->getLocale() ?? 'en', \NumberFormatter::CURRENCY);
+        if (0 === $cents % 100) {
+            $formatter->setAttribute(\NumberFormatter::FRACTION_DIGITS, 0);
+        }
+
+        return (string) $formatter->formatCurrency($cents / 100, $this->instance->current()->currency);
+    }
+}

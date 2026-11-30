@@ -1,0 +1,29 @@
+{% set moving = jobs|filter(j => j.isActive)|length > 0 %}
+<turbo-frame id="transfers" {% if moving %}data-controller="refresh" data-refresh-url-value="{{ path('app_transfer_progress') }}" data-refresh-every-value="3000"{% endif %} target="_top">
+    {% if jobs is not empty %}
+        <section class="setting">
+            <ul class="item-list">
+                {% for j in jobs %}
+                    <li class="item item--transfer">
+                        {{ ux_icon(j.status == 'failed' ? 'lucide:circle-alert' : (j.status == 'done' ? 'lucide:check' : 'lucide:import'), {class: 'icon item__icon'}) }}
+                        <div class="item__main">
+                            <strong>{{ j.address }}</strong>
+                            {% if j.isActive or j.status == 'paused' %}<progress max="100" value="{{ j.percent }}" aria-label="{{ j.address }}">{{ j.percent }} %</progress>{% endif %}
+                            <span class="item__meta">
+                                {%- if j.status == 'done' -%}{{ 'Finished: {copied} copied, {skipped} already here'|trans({copied: j.copied|format_number, skipped: j.skipped|format_number}) }}
+                                {%- elseif j.status == 'failed' -%}{{ j.error|trans }}
+                                {%- elseif j.status == 'paused' -%}{{ 'Paused'|trans }}{% if j.error %} · {{ j.error|trans }}{% endif %}
+                                {%- elseif j.continuous and j.seen >= j.total and j.lastRunAt -%}{{ 'Up to date. New messages arrive every {n} minutes.'|trans({n: 5}) }}
+                                {%- elseif j.total == 0 -%}{{ 'Starting…'|trans }}
+                                {%- else -%}{{ '{seen} of {total}'|trans({seen: j.seen|format_number, total: j.total|format_number}) }} · {{ j.folder }}{% if j.error %} · {{ j.error|trans }}{% endif %}{%- endif -%}
+                            </span>
+                        </div>
+                        {% for do, label in j.isActive ? {pause: 'Pause', stop: 'Stop'} : (j.status == 'done' ? {remove: 'Remove'} : {resume: 'Resume', stop: 'Stop'}) %}
+                            <form method="post" action="{{ path('app_transfer_do', {id: j.id, do: do}) }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--small button--ghost">{{ label|trans }}</button></form>
+                        {% endfor %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+</turbo-frame>

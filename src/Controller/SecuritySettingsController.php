@@ -9,11 +9,12 @@ use App\Repository\AppPasswordRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\TwoFactorRepository;
 use App\Repository\WebSessionRepository;
-use App\Security\CredentialVault;
+use App\Security\Credentials;
 use App\Security\MailPassword;
 use App\Security\MailUser;
 use App\Security\PasswordCheck;
 use App\Security\RequiresSudo;
+use App\Security\SessionEnder;
 use App\Security\TwoFactor\CodeSender;
 use App\Security\TwoFactor\PolicyListener;
 use App\Security\TwoFactor\TwoFactorManager;
@@ -56,6 +57,7 @@ final class SecuritySettingsController extends AbstractController
         private readonly MailServerAgent $agent,
         private readonly PolicyListener $policy,
         private readonly PasswordCheck $check,
+        private readonly SessionEnder $ender,
         #[Autowire(param: 'mailbox.hostname')] private readonly string $hostname,
     ) {
     }
@@ -84,7 +86,7 @@ final class SecuritySettingsController extends AbstractController
 
     #[Route('/password', name: 'app_settings_password', methods: ['POST'])]
     #[IsCsrfTokenValid('settings')]
-    public function password(Request $request, #[CurrentUser] MailUser $user, CredentialVault $vault, MailPassword $passwords, SecurityNotifier $notifier): RedirectResponse
+    public function password(Request $request, #[CurrentUser] MailUser $user, Credentials $credentials, MailPassword $passwords, SecurityNotifier $notifier): RedirectResponse
     {
         $p = $request->getPayload();
         $new = $p->getString('new_password');
@@ -100,7 +102,7 @@ final class SecuritySettingsController extends AbstractController
                 throw new \InvalidArgumentException($error);
             }
             $this->agent->changeOwnPassword($user->getAddress(), $p->getString('current_password'), $new);
-            $vault->store($request, $response, $passwords->effective($user->getAddress(), $new));
+            $credentials->change($request, $response, $user->getAddress(), $passwords->effective($user->getAddress(), $new));
             $this->endOtherSessions($request, $user);
             $notifier->alert($user->getAddress(), 'Your password was changed', 'The password of your account was changed.');
             $this->addFlash('saved', 'Password changed. Your other devices were signed out.');
@@ -330,8 +332,7 @@ final class SecuritySettingsController extends AbstractController
         if (null === $session || $session->owner !== mb_strtolower($user->getAddress())) {
             throw new NotFoundHttpException();
         }
-        $session->endedAt = new \DateTimeImmutable();
-        $this->sessions->save($session);
+        $this->ender->end($session);
         $this->addFlash('done', t('{device} signed out', ['device' => $session->device()]));
 
         return $this->back();
@@ -342,7 +343,7 @@ final class SecuritySettingsController extends AbstractController
     private function endOtherSessions(Request $request, MailUser $user): void
     {
         $current = $request->getSession()->get(WebSessionListener::KEY);
-        $this->sessions->endAll($user->getAddress(), \is_string($current) ? $current : null);
+        $this->ender->endAll($user->getAddress(), \is_string($current) ? $current : null);
     }
 
     /** The password typed with the form, checked against the open session. */

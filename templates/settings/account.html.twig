@@ -18,12 +18,12 @@
                 <div class="field">
                     <label for="display_name">{{ 'Display name'|trans }}</label>
                     <input class="input" id="display_name" name="display_name" value="{{ settings.displayName }}" maxlength="120" placeholder="{{ 'e.g. Alice Martin'|trans }}">
-                    <p class="field__help">{{ 'Recipients see “{name}”.'|trans({name: (settings.displayName ?: 'Your Name'|trans) ~ ' <' ~ app.user.address ~ '>'}) }}</p>
+                    <p class="field__help">{{ 'Recipients see “{name}”.'|trans({name: (settings.displayName ?: 'Your Name'|trans) ~ ' <' ~ app.user.mailAddress ~ '>'}) }}</p>
                     {{ forms.error(errors, 'displayName') }}
                 </div>
                 <div class="field">
                     <label for="own-address">{{ 'Address'|trans }}</label>
-                    <input class="input" id="own-address" value="{{ app.user.address }}" disabled>
+                    <input class="input" id="own-address" value="{{ app.user.mailAddress }}" disabled>
                 </div>
             </div>
         </section>

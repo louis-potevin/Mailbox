@@ -1,5 +1,5 @@
 {% extends 'public/_layout.html.twig' %}
-{% set here = '/docs' ~ (page == 'start' ? '' : '/' ~ page) %}
+{% set here = '/docs/' ~ page %}
 
 {% block title %}{{ content.title }} · {{ 'Documentation'|trans }} · {{ instance().name }}{% endblock %}
 {% block description %}{{ content.description }}{% endblock %}
@@ -7,6 +7,7 @@
 {% block main %}
 <div class="docs">
     <nav class="docs__menu" aria-label="{{ 'Documentation'|trans }}">
+        {{ include('public/_search.html.twig') }}
         {% for group, pages in menu %}
             <p>{{ group|trans }}</p>
             <ul>{% for name, title in pages %}<li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: name}) }}" {% if name == page %}aria-current="page"{% endif %}>{{ title }}</a></li>{% endfor %}</ul>
@@ -38,6 +39,11 @@
         {% else %}
             <article class="prose">{{ content.html|raw }}</article>
         {% endif %}
+        <nav class="docs__around" aria-label="{{ 'Other pages'|trans }}">
+            {% set titles = {} %}{% for pages in menu %}{% for name, title in pages %}{% set titles = titles|merge({(name): title}) %}{% endfor %}{% endfor %}
+            {% if previous %}<a rel="prev" href="{{ path('app_docs_locale', {_locale: app.request.locale, page: previous}) }}"><small>{{ 'Previous'|trans }}</small>{{ titles[previous] }}</a>{% endif %}
+            {% if next %}<a rel="next" href="{{ path('app_docs_locale', {_locale: app.request.locale, page: next}) }}"><small>{{ 'Next'|trans }}</small>{{ titles[next] }}</a>{% endif %}
+        </nav>
     </main>
 
     <aside class="docs__toc">

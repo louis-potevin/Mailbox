@@ -225,7 +225,7 @@ final class MailExtension extends AbstractExtension
     {
         $user = $this->security->getUser();
         $choices = ['light' => [], 'dark' => []];
-        foreach ($this->themes->available($user instanceof MailUser ? $user->getAddress() : null) as $theme) {
+        foreach ($this->themes->available($user instanceof MailUser ? $user->dataKey() : null) as $theme) {
             $choices[$theme->scheme->value][] = $theme;
         }
 
@@ -275,7 +275,7 @@ final class MailExtension extends AbstractExtension
     {
         if (null === $this->labels) {
             $user = $this->security->getUser();
-            $this->labels = $user instanceof MailUser ? $this->labelRepository->byKeyword($user->getAddress()) : [];
+            $this->labels = $user instanceof MailUser ? $this->labelRepository->byKeyword($user->dataKey()) : [];
         }
 
         return $this->labels;

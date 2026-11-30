@@ -60,6 +60,7 @@ func main() {
 		defer cancel()
 		_ = server.Shutdown(shutdown)
 	}()
+	go storage.every(ctx)
 	slog.Info("mail server agent ready", "address", listen)
 	if err := server.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		slog.Error("agent stopped", "error", err)

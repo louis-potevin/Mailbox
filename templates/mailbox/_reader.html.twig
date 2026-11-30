@@ -91,7 +91,7 @@
                     <details class="fold">
                         <summary>
                             <span class="avatar avatar--small" aria-hidden="true">{{ item.from.label|initials }}</span>
-                            <strong>{{ item.from.address|lower == app.user.address|lower ? 'Me'|trans : item.from.label }}</strong>
+                            <strong>{{ item.from.address|lower == app.user.mailAddress|lower ? 'Me'|trans : item.from.label }}</strong>
                             <span class="fold__preview">{{ item.preview }}</span>
                             {% if item.hasAttachments %}{{ ux_icon('lucide:paperclip', {class: 'icon'}) }}{% endif %}
                             <time>{{ item.date|mail_date }}</time>

@@ -20,11 +20,17 @@ final class CredentialVault
     public const string COOKIE = 'mailbox_key';
     private const string SESSION_KEY = 'mailbox.credentials';
 
-    public function store(Request $request, Response $response, #[\SensitiveParameter] string $password): void
+    /**
+     * @param string|null $accountKey see AccountKeys; null to keep the one of the session
+     */
+    public function store(Request $request, Response $response, #[\SensitiveParameter] string $password, #[\SensitiveParameter] ?string $accountKey = null): void
     {
+        $accountKey ??= $this->accountKey($request);
+        $session = $this->read($request)['s'] ?? null;
+        $payload = (string) json_encode(['s' => $session, 'p' => $password, 'k' => null === $accountKey ? null : sodium_bin2base64($accountKey, \SODIUM_BASE64_VARIANT_ORIGINAL)]);
         $key = sodium_crypto_secretbox_keygen();
         $nonce = random_bytes(\SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
-        $ciphertext = sodium_crypto_secretbox($password, $nonce, $key);
+        $ciphertext = sodium_crypto_secretbox($payload, $nonce, $key);
 
         $request->getSession()->set(self::SESSION_KEY, sodium_bin2base64($nonce.$ciphertext, \SODIUM_BASE64_VARIANT_ORIGINAL));
         $response->headers->setCookie(Cookie::create(self::COOKIE)
@@ -42,6 +48,55 @@ final class CredentialVault
      * missing or does not match (the user must sign in again).
      */
     public function password(Request $request): ?string
+    {
+        return $this->read($request)['p'] ?? null;
+    }
+
+    public function accountKey(Request $request): ?string
+    {
+        $key = $this->read($request)['k'] ?? null;
+
+        return null === $key ? null : sodium_base642bin($key, \SODIUM_BASE64_VARIANT_ORIGINAL);
+    }
+
+    /**
+     * A password of the mail server for this session alone: random, quick to
+     * check, and refused as soon as the session ends.
+     */
+    public function setSessionPassword(Request $request, #[\SensitiveParameter] string $password): void
+    {
+        $data = $this->read($request);
+        $key = $this->key($request);
+        if (null === $data || null === $key) {
+            return;
+        }
+        $nonce = random_bytes(\SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
+        $request->getSession()->set(self::SESSION_KEY, sodium_bin2base64($nonce.sodium_crypto_secretbox((string) json_encode(['s' => $password] + $data), $nonce, $key), \SODIUM_BASE64_VARIANT_ORIGINAL));
+    }
+
+    /** What the mail server is given: the session's password, or the account's. */
+    public function mailPassword(Request $request): ?string
+    {
+        $data = $this->read($request);
+
+        return $data['s'] ?? $data['p'] ?? null;
+    }
+
+    private function key(Request $request): ?string
+    {
+        try {
+            $key = sodium_base642bin((string) $request->cookies->get(self::COOKIE), \SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING);
+        } catch (\SodiumException) {
+            return null;
+        }
+
+        return \SODIUM_CRYPTO_SECRETBOX_KEYBYTES === \strlen($key) ? $key : null;
+    }
+
+    /**
+     * @return array{p: string, k: string|null, s: string|null}|null
+     */
+    private function read(Request $request): ?array
     {
         $stored = $request->hasSession() ? $request->getSession()->get(self::SESSION_KEY) : null;
         $cookie = $request->cookies->get(self::COOKIE);
@@ -63,7 +118,9 @@ final class CredentialVault
         $password = sodium_crypto_secretbox_open(substr($blob, \SODIUM_CRYPTO_SECRETBOX_NONCEBYTES), $nonce, $key);
         sodium_memzero($key);
 
-        return false === $password ? null : $password;
+        $data = false === $password ? null : json_decode($password, true);
+
+        return \is_array($data) && \is_string($data['p'] ?? null) ? ['p' => $data['p'], 'k' => \is_string($data['k'] ?? null) ? $data['k'] : null, 's' => \is_string($data['s'] ?? null) ? $data['s'] : null] : null;
     }
 
     public function clear(Request $request, Response $response): void

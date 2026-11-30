@@ -5,6 +5,7 @@ const TYPE = 'application/x-mailbox';
 
 export default class extends Controller {
     static targets = ['form', 'uids', 'folder'];
+    static values = { base: String };
 
     connect() {
         this.abort = new AbortController();
@@ -51,7 +52,7 @@ export default class extends Controller {
         item.classList.remove('is-target');
         const { folder, uids } = JSON.parse(data);
         if (folder === item.dataset.folder) return;
-        this.formTarget.action = `/actions/${folder.split('/').map(encodeURIComponent).join('/')}`;
+        this.formTarget.action = `${this.baseValue}/actions/${folder.split('/').map(encodeURIComponent).join('/')}`;
         this.uidsTarget.value = uids;
         this.folderTarget.value = item.dataset.folder;
         this.formTarget.requestSubmit();

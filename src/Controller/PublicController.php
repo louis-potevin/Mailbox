@@ -6,8 +6,11 @@ namespace App\Controller;
 
 use App\Api\OpenApi;
 use App\Api\PublicUrl;
+use App\Billing\Billing;
 use App\Documentation\Documentation;
+use App\Documentation\Legal;
 use App\Repository\InstanceSettingsRepository;
+use App\Repository\PlanRepository;
 use App\Server\MailServerAgent;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -35,23 +38,68 @@ final class PublicController extends AbstractController
 
     #[Route('/', name: 'app_root', methods: ['GET'])]
     #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => 'en|fr'], methods: ['GET'])]
-    public function home(MailServerAgent $agent): Response
+    public function home(MailServerAgent $agent, PlanRepository $plans, Billing $billing): Response
     {
         $settings = $this->instance->current();
         if (!$settings->homePage) {
             return $this->redirectToRoute($this->isGranted('ROLE_USER') ? 'app_mailbox' : 'app_login');
         }
 
-        return $this->render('public/home.html.twig', ['domain' => $this->domain, 'agent' => $agent->isConfigured(), 'settings' => $settings, 'mcp' => $this->url->mcp(), 'api' => $this->url->api()]);
+        return $this->render('public/home.html.twig', ['domain' => $this->domain, 'agent' => $agent->isConfigured(), 'settings' => $settings, 'offers' => $settings->plansEnabled ? $plans->offered() : [], 'payable' => $billing->isAvailable(), 'mcp' => $this->url->mcp(), 'api' => $this->url->api()]);
     }
 
-    #[Route('/docs/{page}', name: 'app_docs', requirements: ['page' => '[a-z]+'], defaults: ['page' => 'start'], methods: ['GET'])]
-    #[Route('/{_locale}/docs/{page}', name: 'app_docs_locale', requirements: ['_locale' => 'en|fr', 'page' => '[a-z]+'], defaults: ['page' => 'start'], methods: ['GET'])]
+    /** Help centre. */
+    #[Route('/docs', name: 'app_help', methods: ['GET'], priority: 2)]
+    #[Route('/{_locale}/docs', name: 'app_help_locale', requirements: ['_locale' => 'en|fr'], methods: ['GET'], priority: 2)]
+    public function help(Request $request): Response
+    {
+        $query = mb_substr(trim($request->query->getString('q')), 0, 200);
+
+        return $this->render('public/help.html.twig', [
+            'menu' => $this->documentation->menu($request->getLocale()),
+            'query' => $query,
+            'results' => '' === $query ? [] : $this->documentation->search($request->getLocale(), $query, 20),
+            'documentation' => $this->documentation,
+        ]);
+    }
+
+    /** Answers while typing. */
+    #[Route('/docs/search', name: 'app_docs_search', methods: ['GET'], priority: 2)]
+    #[Route('/{_locale}/docs/search', name: 'app_docs_search_locale', requirements: ['_locale' => 'en|fr'], methods: ['GET'], priority: 2)]
+    public function search(Request $request): JsonResponse
+    {
+        $locale = $request->getLocale();
+        $results = array_map(fn (array $r): array => [
+            'url' => $this->generateUrl('app_docs_locale', ['_locale' => $locale, 'page' => $r['page']]).('' === $r['id'] ? '' : '#'.$r['id']),
+            'title' => '' === $r['section'] ? $r['title'] : $r['section'],
+            'page' => $r['title'],
+            'text' => $r['text'],
+        ], $this->documentation->search($locale, $request->query->getString('q'), 8));
+
+        return new JsonResponse($results, headers: ['Cache-Control' => 'public, max-age=300']);
+    }
+
+    #[Route('/docs/{page}', name: 'app_docs', requirements: ['page' => '[a-z]+'], methods: ['GET'])]
+    #[Route('/{_locale}/docs/{page}', name: 'app_docs_locale', requirements: ['_locale' => 'en|fr', 'page' => '[a-z]+'], methods: ['GET'])]
     public function docs(string $page, Request $request): Response
     {
         $content = $this->documentation->page($request->getLocale(), $page) ?? throw new NotFoundHttpException();
+        $pages = $this->documentation->pages();
+        $at = (int) array_search($page, $pages, true);
 
-        return $this->render('public/docs.html.twig', ['page' => $page, 'content' => $content, 'menu' => $this->documentation->menu($request->getLocale()), 'groups' => 'reference' === $page ? OpenApi::groups() : [], 'api' => $this->url->api()]);
+        return $this->render('public/docs.html.twig', [
+            'page' => $page, 'content' => $content, 'menu' => $this->documentation->menu($request->getLocale()), 'groups' => 'reference' === $page ? OpenApi::groups() : [], 'api' => $this->url->api(),
+            'previous' => $pages[$at - 1] ?? null, 'next' => $pages[$at + 1] ?? null,
+        ]);
+    }
+
+    #[Route('/legal/{page}', name: 'app_legal', requirements: ['page' => '[a-z]+'], defaults: ['page' => 'notice'], methods: ['GET'])]
+    #[Route('/{_locale}/legal/{page}', name: 'app_legal_locale', requirements: ['_locale' => 'en|fr', 'page' => '[a-z]+'], defaults: ['page' => 'notice'], methods: ['GET'])]
+    public function legal(string $page, Request $request, Legal $legal): Response
+    {
+        $content = $legal->page($request->getLocale(), $page) ?? throw new NotFoundHttpException();
+
+        return $this->render('public/legal.html.twig', ['page' => $page, 'content' => $content, 'menu' => $legal->menu($request->getLocale())]);
     }
 
     /** Addresses given by the API in its errors. */
@@ -76,7 +124,7 @@ final class PublicController extends AbstractController
     public function robots(): Response
     {
         $text = $this->instance->current()->indexable
-            ? "User-agent: *\nAllow: /$\nAllow: /en$\nAllow: /fr$\nAllow: /docs\nAllow: /en/docs\nAllow: /fr/docs\nAllow: /assets/\nAllow: /theme.css\nAllow: /register$\nDisallow: /\n\nSitemap: ".$this->url->base()."/sitemap.xml\n"
+            ? "User-agent: *\nAllow: /$\nAllow: /en$\nAllow: /fr$\nAllow: /docs\nAllow: /en/docs\nAllow: /fr/docs\nAllow: /legal\nAllow: /en/legal\nAllow: /fr/legal\nAllow: /pricing\nAllow: /en/pricing\nAllow: /fr/pricing\nAllow: /assets/\nAllow: /theme.css\nAllow: /register$\nDisallow: /\n\nSitemap: ".$this->url->base()."/sitemap.xml\n"
             : "User-agent: *\nDisallow: /\n";
 
         return self::text($text);
@@ -89,8 +137,15 @@ final class PublicController extends AbstractController
             throw new NotFoundHttpException();
         }
         $pages = $this->instance->current()->homePage ? [''] : [];
+        $pages[] = '/docs';
         foreach ($this->documentation->pages() as $page) {
-            $pages[] = '/docs'.('start' === $page ? '' : '/'.$page);
+            $pages[] = '/docs/'.$page;
+        }
+        foreach (Legal::pages() as $page) {
+            $pages[] = '/legal/'.$page;
+        }
+        if ($this->instance->current()->plansEnabled) {
+            $pages[] = '/pricing';
         }
         $response = $this->render('public/sitemap.xml.twig', ['base' => $this->url->base(), 'pages' => $pages]);
         $response->headers->set('Content-Type', 'application/xml');

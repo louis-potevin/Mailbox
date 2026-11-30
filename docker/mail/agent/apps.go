@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"os/user"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -19,11 +20,11 @@ import (
 
 // ---- Application passwords -----------------------------------------------------
 //
-// One line each: "address id usage {SHA256}hash", read by Dovecot through
-// dovecot/app-passwords.lua. They are long and random, so a plain digest is
+// One file per account, one line each: "id usage {SHA256}hash", read by Dovecot
+// through dovecot/app-passwords.lua. They are long and random, so a plain digest is
 // enough (there is nothing to guess) and keeps every connection fast.
 
-const appPasswordsFile = "/var/lib/mailbox/app-passwords"
+const appsDirectory = "/var/lib/mailbox/apps"
 
 var (
 	appsLock  sync.Mutex
@@ -49,16 +50,16 @@ func (p appPassword) line() (string, error) {
 		return "", userError("Application passwords need at least 20 characters.")
 	}
 	sum := sha256.Sum256([]byte(p.Password))
-	return fmt.Sprintf("%s %s %s {SHA256}%s\n", p.Address, p.ID, p.Usage, base64.StdEncoding.EncodeToString(sum[:])), nil
+	return fmt.Sprintf("%s %s {SHA256}%s\n", p.ID, p.Usage, base64.StdEncoding.EncodeToString(sum[:])), nil
 }
 
-// withoutApp drops the lines of one application password, or of all those of
-// the address when the id is empty.
-func withoutApp(content, address, id string) string {
+// withoutApp drops the line of one application password, or all of them when
+// the id is empty.
+func withoutApp(content, id string) string {
 	var kept strings.Builder
 	for line := range strings.Lines(content) {
 		f := strings.Fields(line)
-		if len(f) != 4 || f[0] == address && (id == "" || f[1] == id) {
+		if len(f) != 3 || id == "" || f[0] == id {
 			continue
 		}
 		kept.WriteString(line)
@@ -66,9 +67,22 @@ func withoutApp(content, address, id string) string {
 	return kept.String()
 }
 
-func writeApps(content string) error {
-	if err := writeFile(appPasswordsFile, []byte(content), 0o640); err != nil {
+// changeApps rewrites the file of an account; the address was checked, so it
+// can be the name of a file.
+func changeApps(address string, f func(content string) string) error {
+	appsLock.Lock()
+	defer appsLock.Unlock()
+	path := filepath.Join(appsDirectory, address)
+	before, err := os.ReadFile(path)
+	if err != nil && !os.IsNotExist(err) {
 		return err
+	}
+	after := f(string(before))
+	if after == "" {
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+		return nil
 	}
 	group, err := user.LookupGroup("dovecot")
 	if err != nil {
@@ -78,17 +92,10 @@ func writeApps(content string) error {
 	if err != nil {
 		return err
 	}
-	return os.Chown(appPasswordsFile, 0, gid)
-}
-
-func changeApps(f func(content string) string) error {
-	appsLock.Lock()
-	defer appsLock.Unlock()
-	content, err := os.ReadFile(appPasswordsFile)
-	if err != nil && !os.IsNotExist(err) {
+	if err := writeFile(path, []byte(after), 0o640); err != nil {
 		return err
 	}
-	return writeApps(f(string(content)))
+	return os.Chown(path, 0, gid)
 }
 
 func createApp(_ context.Context, in appPassword) (empty, error) {
@@ -96,12 +103,14 @@ func createApp(_ context.Context, in appPassword) (empty, error) {
 	if err != nil {
 		return empty{}, err
 	}
-	return empty{}, changeApps(func(c string) string { return withoutApp(c, in.Address, in.ID) + line })
+	return empty{}, changeApps(in.Address, func(c string) string { return withoutApp(c, in.ID) + line })
 }
 
 type appReference struct {
 	Address string `json:"address"`
 	ID      string `json:"id"`
+	// Connections opened with it stay: for web sessions, which last a moment.
+	Quiet bool `json:"quiet"`
 }
 
 func deleteApp(ctx context.Context, in appReference) (empty, error) {
@@ -111,11 +120,12 @@ func deleteApp(ctx context.Context, in appReference) (empty, error) {
 	if in.ID != "" && !idPattern.MatchString(in.ID) {
 		return empty{}, userError("Unknown application password.")
 	}
-	if err := changeApps(func(c string) string { return withoutApp(c, in.Address, in.ID) }); err != nil {
+	if err := changeApps(in.Address, func(c string) string { return withoutApp(c, in.ID) }); err != nil {
 		return empty{}, err
 	}
-	// Connections opened with it end now.
-	_, _ = run(ctx, "", "doveadm", "kick", in.Address)
+	if !in.Quiet {
+		_, _ = run(ctx, "", "doveadm", "kick", in.Address)
+	}
 	return empty{}, nil
 }
 

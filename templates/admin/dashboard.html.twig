@@ -59,4 +59,7 @@
             {% endif %}
         </section>
     </div>
+    {% if status and status.stored ?? 0 > 0 %}
+        <p class="muted">{{ 'Messages weigh {stored} and take {disk} on disk, compressed without loss.'|trans({stored: status.stored|file_size, disk: status.on_disk|file_size}) }}{% if status.stored > status.on_disk %} {{ '{n} % saved.'|trans({n: (100 - 100 * status.on_disk / status.stored)|round}) }}{% endif %}</p>
+    {% endif %}
 {% endblock %}

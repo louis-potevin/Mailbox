@@ -1,0 +1,41 @@
+{% extends 'public/_layout.html.twig' %}
+{% set here = '/pricing' %}
+
+{% block title %}{{ 'Plans'|trans }} · {{ instance().name }}{% endblock %}
+{% block description %}{{ 'A free mailbox, and plans for those who need more: storage, other mailboxes, transfers.'|trans }}{% endblock %}
+
+{% block main %}
+<main class="home">
+    <section class="pricing-head">
+        <h1>{{ 'Free to use. Paid to do more.'|trans }}</h1>
+        <p>{{ 'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.'|trans }}</p>
+        {{ include('public/_plans.html.twig') }}
+        <p class="pricing__promise">{{ 'Prices include tax. 14 days to change your mind, fully refunded. Cancelled in two clicks.'|trans }}{% if not payable %} {{ 'Payment is not open yet.'|trans }}{% endif %}</p>
+    </section>
+    <section class="compare">
+        <h2>{{ 'In detail'|trans }}</h2>
+        <div class="compare__scroll" tabindex="0"><table class="table">
+            <thead><tr><td></td>{% for p in offers %}<th scope="col">{{ p.name }}</th>{% endfor %}</tr></thead>
+            <tbody>
+                <tr><th scope="row">{{ 'Storage'|trans }}</th>{% for p in offers %}<td>{{ (p.quotaMb * 1048576)|file_size }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'Other mailboxes, each apart'|trans }}</th>{% for p in offers %}<td>{{ p.spaces ?: '–' }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'Transfer from another provider'|trans }}</th>{% for p in offers %}<td>{{ (p.continuousTransfers ? 'Once or continuously' : 'Once')|trans }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'Messages sent per hour'|trans }}</th>{% for p in offers %}<td>{{ p.sendPerHour }}</td>{% endfor %}</tr>
+                <tr><th scope="row">{{ 'API and AI assistants'|trans }}</th>{% for p in offers %}<td>{{ (p.api ? 'Yes' : 'No')|trans }}</td>{% endfor %}</tr>
+                {% for line in ['Two-step verification and application passwords', 'Clean-up, filters, labels, your own themes', 'Any mail program (IMAP, SMTP)', 'Full export at any time', 'No advertising, no trackers'] %}<tr><th scope="row">{{ line|trans }}</th>{% for p in offers %}<td>{{ 'Yes'|trans }}</td>{% endfor %}</tr>{% endfor %}
+            </tbody>
+        </table></div>
+    </section>
+    <section class="questions" aria-labelledby="questions">
+        <h2 id="questions">{{ 'Questions'|trans }}</h2>
+        {% for q, a in {
+            'What happens when I reach my storage?': 'You are warned before. Then new messages are refused until you free some room; nothing is erased.',
+            'And if I stop paying?': 'Your mailbox and messages stay, on the free plan. Other mailboxes beyond it close without being erased.',
+            'Why can the free plan be generous?': 'Messages are compressed on disk without any loss, so a mailbox takes less room than what it holds. And paid plans keep the service going, not advertising.',
+            'Who sees my card?': 'Only Stripe, which takes the payment. Its number never reaches us.',
+        } %}
+            <details><summary>{{ q|trans }}</summary><p>{{ a|trans }}</p></details>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

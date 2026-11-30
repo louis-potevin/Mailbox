@@ -66,7 +66,7 @@ final class SettingsController extends AbstractController
     #[Route('/appearance', name: 'app_settings_appearance', methods: ['GET', 'POST'])]
     public function appearance(Request $request): Response
     {
-        $address = $this->address();
+        $address = $this->owner();
         $settings = $this->settings->forAddress($address);
 
         if ($request->isMethod('POST')) {
@@ -133,7 +133,7 @@ final class SettingsController extends AbstractController
     {
         $this->checkToken($request);
         $payload = $request->getPayload();
-        $address = $this->address();
+        $address = $this->owner();
         $id = $payload->getInt('id');
         $theme = $id > 0 ? $this->ownTheme($id) : null;
         $scheme = Scheme::tryFrom($payload->getString('scheme')) ?? throw new BadRequestHttpException('Unknown scheme.');
@@ -222,7 +222,7 @@ final class SettingsController extends AbstractController
                 $tokens[$token->value] = $value;
             }
         }
-        $theme = new CustomTheme((string) ($data['name'] ?? 'Imported theme'), $scheme, $tokens, $this->address());
+        $theme = new CustomTheme((string) ($data['name'] ?? 'Imported theme'), $scheme, $tokens, $this->owner());
         $this->customThemes->save($theme);
         $this->addFlash('saved', 'Theme imported');
 
@@ -234,7 +234,7 @@ final class SettingsController extends AbstractController
     #[Route('/account', name: 'app_settings_account', methods: ['GET', 'POST'])]
     public function account(Request $request): Response
     {
-        $settings = $this->settings->forAddress($this->address());
+        $settings = $this->settings->forAddress($this->owner());
         if ($request->isMethod('POST')) {
             $this->checkToken($request);
             $p = $request->getPayload();
@@ -256,7 +256,7 @@ final class SettingsController extends AbstractController
     #[Route('/reading', name: 'app_settings_reading', methods: ['GET', 'POST'])]
     public function reading(Request $request): Response
     {
-        $settings = $this->settings->forAddress($this->address());
+        $settings = $this->settings->forAddress($this->owner());
         if ($request->isMethod('POST')) {
             $this->checkToken($request);
             $p = $request->getPayload();
@@ -307,7 +307,7 @@ final class SettingsController extends AbstractController
     #[Route('/labels', name: 'app_settings_labels', methods: ['GET', 'POST'])]
     public function labels(Request $request): Response
     {
-        $address = $this->address();
+        $address = $this->owner();
         if ($request->isMethod('POST')) {
             $this->checkToken($request);
             $p = $request->getPayload();
@@ -345,7 +345,7 @@ final class SettingsController extends AbstractController
     #[Route('/blocked', name: 'app_settings_blocked', methods: ['GET', 'POST'])]
     public function blocked(Request $request): Response
     {
-        $address = $this->address();
+        $address = $this->owner();
         if ($request->isMethod('POST')) {
             $this->checkToken($request);
             $p = $request->getPayload();
@@ -392,14 +392,14 @@ final class SettingsController extends AbstractController
     #[Route('/filters', name: 'app_settings_filters', methods: ['GET'])]
     public function filters(): Response
     {
-        return $this->section('filters', ['filters' => $this->filters->forOwner($this->address()), 'agent' => $this->agent->isConfigured()]);
+        return $this->section('filters', ['filters' => $this->filters->forOwner($this->owner()), 'agent' => $this->agent->isConfigured()]);
     }
 
     #[Route('/filters/new', name: 'app_settings_filters_new', methods: ['GET'])]
     #[Route('/filters/{id}', name: 'app_settings_filters_edit', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function filter(Request $request, ?int $id = null): Response
     {
-        $filter = null === $id ? new MailFilter($this->address()) : $this->ownFilter($id);
+        $filter = null === $id ? new MailFilter($this->owner()) : $this->ownFilter($id);
         if (null === $id) {
             $from = $request->query->getString('from');
             $filter->name = '' === $from ? '' : 'From '.$from;
@@ -415,7 +415,7 @@ final class SettingsController extends AbstractController
     {
         $this->checkToken($request);
         $p = $request->getPayload();
-        $address = $this->address();
+        $address = $this->owner();
         $filter = $p->getInt('id') > 0 ? $this->ownFilter($p->getInt('id')) : new MailFilter($address);
         $filter->name = trim($p->getString('name'));
         $filter->enabled = $p->getBoolean('enabled');
@@ -451,7 +451,7 @@ final class SettingsController extends AbstractController
     public function filterAction(int $id, string $do, Request $request): RedirectResponse
     {
         $this->checkToken($request);
-        $address = $this->address();
+        $address = $this->owner();
         $filter = $this->ownFilter($id);
         if ('delete' === $do) {
             $this->filters->remove($filter);
@@ -482,7 +482,7 @@ final class SettingsController extends AbstractController
     #[Route('/vacation', name: 'app_settings_vacation', methods: ['GET', 'POST'])]
     public function vacation(Request $request): Response
     {
-        $settings = $this->settings->forAddress($this->address());
+        $settings = $this->settings->forAddress($this->owner());
         if ($request->isMethod('POST')) {
             $this->checkToken($request);
             $p = $request->getPayload();
@@ -498,7 +498,7 @@ final class SettingsController extends AbstractController
                 return $this->section('vacation', ['settings' => $settings, 'agent' => $this->agent->isConfigured()], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
             $response = $this->saveSettings($settings, 'vacation', $settings->vacationEnabled ? 'Automatic reply turned on' : 'Automatic reply saved');
-            $this->agent->syncUserRules($this->address());
+            $this->agent->syncUserRules($this->owner());
 
             return $response;
         }
@@ -548,7 +548,7 @@ final class SettingsController extends AbstractController
             'fields' => MailFilter::FIELDS,
             'operators' => MailFilter::OPERATORS,
             'actions' => MailFilter::ACTIONS,
-            'labels' => $this->labels->forOwner($this->address()),
+            'labels' => $this->labels->forOwner($this->owner()),
         ], $status);
     }
 
@@ -592,7 +592,7 @@ final class SettingsController extends AbstractController
     private function ownTheme(int $id): CustomTheme
     {
         $theme = $this->customThemes->find($id);
-        if (null === $theme || $theme->getOwner() !== mb_strtolower($this->address())) {
+        if (null === $theme || $theme->getOwner() !== mb_strtolower($this->owner())) {
             throw new NotFoundHttpException();
         }
 
@@ -602,7 +602,7 @@ final class SettingsController extends AbstractController
     private function ownLabel(int $id): Label
     {
         $label = $this->labels->find($id);
-        if (null === $label || $label->owner !== mb_strtolower($this->address())) {
+        if (null === $label || $label->owner !== mb_strtolower($this->owner())) {
             throw new NotFoundHttpException();
         }
 
@@ -612,7 +612,7 @@ final class SettingsController extends AbstractController
     private function ownFilter(int $id): MailFilter
     {
         $filter = $this->filters->find($id);
-        if (null === $filter || $filter->owner !== mb_strtolower($this->address())) {
+        if (null === $filter || $filter->owner !== mb_strtolower($this->owner())) {
             throw new NotFoundHttpException();
         }
 
@@ -626,11 +626,12 @@ final class SettingsController extends AbstractController
         }
     }
 
-    private function address(): string
+    /** Owner of what is shown: the account, or the space being used. */
+    private function owner(): string
     {
         $user = $this->getUser();
         \assert($user instanceof MailUser);
 
-        return $user->getAddress();
+        return $user->dataKey();
     }
 }

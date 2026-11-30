@@ -48,7 +48,7 @@
         </div>
         <nav class="auth__languages" aria-label="{{ 'Site'|trans }}">
             {% if inst.registration == 'open' %}<a href="{{ path('app_register') }}">{{ 'Create an account'|trans }}</a>{% endif %}
-            <a href="{{ path('app_docs') }}">{{ 'Documentation'|trans }}</a>
+            <a href="{{ path('app_help') }}">{{ 'Documentation'|trans }}</a>
         </nav>
         <nav class="auth__languages" aria-label="{{ 'Language'|trans }}">
             {% for code, name in {en: 'English', fr: 'Français'} %}<a href="{{ path('app_locale', {locale: code}) }}" lang="{{ code }}" {% if app.request.locale == code %}aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}

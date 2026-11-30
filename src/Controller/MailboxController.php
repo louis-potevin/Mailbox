@@ -65,7 +65,7 @@ final class MailboxController extends AbstractController
         }
         $size = $request->getPayload()->getInt('size');
         if (\in_array($size, UserSettings::PAGE_SIZES, true)) {
-            $settings = $this->settings->forAddress($this->address());
+            $settings = $this->settings->forAddress($this->owner());
             $settings->pageSize = $size;
             $this->settings->save($settings);
         }
@@ -80,7 +80,7 @@ final class MailboxController extends AbstractController
     {
         $filter = \in_array($request->query->getString('filter'), ['unread', 'starred'], true) ? $request->query->getString('filter') : 'all';
         $criteria = $this->listCriteria($query, $filter);
-        $settings = $this->settings->forAddress($this->address());
+        $settings = $this->settings->forAddress($this->owner());
         // A search shows the messages it found, not whole conversations.
         $conversations = $query->isEmpty() && 'all' === $filter && !$folder->is('\\Drafts')
             && $settings->conversationView;
@@ -147,7 +147,7 @@ final class MailboxController extends AbstractController
     #[Route('/message/{uid}/{path}', name: 'app_message', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function message(int $uid, string $path, Request $request): Response
     {
-        $settings = $this->settings->forAddress($this->address());
+        $settings = $this->settings->forAddress($this->owner());
         $showImages = $request->query->getBoolean('images') || $settings->alwaysShowImages;
         try {
             $message = $this->reader->message($path, $uid, $showImages, 'always' === $settings->markAsRead);
@@ -183,7 +183,7 @@ final class MailboxController extends AbstractController
     #[Route('/part/{uid}/{path}', name: 'app_message_part', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function part(int $uid, string $path, Request $request): Response
     {
-        $settings = $this->settings->forAddress($this->address());
+        $settings = $this->settings->forAddress($this->owner());
         $showImages = $request->query->getBoolean('images') || $settings->alwaysShowImages;
         try {
             $message = $this->reader->message($path, $uid, $showImages, 'always' === $settings->markAsRead);
@@ -226,7 +226,7 @@ final class MailboxController extends AbstractController
     #[Route('/body/{uid}/{path}', name: 'app_message_body', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function body(int $uid, string $path, Request $request): Response
     {
-        $images = $request->query->getBoolean('images') || $this->settings->forAddress($this->address())->alwaysShowImages;
+        $images = $request->query->getBoolean('images') || $this->settings->forAddress($this->owner())->alwaysShowImages;
         try {
             $message = $this->reader->message($path, $uid, $images, false);
         } catch (\InvalidArgumentException $e) {
@@ -397,7 +397,7 @@ final class MailboxController extends AbstractController
 
     private function criteria(SearchQuery $query): SearchCriteria
     {
-        $address = $this->address();
+        $address = $this->owner();
 
         return $query->criteria(fn (string $name): ?string => $this->labels->findByName($address, $name)?->keyword);
     }
@@ -411,7 +411,7 @@ final class MailboxController extends AbstractController
     private function neighbour(string $path, array $uids): ?int
     {
         try {
-            $page = $this->reader->page($path, 1, null, $this->settings->forAddress($this->address())->conversationView);
+            $page = $this->reader->page($path, 1, null, $this->settings->forAddress($this->owner())->conversationView);
         } catch (\InvalidArgumentException) {
             return null;
         }
@@ -427,19 +427,20 @@ final class MailboxController extends AbstractController
     private function ownLabel(int $id): Label
     {
         $label = $this->labels->find($id);
-        if (null === $label || $label->owner !== mb_strtolower($this->address())) {
+        if (null === $label || $label->owner !== mb_strtolower($this->owner())) {
             throw new NotFoundHttpException();
         }
 
         return $label;
     }
 
-    private function address(): string
+    /** Owner of what is shown: the account, or the space being used. */
+    private function owner(): string
     {
         $user = $this->getUser();
         \assert($user instanceof MailUser);
 
-        return $user->getAddress();
+        return $user->dataKey();
     }
 
     private static function asciiName(string $name): string

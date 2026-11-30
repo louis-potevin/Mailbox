@@ -66,13 +66,12 @@ class WebSessionRepository extends ServiceEntityRepository
         return 0 === (int) $seen['total'] || (int) $seen['same'] > 0;
     }
 
-    public function endAll(string $owner, ?string $exceptId = null): int
+    /**
+     * @return list<WebSession>
+     */
+    public function idle(): array
     {
-        return (int) $this->createQueryBuilder('s')->update()
-            ->set('s.endedAt', ':now')->setParameter('now', new \DateTimeImmutable(), 'datetime_immutable')
-            ->where('s.owner = :owner AND s.endedAt IS NULL AND s.id <> :except')
-            ->setParameter('owner', mb_strtolower($owner))->setParameter('except', null === $exceptId ? '' : hash('sha256', $exceptId))
-            ->getQuery()->execute();
+        return array_values($this->createQueryBuilder('s')->where('s.endedAt IS NULL AND s.seenAt < :limit')->setParameter('limit', new \DateTimeImmutable('-1 day'))->getQuery()->getResult());
     }
 
     public function purge(): void

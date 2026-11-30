@@ -37,7 +37,7 @@ final readonly class LocaleListener
         }
         $request = $event->getRequest();
         $user = $this->security->getUser();
-        $choice = $user instanceof MailUser ? $this->settings->forAddress($user->getAddress())->language : 'auto';
+        $choice = $user instanceof MailUser ? $this->settings->forAddress($user->dataKey())->language : 'auto';
         // Public pages have an address per language (/fr/docs).
         $path = $request->attributes->getString('_locale');
         if (\in_array($path, self::LOCALES, true)) {

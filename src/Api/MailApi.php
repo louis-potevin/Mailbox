@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Api;
 
+use App\Billing\SendLimit;
 use App\Compose\ComposeException;
 use App\Compose\Composer;
 use App\Compose\Draft;
@@ -24,9 +25,7 @@ use App\Mail\SenderStat;
 use App\Repository\ContactRepository;
 use App\Repository\LabelRepository;
 use App\Repository\UserSettingsRepository;
-use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
-use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /**
@@ -50,7 +49,7 @@ final class MailApi
         private readonly ContactRepository $contacts,
         private readonly UserSettingsRepository $settings,
         private readonly ValidatorInterface $validator,
-        #[Target('send_mail')] private readonly RateLimiterFactoryInterface $sendLimiter,
+        private readonly SendLimit $sendLimit,
     ) {
     }
 
@@ -152,7 +151,7 @@ final class MailApi
             $start = false === $at ? min($offset, \count($uids)) : $at + 1;
         }
         $page = \array_slice($uids, $start, $limit);
-        $labels = $this->labels->byKeyword($this->mailbox->address());
+        $labels = $this->labels->byKeyword($this->mailbox->owner());
         $data = array_map(fn (MessageSummary $m): array => $this->summary($m, $validity, $labels), $this->reader->summaries($client, $page, $folder->path));
         $end = $start + \count($page);
 
@@ -166,7 +165,7 @@ final class MailApi
     {
         [$path, $uid] = $this->resolveMessage($id);
         $message = $this->guard(fn (): MessageView => $this->reader->message($path, $uid, false, false), true);
-        $labels = $this->labels->byKeyword($this->mailbox->address());
+        $labels = $this->labels->byKeyword($this->mailbox->owner());
 
         return [
             'id' => $id,
@@ -182,7 +181,7 @@ final class MailApi
             'draft' => $message->draft,
             'labels' => self::labelNames($message->keywords, $labels),
             'sender_verified' => match ($message->authentication) {
-                'pass' => true, 'fail' => false, default => null
+                'pass' => true, 'fail' => false, default => null,
             },
             'unsubscribe' => $message->unsubscribe,
             'message_id' => $message->messageId,
@@ -296,7 +295,7 @@ final class MailApi
 
                 return ['id' => null === $drafts ? null : $this->messageId($drafts->path, $uid), 'status' => 'draft'];
             }
-            if (!$this->sendLimiter->create(mb_strtolower($address))->consume()->isAccepted()) {
+            if (!$this->sendLimit->allows($address)) {
                 throw new ApiProblem(429, 'send-limited', 'Too many messages sent in the last hour.', ['Retry-After' => '600']);
             }
             $this->composer->send($draft, $settings);
@@ -316,7 +315,7 @@ final class MailApi
      */
     public function labels(): array
     {
-        return array_map(self::label(...), $this->labels->forOwner($this->mailbox->address()));
+        return array_map(self::label(...), $this->labels->forOwner($this->mailbox->owner()));
     }
 
     /**
@@ -324,11 +323,11 @@ final class MailApi
      */
     public function createLabel(string $name): array
     {
-        $label = new Label($this->mailbox->address());
+        $label = new Label($this->mailbox->owner());
         $label->name = trim($name);
         $label->hue = random_int(0, 11);
         $this->check($label);
-        if (null !== $this->labels->findByName($this->mailbox->address(), $label->name)) {
+        if (null !== $this->labels->findByName($this->mailbox->owner(), $label->name)) {
             throw new ApiProblem(409, 'conflict', 'A label with this name already exists.');
         }
         $this->labels->save($label);
@@ -353,7 +352,7 @@ final class MailApi
      */
     public function contacts(string $search): array
     {
-        return array_map(self::contact(...), $this->contacts->forOwner($this->mailbox->address(), $search));
+        return array_map(self::contact(...), $this->contacts->forOwner($this->mailbox->owner(), $search));
     }
 
     /**
@@ -363,7 +362,7 @@ final class MailApi
      */
     public function saveContact(?int $id, array $input): array
     {
-        $contact = null === $id ? new Contact($this->mailbox->address()) : $this->ownContact($id);
+        $contact = null === $id ? new Contact($this->mailbox->owner()) : $this->ownContact($id);
         foreach (['address', 'name', 'organization', 'phone', 'notes'] as $field) {
             if (isset($input[$field])) {
                 $value = trim(self::text($input, $field));
@@ -419,7 +418,7 @@ final class MailApi
 
     private function criteria(string $query): SearchCriteria
     {
-        return SearchQuery::parse($query)->criteria(fn (string $name): ?string => $this->labels->findByName($this->mailbox->address(), $name)?->keyword);
+        return SearchQuery::parse($query)->criteria(fn (string $name): ?string => $this->labels->findByName($this->mailbox->owner(), $name)?->keyword);
     }
 
     /**
@@ -435,7 +434,7 @@ final class MailApi
             return [$name, $this->resolveFolder((string) $target)->path];
         }
         if ('label' === $name || 'unlabel' === $name) {
-            $label = ctype_digit((string) $target) ? $this->labels->find((int) $target) : $this->labels->findByName($this->mailbox->address(), (string) $target);
+            $label = ctype_digit((string) $target) ? $this->labels->find((int) $target) : $this->labels->findByName($this->mailbox->owner(), (string) $target);
             if (null === $label || $label->owner !== mb_strtolower($this->mailbox->address())) {
                 throw ApiProblem::notFound('This label');
             }

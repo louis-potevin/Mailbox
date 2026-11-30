@@ -46,6 +46,12 @@ class WebSession
         $this->createdAt = $this->seenAt = new \DateTimeImmutable();
     }
 
+    /** Its password on the mail server. */
+    public function passwordId(): string
+    {
+        return 'web'.substr($this->id, 0, 24);
+    }
+
     public function isOpen(): bool
     {
         return null === $this->endedAt;

@@ -43,6 +43,7 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
         private readonly MailPassword $passwords,
         private readonly TwoFactorRepository $twoFactor,
         private readonly Sudo $sudo,
+        private readonly AccountKeys $keys,
         private readonly UrlGeneratorInterface $urls,
         private readonly MailServerAgent $agent,
     ) {
@@ -76,7 +77,8 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
         $target = $this->getTargetPath($request->getSession(), $firewallName) ?? $this->urls->generate('app_mailbox');
         $response = new RedirectResponse($target);
         // What the mail server accepted: not always what was typed (MailPassword).
-        $this->vault->store($request, $response, $this->accepted ?? throw new \LogicException('Not checked.'));
+        $password = $this->accepted ?? throw new \LogicException('Not checked.');
+        $this->vault->store($request, $response, $password, $this->keys->open($token->getUserIdentifier(), $password));
         $this->accepted = null;
         $this->sudo->grant($request);
 

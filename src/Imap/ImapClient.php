@@ -42,17 +42,17 @@ final class ImapClient
      *
      * @throws ImapException
      */
-    public static function connect(string $host, int $port, string $encryption, bool $verifyTls, int $timeout = 15): self
+    public static function connect(string $host, int $port, string $encryption, bool $verifyTls, int $timeout = 15, ?string $peerName = null): self
     {
         $context = stream_context_create(['ssl' => [
             'verify_peer' => $verifyTls,
             'verify_peer_name' => $verifyTls,
             'allow_self_signed' => !$verifyTls,
-            'peer_name' => $host,
+            'peer_name' => $peerName ?? $host,
             'SNI_enabled' => true,
         ]]);
         $scheme = 'ssl' === $encryption ? 'tls' : 'tcp';
-        $stream = @stream_socket_client(\sprintf('%s://%s:%d', $scheme, $host, $port), $errno, $error, $timeout, \STREAM_CLIENT_CONNECT, $context);
+        $stream = @stream_socket_client(\sprintf('%s://%s:%d', $scheme, str_contains($host, ':') ? '['.$host.']' : $host, $port), $errno, $error, $timeout, \STREAM_CLIENT_CONNECT, $context);
         if (false === $stream) {
             throw new ConnectionFailed(\sprintf('Cannot reach %s:%d (%s).', $host, $port, $error ?: 'unknown error'));
         }

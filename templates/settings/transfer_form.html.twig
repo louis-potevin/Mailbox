@@ -1,0 +1,45 @@
+{% extends 'settings/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block title %}{{ 'Transfer'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <p class="breadcrumb"><a href="{{ path('app_settings_transfer') }}">{{ 'Transfer'|trans }}</a></p>
+        <h1>{{ account.address ?: 'New transfer'|trans }}</h1>
+    </header>
+    {% if note == 'unsupported' %}<p class="notice notice--warning">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ 'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.'|trans }}</span></p>
+        {% elseif note == 'app-password' %}<p class="notice">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'This provider wants a password made for applications: create one in its security settings, and use it here.'|trans }}</span></p>{% endif %}
+    {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
+    <form class="form" method="post" action="{{ app.request.requestUri }}" data-turbo="false">
+        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+        {% if not known %}
+        <section class="setting">
+            <h2>{{ 'Access'|trans }}</h2>
+            <div class="field-grid">
+                <div class="field"><label for="address">{{ 'Address'|trans }}</label><input class="input" type="email" id="address" name="address" value="{{ account.address }}" autocomplete="off" required></div>
+                <div class="field"><label for="password">{{ 'Password of this mailbox'|trans }}</label><input class="input" type="password" id="password" name="password" autocomplete="new-password" required autofocus></div>
+            </div>
+            <details class="disclosure" {{ error ? 'open' }}>
+                <summary>{{ 'Servers'|trans }}{% if account.imapHost %} <span class="muted">({{ account.imapHost }})</span>{% endif %}</summary>
+                <div class="field"><label for="username">{{ 'User name'|trans }}</label><input class="input" id="username" name="username" value="{{ account.username }}" autocapitalize="none" spellcheck="false" autocomplete="off"></div>
+                <div class="field-grid">
+                    <div class="field"><label for="imap_host">{{ 'Receiving server (IMAP)'|trans }}</label><input class="input" id="imap_host" name="imap_host" value="{{ account.imapHost }}" autocapitalize="none" spellcheck="false" required></div>
+                    <div class="field"><label for="imap_port">{{ 'Port'|trans }}</label><select class="input" id="imap_port" name="imap_port"><option value="993" {{ account.imapPort == 993 ? 'selected' }}>993 (TLS)</option><option value="143" {{ account.imapPort == 143 ? 'selected' }}>143 (STARTTLS)</option></select></div>
+                </div>
+            </details>
+        </section>
+        {% endif %}
+        <section class="setting">
+            <h2>{{ 'What to bring'|trans }}</h2>
+            <div class="field form--narrow"><label for="months">{{ 'Messages'|trans }}</label>
+                <select class="input" id="months" name="months"><option value="0">{{ 'All of them'|trans }}</option><option value="3">{{ 'Of the last 3 months'|trans }}</option><option value="12">{{ 'Of the last year'|trans }}</option><option value="36">{{ 'Of the last 3 years'|trans }}</option></select>
+            </div>
+            {{ forms.toggle('label', 'Label them with their address', true, 'To tell them apart, and find them all again.') }}
+            {% if continuous %}{{ forms.toggle('continuous', 'Keep bringing new messages', false, 'Every 5 minutes, until you stop it.') }}
+            {% else %}<p class="field__help">{{ 'Bringing new messages continuously is part of another plan.'|trans }} <a href="{{ path('app_settings_plan') }}">{{ 'See the plans'|trans }}</a></p>{% endif %}
+        </section>
+        <p class="notice">{{ ux_icon('lucide:lock', {class: 'icon'}) }} <span>{{ 'A transfer works while you are away, so its passwords are kept encrypted on the server until it ends, then erased.'|trans }}</span></p>
+        <div class="form__actions"><button class="button button--primary" {{ note == 'unsupported' ? 'disabled' }}>{{ 'Start the transfer'|trans }}</button><a class="button button--ghost" href="{{ path('app_settings_transfer') }}">{{ 'Cancel'|trans }}</a></div>
+    </form>
+{% endblock %}

@@ -1,6 +1,7 @@
 {% set search_action = (current ?? null) ? path('app_folder', {path: current.path}) : path('app_search') %}
-<header class="topbar">
+<header class="topbar" {% if space() %}data-hue="{{ space().hue }}"{% endif %}>
     <button class="icon-button topbar__menu" type="button" data-action="drawer#open" aria-controls="sidebar" aria-label="{{ 'Open the menu'|trans }}">{{ ux_icon('lucide:menu', {class: 'icon'}) }}</button>
+    {% set here = space() %}
     <a class="brand" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a>
 
     <form class="search" role="search" method="get" action="{{ search_action }}" data-turbo-frame="_top">
@@ -32,6 +33,7 @@
     </form>
 
     <div class="topbar__actions">
+        {% if here %}<a class="space-badge" href="{{ path('app_mailbox') }}" data-hue="{{ here.hue }}" title="{{ here.address }}"><span class="dot" data-hue="{{ here.hue }}" aria-hidden="true"></span> {{ here.title }}</a>{% endif %}
         {{ include('layout/_quick.html.twig') }}
         <button class="icon-button" type="button" data-action="shortcuts#help" title="{{ 'Keyboard shortcuts (?)'|trans }}">{{ ux_icon('lucide:keyboard', {class: 'icon'}) }}</button>
         <a class="icon-button" href="{{ path('app_contacts') }}" title="{{ 'Contacts'|trans }}">{{ ux_icon('lucide:users', {class: 'icon'}) }}</a>
@@ -39,21 +41,29 @@
         {% set pop = 'pop-' ~ random(100000, 99999999) %}
 <span class="account">
             <button type="button" popovertarget="{{ pop }}" class="account__button" aria-label="{{ 'Account'|trans }}">
-                <span class="avatar avatar--small">{{ (user_settings().displayName ?: app.user.address)|initials }}</span>
+                <span class="avatar avatar--small">{{ (user_settings().displayName ?: app.user.mailAddress)|initials }}</span>
             </button>
             <div popover id="{{ pop }}" class="popover popover--right account__menu">
                 <div class="account__who">
-                    <span class="avatar">{{ (user_settings().displayName ?: app.user.address)|initials }}</span>
+                    <span class="avatar">{{ (user_settings().displayName ?: app.user.mailAddress)|initials }}</span>
                     <div>
-                        <strong>{{ user_settings().displayName ?: app.user.address }}</strong>
-                        <span>{{ app.user.address }}</span>
+                        <strong>{{ user_settings().displayName ?: app.user.mailAddress }}</strong>
+                        <span>{{ app.user.mailAddress }}</span>
                     </div>
                 </div>
+                <nav class="menu menu--spaces" aria-label="{{ 'Mailboxes'|trans }}">
+                    <a href="/mail" data-turbo="false" {% if not here %}aria-current="true"{% endif %}><span class="space-mark space-mark--small" aria-hidden="true">{{ app.user.address|initials }}</span> <span class="menu__text">{{ app.user.address }}</span>{% if not here %}{{ ux_icon('lucide:check', {class: 'icon menu__check'}) }}{% endif %}</a>
+                    {% for s in spaces() %}
+                        <a href="/s/{{ s.id }}/mail" data-turbo="false" {% if here and here.id == s.id %}aria-current="true"{% endif %}><span class="space-mark space-mark--small" data-hue="{{ s.hue }}" aria-hidden="true">{{ s.title|initials }}</span> <span class="menu__text">{{ s.title }}</span>{% if here and here.id == s.id %}{{ ux_icon('lucide:check', {class: 'icon menu__check'}) }}{% endif %}</a>
+                    {% endfor %}
+                    <a href="/settings/mailboxes" data-turbo="false">{{ ux_icon('lucide:plus', {class: 'icon'}) }} {{ 'Add a mailbox'|trans }}</a>
+                    <hr>
+                </nav>
                 <nav class="menu">
                     <a href="{{ path('app_settings_account') }}">{{ ux_icon('lucide:user', {class: 'icon'}) }} {{ 'Account'|trans }}</a>
                     <a href="{{ path('app_settings_appearance') }}">{{ ux_icon('lucide:palette', {class: 'icon'}) }} {{ 'Appearance'|trans }}</a>
                     <a href="{{ path('app_contacts') }}">{{ ux_icon('lucide:users', {class: 'icon'}) }} {{ 'Contacts'|trans }}</a>
-                    {% if is_granted('ROLE_ADMIN') %}
+                    {% if is_granted('ROLE_ADMIN') and not here %}
                         <a href="{{ path('app_admin') }}">{{ ux_icon('lucide:shield', {class: 'icon'}) }} {{ 'Administration'|trans }}</a>
                     {% endif %}
                     <hr>

@@ -1,0 +1,197 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use App\Billing\Billing;
+use App\Billing\Stripe;
+use App\Entity\Plan;
+use App\Repository\InstanceSettingsRepository;
+use App\Repository\PlanRepository;
+use App\Repository\SubscriptionRepository;
+use App\Server\AuditLog;
+use App\Server\MailServerAgent;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
+
+/** Administration of plans, subscriptions, and of the legal details. */
+#[Route('/admin')]
+#[IsGranted('ROLE_ADMIN')]
+final class AdminPlanController extends AbstractController
+{
+    private const array LEGAL = ['operatorName', 'operatorStatus', 'operatorAddress', 'operatorPhone', 'publicationDirector', 'hostingProvider', 'mediator', 'governingLaw'];
+
+    public function __construct(
+        private readonly PlanRepository $plans,
+        private readonly SubscriptionRepository $subscriptions,
+        private readonly InstanceSettingsRepository $instance,
+        private readonly MailServerAgent $agent,
+        private readonly Stripe $stripe,
+        private readonly AuditLog $audit,
+        private readonly ValidatorInterface $validator,
+        #[Autowire(param: 'mailbox.domain')] private readonly string $domain,
+    ) {
+    }
+
+    #[Route('/plans', name: 'app_admin_plans', methods: ['GET'])]
+    public function index(): Response
+    {
+        return $this->section('plans', [
+            'plans' => $this->plans->ordered(),
+            'settings' => $this->instance->current(),
+            'stripe' => $this->stripe->isConfigured(),
+            'test' => $this->stripe->isTest(),
+            'subscriptions' => array_filter($this->subscriptions->findAll(), static fn ($s): bool => $s->isInForce()),
+        ]);
+    }
+
+    #[Route('/plans/settings', name: 'app_admin_plans_settings', methods: ['POST'])]
+    #[IsCsrfTokenValid('admin')]
+    public function settings(Request $request): RedirectResponse
+    {
+        $settings = $this->instance->current();
+        $settings->plansEnabled = $request->getPayload()->getBoolean('plans_enabled');
+        $settings->currency = strtoupper($request->getPayload()->getString('currency', 'EUR'));
+        if (0 < \count($this->validator->validate($settings))) {
+            $this->addFlash('error', 'Unknown currency.');
+
+            return $this->back('plans');
+        }
+        if ($settings->plansEnabled && [] === $this->plans->ordered()) {
+            $this->suggest();
+        }
+        $this->instance->save($settings);
+        $this->audit->record('plans.settings', 'instance', ['enabled' => $settings->plansEnabled, 'currency' => $settings->currency]);
+        $this->addFlash('saved', 'Saved');
+
+        return $this->back('plans');
+    }
+
+    #[Route('/plans/{id}', name: 'app_admin_plan', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    #[Route('/plans/new', name: 'app_admin_plan_new', methods: ['GET', 'POST'])]
+    public function edit(Request $request, ?int $id = null): Response
+    {
+        $plan = null === $id ? new Plan() : $this->plans->find($id) ?? throw new NotFoundHttpException();
+        $errors = [];
+        if ($request->isMethod('POST')) {
+            $p = $request->getPayload();
+            if (!$this->isCsrfTokenValid('admin', $p->getString('_token'))) {
+                throw new NotFoundHttpException();
+            }
+            $plan->name = trim($p->getString('name'));
+            $plan->tagline = trim($p->getString('tagline'));
+            $plan->monthly = self::cents($p->getString('monthly'));
+            $plan->yearly = self::cents($p->getString('yearly'));
+            $plan->quotaMb = $p->getInt('quota_mb');
+            $plan->spaces = $p->getInt('spaces');
+            $plan->sendPerHour = $p->getInt('send_per_hour');
+            $plan->continuousTransfers = $p->getBoolean('continuous');
+            $plan->api = $p->getBoolean('api');
+            $plan->highlighted = $p->getBoolean('highlighted');
+            $plan->active = $p->getBoolean('active');
+            $plan->position = $p->getInt('position');
+            $plan->stripeMonthly = trim($p->getString('stripe_monthly'));
+            $plan->stripeYearly = trim($p->getString('stripe_yearly'));
+            foreach ($this->validator->validate($plan) as $violation) {
+                $errors[$violation->getPropertyPath()] = (string) $violation->getMessage();
+            }
+            if ([] === $errors) {
+                $this->plans->save($plan);
+                $this->audit->record('plan.save', $plan->name, ['monthly' => $plan->monthly, 'yearly' => $plan->yearly]);
+                $this->addFlash('saved', 'Saved');
+
+                return $this->back('plans');
+            }
+        }
+
+        return $this->section('plan', ['plan' => $plan, 'errors' => $errors, 'settings' => $this->instance->current()], [] === $errors ? 200 : 422);
+    }
+
+    #[Route('/plans/give', name: 'app_admin_plan_give', methods: ['POST'])]
+    #[IsCsrfTokenValid('admin')]
+    public function give(Request $request, Billing $billing): RedirectResponse
+    {
+        $p = $request->getPayload();
+        $address = mb_strtolower(trim($p->getString('address')));
+        $plan = $p->getInt('plan') > 0 ? $this->plans->find($p->getInt('plan')) : null;
+        $until = \DateTimeImmutable::createFromFormat('!Y-m-d', $p->getString('until')) ?: null;
+        try {
+            if (false === filter_var($address, \FILTER_VALIDATE_EMAIL) || !str_ends_with($address, '@'.$this->domain)) {
+                throw new \InvalidArgumentException('Enter a valid address.');
+            }
+            $billing->give($address, $plan, $until);
+            $this->audit->record('plan.give', $address, ['plan' => $plan?->name, 'until' => $until?->format('Y-m-d')]);
+            $this->addFlash('saved', 'Saved');
+        } catch (\InvalidArgumentException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
+
+        return $this->back('plans');
+    }
+
+    #[Route('/legal', name: 'app_admin_legal', methods: ['GET', 'POST'])]
+    public function legal(Request $request): Response
+    {
+        $settings = $this->instance->current();
+        if ($request->isMethod('POST')) {
+            $p = $request->getPayload();
+            if (!$this->isCsrfTokenValid('admin', $p->getString('_token'))) {
+                throw new NotFoundHttpException();
+            }
+            foreach (self::LEGAL as $field) {
+                $settings->{$field} = trim($p->getString($field));
+            }
+            if (0 === \count($this->validator->validate($settings))) {
+                $this->instance->save($settings);
+                $this->audit->record('legal.update', 'instance');
+                $this->addFlash('saved', 'Saved');
+
+                return $this->back('legal');
+            }
+            $this->addFlash('error', 'One of these texts is too long.');
+        }
+
+        return $this->section('legal', ['settings' => $settings]);
+    }
+
+    /** A start, to be changed: nothing is sold until prices have a Stripe identifier. */
+    private function suggest(): void
+    {
+        foreach ([
+            ['Free', 'For one mailbox.', 0, 0, 3072, 0, 50, false, false],
+            ['Plus', 'For several addresses, kept apart.', 300, 3000, 30720, 3, 200, true, true],
+            ['Pro', 'For those who live in their mail.', 700, 7000, 153600, 15, 500, true, false],
+        ] as $i => [$name, $tagline, $monthly, $yearly, $quota, $spaces, $send, $continuous, $highlighted]) {
+            $plan = new Plan();
+            [$plan->name, $plan->tagline, $plan->monthly, $plan->yearly, $plan->quotaMb, $plan->spaces, $plan->sendPerHour, $plan->continuousTransfers, $plan->highlighted, $plan->position] = [$name, $tagline, $monthly, $yearly, $quota, $spaces, $send, $continuous, $highlighted, $i];
+            $this->plans->save($plan);
+        }
+    }
+
+    private static function cents(string $amount): int
+    {
+        return 1 === preg_match('/^(\d{1,5})(?:[.,](\d{1,2}))?$/', trim($amount), $m) ? (int) $m[1] * 100 + (int) str_pad($m[2] ?? '', 2, '0') : 0;
+    }
+
+    private function back(string $section): RedirectResponse
+    {
+        return $this->redirectToRoute('app_admin_'.$section, status: Response::HTTP_SEE_OTHER);
+    }
+
+    /**
+     * @param array<string, mixed> $context
+     */
+    private function section(string $section, array $context, int $status = 200): Response
+    {
+        return $this->render('admin/'.$section.'.html.twig', $context + ['section' => 'plan' === $section ? 'plans' : $section, 'agent_configured' => $this->agent->isConfigured(), 'domain' => $this->domain], new Response(status: $status));
+    }
+}

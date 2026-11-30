@@ -26,7 +26,7 @@ final class ThemeController extends AbstractController
     public function stylesheet(Request $request, ThemeCatalog $catalog, UserSettingsRepository $settings): Response
     {
         $user = $this->getUser();
-        $address = $user instanceof MailUser ? $user->getAddress() : null;
+        $address = $user instanceof MailUser ? $user->dataKey() : null;
         $css = $catalog->stylesheet(null === $address ? $settings->defaults() : $settings->forAddress($address), $address);
 
         $response = new Response($css, 200, ['Content-Type' => 'text/css; charset=UTF-8']);
@@ -66,7 +66,7 @@ final class ThemeController extends AbstractController
     {
         $user = $this->getUser();
         $css = '';
-        foreach ($catalog->available($user instanceof MailUser ? $user->getAddress() : null) as $theme) {
+        foreach ($catalog->available($user instanceof MailUser ? $user->dataKey() : null) as $theme) {
             $css .= \sprintf(
                 ".theme-preview--%s { --p-bg: %s; --p-surface: %s; --p-sidebar: %s; --p-border: %s; --p-text: %s; --p-muted: %s; --p-accent: %s; --p-radius: %s; }\n",
                 preg_replace('/[^a-z0-9-]/', '', $theme->id),

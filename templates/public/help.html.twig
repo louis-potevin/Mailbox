@@ -1,0 +1,43 @@
+{% extends 'public/_layout.html.twig' %}
+{% set here = '/docs' %}
+
+{% block title %}{{ query ? query ~ ' · ' }}{{ 'Help centre'|trans }} · {{ instance().name }}{% endblock %}
+{% block description %}{{ 'Guides, answers to common problems, API documentation.'|trans }}{% endblock %}
+
+{% block main %}
+<main class="help">
+    <section class="help__head">
+        <h1>{{ 'How can we help?'|trans }}</h1>
+        {{ include('public/_search.html.twig', {big: true}) }}
+    </section>
+
+    {% if query %}
+        <section class="help__results" aria-live="polite">
+            <h2>{{ '{n, plural, =0 {No answer} one {# answer} other {# answers}} for “{query}”'|trans({n: results|length, query: query}) }}</h2>
+            {% for r in results %}
+                <a class="result" href="{{ path('app_docs_locale', {_locale: app.request.locale, page: r.page}) }}{{ r.id ? '#' ~ r.id }}"><strong>{{ r.section ?: r.title }}</strong> <small>{{ r.section ? r.title }}</small><span>{{ r.text }}</span></a>
+            {% else %}
+                <p>{{ 'Try fewer words, or other ones. You can also browse the subjects below.'|trans }}{% if instance().supportAddress %} {{ 'Or write to'|trans }} <a href="mailto:{{ instance().supportAddress }}">{{ instance().supportAddress }}</a>.{% endif %}</p>
+            {% endfor %}
+        </section>
+    {% else %}
+        <section class="help__common" aria-labelledby="common">
+            <h2 id="common">{{ 'Common questions'|trans }}</h2>
+            <ul>
+                {% for q in ['I cannot sign in', 'I lost my phone', 'An expected message does not arrive', 'Move my mail here', 'Connect another mailbox', 'Use Thunderbird or a phone', 'Delete thousands of messages', 'Someone entered my account'] %}
+                    <li><a href="{{ path('app_help_locale', {_locale: app.request.locale, q: q|trans}) }}">{{ q|trans }}</a></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    <section class="help__subjects">
+        {% for group, pages in menu %}
+            <div>
+                <h2>{{ ux_icon(documentation.icon(group), {class: 'icon', 'aria-hidden': 'true'}) }} {{ group|trans }}</h2>
+                <ul>{% for name, title in pages %}<li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: name}) }}">{{ title }}</a></li>{% endfor %}</ul>
+            </div>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

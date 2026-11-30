@@ -25,8 +25,9 @@
     <header class="site__head">
         <a class="brand" href="{{ path('app_home', {_locale: locale|default(app.request.locale)}) }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a>
         <nav class="site__nav" aria-label="{{ 'Pages'|trans }}">
-            <a href="{{ path('app_docs_locale', {_locale: app.request.locale}) }}" {% if here starts with '/docs' %}aria-current="true"{% endif %}>{{ 'Documentation'|trans }}</a>
-            {% if instance().apiEnabled %}<a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'api'}) }}">{{ 'API'|trans }}</a>{% endif %}
+            {% if plans_enabled() %}<a href="{{ path('app_pricing_locale', {_locale: app.request.locale}) }}" {% if here == '/pricing' %}aria-current="true"{% endif %}>{{ 'Plans'|trans }}</a>{% endif %}
+            <a href="{{ path('app_help_locale', {_locale: app.request.locale}) }}" {% if here starts with '/docs' %}aria-current="true"{% endif %}>{{ 'Help'|trans }}</a>
+            {% if instance().apiEnabled %}<a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'api'}) }}">{{ 'Developers'|trans }}</a>{% endif %}
         </nav>
         <span class="spacer"></span>
         {% if is_granted('ROLE_USER') %}
@@ -40,13 +41,30 @@
     {% block main %}{% endblock %}
 
     <footer class="site__foot">
-        <span>{{ instance().name }}{% if instance().tagline %} · {{ instance().tagline }}{% endif %}</span>
-        <nav aria-label="{{ 'Language'|trans }}">{% for code, name in {en: 'English', fr: 'Français'} %}<a href="/{{ code }}{{ here }}" lang="{{ code }}" hreflang="{{ code }}" {% if app.request.locale == code %}aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}</nav>
-        <nav aria-label="{{ 'Site'|trans }}">
-            <a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'security'}) }}">{{ 'Security'|trans }}</a>
-            {% if instance().apiEnabled %}<a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'mcp'}) }}">MCP</a>{% endif %}
-            {% if instance().supportAddress %}<a href="mailto:{{ instance().supportAddress }}">{{ 'Contact'|trans }}</a>{% endif %}
-        </nav>
+        <div class="site__columns">
+            <div><p class="site__brand">{{ instance().name }}</p>{% if instance().tagline %}<p>{{ instance().tagline }}</p>{% endif %}
+                <nav class="site__languages" aria-label="{{ 'Language'|trans }}">{% for code, name in {en: 'English', fr: 'Français'} %}<a href="/{{ code }}{{ here }}" lang="{{ code }}" hreflang="{{ code }}" {% if app.request.locale == code %}aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+            </div>
+            <nav aria-labelledby="foot-product"><p id="foot-product">{{ 'Product'|trans }}</p><ul>
+                <li><a href="{{ path('app_home', {_locale: app.request.locale}) }}">{{ 'Presentation'|trans }}</a></li>
+                {% if plans_enabled() %}<li><a href="{{ path('app_pricing_locale', {_locale: app.request.locale}) }}">{{ 'Plans'|trans }}</a></li>{% endif %}
+                <li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'transfer'}) }}">{{ 'Move here'|trans }}</a></li><li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'security'}) }}">{{ 'Security'|trans }}</a></li><li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'changelog'}) }}">{{ 'What is new'|trans }}</a></li>
+            </ul></nav>
+            <nav aria-labelledby="foot-help"><p id="foot-help">{{ 'Help'|trans }}</p><ul>
+                <li><a href="{{ path('app_help_locale', {_locale: app.request.locale}) }}">{{ 'Help centre'|trans }}</a></li>
+                <li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'start'}) }}">{{ 'Getting started'|trans }}</a></li><li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'troubleshooting'}) }}">{{ 'Solve a problem'|trans }}</a></li><li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'apps'}) }}">{{ 'Mail programs'|trans }}</a></li>
+                {% if instance().supportAddress %}<li><a href="mailto:{{ instance().supportAddress }}">{{ 'Contact'|trans }}</a></li>{% endif %}
+            </ul></nav>
+            {% if instance().apiEnabled %}<nav aria-labelledby="foot-dev"><p id="foot-dev">{{ 'Developers'|trans }}</p><ul>
+                <li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'api'}) }}">{{ 'API'|trans }}</a></li><li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'guides'}) }}">{{ 'Examples'|trans }}</a></li><li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'mcp'}) }}">{{ 'AI assistants (MCP)'|trans }}</a></li><li><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'hosting'}) }}">{{ 'Host it yourself'|trans }}</a></li>
+            </ul></nav>{% endif %}
+            <nav aria-labelledby="foot-legal"><p id="foot-legal">{{ 'Legal'|trans }}</p><ul>
+                <li><a href="{{ path('app_legal_locale', {_locale: app.request.locale, page: 'notice'}) }}">{{ 'Legal notice'|trans }}</a></li><li><a href="{{ path('app_legal_locale', {_locale: app.request.locale, page: 'terms'}) }}">{{ 'Terms of use'|trans }}</a></li><li><a href="{{ path('app_legal_locale', {_locale: app.request.locale, page: 'privacy'}) }}">{{ 'Privacy'|trans }}</a></li><li><a href="{{ path('app_legal_locale', {_locale: app.request.locale, page: 'cookies'}) }}">{{ 'Cookies'|trans }}</a></li><li><a href="{{ path('app_legal_locale', {_locale: app.request.locale, page: 'acceptable'}) }}">{{ 'Acceptable use'|trans }}</a></li>
+                {% if plans_enabled() %}<li><a href="{{ path('app_legal_locale', {_locale: app.request.locale, page: 'sale'}) }}">{{ 'Terms of sale'|trans }}</a></li>
+                <li><a href="{{ path('app_end_contract', {do: 'cancel'}) }}">{{ 'Cancel a contract'|trans }}</a></li>
+                <li><a href="{{ path('app_end_contract', {do: 'withdraw'}) }}">{{ 'Withdraw'|trans }}</a></li>{% endif %}
+            </ul></nav>
+        </div>
     </footer>
 </div>
 {% endblock %}

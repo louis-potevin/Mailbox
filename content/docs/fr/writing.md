@@ -1,0 +1,47 @@
+---
+title: Écrire et répondre
+description: Destinataires, mise en forme, pièces jointes, brouillons, annulation d’envoi, signature.
+---
+# Écrire et répondre
+
+## Nouveau message
+
+`c` ou **Nouveau message** ouvre une fenêtre qui reste là pendant que vous changez de dossier. Elle peut être réduite ou agrandie. `Ctrl+Entrée` envoie.
+
+## Destinataires
+
+Cliquez dans **À**, **Cc** ou **Cci** : les personnes à qui vous écrivez le plus apparaissent. En tapant, la recherche porte sur vos contacts et sur vos échanges récents, sans tenir compte des accents. `Entrée`, `Tab` ou une virgule valident. Vous pouvez coller une liste d’adresses.
+
+Une adresse entourée de rouge n’est pas valide : le message ne partira pas.
+
+## Répondre et transférer
+
+`r` répond, `a` répond à tous, `f` transfère. La réponse s’écrit sous le message. Le texte cité est replié ; il part avec la réponse.
+
+## Mise en forme
+
+Gras, italique, listes, citations, liens et images collées dans le texte. `Ctrl+K` ajoute un lien. Un message sans mise en forme est aussi envoyé en texte simple.
+
+## Pièces jointes
+
+Glissez des fichiers dans la fenêtre, ou cliquez sur le trombone. La limite est de 25 Mo par message : beaucoup de serveurs refusent plus. Un fichier refusé bloque l’envoi et est nommé, pour que rien ne parte incomplet.
+
+## Brouillons
+
+Ce que vous tapez est enregistré dans Brouillons. Les pièces jointes sont enregistrées avec **Enregistrer le brouillon** ou à l’envoi. Si la connexion coupe pendant l’envoi, le message revient dans sa fenêtre.
+
+## Annuler un envoi
+
+Réglages › Compte › Annuler l’envoi : jusqu’à 30 secondes pour rattraper un message. Passé ce délai, aucun service de mail ne peut le reprendre.
+
+## Signature et nom affiché
+
+Réglages › Compte. La signature peut être ajoutée aux réponses. Chaque boîte connectée a les siens.
+
+## Réponse automatique
+
+Réglages › Réponse automatique répond à ceux qui vous écrivent pendant une absence, une fois par personne et par période.
+
+## Combien de messages peut-on envoyer ?
+
+100 par heure depuis le site, et les limites du serveur. Les envois en masse ne sont pas autorisés : voir la [charte d’usage](/legal/acceptable).

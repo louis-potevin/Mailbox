@@ -37,7 +37,7 @@ final class AppearanceExtension
         if (null === $this->settings) {
             $user = $this->security->getUser();
             $this->settings = $user instanceof MailUser
-                ? $this->repository->forAddress($user->getAddress())
+                ? $this->repository->forAddress($user->dataKey())
                 : $this->repository->defaults();
         }
 

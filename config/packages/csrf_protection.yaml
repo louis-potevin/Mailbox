@@ -3,4 +3,4 @@
 # Forms never expire with the session.
 framework:
     csrf_protection:
-        stateless_token_ids: [authenticate, logout, mail-action, compose, settings, contacts, admin, two-factor, sudo, oauth, register]
+        stateless_token_ids: [authenticate, logout, mail-action, compose, settings, contacts, admin, two-factor, sudo, oauth, register, end-contract]

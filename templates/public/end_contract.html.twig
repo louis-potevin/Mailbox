@@ -1,0 +1,25 @@
+{% extends 'public/_layout.html.twig' %}
+{% set withdraw = do == 'withdraw' %}
+{% set here = '' %}
+
+{% block title %}{{ (withdraw ? 'Withdraw' : 'Cancel a contract')|trans }} · {{ instance().name }}{% endblock %}
+{% block description %}{{ (withdraw ? 'Withdraw within 14 days.' : 'Cancel a subscription.')|trans }}{% endblock %}
+
+{% block main %}
+<main class="home"><section class="end-contract">
+    <h1>{{ (withdraw ? 'Withdraw from a contract' : 'Cancel a contract')|trans }}</h1>
+    {% if sent %}
+        <p class="notice" role="status">{{ ux_icon('lucide:check', {class: 'icon'}) }} <span>{{ 'Your request is recorded. A confirmation was sent to you.'|trans }}</span></p>
+    {% else %}
+        <p>{{ (withdraw ? 'Within 14 days of subscribing, without giving a reason.' : 'It takes effect at the end of the paid period.')|trans }} <a href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a> {{ 'to do it at once, or send this form.'|trans }}</p>
+        {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
+        <form class="form form--narrow" method="post" data-turbo="false">
+            <input type="hidden" name="_token" value="{{ csrf_token('end-contract') }}">
+            <div class="field"><label for="name">{{ 'Your name'|trans }}</label><input class="input" id="name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="address">{{ 'Address of the account'|trans }}</label><input class="input" type="email" id="address" name="address" required></div>
+            <div class="field"><label for="contact">{{ 'Where to confirm'|trans }}</label><input class="input" type="email" id="contact" name="contact" autocomplete="email" required></div>
+            <div class="form__actions"><button class="button button--danger">{{ (withdraw ? 'Confirm the withdrawal' : 'Notify the cancellation')|trans }}</button></div>
+        </form>
+    {% endif %}
+</section></main>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block admin %}
+    <header class="page__head">
+        <h1>{{ 'Legal'|trans }}</h1>
+        <p class="page__intro">{{ 'Who runs this service. These details complete the legal pages.'|trans }} <a href="{{ path('app_legal', {page: 'notice'}) }}">{{ 'See them'|trans }}</a></p>
+    </header>
+    <p class="notice notice--warning">{{ ux_icon('lucide:scale', {class: 'icon'}) }} <span>{{ 'The texts are a serious start written for a French operator, not legal advice: have them read by a lawyer before opening the service or selling plans.'|trans }}</span></p>
+    <form class="form" method="post" action="{{ path('app_admin_legal') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+        <section class="setting">
+            <div class="field-grid">
+                <div class="field"><label for="operatorName">{{ 'Name of the person or company'|trans }}</label><textarea class="input" id="operatorName" name="operatorName" rows="2" maxlength="300" placeholder="">{{ settings.operatorName }}</textarea></div>
+                <div class="field"><label for="operatorStatus">{{ 'Legal form, capital, registration, VAT'|trans }}</label><textarea class="input" id="operatorStatus" name="operatorStatus" rows="2" maxlength="300" placeholder="SAS au capital de 1 000 €, RCS Angoulême 123 456 789, TVA FR12123456789">{{ settings.operatorStatus }}</textarea></div>
+                <div class="field"><label for="operatorAddress">{{ 'Postal address'|trans }}</label><textarea class="input" id="operatorAddress" name="operatorAddress" rows="2" maxlength="300" placeholder="">{{ settings.operatorAddress }}</textarea></div>
+                <div class="field"><label for="operatorPhone">{{ 'Phone'|trans }}</label><textarea class="input" id="operatorPhone" name="operatorPhone" rows="2" maxlength="300" placeholder="">{{ settings.operatorPhone }}</textarea></div>
+                <div class="field"><label for="publicationDirector">{{ 'Publication director'|trans }}</label><textarea class="input" id="publicationDirector" name="publicationDirector" rows="2" maxlength="300" placeholder="">{{ settings.publicationDirector }}</textarea></div>
+                <div class="field"><label for="hostingProvider">{{ 'Host: name, address, phone'|trans }}</label><textarea class="input" id="hostingProvider" name="hostingProvider" rows="2" maxlength="300" placeholder="">{{ settings.hostingProvider }}</textarea></div>
+                <div class="field"><label for="mediator">{{ 'Consumer mediator: name, website'|trans }}</label><textarea class="input" id="mediator" name="mediator" rows="2" maxlength="300" placeholder="">{{ settings.mediator }}</textarea></div>
+                <div class="field"><label for="governingLaw">{{ 'Law of the contract'|trans }}</label><textarea class="input" id="governingLaw" name="governingLaw" rows="2" maxlength="300" placeholder="droit français">{{ settings.governingLaw }}</textarea></div>
+            </div>
+        </section>
+        <div class="form__actions"><button class="button button--primary">{{ 'Save'|trans }}</button></div>
+    </form>
+{% endblock %}

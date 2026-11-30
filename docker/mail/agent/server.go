@@ -1,6 +1,9 @@
 package main
 
 import (
+	"time"
+	"sync"
+	"strconv"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -51,6 +54,8 @@ type status struct {
 	Dovecot     string  `json:"dovecot"`
 	Rspamd      string  `json:"rspamd"`
 	Queue       int     `json:"queue"`
+	Stored      int64   `json:"stored"`
+	OnDisk      int64   `json:"on_disk"`
 	Disk        disk    `json:"disk"`
 	Outbound    bool    `json:"outbound"`
 	Locked      bool    `json:"outbound_locked"`
@@ -71,6 +76,7 @@ func getStatus(ctx context.Context, _ empty) (status, error) {
 		Outbound: loadSettings().Outbound && os.Getenv("MAIL_OUTBOUND") == "yes",
 		Locked:   os.Getenv("MAIL_OUTBOUND") != "yes",
 	}
+	s.Stored, s.OnDisk = storage.get()
 	for line := range strings.Lines(text("postqueue", "-j")) {
 		if strings.HasPrefix(line, "{") {
 			s.Queue++
@@ -86,6 +92,64 @@ func getStatus(ctx context.Context, _ empty) (status, error) {
 	}
 	s.DKIM = dkimRecord()
 	return s, nil
+}
+
+// measure is what messages weigh, and what they take compressed. Counting
+// millions of files takes a while: done now and then, in the background.
+type measure struct {
+	sync.Mutex
+	stored, onDisk int64
+}
+
+var (
+	storage    measure
+	sizeInName = regexp.MustCompile(`,S=(\d+)`)
+)
+
+func (m *measure) get() (int64, int64) {
+	m.Lock()
+	defer m.Unlock()
+	return m.stored, m.onDisk
+}
+
+func (m *measure) update() {
+	var stored, onDisk int64
+	_ = filepath.WalkDir(mailDir, func(path string, d os.DirEntry, err error) error {
+		if err != nil || !d.Type().IsRegular() {
+			return nil
+		}
+		dir := filepath.Base(filepath.Dir(path))
+		if dir != "cur" && dir != "new" {
+			return nil
+		}
+		info, err := d.Info()
+		if err != nil {
+			return nil
+		}
+		onDisk += info.Size()
+		if f := sizeInName.FindStringSubmatch(d.Name()); f != nil {
+			n, _ := strconv.ParseInt(f[1], 10, 64)
+			stored += n
+		} else {
+			stored += info.Size()
+		}
+		return nil
+	})
+	m.Lock()
+	m.stored, m.onDisk = stored, onDisk
+	m.Unlock()
+}
+
+// every measures at start, then every six hours.
+func (m *measure) every(ctx context.Context) {
+	for {
+		m.update()
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(6 * time.Hour):
+		}
+	}
 }
 
 var quoted = regexp.MustCompile(`"([^"]*)"`)

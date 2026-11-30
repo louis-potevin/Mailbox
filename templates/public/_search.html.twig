@@ -1,0 +1,6 @@
+<form class="help-search {{ big ?? false ? 'help-search--big' }}" role="search" method="get" action="{{ path('app_help_locale', {_locale: app.request.locale}) }}" data-controller="help-search" data-help-search-url-value="{{ path('app_docs_search_locale', {_locale: app.request.locale}) }}" data-action="keydown->help-search#key focusout->help-search#leave">
+    {{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }}
+    <label class="visually-hidden" for="docs-q">{{ 'Search the documentation'|trans }}</label>
+    <input class="input" id="docs-q" type="search" name="q" value="{{ query ?? '' }}" placeholder="{{ 'Describe your problem, in your own words'|trans }}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="docs-q-list" aria-autocomplete="list" data-help-search-target="input" data-action="input->help-search#search focus->help-search#search">
+    <ul class="help-search__list" id="docs-q-list" role="listbox" aria-label="{{ 'Answers'|trans }}" data-help-search-target="list" hidden></ul>
+</form>

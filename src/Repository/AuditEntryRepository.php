@@ -24,6 +24,12 @@ class AuditEntryRepository extends ServiceEntityRepository
         $this->getEntityManager()->flush();
     }
 
+    /** Kept a year, as the privacy policy says. */
+    public function purge(): void
+    {
+        $this->createQueryBuilder('e')->delete()->where('e.createdAt < :limit')->setParameter('limit', new \DateTimeImmutable('-1 year'))->getQuery()->execute();
+    }
+
     public function remove(AuditEntry $entity): void
     {
         $this->getEntityManager()->remove($entity);

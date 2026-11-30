@@ -1,0 +1,30 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}{{ 'Transfer'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <h1>{{ 'Transfer'|trans }}</h1>
+        <p class="page__intro">{{ 'Copy another mailbox into this one: folders, dates, read state. Nothing is deleted over there, and nothing is copied twice.'|trans }}</p>
+    </header>
+    {% if not available %}
+        <p class="notice">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'Transfers are not available on this service.'|trans }}</span></p>
+    {% else %}
+        {{ include('settings/_transfers.html.twig') }}
+        <section class="setting">
+            <h2>{{ 'New transfer'|trans }}</h2>
+            {% if spaces is not empty %}
+                <ul class="item-list">
+                    {% for a in spaces %}
+                        <li class="item"><span class="space-mark" data-hue="{{ a.hue }}" aria-hidden="true">{{ a.title|initials }}</span><div class="item__main"><strong>{{ a.title }}</strong><span class="item__meta">{{ a.address }}</span></div><a class="button button--small" href="{{ path('app_transfer_new', {from: a.id}) }}">{{ 'Transfer'|trans }}</a></li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <form class="inline-form" method="get" action="{{ path('app_transfer_new') }}">
+                <label class="visually-hidden" for="address">{{ 'Address of the other mailbox'|trans }}</label>
+                <input class="input" type="email" id="address" name="address" placeholder="{{ 'Address of the other mailbox'|trans }}" autocomplete="off" required>
+                <button class="button button--primary">{{ 'Continue'|trans }}</button>
+            </form>
+        </section>
+    {% endif %}
+{% endblock %}

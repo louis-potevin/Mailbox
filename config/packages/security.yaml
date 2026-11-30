@@ -39,7 +39,9 @@ security:
 
     access_control:
         - { path: '^/(en|fr)?$', roles: PUBLIC_ACCESS }
-        - { path: '^/((en|fr)/)?docs(/|$)', roles: PUBLIC_ACCESS }
+        - { path: '^/((en|fr)/)?(docs|legal)(/|$)', roles: PUBLIC_ACCESS }
+        - { path: '^/((en|fr)/)?pricing$', roles: PUBLIC_ACCESS }
+        - { path: '^/(cancel|withdraw|webhooks/stripe)$', roles: PUBLIC_ACCESS }
         - { path: '^/(robots\.txt|sitemap\.xml|llms\.txt|register|mail/config-v1\.1\.xml)$', roles: PUBLIC_ACCESS }
         - { path: ^/login$, roles: PUBLIC_ACCESS }
         - { path: ^/(api/v1(/|$)|mcp$), roles: ROLE_API }

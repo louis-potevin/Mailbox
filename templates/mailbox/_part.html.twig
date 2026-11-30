@@ -1,5 +1,5 @@
 {# One message of a conversation: who, when, attachments, body. #}
-{% set me = app.user.address|lower %}
+{% set me = app.user.mailAddress|lower %}
 {% set sender = message.sender %}
 <turbo-frame id="{{ dom_id('part', message.folderPath, message.uid) }}" class="part">
                 <div class="message__sender">

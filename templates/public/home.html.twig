@@ -14,14 +14,22 @@
                 {% if is_granted('ROLE_USER') %}<a class="button button--primary button--large" href="{{ path('app_mailbox') }}">{{ 'Open my mailbox'|trans }}</a>
                 {% elseif settings.registration == 'open' and agent %}<a class="button button--primary button--large" href="{{ path('app_register') }}">{{ 'Create an account'|trans }}</a> <a class="button button--large" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>
                 {% else %}<a class="button button--primary button--large" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>{% endif %}
-                <a class="button button--ghost button--large" href="{{ path('app_docs_locale', {_locale: app.request.locale}) }}">{{ 'Documentation'|trans }}</a>
+                {% if offers %}<a class="button button--ghost button--large" href="{{ path('app_pricing_locale', {_locale: app.request.locale}) }}">{{ 'See the plans'|trans }}</a>{% endif %}
             </p>
+            {% if offers and not is_granted('ROLE_USER') %}<p class="hero__note">{{ 'Free, without a card. {size} to start.'|trans({size: (offers|first.quotaMb * 1048576)|file_size}) }}</p>{% endif %}
         </div>
         <picture class="shot ">
                 <source srcset="{{ asset('images/inbox-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
                 <img src="{{ asset('images/inbox-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The inbox: folders, messages, and an open conversation'|trans }}" fetchpriority="high">
             </picture>
     </section>
+
+    <ul class="strip">
+        <li><strong>{{ '0'|trans }}</strong> {{ 'tracker, advertisement or file from another site'|trans }}</li>
+        <li><strong>100 %</strong> {{ 'of your mail in one archive, whenever you like'|trans }}</li>
+        <li><strong>IMAP</strong> {{ 'for your programs, API and MCP for the others'|trans }}</li>
+        <li><strong>{{ '2 steps'|trans }}</strong> {{ 'to open your account, and your keys stay yours'|trans }}</li>
+    </ul>
 
     <section class="why" aria-labelledby="why">
         <h2 id="why">{{ 'Why {name}'|trans({name: instance().name}) }}</h2>
@@ -33,6 +41,30 @@
             <div><h3>{{ 'It speaks to everything'|trans }}</h3><p>{{ 'IMAP and SMTP for any program, an API for yours, MCP for AI assistants. You open each door, and you close it.'|trans }}</p></div>
             <div><h3>{{ 'You can leave'|trans }}</h3><p>{{ 'Every message and contact in one archive, in formats that all programs read. Or run it on your own server.'|trans }}</p></div>
         </div>
+    </section>
+
+    <section class="feature feature--flip">
+        <div>
+            <h2>{{ 'Several addresses. Never mixed.'|trans }}</h2>
+            <p>{{ 'Connect your work, your association, your own server. Each mailbox opens in its own space, with its own colour, contacts, signature and theme. You cannot answer from the wrong address: the space decides.'|trans }}</p>
+            <a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'mailboxes'}) }}">{{ 'How spaces work'|trans }}</a>
+        </div>
+        <picture class="shot">
+                <source srcset="{{ asset('images/spaces-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/spaces-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'A connected mailbox in its own space, with its colour'|trans }}" loading="lazy">
+            </picture>
+    </section>
+
+    <section class="move">
+        <div>
+            <h2>{{ 'Move in without losing anything.'|trans }}</h2>
+            <p>{{ 'Give the address of your current mailbox: messages, folders, dates and read state are copied while you do something else. Nothing is deleted over there. Keep it running, and new messages keep arriving.'|trans }}</p>
+        </div>
+        <ol>
+            <li><strong>{{ 'Your address'|trans }}</strong> {{ 'Servers are found by themselves.'|trans }}</li>
+            <li><strong>{{ 'What to bring'|trans }}</strong> {{ 'Everything, or the last months.'|trans }}</li>
+            <li><strong>{{ 'That is all'|trans }}</strong> {{ 'A message tells you when it is done.'|trans }}</li>
+        </ol>
     </section>
 
     <section class="feature">
@@ -47,7 +79,7 @@
             </picture>
     </section>
 
-    <section class="feature feature--flip">
+    <section class="feature">
         <div>
             <h2>{{ 'Write without losing your place.'|trans }}</h2>
             <p>{{ 'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.'|trans }}</p>
@@ -97,6 +129,14 @@ curl {{ api }}/messages/actions \
   }'
 
 {"matched": 2668, "applied": true}</code></pre>
+    </section>
+    {% endif %}
+
+    {% if offers %}
+    <section class="home-plans" aria-labelledby="home-plans">
+        <h2 id="home-plans">{{ 'Free to use. Paid to do more.'|trans }}</h2>
+        {{ include('public/_plans.html.twig') }}
+        <a href="{{ path('app_pricing_locale', {_locale: app.request.locale}) }}">{{ 'Compare in detail'|trans }}</a>
     </section>
     {% endif %}
 

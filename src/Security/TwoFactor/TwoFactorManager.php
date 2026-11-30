@@ -8,7 +8,7 @@ use App\Entity\AppPassword;
 use App\Entity\TwoFactor;
 use App\Repository\AppPasswordRepository;
 use App\Repository\TwoFactorRepository;
-use App\Security\CredentialVault;
+use App\Security\Credentials;
 use App\Security\MailPassword;
 use App\Security\MailUser;
 use App\Security\SecretBox;
@@ -32,7 +32,7 @@ final readonly class TwoFactorManager
         private AppPasswordRepository $appPasswords,
         private MailPassword $passwords,
         private MailServerAgent $agent,
-        private CredentialVault $vault,
+        private Credentials $credentials,
         private SecretBox $box,
         private SecurityNotifier $notifier,
         private ClockInterface $clock,
@@ -107,7 +107,7 @@ final readonly class TwoFactorManager
             if ($settings->derivedPassword) {
                 $this->agent->setServerPassword($address, $password);
                 $settings->derivedPassword = false;
-                $this->vault->store($request, $response, $password);
+                $this->credentials->change($request, $response, $address, $password);
             }
             $settings->recoveryCodes = [];
             ++$settings->trustedVersion;
@@ -132,7 +132,7 @@ final readonly class TwoFactorManager
         $this->agent->setServerPassword($address, $derived);
         $settings->derivedPassword = true;
         $this->save($settings);
-        $this->vault->store($request, $response, $derived);
+        $this->credentials->change($request, $response, $address, $derived);
     }
 
     /**

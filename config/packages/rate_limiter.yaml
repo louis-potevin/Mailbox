@@ -1,10 +1,5 @@
 framework:
     rate_limiter:
-        # Messages one account can send through the web interface.
-        send_mail:
-            policy: sliding_window
-            limit: 100
-            interval: '1 hour'
         # Verification codes typed, per account.
         two_factor_attempt:
             policy: sliding_window
@@ -29,6 +24,15 @@ framework:
             policy: sliding_window
             limit: 60
             interval: '10 minutes'
+        # Other mailboxes tried, per account.
+        connect:
+            policy: sliding_window
+            limit: 15
+            interval: '15 minutes'
+        end_contract:
+            policy: sliding_window
+            limit: 5
+            interval: '1 day'
         export:
             policy: sliding_window
             limit: 3

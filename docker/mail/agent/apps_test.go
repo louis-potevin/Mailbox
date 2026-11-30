@@ -10,7 +10,7 @@ func TestAppPasswords(t *testing.T) {
 	t.Setenv("MAIL_DOMAIN", "mail.test")
 	good := appPassword{"alice@mail.test", "abcdefgh", "imap", strings.Repeat("a", 20)}
 	line, err := good.line()
-	if err != nil || len(strings.Fields(line)) != 4 || strings.Count(line, "\n") != 1 {
+	if err != nil || len(strings.Fields(line)) != 3 || strings.Count(line, "\n") != 1 {
 		t.Fatal(line, err)
 	}
 	for _, p := range []appPassword{
@@ -21,11 +21,11 @@ func TestAppPasswords(t *testing.T) {
 			t.Errorf("%+v accepted", p)
 		}
 	}
-	content := "alice@mail.test aaaaaaaa all h\nalice@mail.test bbbbbbbb all h\nbob@mail.test aaaaaaaa all h\n"
-	if got := withoutApp(content, "alice@mail.test", "aaaaaaaa"); strings.Count(got, "\n") != 2 || strings.Contains(got, "alice@mail.test aaaaaaaa") {
+	content := "aaaaaaaa all h\nbbbbbbbb all h\n"
+	if got := withoutApp(content, "aaaaaaaa"); got != "bbbbbbbb all h\n" {
 		t.Error(got)
 	}
-	if got := withoutApp(content, "alice@mail.test", ""); got != "bob@mail.test aaaaaaaa all h\n" {
+	if got := withoutApp(content, ""); got != "" {
 		t.Error(got)
 	}
 }

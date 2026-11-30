@@ -1,0 +1,16 @@
+{% extends 'public/_layout.html.twig' %}
+{% set here = '/legal/' ~ page %}
+
+{% block title %}{{ content.title }} · {{ instance().name }}{% endblock %}
+{% block description %}{{ content.description }}{% endblock %}
+
+{% block main %}
+<div class="docs">
+    <nav class="docs__menu" aria-label="{{ 'Legal'|trans }}">
+        <p>{{ 'Legal'|trans }}</p>
+        <ul>{% for name, title in menu %}<li><a href="{{ path('app_legal_locale', {_locale: app.request.locale, page: name}) }}" {% if name == page %}aria-current="page"{% endif %}>{{ title }}</a></li>{% endfor %}</ul>
+    </nav>
+    <main class="docs__page"><article class="prose">{{ content.html|raw }}</article></main>
+    <aside class="docs__toc">{% if content.sections|length > 1 %}<nav aria-label="{{ 'On this page'|trans }}"><p>{{ 'On this page'|trans }}</p><ul>{% for s in content.sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>{% endif %}</aside>
+</div>
+{% endblock %}

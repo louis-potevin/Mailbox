@@ -1,7 +1,7 @@
 {% set is_sent = current and (current.is('\\Sent') or current.is('\\Drafts')) %}
 {% set row_folder = current ?: (folders|filter(f => f.path == item.folder)|first) %}
 {% set is_draft = item.draft and row_folder.is('\\Drafts') %}
-{% set me = app.user.address|lower %}
+{% set me = app.user.mailAddress|lower %}
 {% set who = is_sent ? (item.to|first) : item.from %}
 {% if is_sent %}
     {% set who_label = item.to|map(a => a.label)|join(', ') ?: '(no recipient)'|trans %}

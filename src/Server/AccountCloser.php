@@ -9,8 +9,10 @@ use App\Entity\RetiredAddress;
 use App\Repository\AccountDeletionRepository;
 use App\Repository\AppPasswordRepository;
 use App\Repository\RetiredAddressRepository;
-use App\Repository\WebSessionRepository;
+use App\Repository\TransferJobRepository;
 use App\Security\SecretBox;
+use App\Security\SessionEnder;
+use App\Transfer\Transfers;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
@@ -25,7 +27,9 @@ final readonly class AccountCloser
         private AccountDeletionRepository $deletions,
         private RetiredAddressRepository $retired,
         private AppPasswordRepository $appPasswords,
-        private WebSessionRepository $sessions,
+        private SessionEnder $sessions,
+        private TransferJobRepository $jobs,
+        private Transfers $transfers,
         private SecurityNotifier $notifier,
         private SecretBox $box,
         #[Autowire(env: 'int:MAILBOX_DELETION_DAYS')] private int $days,
@@ -42,13 +46,19 @@ final readonly class AccountCloser
      */
     public function request(string $address, ?string $sessionId): ?AccountDeletion
     {
-        // Whatever could act on the account stops now.
-        $this->agent->deleteAppPassword($address, null);
+        // Whatever could act on the account stops now; this browser stays.
+        $this->sessions->endAll($address, $sessionId);
         foreach ($this->appPasswords->forOwner($address) as $app) {
+            $this->agent->deleteAppPassword($address, $app->id);
             $this->appPasswords->remove($app);
         }
+        foreach ($this->data->tokens($address) as $id) {
+            $this->agent->deleteAppPassword($address, $id);
+        }
         $this->data->revokeTokens($address);
-        $this->sessions->endAll($address, $sessionId);
+        foreach ($this->jobs->forOwner($address) as $job) {
+            $this->transfers->remove($job);
+        }
         if (0 === $this->delay()) {
             $this->erase($address);
 

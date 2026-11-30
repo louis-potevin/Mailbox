@@ -12,9 +12,12 @@ use App\Mail\MailboxReader;
 use App\Mail\MailboxSession;
 use App\Mail\MessageView;
 use App\Repository\ContactRepository;
+use App\Space\SafeHost;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
-use Symfony\Component\Mailer\Transport;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
+use Symfony\Component\Mailer\Transport\Smtp\Stream\SocketStream;
+use Symfony\Component\Mailer\Transport\TransportInterface;
 use Symfony\Component\Mime\Address as MimeAddress;
 use Symfony\Component\Mime\Email;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -37,6 +40,7 @@ final readonly class Composer
         private BodySanitizer $sanitizer,
         private ContactRepository $contacts,
         private Suggestions $suggestions,
+        private SafeHost $hosts,
         private TranslatorInterface $translator,
         #[Autowire(param: 'mailbox.smtp_host')] private string $smtpHost,
         #[Autowire(param: 'mailbox.smtp_port')] private int $smtpPort,
@@ -156,17 +160,8 @@ final readonly class Composer
             throw new ComposeException('Add at least one recipient.');
         }
 
-        $dsn = \sprintf(
-            '%s://%s:%s@%s:%d%s',
-            465 === $this->smtpPort ? 'smtps' : 'smtp',
-            rawurlencode($this->mailbox->address()),
-            rawurlencode($this->mailbox->password()),
-            $this->smtpHost,
-            $this->smtpPort,
-            $this->verifyTls ? '' : '?verify_peer=0',
-        );
         try {
-            $sent = Transport::fromDsn($dsn)->send($email);
+            $sent = $this->transport()->send($email);
         } catch (TransportExceptionInterface $e) {
             [$text, $parameters] = self::explain($e);
             throw new ComposeException($text, $parameters, $e);
@@ -174,7 +169,10 @@ final readonly class Composer
 
         $client = $this->mailbox->client();
         $raw = $sent?->toString() ?? $email->toString();
-        $client->append($this->specialPath('\\Sent', 'Sent'), $raw, ['\\Seen']);
+        // Some providers keep a copy by themselves.
+        if ('smtp.gmail.com' !== $this->mailbox->space()?->smtpHost) {
+            $client->append($this->specialPath('\\Sent', 'Sent'), $raw, ['\\Seen']);
+        }
 
         if (null !== $draft->replyPath && null !== $draft->replyUid) {
             try {
@@ -185,10 +183,38 @@ final readonly class Composer
             }
         }
         $this->deleteDraft($draft->draftUid);
-        $this->suggestions->forget($this->mailbox->address());
-        $this->contacts->remember($this->mailbox->address(), [
+        $this->suggestions->forget($this->mailbox->owner());
+        $this->contacts->remember($this->mailbox->owner(), [
             ...AddressList::parse($draft->to)[0], ...AddressList::parse($draft->cc)[0], ...AddressList::parse($draft->bcc)[0],
         ]);
+    }
+
+    private function transport(): TransportInterface
+    {
+        $space = $this->mailbox->space();
+        $host = $space->smtpHost ?? $this->smtpHost;
+        $port = $space->smtpPort ?? $this->smtpPort;
+        if (null !== $space && '' === $host) {
+            throw new ComposeException('This mailbox has no sending server. Add one in Settings › Mailboxes.');
+        }
+        try {
+            $address = null === $space ? $host : $this->hosts->resolve($host);
+        } catch (\InvalidArgumentException $e) {
+            throw new ComposeException($e->getMessage(), [], $e);
+        }
+        $transport = new EsmtpTransport($address, $port, 465 === $port);
+        $transport->setRequireTls(465 !== $port);
+        $transport->setUsername($space->username ?? $this->mailbox->address());
+        $transport->setPassword($this->mailbox->password());
+        $stream = $transport->getStream();
+        if ($stream instanceof SocketStream) {
+            $verify = $this->verifyTls || (null !== $space && !$this->hosts->allowsPrivate());
+            $stream->setTimeout(30);
+            // The address was checked; the certificate names the host.
+            $stream->setStreamOptions(['ssl' => ['peer_name' => $host, 'verify_peer' => $verify, 'verify_peer_name' => $verify]]);
+        }
+
+        return $transport;
     }
 
     /**

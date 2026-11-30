@@ -125,9 +125,9 @@ final readonly class MailServerAgent
     }
 
     /** @param string|null $id null for all those of the account */
-    public function deleteAppPassword(string $address, ?string $id): void
+    public function deleteAppPassword(string $address, ?string $id, bool $quiet = false): void
     {
-        $this->call('POST', '/app-passwords/delete', ['address' => $address, 'id' => $id ?? '']);
+        $this->call('POST', '/app-passwords/delete', ['address' => $address, 'id' => $id ?? '', 'quiet' => $quiet]);
     }
 
     /** A message of the service itself, from no-reply. */

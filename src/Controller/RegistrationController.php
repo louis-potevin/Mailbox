@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Billing\Plans;
+use App\Documentation\Legal;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\InvitationRepository;
 use App\Repository\UserSettingsRepository;
@@ -39,6 +41,7 @@ final class RegistrationController extends AbstractController
         private readonly AccountData $data,
         private readonly UserSettingsRepository $settings,
         private readonly AuditLog $audit,
+        private readonly Plans $plans,
         #[Target('register')] private readonly RateLimiterFactoryInterface $limiter,
         #[Autowire(param: 'mailbox.domain')] private readonly string $domain,
     ) {
@@ -74,15 +77,17 @@ final class RegistrationController extends AbstractController
                 \in_array($name, self::RESERVED, true) || \in_array(str_replace(['.', '_', '-'], '', $name), self::RESERVED, true) || $this->closer->wasUsed($address) => 'This address is not available.',
                 mb_strlen($password) < 12 => 'Use at least 12 characters.',
                 str_contains(mb_strtolower($password), $name) => 'Your password must not contain your address.',
+                !$p->getBoolean('terms') => 'Accept the terms of use to continue.',
                 $password !== $p->getString('confirm') => 'The two passwords are different.',
                 !$this->limiter->create((string) $request->getClientIp())->consume()->isAccepted() => 'Too many accounts were created from your network. Try again tomorrow.',
                 default => null,
             };
             if (null === $error) {
                 try {
-                    $this->agent->createAccount($address, $password, $this->instance->current()->defaultQuotaMb);
+                    $this->agent->createAccount($address, $password, $this->plans->firstQuota());
                     $this->data->erase($address);
                     $settings = $this->settings->forAddress($address);
+                    $settings->termsVersion = Legal::VERSION;
                     $settings->displayName = mb_substr(trim($p->getString('display_name')), 0, 120);
                     $this->settings->save($settings);
                     if (null !== $invitation) {

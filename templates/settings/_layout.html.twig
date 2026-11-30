@@ -9,6 +9,9 @@
             ['appearance', 'app_settings_appearance', 'lucide:palette', 'Appearance'],
             ['account', 'app_settings_account', 'lucide:user', 'Account'],
             ['security', 'app_settings_security', 'lucide:shield-check', 'Security'],
+            ['mailboxes', 'app_settings_mailboxes', 'lucide:mails', 'Mailboxes'],
+            ['transfer', 'app_settings_transfer', 'lucide:import', 'Transfer'],
+            ['plan', 'app_settings_plan', 'lucide:badge-check', 'Plan'],
             ['reading', 'app_settings_reading', 'lucide:book-open', 'Reading'],
             ['data', 'app_settings_data', 'lucide:database', 'Your data'],
         ],
@@ -24,10 +27,10 @@
         ],
     } %}
     <nav class="nav" aria-label="{{ 'Settings'|trans }}">
-        {% for group, items in groups %}
+        {% for group, items in groups|filter((items, group) => not space() or group != 'Automation') %}
             <div class="nav__section"><span>{{ group|trans }}</span></div>
             <ul class="nav__list">
-                {% for item in items %}
+                {% for item in items|filter(i => (not space() or i[0] in ['appearance', 'account', 'reading', 'folders', 'labels']) and (i[0] != 'plan' or plans_enabled())) %}
                     <li>
                         <a class="nav__item" href="{{ path(item[1]) }}" {% if section == item[0] or (section in ['themes'] and item[0] == 'appearance') or (section == 'filter' and item[0] == 'filters') %}aria-current="page"{% endif %}>
                             {{ ux_icon(item[2], {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ item[3]|trans }}</span>
