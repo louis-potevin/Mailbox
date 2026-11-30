@@ -35,8 +35,10 @@ enum Token: string
     case FontSize = 'font-size';
     case Shadow = 'shadow';
 
-    /** Font stacks a theme can choose from (no remote fonts). */
+    /** Font stacks a theme can choose from (no remote fonts: Plex is
+     * served by the application). */
     public const FONTS = [
+        'plex' => '"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
         'system' => 'system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif',
         'humanist' => '"Seravek", "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif',
         'geometric' => 'Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif',

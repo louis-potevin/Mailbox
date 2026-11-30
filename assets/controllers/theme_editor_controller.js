@@ -5,6 +5,7 @@ import { Controller } from '@hotwired/stimulus';
  * readability of the main colour pairs is checked (WCAG contrast).
  */
 const FONTS = {
+    plex: '"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     system: 'system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif',
     humanist: '"Seravek", "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif',
     geometric: 'Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif',

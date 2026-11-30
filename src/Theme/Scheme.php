@@ -21,7 +21,7 @@ enum Scheme: string
                 'accent' => '#2f5fd0', 'accent-text' => '#ffffff', 'accent-soft' => '#e6edfb',
                 'selection' => '#dbe6fb', 'unread' => '#1c1f24',
                 'danger' => '#c62f3a', 'success' => '#1d7f4e', 'warning' => '#a35d00', 'focus' => '#2f5fd0',
-                'radius' => '8px', 'font' => 'system', 'font-size' => '14px', 'shadow' => 'soft',
+                'radius' => '4px', 'font' => 'plex', 'font-size' => '14px', 'shadow' => 'soft',
             ],
             self::Dark => [
                 'bg' => '#111317', 'surface' => '#181b20', 'surface-raised' => '#1f232a', 'sidebar' => '#14161b',
@@ -29,7 +29,7 @@ enum Scheme: string
                 'accent' => '#7aa2ff', 'accent-text' => '#0b1020', 'accent-soft' => '#1d2740',
                 'selection' => '#243150', 'unread' => '#ffffff',
                 'danger' => '#ff6b72', 'success' => '#4cc38a', 'warning' => '#e3a33a', 'focus' => '#7aa2ff',
-                'radius' => '8px', 'font' => 'system', 'font-size' => '14px', 'shadow' => 'none',
+                'radius' => '4px', 'font' => 'plex', 'font-size' => '14px', 'shadow' => 'none',
             ],
         };
     }

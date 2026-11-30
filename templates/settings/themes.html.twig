@@ -70,8 +70,8 @@
                 <div class="field">
                     <label for="token_font">Font</label>
                     <select class="input" id="token_font" name="token_font" data-token="font" data-theme-editor-target="token">
-                        {% for key in ['system', 'humanist', 'geometric', 'serif', 'mono'] %}
-                            <option value="{{ key }}" {{ values['font'] == key ? 'selected' }}>{{ key|capitalize }}</option>
+                        {% for key in ['plex', 'system', 'humanist', 'geometric', 'serif', 'mono'] %}
+                            <option value="{{ key }}" {{ values['font'] == key ? 'selected' }}>{{ key == 'plex' ? 'IBM Plex Sans' : key|capitalize }}</option>
                         {% endfor %}
                     </select>
                 </div>
