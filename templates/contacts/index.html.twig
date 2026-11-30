@@ -9,14 +9,11 @@
 
 {% block content %}
     <section class="list" aria-label="Contacts">
-        <header class="list__header">
-            <div class="list__title">
-                <h1>Contacts</h1>
-                <span class="list__meta">{{ contacts|length }} {{ contacts|length == 1 ? 'person' : 'people' }} · added when you write to them</span>
-            </div>
-            <div class="list__tools">
-                <a class="button button--small button--primary" href="{{ path('app_contacts', {new: 1}) }}">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }} Add</a>
-            </div>
+        <header class="bar list__bar">
+            <h1 class="list__title">Contacts</h1>
+            <span class="spacer"></span>
+            <span class="list__pages">{{ contacts|length }}</span>
+            <a class="icon-button icon-button--small" href="{{ path('app_contacts', {new: 1}) }}" title="New contact">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }}</a>
         </header>
         <form class="list__filter" method="get" action="{{ path('app_contacts') }}">
             {{ ux_icon('lucide:search', {class: 'icon'}) }}
@@ -32,7 +29,7 @@
             <ul class="rows">
                 {% for c in contacts %}
                     <li class="row row--contact{{ selected and selected.id == c.id ? ' row--open' : '' }}">
-                        <span class="avatar row__avatar" data-hue="{{ c.address|avatar_hue }}" aria-hidden="true">{{ c.label|initials }}</span>
+                        <span class="avatar" aria-hidden="true">{{ c.label|initials }}</span>
                         <div class="row__body">
                             <div class="row__line"><span class="row__from">{{ c.label }}</span>{% if c.favorite %}{{ ux_icon('lucide:star', {class: 'icon is-starred'}) }}{% endif %}</div>
                             <div class="row__line"><span class="row__subject">{{ c.name ? c.address : (c.organization ?: '') }}</span></div>
@@ -52,11 +49,11 @@
             </div>
         {% else %}
             <article class="contact">
-                <div class="message__toolbar">
+                <div class="bar message__toolbar">
                     <a class="icon-button message__back" href="{{ path('app_contacts') }}" title="Back">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }}</a>
                     <span class="spacer"></span>
                     {% if selected.id %}
-                        <a class="button button--small button--primary" href="{{ path('app_compose', {to: selected.name ? selected.name ~ ' <' ~ selected.address ~ '>' : selected.address}) }}">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} Write</a>
+                        <a class="button button--small button--primary" href="{{ path('app_compose', {to: selected.name ? selected.name ~ ' <' ~ selected.address ~ '>' : selected.address}) }}" data-turbo-frame="compose-dock">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} Write</a>
                         <a class="button button--small" href="{{ path('app_search', {q: 'from:' ~ selected.address}) }}">{{ ux_icon('lucide:search', {class: 'icon'}) }} Messages</a>
                         <form method="post" action="{{ path('app_contacts_delete', {id: selected.id}) }}" data-controller="confirm" data-confirm-message-value="Delete {{ selected.label }} from your contacts?">
                             <input type="hidden" name="_token" value="{{ csrf_token('contacts') }}">
@@ -65,7 +62,7 @@
                     {% endif %}
                 </div>
                 <header class="contact__head">
-                    <span class="avatar avatar--large" data-hue="{{ selected.address|avatar_hue }}">{{ (selected.label ?: '?')|initials }}</span>
+                    <span class="avatar avatar--large">{{ (selected.label ?: '?')|initials }}</span>
                     <div>
                         <h2>{{ selected.id ? selected.label : 'New contact' }}</h2>
                         {% if selected.timesContacted %}<p class="contact__meta">You wrote to {{ selected.name ?: 'them' }} {{ selected.timesContacted }} {{ selected.timesContacted == 1 ? 'time' : 'times' }}{% if selected.lastContacted %}, last {{ selected.lastContacted|mail_date }}{% endif %}.</p>{% endif %}

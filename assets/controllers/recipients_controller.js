@@ -14,12 +14,13 @@ export default class extends Controller {
         this.addresses = this.parse(this.valueTarget.value);
         this.active = -1;
         this.onCommit = () => this.commit();
-        window.addEventListener('compose:commit', this.onCommit);
-        this.render();
+        this.form = this.element.closest('form');
+        this.form.addEventListener('compose:commit', this.onCommit);
+        this.render(false);
     }
 
     disconnect() {
-        window.removeEventListener('compose:commit', this.onCommit);
+        this.form.removeEventListener('compose:commit', this.onCommit);
     }
 
     parse(text) {
@@ -54,7 +55,7 @@ export default class extends Controller {
         return `${name} <${entry.address}>`;
     }
 
-    render() {
+    render(changed = true) {
         this.valueTarget.value = this.addresses.map((e) => this.format(e)).join(', ');
         this.chipsTarget.replaceChildren(...this.addresses.map((entry, index) => {
             const li = document.createElement('li');
@@ -71,7 +72,7 @@ export default class extends Controller {
             li.append(label, remove);
             return li;
         }));
-        this.element.dispatchEvent(new Event('input', { bubbles: true }));
+        if (changed) this.element.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
     add(text) {

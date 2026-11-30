@@ -47,7 +47,7 @@ export default class extends Controller {
             case 'o':
             case 'Enter': this.focused()?.querySelector('.row__link')?.click(); break;
             case 'x': {
-                const box = this.focused()?.querySelector('.row__check input');
+                const box = this.focused()?.querySelector('.row__select input');
                 if (box && !box.disabled) { box.click(); }
                 break;
             }

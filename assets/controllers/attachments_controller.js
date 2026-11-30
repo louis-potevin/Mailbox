@@ -14,6 +14,7 @@ export default class extends Controller {
     }
 
     over(event) {
+        if (!event.dataTransfer?.types.includes('Files')) return;
         event.preventDefault();
         this.element.classList.add('is-dragging');
     }
@@ -23,8 +24,9 @@ export default class extends Controller {
     }
 
     drop(event) {
-        event.preventDefault();
         this.leave();
+        if (!event.dataTransfer?.files.length) return;
+        event.preventDefault();
         const transfer = new DataTransfer();
         [...this.inputTarget.files, ...event.dataTransfer.files].forEach((file) => transfer.items.add(file));
         this.inputTarget.files = transfer.files;
@@ -60,10 +62,8 @@ export default class extends Controller {
             return li;
         });
         this.listTarget.replaceChildren(...this.kept, ...items);
-        this.zoneTarget.classList.toggle('is-over', total > this.maxValue);
-        this.zoneTarget.lastChild.textContent = total > this.maxValue
-            ? ` Too large: ${this.size(total)} of ${this.size(this.maxValue)} allowed`
-            : ` Drop files here · ${this.size(total)} of ${this.size(this.maxValue)}`;
+        this.zoneTarget.hidden = total <= this.maxValue;
+        this.zoneTarget.textContent = `Too large: ${this.size(total)} of ${this.size(this.maxValue)} allowed`;
         this.element.dispatchEvent(new Event('input', { bubbles: true }));
     }
 

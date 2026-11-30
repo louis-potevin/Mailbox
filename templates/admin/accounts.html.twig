@@ -43,7 +43,7 @@
                 <tr class="{{ a.enabled ? '' : 'is-off' }}">
                     <td>
                         <span class="table__who">
-                            <span class="avatar avatar--small" data-hue="{{ a.address|avatar_hue }}">{{ a.address|initials }}</span>
+                            <span class="avatar avatar--small">{{ a.address|initials }}</span>
                             <span>{{ a.address }}{% if a.address == app.user.userIdentifier %} <span class="tag">you</span>{% endif %}</span>
                         </span>
                     </td>

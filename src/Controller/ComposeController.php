@@ -19,6 +19,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\UX\Turbo\TurboBundle;
 
 #[Route('/compose')]
 final class ComposeController extends AbstractController
@@ -56,7 +57,7 @@ final class ComposeController extends AbstractController
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
 
-        return $this->form($draft);
+        return $this->form($draft, self::variant((string) $request->headers->get('Turbo-Frame')));
     }
 
     #[Route('', name: 'app_compose_submit', methods: ['POST'])]
@@ -66,6 +67,8 @@ final class ComposeController extends AbstractController
         $draft = Draft::fromRequest($request);
         $settings = $this->settings->forAddress($this->address());
         $action = $request->getPayload()->getString('action');
+        $variant = self::variant($request->getPayload()->getString('variant'));
+        $sent = false;
 
         try {
             switch ($action) {
@@ -74,25 +77,45 @@ final class ComposeController extends AbstractController
                         throw new ComposeException('You have sent many messages in the last hour. Wait a little before sending more.');
                     }
                     $this->composer->send($draft, $settings);
-                    $this->addFlash('done', 'Message sent');
-
-                    return $this->redirectAfter($draft);
+                    $sent = true;
+                    $done = 'Message sent';
+                    break;
                 case 'save':
-                    $draft->draftUid = $this->composer->save($draft, $settings);
-                    $this->addFlash('done', 'Draft saved');
-
-                    return $this->redirectToRoute('app_compose', ['draft' => $draft->draftUid], Response::HTTP_SEE_OTHER);
+                    if ($draft->isEmpty() && null === $draft->draftUid) {
+                        $done = null;
+                        break;
+                    }
+                    $this->composer->save($draft, $settings);
+                    $done = 'Draft saved';
+                    break;
                 case 'discard':
                     $this->composer->deleteDraft($draft->draftUid);
-                    $this->addFlash('done', 'Draft discarded');
-
-                    return $this->redirectAfter($draft);
+                    $done = 'Draft discarded';
+                    break;
+                default:
+                    throw new BadRequestHttpException('Unknown action.');
             }
         } catch (ComposeException $e) {
-            return $this->form($draft, $e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
+            return $this->form($draft, $variant, $e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY, $request);
         }
 
-        throw new BadRequestHttpException('Unknown action.');
+        // In place (dock or inline): close the form, tell what happened, and
+        // show the new message in its conversation.
+        if ('page' !== $variant && TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {
+            $request->setRequestFormat(TurboBundle::STREAM_FORMAT);
+
+            return $this->render('compose/done.stream.html.twig', [
+                'form_id' => $request->getPayload()->getString('form_id'),
+                'done' => $done,
+                'reload' => $sent && null !== $draft->replyUid ? ['uid' => $draft->replyUid, 'path' => $draft->replyPath] : null,
+                'drafts' => $this->reader->special('\\Drafts'),
+            ]);
+        }
+        if (null !== $done) {
+            $this->addFlash('done', $done);
+        }
+
+        return $this->redirectAfter($draft);
     }
 
     /**
@@ -123,18 +146,37 @@ final class ComposeController extends AbstractController
             ?? throw new NotFoundHttpException(sprintf('No folder "%s".', $path));
     }
 
-    private function form(Draft $draft, ?string $error = null, int $status = 200): Response
+    private function form(Draft $draft, string $variant, ?string $error = null, int $status = 200, ?Request $request = null): Response
     {
         // Shown again after an error: clean what the browser sent.
         $draft->html = $this->sanitizer->html($draft->html);
-        return $this->render('compose/index.html.twig', [
+        $context = [
             'draft' => $draft,
             'error' => $error,
+            'variant' => $variant,
             'folders' => $this->reader->folders(),
             'current' => null,
             'view' => 'compose',
             'max_mb' => Composer::MAX_ATTACHMENTS_BYTES / 1024 / 1024,
-        ], new Response(status: $status));
+        ];
+        if (null !== $request && 'page' !== $variant && TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {
+            // The form that was sent comes back where it was, with the error.
+            $request->setRequestFormat(TurboBundle::STREAM_FORMAT);
+
+            return $this->render('compose/error.stream.html.twig', $context + ['form_id' => $request->getPayload()->getString('form_id')], new Response(status: $status));
+        }
+
+        return $this->render('page' === $variant ? 'compose/index.html.twig' : 'compose/frame.html.twig', $context, new Response(status: $status));
+    }
+
+    /** Where the form is shown: the dock, under a message, or its own page. */
+    private static function variant(string $name): string
+    {
+        return match ($name) {
+            'compose-dock', 'dock' => 'dock',
+            'reply', 'inline' => 'inline',
+            default => 'page',
+        };
     }
 
     private function redirectAfter(Draft $draft): Response

@@ -5,7 +5,7 @@
 {% set action_path = current ? current.path : 'INBOX' %}
 {% set mixed = current is null %}
 
-<section class="list" aria-label="Messages" data-controller="selection message-list" data-selection-count-value="0">
+<section class="list" aria-label="Messages" data-controller="selection message-list" data-action="click->selection#range">
     {# One form for the toolbar and the per-row buttons. In views spanning
        several folders, rows post to their own folder (formaction). #}
     <form id="bulk" method="post" action="{{ path('app_message_action', {path: action_path}) }}" data-turbo-frame="_top">
@@ -13,26 +13,33 @@
         <input type="hidden" name="back" value="{{ back }}">
     </form>
 
-    <header class="list__header">
-        <label class="checkbox list__select-all" title="Select all">
+    <header class="bar list__bar">
+        <label class="checkbox" title="Select all">
             <input type="checkbox" data-selection-target="all" data-action="selection#toggleAll" {% if page.messages is empty or mixed %}disabled{% endif %}>
             <span class="visually-hidden">Select all</span>
         </label>
+        {% if view == 'folder' and not query %}
+            <h1 class="visually-hidden">{{ title }}</h1>
+            <nav class="tabs" aria-label="Show">
+                {% for key, label in {all: 'All', unread: 'Unread', starred: 'Starred'}|filter((l, k) => k != 'starred' or current.allows('flag')) %}
+                    <a href="{{ path('app_folder', {path: current.path, filter: key == 'all' ? null : key}) }}" {% if filter == key %}aria-current="true"{% endif %}>{{ label }}</a>
+                {% endfor %}
+            </nav>
+        {% else %}
+            <h1 class="list__title">{% if view == 'label' %}<span class="dot" data-hue="{{ label.hue }}" aria-hidden="true"></span> {% endif %}{{ query ? '“' ~ query ~ '”' : title }}</h1>
+        {% endif %}
+        <span class="spacer"></span>
+        {% if page.total > 0 %}<span class="list__pages">{{ (page.page - 1) * page.perPage + 1 }}–{{ min(page.page * page.perPage, page.total) }} of {{ page.total }}</span>{% endif %}
+        {% if page.pageCount > 1 %}
+            <a class="icon-button icon-button--small" {% if page.hasPrevious %}href="{{ path(route[0], route[1]|merge({page: page.page - 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="prev" title="Newer">{{ ux_icon('lucide:chevron-left', {class: 'icon'}) }}</a>
+            <a class="icon-button icon-button--small" {% if page.hasNext %}href="{{ path(route[0], route[1]|merge({page: page.page + 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="next" title="Older">{{ ux_icon('lucide:chevron-right', {class: 'icon'}) }}</a>
+        {% else %}
+            <a class="icon-button icon-button--small" href="{{ app.request.requestUri }}" title="Refresh" data-turbo-action="replace">{{ ux_icon('lucide:refresh-cw', {class: 'icon'}) }}</a>
+        {% endif %}
+    </header>
 
-        <div class="list__title" data-selection-target="title">
-            <h1>
-                {% if view == 'label' %}<span class="dot" data-hue="{{ label.hue }}" aria-hidden="true"></span>{% endif %}
-                {{ query and view == 'folder' ? 'Search' : title }}
-            </h1>
-            <span class="list__meta">
-                {% if query %}“{{ query }}”{% if current %} in {{ current.isInbox ? 'Inbox' : current.name }}{% else %} in all folders{% endif %} · {% endif %}
-                {% if view == 'folder' and not query %}<span id="{{ dom_id('unread', current.path) }}">{{ current.unseen ? current.unseen ~ ' unread · ' }}</span>{% endif %}
-                {{ page.total }} {{ page.total == 1 ? 'message' : 'messages' }}
-            </span>
-        </div>
-
-        <div class="list__bulk" data-selection-target="bulk" hidden>
-            <span class="list__selected" data-selection-target="label">0 selected</span>
+    {# Takes the place of the message toolbar while messages are selected. #}
+    <div class="bar bulk" role="toolbar" aria-label="Selected messages" data-selection-target="bulk" hidden>
             {% set can = current ? current.actions : [] %}
             {% for action in [
                 ['restore', 'Restore', 'lucide:undo-2'], ['archive', 'Archive', 'lucide:archive'], ['trash', 'Move to Trash', 'lucide:trash-2'],
@@ -46,31 +53,26 @@
             {% if 'delete' in can %}
                 <button class="icon-button" form="bulk" name="action" value="delete" title="Delete for good" data-controller="confirm" data-confirm-message-value="Delete the selected messages for good? They cannot be recovered.">{{ ux_icon('lucide:trash', {class: 'icon'}) }}</button>
             {% endif %}
-        </div>
+        <span class="spacer"></span>
+        <span class="bulk__count" data-selection-target="label"></span>
+        <button type="button" class="link-button" data-action="selection#clear">Clear</button>
+    </div>
 
-        <div class="list__tools" data-selection-target="tools">
-            {% if (in_trash or in_junk) and page.total > 0 %}
-                <form method="post" action="{{ path('app_folder_empty', {path: current.path}) }}" data-turbo-frame="_top" data-controller="confirm" data-confirm-message-value="Delete every message in {{ current.name }} for good?">
-                    <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
-                    <button class="button button--small button--ghost">{{ ux_icon('lucide:trash', {class: 'icon'}) }} Empty {{ current.name }}</button>
-                </form>
-            {% endif %}
-            <a class="icon-button" href="{{ app.request.requestUri }}" title="Refresh" data-turbo-action="replace">{{ ux_icon('lucide:refresh-cw', {class: 'icon'}) }}</a>
-            {% if page.pageCount > 1 %}
-                <span class="list__pages">{{ (page.page - 1) * page.perPage + 1 }}–{{ min(page.page * page.perPage, page.total) }} of {{ page.total }}</span>
-                {% set route_params = route[1]|merge(query and view == 'folder' ? {q: query} : {}) %}
-                <a class="icon-button" {% if page.hasPrevious %}href="{{ path(route[0], route_params|merge({page: page.page - 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="prev" title="Newer">{{ ux_icon('lucide:chevron-left', {class: 'icon'}) }}</a>
-                <a class="icon-button" {% if page.hasNext %}href="{{ path(route[0], route_params|merge({page: page.page + 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="next" title="Older">{{ ux_icon('lucide:chevron-right', {class: 'icon'}) }}</a>
-            {% endif %}
-        </div>
-    </header>
+    {% if (in_trash or in_junk) and page.total > 0 %}
+        <form class="list__notice" method="post" action="{{ path('app_folder_empty', {path: current.path}) }}" data-turbo-frame="_top" data-controller="confirm" data-confirm-message-value="Delete every message in {{ current.name }} for good?">
+            <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+            <span>{{ in_trash ? 'Messages stay here until you delete them.' : 'Be careful with links and attachments.' }}</span>
+            <button class="link-button">Empty {{ current.name }}</button>
+        </form>
+    {% endif %}
 
     {% if page.messages is empty %}
         <div class="empty">
             {{ ux_icon(query ? 'lucide:search-x' : (view == 'starred' ? 'lucide:star' : 'lucide:inbox'), {class: 'icon empty__icon', 'aria-hidden': 'true'}) }}
             <p class="empty__title">
                 {%- if query -%}No message matches your search
-                {%- elseif view == 'starred' -%}No starred messages
+                {%- elseif filter == 'unread' -%}Everything is read
+                {%- elseif view == 'starred' or filter == 'starred' -%}No starred messages
                 {%- elseif view == 'label' -%}No message with this label
                 {%- elseif current and current.isInbox -%}Your inbox is empty
                 {%- else -%}Nothing here{%- endif -%}

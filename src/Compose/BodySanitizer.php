@@ -18,6 +18,7 @@ final class BodySanitizer
         $config = (new HtmlSanitizerConfig())
             ->allowSafeElements()
             ->allowAttribute('style', ['p', 'div', 'span', 'blockquote', 'td', 'th', 'table'])
+            ->allowAttribute('data-quote', ['div'])
             ->allowLinkSchemes(['http', 'https', 'mailto'])
             ->allowMediaSchemes(['data'])
             ->allowRelativeLinks(false)

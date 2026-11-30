@@ -12,7 +12,7 @@ export default class extends Controller {
             const message = event.target.id === 'reader' && event.target.querySelector('.message');
             if (!message) return;
             this.rowTargets
-                .filter((row) => row.dataset.uid === message.dataset.uid && row.dataset.folder === message.dataset.folder)
+                .filter((row) => row.dataset.uids.split(',').includes(message.dataset.uid) && row.dataset.folder === message.dataset.folder)
                 .forEach((row) => row.classList.toggle('row--unread', message.dataset.seen === '0'));
         };
         document.addEventListener('turbo:frame-load', this.loaded);

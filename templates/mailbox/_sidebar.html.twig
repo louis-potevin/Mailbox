@@ -1,6 +1,6 @@
 {# Mail navigation: compose, special folders, own folders, labels. #}
 {% set active_path = (current ?? null) ? current.path : null %}
-<a class="button button--primary button--compose" href="{{ path('app_compose') }}" data-shortcut="c" data-shortcut-label="New message">
+<a class="button button--primary button--compose" href="{{ path('app_compose') }}" data-turbo-frame="compose-dock" data-shortcut="c" data-shortcut-label="New message">
     {{ ux_icon('lucide:square-pen', {class: 'icon'}) }} New message
 </a>
 

@@ -6,7 +6,7 @@
     </form>
     <div class="topbar__actions">
         <span class="avatar-chip" title="{{ app.user.address }}">
-            <span class="avatar avatar--small" data-hue="{{ app.user.address|avatar_hue }}">{{ app.user.address|initials }}</span>
+            <span class="avatar avatar--small">{{ app.user.address|initials }}</span>
             <span class="avatar-chip__address">{{ app.user.address }}</span>
         </span>
         <a class="icon-button" href="{{ path('app_settings') }}" title="Settings">{{ ux_icon('lucide:settings', {class: 'icon'}) }}</a>

@@ -1,0 +1,114 @@
+{# The compose form, in the dock, under a message (inline) or on its page. #}
+{% set heading = {reply: 'Reply', all: 'Reply all', forward: 'Forward'}[draft.mode] ?? 'New message' %}
+{% set prefs = user_settings() %}
+{% set id = 'compose-' ~ random(1000000, 9999999) %}
+<form id="{{ id }}" class="compose compose--{{ variant }}" method="post" action="{{ path('app_compose_submit') }}" enctype="multipart/form-data"
+      data-controller="compose attachments" {{ variant == 'page' ? 'data-turbo="false"' }}
+      data-compose-variant-value="{{ variant }}"
+      data-compose-autosave-url-value="{{ path('app_compose_autosave') }}"
+      data-compose-undo-seconds-value="{{ prefs.undoSendSeconds }}"
+      data-attachments-max-value="{{ max_mb * 1024 * 1024 }}"
+      data-action="input->compose#changed submit->compose#submitting keydown.ctrl+enter->compose#send keydown.meta+enter->compose#send dragover->attachments#over dragleave->attachments#leave drop->attachments#drop">
+    <input type="hidden" name="_token" value="{{ csrf_token('compose') }}">
+    <input type="hidden" name="form_id" value="{{ id }}">
+    <input type="hidden" name="variant" value="{{ variant }}" data-compose-target="variantField">
+    <input type="hidden" name="draft_uid" value="{{ draft.draftUid }}" data-compose-target="draftUid">
+    <input type="hidden" name="mode" value="{{ draft.mode }}">
+    <input type="hidden" name="reply_path" value="{{ draft.replyPath }}">
+    <input type="hidden" name="reply_uid" value="{{ draft.replyUid }}">
+    <input type="hidden" name="source_path" value="{{ draft.sourcePath }}">
+    <input type="hidden" name="source_uid" value="{{ draft.sourceUid }}">
+    <input type="hidden" name="in_reply_to" value="{{ draft.inReplyTo }}">
+    <input type="hidden" name="references" value="{{ draft.references|join(' ') }}">
+
+    <header class="compose__bar">
+        <span class="compose__title" data-action="click->compose#restore">{{ heading }}</span>
+        {% if variant == 'page' %}
+            <a class="icon-button" href="{{ path('app_mailbox') }}" title="Close">{{ ux_icon('lucide:x', {class: 'icon'}) }}</a>
+        {% else %}
+            <button type="button" class="icon-button compose__only-inline" data-action="compose#popOut" title="Open in a window">{{ ux_icon('lucide:picture-in-picture-2', {class: 'icon'}) }}</button>
+            <button type="button" class="icon-button compose__only-dock" data-action="compose#minimize" title="Minimise">{{ ux_icon('lucide:minus', {class: 'icon'}) }}</button>
+            <button type="button" class="icon-button compose__only-dock" data-action="compose#maximize" title="Enlarge">{{ ux_icon('lucide:maximize-2', {class: 'icon'}) }}</button>
+            <button class="icon-button" name="action" value="save" formnovalidate title="Close and keep the draft">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>
+        {% endif %}
+    </header>
+
+    <div class="compose__content">
+        {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error }}</span></p>{% endif %}
+
+        <div class="compose__fields">
+            {% if prefs.displayName %}
+                <div class="compose__field compose__field--from"><span class="compose__label">From</span><span>{{ prefs.displayName }} <span class="muted">{{ app.user.address }}</span></span></div>
+            {% endif %}
+            {% for field in ['to', 'cc', 'bcc'] %}
+                {% set value = attribute(draft, field) %}
+                <div class="compose__field" {% if field != 'to' and value is empty %}hidden{% endif %} data-compose-target="{{ field }}Row">
+                    <label class="compose__label" for="{{ id }}-{{ field }}">{{ field|capitalize }}</label>
+                    <div class="recipients" data-controller="recipients" data-recipients-url-value="{{ path('app_contacts_suggest') }}">
+                        <input type="hidden" name="{{ field }}" value="{{ value }}" data-recipients-target="value">
+                        <ul class="recipients__chips" data-recipients-target="chips"></ul>
+                        <input id="{{ id }}-{{ field }}" class="recipients__input" type="text" autocomplete="off" spellcheck="false"
+                               data-recipients-target="input"
+                               data-action="keydown->recipients#key input->recipients#suggest blur->recipients#commit paste->recipients#paste"
+                               {% if field == 'to' and draft.to is empty %}data-compose-target="focus"{% endif %}
+                               role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="{{ id }}-{{ field }}-list">
+                        <ul class="recipients__suggestions popover" id="{{ id }}-{{ field }}-list" role="listbox" data-recipients-target="list" hidden></ul>
+                    </div>
+                    {% if field == 'to' %}
+                        <span class="compose__toggles">
+                            {% if draft.cc is empty %}<button type="button" class="link-button" data-action="compose#show" data-compose-row-param="cc">Cc</button>{% endif %}
+                            {% if draft.bcc is empty %}<button type="button" class="link-button" data-action="compose#show" data-compose-row-param="bcc">Bcc</button>{% endif %}
+                        </span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div class="compose__field compose__field--subject">
+                <label class="compose__label" for="{{ id }}-subject">Subject</label>
+                <input id="{{ id }}-subject" class="compose__subject" name="subject" value="{{ draft.subject }}" maxlength="300" autocomplete="off">
+            </div>
+        </div>
+
+        <div class="editor" data-controller="editor">
+            <div class="editor__area" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message"
+                 data-editor-target="area" {% if draft.to is not empty %}data-compose-target="focus"{% endif %}
+                 data-action="input->editor#sync keydown->editor#key paste->editor#paste">{{ draft.html|raw }}</div>
+            <button type="button" class="editor__more" data-editor-target="more" data-action="editor#unfold" title="Show the quoted message" hidden>•••</button>
+            <textarea name="html" hidden data-editor-target="output">{{ draft.html }}</textarea>
+            <div class="editor__toolbar" role="toolbar" aria-label="Formatting" data-compose-target="formatting" hidden>
+                {% for b in [['bold', 'Bold (Ctrl+B)', 'bold'], ['italic', 'Italic (Ctrl+I)', 'italic'], ['underline', 'Underline (Ctrl+U)', 'underline'], ['strikeThrough', 'Strikethrough', 'strikethrough'], ['insertUnorderedList', 'Bulleted list', 'list'], ['insertOrderedList', 'Numbered list', 'list-ordered']] %}
+                    <button type="button" class="icon-button icon-button--small" data-action="editor#exec" data-editor-command-param="{{ b[0] }}" title="{{ b[1] }}">{{ ux_icon('lucide:' ~ b[2], {class: 'icon'}) }}</button>
+                {% endfor %}
+                <button type="button" class="icon-button icon-button--small" data-action="editor#quote" title="Quote">{{ ux_icon('lucide:text-quote', {class: 'icon'}) }}</button>
+                <button type="button" class="icon-button icon-button--small" data-action="editor#link" title="Link (Ctrl+K)">{{ ux_icon('lucide:link', {class: 'icon'}) }}</button>
+                <button type="button" class="icon-button icon-button--small" data-action="editor#exec" data-editor-command-param="removeFormat" title="Clear formatting">{{ ux_icon('lucide:remove-formatting', {class: 'icon'}) }}</button>
+            </div>
+        </div>
+
+        <ul class="attachments" data-attachments-target="list">
+            {% for file in draft.sourceAttachments %}
+                <li class="attachment">
+                    <label class="checkbox"><input type="checkbox" name="keep[]" value="{{ file.index }}" {% if file.index in draft.keep %}checked{% endif %}><span class="visually-hidden">Keep</span></label>
+                    <span class="attachment__name">{{ file.filename }}</span>
+                    <span class="attachment__size">{{ file.size|file_size }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+        <input type="file" name="attachments[]" multiple hidden data-attachments-target="input" data-action="change->attachments#render">
+        <p class="compose__too-large" data-attachments-target="zone" hidden></p>
+
+        <footer class="compose__foot">
+            <button class="button button--primary" name="action" value="send" data-compose-target="sendButton" data-action="compose#send" title="Send (Ctrl+Enter)">Send</button>
+            <button type="button" class="icon-button" data-action="compose#format" title="Formatting" aria-expanded="false">{{ ux_icon('lucide:type', {class: 'icon'}) }}</button>
+            <button type="button" class="icon-button" data-action="attachments#pick" title="Attach files">{{ ux_icon('lucide:paperclip', {class: 'icon'}) }}</button>
+            <span class="spacer"></span>
+            <span class="compose__status" data-compose-target="status" aria-live="polite"></span>
+            <button class="icon-button" name="action" value="discard" formnovalidate title="Discard">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }}</button>
+        </footer>
+    </div>
+
+    <div class="undo-bar" role="status">
+        <span>Sending in <strong data-compose-target="countdown"></strong> s</span>
+        <button type="button" data-action="compose#cancel">Undo</button>
+        <button type="button" data-action="compose#sendNow">Send now</button>
+    </div>
+</form>

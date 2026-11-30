@@ -1,6 +1,7 @@
 {% set search_action = (current ?? null) ? path('app_folder', {path: current.path}) : path('app_search') %}
 <header class="topbar">
     <button class="icon-button topbar__menu" type="button" data-action="drawer#open" aria-controls="sidebar" aria-label="Open the menu">{{ ux_icon('lucide:menu', {class: 'icon'}) }}</button>
+    <a class="brand" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a>
 
     <form class="search" role="search" method="get" action="{{ search_action }}" data-turbo-frame="_top">
         {{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }}
@@ -8,7 +9,8 @@
         <input id="search" type="search" name="q" value="{{ query ?? '' }}" autocomplete="off" spellcheck="false"
                placeholder="{{ (current ?? null) ? 'Search in ' ~ (current.isInbox ? 'Inbox' : current.name) : 'Search all mail' }}"
                data-shortcut="/" data-shortcut-label="Search" aria-keyshortcuts="/">
-        <details class="search__help">
+        <kbd class="search__key" aria-hidden="true">/</kbd>
+        <details class="search__help" data-controller="dismiss">
             <summary class="icon-button" title="Search operators">{{ ux_icon('lucide:sliders-horizontal', {class: 'icon'}) }}</summary>
             <div class="popover popover--right search__operators">
                 <p class="popover__title">Search operators</p>
@@ -33,11 +35,11 @@
         <a class="icon-button" href="{{ path('app_settings') }}" title="Settings">{{ ux_icon('lucide:settings', {class: 'icon'}) }}</a>
         <details class="account" data-controller="dismiss">
             <summary class="account__button" aria-label="Account">
-                <span class="avatar avatar--small" data-hue="{{ app.user.address|avatar_hue }}">{{ (user_settings().displayName ?: app.user.address)|initials }}</span>
+                <span class="avatar avatar--small">{{ (user_settings().displayName ?: app.user.address)|initials }}</span>
             </summary>
             <div class="popover popover--right account__menu">
                 <div class="account__who">
-                    <span class="avatar" data-hue="{{ app.user.address|avatar_hue }}">{{ (user_settings().displayName ?: app.user.address)|initials }}</span>
+                    <span class="avatar">{{ (user_settings().displayName ?: app.user.address)|initials }}</span>
                     <div>
                         <strong>{{ user_settings().displayName ?: app.user.address }}</strong>
                         <span>{{ app.user.address }}</span>

@@ -37,6 +37,7 @@ final class Composer
         #[Autowire(param: 'mailbox.smtp_host')] private readonly string $smtpHost,
         #[Autowire(param: 'mailbox.smtp_port')] private readonly int $smtpPort,
         #[Autowire(param: 'mailbox.tls_verify')] private readonly bool $verifyTls,
+        #[Autowire(env: 'MAILBOX_TIMEZONE')] private readonly string $timezone,
     ) {
     }
 
@@ -283,11 +284,11 @@ final class Composer
         $sender = $original->sender();
         $intro = sprintf(
             'On %s, %s wrote:',
-            $original->date?->format('D j M Y \a\t H:i') ?? 'an unknown date',
+            $original->date?->setTimezone(new \DateTimeZone($this->timezone))->format('D j M Y \a\t H:i') ?? 'an unknown date',
             htmlspecialchars(null === $sender ? 'someone' : (string) $sender),
         );
 
-        return '<p><br></p><p>'.$intro.'</p><blockquote>'.$this->originalBody($original).'</blockquote>';
+        return '<div data-quote="1"><p>'.$intro.'</p><blockquote>'.$this->originalBody($original).'</blockquote></div>';
     }
 
     private function forwardedBlock(MessageView $original): string
@@ -295,7 +296,7 @@ final class Composer
         $lines = [
             '---------- Forwarded message ----------',
             'From: '.implode(', ', array_map('strval', $original->from)),
-            'Date: '.($original->date?->format('D j M Y \a\t H:i') ?? ''),
+            'Date: '.($original->date?->setTimezone(new \DateTimeZone($this->timezone))->format('D j M Y \a\t H:i') ?? ''),
             'Subject: '.$original->subject,
             'To: '.implode(', ', array_map('strval', $original->to)),
         ];
@@ -303,7 +304,7 @@ final class Composer
             $lines[] = 'Cc: '.implode(', ', array_map('strval', $original->cc));
         }
 
-        return '<p><br></p><div class="forwarded"><p>'.implode('<br>', array_map(static fn (string $l) => htmlspecialchars($l), $lines)).'</p>'.$this->originalBody($original).'</div>';
+        return '<div class="forwarded"><p>'.implode('<br>', array_map(static fn (string $l) => htmlspecialchars($l), $lines)).'</p>'.$this->originalBody($original).'</div>';
     }
 
     private function originalBody(MessageView $original): string

@@ -1,93 +1,191 @@
 import { Controller } from '@hotwired/stimulus';
 
 /*
- * The compose form: saves the draft in the background while writing, and
- * holds a sent message for a few seconds so it can be cancelled.
+ * The compose form. It saves the draft while the user writes, and when it
+ * is closed or left. A sent message waits a few seconds in the outbox (kept
+ * across page changes) so that sending can be undone.
  */
 export default class extends Controller {
-    static targets = ['draftUid', 'status', 'sendButton', 'undo', 'countdown', 'ccRow', 'bccRow'];
-    static values = { autosaveUrl: String, undoSeconds: Number };
+    static targets = ['draftUid', 'status', 'sendButton', 'countdown', 'ccRow', 'bccRow', 'variantField', 'focus', 'formatting'];
+    static values = { autosaveUrl: String, undoSeconds: Number, variant: String };
 
     connect() {
-        this.dirty = false;
-        this.sending = false;
+        this.leave = () => this.flush();
+        window.addEventListener('pagehide', this.leave);
+        if (this.element.dataset.pending) {
+            this.countdown();
+        } else if (!this.element.dataset.moved) {
+            // A reply starts at the top of the message, above the quote.
+            this.focusTargets[0]?.focus({ preventScroll: true });
+            this.element.scrollIntoView({ block: 'nearest' });
+        }
+        delete this.element.dataset.moved;
     }
 
     disconnect() {
+        window.removeEventListener('pagehide', this.leave);
         clearTimeout(this.saveTimer);
-        clearInterval(this.countdownTimer);
+        clearInterval(this.timer);
+        // Removed from the page while writing (not moved, not sent).
+        queueMicrotask(() => { if (!this.element.isConnected) this.flush(); });
     }
 
-    show({ params: { row } }) {
-        const target = row === 'cc' ? this.ccRowTarget : this.bccRowTarget;
-        target.hidden = false;
-        target.querySelector('.recipients__input')?.focus();
-    }
+    // ---- Drafts
 
     changed() {
-        this.dirty = true;
+        this.element.dataset.dirty = '1';
+        this.element.dataset.touched = '1';
         clearTimeout(this.saveTimer);
         this.saveTimer = setTimeout(() => this.autosave(), 4000);
     }
 
-    async autosave() {
-        if (!this.dirty || this.sending) return;
-        this.dirty = false;
-        window.dispatchEvent(new CustomEvent('compose:commit'));
+    payload() {
+        this.dispatch('commit', { prefix: 'compose' });
         const data = new FormData(this.element);
         data.delete('attachments[]');
-        try {
-            const response = await fetch(this.autosaveUrlValue, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-            const result = await response.json();
-            if (result.draftUid) {
-                this.draftUidTarget.value = result.draftUid;
-                const time = new Date(result.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                this.statusTarget.textContent = `Draft saved at ${time}`;
-            } else if (result.error) {
-                this.statusTarget.textContent = result.error;
-            }
-        } catch {
-            this.statusTarget.textContent = 'Not saved: connection lost';
-            this.dirty = true;
-        }
+        return data;
     }
 
-    send(event) {
-        if (this.sending) return;
-        event.preventDefault();
-        window.dispatchEvent(new CustomEvent('compose:commit'));
-        clearTimeout(this.saveTimer);
-        if (this.undoSecondsValue <= 0) {
-            this.submit();
+    async autosave() {
+        if (!this.element.dataset.dirty || this.element.dataset.done) return;
+        // One save at a time: each one replaces the previous draft.
+        await this.saving;
+        delete this.element.dataset.dirty;
+        this.saving = (async () => {
+            try {
+                const response = await fetch(this.autosaveUrlValue, { method: 'POST', body: this.payload(), headers: { Accept: 'application/json' } });
+                const result = await response.json();
+                if (result.draftUid) {
+                    this.draftUidTarget.value = result.draftUid;
+                    this.statusTarget.textContent = `Saved ${new Date(result.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+                } else if (result.error) {
+                    this.statusTarget.textContent = result.error;
+                }
+            } catch {
+                this.statusTarget.textContent = 'Not saved: connection lost';
+                this.element.dataset.dirty = '1';
+            }
+        })();
+        await this.saving;
+    }
+
+    /* Last chance to save, when the page or the form goes away. */
+    flush() {
+        if (!this.element.dataset.dirty || this.element.dataset.done || this.element.dataset.pending) return;
+        delete this.element.dataset.dirty;
+        navigator.sendBeacon(this.autosaveUrlValue, this.payload());
+    }
+
+    /* Any submit button: wait for a running save, then close for good. */
+    async submitting(event) {
+        if (event.submitter?.value === 'discard' && this.element.dataset.dirty && document.body.dataset.confirm !== 'off' && !window.confirm('Discard this message?')) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
             return;
         }
+        // Nothing written: closing leaves no draft behind.
+        if (event.submitter?.value === 'save' && !this.element.dataset.touched) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            this.element.remove();
+            return;
+        }
+        if (this.saving && !this.element.dataset.settled) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const { submitter } = event;
+            await this.saving;
+            this.element.dataset.settled = '1';
+            this.element.requestSubmit(submitter);
+            return;
+        }
+        clearTimeout(this.saveTimer);
+        this.dispatch('commit', { prefix: 'compose' });
+        this.element.dataset.done = '1';
+    }
+
+    // ---- Sending
+
+    send(event) {
+        event.preventDefault();
+        this.dispatch('commit', { prefix: 'compose' });
+        clearTimeout(this.saveTimer);
+        const outbox = document.getElementById('outbox');
+        if (this.undoSecondsValue <= 0 || this.variantValue === 'page' || !outbox) {
+            this.element.requestSubmit(this.sendButtonTarget);
+            return;
+        }
+        this.element.dataset.pending = '1';
+        this.move(outbox, true);
+    }
+
+    countdown() {
         let left = this.undoSecondsValue;
         this.countdownTarget.textContent = left;
-        this.undoTarget.hidden = false;
-        this.sendButtonTarget.disabled = true;
-        this.countdownTimer = setInterval(() => {
+        this.timer = setInterval(() => {
             left -= 1;
             this.countdownTarget.textContent = left;
             if (left <= 0) this.sendNow();
         }, 1000);
     }
 
-    cancel() {
-        clearInterval(this.countdownTimer);
-        this.undoTarget.hidden = true;
-        this.sendButtonTarget.disabled = false;
-        this.statusTarget.textContent = 'Sending cancelled';
-    }
-
     sendNow() {
-        clearInterval(this.countdownTimer);
-        this.submit();
+        clearInterval(this.timer);
+        this.element.classList.add('is-sending');
+        this.element.requestSubmit(this.sendButtonTarget);
     }
 
-    submit() {
-        this.sending = true;
-        this.sendButtonTarget.disabled = false;
-        this.statusTarget.textContent = 'Sending…';
-        this.element.requestSubmit(this.sendButtonTarget);
+    cancel() {
+        clearInterval(this.timer);
+        delete this.element.dataset.pending;
+        this.toDock();
+    }
+
+    // ---- Window
+
+    popOut() {
+        this.toDock();
+    }
+
+    toDock() {
+        const dock = document.getElementById('compose-dock');
+        // Whatever was open there is saved as a draft when it leaves.
+        this.variantValue = 'dock';
+        this.variantFieldTarget.value = 'dock';
+        this.element.classList.remove('compose--inline', 'is-minimized');
+        this.element.classList.add('compose--dock');
+        this.move(dock, false);
+    }
+
+    move(container, append) {
+        this.element.dataset.moved = '1';
+        if (append) container.append(this.element);
+        else container.replaceChildren(this.element);
+    }
+
+    minimize() {
+        this.element.classList.toggle('is-minimized');
+        this.element.classList.remove('is-maximized');
+    }
+
+    restore() {
+        this.element.classList.remove('is-minimized');
+    }
+
+    maximize() {
+        this.element.classList.toggle('is-maximized');
+        this.element.classList.remove('is-minimized');
+    }
+
+    show({ params: { row }, currentTarget }) {
+        const target = row === 'cc' ? this.ccRowTarget : this.bccRowTarget;
+        target.hidden = false;
+        currentTarget.hidden = true;
+        target.querySelector('.recipients__input')?.focus();
+    }
+
+    format({ currentTarget }) {
+        this.formattingTarget.hidden = !this.formattingTarget.hidden;
+        currentTarget.setAttribute('aria-expanded', String(!this.formattingTarget.hidden));
     }
 }
