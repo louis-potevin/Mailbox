@@ -1,0 +1,92 @@
+{% extends 'public/_layout.html.twig' %}
+{% set here = '' %}
+
+{% block title %}{{ instance().name }} · {{ 'Mail that stays yours'|trans }}{% endblock %}
+{% block description %}{{ 'A fast, private mailbox: search, clean-up of thousands of messages, two-step verification, your own themes, an API and an MCP server.'|trans }}{% endblock %}
+
+{% block main %}
+<main class="home">
+    <section class="hero">
+        <div class="hero__text">
+            <h1>{{ 'Mail that stays yours.'|trans }}</h1>
+            <p>{{ 'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.'|trans({domain: '@' ~ domain}) }}</p>
+            <p class="hero__actions">
+                {% if is_granted('ROLE_USER') %}<a class="button button--primary button--large" href="{{ path('app_mailbox') }}">{{ 'Open my mailbox'|trans }}</a>
+                {% elseif settings.registration == 'open' and agent %}<a class="button button--primary button--large" href="{{ path('app_register') }}">{{ 'Create an account'|trans }}</a> <a class="button button--large" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>
+                {% else %}<a class="button button--primary button--large" href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a>{% endif %}
+                <a class="button button--ghost button--large" href="{{ path('app_docs_locale', {_locale: app.request.locale}) }}">{{ 'Documentation'|trans }}</a>
+            </p>
+        </div>
+        <picture class="shot ">
+                <source srcset="{{ asset('images/inbox-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/inbox-light.webp') }}" width="1440" height="900" alt="{{ 'The inbox: folders, messages, and an open conversation'|trans }}" fetchpriority="high">
+            </picture>
+    </section>
+
+    <section class="feature">
+        <div>
+            <h2>{{ 'Eight thousand messages, one click.'|trans }}</h2>
+            <p>{{ 'See who fills your mailbox, unsubscribe, and delete everything from one sender, older than a year or larger than 5 MB. Changed your mind? Undo it, all of it.'|trans }}</p>
+            <a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'cleanup'}) }}">{{ 'How to clean up'|trans }}</a>
+        </div>
+        <picture class="shot ">
+                <source srcset="{{ asset('images/cleanup-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/cleanup-light.webp') }}" width="1440" height="900" alt="{{ 'The clean-up page: senders by number of messages'|trans }}" loading="lazy">
+            </picture>
+    </section>
+
+    <section class="facts" aria-labelledby="facts">
+        <h2 id="facts">{{ 'Private, and you can check.'|trans }}</h2>
+        <dl>
+            <dt>{{ 'Your password'|trans }}</dt><dd>{{ 'Checked by the mail server, never stored. A copy of our database opens no mailbox.'|trans }}</dd>
+            <dt>{{ 'Two-step verification'|trans }}</dt><dd>{{ 'By application, mail or SMS, with recovery codes. Mail programs get their own passwords.'|trans }}</dd>
+            <dt>{{ 'Trackers'|trans }}</dt><dd>{{ 'Remote pictures stay hidden until you ask. Messages are shown in isolation, without scripts.'|trans }}</dd>
+            <dt>{{ 'Impostors'|trans }}</dt><dd>{{ 'A mark when a sender is proved, a warning when they are not.'|trans }}</dd>
+            <dt>{{ 'Leaving'|trans }}</dt><dd>{{ 'Export every message and contact, or delete your account, whenever you like.'|trans }}</dd>
+            <dt>{{ 'On this site'|trans }}</dt><dd>{{ 'No advertising, no analytics, no file from another site.'|trans }}</dd>
+        </dl>
+    </section>
+
+    <section class="feature feature--flip">
+        <div>
+            <h2>{{ 'Your colours, your layout.'|trans }}</h2>
+            <p>{{ 'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.'|trans }}</p>
+        </div>
+        <picture class="shot ">
+                <source srcset="{{ asset('images/themes-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/themes-light.webp') }}" width="1440" height="900" alt="{{ 'The theme editor with its live preview'|trans }}" loading="lazy">
+            </picture>
+    </section>
+
+    {% if settings.apiEnabled and agent %}
+    <section class="feature feature--code">
+        <div>
+            <h2>{{ 'Yours to program.'|trans }}</h2>
+            <p>{{ 'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.'|trans }}</p>
+            <p class="links"><a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'api'}) }}">{{ 'API'|trans }}</a> <a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'mcp'}) }}">MCP</a> <a href="{{ path('app_openapi') }}">OpenAPI</a></p>
+        </div>
+        <pre class="code"><code># {{ 'Archive last year’s newsletters'|trans }}
+curl {{ api }}/messages/actions \
+  -H "Authorization: Bearer $TOKEN" --json '{
+    "folder": "inbox",
+    "q": "has:unsubscribe older_than:1y",
+    "action": "archive"
+  }'
+
+{"matched": 2668, "applied": true}</code></pre>
+    </section>
+    {% endif %}
+
+    <section class="questions" aria-labelledby="questions">
+        <h2 id="questions">{{ 'Questions'|trans }}</h2>
+        {% for q, a in {
+            'Can I use my phone or Thunderbird?': 'Yes, any program that speaks IMAP and SMTP. Thunderbird finds the settings by itself; the documentation gives them for the others.',
+            'How do I get an address?': settings.registration == 'open' and agent ? 'Create an account: choose a name and a password. Nothing else is asked.' : (settings.registration == 'invite' and agent ? 'With an invitation link from someone who runs this service.' : 'From the people who run this service: they create the accounts.'),
+            'What happens if I lose my phone?': 'Use one of your ten recovery codes, or another verification method. Without any, only an administrator can help, after making sure that it is you.',
+            'Can AI assistants read my mail?': 'Only those you connect, for what you tick, until you end it. Nothing here reads your mail to train anything or show advertising.',
+        } %}
+            <details><summary>{{ q|trans }}</summary><p>{{ a|trans }}</p></details>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

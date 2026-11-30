@@ -18,6 +18,8 @@ use Symfony\Component\HttpKernel\KernelEvents;
  */
 final readonly class ContentSecurityPolicy
 {
+    /** Request attribute: one more place a form may lead to. */
+    public const string FORM_ACTION = '_csp_form_action';
     private const string NONCE = '_csp_nonce';
 
     public function __construct(private RequestStack $requests)
@@ -44,6 +46,7 @@ final readonly class ContentSecurityPolicy
         }
         $headers = $event->getResponse()->headers;
         $nonce = $this->nonce();
+        $form = $event->getRequest()->attributes->getString(self::FORM_ACTION);
         $defaults = [
             'Content-Security-Policy' => implode('; ', [
                 "default-src 'none'",
@@ -55,7 +58,7 @@ final readonly class ContentSecurityPolicy
                 "frame-src 'self'",
                 "manifest-src 'self'",
                 "worker-src 'self'",
-                "form-action 'self'",
+                "form-action 'self'".('' === $form ? '' : ' '.$form),
                 "base-uri 'none'",
                 "frame-ancestors 'none'",
             ]),

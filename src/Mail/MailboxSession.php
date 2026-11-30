@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Mail;
 
+use App\Api\ApiUser;
 use App\Imap\ImapClient;
 use App\Mail\Exception\InvalidCredentials;
 use App\Mail\Exception\MailSessionExpired;
@@ -58,6 +59,10 @@ final class MailboxSession
     public function password(): string
     {
         $request = $this->requests->getCurrentRequest();
+        $api = null !== $request ? ApiUser::of($request) : null;
+        if (null !== $api) {
+            return $api->password();
+        }
         $password = null !== $request ? $this->vault->password($request) : null;
         if (null === $password) {
             // Session or key cookie lost: the user has to sign in again.

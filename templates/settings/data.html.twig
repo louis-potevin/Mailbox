@@ -1,0 +1,43 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}{{ 'Your data'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <h1>{{ 'Your data'|trans }}</h1>
+        <p class="page__intro">{{ 'Take everything with you, or leave.'|trans }}</p>
+    </header>
+
+    <section class="setting">
+        <h2>{{ 'Export'|trans }}</h2>
+        <p class="setting__help">{{ 'A ZIP archive with every message (.eml, readable by all mail programs), your contacts, labels and filters.'|trans }}</p>
+        <a class="button" href="{{ path('app_data_export') }}" data-turbo="false">{{ ux_icon('lucide:download', {class: 'icon'}) }} {{ 'Download everything'|trans }}</a>
+        <a class="button button--ghost" href="{{ path('app_contacts_export') }}" data-turbo="false">{{ 'Contacts only'|trans }}</a>
+    </section>
+
+    <section class="setting">
+        <h2>{{ 'Free up space'|trans }}</h2>
+        <p class="setting__help">{{ 'Delete thousands of messages at once: by sender, by age, by size.'|trans }}</p>
+        <a class="button" href="{{ path('app_cleanup') }}">{{ ux_icon('lucide:sparkles', {class: 'icon'}) }} {{ 'Clean up'|trans }}</a>
+    </section>
+
+    <section class="setting setting--danger">
+        <h2>{{ 'Delete my account'|trans }}</h2>
+        {% if not agent %}
+            <p class="setting__help">{{ 'Your account is managed by your mail provider.'|trans }}</p>
+        {% else %}
+            <ul class="setting__list">
+                <li>{{ 'Every message, contact and setting is erased and cannot be recovered.'|trans }}</li>
+                <li>{{ 'Your address stops working, and nobody can ever register it again.'|trans }}</li>
+                <li>{{ 'Application passwords and API tokens stop at once.'|trans }}</li>
+                {% if delay > 0 %}<li>{{ 'You have {n, plural, one {# day} other {# days}} to change your mind: just sign in.'|trans({n: delay}) }}</li>{% endif %}
+            </ul>
+            <form class="form form--narrow" method="post" action="{{ path('app_account_delete') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                <div class="field"><label for="confirm">{{ 'Type {address}'|trans({address: app.user.address}) }}</label><input class="input" id="confirm" name="confirm" autocomplete="off" required></div>
+                <div class="field"><label for="password">{{ 'Your password'|trans }}</label><input class="input" type="password" id="password" name="password" autocomplete="current-password" required></div>
+                <div class="form__actions"><button class="button button--danger">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }} {{ 'Delete my account'|trans }}</button></div>
+            </form>
+        {% endif %}
+    </section>
+{% endblock %}

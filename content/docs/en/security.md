@@ -1,0 +1,33 @@
+---
+title: Security
+description: Two-step verification, application passwords, signed-in browsers, and your data.
+---
+# Security
+
+Everything is in Settings › Security.
+
+## Two-step verification
+
+After your password, a code proves that it is you. Three methods, which can be combined:
+
+| Method | Strength |
+| --- | --- |
+| Authenticator application | Best: works offline, nothing to intercept |
+| Code by mail, to another address | As safe as that other mailbox |
+| Code by SMS (if the service offers it) | Better than nothing: text messages can be hijacked |
+
+Keep the ten **recovery codes** somewhere safe: each opens your account once if you lose your phone. A browser you trust can skip the code for 30 days.
+
+## Mail programs
+
+A mail program cannot ask for a code. Until you press **Protect mail applications**, it can still connect with your password alone. After that, each program needs an [application password](apps), and your own password only works on this site.
+
+## Signed-in browsers
+
+The list shows each browser with its address and when it was last used. Any of them can be signed out. A message tells you of sign-ins from a new device, and of every change to your security.
+
+## Your data
+
+Settings › Your data exports every message and contact, and deletes your account. A deleted account is erased after {days} days; signing in before then keeps it. Nobody can register the address again.
+
+Your password is never stored here: the mail server checks it, and an open session keeps it encrypted with a key that only your browser has.

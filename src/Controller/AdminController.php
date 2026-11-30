@@ -6,9 +6,16 @@ namespace App\Controller;
 
 use App\Entity\BlockedSender;
 use App\Entity\InstanceSettings;
+use App\Entity\Invitation;
+use App\Entity\TwoFactor;
+use App\Repository\AccountDeletionRepository;
 use App\Repository\AuditEntryRepository;
 use App\Repository\BlockedSenderRepository;
 use App\Repository\InstanceSettingsRepository;
+use App\Repository\InvitationRepository;
+use App\Repository\TwoFactorRepository;
+use App\Security\TwoFactor\TwoFactorManager;
+use App\Server\AccountCloser;
 use App\Server\AccountData;
 use App\Server\AgentException;
 use App\Server\AuditLog;
@@ -24,6 +31,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -45,6 +53,11 @@ final class AdminController extends AbstractController
         private readonly AuditLog $audit,
         private readonly DnsChecker $dns,
         private readonly AccountData $accountData,
+        private readonly AccountCloser $closer,
+        private readonly AccountDeletionRepository $deletions,
+        private readonly TwoFactorRepository $twoFactor,
+        private readonly TwoFactorManager $manager,
+        private readonly InvitationRepository $invitations,
         private readonly ValidatorInterface $validator,
         #[Autowire(param: 'mailbox.domain')] private readonly string $domain,
     ) {
@@ -76,7 +89,14 @@ final class AdminController extends AbstractController
             $accounts = array_values(array_filter($accounts, static fn (array $a): bool => str_contains($a['address'], $search)));
         }
 
+        $deletions = [];
+        foreach ($this->deletions->findAll() as $deletion) {
+            $deletions[$deletion->owner] = $deletion;
+        }
+
         return $this->section('accounts', [
+            'deletions' => $deletions,
+            'with_2fa' => array_map(static fn (TwoFactor $t): string => $t->owner, array_filter($this->twoFactor->findAll(), static fn (TwoFactor $t): bool => $t->isEnabled())),
             'accounts' => $accounts ?? [],
             'agent_error' => $error,
             'search' => $search,
@@ -150,10 +170,19 @@ final class AdminController extends AbstractController
                     if ($p->getString('confirm') !== $address) {
                         throw new \InvalidArgumentException('Type the address to confirm the deletion.');
                     }
-                    $this->agent->deleteAccount($address);
-                    $this->accountData->erase($address);
+                    $this->closer->erase($address);
                     $this->audit->record('account.delete', $address);
                     $this->addFlash('done', t('{address} deleted', ['address' => $address]));
+                    break;
+                case 'reset-2fa':
+                    $this->manager->reset($address);
+                    $this->audit->record('account.reset_2fa', $address);
+                    $this->addFlash('saved', t('Two-step verification is off for {address}', ['address' => $address]));
+                    break;
+                case 'keep':
+                    $this->closer->cancel($address);
+                    $this->audit->record('account.delete_cancel', $address);
+                    $this->addFlash('saved', t('{address} is kept', ['address' => $address]));
                     break;
                 default:
                     throw new BadRequestHttpException('Unknown operation.');
@@ -163,6 +192,62 @@ final class AdminController extends AbstractController
         }
 
         return $this->redirectToRoute('app_admin_accounts', status: Response::HTTP_SEE_OTHER);
+    }
+
+    // ---- Access: sign-up, second step, API --------------------------------------------
+
+    #[Route('/access', name: 'app_admin_access', methods: ['GET', 'POST'])]
+    public function access(Request $request): Response
+    {
+        $settings = $this->instance->current();
+        if ($request->isMethod('POST')) {
+            $this->checkToken($request);
+            $p = $request->getPayload();
+            $settings->twoFactorPolicy = $p->getString('two_factor_policy');
+            $settings->registration = $p->getString('registration');
+            $settings->homePage = $p->getBoolean('home_page');
+            $settings->indexable = $p->getBoolean('indexable');
+            $settings->apiEnabled = $p->getBoolean('api_enabled');
+            $settings->apiPerMinute = $p->getInt('api_per_minute');
+            $settings->apiPerDay = $p->getInt('api_per_day');
+
+            $errors = [];
+            foreach ($this->validator->validate($settings) as $violation) {
+                $errors[$violation->getPropertyPath()] = (string) $violation->getMessage();
+            }
+            if ([] !== $errors) {
+                return $this->section('access', ['settings' => $settings, 'errors' => $errors, 'invitations' => $this->invitations->pending(), 'shown' => null], 422);
+            }
+            $this->instance->save($settings);
+            $this->audit->record('access.update', 'instance', ['two_factor' => $settings->twoFactorPolicy, 'registration' => $settings->registration, 'api' => $settings->apiEnabled, 'api_per_minute' => $settings->apiPerMinute]);
+            $this->addFlash('saved', 'Saved');
+
+            return $this->redirectToRoute('app_admin_access', status: Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->section('access', ['settings' => $settings, 'errors' => [], 'invitations' => $this->invitations->pending(), 'shown' => $request->getSession()->remove('admin.invitation')]);
+    }
+
+    #[Route('/invitations', name: 'app_admin_invitations', methods: ['POST'])]
+    public function invitations(Request $request): Response
+    {
+        $this->checkToken($request);
+        $p = $request->getPayload();
+        if ($p->getInt('revoke') > 0) {
+            $invitation = $this->invitations->find($p->getInt('revoke'));
+            if (null !== $invitation) {
+                $this->invitations->remove($invitation);
+                $this->audit->record('invitation.revoke', $invitation->note);
+            }
+        } else {
+            $code = bin2hex(random_bytes(16));
+            $note = mb_substr(trim($p->getString('note')), 0, 80);
+            $this->invitations->save(new Invitation($code, $note, (string) $this->getUser()?->getUserIdentifier()));
+            $this->audit->record('invitation.create', $note);
+            $request->getSession()->set('admin.invitation', $this->generateUrl('app_register', ['invitation' => $code], UrlGeneratorInterface::ABSOLUTE_URL));
+        }
+
+        return $this->redirectToRoute('app_admin_access', status: Response::HTTP_SEE_OTHER);
     }
 
     // ---- Instance-wide block list ---------------------------------------------------

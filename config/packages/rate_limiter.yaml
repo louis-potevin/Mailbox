@@ -19,6 +19,25 @@ framework:
             policy: sliding_window
             limit: 10
             interval: '1 day'
+        # Wrong API tokens, per network address.
+        api_failure:
+            policy: sliding_window
+            limit: 30
+            interval: '10 minutes'
+        # Token and registration requests of applications, per network address.
+        oauth:
+            policy: sliding_window
+            limit: 60
+            interval: '10 minutes'
+        export:
+            policy: sliding_window
+            limit: 3
+            interval: '1 day'
+        # Accounts created, per network address.
+        register:
+            policy: sliding_window
+            limit: 3
+            interval: '1 day'
         # Passwords typed to confirm a sensitive action.
         sudo:
             policy: sliding_window

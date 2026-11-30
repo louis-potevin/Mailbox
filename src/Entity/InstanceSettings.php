@@ -85,6 +85,33 @@ class InstanceSettings
     #[Assert\Choice(choices: ['optional', 'admins', 'everyone'])]
     public string $twoFactorPolicy = 'optional';
 
+    // ---- Access
+    /** Who can create an account: nobody, people with a link, everyone. */
+    #[ORM\Column(length: 10, options: ['default' => 'closed'])]
+    #[Assert\Choice(choices: ['closed', 'invite', 'open'])]
+    public string $registration = 'closed';
+
+    /** Presentation page for visitors; without it they get the sign-in page. */
+    #[ORM\Column(options: ['default' => true])]
+    public bool $homePage = true;
+
+    /** Whether search engines may list the public pages. */
+    #[ORM\Column(options: ['default' => true])]
+    public bool $indexable = true;
+
+    /** API and MCP server. */
+    #[ORM\Column(options: ['default' => true])]
+    public bool $apiEnabled = true;
+
+    /** Requests per account. */
+    #[ORM\Column(options: ['default' => 120])]
+    #[Assert\Range(min: 10, max: 10000)]
+    public int $apiPerMinute = 120;
+
+    #[ORM\Column(options: ['default' => 20000])]
+    #[Assert\Range(min: 100, max: 10000000)]
+    public int $apiPerDay = 20000;
+
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     public \DateTimeImmutable $updatedAt;
 

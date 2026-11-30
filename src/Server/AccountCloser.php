@@ -1,0 +1,93 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Server;
+
+use App\Entity\AccountDeletion;
+use App\Entity\RetiredAddress;
+use App\Repository\AccountDeletionRepository;
+use App\Repository\AppPasswordRepository;
+use App\Repository\RetiredAddressRepository;
+use App\Repository\WebSessionRepository;
+use App\Security\SecretBox;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+
+/**
+ * Deletes accounts: at once, or after a delay during which the owner can
+ * change their mind.
+ */
+final readonly class AccountCloser
+{
+    public function __construct(
+        private MailServerAgent $agent,
+        private AccountData $data,
+        private AccountDeletionRepository $deletions,
+        private RetiredAddressRepository $retired,
+        private AppPasswordRepository $appPasswords,
+        private WebSessionRepository $sessions,
+        private SecurityNotifier $notifier,
+        private SecretBox $box,
+        #[Autowire(env: 'int:MAILBOX_DELETION_DAYS')] private int $days,
+    ) {
+    }
+
+    public function delay(): int
+    {
+        return max(0, $this->days);
+    }
+
+    /**
+     * @return AccountDeletion|null null when it was deleted at once
+     */
+    public function request(string $address, ?string $sessionId): ?AccountDeletion
+    {
+        // Whatever could act on the account stops now.
+        $this->agent->deleteAppPassword($address, null);
+        foreach ($this->appPasswords->forOwner($address) as $app) {
+            $this->appPasswords->remove($app);
+        }
+        $this->data->revokeTokens($address);
+        $this->sessions->endAll($address, $sessionId);
+        if (0 === $this->delay()) {
+            $this->erase($address);
+
+            return null;
+        }
+        $deletion = $this->deletions->forOwner($address) ?? new AccountDeletion($address, new \DateTimeImmutable('+'.$this->delay().' days'));
+        $this->deletions->save($deletion);
+        $this->notifier->alert($address, 'Your account will be deleted', 'You asked to delete your account. Everything will be erased on {date}. To keep it, sign in before that day.', ['date' => $deletion->purgeAt->format('Y-m-d')]);
+
+        return $deletion;
+    }
+
+    public function cancel(string $address): void
+    {
+        $deletion = $this->deletions->forOwner($address);
+        if (null !== $deletion) {
+            $this->deletions->remove($deletion);
+            $this->notifier->alert($address, 'Your account is kept', 'The deletion of your account was cancelled.');
+        }
+    }
+
+    /** Deletes the mailbox and all that is known of the account. */
+    public function erase(string $address): void
+    {
+        $this->agent->deleteAccount($address);
+        $this->data->erase($address);
+        $digest = $this->digest($address);
+        if (null === $this->retired->find($digest)) {
+            $this->retired->save(new RetiredAddress($digest));
+        }
+    }
+
+    public function wasUsed(string $address): bool
+    {
+        return null !== $this->retired->find($this->digest($address));
+    }
+
+    private function digest(string $address): string
+    {
+        return $this->box->digest('retired-address', mb_strtolower($address));
+    }
+}

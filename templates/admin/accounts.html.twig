@@ -58,7 +58,7 @@
                         {% endif %}
                     </td>
                     <td>{{ a.messages }}</td>
-                    <td>{% if a.enabled %}<span class="tag tag--success">{{ 'Active'|trans }}</span>{% else %}<span class="tag tag--danger">{{ 'Disabled'|trans }}</span>{% endif %}</td>
+                    <td>{% if a.enabled %}<span class="tag tag--success">{{ 'Active'|trans }}</span>{% else %}<span class="tag tag--danger">{{ 'Disabled'|trans }}</span>{% endif %}{% if a.address in with_2fa %} <span class="tag" title="{{ 'Two-step verification'|trans }}">2FA</span>{% endif %}{% if deletions[a.address] is defined %} <span class="tag tag--danger">{{ 'Deleted on {date}'|trans({date: deletions[a.address].purgeAt|format_date('medium')}) }}</span>{% endif %}</td>
                     <td class="table__actions">
                         {% set pop = 'pop-' ~ random(100000, 99999999) %}
 <span class="menu-button">
@@ -86,6 +86,20 @@
                                     <input type="hidden" name="address" value="{{ a.address }}">
                                     <button name="do" value="{{ a.enabled ? 'disable' : 'enable' }}">{{ ux_icon(a.enabled ? 'lucide:user-x' : 'lucide:user-check', {class: 'icon'}) }} {{ a.enabled ? 'Disable sign-in'|trans : 'Enable sign-in'|trans }}</button>
                                 </form>
+                                {% if a.address in with_2fa %}
+                                    <form method="post" action="{{ path('app_admin_accounts_do') }}" data-turbo-confirm="{{ 'Turn off two-step verification for {address}? Make sure it is really its owner asking.'|trans({address: a.address}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                                        <input type="hidden" name="address" value="{{ a.address }}">
+                                        <button name="do" value="reset-2fa">{{ ux_icon('lucide:shield-off', {class: 'icon'}) }} {{ 'Turn off two-step verification'|trans }}</button>
+                                    </form>
+                                {% endif %}
+                                {% if deletions[a.address] is defined %}
+                                    <form method="post" action="{{ path('app_admin_accounts_do') }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                                        <input type="hidden" name="address" value="{{ a.address }}">
+                                        <button name="do" value="keep">{{ ux_icon('lucide:undo-2', {class: 'icon'}) }} {{ 'Cancel the deletion'|trans }}</button>
+                                    </form>
+                                {% endif %}
                                 <form class="stack-form" method="post" action="{{ path('app_admin_accounts_do') }}">
                                     <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
                                     <input type="hidden" name="address" value="{{ a.address }}">

@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Connect an application'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block body %}
+    <main class="auth">
+        <div class="auth__card auth__card--wide">
+            <div class="auth__brand">{{ ux_icon('lucide:plug', {class: 'icon'}) }}<div><h1>{{ '{name} wants to access your mailbox'|trans({name: asked.client.name}) }}</h1><small>{{ address }}</small></div></div>
+            <p class="notice {{ local ? '' : 'notice--warning' }}">{{ ux_icon(local ? 'lucide:monitor' : 'lucide:globe', {class: 'icon'}) }} <span>{{ (local ? 'The access goes to a program on this computer ({host}).' : 'The access goes to {host}. The name above is what the application says of itself: continue only if you started this.')|trans({host: destination}) }}</span></p>
+            <form class="auth__form" method="post" action="{{ path('oauth_decide') }}" data-turbo="false">
+                <input type="hidden" name="_token" value="{{ csrf_token('oauth') }}">
+                {% for key, value in query %}{% if value is not iterable %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}{% endfor %}
+                <fieldset class="scopes">
+                    <legend>{{ 'It will be able to'|trans }}</legend>
+                    {% for scope in scopes %}
+                        <label class="checkbox checkbox--text"><input type="checkbox" name="granted[]" value="{{ scope.value }}" checked> <span>{{ scope.label|trans }}{% if scope.isSensitive %} <span class="tag tag--danger">{{ 'Sensitive'|trans }}</span>{% endif %}</span></label>
+                    {% endfor %}
+                </fieldset>
+                <p class="field__help">{{ 'You can end this access at any time in Settings › Developers.'|trans }}</p>
+                <div class="auth__actions">
+                    <button class="button" name="decision" value="deny" formnovalidate>{{ 'Refuse'|trans }}</button>
+                    <button class="button button--primary" name="decision" value="allow">{{ 'Allow'|trans }}</button>
+                </div>
+            </form>
+        </div>
+    </main>
+{% endblock %}

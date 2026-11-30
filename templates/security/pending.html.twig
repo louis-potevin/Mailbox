@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Account deletion'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block body %}
+    <main class="auth">
+        <div class="auth__card">
+            <div class="auth__brand">{{ ux_icon('lucide:calendar', {class: 'icon'}) }}<div><h1>{{ 'This account will be deleted'|trans }}</h1><small>{{ app.user.address }}</small></div></div>
+            <p>{{ 'Everything will be erased on {date}.'|trans({date: deletion.purgeAt|format_date('long')}) }}</p>
+            <form class="auth__form" method="post" action="{{ path('app_account_keep') }}" data-turbo="false">
+                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                <button class="button button--primary button--block button--large">{{ 'Keep my account'|trans }}</button>
+            </form>
+            <ul class="auth__choices">
+                <li><a href="{{ path('app_data_export') }}" data-turbo="false">{{ 'Download everything'|trans }}</a></li>
+                <li><a href="{{ path('app_logout', {_csrf_token: csrf_token('logout')}) }}" data-turbo="false">{{ 'Sign out'|trans }}</a></li>
+            </ul>
+        </div>
+    </main>
+{% endblock %}

@@ -13,6 +13,19 @@
             <h1 class="list__title">{{ 'Contacts'|trans }}</h1>
             <span class="spacer"></span>
             <span class="list__pages">{{ contacts|length }}</span>
+            {% set pop = 'pop-' ~ random(100000, 99999999) %}
+            <span class="menu-button">
+                <button type="button" class="icon-button icon-button--small" popovertarget="{{ pop }}" title="{{ 'Import or export'|trans }}">{{ ux_icon('lucide:arrow-left-right', {class: 'icon'}) }}</button>
+                <div popover id="{{ pop }}" class="popover popover--right menu popover--form">
+                    <a href="{{ path('app_contacts_export') }}" data-turbo="false">{{ ux_icon('lucide:download', {class: 'icon'}) }} {{ 'Export all (vCard)'|trans }}</a>
+                    <form class="stack-form" method="post" action="{{ path('app_contacts_import') }}" enctype="multipart/form-data">
+                        <input type="hidden" name="_token" value="{{ csrf_token('contacts') }}">
+                        <label class="popover__title" for="{{ pop }}-f">{{ 'Import a vCard file'|trans }}</label>
+                        <input class="input" id="{{ pop }}-f" type="file" name="file" accept=".vcf,text/vcard" required>
+                        <button class="button button--small">{{ 'Import'|trans }}</button>
+                    </form>
+                </div>
+            </span>
             <a class="icon-button icon-button--small" href="{{ path('app_contacts', {new: 1}) }}" title="{{ 'New contact'|trans }}">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }}</a>
         </header>
         <form class="list__filter" method="get" action="{{ path('app_contacts') }}">

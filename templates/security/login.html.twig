@@ -18,7 +18,7 @@
                 <p class="notice">{{ ux_icon('lucide:megaphone', {class: 'icon'}) }} <span>{{ inst.loginNotice }}</span></p>
             {% endif %}
             {% for message in app.flashes('notice') %}
-                <p class="notice" role="status">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ message }}</span></p>
+                <p class="notice" role="status">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ message|trans }}</span></p>
             {% endfor %}
             {% if error %}
                 <p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error.messageKey|trans(error.messageData, 'security') }}</span></p>
@@ -46,6 +46,10 @@
                 {% if inst.supportAddress %}<br>{{ 'Trouble signing in? Write to'|trans }} <a href="mailto:{{ inst.supportAddress }}">{{ inst.supportAddress }}</a>.{% endif %}
             </p>
         </div>
+        <nav class="auth__languages" aria-label="{{ 'Site'|trans }}">
+            {% if inst.registration == 'open' %}<a href="{{ path('app_register') }}">{{ 'Create an account'|trans }}</a>{% endif %}
+            <a href="{{ path('app_docs') }}">{{ 'Documentation'|trans }}</a>
+        </nav>
         <nav class="auth__languages" aria-label="{{ 'Language'|trans }}">
             {% for code, name in {en: 'English', fr: 'Français'} %}<a href="{{ path('app_locale', {locale: code}) }}" lang="{{ code }}" {% if app.request.locale == code %}aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}
         </nav>

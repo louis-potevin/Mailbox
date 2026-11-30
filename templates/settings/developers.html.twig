@@ -1,0 +1,66 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}{{ 'Developers'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
+
+{% macro access(t) %}
+    <li class="item">
+        {{ ux_icon(t.isOAuth ? 'lucide:plug' : 'lucide:key-round', {class: 'icon item__icon'}) }}
+        <div class="item__main">
+            <strong>{{ t.name }}</strong>{% if not t.isOAuth %} <code class="muted">…{{ t.hint }}</code>{% endif %}
+            <span class="item__meta">{{ t.scopes|join(', ') }}</span>
+            <span class="item__meta">{{ t.usedAt ? 'Last used {date} from {ip}'|trans({date: t.usedAt|format_date('medium'), ip: t.usedFrom}) : 'Never used'|trans }}{% if not t.isOAuth %} · {{ t.expiresAt ? (t.isExpired ? 'Expired'|trans : 'Expires on {date}'|trans({date: t.expiresAt|format_date('medium')})) : 'Never expires'|trans }}{% endif %}</span>
+        </div>
+        <form method="post" action="{{ path('app_developers_revoke', {id: t.id}) }}" data-turbo-confirm="{{ 'Disconnect {name}?'|trans({name: t.name}) }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--small button--ghost">{{ 'Revoke'|trans }}</button></form>
+    </li>
+{% endmacro %}
+
+{% block settings %}
+    <header class="page__head">
+        <h1>{{ 'Developers'|trans }}</h1>
+        <p class="page__intro">{{ 'Connect programs and AI assistants to your mailbox.'|trans }} <a href="{{ path('app_docs', {page: 'api'}) }}">{{ 'Documentation'|trans }}</a></p>
+    </header>
+
+    {% if not available %}
+        <p class="notice">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ 'The API is turned off on this service.'|trans }}</span></p>
+    {% else %}
+        {% if shown %}
+            <section class="reveal" role="status">
+                <h2>{{ 'Token “{name}”'|trans({name: shown[0]}) }}</h2>
+                <p>{{ 'Copy it now: it will not be shown again. Whoever has it can do what you allowed.'|trans }}</p>
+                <div data-controller="copy"><p class="reveal__secret"><code data-copy-target="source">{{ shown[1] }}</code></p><button type="button" class="button button--small" data-action="copy#copy">{{ ux_icon('lucide:copy', {class: 'icon'}) }} {{ 'Copy'|trans }}</button></div>
+            </section>
+        {% endif %}
+
+        <section class="setting">
+            <h2>{{ 'API tokens'|trans }}</h2>
+            {% if tokens is not empty %}<ul class="item-list">{% for t in tokens %}{{ _self.access(t) }}{% endfor %}</ul>{% endif %}
+            <details class="disclosure" {{ tokens is empty ? 'open' }}>
+                <summary>{{ 'New token'|trans }}</summary>
+                <form class="form form--narrow" method="post" action="{{ path('app_developers_create') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                    <div class="field"><label for="name">{{ 'Name'|trans }}</label><input class="input" id="name" name="name" maxlength="80" placeholder="{{ 'e.g. Backup script'|trans }}" required></div>
+                    <fieldset class="scopes">
+                        <legend>{{ 'It may'|trans }}</legend>
+                        {% for s in scopes %}<label class="checkbox checkbox--text"><input type="checkbox" name="scopes[]" value="{{ s.value }}" {{ s.value == 'mail:read' ? 'checked' }}> <span>{{ s.label|trans }} <code class="muted">{{ s.value }}</code></span></label>{% endfor %}
+                    </fieldset>
+                    <div class="field"><label for="days">{{ 'Expires'|trans }}</label>
+                        <select class="input" id="days" name="days">{% for d in lifetimes %}<option value="{{ d }}" {{ d == 90 ? 'selected' }}>{{ 'in {n} days'|trans({n: d}) }}</option>{% endfor %}<option value="0">{{ 'never'|trans }}</option></select>
+                    </div>
+                    <div class="form__actions"><button class="button button--primary">{{ 'Create the token'|trans }}</button></div>
+                </form>
+            </details>
+        </section>
+
+        <section class="setting">
+            <h2>{{ 'Connected applications'|trans }}</h2>
+            {% if connected is empty %}<p class="empty-line">{{ 'No application is connected.'|trans }}</p>{% else %}<ul class="item-list">{% for t in connected %}{{ _self.access(t) }}{% endfor %}</ul>{% endif %}
+        </section>
+
+        <section class="setting">
+            <h2>{{ 'AI assistants (MCP)'|trans }}</h2>
+            <p class="setting__help">{{ 'Give this address to an assistant that supports MCP (Claude, ChatGPT, Cursor…). It will ask for your permission here.'|trans }}</p>
+            <div class="copy-line" data-controller="copy"><code data-copy-target="source">{{ url.mcp }}</code><button type="button" class="button button--small" data-action="copy#copy">{{ ux_icon('lucide:copy', {class: 'icon'}) }} {{ 'Copy'|trans }}</button></div>
+            <p class="field__help">{{ 'Prefer reading and drafts: a malicious message could try to make an assistant act. Allow sending only to assistants that ask you each time.'|trans }}</p>
+        </section>
+    {% endif %}
+{% endblock %}

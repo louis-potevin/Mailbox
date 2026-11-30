@@ -39,6 +39,20 @@ final readonly class SecretBox
         return false === $plain ? null : $plain;
     }
 
+    /**
+     * As seal(), with a key nobody has without the other secret (a token).
+     * Not its plain SHA-256, which the database keeps to find it.
+     */
+    public function sealWith(string $purpose, #[\SensitiveParameter] string $with, #[\SensitiveParameter] string $plain): string
+    {
+        return $this->seal($purpose.':'.hash_hmac('sha256', $with, 'seal'), $plain);
+    }
+
+    public function openWith(string $purpose, #[\SensitiveParameter] string $with, string $sealed): ?string
+    {
+        return $this->open($purpose.':'.hash_hmac('sha256', $with, 'seal'), $sealed);
+    }
+
     public function digest(string $purpose, #[\SensitiveParameter] string $value): string
     {
         return sodium_bin2base64(hash_hmac('sha256', $value, $this->key($purpose), true), \SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING);

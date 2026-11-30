@@ -1,0 +1,74 @@
+{% extends 'admin/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block admin %}
+    <header class="page__head">
+        <h1>{{ 'Access'|trans }}</h1>
+        <p class="page__intro">{{ 'Who can join, how accounts are protected, and what programs may do.'|trans }}</p>
+    </header>
+
+    {% if shown %}
+        <section class="reveal" role="status">
+            <h2>{{ 'Invitation link'|trans }}</h2>
+            <p>{{ 'It creates one account, within 14 days. It will not be shown again.'|trans }}</p>
+            <div data-controller="copy"><p class="reveal__secret"><code data-copy-target="source">{{ shown }}</code></p><button type="button" class="button button--small" data-action="copy#copy">{{ ux_icon('lucide:copy', {class: 'icon'}) }} {{ 'Copy'|trans }}</button></div>
+        </section>
+    {% endif %}
+
+    <form class="form" method="post" action="{{ path('app_admin_access') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+        <section class="setting">
+            <h2>{{ 'New accounts'|trans }}</h2>
+            <div class="segmented" role="radiogroup" aria-label="{{ 'New accounts'|trans }}">
+                {% for value, label in {closed: 'Administrators only', invite: 'With an invitation', open: 'Everyone'} %}
+                    <label><input type="radio" name="registration" value="{{ value }}" {{ settings.registration == value ? 'checked' }}><span>{{ label|trans }}</span></label>
+                {% endfor %}
+            </div>
+            <p class="field__help">{{ 'Open registration attracts people who send spam: your server’s reputation is shared by all its users.'|trans }}</p>
+        </section>
+        <section class="setting">
+            <h2>{{ 'Two-step verification'|trans }}</h2>
+            <div class="segmented" role="radiogroup" aria-label="{{ 'Two-step verification'|trans }}">
+                {% for value, label in {optional: 'Optional', admins: 'Required for administrators', everyone: 'Required for everyone'} %}
+                    <label><input type="radio" name="two_factor_policy" value="{{ value }}" {{ settings.twoFactorPolicy == value ? 'checked' }}><span>{{ label|trans }}</span></label>
+                {% endfor %}
+            </div>
+        </section>
+        <section class="setting">
+            <h2>{{ 'Public pages'|trans }}</h2>
+            {{ forms.toggle('home_page', 'Home page', settings.homePage, 'Presents the service to visitors. Otherwise they get the sign-in page.') }}
+            {{ forms.toggle('indexable', 'Let search engines list it', settings.indexable, 'The home page and the documentation only, never mailboxes.') }}
+        </section>
+        <section class="setting">
+            <h2>{{ 'API and MCP'|trans }}</h2>
+            {{ forms.toggle('api_enabled', 'Let users connect programs', settings.apiEnabled, 'With tokens they create and can revoke, limited to what they allow.') }}
+            <div class="field-grid">
+                <div class="field"><label for="api_per_minute">{{ 'Requests per minute and account'|trans }}</label><input class="input" type="number" id="api_per_minute" name="api_per_minute" min="10" max="10000" value="{{ settings.apiPerMinute }}">{{ forms.error(errors, 'apiPerMinute') }}</div>
+                <div class="field"><label for="api_per_day">{{ 'Requests per day and account'|trans }}</label><input class="input" type="number" id="api_per_day" name="api_per_day" min="100" max="10000000" value="{{ settings.apiPerDay }}">{{ forms.error(errors, 'apiPerDay') }}</div>
+            </div>
+        </section>
+        <div class="form__actions"><button class="button button--primary">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ 'Save'|trans }}</button></div>
+    </form>
+
+    <section class="setting">
+        <h2>{{ 'Invitations'|trans }}</h2>
+        {% if settings.registration == 'closed' %}<p class="setting__help">{{ 'Links work once invitations are allowed above.'|trans }}</p>{% endif %}
+        {% if invitations is not empty %}
+            <ul class="item-list">
+                {% for i in invitations %}
+                    <li class="item">
+                        {{ ux_icon('lucide:ticket', {class: 'icon item__icon'}) }}
+                        <div class="item__main"><strong>{{ i.note ?: 'Invitation'|trans }}</strong><span class="item__meta">{{ 'Until {date}'|trans({date: i.expiresAt|format_date('medium')}) }} · {{ i.createdBy }}</span></div>
+                        <form method="post" action="{{ path('app_admin_invitations') }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><button class="button button--small button--ghost" name="revoke" value="{{ i.id }}">{{ 'Revoke'|trans }}</button></form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <form class="inline-form" method="post" action="{{ path('app_admin_invitations') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+            <label class="visually-hidden" for="note">{{ 'For whom'|trans }}</label>
+            <input class="input" id="note" name="note" maxlength="80" placeholder="{{ 'For whom (a note for you)'|trans }}">
+            <button class="button">{{ 'Create a link'|trans }}</button>
+        </form>
+    </section>
+{% endblock %}

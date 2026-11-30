@@ -13,6 +13,7 @@
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.8",
         "endroid/qr-code": "^6.2",
+        "league/commonmark": "^2.10",
         "maennchen/zipstream-php": "^3.2",
         "scheb/2fa-backup-code": "^8.9",
         "scheb/2fa-bundle": "^8.9",

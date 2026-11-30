@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Connect an application'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block body %}
+    <main class="auth">
+        <div class="auth__card">
+            <div class="auth__brand">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }}<div><h1>{{ 'This application cannot be connected'|trans }}</h1></div></div>
+            <p>{{ 'It did not identify itself correctly, or asked to be answered at an address it did not declare. Nothing was shared.'|trans }}</p>
+            <a class="button button--primary" href="{{ path('app_mailbox') }}">{{ 'Back to mail'|trans }}</a>
+        </div>
+    </main>
+{% endblock %}

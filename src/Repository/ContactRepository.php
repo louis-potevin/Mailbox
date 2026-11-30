@@ -25,6 +25,17 @@ class ContactRepository extends ServiceEntityRepository
         $this->getEntityManager()->flush();
     }
 
+    /**
+     * @param list<Contact> $contacts
+     */
+    public function saveAll(array $contacts): void
+    {
+        foreach ($contacts as $contact) {
+            $this->getEntityManager()->persist($contact);
+        }
+        $this->getEntityManager()->flush();
+    }
+
     public function remove(Contact $entity): void
     {
         $this->getEntityManager()->remove($entity);

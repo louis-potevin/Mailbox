@@ -933,3 +933,21 @@ button.list__pages:hover { background: var(--mb-hover); }
 .notice .inline-form { margin-top: 10px; }
 .breadcrumb { margin: 0 0 4px; font-size: 0.93em; }
 @media (max-width: 40rem) { .setup { grid-template-columns: 1fr; } }
+
+.setting--danger h2 { color: var(--mb-danger); }
+.setting__list { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 4px; }
+
+/* ---------- 20. Developers ------------------------------------------------------- */
+
+.scopes { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.scopes legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
+.disclosure > summary { width: max-content; padding: 6px 0; color: var(--mb-link, var(--mb-accent)); font-weight: 500; cursor: pointer; }
+.disclosure > form { margin-top: 12px; }
+.copy-line { display: flex; align-items: center; gap: 12px; }
+.copy-line code { flex: 1; padding: 8px 12px; border: 1px solid var(--mb-border); border-radius: var(--mb-radius); background: var(--mb-surface-2, var(--mb-bg)); overflow-wrap: anywhere; }
+.auth__card--wide { max-width: 30rem; }
+.auth__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.muted { color: var(--mb-text-muted); }
+
+.input-suffix { display: flex; align-items: center; gap: 8px; }
+.input-suffix > span { color: var(--mb-text-muted); white-space: nowrap; }
