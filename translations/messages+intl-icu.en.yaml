@@ -261,3 +261,7 @@
 "{n, plural, one {After # day} other {After # days}}": "{n, plural, one {After # day} other {After # days}}"
 "The name shows {shown}, but this message was sent from {real}.": "The name shows {shown}, but this message was sent from {real}."
 "Answers to this message go to {address}, not to the sender.": "Answers to this message go to {address}, not to the sender."
+"Choose .eml, .mbox or .zip files, of {size} at most.": "Choose .eml, .mbox or .zip files, of {size} at most."
+"The import stopped: {reason}": "The import stopped: {reason}"
+"{added, plural, =0 {No message added} one {# message added} other {# messages added}}{skipped, plural, =0 {} other {, # already there}}{refused, plural, =0 {} other {, # unreadable}}.": "{added, plural, =0 {No message added} one {# message added} other {# messages added}}{skipped, plural, =0 {} other {, # already there}}{refused, plural, =0 {} other {, # unreadable}}."
+"{size} at most in all. For a whole mailbox:": "{size} at most in all. For a whole mailbox:"

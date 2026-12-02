@@ -38,6 +38,10 @@ framework:
             policy: sliding_window
             limit: 5
             interval: '1 day'
+        import:
+            policy: sliding_window
+            limit: 20
+            interval: '1 day'
         export:
             policy: sliding_window
             limit: 3

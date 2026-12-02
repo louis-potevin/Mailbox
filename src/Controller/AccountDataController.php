@@ -6,8 +6,12 @@ namespace App\Controller;
 
 use App\Contacts\VCard;
 use App\Entity\Contact;
+use App\Imap\Exception\ImapException;
 use App\Mail\MailboxExporter;
+use App\Mail\MailboxImporter;
+use App\Mail\MailboxReader;
 use App\Mail\MailboxSession;
+use App\Mail\MailboxWriter;
 use App\Repository\AccountDeletionRepository;
 use App\Repository\ContactRepository;
 use App\Security\MailUser;
@@ -30,6 +34,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
@@ -41,13 +46,49 @@ final class AccountDataController extends AbstractController
     public function __construct(
         private readonly AccountCloser $closer,
         private readonly MailServerAgent $agent,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
     #[Route('/settings/data', name: 'app_settings_data', methods: ['GET'])]
-    public function index(): Response
+    public function index(MailboxReader $reader): Response
     {
-        return $this->render('settings/data.html.twig', ['section' => 'data', 'agent' => $this->agent->isConfigured(), 'delay' => $this->closer->delay()]);
+        return $this->render('settings/data.html.twig', ['section' => 'data', 'agent' => $this->agent->isConfigured(), 'delay' => $this->closer->delay(), 'folders' => $reader->folders(), 'upload_limit' => UploadedFile::getMaxFilesize()]);
+    }
+
+    /** Messages brought from files: .eml, .mbox, or the .zip of an export. */
+    #[Route('/settings/data/import', name: 'app_data_import', methods: ['POST'])]
+    #[IsCsrfTokenValid('settings')]
+    public function import(Request $request, MailboxImporter $importer, MailboxReader $reader, MailboxWriter $writer, #[CurrentUser] MailUser $user, #[Target('import')] RateLimiterFactoryInterface $limiter): Response
+    {
+        $back = $this->redirectToRoute('app_settings_data', status: Response::HTTP_SEE_OTHER);
+        $files = array_values(array_filter($request->files->all('files'), static fn (mixed $f): bool => $f instanceof UploadedFile && $f->isValid()));
+        if ([] === $files) {
+            $this->addFlash('error', t('Choose .eml, .mbox or .zip files, of {size} at most.', ['size' => (int) (UploadedFile::getMaxFilesize() / 1_000_000).' MB']));
+
+            return $back;
+        }
+        if (!$limiter->create($user->dataKey())->consume()->isAccepted()) {
+            $this->addFlash('error', t('You have imported many files today. Try again tomorrow.'));
+
+            return $back;
+        }
+        $target = $request->getPayload()->getString('folder');
+        try {
+            if ('' === $target || null === $reader->folder($target)) {
+                $name = $this->translator->trans('Imported');
+                $target = $reader->folder($name)->path ?? $writer->createFolder($name);
+            }
+            $request->getSession()->save();
+            $done = $importer->import(array_map(static fn (UploadedFile $f): array => ['name' => $f->getClientOriginalName(), 'path' => $f->getPathname()], $files), $target);
+        } catch (\InvalidArgumentException|ImapException $e) {
+            $this->addFlash('error', t('The import stopped: {reason}', ['reason' => $e->getMessage()]));
+
+            return $back;
+        }
+        $this->addFlash('done', t('{added, plural, =0 {No message added} one {# message added} other {# messages added}}{skipped, plural, =0 {} other {, # already there}}{refused, plural, =0 {} other {, # unreadable}}.', $done));
+
+        return $this->redirectToRoute('app_folder', ['path' => $target], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/settings/data/export', name: 'app_data_export', methods: ['GET'])]

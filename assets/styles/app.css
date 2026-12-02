@@ -1157,3 +1157,5 @@ form.who__unsubscribe .link-button { padding: 0; font: inherit; color: var(--mb-
 .palette__item[aria-selected="true"] { background: var(--mb-accent-soft); color: var(--mb-accent); }
 .palette__item svg { width: 16px; height: 16px; flex: none; }
 .palette__empty { margin: 0; padding: 16px; color: var(--mb-text-muted); }
+input[type="file"].input { padding: 4px; height: auto; }
+input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4px 10px; border: 1px solid var(--mb-border); border-radius: var(--mb-radius); background: var(--mb-surface-raised, var(--mb-surface)); color: var(--mb-text); font: inherit; cursor: pointer; }

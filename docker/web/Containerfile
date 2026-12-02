@@ -3,7 +3,7 @@
 # Classic mode on purpose, not worker mode: each request starts from a clean
 # state, so nothing of one user's mailbox can stay in memory for the next.
 FROM docker.io/dunglas/frankenphp:1-php8.5 AS base
-RUN install-php-extensions intl opcache pdo_pgsql redis
+RUN install-php-extensions intl opcache pdo_pgsql redis zip
 COPY docker/web/php.ini $PHP_INI_DIR/conf.d/mailbox.ini
 COPY docker/web/Caddyfile /etc/frankenphp/Caddyfile
 WORKDIR /app

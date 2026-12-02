@@ -16,6 +16,29 @@
     </section>
 
     <section class="setting">
+        <h2>{{ 'Import'|trans }}</h2>
+        <p class="setting__help">{{ 'Messages saved as files: .eml, .mbox (Thunderbird, Apple Mail, Google Takeout) or the .zip of an export from here. They keep their date; those already in the folder are not added twice.'|trans }}</p>
+        <form class="form form--narrow" method="post" action="{{ path('app_data_import') }}" enctype="multipart/form-data" data-turbo="false">
+            <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+            <div class="field">
+                <label class="field__label" for="import-files">{{ 'Files'|trans }}</label>
+                <input class="input" id="import-files" type="file" name="files[]" multiple required accept=".eml,.mbox,.zip,message/rfc822,application/mbox,application/zip">
+                <p class="field__help">{{ '{size} at most in all. For a whole mailbox:'|trans({size: (upload_limit / 1000000)|round ~ ' MB'}) }} <a href="{{ path('app_settings_transfer') }}">{{ 'Receive another mailbox'|trans }}</a></p>
+            </div>
+            <div class="field">
+                <label class="field__label" for="import-folder">{{ 'Put them in'|trans }}</label>
+                <select class="input input--short" id="import-folder" name="folder">
+                    <option value="">{{ 'A new folder “Imported”'|trans }}</option>
+                    {% for folder in folders|filter(f => not f.is('\\Drafts') and not f.is('\\Trash') and not f.is('\\Junk')) %}
+                        <option value="{{ folder.path }}">{{ folder_name(folder, true) }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form__actions"><button class="button">{{ ux_icon('lucide:upload', {class: 'icon'}) }} {{ 'Import'|trans }}</button></div>
+        </form>
+    </section>
+
+    <section class="setting">
         <h2>{{ 'Free up space'|trans }}</h2>
         <p class="setting__help">{{ 'Delete thousands of messages at once: by sender, by age, by size.'|trans }}</p>
         <a class="button" href="{{ path('app_cleanup') }}">{{ ux_icon('lucide:brush-cleaning', {class: 'icon'}) }} {{ 'Clean up'|trans }}</a>
