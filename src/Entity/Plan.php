@@ -117,6 +117,33 @@ class Plan
     #[ORM\Column(options: ['default' => 1])]
     public int $version = 1;
 
+    /**
+     * An occasional discount (a holiday, an event): those who subscribe while
+     * it runs keep it for as long as they keep this plan, new versions
+     * included. Not one of the terms: changing it makes no new version.
+     */
+    #[ORM\Column(options: ['default' => 0])]
+    #[Assert\Range(min: 0, max: 90)]
+    public int $promoPercent = 0;
+
+    #[ORM\Column(length: 60, options: ['default' => ''])]
+    #[Assert\Length(max: 60)]
+    public string $promoLabel = '';
+
+    /** First and last day of the discount (inclusive); null: no limit. */
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    public ?\DateTimeImmutable $promoStarts = null;
+
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    public ?\DateTimeImmutable $promoEnds = null;
+
+    /** The Stripe coupon made for this discount, and the percent it was made for. */
+    #[ORM\Column(length: 100, options: ['default' => ''])]
+    public string $stripeCoupon = '';
+
+    #[ORM\Column(options: ['default' => 0])]
+    public int $stripeCouponPercent = 0;
+
     /** What an account pays for and gets: changing one of these makes a new version. */
     public const array TERMS = ['monthly', 'yearly', 'quotaMb', 'spaces', 'transfers', 'apiPerHour', 'apiPerDay', 'apiPerMonth', 'receiveMinutes', 'aliases', 'filters', 'beta', 'sendPerHour', 'api', 'stripeMonthly', 'stripeYearly'];
 
@@ -159,6 +186,35 @@ class Plan
     public function isFree(): bool
     {
         return 0 === $this->monthly && 0 === $this->yearly;
+    }
+
+    /** The discount given to those who subscribe now, in percent; 0 when none runs. */
+    public function promo(?\DateTimeImmutable $now = null): int
+    {
+        $today = ($now ?? new \DateTimeImmutable())->format('Y-m-d');
+        if ($this->promoPercent <= 0 || !$this->active || null !== $this->successor || $this->isFree()) {
+            return 0;
+        }
+        if (null !== $this->promoStarts && $today < $this->promoStarts->format('Y-m-d')) {
+            return 0;
+        }
+        if (null !== $this->promoEnds && $today > $this->promoEnds->format('Y-m-d')) {
+            return 0;
+        }
+
+        return $this->promoPercent;
+    }
+
+    /** What a price becomes with a discount, in cents (rounded as Stripe does). */
+    public static function discounted(int $cents, int $percent): int
+    {
+        return $percent <= 0 ? $cents : (int) round($cents * (100 - min(100, $percent)) / 100);
+    }
+
+    /** The plan as it is now, for any of its versions: a discount stays within it. */
+    public function family(): self
+    {
+        return $this->successor ?? $this;
     }
 
     /** Percent saved by paying for a year. */

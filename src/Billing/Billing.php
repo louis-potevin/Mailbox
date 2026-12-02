@@ -60,17 +60,41 @@ final readonly class Billing
         if (true === $subscription?->isPaid() && $subscription->isInForce()) {
             return $this->portal($owner);
         }
+        // A discount running now is a coupon "forever": it stays on the
+        // subscription through every version of the plan (see sync()).
+        $promo = $plan->promo();
+        $metadata = ['owner' => $owner] + ($promo > 0 ? ['discount_percent' => (string) $promo, 'discount_label' => $plan->promoLabel, 'discount_plan' => (string) $plan->id] : []);
         $session = $this->stripe->post('/v1/checkout/sessions', [
             'mode' => 'subscription',
             'line_items' => [['price' => $price, 'quantity' => 1]],
             'client_reference_id' => $owner,
-            'subscription_data' => ['metadata' => ['owner' => $owner]],
+            'subscription_data' => ['metadata' => $metadata],
+        ] + ($promo > 0 ? ['discounts' => [['coupon' => $this->coupon($plan)]]] : []) + [
             'success_url' => $this->url->base().'/settings/plan?paid=1',
             'cancel_url' => $this->url->base().'/settings/plan',
             'locale' => $locale,
         ] + (null === $subscription?->customerId ? ['customer_email' => $owner] : ['customer' => $subscription->customerId]));
 
         return (string) ($session['url'] ?? throw new StripeException('Payment failed.'));
+    }
+
+    /** The Stripe coupon of a plan's discount, made once per percent. */
+    private function coupon(Plan $plan): string
+    {
+        if ('' !== $plan->stripeCoupon && $plan->stripeCouponPercent === $plan->promoPercent) {
+            return $plan->stripeCoupon;
+        }
+        $coupon = $this->stripe->post('/v1/coupons', [
+            'percent_off' => (string) $plan->promoPercent,
+            'duration' => 'forever',
+            'name' => mb_substr('' !== $plan->promoLabel ? $plan->promoLabel : $plan->name.' −'.$plan->promoPercent.' %', 0, 40),
+            'metadata' => ['plan' => (string) $plan->id],
+        ], 'coupon-plan-'.$plan->id.'-'.$plan->promoPercent);
+        $plan->stripeCoupon = \is_string($coupon['id'] ?? null) ? $coupon['id'] : throw new StripeException('Payment failed.');
+        $plan->stripeCouponPercent = $plan->promoPercent;
+        $this->plans->save($plan);
+
+        return $plan->stripeCoupon;
     }
 
     /** Stripe's page: cards, invoices, change of plan. */
@@ -125,7 +149,8 @@ final readonly class Billing
 
     /**
      * What Stripe would charge now to move a subscription to another price
-     * for the rest of the period, in cents; null when it cannot tell.
+     * for the rest of the period, in cents (below 0: a credit), the discount
+     * and earlier changes not yet paid included; null when it cannot tell.
      */
     public function previewChange(string $owner, Plan $to): ?int
     {
@@ -142,7 +167,8 @@ final readonly class Billing
                 'subscription_details' => ['items' => [['id' => $item, 'price' => $price]], 'proration_behavior' => 'always_invoice'],
             ]);
 
-            return \is_int($preview['amount_due'] ?? null) ? $preview['amount_due'] : null;
+            // The total, not what is due: a lower price gives a credit (below 0).
+            return \is_int($preview['total'] ?? null) ? $preview['total'] : null;
         } catch (StripeException $e) {
             $this->logger->warning('No preview of a plan change: {error}', ['error' => $e->getMessage()]);
 
@@ -155,8 +181,10 @@ final readonly class Billing
      * is charged now for what is left of the period only, and the change
      * happens once it is paid (Stripe's "pending" updates); when that share
      * is too small to charge alone ($later), it is added to the next payment
-     * and the change is made at once. A lower price is simply what the next
-     * payment will be.
+     * and the change is made at once. A lower price credits the days left at
+     * the higher one on the next payment: a rise then a fall within a period
+     * cost only the time each price was had. The discount of the
+     * subscription, a coupon on it, applies to the new price by itself.
      *
      * @return string|null a page of Stripe where the difference is paid, when
      *                     the card needs the person (3-D Secure), or null
@@ -176,7 +204,7 @@ final readonly class Billing
         $now = $more && !$later;
         $data = $this->stripe->post('/v1/subscriptions/'.$subscription->subscriptionId, [
             'items' => [['id' => $this->item($subscription), 'price' => $price]],
-            'proration_behavior' => $now ? 'always_invoice' : ($more ? 'create_prorations' : 'none'),
+            'proration_behavior' => $now ? 'always_invoice' : 'create_prorations',
             'payment_behavior' => $now ? 'pending_if_incomplete' : 'allow_incomplete',
             'expand' => ['latest_invoice'],
             'metadata' => ['plan_update' => (string) $to->id],
@@ -289,6 +317,21 @@ final readonly class Billing
             }
         }
         $subscription->interval = 'year' === ($item['price']['recurring']['interval'] ?? '') ? 'year' : 'month';
+        $metadata = \is_array($data['metadata'] ?? null) ? $data['metadata'] : [];
+        $subscription->discountPercent = max(0, min(90, (int) ($metadata['discount_percent'] ?? 0)));
+        $subscription->discountLabel = mb_substr((string) ($metadata['discount_label'] ?? ''), 0, 60);
+        // A discount stays as long as the plan is kept, its new versions
+        // included; taking another plan (Stripe's page) ends it.
+        $given = $this->plans->find((int) ($metadata['discount_plan'] ?? 0));
+        if ($subscription->discountPercent > 0 && null !== $subscription->plan && null !== $given && $given->family() !== $subscription->plan->family()) {
+            try {
+                $this->stripe->post('/v1/subscriptions/'.$id, ['discounts' => '', 'metadata' => ['discount_percent' => '', 'discount_label' => '', 'discount_plan' => '']], 'discount-end-'.$id.'-'.$subscription->plan->id);
+                $this->audit->record('billing.discount_end', $subscription->owner, ['plan' => $subscription->plan->name]);
+                [$subscription->discountPercent, $subscription->discountLabel] = [0, ''];
+            } catch (StripeException $e) {
+                $this->logger->error('Discount not ended: {error}', ['error' => $e->getMessage(), 'address' => $subscription->owner]);
+            }
+        }
         $subscription->ending = true === ($data['cancel_at_period_end'] ?? false) || null !== ($data['cancel_at'] ?? null);
         $end = $item['current_period_end'] ?? $data['current_period_end'] ?? null;
         $subscription->periodEnd = \is_int($end) ? new \DateTimeImmutable('@'.$end) : $subscription->periodEnd;

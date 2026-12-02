@@ -18,6 +18,9 @@
     <section class="setting">
         <h2>{{ plan ? plan.name|trans : 'None'|trans }}{% if plan and plan.isEarlierVersion %} <span class="tag">{{ 'your version'|trans }}</span>{% endif %}</h2>
         {% if plan %}<ul class="plan__lines">{{ plans.lines(plan) }}</ul>{% endif %}
+        {% if subscription and subscription.isPaid and subscription.isInForce and subscription.discountPercent %}
+            <p><span class="tag tag--success">−{{ subscription.discountPercent }} %</span> {{ (subscription.discountLabel ? 'Your discount “{label}”: {price} {per} instead of {full}, for as long as you keep this plan.' : 'Your discount: {price} {per} instead of {full}, for as long as you keep this plan.')|trans({label: subscription.discountLabel, price: subscription.priceOf(plan)|price, full: plan.price(subscription.interval)|price, per: (subscription.interval == 'year' ? 'per year' : 'per month')|trans}) }}</p>
+        {% endif %}
         {% if subscription and subscription.isInForce %}
             <p class="setting__help">
                 {%- if subscription.status == 'given' -%}{{ subscription.periodEnd ? 'Offered until {date}. After that, your account has the free plan: nothing is erased.'|trans({date: subscription.periodEnd|long_day}) : 'Offered by the people who run this service.'|trans }}
@@ -47,10 +50,11 @@
                         <input type="hidden" name="plan" value="{{ p.id }}">
                         <h3>{{ p.name|trans }}</h3>
                         <p class="muted">{{ p.tagline|trans }}</p>
+                        {% set off = p.promo %}{% if off %}{{ plans.promo(p) }}{% endif %}
                         <ul class="plan__lines">{{ plans.lines(p) }}</ul>
                         <fieldset class="plan__choice"><legend class="visually-hidden">{{ 'Payment'|trans }}</legend>
-                            <label><input type="radio" name="interval" value="year" {{ interval == 'year' ? 'checked' }}> <span><strong>{{ p.yearly|price }}</strong> {{ 'per year'|trans }}{% if p.saving %} <span class="tag tag--success">−{{ p.saving }} %</span>{% endif %}</span></label>
-                            <label><input type="radio" name="interval" value="month" {{ interval == 'month' ? 'checked' }}> <span><strong>{{ p.monthly|price }}</strong> {{ 'per month'|trans }}</span></label>
+                            <label><input type="radio" name="interval" value="year" {{ interval == 'year' ? 'checked' }}> <span>{% if off %}<s class="muted">{{ p.yearly|price }}</s> {% endif %}<strong>{{ discounted(p.yearly, off)|price }}</strong> {{ 'per year'|trans }}{% if p.saving %} <span class="tag tag--success">−{{ p.saving }} %</span>{% endif %}</span></label>
+                            <label><input type="radio" name="interval" value="month" {{ interval == 'month' ? 'checked' }}> <span>{% if off %}<s class="muted">{{ p.monthly|price }}</s> {% endif %}<strong>{{ discounted(p.monthly, off)|price }}</strong> {{ 'per month'|trans }}</span></label>
                         </fieldset>
                         <label class="checkbox checkbox--text"><input type="checkbox" name="terms" value="1" required> <span>{{ 'I accept the'|trans }} <a href="{{ path('app_legal', {page: 'sale'}) }}" target="_blank">{{ 'terms of sale'|trans }}</a>{{ ', and ask for the service to start now. I can withdraw within 14 days.'|trans }}</span></label>
                         <button class="button button--primary button--block" {{ payable ? '' : 'disabled' }}>{{ 'Subscribe and pay'|trans }}</button>

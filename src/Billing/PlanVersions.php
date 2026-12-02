@@ -104,11 +104,13 @@ final readonly class PlanVersions
      * What taking the plan as it is now would change for an account, or null
      * when it has the plan as it is (or no plan to update).
      *
+     * Prices are what this account pays: its discount, if it has one, stays.
      * "now" is the difference for the days left in the period (Stripe
      * prorates to the second); "later" when it is too small to charge alone
-     * and goes with the next payment.
+     * and goes with the next payment. "credit", for a lower price: the days
+     * left at the higher one, taken off the next payment.
      *
-     * @return array{from: Plan, to: Plan, interval: string, paid: bool, options: list<array{field: string, before: int|bool, after: int|bool, better: bool}>, less: bool, before: int, after: int, now: int|null, exact: bool, later: bool, next: \DateTimeImmutable|null, terms: string}|null
+     * @return array{from: Plan, to: Plan, interval: string, paid: bool, options: list<array{field: string, before: int|bool, after: int|bool, better: bool}>, less: bool, before: int, after: int, discount: int, label: string, now: int|null, credit: int|null, exact: bool, later: bool, next: \DateTimeImmutable|null, terms: string}|null
      */
     public function offer(string $owner): ?array
     {
@@ -126,20 +128,24 @@ final readonly class PlanVersions
         }
         $interval = $subscription->interval;
         $paid = $subscription->isPaid();
-        [$before, $after] = [$from->price($interval), $to->price($interval)];
-        $now = null;
-        $exact = false;
-        if ($paid && $after > $before) {
-            $now = $this->billing->previewChange($owner, $to);
-            $exact = null !== $now;
-            $now ??= self::estimate($before, $after, $interval, $subscription->periodEnd);
+        [$before, $after] = [$subscription->priceOf($from), $subscription->priceOf($to)];
+        [$now, $credit, $exact] = [null, null, false];
+        if ($paid && $after !== $before) {
+            $preview = $this->billing->previewChange($owner, $to);
+            $exact = null !== $preview;
+            if ($after > $before) {
+                $now = null !== $preview ? max(0, $preview) : self::estimate($before, $after, $interval, $subscription->periodEnd);
+            } else {
+                $credit = null !== $preview ? max(0, -$preview) : self::estimate($after, $before, $interval, $subscription->periodEnd);
+            }
         }
+        $discount = $paid ? $subscription->discountPercent : 0;
 
         return [
             'from' => $from, 'to' => $to, 'interval' => $interval, 'paid' => $paid,
             'options' => $options, 'less' => array_any($options, static fn (array $o): bool => !$o['better']),
-            'before' => $before, 'after' => $after, 'now' => $now, 'exact' => $exact, 'later' => null !== $now && $now < self::SMALLEST_CHARGE, 'next' => $subscription->periodEnd,
-            'terms' => self::fingerprint($from, $to, $interval),
+            'before' => $before, 'after' => $after, 'discount' => $discount, 'label' => $subscription->discountLabel, 'now' => $now, 'credit' => $credit, 'exact' => $exact, 'later' => null !== $now && $now < self::SMALLEST_CHARGE, 'next' => $subscription->periodEnd,
+            'terms' => self::fingerprint($from, $to, $interval, $discount),
         ];
     }
 
@@ -226,9 +232,9 @@ final readonly class PlanVersions
     }
 
     /** What the person saw: if it changes before they confirm, they look again. */
-    public static function fingerprint(Plan $from, Plan $to, string $interval): string
+    public static function fingerprint(Plan $from, Plan $to, string $interval, int $discount = 0): string
     {
-        $terms = [$from->id, $to->id, $to->version, $interval];
+        $terms = [$from->id, $to->id, $to->version, $interval, $discount];
         foreach (Plan::TERMS as $field) {
             $terms[] = $to->{$field};
         }

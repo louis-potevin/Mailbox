@@ -84,6 +84,13 @@ final readonly class SpaceExtension
         return $this->plans->enabled();
     }
 
+    /** A price with a discount, in cents (see Plan::discounted). */
+    #[AsTwigFunction('discounted')]
+    public function discounted(int $cents, int $percent): int
+    {
+        return Plan::discounted($cents, $percent);
+    }
+
     /** Cents, in the currency of the instance: "3 €", "2,50 €". */
     #[AsTwigFilter('price')]
     public function price(int $cents): string

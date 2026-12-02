@@ -117,8 +117,20 @@ final class AdminPlanController extends AbstractController
             $plan->position = Input::int($p, 'position');
             $plan->stripeMonthly = trim($p->getString('stripe_monthly'));
             $plan->stripeYearly = trim($p->getString('stripe_yearly'));
+            $plan->promoPercent = Input::int($p, 'promo_percent');
+            $plan->promoLabel = trim($p->getString('promo_label'));
+            [$plan->promoStarts, $plan->promoEnds] = [self::day($p->getString('promo_starts')), self::day($p->getString('promo_ends'))];
             foreach ($this->validator->validate($plan) as $violation) {
                 $errors[$violation->getPropertyPath()] = (string) $violation->getMessage();
+            }
+            if ($plan->promoPercent > 0 && '' === $plan->promoLabel) {
+                $errors['promoLabel'] = 'Name the discount: those who get it see this name.';
+            }
+            if (null !== $plan->promoStarts && null !== $plan->promoEnds && $plan->promoEnds < $plan->promoStarts) {
+                $errors['promoEnds'] = 'The discount must end after it starts.';
+            }
+            if ($plan->promoPercent > 0 && $plan->isFree()) {
+                $errors['promoPercent'] = 'A free plan has no discount.';
             }
             // A Stripe price never changes amount: a new amount needs a new price,
             // or the accounts keeping the earlier version would pay the new one.
@@ -231,6 +243,14 @@ final class AdminPlanController extends AbstractController
     private static function cents(string $amount): int
     {
         return 1 === preg_match('/^(\d{1,5})(?:[.,](\d{1,2}))?$/', trim($amount), $m) ? (int) $m[1] * 100 + (int) str_pad($m[2] ?? '', 2, '0') : 0;
+    }
+
+    /** A day typed in a date field (YYYY-MM-DD), or null when empty or not a real day. */
+    private static function day(string $value): ?\DateTimeImmutable
+    {
+        $day = \DateTimeImmutable::createFromFormat('!Y-m-d', trim($value));
+
+        return false !== $day && $day->format('Y-m-d') === trim($value) ? $day : null;
     }
 
     private function back(string $section): RedirectResponse

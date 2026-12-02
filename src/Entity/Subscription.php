@@ -42,6 +42,13 @@ class Subscription
     #[ORM\Column(name: 'billing_interval', length: 8)]
     public string $interval = 'month';
 
+    /** A discount taken when subscribing, kept with the plan (as Stripe says). */
+    #[ORM\Column(options: ['default' => 0])]
+    public int $discountPercent = 0;
+
+    #[ORM\Column(length: 60, options: ['default' => ''])]
+    public string $discountLabel = '';
+
     public function __construct(string $owner)
     {
         $this->owner = mb_strtolower($owner);
@@ -56,6 +63,12 @@ class Subscription
             'past_due' => null !== $this->periodEnd && $this->periodEnd > new \DateTimeImmutable('-7 days'),
             default => false,
         };
+    }
+
+    /** What this account pays for a plan at its interval, its discount included. */
+    public function priceOf(Plan $plan): int
+    {
+        return Plan::discounted($plan->price($this->interval), $this->isPaid() ? $this->discountPercent : 0);
     }
 
     public function isPaid(): bool

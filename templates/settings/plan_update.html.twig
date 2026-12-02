@@ -51,6 +51,7 @@
 
     <section class="setting">
         <h2>{{ 'What you pay'|trans }}</h2>
+        {% if o.discount %}<p><span class="tag tag--success">−{{ o.discount }} %</span> {{ (o.label ? 'Your discount “{label}” stays with the new version: the prices shown include it.' : 'Your discount stays with the new version: the prices shown include it.')|trans({label: o.label}) }}</p>{% endif %}
         {% if not o.paid %}
             <p>{{ 'Your plan is offered by the people who run this service: nothing to pay.'|trans }}</p>
         {% elseif o.after > o.before and o.later %}
@@ -58,6 +59,9 @@
             <p>{{ 'Then {after} {per} instead of {before}, from {date}.'|trans({after: o.after|price, before: o.before|price, per: per, date: date}) }}</p>
         {% elseif o.after > o.before %}
             <p><strong>{{ (o.exact ? 'Today: {amount}' : 'Today: about {amount}')|trans({amount: o.now|price}) }}</strong> — {{ 'the difference for the days left until {date}. It is paid before the update: if the payment fails, nothing changes.'|trans({date: date}) }}</p>
+            <p>{{ 'Then {after} {per} instead of {before}, from {date}.'|trans({after: o.after|price, before: o.before|price, per: per, date: date}) }}</p>
+        {% elseif o.after < o.before and o.credit %}
+            <p><strong>{{ 'Nothing to pay today.'|trans }}</strong> {{ (o.exact ? 'You already paid the higher price until {date}: the days left, {amount}, are taken off your next payment.' : 'You already paid the higher price until {date}: the days left, about {amount}, are taken off your next payment.')|trans({date: date, amount: o.credit|price}) }}</p>
             <p>{{ 'Then {after} {per} instead of {before}, from {date}.'|trans({after: o.after|price, before: o.before|price, per: per, date: date}) }}</p>
         {% elseif o.after < o.before %}
             <p>{{ 'Nothing to pay today. Your next payment, on {date}, will be {after} instead of {before}.'|trans({date: date, after: o.after|price, before: o.before|price}) }}</p>

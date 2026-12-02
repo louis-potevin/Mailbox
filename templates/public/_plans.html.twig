@@ -6,7 +6,9 @@
                 <div class="plan {{ p.highlighted ? 'plan--highlighted' }}">
                     <h2 class="plan__name">{{ p.name|trans }}</h2>
                     <p class="muted">{{ p.tagline|trans }}</p>
-                    <p class="plan__price">{% if p.isFree %}<strong>{{ 0|price }}</strong> <span>{{ 'for good'|trans }}</span>{% else %}<span class="when-year"><strong>{{ (p.yearly / 12)|round|price }}</strong> {{ 'per month, paid yearly ({price})'|trans({price: p.yearly|price}) }}</span><span class="when-month"><strong>{{ p.monthly|price }}</strong> {{ 'per month'|trans }}</span>{% endif %}</p>
+                    {% set off = p.promo %}{% set y = discounted(p.yearly, off) %}{% set m = discounted(p.monthly, off) %}
+                    {% if off %}{{ plans.promo(p) }}{% endif %}
+                    <p class="plan__price">{% if p.isFree %}<strong>{{ 0|price }}</strong> <span>{{ 'for good'|trans }}</span>{% else %}<span class="when-year">{% if off %}<s class="muted">{{ (p.yearly / 12)|round|price }}</s> {% endif %}<strong>{{ (y / 12)|round|price }}</strong> {{ 'per month, paid yearly ({price})'|trans({price: y|price}) }}</span><span class="when-month">{% if off %}<s class="muted">{{ p.monthly|price }}</s> {% endif %}<strong>{{ m|price }}</strong> {{ 'per month'|trans }}</span>{% endif %}</p>
                     <ul class="plan__lines">{{ plans.lines(p) }}</ul>
                     {% if is_granted('ROLE_USER') %}{% set mine = current_plan() and current_plan().id == p.id %}<a class="button {{ p.highlighted and not mine ? 'button--primary' }} button--block" {% if mine %}aria-current="true"{% endif %} href="{{ path('app_settings_plan', mine or p.isFree ? {} : {plan: p.id}) }}">{{ (mine ? 'My plan' : (p.isFree ? 'See my plan' : 'Choose'))|trans }}</a>
                     {% elseif instance().registration == 'open' %}<a class="button {{ p.highlighted ? 'button--primary' }} button--block" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_register', p.isFree ? {} : {plan: p.id})}) }}" data-turbo="false">{{ (p.isFree ? 'Create a free account' : 'Start free, upgrade later')|trans }}</a>

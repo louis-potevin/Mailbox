@@ -15,3 +15,8 @@
     {{ m.line(p.api, p.api ? 'API: {hour} requests per hour, {day} per day, {month} per month'|trans({hour: p.apiPerHour|format_number, day: p.apiPerDay|format_number, month: p.apiPerMonth|format_number}) : 'API'|trans, 'For developers and AI assistants: how many times programs can ask your mailbox for something.') }}
     {{ m.line(p.beta, 'Experimental tools'|trans, 'New features before everyone else, while they are being finished. Each one is turned on or off in the settings.') }}
 {% endmacro %}
+
+{# A discount running now: its name, its end, and that it stays. #}
+{% macro promo(p) %}
+    <p class="plan__promo"><span class="tag tag--success">−{{ p.promo }} %</span> <strong>{{ p.promoLabel }}</strong>{% if p.promoEnds %} · {{ 'until {date}'|trans({date: p.promoEnds|format_date('long')}) }}{% endif %}<br><small>{{ 'Kept for as long as you keep this plan.'|trans }}</small></p>
+{% endmacro %}

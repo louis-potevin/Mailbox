@@ -28,7 +28,7 @@
             <tbody>
                 {% for p in plans %}
                     <tr><td><strong>{{ p.name }}</strong></td><td class="table__number">{{ p.monthly|price }}</td><td class="table__number">{{ p.yearly|price }}</td><td class="table__number">{{ (p.quotaMb * 1048576)|file_size }}</td><td class="table__number">{{ p.spaces }}</td>
-                        <td>{% if not p.active %}<span class="tag">{{ 'Hidden'|trans }}</span>{% elseif p.isFree %}<span class="tag tag--success">{{ 'Default'|trans }}</span>{% elseif p.stripeMonthly or p.stripeYearly %}<span class="tag tag--success">{{ 'On sale'|trans }}</span>{% else %}<span class="tag tag--warning">{{ 'No Stripe price'|trans }}</span>{% endif %}</td>
+                        <td>{% if not p.active %}<span class="tag">{{ 'Hidden'|trans }}</span>{% elseif p.isFree %}<span class="tag tag--success">{{ 'Default'|trans }}</span>{% elseif p.stripeMonthly or p.stripeYearly %}<span class="tag tag--success">{{ 'On sale'|trans }}</span>{% else %}<span class="tag tag--warning">{{ 'No Stripe price'|trans }}</span>{% endif %}{% if p.promoPercent %} <span class="tag {{ p.promo ? 'tag--success' }}" title="{{ p.promoLabel }}">−{{ p.promoPercent }} %{% if p.promoEnds %} · {{ 'until {date}'|trans({date: p.promoEnds|format_date('short')}) }}{% endif %}{% if not p.promo %} · {{ 'not running'|trans }}{% endif %}</span>{% endif %}</td>
                         <td class="table__actions"><a class="button button--small button--ghost" href="{{ path('app_admin_plan', {id: p.id}) }}">{{ 'Change'|trans }}</a></td></tr>
                     {% for v in versions[p.id] ?? [] %}
                         {% set on = subscriptions|filter(s => s.plan and s.plan.id == v.id)|length %}

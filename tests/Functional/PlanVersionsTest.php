@@ -29,8 +29,12 @@ final class PlanVersionsTest extends KernelTestCase
     /** @var list<array{string, string, array<string, mixed>}> */
     private array $stripe = [];
     private Plan $plan;
-    /** What Stripe says the change costs now, in cents. */
+    /** What Stripe says the change costs now, in cents (below 0: a credit). */
     private int $due = 150;
+    /** The subscription as Stripe keeps it: its price and metadata. */
+    private string $price = 'price_old_m';
+    /** @var array<string, string> */
+    private array $meta = ['owner' => 'paid@mail.test'];
 
     protected function setUp(): void
     {
@@ -42,10 +46,17 @@ final class PlanVersionsTest extends KernelTestCase
             $path = (string) parse_url($url, \PHP_URL_PATH);
             $this->stripe[] = [$method, $path, $body];
 
+            if ('POST' === $method && '/v1/subscriptions/sub_1' === $path) {
+                $this->price = (string) ($body['items'][0]['price'] ?? $this->price);
+                $this->meta = array_filter(array_merge($this->meta, (array) ($body['metadata'] ?? [])), static fn ($v): bool => '' !== $v);
+            }
+            $subscription = ['id' => 'sub_1', 'status' => 'active', 'customer' => 'cus_1', 'pending_update' => null, 'metadata' => $this->meta, 'items' => ['data' => [['id' => 'si_1', 'price' => ['id' => $this->price, 'recurring' => ['interval' => 'month']], 'current_period_end' => time() + 15 * 86400]]]];
+
             return new MockResponse((string) json_encode(match (true) {
-                str_ends_with($path, '/invoices/create_preview') => ['amount_due' => $this->due],
-                'GET' === $method => ['id' => 'sub_1', 'items' => ['data' => [['id' => 'si_1', 'price' => ['id' => 'price_old_m', 'recurring' => ['interval' => 'month']]]]], 'customer' => 'cus_1', 'status' => 'active'],
-                default => ['id' => 'sub_1', 'status' => 'active', 'customer' => 'cus_1', 'pending_update' => null, 'items' => ['data' => [['id' => 'si_1', 'price' => ['id' => (string) ($body['items'][0]['price'] ?? ''), 'recurring' => ['interval' => 'month']], 'current_period_end' => time() + 15 * 86400]]]],
+                str_ends_with($path, '/invoices/create_preview') => ['amount_due' => max(0, $this->due), 'total' => $this->due],
+                str_ends_with($path, '/coupons') => ['id' => 'co_1'],
+                str_ends_with($path, '/checkout/sessions') => ['url' => 'https://checkout.stripe.test/s'],
+                default => $subscription,
             }));
         }));
         $this->em = $container->get(EntityManagerInterface::class);
@@ -197,6 +208,96 @@ final class PlanVersionsTest extends KernelTestCase
         self::assertEqualsWithDelta(1000, PlanVersions::estimate(3000, 5000, 'year', $now->modify('+6 months'), $now), 15);
     }
 
+    private function discount(int $percent, string $label): void
+    {
+        $paid = $this->subscription('paid@mail.test');
+        [$paid->discountPercent, $paid->discountLabel] = [$percent, $label];
+        $this->meta += ['discount_percent' => (string) $percent, 'discount_label' => $label, 'discount_plan' => (string) $this->plan->id];
+        $this->em->flush();
+        $this->em->clear();
+        $this->plan = $this->em->find(Plan::class, $this->plan->id) ?? throw new \LogicException();
+    }
+
+    public function testADiscountStaysWithTheNewVersionAndCountsInEveryAmount(): void
+    {
+        $this->discount(20, 'Noël');
+        $this->change(static function (Plan $p): void {
+            [$p->monthly, $p->stripeMonthly] = [500, 'price_new_m'];
+        });
+        $offer = $this->versions->offer('paid@mail.test') ?? throw new \LogicException();
+        self::assertSame([240, 400, 20, 'Noël'], [$offer['before'], $offer['after'], $offer['discount'], $offer['label']]);
+        self::assertSame(80, PlanVersions::estimate(240, 400, 'month', new \DateTimeImmutable('+15 days 5 hours')), 'Half of 1.60 €, not half of 2 €.');
+        $this->versions->update('paid@mail.test', $offer['terms'], PlanVersions::required($offer));
+        $paid = $this->subscription('paid@mail.test');
+        self::assertSame([500, 20, 400], [$paid->plan?->monthly, $paid->discountPercent, $paid->priceOf($paid->plan ?? throw new \LogicException())]);
+        self::assertSame([], array_filter($this->stripe, static fn (array $c): bool => \array_key_exists('discounts', $c[2])), 'The coupon stays on the subscription.');
+    }
+
+    public function testARiseThenAFallCostOnlyTheTimeEachPriceWasHad(): void
+    {
+        $this->change(static function (Plan $p): void {
+            [$p->monthly, $p->stripeMonthly] = [500, 'price_new_m'];
+        });
+        $offer = $this->versions->offer('paid@mail.test') ?? throw new \LogicException();
+        $this->versions->update('paid@mail.test', $offer['terms'], PlanVersions::required($offer));
+        $this->plan = $this->em->find(Plan::class, $this->plan->id) ?? throw new \LogicException();
+        $this->change(static function (Plan $p): void {
+            [$p->monthly, $p->stripeMonthly] = [400, 'price_newer_m'];
+        });
+        $this->due = -50;
+        $offer = $this->versions->offer('paid@mail.test') ?? throw new \LogicException();
+        self::assertSame([500, 400, 50, null], [$offer['before'], $offer['after'], $offer['credit'], $offer['now']]);
+        self::assertSame(['seen', 'price'], PlanVersions::required($offer));
+        $this->versions->update('paid@mail.test', $offer['terms'], ['seen', 'price']);
+        $changes = array_values(array_filter($this->stripe, static fn (array $c): bool => 'POST' === $c[0] && '/v1/subscriptions/sub_1' === $c[1]));
+        self::assertSame(['always_invoice', 'create_prorations'], array_map(static fn (array $c): string => $c[2]['proration_behavior'], $changes), 'The rise is paid now; the fall credits the days left on the next payment.');
+        self::assertSame(400, $this->subscription('paid@mail.test')->plan?->monthly);
+    }
+
+    public function testTakingAnotherPlanEndsTheDiscountButANewVersionDoesNot(): void
+    {
+        $this->discount(20, 'Noël');
+        $this->change(static function (Plan $p): void {
+            $p->quotaMb = 102400;
+        });
+        $billing = self::getContainer()->get(\App\Billing\Billing::class);
+        $billing->handle(['type' => 'customer.subscription.updated', 'data' => ['object' => ['id' => 'sub_1']]]);
+        self::assertSame(20, $this->subscription('paid@mail.test')->discountPercent, 'Still the same plan, an earlier version.');
+        $pro = new Plan();
+        [$pro->name, $pro->monthly, $pro->yearly, $pro->stripeMonthly] = ['Pro', 600, 6000, 'price_pro_m'];
+        $this->em->persist($pro);
+        $this->em->flush();
+        $this->price = 'price_pro_m';
+        $billing->handle(['type' => 'customer.subscription.updated', 'data' => ['object' => ['id' => 'sub_1']]]);
+        $paid = $this->subscription('paid@mail.test');
+        self::assertSame(['Pro', 0], [$paid->plan?->name, $paid->discountPercent]);
+        self::assertCount(1, array_filter($this->stripe, static fn (array $c): bool => '' === ($c[2]['discounts'] ?? null)), 'The coupon is taken off in Stripe.');
+    }
+
+    public function testSubscribingWhileADiscountRunsKeepsItForever(): void
+    {
+        [$this->plan->promoPercent, $this->plan->promoLabel, $this->plan->promoStarts, $this->plan->promoEnds] = [25, 'Black Friday', new \DateTimeImmutable('yesterday'), new \DateTimeImmutable('today')];
+        $this->em->flush();
+        $billing = self::getContainer()->get(\App\Billing\Billing::class);
+        $billing->checkout('new@mail.test', $this->plan, 'month', 'fr');
+        $coupon = array_values(array_filter($this->stripe, static fn (array $c): bool => '/v1/coupons' === $c[1]))[0][2];
+        self::assertSame(['25', 'forever'], [$coupon['percent_off'], $coupon['duration']]);
+        $session = array_values(array_filter($this->stripe, static fn (array $c): bool => '/v1/checkout/sessions' === $c[1]))[0][2];
+        self::assertSame(['co_1', '25'], [$session['discounts'][0]['coupon'], $session['subscription_data']['metadata']['discount_percent']]);
+        $billing->checkout('other@mail.test', $this->plan, 'year', 'fr');
+        self::assertCount(1, array_filter($this->stripe, static fn (array $c): bool => '/v1/coupons' === $c[1]), 'One coupon per discount.');
+    }
+
+    public function testADiscountRunsOnlyOnItsDays(): void
+    {
+        $p = new Plan();
+        [$p->monthly, $p->promoPercent, $p->promoStarts, $p->promoEnds] = [300, 20, new \DateTimeImmutable('2026-12-20'), new \DateTimeImmutable('2026-12-31')];
+        self::assertSame([0, 20, 20, 0], array_map(static fn (string $d): int => $p->promo(new \DateTimeImmutable($d)), ['2026-12-19 23:59', '2026-12-20 00:00', '2026-12-31 23:59', '2027-01-01']));
+        self::assertSame(240, Plan::discounted(300, 20));
+        $p->successor = new Plan();
+        self::assertSame(0, $p->promo(new \DateTimeImmutable('2026-12-25')), 'An earlier version is not sold, with or without discount.');
+    }
+
     public function testALowerPriceIsTheNextPaymentWithNothingChargedNow(): void
     {
         $this->change(static function (Plan $p): void {
@@ -207,7 +308,7 @@ final class PlanVersionsTest extends KernelTestCase
         self::assertNull($offer['now']);
         $this->versions->update('paid@mail.test', $offer['terms'], ['seen', 'price']);
         $change = array_values(array_filter($this->stripe, static fn (array $c): bool => 'POST' === $c[0] && '/v1/subscriptions/sub_1' === $c[1]))[0][2];
-        self::assertSame('none', $change['proration_behavior']);
+        self::assertSame('create_prorations', $change['proration_behavior'], 'The days left at the higher price are credited on the next payment.');
         self::assertSame(200, $this->subscription('paid@mail.test')->plan?->monthly);
     }
 

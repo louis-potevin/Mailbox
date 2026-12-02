@@ -27,6 +27,19 @@
                 <div class="field"><label for="api_per_month">{{ 'API requests per month'|trans }}</label><input class="input" type="number" id="api_per_month" name="api_per_month" min="0" value="{{ plan.apiPerMonth }}"></div>
                 <div class="field"><label for="position">{{ 'Order'|trans }}</label><input class="input" type="number" id="position" name="position" value="{{ plan.position }}"></div>
             </div>
+        </section>
+        <section class="setting">
+            <h2>{{ 'Occasional discount'|trans }}</h2>
+            <p class="setting__help">{{ 'For a holiday or an event. Those who subscribe while it runs keep it for as long as they keep this plan, even after it changes; taking another plan ends it.'|trans }}</p>
+            <div class="field-grid">
+                <div class="field"><label for="promo_percent">{{ 'Discount (%)'|trans }}</label><input class="input" type="number" id="promo_percent" name="promo_percent" min="0" max="90" value="{{ plan.promoPercent }}">{{ forms.error(errors, 'promoPercent') }}<p class="field__help">{{ '0: no discount.'|trans }}</p></div>
+                <div class="field"><label for="promo_label">{{ 'Name of the discount'|trans }}</label><input class="input" id="promo_label" name="promo_label" value="{{ plan.promoLabel }}" maxlength="60" placeholder="{{ 'Holidays'|trans }}">{{ forms.error(errors, 'promoLabel') }}</div>
+                <div class="field"><label for="promo_starts">{{ 'From'|trans }}</label><input class="input" type="date" id="promo_starts" name="promo_starts" value="{{ plan.promoStarts ? plan.promoStarts|date('Y-m-d') }}"></div>
+                <div class="field"><label for="promo_ends">{{ 'Until (included)'|trans }}</label><input class="input" type="date" id="promo_ends" name="promo_ends" value="{{ plan.promoEnds ? plan.promoEnds|date('Y-m-d') }}">{{ forms.error(errors, 'promoEnds') }}</div>
+            </div>
+            {% if plan.stripeCoupon %}<p class="field__help">{{ 'Stripe coupon: {id}'|trans({id: plan.stripeCoupon}) }}</p>{% endif %}
+        </section>
+        <section class="setting">
             {{ forms.toggle('beta', 'Experimental tools', plan.beta) }}
             {{ forms.toggle('api', 'API and AI assistants', plan.api) }}
             {{ forms.toggle('highlighted', 'Highlighted', plan.highlighted) }}
