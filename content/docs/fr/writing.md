@@ -26,7 +26,7 @@ Une adresse en **gmial.com** ou **hotmial.fr** ? Sa puce devient orange et propo
 
 ## Mise en forme
 
-Gras, italique, listes, citations, liens et images collées dans le texte. `Ctrl+K` ajoute un lien. Un message sans mise en forme est aussi envoyé en texte simple.
+Gras, italique, listes, citations, liens et images collées dans le texte. `Ctrl+K` ajoute un lien. Un message sans mise en forme est aussi envoyé en texte simple. Chaque paragraphe suit le sens de ses mots : une ligne en arabe ou en hébreu se lit de droite à gauche, même dans un message écrit en français, et le reste chez le destinataire.
 
 ## Pièces jointes
 

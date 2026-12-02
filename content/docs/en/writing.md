@@ -26,7 +26,7 @@ An address at **gmial.com** or **hotmial.fr**? Its chip turns orange and offers 
 
 ## Formatting
 
-Bold, italic, lists, quotes, links and images pasted into the text. `Ctrl+K` adds a link. A message with no formatting is also sent as plain text.
+Bold, italic, lists, quotes, links and images pasted into the text. `Ctrl+K` adds a link. A message with no formatting is also sent as plain text. Each paragraph follows the direction of its own words: a line in Arabic or Hebrew reads from the right, even in a message written in English, and stays so for the recipient.
 
 ## Attachments
 
