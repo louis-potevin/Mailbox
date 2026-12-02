@@ -20,13 +20,23 @@ Les images d’autres sites préviennent l’expéditeur que vous avez ouvert so
 
 Une coche verte signifie que le domaine de l’expéditeur est prouvé (SPF, DKIM et DMARC). Un bandeau rouge signifie que la preuve a échoué : le message vient peut-être de quelqu’un d’autre. L’absence de marque veut dire que le domaine ne donne pas de preuve.
 
+Deux autres avertissements viennent des en-têtes eux-mêmes : quand le nom de l’expéditeur affiche une adresse qui n’est pas la vraie, et quand les réponses partiraient vers une autre organisation que la sienne. Les deux sont courants dans les arnaques qui demandent de l’argent ou un mot de passe.
+
 ## Pièces jointes
 
-Les images et les PDF s’ouvrent dans le navigateur, isolés. Les autres fichiers se téléchargent. N’ouvrez jamais un fichier inattendu, même d’un proche : son compte a pu être volé.
+Les images apparaissent en miniatures au-dessus de la liste. Les images et les PDF s’ouvrent dans le navigateur, isolés. Les autres fichiers se téléchargent. N’ouvrez jamais un fichier inattendu, même d’un proche : son compte a pu être volé.
 
 ## Se désabonner
 
-Quand l’expéditeur le permet, **Se désabonner** apparaît à côté de son nom. Pour un spam, préférez **Signaler comme indésirable** : se désabonner confirme que votre adresse est lue.
+Quand l’expéditeur le permet, **Se désabonner** apparaît à côté de son nom. Si son domaine est prouvé et qu’il l’accepte, le serveur vous désabonne lui-même : vous n’allez jamais sur son site. Pour un spam, préférez **Signaler comme indésirable** : se désabonner confirme que votre adresse est lue.
+
+## Invitations
+
+Un message qui porte un évènement affiche son jour, son heure et son lieu au-dessus du texte. Répondez **Oui**, **Peut-être** ou **Non** : l’agenda de l’organisateur est mis à jour. **Ajouter à mon agenda** télécharge l’évènement pour votre logiciel d’agenda.
+
+## Ignorer une conversation
+
+Depuis le menu ⋮ du message, ou avec `m` : les nouveaux messages de la conversation vont directement dans Archives, déjà lus. Réglages › Lecture liste les conversations ignorées, pour les réactiver.
 
 ## Marquer lu ou non lu
 

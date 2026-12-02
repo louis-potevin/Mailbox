@@ -34,6 +34,14 @@ What you type is saved in Drafts. Attachments are saved with **Save draft** or w
 
 Settings › Account › Undo send: up to 30 seconds to catch a message. After that, no mail service can take it back.
 
+## Reminders
+
+The bell of the compose window asks to see the message again after one, three or seven days. If nobody answered by then, it comes back to Inbox, unread, marked **No answer yet**.
+
+## Templates
+
+Settings › Templates keeps the texts you write often. The template button of the compose window puts one into the message.
+
 ## Signature and display name
 
 Settings › Account. The signature can be added to replies. Each connected mailbox has its own.

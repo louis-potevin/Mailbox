@@ -20,13 +20,23 @@ Images from other sites tell the sender that you opened their message, and from 
 
 A green tick means the sender's domain is proven (SPF, DKIM and DMARC). A red banner means the proof failed: the message may come from someone else. No mark means the domain gives no proof.
 
+Two more warnings come from the headers themselves: when the sender's name shows an address that is not the real one, and when answers would go to another organisation than the sender's. Both are common in scams asking for money or passwords.
+
 ## Attachments
 
-Images and PDFs open in the browser, isolated. Other files are downloaded. Never open an unexpected file, even from someone close to you: their account may have been stolen.
+Pictures show as thumbnails above the list. Images and PDFs open in the browser, isolated. Other files are downloaded. Never open an unexpected file, even from someone close to you: their account may have been stolen.
 
 ## Unsubscribe
 
-When the sender allows it, **Unsubscribe** appears next to their name. For spam, prefer **Report as junk**: unsubscribing confirms that your address is read.
+When the sender allows it, **Unsubscribe** appears next to their name. If the sender's domain is proven and they accept it, the server unsubscribes you itself: you never visit their site. For spam, prefer **Report as junk**: unsubscribing confirms that your address is read.
+
+## Invitations
+
+A message carrying an event shows its day, time and place above the text. Answer **Yes**, **Maybe** or **No**: the organiser's calendar is updated. **Add to my calendar** downloads the event for your calendar program.
+
+## Mute a conversation
+
+From the message's ⋮ menu, or with `m`: new messages of the conversation go straight to Archive, already read. Settings › Reading lists muted conversations, to unmute them.
 
 ## Mark as read or unread
 

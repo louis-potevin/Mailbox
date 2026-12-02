@@ -34,6 +34,8 @@ description: All the keys to go fast.
 | `v` | Move |
 | `l` | Label |
 | `x` | Select |
+| `b` | Snooze |
+| `m` | Mute the conversation |
 | `z` | Undo |
 
 ## Write

@@ -34,6 +34,8 @@ description: Toutes les touches pour aller vite.
 | `v` | Déplacer |
 | `l` | Libeller |
 | `x` | Sélectionner |
+| `b` | Mettre en attente |
+| `m` | Ignorer la conversation |
 | `z` | Annuler |
 
 ## Écrire

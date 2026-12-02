@@ -34,6 +34,14 @@ Ce que vous tapez est enregistré dans Brouillons. Les pièces jointes sont enre
 
 Réglages › Compte › Annuler l’envoi : jusqu’à 30 secondes pour rattraper un message. Passé ce délai, aucun service de mail ne peut le reprendre.
 
+## Relances
+
+La cloche de la fenêtre de rédaction demande à revoir le message après un, trois ou sept jours. Si personne n’a répondu d’ici là, il revient dans la boîte de réception, non lu, marqué **Pas encore de réponse**.
+
+## Modèles
+
+Réglages › Modèles garde les textes que vous écrivez souvent. Le bouton modèles de la fenêtre de rédaction en insère un dans le message.
+
 ## Signature et nom affiché
 
 Réglages › Compte. La signature peut être ajoutée aux réponses. Chaque boîte connectée a les siens.
