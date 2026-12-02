@@ -79,7 +79,7 @@ final readonly class Composer
 
         if ('forward' === $mode) {
             $draft->subject = self::prefixed('Fwd: ', $original->subject);
-            $draft->html = $this->signature($settings, true);
+            $draft->html = $this->signature($settings, true, $draft->from);
             $draft->quote = $this->forwardedBlock($original);
             $draft->sourcePath = $path;
             $draft->sourceUid = $uid;
@@ -113,7 +113,7 @@ final readonly class Composer
         $draft->cc = AddressList::format($cc);
         $draft->inReplyTo = $original->messageId;
         $draft->references = array_values(array_filter([...$original->references, $original->messageId]));
-        $draft->html = $this->signature($settings, true);
+        $draft->html = $this->signature($settings, true, $draft->from);
         $draft->quote = $this->quotedBlock($original);
 
         return $draft;
@@ -458,14 +458,36 @@ final readonly class Composer
         return false === $at ? [$html, ''] : [substr($html, 0, $at), substr($html, $at)];
     }
 
-    private function signature(UserSettings $settings, bool $reply): string
+    private function signature(UserSettings $settings, bool $reply, ?string $from = null): string
     {
-        $signature = trim($settings->signature);
-        if ('' === $signature || ($reply && !$settings->signatureOnReplies)) {
+        if ($reply && !$settings->signatureOnReplies) {
             return '<p><br></p>';
         }
+        $signature = $this->signatures($settings)[$from ?? ''] ?? '';
 
-        return '<p><br></p><div class="signature">-- <br>'.nl2br(htmlspecialchars($signature)).'</div>';
+        return '<p><br></p>'.$signature;
+    }
+
+    /**
+     * The signature block of each address one writes from, '' for the main
+     * one, so the editor can change it with the sender.
+     *
+     * @return array<string, string> address => HTML ('' when unsigned)
+     */
+    public function signatures(UserSettings $settings): array
+    {
+        $html = static fn (string $text): string => '' === trim($text) ? '' : '<div class="signature">-- <br>'.nl2br(htmlspecialchars(trim($text))).'</div>';
+        $all = ['' => $html($settings->signature)];
+        foreach ($this->senders() as $address) {
+            $all[$address] = $all[''];
+        }
+        if (null === $this->mailbox->space()) {
+            foreach ($this->aliases->signatures($this->mailbox->address()) as $address => $text) {
+                $all[$address] = $html($text);
+            }
+        }
+
+        return $all;
     }
 
     private function quotedBlock(MessageView $original): string

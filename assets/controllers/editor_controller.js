@@ -50,6 +50,20 @@ export default class extends Controller {
             },
             onTransaction: () => this.state(),
         });
+        this.element.addEventListener('mailbox:signature', (event) => this.signature(event.detail));
+    }
+
+    /**
+     * Puts another signature in place of the one there: from its "-- " line
+     * to the end. None there and one was there before: the writer took it
+     * away, and it stays away.
+     */
+    signature({ before, after }) {
+        const html = this.editor.getHTML();
+        const at = html.lastIndexOf('<p>-- <br>');
+        const block = after.replace(/^<div class="signature">/, '<p>').replace(/<\/div>$/, '</p>');
+        if (at < 0 && (before || !after)) return;
+        this.editor.commands.setContent((at < 0 ? html : html.slice(0, at)) + block, { emitUpdate: true });
     }
 
     disconnect() {

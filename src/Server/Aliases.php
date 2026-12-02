@@ -35,6 +35,29 @@ final readonly class Aliases
         return array_map(static fn (Alias $a): string => $a->address, \array_slice($this->aliases->forOwner($owner), 0, $this->allowed($owner)));
     }
 
+    /**
+     * Signatures of the addresses one writes from, when they have their own.
+     *
+     * @return array<string, string> address => signature
+     */
+    public function signatures(string $owner): array
+    {
+        $signatures = [];
+        foreach (\array_slice($this->aliases->forOwner($owner), 0, $this->allowed($owner)) as $alias) {
+            if ('' !== trim($alias->signature)) {
+                $signatures[$alias->address] = $alias->signature;
+            }
+        }
+
+        return $signatures;
+    }
+
+    public function sign(Alias $alias, string $signature): void
+    {
+        $alias->signature = mb_substr(trim(str_replace("\r\n", "\n", $signature)), 0, 2000);
+        $this->aliases->save($alias);
+    }
+
     public function create(string $owner, string $name, string $note): Alias
     {
         $name = mb_strtolower(trim($name));

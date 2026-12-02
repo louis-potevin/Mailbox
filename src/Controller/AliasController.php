@@ -35,7 +35,11 @@ final class AliasController extends AbstractController
                 throw $this->createAccessDeniedException();
             }
             try {
-                if ('delete' === $p->getString('do')) {
+                if ('sign' === $p->getString('do')) {
+                    $alias = $repository->findOneBy(['id' => Input::int($p, 'id'), 'owner' => $owner]) ?? throw new NotFoundHttpException();
+                    $aliases->sign($alias, $p->getString('signature'));
+                    $this->addFlash('saved', '' === $alias->signature ? t('{address} signs like your main address', ['address' => $alias->address]) : t('Signature of {address} saved', ['address' => $alias->address]));
+                } elseif ('delete' === $p->getString('do')) {
                     $alias = $repository->findOneBy(['id' => Input::int($p, 'id'), 'owner' => $owner]) ?? throw new NotFoundHttpException();
                     $aliases->remove($alias);
                     $this->addFlash('done', t('{address} no longer receives', ['address' => $alias->address]));

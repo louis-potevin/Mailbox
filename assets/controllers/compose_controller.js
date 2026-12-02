@@ -20,10 +20,11 @@ const ATTACHMENT = new RegExp([
  * across page changes) so that sending can be undone.
  */
 export default class extends Controller {
-    static targets = ['draftUid', 'status', 'sendButton', 'countdown', 'ccRow', 'bccRow', 'variantField', 'focus', 'formatting', 'title', 'subject'];
-    static values = { autosaveUrl: String, undoSeconds: Number, variant: String };
+    static targets = ['from', 'draftUid', 'status', 'sendButton', 'countdown', 'ccRow', 'bccRow', 'variantField', 'focus', 'formatting', 'title', 'subject'];
+    static values = { autosaveUrl: String, undoSeconds: Number, variant: String, signatures: Object };
 
     connect() {
+        this.previousFrom = this.hasFromTarget ? this.fromTarget.value : '';
         this.abort = new AbortController();
         const { signal } = this.abort;
         window.addEventListener('pagehide', () => this.flush(true), { signal });
@@ -191,6 +192,17 @@ export default class extends Controller {
         }
         this.element.dataset.pending = '1';
         this.move(outbox, true);
+    }
+
+    /* Writing from another address brings its signature, and takes the other one away. */
+    sender() {
+        if (!this.hasFromTarget) return;
+        const before = this.signaturesValue[this.previousFrom] ?? '';
+        const after = this.signaturesValue[this.fromTarget.value] ?? '';
+        this.previousFrom = this.fromTarget.value;
+        if (before !== after) {
+            this.element.querySelector('[data-controller~="editor"]')?.dispatchEvent(new CustomEvent('mailbox:signature', { detail: { before, after } }));
+        }
     }
 
     /* What people forget. */

@@ -268,3 +268,6 @@
 "Write to everyone in {group}": "Write to everyone in {group}"
 "Written from a place at UTC{offset}": "Written from a place at UTC{offset}"
 "{time} for them": "{time} for them"
+"Signature for {address}": "Signature for {address}"
+"{address} signs like your main address": "{address} signs like your main address"
+"Signature of {address} saved": "Signature of {address} saved"

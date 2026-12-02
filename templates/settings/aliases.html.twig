@@ -15,6 +15,12 @@
             <li class="item">{{ ux_icon('lucide:at-sign', {class: 'icon item__icon'}) }}<div class="item__main"><strong>{{ app.user.address }}</strong><span class="item__meta">{{ 'Your main address'|trans }}</span></div></li>
             {% for a in aliases %}
                 <li class="item">{{ ux_icon('lucide:at-sign', {class: 'icon item__icon'}) }}<div class="item__main"><strong>{{ a.address }}</strong><span class="item__meta">{{ a.note ?: 'Since {date}'|trans({date: a.createdAt|format_date('medium')}) }}{% if loop.index > allowed %} · <span class="tag tag--warning">{{ 'Receives only: beyond your plan'|trans }}</span>{% endif %}</span></div>
+                    <details class="item__more"><summary class="button button--small button--ghost">{{ ux_icon('lucide:signature', {class: 'icon', 'aria-hidden': 'true'}) }} {{ 'Signature'|trans }}</summary>
+                        <form class="form" method="post"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="do" value="sign"><input type="hidden" name="id" value="{{ a.id }}">
+                            <div class="field"><label for="sig-{{ a.id }}">{{ 'Signature for {address}'|trans({address: a.address}) }}</label><textarea class="input" id="sig-{{ a.id }}" name="signature" rows="3" maxlength="2000">{{ a.signature }}</textarea><p class="field__help">{{ 'Empty: the signature of your main address. Chosen as soon as you write from this address.'|trans }}</p></div>
+                            <div class="form__actions"><button class="button button--small button--primary">{{ 'Save'|trans }}</button></div>
+                        </form>
+                    </details>
                     <form method="post" data-turbo-confirm="{{ 'Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.'|trans({address: a.address}) }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="do" value="delete"><input type="hidden" name="id" value="{{ a.id }}"><button class="button button--small button--ghost">{{ 'Give up'|trans }}</button></form></li>
             {% endfor %}
         </ul>

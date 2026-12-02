@@ -1197,3 +1197,10 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
 /* Where the sender is, it is another hour. */
 .message__their-time { display: inline-flex; align-items: center; gap: 4px; align-self: start; padding-top: 2px; color: var(--mb-text-muted); font-size: 0.8em; white-space: nowrap; }
 .message__their-time .icon { width: 12px; height: 12px; }
+/* A setting folded under its line, opened on demand (signature of an address). */
+.item:has(> .item__more) { flex-wrap: wrap; }
+.item__more { order: 3; flex-basis: 100%; }
+.item__more > summary { list-style: none; width: max-content; margin-left: 30px; cursor: pointer; }
+.item__more > summary::-webkit-details-marker { display: none; }
+.item__more[open] > summary { margin-bottom: 8px; }
+.item__more > form { margin: 0 0 10px 30px; max-width: 32rem; }

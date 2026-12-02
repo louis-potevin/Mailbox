@@ -19,6 +19,10 @@ class Alias
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     public \DateTimeImmutable $createdAt;
 
+    /** Signs what is written from this address; empty: the account's own. */
+    #[ORM\Column(type: Types::TEXT, options: ['default' => ''])]
+    public string $signature = '';
+
     public function __construct(
         #[ORM\Column(length: 254)] public string $owner,
         #[ORM\Column(length: 254, unique: true)] public string $address,

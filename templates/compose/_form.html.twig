@@ -7,6 +7,7 @@
       data-compose-variant-value="{{ variant }}"
       data-compose-autosave-url-value="{{ path('app_compose_autosave') }}"
       data-compose-undo-seconds-value="{{ prefs.undoSendSeconds }}"
+      data-compose-signatures-value="{{ (signatures ?? {})|json_encode }}"
       data-attachments-max-value="{{ max_mb * 1024 * 1024 }}"
       data-action="input->compose#changed submit->compose#submitting keydown.ctrl+enter->compose#send keydown.meta+enter->compose#send dragover->attachments#over dragleave->attachments#leave drop->attachments#drop">
     <input type="hidden" name="_token" value="{{ csrf_token('compose') }}">
@@ -38,7 +39,7 @@
 
         <div class="compose__fields">
             {% if senders|default([]) is not empty %}
-                <div class="compose__field compose__field--senders"><label class="compose__label" for="{{ id }}-from">{{ 'From'|trans }}</label><select class="compose__from" id="{{ id }}-from" name="from"><option value="">{{ app.user.mailAddress }}</option>{% for a in senders %}<option {{ draft.from == a ? 'selected' }}>{{ a }}</option>{% endfor %}</select></div>
+                <div class="compose__field compose__field--senders"><label class="compose__label" for="{{ id }}-from">{{ 'From'|trans }}</label><select class="compose__from" id="{{ id }}-from" name="from" data-action="compose#sender" data-compose-target="from"><option value="">{{ app.user.mailAddress }}</option>{% for a in senders %}<option {{ draft.from == a ? 'selected' }}>{{ a }}</option>{% endfor %}</select></div>
             {% elseif prefs.displayName or space() %}
                 <div class="compose__field compose__field--from"><span class="compose__label">{{ 'From'|trans }}</span><span>{{ prefs.displayName }} <span class="muted">{{ app.user.mailAddress }}</span></span></div>
             {% endif %}
