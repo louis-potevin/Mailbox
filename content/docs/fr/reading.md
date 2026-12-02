@@ -32,6 +32,8 @@ Quand un message récent a été écrit dans un autre fuseau horaire, l’heure 
 
 Les images apparaissent en miniatures au-dessus de la liste. Les images et les PDF s’ouvrent dans le navigateur, isolés. Les autres fichiers se téléchargent. N’ouvrez jamais un fichier inattendu, même d’un proche : son compte a pu être volé.
 
+Avec plusieurs pièces jointes, **Tout télécharger (.zip)** les récupère en un seul fichier.
+
 ## Se désabonner
 
 Quand l’expéditeur le permet, **Se désabonner** apparaît à côté de son nom. Si son domaine est prouvé et qu’il l’accepte, le serveur vous désabonne lui-même : vous n’allez jamais sur son site. Pour un spam, préférez **Signaler comme indésirable** : se désabonner confirme que votre adresse est lue.

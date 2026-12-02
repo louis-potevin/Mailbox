@@ -32,6 +32,8 @@ When a recent message was written in another time zone, the hour it is now for t
 
 Pictures show as thumbnails above the list. Images and PDFs open in the browser, isolated. Other files are downloaded. Never open an unexpected file, even from someone close to you: their account may have been stolen.
 
+With several attachments, **Download all (.zip)** gets them in one file.
+
 ## Unsubscribe
 
 When the sender allows it, **Unsubscribe** appears next to their name. If the sender's domain is proven and they accept it, the server unsubscribes you itself: you never visit their site. For spam, prefer **Report as junk**: unsubscribing confirms that your address is read.
