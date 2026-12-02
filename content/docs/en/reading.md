@@ -50,6 +50,8 @@ From the message's ⋮ menu, or with `m`: new messages of the conversation go st
 
 A message becomes read when you open it, unless you choose "Only when I ask" in Settings › Reading. `Shift+U` marks it unread. The double tick above the list marks the whole folder as read.
 
+On a phone or a tablet, push a line to the right to mark it read or unread, and to the left to archive it. Let go before a third of the way and nothing happens.
+
 ## Print and view the original
 
 The **⋮** menu of a message lets you print it, view the original with all its headers, or block the sender.

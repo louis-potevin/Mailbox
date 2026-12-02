@@ -174,7 +174,7 @@
             </p>
         </div>
     {% else %}
-        <ul class="rows" data-message-list-target="rows">
+        <ul class="rows" data-message-list-target="rows" data-controller="swipe">
             {% for item in page.messages %}
                 {{ include('mailbox/_row.html.twig') }}
             {% endfor %}

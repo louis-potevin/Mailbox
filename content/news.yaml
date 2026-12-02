@@ -25,6 +25,9 @@
     - kind: new
       fr: ['Taille du texte', 'Quatre tailles, de petite à très grande, appliquées aussi au contenu des messages : Réglages › Apparence.']
       en: ['Text size', 'Four sizes, from small to larger, applied to the messages themselves too: Settings › Appearance.']
+    - kind: new
+      fr: ['Gestes sur mobile', 'Poussez une ligne à gauche pour archiver, à droite pour marquer lu ou non lu.']
+      en: ['Swipe on mobile', 'Push a line left to archive it, right to mark it read or unread.']
     - kind: improved
       fr: ['Notifications choisies', 'Les notifications de bureau peuvent se limiter aux messages de vos contacts.']
       en: ['Chosen notifications', 'Desktop notifications can be kept to messages from your contacts.']

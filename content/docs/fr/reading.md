@@ -50,6 +50,8 @@ Depuis le menu ⋮ du message, ou avec `m` : les nouveaux messages de la convers
 
 Un message devient lu quand vous l’ouvrez, sauf si vous choisissez « Seulement quand je le demande » dans Réglages › Lecture. `Maj+U` le marque non lu. La double coche au-dessus de la liste marque tout le dossier comme lu.
 
+Sur téléphone ou tablette, poussez une ligne vers la droite pour la marquer lue ou non lue, vers la gauche pour l’archiver. Relâchée avant le tiers, elle revient sans rien faire.
+
 ## Imprimer et voir l’original
 
 Le menu **⋮** d’un message permet de l’imprimer, de voir l’original avec tous ses en-têtes, ou de bloquer l’expéditeur.
