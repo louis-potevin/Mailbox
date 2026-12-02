@@ -32,7 +32,7 @@ final readonly class News
      */
     public function all(string $locale): array
     {
-        $locale = 'fr' === $locale ? 'fr' : 'en';
+        $locale = \in_array($locale, \App\Locale\Locales::CODES, true) ? $locale : 'en';
 
         return $this->cache->get($this->key($locale), function (ItemInterface $item) use ($locale): array {
             $item->expiresAfter(600);
@@ -47,7 +47,9 @@ final readonly class News
             if ($this->instance->current()->productNews) {
                 foreach ((array) Yaml::parseFile($this->file) as $date => $notes) {
                     foreach ((array) $notes as $note) {
-                        $days[(string) $date][] = ['kind' => (string) $note['kind'], 'title' => (string) $note[$locale][0], 'text' => (string) $note[$locale][1]];
+                        // A note not translated yet is shown in English.
+                        $words = (array) ($note[$locale] ?? $note['en']);
+                        $days[(string) $date][] = ['kind' => (string) $note['kind'], 'title' => (string) $words[0], 'text' => (string) $words[1]];
                     }
                 }
             }
