@@ -3,7 +3,7 @@
 {% block title %}{{ 'Administration'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block sidebar %}
-    {% set way = back() %}<a class="button button--block" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ way.label|trans }}</a>
+    {% set way = back() %}<a class="button button--block" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon icon--flip'}) }} {{ way.label|trans }}</a>
     <nav class="nav" aria-label="{{ 'Administration'|trans }}">
         <div class="nav__section"><span>{{ 'Administration'|trans }}</span></div>
         <ul class="nav__list">

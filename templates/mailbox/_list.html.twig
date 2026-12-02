@@ -81,8 +81,8 @@
             </span>
         {% endif %}
         {% if page.pageCount > 1 %}
-            <a class="icon-button icon-button--small" {% if page.hasPrevious %}href="{{ path(route[0], route[1]|merge({page: page.page - 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="prev" title="{{ 'Newer'|trans }}">{{ ux_icon('lucide:chevron-left', {class: 'icon'}) }}</a>
-            <a class="icon-button icon-button--small" {% if page.hasNext %}href="{{ path(route[0], route[1]|merge({page: page.page + 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="next" title="{{ 'Older'|trans }}">{{ ux_icon('lucide:chevron-right', {class: 'icon'}) }}</a>
+            <a class="icon-button icon-button--small" {% if page.hasPrevious %}href="{{ path(route[0], route[1]|merge({page: page.page - 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="prev" title="{{ 'Newer'|trans }}">{{ ux_icon('lucide:chevron-left', {class: 'icon icon--flip'}) }}</a>
+            <a class="icon-button icon-button--small" {% if page.hasNext %}href="{{ path(route[0], route[1]|merge({page: page.page + 1})) }}"{% else %}aria-disabled="true"{% endif %} rel="next" title="{{ 'Older'|trans }}">{{ ux_icon('lucide:chevron-right', {class: 'icon icon--flip'}) }}</a>
         {% else %}
             <a class="icon-button icon-button--small" href="{{ app.request.requestUri }}" title="{{ 'Refresh'|trans }}" data-turbo-action="replace">{{ ux_icon('lucide:refresh-cw', {class: 'icon'}) }}</a>
         {% endif %}

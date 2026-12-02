@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app.request.locale }}" data-color-mode="{{ user_settings().colorMode }}">
+<html lang="{{ app.request.locale }}" dir="{{ app.request.locale in constant('App\\Locale\\Locales::RTL') ? 'rtl' : 'ltr' }}" data-color-mode="{{ user_settings().colorMode }}">
     <head>
         <meta charset="UTF-8">
         {% if instance().logo %}<link rel="icon" href="{{ path('app_logo', {v: instance().logoVersion()}) }}" type="{{ instance().logoType }}">{% else %}<link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">{% endif %}

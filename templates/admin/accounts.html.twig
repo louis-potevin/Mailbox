@@ -108,7 +108,7 @@
                                     <form method="post" action="{{ path('app_admin_accounts_do') }}">
                                         <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
                                         <input type="hidden" name="address" value="{{ a.address }}">
-                                        <button name="do" value="keep">{{ ux_icon('lucide:undo-2', {class: 'icon'}) }} {{ 'Cancel the deletion'|trans }}</button>
+                                        <button name="do" value="keep">{{ ux_icon('lucide:undo-2', {class: 'icon icon--flip'}) }} {{ 'Cancel the deletion'|trans }}</button>
                                     </form>
                                 {% endif %}
                                 {% if a.address != app.user.userIdentifier %}<form class="stack-form" method="post" action="{{ path('app_admin_accounts_do') }}">

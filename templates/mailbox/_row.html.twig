@@ -30,7 +30,7 @@
             {% if is_draft %}<span class="row__draft">{{ 'Draft'|trans }}</span>{% endif %}
             <span class="row__meta">
                 {% if item.hasAttachments %}{{ ux_icon('lucide:paperclip', {class: 'icon', 'aria-label': 'Has attachments'|trans}) }}{% endif %}
-                {% if item.answered and not is_sent %}{{ ux_icon('lucide:reply', {class: 'icon', 'aria-label': 'Answered'|trans}) }}{% endif %}
+                {% if item.answered and not is_sent %}{{ ux_icon('lucide:reply', {class: 'icon icon--flip', 'aria-label': 'Answered'|trans}) }}{% endif %}
                 {% if item.flagged %}{{ ux_icon('lucide:star', {class: 'icon is-starred', 'aria-label': 'Starred'|trans}) }}{% endif %}
                 <time class="row__date" datetime="{{ item.date ? item.date|date('c') : '' }}" title="{{ item.date ? item.date|format_datetime('full', 'short') : '' }}">{{ item.date|mail_date }}</time>
             </span>
@@ -58,7 +58,7 @@
         {% endif %}
         {% if row_folder.allows('read') %}{{ include('mailbox/_read_toggle.html.twig', {uid: item.uid, uids: uids, folder_path: item.folder, seen: item.seen}, with_context: false) }}{% endif %}
         {% if row_folder.allows('restore') %}
-            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:restore" formaction="{{ action }}" title="{{ 'Restore'|trans }}">{{ ux_icon('lucide:undo-2', {class: 'icon'}) }}</button>
+            <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:restore" formaction="{{ action }}" title="{{ 'Restore'|trans }}">{{ ux_icon('lucide:undo-2', {class: 'icon icon--flip'}) }}</button>
         {% endif %}
         {% if row_folder.allows('archive') %}
             <button class="icon-button icon-button--small" form="bulk" name="single" value="{{ uids }}:archive" formaction="{{ action }}" title="{{ 'Archive'|trans }}">{{ ux_icon('lucide:archive', {class: 'icon'}) }}</button>

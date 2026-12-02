@@ -6,7 +6,7 @@
 {% block sidebar %}
     {% if came_from() == 'settings' %}{{ include('settings/_nav.html.twig', {section: 'contacts'}) }}
     {% else %}
-        {% if came_from_elsewhere() %}{% set way = back() %}<a class="button button--block sidebar__back" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ way.label|trans }}</a>{% endif %}
+        {% if came_from_elsewhere() %}{% set way = back() %}<a class="button button--block sidebar__back" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon icon--flip'}) }} {{ way.label|trans }}</a>{% endif %}
         {{ include('mailbox/_sidebar.html.twig') }}
     {% endif %}
 {% endblock %}
@@ -80,7 +80,7 @@
         {% else %}
             <article class="contact">
                 <div class="bar message__toolbar">
-                    <a class="icon-button message__back" href="{{ path('app_contacts') }}" title="{{ 'Back'|trans }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }}</a>
+                    <a class="icon-button message__back" href="{{ path('app_contacts') }}" title="{{ 'Back'|trans }}">{{ ux_icon('lucide:arrow-left', {class: 'icon icon--flip'}) }}</a>
                     <span class="spacer"></span>
                     {% if selected.id %}
                         <a class="button button--small button--primary" href="{{ path('app_compose', {to: selected.name ? selected.name ~ ' <' ~ selected.address ~ '>' : selected.address}) }}" data-turbo-frame="compose-dock">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} {{ 'Write'|trans }}</a>

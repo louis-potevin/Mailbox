@@ -19,7 +19,7 @@
 
 {% block settings %}
     <header class="page__head">
-        <a class="back-link" href="{{ path('app_settings_appearance') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ 'Appearance'|trans }}</a>
+        <a class="back-link" href="{{ path('app_settings_appearance') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon icon--flip'}) }} {{ 'Appearance'|trans }}</a>
         <h1>{{ theme ? 'Edit theme'|trans : ('New ' ~ scheme.value ~ ' theme')|trans }}</h1>
         <p class="page__intro">{{ 'Every change shows in the preview. Saving applies the theme.'|trans }}</p>
     </header>
@@ -110,7 +110,7 @@
                     <span class="mock__button">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} {{ 'New message'|trans }}</span>
                     <span class="mock__folder is-active">{{ ux_icon('lucide:inbox', {class: 'icon'}) }} {{ 'Inbox'|trans }} <b>3</b></span>
                     <span class="mock__folder">{{ ux_icon('lucide:star', {class: 'icon'}) }} {{ 'Starred'|trans }}</span>
-                    <span class="mock__folder">{{ ux_icon('lucide:send', {class: 'icon'}) }} {{ 'Sent'|trans }}</span>
+                    <span class="mock__folder">{{ ux_icon('lucide:send', {class: 'icon icon--flip'}) }} {{ 'Sent'|trans }}</span>
                     <span class="mock__folder">{{ ux_icon('lucide:archive', {class: 'icon'}) }} {{ 'Archive'|trans }}</span>
                 </div>
                 <div class="mock__main">

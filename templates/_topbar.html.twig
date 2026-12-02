@@ -10,6 +10,6 @@
             <span class="avatar-chip__address">{{ app.user.address }}</span>
         </span>
         <a class="icon-button" href="{{ path('app_settings') }}" title="{{ 'Settings'|trans }}">{{ ux_icon('lucide:settings', {class: 'icon'}) }}</a>
-        <a class="icon-button" href="{{ logout_path() }}" title="{{ 'Sign out'|trans }}" data-turbo="false">{{ ux_icon('lucide:log-out', {class: 'icon'}) }}</a>
+        <a class="icon-button" href="{{ logout_path() }}" title="{{ 'Sign out'|trans }}" data-turbo="false">{{ ux_icon('lucide:log-out', {class: 'icon icon--flip'}) }}</a>
     </div>
 </header>

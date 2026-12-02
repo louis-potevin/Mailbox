@@ -6,7 +6,7 @@
                 {% for m in messages %}
                     <li>
                         <a href="{{ path('app_message', {uid: m.uid, path: m.folder}) }}" data-turbo-frame="_top">
-                            <span class="contact__latest-subject">{{ m.from.address|lower == app.user.mailAddress|lower ? ux_icon('lucide:corner-up-right', {class: 'icon', 'aria-label': 'Sent'|trans}) }}<span>{{ m.subject ?: '(no subject)'|trans }}</span></span>
+                            <span class="contact__latest-subject">{{ m.from.address|lower == app.user.mailAddress|lower ? ux_icon('lucide:corner-up-right', {class: 'icon icon--flip', 'aria-label': 'Sent'|trans}) }}<span>{{ m.subject ?: '(no subject)'|trans }}</span></span>
                             <span class="contact__latest-date">{{ m.date ? m.date|mail_date }}</span>
                         </a>
                     </li>

@@ -7,7 +7,7 @@
 {% block sidebar %}
     {% if section is defined %}{{ include('settings/_nav.html.twig') }}
     {% else %}
-        {% set way = back() %}<a class="button button--block" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ way.label|trans }}</a>
+        {% set way = back() %}<a class="button button--block" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon icon--flip'}) }} {{ way.label|trans }}</a>
         {% block inside_menu %}{% endblock %}
     {% endif %}
 {% endblock %}

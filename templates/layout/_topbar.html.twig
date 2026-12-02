@@ -72,7 +72,7 @@
                     <a href="/news" {% if here %}data-turbo="false"{% endif %}>{{ ux_icon('lucide:newspaper', {class: 'icon'}) }} {{ 'What is new'|trans }}{% if unread_news() %} <span class="dot-new"></span>{% endif %}</a>
                     <a href="/docs" {% if here %}data-turbo="false"{% endif %}>{{ ux_icon('lucide:life-buoy', {class: 'icon'}) }} {{ 'Help'|trans }}</a>
                     <hr>
-                    <a href="{{ logout_path() }}" data-turbo="false">{{ ux_icon('lucide:log-out', {class: 'icon'}) }} {{ 'Sign out'|trans }}</a>
+                    <a href="{{ logout_path() }}" data-turbo="false">{{ ux_icon('lucide:log-out', {class: 'icon icon--flip'}) }} {{ 'Sign out'|trans }}</a>
                 </nav>
             </div>
         </span>

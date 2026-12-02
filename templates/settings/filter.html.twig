@@ -35,7 +35,7 @@
 
 {% block settings %}
     <header class="page__head">
-        <a class="back-link" href="{{ path('app_settings_filters') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ 'Filters'|trans }}</a>
+        <a class="back-link" href="{{ path('app_settings_filters') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon icon--flip'}) }} {{ 'Filters'|trans }}</a>
         <h1>{{ filter.id ? 'Edit filter'|trans : 'New filter'|trans }}</h1>
     </header>
 

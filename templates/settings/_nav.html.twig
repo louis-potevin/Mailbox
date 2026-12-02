@@ -1,5 +1,5 @@
 {# The way back, then every section of the settings. "section": the current one. #}
-{% set way = back('settings') %}<a class="button button--block" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ way.label|trans }}</a>
+{% set way = back('settings') %}<a class="button button--block" href="{{ way.url ?? path('app_mailbox') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon icon--flip'}) }} {{ way.label|trans }}</a>
 {% set groups = {
     'Personal': [
         ['appearance', 'app_settings_appearance', 'lucide:palette', 'Appearance'],

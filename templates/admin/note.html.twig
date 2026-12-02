@@ -4,7 +4,7 @@
 {% import '_forms.html.twig' as forms %}
 
 {% block admin %}
-    <a class="back-link" href="{{ path('app_admin_news') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }} {{ 'Release notes'|trans }}</a>
+    <a class="back-link" href="{{ path('app_admin_news') }}">{{ ux_icon('lucide:arrow-left', {class: 'icon icon--flip'}) }} {{ 'Release notes'|trans }}</a>
     <header class="page__head"><h1>{{ (note.id ? 'Change the note' : 'New note')|trans }}</h1></header>
     <form class="form" method="post"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
         <section class="setting">

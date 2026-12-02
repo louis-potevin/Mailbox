@@ -20,7 +20,7 @@
             </form>
 
             <div class="bar message__toolbar" role="toolbar" aria-label="{{ 'Message actions'|trans }}">
-                <a class="icon-button message__back" href="{{ path('app_folder', {path: message.folderPath}) }}" title="{{ 'Back to the list (u)'|trans }}" data-turbo-frame="_top" data-shortcut="u" data-shortcut-label="Back to the list">{{ ux_icon('lucide:arrow-left', {class: 'icon'}) }}</a>
+                <a class="icon-button message__back" href="{{ path('app_folder', {path: message.folderPath}) }}" title="{{ 'Back to the list (u)'|trans }}" data-turbo-frame="_top" data-shortcut="u" data-shortcut-label="Back to the list">{{ ux_icon('lucide:arrow-left', {class: 'icon icon--flip'}) }}</a>
                 {% set can = folder ? folder.actions : [] %}
                 {% for action in [
                     ['restore', 'Restore', 'lucide:undo-2', ''], ['archive', 'Archive', 'lucide:archive', 'e'], ['trash', 'Move to Trash', 'lucide:trash-2', '#'],
@@ -48,9 +48,9 @@
                     {{ ux_icon('lucide:star', {class: 'icon'}) }}
                 </button>{% endif %}
                 {% if folder and folder.allowsReply %}
-                <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'reply'}) }}" data-turbo-frame="reply" title="{{ 'Reply (r)'|trans }}" data-shortcut="r">{{ ux_icon('lucide:reply', {class: 'icon'}) }}</a>
-                <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'all'}) }}" data-turbo-frame="reply" title="{{ 'Reply all (a)'|trans }}" data-shortcut="a">{{ ux_icon('lucide:reply-all', {class: 'icon'}) }}</a>
-                <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'forward'}) }}" data-turbo-frame="reply" title="{{ 'Forward (f)'|trans }}" data-shortcut="f">{{ ux_icon('lucide:forward', {class: 'icon'}) }}</a>
+                <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'reply'}) }}" data-turbo-frame="reply" title="{{ 'Reply (r)'|trans }}" data-shortcut="r">{{ ux_icon('lucide:reply', {class: 'icon icon--flip'}) }}</a>
+                <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'all'}) }}" data-turbo-frame="reply" title="{{ 'Reply all (a)'|trans }}" data-shortcut="a">{{ ux_icon('lucide:reply-all', {class: 'icon icon--flip'}) }}</a>
+                <a class="icon-button" href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'forward'}) }}" data-turbo-frame="reply" title="{{ 'Forward (f)'|trans }}" data-shortcut="f">{{ ux_icon('lucide:forward', {class: 'icon icon--flip'}) }}</a>
                 {% endif %}
                 {% set pop = 'pop-' ~ random(100000, 99999999) %}
 <span class="menu-button">

@@ -55,7 +55,7 @@
             {% endif %}
             {% set elsewhere = answers_elsewhere(message) %}
             {% if elsewhere %}
-                <p class="notice">{{ ux_icon('lucide:corner-up-right', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ 'Answers to this message go to {address}, not to the sender.'|trans({address: elsewhere}) }}</span></p>
+                <p class="notice">{{ ux_icon('lucide:corner-up-right', {class: 'icon icon--flip', 'aria-hidden': 'true'}) }} <span>{{ 'Answers to this message go to {address}, not to the sender.'|trans({address: elsewhere}) }}</span></p>
             {% endif %}
             {% if message.receiptTo and '$MDNSent' not in message.keywords and message.authentication != 'fail' %}
                 <form class="notice notice--form" method="post" action="{{ path('app_message_receipt', {uid: message.uid, path: message.folderPath}) }}">

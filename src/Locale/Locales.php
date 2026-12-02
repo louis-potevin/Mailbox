@@ -50,6 +50,9 @@ final class Locales
     /** Languages whose written pages (help, legal) exist; the others read English. */
     public const array WRITTEN = ['en', 'fr'];
 
+    /** Languages written from right to left. */
+    public const array RTL = ['ar', 'he', 'fa'];
+
     public static function written(string $locale): string
     {
         return \in_array($locale, self::WRITTEN, true) ? $locale : 'en';
