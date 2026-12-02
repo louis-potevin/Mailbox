@@ -1278,7 +1278,8 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
 [dir="rtl"] .toggle input:checked + .toggle__switch::after, [dir="rtl"] .switch-button[aria-checked="true"] span::after { transform: translateX(-1rem); }
 [dir="rtl"] .icon--flip { transform: scaleX(-1); }
 /* What people wrote keeps its own direction, whatever the language of the page. */
-.row__from, .row__subject, .row__preview, .message__subject, .message__text, .who__name strong, .contact__latest-subject, .nav__label, .recipient > span { unicode-bidi: plaintext; }
+.message__subject, .message__text, .row__from, .row__subject, .row__preview, .who__name strong, .contact__latest-subject { unicode-bidi: plaintext; }
+.nav__label, .recipient > span { unicode-bidi: isolate; }
 .tabs a { white-space: nowrap; }
 /* Each paragraph written takes the direction of its own words. */
 .editor__text > p, .editor__text li, .editor__text blockquote, .compose__subject, textarea.input { unicode-bidi: plaintext; }
