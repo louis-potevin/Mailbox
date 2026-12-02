@@ -1,0 +1,71 @@
+{% extends 'settings/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block title %}{{ 'Templates'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <h1>{{ 'Templates'|trans }}</h1>
+        <p class="page__intro">{{ 'Texts you write often: directions, an answer to a common question, a polite no. Put one into a message with the template button of the compose window.'|trans }}</p>
+    </header>
+
+    {% if template %}
+        {% set errors = errors ?? {} %}
+        <section class="setting">
+            <h2>{{ template.id ? 'Edit the template'|trans : 'New template'|trans }}</h2>
+            <form class="stack-form" method="post" action="{{ template.id ? path('app_settings_template', {id: template.id}) : path('app_settings_template_new') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                <div class="field">
+                    <label for="template-name">{{ 'Name'|trans }}</label>
+                    <input class="input input--short" id="template-name" name="name" value="{{ template.name }}" maxlength="80" required placeholder="{{ 'e.g. How to come to the office'|trans }}" {{ template.id ? '' : 'autofocus' }}>
+                    {{ forms.error(errors, 'name') }}
+                </div>
+                <div class="field">
+                    <label for="template-subject">{{ 'Subject'|trans }} <span class="field__note">({{ 'optional'|trans }})</span></label>
+                    <input class="input" id="template-subject" name="subject" value="{{ template.subject }}" maxlength="300">
+                    <p class="field__help">{{ 'Used when the message has no subject yet.'|trans }}</p>
+                </div>
+                <div class="field">
+                    <span class="field__label">{{ 'Text'|trans }}</span>
+                    <div class="editor editor--boxed" data-controller="editor" data-editor-placeholder-value="{{ 'Write the text of the template'|trans }}">
+                        <div class="editor__area" data-editor-target="area"></div>
+                        <textarea name="html" hidden data-editor-target="output">{{ template.html }}</textarea>
+                    </div>
+                    {{ forms.error(errors, 'html') }}
+                </div>
+                <div class="actions-line">
+                    <button class="button button--primary">{{ 'Save'|trans }}</button>
+                    <a class="button button--ghost" href="{{ path('app_settings_templates') }}">{{ 'Cancel'|trans }}</a>
+                </div>
+            </form>
+            {% if template.id %}
+                <form method="post" action="{{ path('app_settings_template', {id: template.id}) }}" data-turbo-confirm="{{ 'Delete “{name}”?'|trans({name: template.name}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                    <button class="button button--danger-outline" name="do" value="delete">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }} {{ 'Delete this template'|trans }}</button>
+                </form>
+            {% endif %}
+        </section>
+    {% else %}
+        <section class="setting">
+            <div class="setting__head">
+                <h2>{{ 'Your templates'|trans }}</h2>
+                <a class="button button--primary" href="{{ path('app_settings_template_new') }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }} {{ 'New template'|trans }}</a>
+            </div>
+            {% if templates is empty %}
+                <p class="empty-line">{{ 'No templates yet.'|trans }}</p>
+            {% else %}
+                <ul class="item-list">
+                    {% for t in templates %}
+                        <li class="item">
+                            {{ ux_icon('lucide:file-text', {class: 'icon', 'aria-hidden': 'true'}) }}
+                            <div class="item__main">
+                                <a href="{{ path('app_settings_template', {id: t.id}) }}"><strong>{{ t.name }}</strong></a>
+                                <span class="item__meta">{% set plain = t.html|striptags|trim %}{{ plain|length > 90 ? plain|slice(0, 90) ~ '…' : plain }}</span>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock %}

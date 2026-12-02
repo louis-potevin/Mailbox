@@ -18,6 +18,7 @@ use App\Mail\FolderView;
 use App\Mail\MailboxReader;
 use App\Mail\MailboxWriter;
 use App\Mail\MessageSummary;
+use App\Mail\MessageView;
 use App\Mail\Outcome;
 use App\Mail\SearchQuery;
 use App\Mail\Snoozer;
@@ -180,9 +181,8 @@ final class MailboxController extends AbstractController
     public function message(int $uid, string $path, Request $request): Response
     {
         $settings = $this->settings->forAddress($this->owner());
-        $showImages = $request->query->getBoolean('images') || $settings->alwaysShowImages;
         try {
-            $message = $this->reader->message($path, $uid, $showImages, 'always' === $settings->markAsRead && !self::isPrefetch($request));
+            [$message, $showImages] = $this->open($path, $uid, $request, $settings, 'always' === $settings->markAsRead && !self::isPrefetch($request));
         } catch (\InvalidArgumentException $e) {
             // Moved or deleted meanwhile: its folder rather than an error.
             if (null === $this->reader->folder($path)) {
@@ -225,9 +225,8 @@ final class MailboxController extends AbstractController
     public function part(int $uid, string $path, Request $request): Response
     {
         $settings = $this->settings->forAddress($this->owner());
-        $showImages = $request->query->getBoolean('images') || $settings->alwaysShowImages;
         try {
-            $message = $this->reader->message($path, $uid, $showImages, 'always' === $settings->markAsRead && !self::isPrefetch($request));
+            [$message, $showImages] = $this->open($path, $uid, $request, $settings, 'always' === $settings->markAsRead && !self::isPrefetch($request));
         } catch (\InvalidArgumentException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
@@ -267,9 +266,8 @@ final class MailboxController extends AbstractController
     #[Route('/body/{uid}/{path}', name: 'app_message_body', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function body(int $uid, string $path, Request $request): Response
     {
-        $images = $request->query->getBoolean('images') || $this->settings->forAddress($this->owner())->alwaysShowImages;
         try {
-            $message = $this->reader->message($path, $uid, $images, false);
+            [$message, $images] = $this->open($path, $uid, $request, $this->settings->forAddress($this->owner()), false);
         } catch (\InvalidArgumentException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
@@ -282,6 +280,47 @@ final class MailboxController extends AbstractController
         ]);
 
         return $response;
+    }
+
+    /**
+     * A message, with its remote images when asked, always wanted, or sent by
+     * someone whose images the reader trusts (and whose origin was proved).
+     *
+     * @return array{MessageView, bool} the message, and whether its images load
+     *
+     * @throws \InvalidArgumentException
+     */
+    private function open(string $path, int $uid, Request $request, UserSettings $settings, bool $markSeen): array
+    {
+        $images = $request->query->getBoolean('images') || $settings->alwaysShowImages;
+        $message = $this->reader->message($path, $uid, $images, $markSeen);
+        if (!$images && $message->hasBlockedImages && 'fail' !== $message->authentication && $settings->trustsImagesOf($message->sender()?->address)) {
+            return [$this->reader->message($path, $uid, true, false), true];
+        }
+
+        return [$message, $images];
+    }
+
+    /** Images of this sender load from now on. */
+    #[Route('/images/trust/{uid}/{path}', name: 'app_images_trust', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['POST'])]
+    public function trustImages(int $uid, string $path, Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token'))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
+        }
+        try {
+            $sender = $this->reader->message($path, $uid, false, false)->sender()?->address;
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+        $settings = $this->settings->forAddress($this->owner());
+        if (null !== $sender && !$settings->trustsImagesOf($sender)) {
+            $settings->imageSenders = \array_slice([...$settings->imageSenders, mb_strtolower($sender)], -UserSettings::IMAGE_SENDERS);
+            $settings->touch();
+            $this->settings->save($settings);
+        }
+
+        return $this->redirectToRoute('app_message_part', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/source/{uid}/{path}', name: 'app_message_source', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]

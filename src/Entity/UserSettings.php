@@ -128,6 +128,17 @@ class UserSettings
     #[ORM\Column]
     public bool $alwaysShowImages = false;
 
+    /** @var list<string> senders whose remote images load without asking (lowercase addresses) */
+    #[ORM\Column(type: Types::JSON, options: ['default' => '[]'])]
+    public array $imageSenders = [];
+
+    public const int IMAGE_SENDERS = 500;
+
+    public function trustsImagesOf(?string $address): bool
+    {
+        return null !== $address && \in_array(mb_strtolower($address), $this->imageSenders, true);
+    }
+
     // ---- Vacation responder (compiled to Sieve by the mail server agent)
 
     #[ORM\Column]

@@ -57,6 +57,13 @@ export default class extends Controller {
         this.editor.destroy();
     }
 
+    /** Adds HTML where the cursor is (a template). */
+    insert(html) {
+        this.editor.chain().focus().insertContent(html).run();
+        this.outputTarget.value = this.editor.getHTML();
+        this.element.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
     run({ params: { command } }) {
         this.editor.chain().focus()[command]().run();
     }

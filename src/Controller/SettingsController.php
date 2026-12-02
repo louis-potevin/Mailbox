@@ -268,6 +268,9 @@ final class SettingsController extends AbstractController
             $settings->conversationView = $p->getBoolean('conversation_view');
             $settings->markAsRead = $p->getString('mark_as_read');
             $settings->alwaysShowImages = $p->getBoolean('always_show_images');
+            if ($p->has('image_senders_shown')) {
+                $settings->imageSenders = array_values(array_intersect($settings->imageSenders, array_map('strval', $p->all('image_senders'))));
+            }
             $settings->confirmDelete = $p->getBoolean('confirm_delete');
             $settings->desktopNotifications = $p->getBoolean('desktop_notifications');
             $settings->keyboardShortcuts = $p->getBoolean('keyboard_shortcuts');

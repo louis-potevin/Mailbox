@@ -49,6 +49,12 @@
                     {{ ux_icon('lucide:image-off', {class: 'icon', 'aria-hidden': 'true'}) }}
                     <span>{{ 'Remote images are hidden to protect your privacy: they can tell the sender you opened this message.'|trans }}</span>
                     <a href="{{ path('app_message_part', {uid: message.uid, path: message.folderPath, images: 1}) }}">{{ 'Show images'|trans }}</a>
+                    {% if sender and message.authentication != 'fail' %}
+                        <form method="post" action="{{ path('app_images_trust', {uid: message.uid, path: message.folderPath}) }}" class="notice__form">
+                            <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+                            <button class="link-button">{{ 'Always for {address}'|trans({address: sender.address}) }}</button>
+                        </form>
+                    {% endif %}
                 </p>
             {% endif %}
 

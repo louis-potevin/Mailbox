@@ -21,7 +21,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 final readonly class SpaceListener
 {
     /** Pages of a mailbox; every other one belongs to the account. */
-    private const string MAILBOX = '/^app_(mailbox|folder|starred|label|search|message|attachment|live|page_size|read|cleanup|compose|contacts|theme|themes|manifest|locale|preference|settings$|settings_(appearance|theme|themes|account|reading|folders|labels|mailboxes))/';
+    private const string MAILBOX = '/^app_(mailbox|folder|starred|label|search|message|attachment|images|live|page_size|read|cleanup|compose|contacts|theme|themes|manifest|locale|preference|settings$|settings_(appearance|theme|themes|account|reading|folders|labels|mailboxes))/';
 
     public function __construct(
         private Security $security,

@@ -4,29 +4,45 @@ declare(strict_types=1);
 
 namespace App\Tests\Translation;
 
+use App\Locale\Locales;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
 /**
- * The French catalogue stays usable: valid ICU messages, and the same
- * parameters as the English text (a missing one would show "{name}").
+ * Every catalogue stays usable: valid ICU messages, and the same parameters
+ * as the English text (a missing one would show "{name}"). French is
+ * complete; the other languages may lag behind and show English meanwhile.
  */
 final class CatalogueTest extends TestCase
 {
-    public function testFrenchMessagesAreValidAndKeepTheirParameters(): void
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function locales(): iterable
+    {
+        foreach (array_diff(Locales::CODES, ['en']) as $locale) {
+            yield $locale => [$locale];
+        }
+    }
+
+    #[DataProvider('locales')]
+    public function testMessagesAreValidAndKeepTheirParameters(string $locale): void
     {
         $dir = \dirname(__DIR__, 2).'/translations/';
-        $fr = Yaml::parseFile($dir.'messages+intl-icu.fr.yaml');
+        $fr = Yaml::parseFile($dir.'messages+intl-icu.'.$locale.'.yaml');
         $en = Yaml::parseFile($dir.'messages+intl-icu.en.yaml');
 
         foreach ($fr as $key => $message) {
-            self::assertInstanceOf(\MessageFormatter::class, \MessageFormatter::create('fr', (string) $message), 'Invalid ICU message: '.$key);
+            self::assertInstanceOf(\MessageFormatter::class, \MessageFormatter::create($locale, (string) $message), 'Invalid ICU message: '.$key);
             $expected = self::parameters((string) ($en[$key] ?? $key));
             $actual = self::parameters((string) $message);
             self::assertSame([], array_diff($actual, $expected), 'Unknown parameter in: '.$key);
         }
-        foreach ($en as $key => $message) {
-            self::assertArrayHasKey($key, $fr, 'Not translated: '.$key);
+        if ('fr' === $locale) {
+            foreach ($en as $key => $message) {
+                self::assertArrayHasKey($key, $fr, 'Not translated: '.$key);
+            }
         }
     }
 

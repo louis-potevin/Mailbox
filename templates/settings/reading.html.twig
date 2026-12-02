@@ -29,6 +29,18 @@
                 </div>
             </div>
             {{ forms.toggle('always_show_images', 'Always show remote images', settings.alwaysShowImages, 'Not recommended: images loaded from the internet tell senders when and where you read their messages.') }}
+            {% if settings.imageSenders is not empty %}
+                <fieldset class="field">
+                    <legend class="field__label">{{ 'Senders whose images always load'|trans }}</legend>
+                    <input type="hidden" name="image_senders_shown" value="1">
+                    <ul class="check-list">
+                        {% for address in settings.imageSenders %}
+                            <li><label><input type="checkbox" name="image_senders[]" value="{{ address }}" checked> <span>{{ address }}</span></label></li>
+                        {% endfor %}
+                    </ul>
+                    <p class="field__help">{{ 'Untick a sender and save to hide their images again.'|trans }}</p>
+                </fieldset>
+            {% endif %}
         </section>
 
         <section class="setting" data-controller="notification-permission" data-action="change->notification-permission#ask">
