@@ -1316,8 +1316,8 @@ Choose: 選択
 'Once or continuously': '1 回のみ、または継続'
 Once: '1 回のみ'
 'Messages sent per hour': '1 時間あたりの送信メッセージ数'
-'Yes': あり
-'No': なし
+'Yes': 参加
+'No': 不参加
 'Two-step verification and application passwords': '2 段階認証とアプリパスワード'
 'Clean-up, filters, labels, your own themes': 整理、フィルター、ラベル、オリジナルテーマ
 'Any mail program (IMAP, SMTP)': 'あらゆるメールソフト (IMAP、SMTP)'
