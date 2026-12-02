@@ -68,15 +68,20 @@ final readonly class PlanVersions
         if (null === $plan->id || !self::termsChanged($plan, $before)) {
             return 0;
         }
-        $having = array_values(array_filter($this->subscriptions->findBy(['plan' => $plan]), static fn (Subscription $s): bool => $s->isInForce()));
-        if ([] === $having) {
-            return 0;
-        }
         $earlier = $plan->keepAsEarlierVersion();
         foreach ([...Plan::TERMS, 'name', 'tagline'] as $field) {
             if (\array_key_exists($field, $before)) {
                 $earlier->{$field} = $before[$field];
             }
+        }
+        // Only the accounts for which something changes keep the earlier
+        // version and are told; the others simply have the plan as it is now.
+        $having = array_values(array_filter(
+            $this->subscriptions->findBy(['plan' => $plan]),
+            static fn (Subscription $s): bool => $s->isInForce() && self::changesFor($s, $earlier, $plan),
+        ));
+        if ([] === $having) {
+            return 0;
         }
         ++$plan->version;
         $this->em->persist($earlier);
@@ -98,6 +103,23 @@ final readonly class PlanVersions
         $this->audit->record('plan.version', $plan->name, ['version' => $plan->version, 'kept_by' => \count($having)]);
 
         return \count($having);
+    }
+
+    /**
+     * Whether going from one version to the other changes something for this
+     * account: an option, or, when it pays, what it pays for its own period
+     * (its discount counted) or the Stripe price it is billed at. A monthly
+     * subscriber is not concerned by a new yearly price, nor an account
+     * given its plan by any price.
+     */
+    public static function changesFor(Subscription $subscription, Plan $from, Plan $to): bool
+    {
+        if (array_any(array_keys(self::OPTIONS), static fn (string $field): bool => $from->{$field} != $to->{$field})) {
+            return true;
+        }
+
+        return $subscription->isPaid() && ($subscription->priceOf($from) !== $subscription->priceOf($to)
+            || $from->stripePrice($subscription->interval) !== $to->stripePrice($subscription->interval));
     }
 
     /**

@@ -126,6 +126,22 @@ final class PlanVersionsTest extends KernelTestCase
         self::assertTrue($notices[0]->awaitsChoice());
     }
 
+    public function testOnlyTheAccountsForWhichSomethingChangesAreTold(): void
+    {
+        self::assertSame(0, $this->change(static function (Plan $p): void {
+            [$p->yearly, $p->stripeYearly] = [3600, 'price_new_y'];
+        }), 'Both pay monthly or not at all: a new yearly price changes nothing for them.');
+        self::assertSame(1, $this->change(static function (Plan $p): void {
+            [$p->monthly, $p->stripeMonthly] = [400, 'price_new_m'];
+        }), 'A new monthly price: only the account that pays it.');
+        $given = $this->subscription('given@mail.test');
+        self::assertFalse($given->plan?->isEarlierVersion());
+        self::assertSame(400, $given->plan?->monthly);
+        self::assertTrue($this->subscription('paid@mail.test')->plan?->isEarlierVersion());
+        self::assertCount(1, self::getContainer()->get(NotificationRepository::class)->findBy(['kind' => Notification::PLAN, 'recipient' => 'paid@mail.test']));
+        self::assertCount(0, self::getContainer()->get(NotificationRepository::class)->findBy(['recipient' => 'given@mail.test']));
+    }
+
     public function testAChangeOfWordsMakesNoNewVersion(): void
     {
         self::assertSame(0, $this->change(static function (Plan $p): void {
