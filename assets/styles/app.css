@@ -1217,7 +1217,8 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
 .contact__latest-list li + li { border-top: 1px solid var(--mb-border); }
 .contact__latest-list a { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; color: var(--mb-text); text-decoration: none; }
 .contact__latest-list a:hover { background: var(--mb-accent-soft); }
-.contact__latest-subject { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
+.contact__latest-subject { flex: 1; min-width: 0; display: inline-flex; gap: 6px; align-items: center; }
+.contact__latest-subject > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .contact__latest-subject .icon { flex: none; width: 14px; height: 14px; color: var(--mb-text-muted); }
 .contact__latest-date { flex: none; color: var(--mb-text-muted); font-size: 0.86em; }
 /* Text size, for eyes and screens that need it: everything measured in em follows. */
