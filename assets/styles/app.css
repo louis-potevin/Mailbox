@@ -841,8 +841,9 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
 @media (max-width: 56rem) {
   :root { --mb-gutter: 16px; }
   .app { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: fixed; z-index: 40; inset: 0 auto 0 0; width: min(18rem, 84vw); transform: translateX(-105%); visibility: hidden; transition: transform 180ms ease-out, visibility 180ms; }
+  .sidebar { position: fixed; z-index: 40; inset-block: 0; inset-inline-start: 0; width: min(18rem, 84vw); transform: translateX(-105%); visibility: hidden; transition: transform 180ms ease-out, visibility 180ms; }
   .sidebar.is-open { transform: none; visibility: visible; box-shadow: 0 0 40px rgb(0 0 0 / 25%); }
+  [dir="rtl"] .sidebar:not(.is-open) { transform: translateX(105%); }
   .drawer-backdrop { display: block; position: fixed; z-index: 35; inset: 0; background: rgb(0 0 0 / 35%); }
   .topbar { padding: 0 8px; gap: 4px; }
   .topbar__menu { display: inline-grid; }
