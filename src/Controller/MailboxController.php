@@ -474,12 +474,24 @@ final class MailboxController extends AbstractController
     }
 
     #[Route('/source/{uid}/{path}', name: 'app_message_source', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
-    public function source(int $uid, string $path): Response
+    public function source(int $uid, string $path, Request $request): Response
     {
         try {
             $source = $this->reader->source($path, $uid);
         } catch (\InvalidArgumentException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+        // Kept as a file: opened by any mail program, or imported elsewhere.
+        if ($request->query->getBoolean('download')) {
+            $subject = $this->reader->message($path, $uid, false, false)->subject;
+            $name = trim((string) preg_replace(['/[^\p{L}\p{N} ._-]+/u', '/ {2,}/'], ' ', mb_substr($subject, 0, 80))) ?: 'message';
+
+            return new Response($source, 200, [
+                'Content-Type' => 'message/rfc822',
+                'Content-Disposition' => HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $name.'.eml', self::asciiName($name.'.eml')),
+                'Content-Security-Policy' => "default-src 'none'; sandbox",
+                'X-Content-Type-Options' => 'nosniff',
+            ]);
         }
 
         return new Response($source, 200, [

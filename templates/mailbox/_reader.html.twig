@@ -58,6 +58,7 @@
                     <div popover id="{{ pop }}" class="popover popover--right menu">
                         <button type="button" data-action="print#print" data-controller="print">{{ ux_icon('lucide:printer', {class: 'icon'}) }} {{ 'Print'|trans }}</button>
                         <a href="{{ path('app_message_source', {uid: message.uid, path: message.folderPath}) }}" target="_blank" rel="noopener">{{ ux_icon('lucide:code', {class: 'icon'}) }} {{ 'Show original'|trans }}</a>
+                        <a href="{{ path('app_message_source', {uid: message.uid, path: message.folderPath, download: 1}) }}" data-turbo="false" download>{{ ux_icon('lucide:file-down', {class: 'icon'}) }} {{ 'Download (.eml)'|trans }}</a>
                         <a href="{{ path('app_message', {uid: message.uid, path: message.folderPath}) }}" target="_blank" rel="noopener" data-turbo="false">{{ ux_icon('lucide:external-link', {class: 'icon'}) }} {{ 'Open in a new tab'|trans }}</a>
                         {% if not space() and (message.references|first or message.messageId) %}
                             {% set muted = user_settings().isMuted(message.references|first ?: message.messageId) %}
