@@ -1227,3 +1227,14 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
 .text-size-sample--small { font-size: 0.93em; }
 .text-size-sample--large { font-size: 1.12em; }
 .text-size-sample--larger { font-size: 1.25em; }
+/* Asked for less motion: nothing slides or fades, anywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+/* High contrast modes (Windows): the system's colours, and edges where backgrounds told things apart. */
+@media (forced-colors: active) {
+  .button, .icon-button, .chip, .segmented label, .input, .popover, .notice, .toast { border: 1px solid CanvasText; }
+  .nav__item[aria-current="page"], .row--open, .tabs a[aria-current="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .dot, .meter__bar, .avatar { forced-color-adjust: none; }
+  :focus-visible { outline: 2px solid Highlight !important; }
+}
