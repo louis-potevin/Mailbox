@@ -46,3 +46,23 @@ addEventListener('afterprint', () => {
     for (const details of printed) details.open = false;
     printed.clear();
 });
+
+// A window opened over the page closes with a click on the shade around it,
+// unless the press started inside (a text selection that ends outside).
+let pressedOnShade = false;
+const outside = (dialog, event) => {
+    const box = dialog.getBoundingClientRect();
+    return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+};
+addEventListener('pointerdown', (event) => {
+    pressedOnShade = event.target instanceof HTMLDialogElement && event.target.open && outside(event.target, event);
+});
+addEventListener('click', (event) => {
+    const dialog = event.target;
+    if (dialog instanceof HTMLDialogElement && dialog.open && pressedOnShade && outside(dialog, event) && !dialog.dataset.stay) {
+        // As if Escape was pressed: whoever listens for "cancel" can answer.
+        const cancel = new Event('cancel', { cancelable: true });
+        if (dialog.dispatchEvent(cancel)) dialog.close();
+    }
+    pressedOnShade = false;
+});
