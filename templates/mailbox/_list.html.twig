@@ -33,7 +33,7 @@
             <h1 class="list__title">{% if view == 'label' %}<span class="dot" data-hue="{{ label.hue }}" aria-hidden="true"></span> {% endif %}{{ query ? '“' ~ query ~ '”' : title|trans }}</h1>
         {% endif %}
         <span class="spacer"></span>
-        {% if view == 'search' and query %}
+        {% if view == 'search' and query and not space() %}
             {% set kept = query in user_settings().savedSearches %}
             <form method="post" action="{{ path('app_search_keep') }}" data-turbo-frame="_top">
                 <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}"><input type="hidden" name="q" value="{{ query }}">
