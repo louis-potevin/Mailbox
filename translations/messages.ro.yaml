@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Elimină {name}'
+'Saved {time}': 'Salvat {time}'
+'Too large: {size} of {max} allowed': 'Prea mare: {size} din {max} permise'
+'Hard to read: {list}': 'Greu de citit: {list}'
+'{n} selected': '{n} selectate'
+'1 new message': '1 mesaj nou'
+'{n} new messages': '{n} mesaje noi'
+'No answer. Try other words.': 'Niciun răspuns. Încearcă alte cuvinte.'
+'This browser does not know passkeys.': 'Acest browser nu cunoaște cheile de acces.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Cheile de acces necesită un nume de domeniu: nu funcționează pe o adresă IP.'
+'Cancelled, or no passkey was found.': 'Anulat sau nu a fost găsită nicio cheie de acces.'
+'This device already has a passkey for this account.': 'Acest dispozitiv are deja o cheie de acces pentru acest cont.'
+'One more time, to unlock your messages.': 'Încă o dată, pentru a-ți debloca mesajele.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Acest dispozitiv nu poate deschide mesaje criptate cu o cheie de acces. Încearcă alt browser sau un telefon.'
+'Reload the page and try again.': 'Reîncarcă pagina și încearcă din nou.'
+Copy: Copiază
+Copied: Copiat
+'Your message speaks of an attachment, but has none. Send it?': 'Mesajul tău vorbește despre un atașament, dar nu are niciunul. Îl trimiți?'
+'Send without a subject?': 'Trimiți fără subiect?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Acest lucru nu a putut fi făcut. Ce ai scris este încă aici: încearcă din nou sau reîncarcă pagina.'

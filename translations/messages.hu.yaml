@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': '{name} eltávolítása'
+'Saved {time}': 'Mentve: {time}'
+'Too large: {size} of {max} allowed': 'Túl nagy: {size}, a megengedett {max}'
+'Hard to read: {list}': 'Nehezen olvasható: {list}'
+'{n} selected': '{n} kijelölve'
+'1 new message': '1 új üzenet'
+'{n} new messages': '{n} új üzenet'
+'No answer. Try other words.': 'Nincs válasz. Próbáljon más szavakat.'
+'This browser does not know passkeys.': 'Ez a böngésző nem ismeri a hozzáférési kulcsokat.'
+'Passkeys need a domain name: they do not work on an IP address.': 'A hozzáférési kulcsokhoz domainnév szükséges: IP-címen nem működnek.'
+'Cancelled, or no passkey was found.': 'Megszakítva, vagy nem található hozzáférési kulcs.'
+'This device already has a passkey for this account.': 'Ennek az eszköznek már van hozzáférési kulcsa ehhez a fiókhoz.'
+'One more time, to unlock your messages.': 'Még egyszer, az üzenetei feloldásához.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Ez az eszköz nem tudja hozzáférési kulccsal megnyitni a titkosított üzeneteket. Próbáljon másik böngészőt vagy telefont.'
+'Reload the page and try again.': 'Töltse újra az oldalt, és próbálja újra.'
+Copy: Másolás
+Copied: Másolva
+'Your message speaks of an attachment, but has none. Send it?': 'Az üzenete mellékletre utal, de nincs mellékelve semmi. Elküldi?'
+'Send without a subject?': 'Elküldi tárgy nélkül?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Ezt nem sikerült végrehajtani. Amit beírt, még itt van: próbálja újra, vagy töltse újra az oldalt.'

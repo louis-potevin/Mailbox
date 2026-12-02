@@ -1,0 +1,1819 @@
+'(no recipient)': '(nincs címzett)'
+'(no subject)': '(nincs tárgy)'
+'(unknown sender)': '(ismeretlen feladó)'
+'/ unlimited': '/ korlátlan'
+'0 for unlimited.': '0 = korlátlan.'
+'Accept and delete silently': 'Elfogadás és csendes törlés'
+Account: Fiók
+'Accounts are not available.': 'A fiókok nem érhetők el.'
+Accounts: Fiókok
+Action: Művelet
+Actions: Műveletek
+Active: Aktív
+'Add a condition': 'Feltétel hozzáadása'
+'Add an action': 'Művelet hozzáadása'
+Added: Hozzáadva
+'Address or domain': 'Cím vagy domain'
+Address: Cím
+Administration: Adminisztráció
+'All appearance settings': 'Minden megjelenési beállítás'
+'Answer messages automatically while you are away. Each sender gets the reply at most once a day.': 'Automatikusan válaszol az üzenetekre, amíg távol van. Minden feladó legfeljebb naponta egyszer kapja meg a választ.'
+Answered: Megválaszolva
+Appearance: Megjelenés
+Archive: Archiválás
+'At least 12 characters. A sentence of several words is easy to remember and hard to guess.': 'Legalább 12 karakter. Több szóból álló mondat könnyen megjegyezhető, de nehéz kitalálni.'
+'At the top level': 'Nem másik mappában'
+'Attach files': 'Fájlok csatolása'
+Attachments: Mellékletek
+'Audit log': Naplózás
+'Automatic reply': 'Automatikus válasz'
+'Back to mail': 'Vissza a levelekhez'
+'Back to the list (u)': 'Vissza a listához (u)'
+'Back to the list': 'Vissza a listához'
+Back: Vissza
+Bcc: 'Titkos másolat'
+'Be careful with links and attachments.': 'Legyen óvatos a hivatkozásokkal és a mellékletekkel.'
+'Bigger than': 'Nagyobb, mint'
+'Block a sender': 'Feladó letiltása'
+'Block for everyone': 'Letiltás mindenkinek'
+'Block list': Tiltólista
+'Block {address}': '{address} letiltása'
+Block: Letiltás
+'Blocked (development)': 'Letiltva (fejlesztés)'
+'Blocked for everyone': 'Mindenkinek letiltva'
+'Blocked senders': 'Letiltott feladók'
+Blocked: Letiltva
+Bold: Félkövér
+Branding: Arculat
+Cancel: Mégse
+Cc: Másolat
+'Change password': 'Jelszó módosítása'
+'Changes are saved and applied as soon as you make them.': 'A módosítások azonnal mentésre és alkalmazásra kerülnek.'
+'Check again': Újraellenőrzés
+'Choose a folder…': 'Válasszon mappát…'
+'Clear formatting': 'Formázás törlése'
+Clear: Törlés
+'Close and keep the draft': 'Bezárás és a piszkozat megtartása'
+'Close menus and dialogs': 'Menük és párbeszédablakok bezárása'
+Close: Bezárás
+'Colour mode': Színmód
+Colour: Szín
+Contact: Névjegy
+Contacts: Névjegyek
+Copy: Másolás
+'Corner radius': Sarokgörbület
+Corners: Sarkok
+'Create one': Létrehozás
+Create: Létrehozás
+'Current password': 'Jelenlegi jelszó'
+'DNS changes can take up to an hour to appear.': 'A DNS-módosítások akár egy óráig is eltarthatnak.'
+'DNS records': DNS-rekordok
+'Dark theme': 'Sötét téma'
+Date: Dátum
+'Default quota for new accounts (MB)': 'Alapértelmezett tárhely új fiókoknak (MB)'
+'Default reply': 'Alapértelmezett válasz'
+'Default themes': 'Alapértelmezett témák'
+'Delete account and all its mail': 'Fiók és a hozzá tartozó összes levél törlése'
+'Delete every message in {folder} for good?': 'Véglegesen törli a(z) {folder} összes üzenetét?'
+'Delete for good': 'Végleges törlés'
+'Delete for good? It cannot be recovered.': 'Véglegesen törli? Nem állítható vissza.'
+'Delete the selected messages for good? They cannot be recovered.': 'Véglegesen törli a kijelölt üzeneteket? Nem állíthatók vissza.'
+'Delete this message for good? It cannot be recovered.': 'Véglegesen törli ezt az üzenetet? Nem állítható vissza.'
+'Delete without notice': 'Törlés értesítés nélkül'
+'Delete {name} from your contacts?': 'Törli a(z) {name} névjegyet a névjegyei közül?'
+'Delete “{name}” and its {n, plural, one {# message} other {# messages}}?': 'Törli a(z) „{name}” elemet és a hozzá tartozó {n, plural, one {# üzenetet} other {# üzenetet}}?'
+'Delete “{name}”? Messages keep their folders.': 'Törli a(z) „{name}” elemet? Az üzenetek megmaradnak a mappáikban.'
+'Delete “{name}”?': 'Törli a(z) „{name}” elemet?'
+Delete: Törlés
+Deleted: Törölve
+'Deliver to Junk': 'Kézbesítés a Levélszemétbe'
+'Delivery queue': 'Kézbesítési sor'
+Density: Sűrűség
+Details: Részletek
+'Dinner on Saturday?': 'Szombati vacsora?'
+'Disable sign-in': 'Bejelentkezés letiltása'
+Disabled: Letiltva
+Discard: Elvetés
+Dismiss: Elrejtés
+'Display name': 'Megjelenített név'
+'Do this': 'Ezt tegye'
+Download: Letöltés
+Draft: Piszkozat
+Drafts: Piszkozatok
+'Edit filter': 'Szűrő szerkesztése'
+'Edit theme': 'Téma szerkesztése'
+Edit: Szerkesztés
+'Email address': E-mail-cím
+'Empty {folder}': '{folder} ürítése'
+'Empty: generate one': 'Üres: generáljon egyet'
+'Enable sign-in': 'Bejelentkezés engedélyezése'
+Enabled: Engedélyezve
+Enlarge: Nagyítás
+'Every administrative action, newest first. Entries cannot be edited.': 'Minden rendszergazdai művelet, a legújabbal kezdve. A bejegyzések nem szerkeszthetők.'
+'Every change shows in the preview. Saving applies the theme.': 'Minden módosítás megjelenik az előnézetben. A mentés alkalmazza a témát.'
+'Everything is in place.': 'Minden a helyén van.'
+'Everything is read': 'Minden elolvasva'
+'Export as JSON': 'Exportálás JSON-ként'
+Field: Mező
+'Filter accounts': 'Fiókok szűrése'
+'Filter by person, action or target': 'Szűrés személy, művelet vagy cél szerint'
+'Filter contacts': 'Névjegyek szűrése'
+'Filter messages like this': 'Hasonló üzenetek szűrése'
+Filter: Szűrés
+Filters: Szűrők
+'Folder name': 'Mappa neve'
+Folder: Mappa
+'Folders hold messages on the server: every mail app you use sees them too. A message lives in one folder; use labels to put it in several groups.': 'A mappák a kiszolgálón tárolják az üzeneteket: minden használt levelezőalkalmazás látja őket. Egy üzenet egy mappában van; több csoportba sorolásához használjon címkéket.'
+Folders: Mappák
+Font: Betűtípus
+'For people who have not chosen one.': 'Azoknak, akik még nem választottak.'
+Formatting: Formázás
+'Forward (f)': 'Továbbítás (f)'
+'Forward to': 'Továbbítás ide'
+Forward: Továbbítás
+'Forwarded message': 'Továbbított üzenet'
+Found: Találat
+From: Feladó
+'Go to Drafts': 'Ugrás a Piszkozatokhoz'
+'Go to Inbox': 'Ugrás a Beérkezett üzenetekhez'
+'Go to Sent': 'Ugrás az Elküldöttekhez'
+'Go to Starred': 'Ugrás a Csillagozottakhoz'
+'Has attachments': 'Van melléklete'
+'Hello, I am away until Monday 2 December with limited access to my mail. For anything urgent, write to…': 'Üdvözlöm, december 2-ig (hétfő) távol vagyok, és korlátozottan érem el a leveleimet. Sürgős ügyben írjon ide…'
+'Help address': Súgócím
+'Here is the final version, with the figures we discussed on Monday.': 'Mellékelem a végleges változatot a hétfőn megbeszélt számokkal.'
+'How messages are listed and opened.': 'Az üzenetek listázása és megnyitása.'
+'How this instance presents itself to its users.': 'Hogyan jelenik meg ez a példány a felhasználói számára.'
+'How you appear to the people you write to, and how you write.': 'Hogyan jelenik meg azok előtt, akiknek ír, és hogyan ír.'
+Identity: Identitás
+'Import a theme (.json)': 'Téma importálása (.json)'
+Inbox: 'Beérkezett üzenetek'
+'Inside {folder}': 'A(z) {folder} mappában'
+Inside: Belül
+Italic: Dőlt
+'Junk threshold': Levélszemét-küszöb
+Junk: Levélszemét
+Keep: Megtartás
+'Keyboard shortcuts (?)': 'Billentyűparancsok (?)'
+'Keyboard shortcuts': Billentyűparancsok
+Label: Címke
+'Labels group messages across folders.': 'A címkék mappáktól függetlenül csoportosítják az üzeneteket.'
+'Labels group messages across folders: a message can have several. They are stored on the server as IMAP keywords, so they follow the messages.': 'A címkék mappáktól függetlenül csoportosítják az üzeneteket: egy üzenetnek több is lehet, és követik az üzenetet.'
+Labels: Címkék
+Language: Nyelv
+'Largest message (MB)': 'Legnagyobb üzenet (MB)'
+'Last time: {date}.': 'Utoljára: {date}.'
+'Leave empty to generate one': 'Hagyja üresen a generáláshoz'
+'Leave the dates empty to reply until you turn it off.': 'Hagyja üresen a dátumokat, hogy a kikapcsolásig válaszoljon.'
+'Light theme': 'Világos téma'
+'Limits the damage of a stolen password.': 'Korlátozza az ellopott jelszó okozta kárt.'
+Limits: Korlátok
+'Link (Ctrl+K)': 'Hivatkozás (Ctrl+K)'
+Link: Hivatkozás
+'Lower is stricter: more messages go to Junk.': 'Alacsonyabb érték = szigorúbb: több üzenet kerül a Levélszemétbe.'
+'Mail server': Levelezőkiszolgáló
+'Mail stored': 'Tárolt levelek'
+'Mail works; {n, plural, one {# optional improvement.} other {# optional improvements.}}': 'A levelezés működik; {n, plural, one {# opcionális fejlesztés.} other {# opcionális fejlesztés.}}'
+'Mailboxes on {domain}. People sign in to Mailbox and to any mail app with these addresses.': 'Postafiókok a(z) {domain} domainen. Ezekkel a címekkel lehet bejelentkezni a Mailboxba és bármely levelezőalkalmazásba.'
+'Make a theme from any colour, font and corner style, then use it as your light or dark theme.': 'Készítsen témát tetszőleges színből, betűtípusból és sarokstílusból, majd használja világos vagy sötét témaként.'
+'Manage folders': 'Mappák kezelése'
+'Manage labels': 'Címkék kezelése'
+'Mark as read': 'Megjelölés olvasottként'
+'Mark as unread': 'Megjelölés olvasatlanként'
+Match: Egyezés
+Me: Én
+'Message actions': Üzenetműveletek
+'Message body': 'Üzenet szövege'
+'Message list': Üzenetlista
+Message: Üzenet
+'Messages from these addresses or domains never reach your inbox.': 'Az ezekről a címekről vagy domainekről érkező üzenetek soha nem jutnak el a beérkezett üzenetek közé.'
+'Messages per account per hour': 'Üzenet fiókonként óránként'
+'Messages stay here until you delete them.': 'Az üzenetek itt maradnak, amíg nem törli őket.'
+Messages: Üzenetek
+Minimise: Kicsinyítés
+More: Továbbiak
+'Move to Junk': 'Áthelyezés a Levélszemétbe'
+'Move to Trash': 'Áthelyezés a Kukába'
+'Move to': 'Áthelyezés ide'
+'Move up': Feljebb
+'Move down': Lejjebb
+'Moved to Junk': 'Áthelyezve a Levélszemétbe'
+Name: Név
+Navigation: Navigáció
+'New account': 'Új fiók'
+'New contact': 'Új névjegy'
+'New dark theme': 'Új sötét téma'
+'New filter': 'Új szűrő'
+'New folder': 'Új mappa'
+'New label': 'Új címke'
+'New light theme': 'Új világos téma'
+'New message': 'Új üzenet'
+'New messages will appear here.': 'Az új üzenetek itt jelennek meg.'
+'New name': 'Új név'
+'New password again': 'Új jelszó még egyszer'
+'New password for {address}: {password}': '{address} új jelszava: {password}'
+'New password': 'Új jelszó'
+'New theme': 'Új téma'
+Newer: Újabb
+'Next / previous message': 'Következő / előző üzenet'
+'No account.': 'Nincs fiók.'
+'No administrative action yet.': 'Még nincs rendszergazdai művelet.'
+'No contacts yet': 'Még nincs névjegy'
+'No entries.': 'Nincs bejegyzés.'
+'No filters yet': 'Még nincs szűrő'
+'No folders yet.': 'Még nincs mappa.'
+'No labels yet.': 'Még nincs címke.'
+'No labels yet': 'Még nincs címke'
+'No mail server agent is configured: this instance uses an external mail provider, where accounts and server settings are managed. Set {url} and {token} to manage your own Postfix and Dovecot from here.': 'Nincs levelezőkiszolgáló-ügynök beállítva: ez a példány külső levelezőszolgáltatót használ, ahol a fiókokat és a kiszolgálóbeállításokat kezelik. Adja meg a(z) {url} és {token} értékét, hogy innen kezelhesse a saját Postfix és Dovecot kiszolgálóját.'
+'No message matches your search': 'Egy üzenet sem felel meg a keresésnek'
+'No message with this label': 'Nincs ilyen címkéjű üzenet'
+'No starred messages': 'Nincs csillagozott üzenet'
+'Nobody is blocked for everyone.': 'Senki sincs mindenkinek letiltva.'
+'Nobody is blocked. You can also block a sender from the “More” menu of a message.': 'Senki sincs letiltva. Feladót az üzenet „Továbbiak” menüjéből is letilthat.'
+'Nobody matches': 'Nincs találat'
+'Not available.': 'Nem érhető el.'
+'Note (optional)': 'Megjegyzés (nem kötelező)'
+Note: Megjegyzés
+Notes: Jegyzetek
+'Nothing here': 'Itt nincs semmi'
+'Nothing unread': 'Nincs olvasatlan'
+'Notice on the sign-in page': 'Közlemény a bejelentkezési oldalon'
+'Off': Ki
+'Offered on the sign-in page to people who cannot sign in.': 'A bejelentkezési oldalon jelenik meg azoknak, akik nem tudnak bejelentkezni.'
+Older: Régebbi
+'On {date}, {name} wrote:': '{date}, {name} ezt írta:'
+'Open in a new tab': 'Megnyitás új lapon'
+'Open in a window': 'Megnyitás ablakban'
+'Open message': 'Üzenet megnyitása'
+'Open the menu': 'Menü megnyitása'
+'Open the report': 'Jelentés megnyitása'
+'Opening messages': 'Üzenetek megnyitása'
+Operator: Operátor
+Organisation: Szervezet
+Other: Egyéb
+'Out of office': Távollét
+'Outgoing mail': 'Kimenő levelek'
+Overview: Áttekintés
+Password: Jelszó
+'People you write to are added here automatically.': 'Azok, akiknek ír, automatikusan ide kerülnek.'
+Phone: Telefon
+Phrase: Kifejezés
+Preview: Előnézet
+'Quarterly report': 'Negyedéves jelentés'
+'Quota (MB)': 'Tárhely (MB)'
+'Quota (MB, 0 = unlimited)': 'Tárhely (MB, 0 = korlátlan)'
+'Quota in MB': 'Tárhely MB-ban'
+Quote: Idézet
+'Reading pane': Olvasópanel
+Reading: Olvasás
+'Received after (or before:)': 'Ekkor vagy ezután érkezett (vagy before:)'
+'Received and sent, attachments included. Most providers accept 25 MB.': 'Beérkezett és elküldött levelek a mellékletekkel együtt. A legtöbb szolgáltató 25 MB-ot fogad el.'
+'Recent activity': 'Legutóbbi tevékenység'
+Recipient: Címzett
+'Recipients per message': 'Címzettek üzenetenként'
+'Recipients see “{name}”.': 'A címzettek ezt látják: „{name}”.'
+Refresh: Frissítés
+'Refuse at reception (sender is told)': 'Elutasítás fogadáskor (a feladó értesül)'
+Refused: Elutasítva
+'Relay host': 'Továbbító kiszolgáló'
+'Remote images are hidden to protect your privacy: they can tell the sender you opened this message.': 'A távoli képek el vannak rejtve az adatai védelmében: elárulhatják a feladónak, hogy megnyitotta ezt az üzenetet.'
+'Remove star': 'Csillag eltávolítása'
+Remove: Eltávolítás
+Rename: Átnevezés
+'Reply (r)': 'Válasz (r)'
+'Reply all (a)': 'Válasz mindenkinek (a)'
+'Reply all': 'Válasz mindenkinek'
+'Reply to': Válaszcím
+Reply: Válasz
+'Report as junk': 'Jelentés levélszemétként'
+'Reset password': 'Jelszó visszaállítása'
+Restore: Visszaállítás
+'Rules applied by the server when a message arrives, in this order, even when Mailbox is closed.': 'A kiszolgáló által az üzenet érkezésekor ebben a sorrendben alkalmazott szabályok, akkor is, ha a Mailbox be van zárva.'
+'Safety and speed': 'Biztonság és sebesség'
+'Same as browser': 'Ugyanaz, mint a böngészőé'
+'Save and apply': 'Mentés és alkalmazás'
+'Save filter': 'Szűrő mentése'
+Save: Mentés
+'Saved, but not applied: {reason}': 'Mentve, de nem alkalmazva: {reason}'
+'Search all folders': 'Keresés minden mappában'
+'Search all mail': 'Keresés az összes levélben'
+'Search in {folder}': 'Keresés itt: {folder}'
+'Search mail': 'Levelek keresése'
+'Search operators': 'Keresési operátorok'
+Search: Keresés
+'Select a message to read it': 'Válasszon ki egy üzenetet az olvasáshoz'
+'Select all': 'Összes kijelölése'
+'Select message': 'Üzenet kijelölése'
+'Select someone to see or edit their details.': 'Válasszon ki valakit a részletek megtekintéséhez vagy szerkesztéséhez.'
+Select: Kijelölés
+'Selected messages': 'Kijelölt üzenetek'
+'Send (Ctrl+Enter)': 'Küldés (Ctrl+Enter)'
+'Send now': 'Küldés most'
+'Send through another server (needed when your network blocks port 25). Empty: deliver directly.': 'Küldés másik kiszolgálón keresztül (akkor szükséges, ha a hálózat blokkolja a 25-ös portot). Üresen: közvetlen kézbesítés.'
+Send: Küldés
+Sender: Feladó
+'Senders blocked for every account of {domain}. Users also have their own list in their settings.': 'A(z) {domain} minden fiókjára letiltott feladók. A felhasználóknak a beállításaikban saját listájuk is van.'
+'Sending in': 'Küldés ennyi idő múlva:'
+Sending: Küldés
+Sent: Elküldött
+'Set password': 'Jelszó beállítása'
+Set: Beállítás
+'Settings applied to Postfix and Dovecot through the mail server agent.': 'A levelezőkiszolgáló-ügynökön keresztül a Postfixre és a Dovecotra alkalmazott beállítások.'
+'Settings › Reading': 'Beállítások › Olvasás'
+Settings: Beállítások
+Shadows: Árnyékok
+'Shape and type': 'Forma és betűtípus'
+'Shortcuts can be turned off in': 'A billentyűparancsok kikapcsolhatók itt:'
+'Show images': 'Képek megjelenítése'
+'Show original': 'Eredeti megjelenítése'
+'Show the password': 'Jelszó megjelenítése'
+'Show the quoted message': 'Idézett üzenet megjelenítése'
+Show: Megjelenítés
+'Shown in the sidebar, the tab title and the sign-in page.': 'Az oldalsávon, a lap címében és a bejelentkezési oldalon jelenik meg.'
+'Sign in': Bejelentkezés
+'Sign out': Kijelentkezés
+Signature: Aláírás
+'Sort newsletters, invoices or notifications automatically. Tip: open a message, then “More › Filter messages like this”.': 'Hírlevelek, számlák vagy értesítések automatikus rendezése. Tipp: nyisson meg egy üzenetet, majd válassza a „Továbbiak › Hasonló üzenetek szűrése” lehetőséget.'
+Spam: Levélszemét
+'Star important messages to find them here.': 'Csillagozza meg a fontos üzeneteket, hogy itt megtalálja őket.'
+Star: Csillagozás
+Starred: Csillagozott
+'Start from': 'Kezdés innen'
+Status: Állapot
+Storage: Tárhely
+Subject: Tárgy
+'TLS certificate': TLS-tanúsítvány
+Tagline: Szlogen
+Target: Cél
+'Text size': Szövegméret
+'Theme “{name}” saved and applied': 'A(z) „{name}” téma mentve és alkalmazva'
+Theme: Téma
+'This message is in Trash.': 'Ez az üzenet a Kukában van.'
+'This message was filed as junk. Be careful with its links and attachments, and never send a password in reply.': 'Ez az üzenet levélszemétként lett iktatva. Legyen óvatos a hivatkozásaival és mellékleteivel, és soha ne küldjön jelszót válaszban.'
+'Time during which you can cancel a message after pressing Send.': 'Az az idő, amely alatt a Küldés megnyomása után még visszavonhat egy üzenetet.'
+'To publish': Közzétételhez
+To: Címzett
+Trash: Kuka
+'Trouble signing in? Write to': 'Gondja van a bejelentkezéssel? Írjon ide:'
+'Turn off': Kikapcsolás
+'Turn on': Bekapcsolás
+'Type the address to confirm': 'A megerősítéshez írja be a címet'
+'Type {address}': 'Írja be: {address}'
+Unblock: 'Tiltás feloldása'
+'Undo send': 'Küldés visszavonása'
+Undo: Visszavonás
+'Unread (also read, starred, answered)': 'Olvasatlan (az olvasott, csillagozott és megválaszolt is)'
+Unread: Olvasatlan
+'Until (included)': 'Eddig (beleértve)'
+Uptime: 'Működik ennyi ideje:'
+'Used in dark mode.': 'Sötét módban használatos.'
+'Used in light mode.': 'Világos módban használatos.'
+Value: Érték
+'What the world needs to know about {domain} to deliver mail to {host} and trust the mail it sends.': 'Amit a világnak tudnia kell a(z) {domain} domainről ahhoz, hogy leveleket kézbesíthessen ide: {host}, és megbízzon az általa küldött levelekben.'
+'What to do': Teendő
+'When a message arrives and': 'Ha üzenet érkezik, és'
+When: Mikor
+Who: Ki
+'With a label': Címkével
+'With attachments': Mellékletekkel
+Write: Írás
+Writing: Írás
+Yesterday: Tegnap
+'You have not made a theme yet.': 'Még nem készített témát.'
+'You wrote to them {n, plural, one {once} other {# times}}.': '{n, plural, one {Egyszer írt} other {# alkalommal írt}} nekik.'
+'Your Name': 'Az Ön neve'
+'Your e-ticket': E-jegye
+'Your folders': 'Saját mappák'
+'Your inbox is empty': 'A beérkezett üzenetek mappa üres'
+'Your labels': 'Saját címkék'
+'Your password is checked by the mail server and never stored.': 'Saját témák'
+'Your password is managed by your mail provider.': 'Jelszavát a levelezőkiszolgáló ellenőrzi, amely csak az ujjlenyomatát tárolja.'
+'Your themes': 'Jelszavát a levelezőszolgáltatója kezeli.'
+'all shortcuts': 'Saját témák'
+all: 'összes billentyűparancs'
+any: mind
+'of these are true': bármelyik
+'e.g. Alice Martin': 'igaz ezek közül'
+'e.g. Invoices': 'pl. Kovács Anna'
+'e.g. Mail for the Martin family': 'pl. Számlák'
+'e.g. Maintenance on Sunday from 8 to 9 am.': 'pl. A Kovács család levelei'
+'e.g. Newsletters': 'pl. Vasárnapi karbantartás 8 és 9 óra között.'
+firstname: keresztnév
+me: én
+'messages waiting': 'üzenet vár'
+'move ·': 'áthelyezés ·'
+'nothing waiting': 'nincs várakozó'
+'open ·': 'megnyitás ·'
+'senders and domains': 'feladók és domainek'
+'spammer@example.org or example.org': 'spammer@example.org vagy example.org'
+'system folder': 'a postafiók mappája, mindig létezik'
+to: címzett
+value: érték
+'write ·': 'írás ·'
+you: Ön
+and: és
+or: vagy
+'{address} blocked for everyone': '{address} mindenkinek letiltva'
+'{address} blocked': '{address} letiltva'
+'{address} created. Temporary password: {password}': '{address} létrehozva. Ideiglenes jelszó: {password}'
+'{address} created': '{address} létrehozva'
+'{address} deleted': '{address} törölve'
+'{address} disabled': '{address} letiltva'
+'{address} enabled': '{address} engedélyezve'
+'{address} unblocked for everyone': '{address} tiltása feloldva mindenkinek'
+'{address} unblocked': '{address} tiltása feloldva'
+'{from}–{to} of {total}': '{from}–{to} / {total}'
+'{n, plural, one {# message} other {# messages}}': '{n, plural, one {# üzenet} other {# üzenet}}'
+'{n, plural, one {# record needs fixing.} other {# records need fixing.}}': '{n, plural, one {# rekord javításra szorul.} other {# rekord javításra szorul.}}'
+'{n, plural, one {# unread message} other {# unread messages}}': '{n, plural, one {# olvasatlan üzenet} other {# olvasatlan üzenet}}'
+'{n} disabled': '{n} letiltva'
+'{n} unread': '{n} olvasatlan'
+'{size} free on disk': '{size} szabad a lemezen'
+'{what}: saved here, but no mail server agent is configured. They take effect once Mailbox manages its own mail server (see the installation guide).': '{what}: itt mentve, de nincs levelezőkiszolgáló-ügynök beállítva. Akkor lépnek életbe, ha a Mailbox a saját levelezőkiszolgálóját kezeli (lásd a telepítési útmutatót).'
+'done.marked read': '{n, plural, one {Üzenet} other {# üzenet}} olvasottként megjelölve'
+'done.marked unread': '{n, plural, one {Üzenet} other {# üzenet}} olvasatlanként megjelölve'
+done.starred: '{n, plural, one {Üzenet} other {# üzenet}} csillagozva'
+done.unstarred: '{n, plural, one {Üzenet} other {# üzenet}} csillag eltávolítva'
+done.archived: '{n, plural, one {Üzenet} other {# üzenet}} archiválva'
+'done.moved to junk': '{n, plural, one {Üzenet} other {# üzenet}} áthelyezve a Levélszemétbe'
+'done.moved to inbox': '{n, plural, one {Üzenet} other {# üzenet}} áthelyezve a Beérkezett üzenetek közé'
+'done.moved to trash': '{n, plural, one {Üzenet} other {# üzenet}} áthelyezve a Kukába'
+done.moved: '{n, plural, one {Üzenet} other {# üzenet}} áthelyezve ide: {folder}'
+done.restored: '{n, plural, one {Üzenet} other {# üzenet}} visszaállítva'
+done.deleted: '{n, plural, =0 {Nincs törölnivaló} one {Üzenet véglegesen törölve} other {# üzenet véglegesen törölve}}'
+Accent: Kiemelés
+'Add it to replies and forwards': 'Hozzáadás a válaszokhoz és továbbításokhoz'
+All: Mind
+'Always show remote images': 'Távoli képek megjelenítése mindig'
+'Ask before deleting for good': 'Rákérdezés végleges törlés előtt'
+'Asks unknown servers to retry later: stops most spam robots, delays first messages by a few minutes.': 'Arra kéri az ismeretlen kiszolgálókat, hogy később próbálják újra: megállítja a legtöbb spamrobotot, az első üzeneteket néhány perccel késlelteti.'
+Auto: Automatikus
+'Automatic replies': 'Automatikus válaszok'
+Automation: Automatizálás
+'Avoids confirming your address to unknown senders.': 'Elkerüli, hogy megerősítse a címét az ismeretlen feladóknak.'
+Background: Háttér
+'Behind everything': 'Minden mögött'
+Below: Alatta
+'Bold (Ctrl+B)': 'Félkövér (Ctrl+B)'
+Border: Szegély
+'Bulleted list': Felsorolás
+'Buttons and links': 'Gombok és hivatkozások'
+Comfortable: Kényelmes
+Compact: Kompakt
+Confirmations: Megerősítések
+Danger: Veszély
+Dark: Sötét
+'Dates, previews, hints': 'Dátumok, előnézetek, tippek'
+'Deliver mail to other domains': 'Levelek kézbesítése más domainekre'
+'Do not run the following filters on matching messages.': 'Ne futtassa a következő szűrőket az egyező üzeneteken.'
+'Errors and deletion': 'Hibák és törlés'
+Favourite: Kedvenc
+Focus: Fókusz
+'Folder list': Mappalista
+Geometric: Geometrikus
+Greylisting: Szürkelistázás
+'Group conversations': 'Beszélgetések csoportosítása'
+'Hover backgrounds': 'Háttér rámutatáskor'
+Humanist: Humanista
+'Italic (Ctrl+I)': 'Dőlt (Ctrl+I)'
+'Keyboard focus ring': Billentyűzetfókusz-gyűrű
+'Let users make their own themes': 'Felhasználók saját témákat készíthetnek'
+Light: Világos
+'Lines between areas': 'Területek közötti vonalak'
+'Main text': 'Fő szöveg'
+'Match my device': 'Az eszközömhöz igazodjon'
+'Menus and dialogs': 'Menük és párbeszédablakok'
+'Message list and reading pane': 'Üzenetlista és olvasópanel'
+Mono: Egyközű
+None: Nincs
+'Not junk': 'Nem levélszemét'
+'Not recommended: images loaded from the internet tell senders when and where you read their messages.': 'Nem ajánlott: az internetről betöltött képek elárulják a feladóknak, hogy mikor és hol olvassa az üzeneteiket.'
+'Numbered list': 'Számozott lista'
+'Only reply to my contacts': 'Csak a névjegyeimnek válaszoljon'
+'Only when I ask': 'Csak ha kérem'
+Personal: Személyes
+'Press ? anywhere to see them.': 'Nyomja meg a ? gombot bárhol a megtekintésükhöz.'
+'Raised surface': 'Kiemelt felület'
+'Reply automatically': 'Automatikus válasz'
+Right: Jobb
+'Secondary text': 'Másodlagos szöveg'
+'Selected row and folder': 'Kijelölt sor és mappa'
+Selection: Kijelölés
+Serif: Talpas
+'Show a preview line': 'Előnézeti sor megjelenítése'
+'Show the other messages of a conversation when you open one.': 'A beszélgetés többi üzenetének megjelenítése a megnyitáskor.'
+Sidebar: Oldalsáv
+'Soft accent': 'Halvány kiemelés'
+Soft: Lágy
+Spacious: Tágas
+'Stars and warnings': 'Csillagok és figyelmeztetések'
+'Stop here': 'Megállás itt'
+Strikethrough: Áthúzott
+Strong: Erős
+Success: Sikeres
+'Suggested first when you type an address.': 'Cím beírásakor elsőként javasolva.'
+Surface: Felület
+Surfaces: Felületek
+System: Rendszer
+'Text on accent buttons': 'Szöveg a kiemelt gombokon'
+'Text on accent': 'Szöveg a kiemelésen'
+Text: Szöveg
+'The first words of each message under its subject.': 'Minden üzenet első szavai a tárgya alatt.'
+'Turn off to keep mail inside the domain (tests, or while DNS is not ready).': 'Kapcsolja ki, hogy a levelek a domainen belül maradjanak (tesztekhez, vagy amíg a DNS nem áll készen).'
+'Turned on': Bekapcsolva
+'Underline (Ctrl+U)': 'Aláhúzott (Ctrl+U)'
+'Unread senders and subjects': 'Olvasatlan feladók és tárgyak'
+Warning: Figyelmeztetés
+'When opened': Megnyitáskor
+Body: Törzs
+'Size (KB)': 'Méret (KB)'
+contains: tartalmazza
+'does not contain': 'nem tartalmazza'
+is: egyenlő
+'starts with': 'ezzel kezdődik'
+'ends with': 'ezzel végződik'
+'is larger than': 'nagyobb, mint'
+'is smaller than': 'kisebb, mint'
+'Move to folder': 'Áthelyezés mappába'
+'Apply label': 'Címke alkalmazása'
+B: B
+KB: KB
+MB: MB
+GB: GB
+'Contact saved': 'Névjegy mentve'
+'Contact deleted': 'Névjegy törölve'
+'Restore this message before answering it.': 'Állítsa vissza ezt az üzenetet, mielőtt megválaszolja.'
+'Appearance saved': 'Megjelenés mentve'
+'Theme deleted': 'Téma törölve'
+'This file is not a Mailbox theme.': 'Ez a fájl nem Mailbox-téma.'
+'Theme imported': 'Téma importálva'
+'Password changed. Use it next time you sign in.': 'A jelszó módosítva. A következő bejelentkezéskor már ezt használja.'
+'Password changed': 'Jelszó módosítva'
+'Folder created': 'Mappa létrehozva'
+'Folder renamed': 'Mappa átnevezve'
+'Folder deleted': 'Mappa törölve'
+'Label deleted': 'Címke törölve'
+'A label with this name already exists.': 'Már van ilyen nevű címke.'
+'Label saved': 'Címke mentve'
+'Label created': 'Címke létrehozva'
+'Label applied': 'Címke alkalmazva'
+'Label removed': 'Címke eltávolítva'
+'Only administrators can reject senders for everyone.': 'Csak a rendszergazdák utasíthatják el a feladókat mindenki számára.'
+'This sender is already blocked.': 'Ez a feladó már le van tiltva.'
+'You cannot block yourself.': 'Saját magát nem tilthatja le.'
+'You cannot block your own domain.': 'Saját domainjét nem tilthatja le.'
+'Filter saved': 'Szűrő mentve'
+'Filter deleted': 'Szűrő törölve'
+'Write the message your correspondents will receive.': 'Írja meg az üzenetet, amelyet a levelezőpartnerei kapnak.'
+'Account saved': 'Fiók mentve'
+'Reading settings saved': 'Olvasási beállítások mentve'
+'Automatic reply turned on': 'Automatikus válasz bekapcsolva'
+'Automatic reply saved': 'Automatikus válasz mentve'
+'Enter a valid address.': 'Adjon meg érvényes címet.'
+'Quota updated': 'Tárhely frissítve'
+'Server settings saved and applied': 'A kiszolgáló beállításai mentve és alkalmazva'
+'Branding saved': 'Arculat mentve'
+'Message sent': 'Üzenet elküldve'
+'Draft saved': 'Piszkozat mentve'
+'Draft discarded': 'Piszkozat elvetve'
+'You have sent many messages in the last hour. Wait a little before sending more.': 'Az elmúlt órában sok üzenetet küldött. Várjon egy kicsit, mielőtt továbbiakat küld.'
+'Passwords need at least 12 characters.': 'A jelszónak legalább 12 karakterből kell állnia.'
+'Accounts must be on the domain of this instance.': 'A fiókoknak a példány domainjén kell lenniük.'
+'You cannot disable your own account.': 'Saját fiókját nem tilthatja le.'
+'You cannot delete your own account.': 'Saját fiókját nem törölheti.'
+'Type the address to confirm the deletion.': 'A törlés megerősítéséhez írja be a címet.'
+'No message selected.': 'Nincs kijelölt üzenet.'
+'Unknown folder.': 'Ismeretlen mappa.'
+'This is not possible in this folder.': 'Ez ebben a mappában nem lehetséges.'
+'Unknown label.': 'Ismeretlen címke.'
+'This message is no longer in Trash.': 'Ez az üzenet már nincs a Kukában.'
+'Unknown parent folder.': 'Ismeretlen szülőmappa.'
+'This character separates folders and cannot be used in a name.': 'Ez a karakter elválasztja a mappákat, ezért nem használható névben.'
+'A folder with this name already exists.': 'Már van ilyen nevű mappa.'
+'The server refused to create this folder.': 'A kiszolgáló elutasította a mappa létrehozását.'
+'Special folders cannot be renamed.': 'A speciális mappák nem nevezhetők át.'
+'The server refused to rename this folder.': 'A kiszolgáló elutasította a mappa átnevezését.'
+'Special folders cannot be deleted.': 'A speciális mappák nem törölhetők.'
+'The server refused to delete this folder (it may still contain sub-folders).': 'A kiszolgáló elutasította a mappa törlését (lehet, hogy még vannak almappái).'
+'Folder names are 1 to 100 characters, without * or %.': 'A mappanevek 1–100 karakter hosszúak lehetnek, * és % nélkül.'
+'This name is reserved.': 'Ez a név foglalt.'
+'Your current password is not correct.': 'A jelenlegi jelszava nem helyes.'
+'No mail server agent is configured (MAILBOX_AGENT_URL).': 'Nincs levelezőkiszolgáló-ügynök beállítva (MAILBOX_AGENT_URL).'
+'The mail server agent cannot be reached.': 'A levelezőkiszolgáló-ügynök nem érhető el.'
+'Add at least one recipient.': 'Adjon meg legalább egy címzettet.'
+'Check the address: {list}': 'Ellenőrizze a címet: {list}'
+'At most {n} recipients per field.': 'Mezőnként legfeljebb {n} címzett adható meg.'
+'Attachments are limited to {n} MB per message.': 'A mellékletek üzenetenként legfeljebb {n} MB-osak lehetnek.'
+'The mail server refused your credentials. Sign out and in again.': 'A levelezőkiszolgáló elutasította a hitelesítő adatait. Jelentkezzen ki, majd be újra.'
+'The mail server does not let you send from this address.': 'A levelezőkiszolgáló nem engedi, hogy erről a címről küldjön.'
+'The mail server refused a recipient: {reply}': 'A levelezőkiszolgáló elutasított egy címzettet: {reply}'
+'The message is too large for the mail server.': 'Az üzenet túl nagy a levelezőkiszolgálónak.'
+'Cannot reach the mail server to send. Try again in a moment.': 'A levelezőkiszolgáló nem érhető el a küldéshez. Próbálja újra egy pillanat múlva.'
+'The message could not be sent: {reply}': 'Az üzenetet nem sikerült elküldeni: {reply}'
+'Give the label a name.': 'Adjon nevet a címkének.'
+'Give the filter a name.': 'Adjon nevet a szűrőnek.'
+'Give the theme a name.': 'Adjon nevet a témának.'
+'Add at least one condition.': 'Adjon meg legalább egy feltételt.'
+'Add at least one action.': 'Adjon meg legalább egy műveletet.'
+'Forwarding needs a valid address.': 'A továbbításhoz érvényes cím szükséges.'
+'Choose the folder to move to.': 'Válassza ki a célmappát.'
+'The end date must come after the start date.': 'A befejező dátumnak a kezdő dátum után kell lennie.'
+'Enter an address or a domain.': 'Adjon meg egy címet vagy domaint.'
+'Enter an address (name@example.org) or a domain (@example.org).': 'Adjon meg egy címet (name@example.org) vagy egy domaint (@example.org).'
+'This is not a valid address.': 'Ez nem érvényes cím.'
+'You already have a contact with this address.': 'Már van névjegye ezzel a címmel.'
+'Use host, host:port or [host]:port.': 'Használja a következők egyikét: host, host:port vagy [host]:port.'
+'Passwords are managed by your mail provider.': 'A jelszavakat a levelezőszolgáltatója kezeli.'
+'Use at least 12 characters.': 'Legalább 12 karaktert használjon.'
+'The two new passwords are different.': 'A két új jelszó különbözik.'
+'Your session has expired, please sign in again.': 'A munkamenet lejárt, jelentkezzen be újra.'
+'No MX record: nobody can send you mail.': 'Nincs MX-rekord: senki sem küldhet Önnek levelet.'
+'MX points elsewhere: mail goes to another server.': 'Az MX máshová mutat: a levelek másik kiszolgálóra érkeznek.'
+'Several MX records: check that all of them are yours.': 'Több MX-rekord van: ellenőrizze, hogy mind az Öné-e.'
+'Mail for {domain} is delivered to {host}.': 'A(z) {domain} leveleit a(z) {host} kapja.'
+'{host} has no address.': 'A(z) {host} nem rendelkezik címmel.'
+'{host} resolves.': 'A(z) {host} feloldható.'
+'No SPF record.': 'Nincs SPF-rekord.'
+'Several SPF records: receivers ignore all of them.': 'Több SPF-rekord van: a fogadók mindet figyelmen kívül hagyják.'
+'SPF does not seem to include this server (mx).': 'Az SPF úgy tűnik, nem tartalmazza ezt a kiszolgálót (mx).'
+'"+all" lets anyone send as you.': 'A „+all” bárkinek engedi, hogy az Ön nevében küldjön.'
+'SPF allows this server.': 'Az SPF engedélyezi ezt a kiszolgálót.'
+'No DKIM key published for selector {selector}.': 'Nincs közzétett DKIM-kulcs a(z) {selector} szelektorhoz.'
+"The published key differs from the server's key.": 'A közzétett kulcs eltér a kiszolgáló kulcsától.'
+'DKIM key published.': 'DKIM-kulcs közzétéve.'
+'No DMARC policy.': 'Nincs DMARC-szabályzat.'
+'Policy "none": spoofed mail is still delivered.': '„none” szabályzat: a hamisított levelek továbbra is kézbesítésre kerülnek.'
+'DMARC policy in place.': 'A DMARC-szabályzat érvényben van.'
+'Cannot check without an address.': 'Cím nélkül nem ellenőrizhető.'
+'Reverse DNS matches {host}.': 'A fordított DNS egyezik a következővel: {host}.'
+'Reverse DNS does not return {host}.': 'A fordított DNS nem a következőt adja vissza: {host}.'
+'Mail apps can find the server.': 'A levelezőalkalmazások megtalálják a kiszolgálót.'
+'Optional: mail apps will ask users for the server.': 'Nem kötelező: a levelezőalkalmazások a kiszolgálót fogják kérdezni a felhasználóktól.'
+'Optional, not set up.': 'Nem kötelező, nincs beállítva.'
+'MTA-STS announced.': 'MTA-STS közzétéve.'
+'Tells other servers where to deliver mail for {domain}.': 'Megmondja más kiszolgálóknak, hová kézbesítsék a(z) {domain} leveleit.'
+'The mail server name must resolve to its public address.': 'A levelezőkiszolgáló nevének fel kell oldódnia a nyilvános címére.'
+'Lists the servers allowed to send mail for {domain}; without it, mail is often marked as spam.': 'Felsorolja a(z) {domain} nevében levelet küldhető kiszolgálókat; enélkül a leveleket gyakran levélszemétnek jelölik.'
+'Signs outgoing mail so receivers can check it really comes from {domain}.': 'Aláírja a kimenő leveleket, hogy a fogadók ellenőrizhessék, valóban a(z) {domain} domainről érkeznek.'
+'Tells receivers what to do with mail failing SPF and DKIM (protects against spoofing).': 'Megmondja a fogadóknak, mit kezdjenek az SPF-en és DKIM-en megbukó levelekkel (védelem a hamisítás ellen).'
+"Receivers check that the server's address resolves back to its name. Set it at your hosting provider.": 'A fogadók ellenőrzik, hogy a kiszolgáló címe visszafeloldódik-e a nevére. Állítsa be a tárhelyszolgáltatójánál.'
+'Lets mail apps (Thunderbird, phones) find the server settings by themselves.': 'Lehetővé teszi, hogy a levelezőalkalmazások (Thunderbird, telefonok) maguktól megtalálják a kiszolgáló beállításait.'
+'Optional: forces other servers to use TLS when they deliver to you.': 'Nem kötelező: arra kényszeríti a többi kiszolgálót, hogy TLS-t használjanak a kézbesítéskor.'
+'PTR (reverse)': 'PTR (fordított)'
+'Autoconfiguration (SRV)': 'Automatikus beállítás (SRV)'
+'All main colour pairs are readable.': 'Minden fő színpár jól olvasható.'
+'Are you sure?': 'Biztos benne?'
+Copied: Másolva
+'Dates and previews': 'Dátumok és előnézetek'
+'Discard this message?': 'Elveti ezt az üzenetet?'
+'Folder names': Mappanevek
+'Hide the password': 'Jelszó elrejtése'
+'Link address (https://…)': 'Hivatkozás címe (https://…)'
+Links: Hivatkozások
+'Links must start with https://, http:// or mailto:': 'A hivatkozásoknak https://, http:// vagy mailto: előtaggal kell kezdődniük'
+'Not saved: connection lost': 'Nincs mentve: a kapcsolat megszakadt'
+'Text on buttons': 'Szöveg a gombokon'
+'Text on the message list': 'Szöveg az üzenetlistán'
+folder.Inbox: Beérkezett
+folder.Drafts: Piszkozatok
+folder.Sent: Elküldött
+folder.Archive: Archívum
+folder.Junk: Levélszemét
+folder.Trash: Kuka
+'High contrast': 'Nagy kontraszt'
+'These files could not be attached: {list}': 'Ezeket a fájlokat nem sikerült csatolni: {list}'
+'Not sent: your message is still here.': 'Nem elküldve: az üzenet még itt van.'
+'A message is still being sent.': 'Egy üzenet küldése még folyamatban van.'
+Continue: Folytatás
+Insert: Beszúrás
+'Link address': 'Hivatkozás címe'
+'Write your message': 'Írja meg az üzenetet'
+'Remove the quote': 'Idézet eltávolítása'
+'Desktop notifications': 'Asztali értesítések'
+'While Mailbox is open in a tab. The browser asks for your permission.': 'Amíg a Mailbox nyitva van egy lapon. A böngésző engedélyt kér.'
+'New messages': 'Új üzenetek'
+'Mark all as read': 'Összes megjelölése olvasottként'
+'{used} of {limit}': '{used} / {limit}'
+'Sender verified': 'Feladó ellenőrizve'
+'Sender verified: this message really comes from {domain}': 'Feladó ellenőrizve: ez az üzenet valóban a(z) {domain} domainről érkezett'
+'This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.': 'Ez az üzenet lehet, hogy nem a(z) {address} címről érkezett: az eredetét nem sikerült igazolni. Ne bízzon a hivatkozásaiban és kéréseiben.'
+Unsubscribe: Leiratkozás
+Resize: Átméretezés
+Print: Nyomtatás
+'This page does not exist': 'Ez az oldal nem létezik'
+'You cannot open this page': 'Ezt az oldalt nem nyithatja meg'
+'Too many requests': 'Túl sok kérés'
+'The mail server is unavailable': 'A levelezőkiszolgáló nem érhető el'
+'Something went wrong': 'Valami hiba történt'
+'The message may have been moved or deleted.': 'Az üzenetet lehet, hogy áthelyezték vagy törölték.'
+'Try again in a moment. Your messages are safe on the mail server.': 'Próbálja újra egy pillanat múlva. Az üzenetei biztonságban vannak a levelezőkiszolgálón.'
+'Go back and try again.': 'Lépjen vissza, és próbálja újra.'
+Undone: Visszavonva
+Outbox: Kimenő
+'Go to a page or a date': 'Ugrás oldalra vagy dátumra'
+'Page (of {n})': 'Oldal (/ {n})'
+Go: Ugrás
+'Newest messages': 'Legújabb üzenetek'
+'Oldest messages': 'Legrégebbi üzenetek'
+'Messages before': 'Ennél korábbi üzenetek'
+'Lines per page': 'Sorok oldalanként'
+'Every line of this page is selected.': 'Az oldal minden sora ki van jelölve.'
+'Select everything that matches ({n})': 'Minden egyező kijelölése ({n})'
+'Select all {n} conversations': 'Mind a(z) {n} beszélgetés kijelölése'
+'Select all {n} messages': 'Mind a(z) {n} üzenet kijelölése'
+'Apply this to all {n}? It may take a moment.': 'Alkalmazza mindegyikre ({n})? Eltarthat egy ideig.'
+'No message matches any more.': 'Már egyetlen üzenet sem egyezik.'
+'Clean up': Takarítás
+'{n, plural, one {# message} other {# messages}} in {folder}, {size}.': '{n, plural, one {# üzenet} other {# üzenet}} itt: {folder}, {size}.'
+'Only the most recent ones are listed by sender.': 'Csak a legutóbbiak szerepelnek feladó szerint listázva.'
+'In one click': 'Egy kattintással'
+'Newsletters and notifications': 'Hírlevelek és értesítések'
+'Messages with an unsubscribe link.': 'Leiratkozási hivatkozást tartalmazó üzenetek.'
+'Newsletters you never opened': 'Soha meg nem nyitott hírlevelek'
+'With an unsubscribe link, still unread.': 'Leiratkozási hivatkozással, még olvasatlan.'
+'Older than a year': 'Egy évnél régebbi'
+'Starred messages are kept.': 'A csillagozott üzenetek megmaradnak.'
+'Read, older than 30 days': 'Olvasott, 30 napnál régebbi'
+'Larger than 5 MB': '5 MB-nál nagyobb'
+'What takes the most space.': 'Ami a legtöbb helyet foglalja.'
+'{n, plural, =0 {No message} one {# message} other {# messages}}': '{n, plural, =0 {Nincs üzenet} one {# üzenet} other {# üzenet}}'
+'{action}: {n, plural, one {# message} other {# messages}}?': '{action}: {n, plural, one {# üzenet} other {# üzenet}}?'
+'By sender': 'Feladó szerint'
+'This folder is empty.': 'Ez a mappa üres.'
+Size: Méret
+Latest: Legutóbbi
+Security: Biztonság
+'Who can open your mailbox, and how.': 'Ki nyithatja meg a postafiókját, és hogyan.'
+'Your recovery codes': 'Helyreállítási kódok'
+'Each one works once, if you lose your phone. Keep them somewhere safe: they will not be shown again.': 'Mindegyik egyszer használható, ha elveszíti a telefonját. Tartsa biztonságos helyen: többé nem jelennek meg.'
+'Password for {name}': '{name} jelszava'
+'Type it in the application instead of your own password. It will not be shown again.': 'Az alkalmazásban a saját jelszava helyett ezt írja be. Többé nem jelenik meg.'
+User: Felhasználó
+'This service requires two-step verification. Set up a method to open your mailbox.': 'Ehhez a szolgáltatáshoz kétlépéses azonosítás szükséges. Állítson be egy módszert a postafiókja megnyitásához.'
+'Two-step verification': 'Kétlépéses azonosítás'
+'On': Be
+'After your password, a code from something only you have. Set up several methods, in case you lose one.': 'A jelszó után egy kód valamiből, ami csak Önnél van. Állítson be több módszert, arra az esetre, ha egyiket elveszítené.'
+'Authenticator application': 'Hitelesítő alkalmazás'
+'Recommended: works offline, nothing to intercept.': 'Ajánlott: offline is működik, nincs mit elfogni.'
+'Code by mail': 'Kód e-mailben'
+'Sent to another address of yours.': 'Elküldve egy másik címére.'
+'Code by SMS': 'Kód SMS-ben'
+'Better than nothing, but text messages can be hijacked.': 'Jobb a semminél, de a szöveges üzenetek eltéríthetők.'
+Change: Módosítás
+'Set up': Beállítás
+'Your password': Jelszava
+'Asked first': 'Először ezt kéri'
+'Recovery codes': 'Helyreállítási kódok'
+'{n, plural, =0 {None left: create new ones now.} one {# code left.} other {# codes left.}}': '{n, plural, =0 {Nincs több: hozzon létre újakat most.} one {# kód maradt.} other {# kód maradt.}}'
+'Create new codes? The old ones will stop working.': 'Új kódokat hoz létre? A régiek érvénytelenné válnak.'
+'New codes': 'Új kódok'
+'Trusted browsers': 'Megbízható böngészők'
+'They do not ask for a code for 30 days.': '30 napig nem kérnek kódot.'
+'Forget all': 'Összes elfelejtése'
+'Mail applications still accept your password alone.': 'A levelezőalkalmazások még mindig elfogadják csak a jelszavát.'
+'They cannot ask for a code. Close this door: they will then need an application password, and those signed in with your password will stop working.': 'Nem tudnak kódot kérni. Zárja be ezt az ajtót: ezután alkalmazásjelszóra lesz szükségük, és a jelszavával bejelentkezettek nem fognak működni.'
+'Protect mail applications': 'Levelezőalkalmazások védelme'
+'Application passwords': Alkalmazásjelszavak
+'For Thunderbird, a phone, a printer… One per application: removing it disconnects only that one.': 'Thunderbirdhöz, telefonhoz, nyomtatóhoz… Alkalmazásonként egy: az eltávolítása csak az adott alkalmazást választja le.'
+'Receive and send': 'Fogadás és küldés'
+'Receive only': 'Csak fogadás'
+'Send only': 'Csak küldés'
+'Disconnect {name}?': 'Leválasztja a következőt: {name}?'
+Application: Alkalmazás
+'e.g. Phone': 'pl. Telefon'
+Allowed: Engedélyezett
+'Create a password': 'Jelszó létrehozása'
+'Signed-in browsers': 'Bejelentkezett böngészők'
+'This one': Ez
+'Sign out every other device?': 'Kijelentkezteti az összes többi eszközt?'
+'Sign out everywhere else': 'Kijelentkezés mindenhol máshol'
+'QR code to scan with the application': 'Az alkalmazással beolvasandó QR-kód'
+'Open your authenticator application (Aegis, Ente Auth, Google Authenticator, a password manager…).': 'Nyissa meg a hitelesítő alkalmazását (Aegis, Ente Auth, Google Authenticator, jelszókezelő…).'
+'Scan this code, or': 'Olvassa be ezt a kódot, vagy'
+'open it on this device': 'nyissa meg ezen az eszközön'
+'You can also type this key:': 'A kulcsot be is gépelheti:'
+'Code shown by the application': 'Az alkalmazás által mutatott kód'
+'Another address of yours': 'Egy másik címe'
+'Protect that mailbox well: whoever reads it can read the codes.': 'Védje jól azt a postafiókot: aki elolvassa, a kódokat is elolvashatja.'
+'Phone number, with its country code': 'Telefonszám az országhívóval'
+'It is used for these codes only.': 'Csak ezekhez a kódokhoz használjuk.'
+'Send another code': 'Újabb kód küldése'
+'Send a code': 'Kód küldése'
+'Code sent to {destination}': 'Kód elküldve ide: {destination}'
+Verification: Ellenőrzés
+'This code is not correct, or too old.': 'Ez a kód helytelen, vagy túl régi.'
+'Type one of the recovery codes you kept.': 'Írja be az egyik megőrzött helyreállítási kódot.'
+'Type the code shown by your authenticator application.': 'Írja be a hitelesítő alkalmazás által mutatott kódot.'
+'A code was sent to {destination}.': 'Kódot küldtünk ide: {destination}.'
+'Recovery code': 'Helyreállítási kód'
+Code: Kód
+'Do not ask again on this browser for 30 days': 'Ne kérdezzen újra ezen a böngészőn 30 napig'
+Verify: Ellenőrzés
+'Use the authenticator application': 'A hitelesítő alkalmazás használata'
+'Get a code by mail': 'Kód kérése e-mailben'
+'Get a code by SMS': 'Kód kérése SMS-ben'
+'Use a recovery code': 'Helyreállítási kód használata'
+'Confirm it is you': 'Erősítse meg, hogy Ön az'
+'This page changes the security of your account: type your password again.': 'Ez az oldal a fiókja biztonságát módosítja: írja be újra a jelszavát.'
+'Your password is not correct.': 'A jelszava nem helyes.'
+'Too many tries. Wait 15 minutes.': 'Túl sok próbálkozás. Várjon 15 percet.'
+'A new code was sent.': 'Új kódot küldtünk.'
+'Verification method added': 'Ellenőrzési módszer hozzáadva'
+'Verification method removed': 'Ellenőrzési módszer eltávolítva'
+'Two-step verification is off': 'A kétlépéses azonosítás ki van kapcsolva'
+'Mail applications now need their own password': 'A levelezőalkalmazásoknak mostantól saját jelszóra van szükségük'
+'Every browser will ask for a code again': 'Minden böngésző újra kódot fog kérni'
+'Name the application.': 'Nevezze el az alkalmazást.'
+'Remove application passwords you no longer use first.': 'Először távolítsa el a már nem használt alkalmazásjelszavakat.'
+'{name} can no longer connect': '{name} már nem tud csatlakozni'
+'Your other devices were signed out': 'A többi eszközét kijelentkeztettük'
+'{device} signed out': '{device} kijelentkezett'
+'Password changed. Your other devices were signed out.': 'A jelszó módosítva. A többi eszközét kijelentkeztettük.'
+'Use another address than this account’s: you could not read the code before signing in.': 'Használjon más címet, mint ennek a fiókénak: a kódot nem tudná elolvasni bejelentkezés előtt.'
+'Enter the number with its country code, such as +33 6 12 34 56 78.': 'Adja meg a számot az országhívóval, például +36 30 123 4567.'
+'Two-step verification is required here: add another method first.': 'A kétlépéses azonosítás itt kötelező: előbb adjon hozzá egy másik módszert.'
+'Turn on two-step verification first.': 'Először kapcsolja be a kétlépéses azonosítást.'
+'Too many codes were sent. Try again later.': 'Túl sok kódot küldtünk. Próbálja újra később.'
+'The code could not be sent. Try another method.': 'A kódot nem sikerült elküldeni. Próbáljon másik módszert.'
+'Too many wrong codes. Try again in 15 minutes.': 'Túl sok hibás kód. Próbálja újra 15 perc múlva.'
+'You were signed out from another device.': 'A munkamenet véget ért: másik eszközről, vagy jelszómódosítás után.'
+'{code} is your {name} code. Never share it.': '{code} a(z) {name} kódja. Soha ne ossza meg senkivel.'
+'{code} is your {name} code': '{code} a(z) {name} kódja'
+"Your verification code for {address}:\n\n{code}\n\nIt works for 10 minutes. Never share it: nobody from {name} will ask for it.\nIf you did not try to sign in, someone knows your password: change it now.": |-
+    Ellenőrző kódja a(z) {address} címhez:
+
+    {code}
+
+    10 percig érvényes. Soha ne ossza meg: a(z) {name} munkatársai sosem kérik el.
+    Ha nem Ön próbált bejelentkezni, valaki ismeri a jelszavát: módosítsa most.
+"When: {date}\nFrom: {ip}, {browser}": |-
+    Mikor: {date}
+    Honnan: {ip}, {browser}
+'If it was not you, change your password in Settings › Security and sign out the other devices.': 'Ha nem Ön volt, módosítsa a jelszavát a Beállítások › Biztonság menüben, és jelentkeztesse ki a többi eszközt.'
+'Two-step verification changed': 'A kétlépéses azonosítás módosult'
+'A verification method was added to your account: {method}.': 'Egy ellenőrzési módszert hozzáadtak a fiókjához: {method}.'
+'A verification method was removed from your account: {method}.': 'Egy ellenőrzési módszert eltávolítottak a fiókjából: {method}.'
+'New recovery codes': 'Új helyreállítási kódok'
+'New recovery codes were created for your account. The old ones no longer work.': 'Új helyreállítási kódokat hoztak létre a fiókjához. A régiek már nem működnek.'
+'An administrator turned off two-step verification for your account. Turn it on again in Settings › Security.': 'Egy rendszergazda kikapcsolta a fiókja kétlépéses azonosítását. Kapcsolja be újra a Beállítások › Biztonság menüben.'
+'New application password': 'Új alkalmazásjelszó'
+'An application password was created: {name}.': 'Alkalmazásjelszó jött létre: {name}.'
+'New sign-in to your account': 'Új bejelentkezés a fiókjába'
+'Your account was opened from a new device: {device}.': 'A fiókját új eszközről nyitották meg: {device}.'
+'Wrong verification codes': 'Hibás ellenőrző kódok'
+'Someone knows your password and typed several wrong verification codes. If it was not you, change your password now.': 'Valaki ismeri a jelszavát, és több hibás ellenőrző kódot írt be. Ha nem Ön volt, módosítsa most a jelszavát.'
+'Your password was changed': 'A jelszava módosult'
+'The password of your account was changed.': 'A fiókja jelszavát módosították.'
+'This code was already used: wait for the next one.': 'Ezt a kódot már felhasználták: várja meg a következőt.'
+Access: Hozzáférés
+'Who can join, how accounts are protected, and what programs may do.': 'Ki csatlakozhat, hogyan védettek a fiókok, és mit tehetnek a programok.'
+'Invitation link': 'Meghívó hivatkozás'
+'It creates one account, within 14 days. It will not be shown again.': 'Egy fiókot hoz létre, 14 napon belül. Többé nem jelenik meg.'
+'New accounts': 'Új fiókok'
+'Administrators only': 'Csak rendszergazdák'
+'With an invitation': Meghívóval
+Everyone: Mindenki
+'Open registration attracts people who send spam: your server’s reputation is shared by all its users.': 'A nyílt regisztráció spamküldőket vonz: a kiszolgáló hírnevén az összes felhasználó osztozik.'
+Optional: 'Nem kötelező'
+'Required for administrators': 'Rendszergazdáknak kötelező'
+'Required for everyone': 'Mindenkinek kötelező'
+'Public pages': 'Nyilvános oldalak'
+'Home page': Kezdőlap
+'Presents the service to visitors. Otherwise they get the sign-in page.': 'Bemutatja a szolgáltatást a látogatóknak. Ellenkező esetben a bejelentkezési oldalt kapják.'
+'Let search engines list it': 'Keresőmotorok általi listázás engedélyezése'
+'The home page and the documentation only, never mailboxes.': 'Csak a kezdőlap és a dokumentáció, soha nem a postafiókok.'
+'API and MCP': 'API és MCP'
+'Let users connect programs': 'Programok csatlakoztatásának engedélyezése a felhasználóknak'
+'With tokens they create and can revoke, limited to what they allow.': 'Az általuk létrehozott és visszavonható tokenekkel, az általuk engedélyezettre korlátozva.'
+'Requests per minute and account': 'Kérések percenként és fiókonként'
+'Requests per day and account': 'Kérések naponta és fiókonként'
+Invitations: Meghívók
+'Links work once invitations are allowed above.': 'A hivatkozások egyszer működnek, ha fent engedélyezi a meghívókat.'
+Invitation: Meghívó
+'Until {date}': 'Eddig: {date}'
+Revoke: Visszavonás
+'For whom': Kinek
+'For whom (a note for you)': 'Kinek (megjegyzés Önnek)'
+'Create a link': 'Hivatkozás létrehozása'
+'Your data': 'Az Ön adatai'
+'Take everything with you, or leave.': 'Vigyen el mindent, vagy távozzon.'
+Export: Exportálás
+'A ZIP archive with every message (.eml, readable by all mail programs), your contacts, labels and filters.': 'ZIP-archívum az összes üzenettel (.eml, minden levelezőprogram olvassa), a névjegyekkel, címkékkel és szűrőkkel.'
+'Download everything': 'Minden letöltése'
+'Contacts only': 'Csak a névjegyek'
+'Free up space': 'Hely felszabadítása'
+'Delete thousands of messages at once: by sender, by age, by size.': 'Több ezer üzenet törlése egyszerre: feladó, kor vagy méret szerint.'
+'Delete my account': 'Fiókom törlése'
+'Your account is managed by your mail provider.': 'A fiókját a levelezőszolgáltatója kezeli.'
+'Every message, contact and setting is erased and cannot be recovered.': 'Minden üzenet, névjegy és beállítás törlődik, és nem állítható vissza.'
+'Your address stops working, and nobody can ever register it again.': 'A címe nem fog működni, és senki sem regisztrálhatja újra.'
+'Application passwords and API tokens stop at once.': 'Az alkalmazásjelszavak és API-tokenek azonnal leállnak.'
+'You have {n, plural, one {# day} other {# days}} to change your mind: just sign in.': '{n, plural, one {# napja} other {# napja}} van meggondolni magát: jelentkezzen be, majd válassza a fiók megtartását.'
+'Account deletion': 'Fiók törlése'
+'This account will be deleted': 'Ez a fiók törölve lesz'
+'Everything will be erased on {date}.': 'Minden törlődik ekkor: {date}.'
+'Keep my account': 'Fiókom megtartása'
+'Your account is kept': 'A fiókja megmarad'
+'The deletion of your account was cancelled.': 'A fiók törlése visszavonva.'
+'Your account will be deleted': 'A fiókja törölve lesz'
+'You asked to delete your account. Everything will be erased on {date}. To keep it, sign in before that day.': 'Kérte a fiókja törlését. Minden törlődik ekkor: {date}. A megtartásához jelentkezzen be e nap előtt.'
+'Type your address to confirm the deletion.': 'A törlés megerősítéséhez írja be a címét.'
+'This account administers the service. Remove it from the administrators first.': 'Ez a fiók a szolgáltatást adminisztrálja. Először távolítsa el a rendszergazdák közül.'
+'You can export your data three times a day.': 'Adatait naponta háromszor exportálhatja.'
+'Choose a vCard file (.vcf) of 5 MB at most.': 'Válasszon legfeljebb 5 MB-os vCard-fájlt (.vcf).'
+'{n, plural, =0 {No new contact in this file} one {# contact imported} other {# contacts imported}}': '{n, plural, =0 {Nincs új névjegy ebben a fájlban} one {# névjegy importálva} other {# névjegy importálva}}'
+'Import or export': 'Importálás vagy exportálás'
+'Export all (vCard)': 'Összes exportálása (vCard)'
+'Import a vCard file': 'vCard-fájl importálása'
+Import: Importálás
+'Turn off two-step verification for {address}? Make sure it is really its owner asking.': 'Kikapcsolja a kétlépéses azonosítást a(z) {address} fiókhoz? Győződjön meg róla, hogy tényleg a tulajdonos kéri.'
+'Turn off two-step verification': 'Kétlépéses azonosítás kikapcsolása'
+'Two-step verification is off for {address}': 'A kétlépéses azonosítás ki van kapcsolva a(z) {address} fiókhoz'
+'Cancel the deletion': 'Törlés visszavonása'
+'Deleted on {date}': 'Törölve: {date}'
+'{address} is kept': '{address} megmarad'
+Developers: Fejlesztők
+'Connect programs and AI assistants to your mailbox.': 'Programok és MI-asszisztensek csatlakoztatása a postafiókjához.'
+Documentation: Dokumentáció
+'The API is turned off on this service.': 'Az API ki van kapcsolva ezen a szolgáltatáson.'
+'Token “{name}”': '„{name}” token'
+'Copy it now: it will not be shown again. Whoever has it can do what you allowed.': 'Másolja ki most: többé nem jelenik meg. Aki birtokolja, azt teheti, amit engedélyezett.'
+'API tokens': API-tokenek
+'New token': 'Új token'
+'e.g. Backup script': 'pl. Mentési szkript'
+'It may': Megteheti
+Expires: Lejár
+'in {n} days': '{n} nap múlva'
+never: soha
+'Create the token': 'Token létrehozása'
+'Connected applications': 'Csatlakoztatott alkalmazások'
+'No application is connected.': 'Nincs csatlakoztatott alkalmazás.'
+'AI assistants (MCP)': 'MI-asszisztensek (MCP)'
+'Give this address to an assistant that supports MCP (Claude, ChatGPT, Cursor…). It will ask for your permission here.': 'Adja meg ezt a címet egy MCP-t támogató asszisztensnek (Claude, ChatGPT, Cursor…). Itt fog engedélyt kérni.'
+'Prefer reading and drafts: a malicious message could try to make an assistant act. Allow sending only to assistants that ask you each time.': 'Inkább az olvasást és a piszkozatokat engedélyezze: egy rosszindulatú üzenet megpróbálhat cselekvésre bírni egy asszisztenst. A küldést csak olyan asszisztensnek engedélyezze, amely minden alkalommal rákérdez.'
+'Last used {date} from {ip}': 'Utoljára használva: {date}, innen: {ip}'
+'Never used': 'Soha nem használt'
+Expired: Lejárt
+'Expires on {date}': 'Lejár: {date}'
+'Never expires': 'Soha nem jár le'
+'Read messages and folders': 'Üzenetek és mappák olvasása'
+'Organise: read state, labels, folders, Trash': 'Rendszerezés: olvasottság, címkék, mappák, Kuka'
+'Send messages in your name': 'Üzenetek küldése az Ön nevében'
+'Delete messages for good': 'Üzenetek végleges törlése'
+'Read contacts': 'Névjegyek olvasása'
+'Change contacts': 'Névjegyek módosítása'
+'Give the token a name, and choose what it may do.': 'Adjon nevet a tokennek, és válassza ki, mit tehet.'
+'Remove tokens you no longer use first.': 'Először távolítsa el a már nem használt tokeneket.'
+'Connect an application': 'Alkalmazás csatlakoztatása'
+'{name} wants to access your mailbox': 'A(z) {name} hozzá szeretne férni a postafiókjához'
+'The access goes to a program on this computer ({host}).': 'A hozzáférést a számítógépen futó program kapja ({host}).'
+'The access goes to {host}. The name above is what the application says of itself: continue only if you started this.': 'A hozzáférést a(z) {host} kapja. A fenti név az, amit az alkalmazás magáról állít: csak akkor folytassa, ha Ön indította.'
+'It will be able to': 'Képes lesz arra, hogy'
+Sensitive: Érzékeny
+'You can end this access at any time in Settings › Developers.': 'Ezt a hozzáférést bármikor megszüntetheti a Beállítások › Fejlesztők menüben.'
+Refuse: Elutasítás
+Allow: Engedélyezés
+'This application cannot be connected': 'Ez az alkalmazás nem csatlakoztatható'
+'It did not identify itself correctly, or asked to be answered at an address it did not declare. Nothing was shared.': 'Nem azonosította magát helyesen, vagy olyan címre kérte a választ, amelyet nem jelentett be. Semmi sem lett megosztva.'
+'New API token': 'Új API-token'
+'An API token was created for your account: {name} ({scopes}).': 'API-token jött létre a fiókjához: {name} ({scopes}).'
+'Application connected': 'Alkalmazás csatlakoztatva'
+'An application was connected to your account: {name} ({scopes}).': 'Egy alkalmazást csatlakoztattak a fiókjához: {name} ({scopes}).'
+'Application disconnected': 'Alkalmazás leválasztva'
+'The access of {name} was used twice in a suspicious way. It was ended; connect the application again if you use it.': 'A(z) {name} hozzáférését kétszer is gyanús módon használták. Megszüntettük; csatlakoztassa újra az alkalmazást, ha használja.'
+'Using it': Használat
+'For developers': Fejlesztőknek
+'API reference': API-referencia
+'Every operation of the API, with examples.': 'Az API minden művelete példákkal.'
+Site: Webhely
+API: API
+'Open my mailbox': 'Postafiókom megnyitása'
+'Create an account': 'Fiók létrehozása'
+'Mail that stays yours': 'Levelezés, amely az Öné marad'
+'Mail that stays yours.': 'Levelezés, amely az Öné marad.'
+'A fast, private mailbox: search, clean-up of thousands of messages, two-step verification, your own themes, an API and an MCP server.': 'Gyors, privát postafiók: keresés, több ezer üzenet takarítása, kétlépéses azonosítás, saját témák, API és MCP-kiszolgáló.'
+'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.': 'Postafiók a(z) {domain} domainen, amely azonnal megnyílik, nem titkol el Ön előtt semmit, és semmit sem árul el Önről.'
+'The inbox: folders, messages, and an open conversation': 'A beérkezett üzenetek: mappák, üzenetek és egy megnyitott beszélgetés'
+'Eight thousand messages, one click.': 'Nyolcezer üzenet, egy kattintás.'
+'See who fills your mailbox, unsubscribe, and delete everything from one sender, older than a year or larger than 5 MB. Changed your mind? Undo it, all of it.': 'Nézze meg, ki tölti meg a postafiókját, iratkozzon le, és törölje egy feladó összes üzenetét, az egy évnél régebbieket vagy az 5 MB-nál nagyobbakat. Meggondolta magát? Vonja vissza az egészet.'
+'How to clean up': 'A takarítás menete'
+'The clean-up page: senders by number of messages': 'A takarítás oldal: feladók az üzenetek száma szerint'
+'Private, and you can check.': 'Privát, és ellenőrizhető.'
+'Checked by the mail server, never stored. A copy of our database opens no mailbox.': 'Csak az ujjlenyomatát őrizzük. Adatbázisunk másolata egyetlen postafiókot sem nyit meg.'
+'By application, mail or SMS, with recovery codes. Mail programs get their own passwords.': 'Alkalmazással, e-mailben vagy SMS-ben, helyreállítási kódokkal. A levelezőprogramok saját jelszót kapnak.'
+Trackers: Nyomkövetők
+'Remote pictures stay hidden until you ask. Messages are shown in isolation, without scripts.': 'A távoli képek rejtve maradnak, amíg nem kéri. Az üzenetek elszigetelten, szkriptek nélkül jelennek meg.'
+Impostors: Csalók
+'A mark when a sender is proved, a warning when they are not.': 'Jelölés, ha a feladó igazolt, figyelmeztetés, ha nem.'
+Leaving: Távozás
+'Export every message and contact, or delete your account, whenever you like.': 'Exportálja az összes üzenetet és névjegyet, vagy törölje a fiókját, amikor csak akarja.'
+'On this site': 'Ezen a webhelyen'
+'No advertising, no analytics, no file from another site.': 'Nincs hirdetés, nincs analitika, nincs fájl másik webhelyről.'
+'Your colours, your layout.': 'Az Ön színei, az Ön elrendezése.'
+'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.': 'Világos és sötét témák, három sűrűség, az olvasópanel ott, ahol szeretné, és egy szerkesztő, amellyel saját témát készíthet, miközben látja a változást.'
+'The theme editor with its live preview': 'A témaszerkesztő élő előnézettel'
+'Yours to program.': 'Önre szabható.'
+'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.': 'REST API szűk jogosultságú tokenekkel, OAuth 2.1 az alkalmazásoknak, és egy MCP-kiszolgáló, hogy az MI-asszisztensek az Ön által megszabott határokon belül dolgozzanak.'
+'Archive last year’s newsletters': 'Tavalyi hírlevelek archiválása'
+Questions: Kérdések
+'Can I use my phone or Thunderbird?': 'Használhatom a telefonomat vagy a Thunderbirdöt?'
+'Yes, any program that speaks IMAP and SMTP. Thunderbird finds the settings by itself; the documentation gives them for the others.': 'Igen, bármely program, amely IMAP-ot és SMTP-t beszél. A Thunderbird magától megtalálja a beállításokat; a többihez a dokumentáció megadja őket.'
+'How do I get an address?': 'Hogyan kaphatok címet?'
+'Create an account: choose a name and a password. Nothing else is asked.': 'Hozzon létre egy fiókot: válasszon nevet és jelszót. Mást nem kérünk.'
+'With an invitation link from someone who runs this service.': 'Meghívó hivatkozással, a szolgáltatás üzemeltetőjétől.'
+'From the people who run this service: they create the accounts.': 'A szolgáltatás üzemeltetőitől: ők hozzák létre a fiókokat.'
+'What happens if I lose my phone?': 'Mi történik, ha elveszítem a telefonomat?'
+'Use one of your ten recovery codes, or another verification method. Without any, only an administrator can help, after making sure that it is you.': 'Használja az egyik tíz helyreállítási kódját, vagy egy másik ellenőrzési módszert. Ha nincs egyik sem, csak egy rendszergazda segíthet, miután meggyőződött arról, hogy Ön az.'
+'Can AI assistants read my mail?': 'Olvashatják az MI-asszisztensek a leveleimet?'
+'Only those you connect, for what you tick, until you end it. Nothing here reads your mail to train anything or show advertising.': 'Csak azok, amelyeket Ön csatlakoztat, azt, amit bejelöl, amíg meg nem szünteti. Itt semmi sem olvassa a leveleit tanításhoz vagy hirdetések megjelenítéséhez.'
+'Base address:': 'Alapcím:'
+'Tokens and limits': 'Tokenek és korlátok'
+Scope: Hatókör
+Request: Kérés
+Response: Válasz
+'On this page': 'Ezen az oldalon'
+'You need an invitation. This link is wrong, was used, or has expired.': 'Meghívóra van szüksége. Ez a hivatkozás hibás, már felhasználták, vagy lejárt.'
+'Accounts are created by the people who run this service.': 'A fiókokat a szolgáltatás üzemeltetői hozzák létre.'
+'Your address': 'Az Ön címe'
+'Name shown to others (optional)': 'Mások számára megjelenő név (nem kötelező)'
+'Password again': 'Jelszó még egyszer'
+'Create my account': 'Fiókom létrehozása'
+'Already have one?': 'Már van fiókja?'
+'Use 3 to 30 letters, digits, dots or dashes.': 'Használjon 3–30 betűt, számjegyet, pontot vagy kötőjelet.'
+'This address is not available.': 'Ez a cím nem érhető el.'
+'Your password must not contain your address.': 'A jelszó nem tartalmazhatja a címét.'
+'The two passwords are different.': 'A két jelszó különbözik.'
+'Too many accounts were created from your network. Try again tomorrow.': 'A hálózatáról túl sok fiókot hoztak létre. Próbálja újra holnap.'
+'Your account is ready: sign in.': 'A fiókja készen áll: jelentkezzen be.'
+'The mail server is unavailable, try again in a moment.': 'A levelezőkiszolgáló nem érhető el, próbálja újra egy pillanat múlva.'
+'Set up two-step verification for your own account first.': 'Először a saját fiókjához állítsa be a kétlépéses azonosítást.'
+Pages: Oldalak
+'Delete all ({n})': 'Összes törlése ({n})'
+'Delete the {n} messages of {folder} for good? They cannot be recovered.': 'Véglegesen törli a(z) {folder} mappa {n} üzenetét? Nem állíthatók vissza.'
+'Why {name}': 'Miért a(z) {name}'
+'Nothing is final': 'Semmi sem végleges'
+'Take back a message for 30 seconds after sending it. Undo a move, even of thousands of messages.': 'Küldés után 30 másodpercig visszavehet egy üzenetet. Visszavonhat egy áthelyezést is, akár több ezer üzenetét.'
+'You are not the product': 'Nem Ön a termék'
+'No advertising, no profile, no tracker. Nothing here reads your mail to sell you something.': 'Nincs hirdetés, nincs profil, nincs nyomkövető. Itt semmi sem olvassa a leveleit, hogy eladjon Önnek valamit.'
+'Everything is at hand': 'Minden kéznél van'
+'Read, answer and search without changing page. Common actions have a key.': 'Olvasás, válaszolás és keresés oldalváltás nélkül. A gyakori műveletekhez billentyűparancs tartozik.'
+'It looks the way you want': 'Úgy néz ki, ahogy szeretné'
+'Density, layout, themes: down to the last colour, with a live preview.': 'Sűrűség, elrendezés, témák: az utolsó színig, élő előnézettel.'
+'It speaks to everything': 'Mindenhez kapcsolódik'
+'IMAP and SMTP for any program, an API for yours, MCP for AI assistants. You open each door, and you close it.': 'IMAP és SMTP bármely programhoz, API a sajátjaihoz, MCP az MI-asszisztensekhez. Minden ajtót Ön nyit ki, és Ön zár be.'
+'You can leave': 'Bármikor távozhat'
+'Every message and contact in one archive, in formats that all programs read. Or run it on your own server.': 'Minden üzenet és névjegy egy archívumban, olyan formátumokban, amelyeket minden program olvas. Vagy futtassa a saját kiszolgálóján.'
+'Write without losing your place.': 'Írjon úgy, hogy közben nem veszíti el a helyét.'
+'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.': 'Az új üzenet olyan ablakban nyílik meg, amely mappáról mappára követi Önt. A válaszok az üzenet alatt nyílnak meg. A piszkozatok gépelés közben mentődnek, és ha megszakad a kapcsolat, semmi sem vész el abból, amit írt.'
+'A message being written over the inbox': 'Egy üzenet írás közben a beérkezett üzenetek fölött'
+'Ready when you are.': 'Készen állunk, ha Ön is.'
+'Go to Contacts': 'Ugrás a Névjegyekhez'
+Mailboxes: Postafiókok
+'Open your other addresses here, each one apart: its own messages, contacts, labels, signature and theme. Nothing mixes.': 'Nyissa meg itt a többi címét, mindegyiket külön: saját üzenetekkel, névjegyekkel, címkékkel, aláírással és témával. Semmi sem keveredik.'
+'Your mailbox on this service': 'Az Ön postafiókja ezen a szolgáltatáson'
+Open: Megnyitás
+'Beyond your plan': 'A csomagján túl'
+'Disconnect {name}? Its contacts and settings here are erased; its messages stay at its provider.': 'Leválasztja a(z) {name} fiókot? A névjegyei és beállításai itt törlődnek, üzenetei itt már nem érkeznek meg; a szolgáltatójánál lévők megmaradnak.'
+'Add a mailbox': 'Postafiók hozzáadása'
+'{n} of {max} mailboxes used.': '{n} / {max} postafiók használatban.'
+'Any provider with IMAP, or your own server.': 'Bármely IMAP-szolgáltató, vagy a saját kiszolgálója.'
+'Your plan includes {n, plural, =0 {no other mailbox} one {# other mailbox} other {# other mailboxes}}.': 'A csomagja {n, plural, =0 {nem tartalmaz másik postafiókot} one {# másik postafiókot tartalmaz} other {# másik postafiókot tartalmaz}}.'
+'See the plans': 'Csomagok megtekintése'
+'Bring everything here instead?': 'Mindent áthoz ide?'
+'A transfer copies the messages of another mailbox into this one, once or continuously.': 'Egy másik postafiók üzeneteinek fogadása ebben, egyszer vagy folyamatosan.'
+Transfer: 'Másik postafiók fogadása'
+'Password of this mailbox': 'A postafiók jelszava'
+'Leave empty to keep it.': 'Hagyja üresen a megtartáshoz.'
+'Encrypted with a key that only your password opens: it cannot be read from our servers while you are away.': 'Olyan kulccsal titkosítva, amelyet csak a jelszava nyit meg: amíg Ön távol van, nem olvasható a kiszolgálóinkról.'
+'How it looks here': 'Megjelenése itt'
+'e.g. Work': 'pl. Munka'
+Servers: Kiszolgálók
+'User name': Felhasználónév
+'Usually the whole address.': 'Általában a teljes cím.'
+'Receiving server (IMAP)': 'Bejövő kiszolgáló (IMAP)'
+Port: Port
+'Sending server (SMTP)': 'Kimenő kiszolgáló (SMTP)'
+Connect: Csatlakozás
+'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.': 'Ez a szolgáltató csak a saját bejelentkezési oldalát fogadja el, vagy nincs IMAP-ja: egyelőre nem csatlakoztatható.'
+'This provider wants a password made for applications: create one in its security settings, and use it here.': 'Ez a szolgáltató alkalmazásokhoz készült jelszót kér: hozzon létre egyet a biztonsági beállításaiban, és használja itt.'
+'{name} is connected': '{name} csatlakoztatva'
+'{name} is no longer connected. Its messages stay at its provider.': '{name} már nincs csatlakoztatva. Az üzenetei a szolgáltatójánál maradnak.'
+'Enter the password of this mailbox.': 'Adja meg a postafiók jelszavát.'
+'This is your own mailbox.': 'Ez a saját postafiókja.'
+'This mailbox is already connected.': 'Ez a postafiók már csatlakoztatva van.'
+'Mailbox connected': 'Postafiók csatlakoztatva'
+'The mailbox {address} was connected to your account.': 'A(z) {address} postafiók csatlakoztatva lett a fiókjához.'
+'The server refused this password. Some providers want a password made for applications.': 'A kiszolgáló elutasította ezt a jelszót. Néhány szolgáltató alkalmazásokhoz készült jelszót kér.'
+'The IMAP server does not answer. Check its name and port.': 'Az IMAP-kiszolgáló nem válaszol. Ellenőrizze a nevét és a portját.'
+'This server does not exist.': 'Ez a kiszolgáló nem létezik.'
+'This server cannot be used.': 'Ez a kiszolgáló nem használható.'
+'Enter the name of a server.': 'Adja meg a kiszolgáló nevét.'
+'IMAP uses port 993 or 143.': 'Az IMAP a 993-as vagy a 143-as portot használja.'
+'SMTP uses port 465 or 587.': 'Az SMTP a 465-ös vagy az 587-es portot használja.'
+'This mailbox refused its password. Enter it again.': 'Ez a postafiók elutasította a jelszavát. Írja be újra.'
+'Your password was reset: enter the password of this mailbox again.': 'A jelszava vissza lett állítva: írja be újra ennek a postafióknak a jelszavát.'
+'The server of this mailbox does not answer. Try again in a moment.': 'A postafiók kiszolgálója nem válaszol. Próbálja újra egy pillanat múlva.'
+'Enter the password': 'Adja meg a jelszót'
+'Try again': Újrapróbálás
+'Back to my mailbox': 'Vissza a postafiókomhoz'
+'This mailbox has no sending server. Add one in Settings › Mailboxes.': 'Ennek a postafiónak nincs kimenő kiszolgálója. Adjon hozzá egyet a Beállítások › Postafiókok menüben.'
+'Copy another mailbox into this one: folders, dates, read state. Nothing is deleted over there, and nothing is copied twice.': 'Másik postafiók másolása ebbe: mappák, dátumok, olvasottsági állapot. Odaát semmi sem törlődik, és semmi sem másolódik kétszer.'
+'Transfers are not available on this service.': 'Másik postafiók fogadása nem érhető el ezen a szolgáltatáson.'
+'New transfer': 'Másik postafiók fogadása'
+'Address of the other mailbox': 'A másik postafiók címe'
+'Finished: {copied} copied, {skipped} already here': 'Kész: {copied} másolva, {skipped} már itt volt'
+Paused: Szüneteltetve
+'Up to date. New messages arrive every {n} minutes.': 'Naprakész. Az új üzenetek {n, plural, one {percenként} other {# percenként}} érkeznek.'
+Starting…: Indítás…
+'{seen} of {total}': '{seen} / {total}'
+Pause: Szünet
+Stop: Leállítás
+Resume: Folytatás
+'What to bring': 'Mit hozzon át'
+'All of them': Mindet
+'Of the last 3 months': 'Az utolsó 3 hónapból'
+'Of the last year': 'Az utolsó évből'
+'Of the last 3 years': 'Az utolsó 3 évből'
+'Label them with their address': 'Címkézés a címükkel'
+'To tell them apart, and find them all again.': 'Hogy meg lehessen őket különböztetni, és újra meg lehessen találni mindet.'
+'Keep bringing new messages': 'Új üzenetek folyamatos áthozása'
+'Every 5 minutes, until you stop it.': '5 percenként, amíg le nem állítja.'
+'Bringing new messages continuously is part of another plan.': 'Az új üzenetek folyamatos áthozása egy másik csomag része.'
+'A transfer works while you are away, so its passwords are kept encrypted on the server until it ends, then erased.': 'Az üzenetek akkor is megérkeznek, amíg Ön távol van, ezért a jelszó lezárva marad a kiszolgálón a leállításig, majd törlődik.'
+'Start the transfer': 'Átvitel indítása'
+'Transfer started': 'A fogadás elindult'
+'A transfer of {address} into your mailbox was started.': 'A postafiókja mostantól fogadja a(z) {address} címet.'
+'Transfer finished: {address}': '{address}: minden megérkezett'
+'{copied} messages of {address} were copied here; {skipped} were already here.': 'A(z) {address} {copied} üzenete át lett másolva ide; {skipped} már itt volt.'
+'Transfer stopped: {address}': '{address}: a fogadás leállt'
+'The transfer of {address} stopped. Open Settings › Transfer to see why and resume it.': 'A(z) {address} fogadása leállt. Nyissa meg a Beállítások › Másik postafiók fogadása részt, hogy megtudja az okát, és folytassa.'
+'This mailbox is already being transferred.': 'Ez a postafiók már fogadva van itt.'
+'The source mailbox is no longer connected.': 'A forrás-postafiók már nincs csatlakoztatva.'
+'Continuous transfers are not part of your plan any more.': 'A csomagja már nem tartalmazza ezt a folyamatos fogadást.'
+'One of the mailboxes refused its password.': 'Az egyik postafiók elutasította a jelszavát.'
+'Your mailbox is full. Free some space, then resume.': 'A postafiókja tele van. Szabadítson fel helyet, majd folytassa.'
+'A server does not answer.': 'Egy kiszolgáló nem válaszol.'
+'A server does not answer. Trying again soon.': 'Egy kiszolgáló nem válaszol. Hamarosan újrapróbáljuk.'
+Plan: Csomag
+Plans: Csomagok
+'What your account includes.': 'Amit a fiókja tartalmaz.'
+'This service has no plans: everything is included.': 'Ennek a szolgáltatásnak nincsenek csomagjai: minden benne van.'
+'Payments are in test mode: no money is taken.': 'A fizetések tesztmódban vannak: nem történik pénzlevonás.'
+'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.': 'Köszönjük. A csomagja a fizetés megerősítésekor frissül, általában egy percen belül.'
+'Offered until {date}.': 'Ajándékba kapta eddig: {date}.'
+'Offered by the people who run this service.': 'A szolgáltatás üzemeltetői ajánlották fel.'
+'Cancelled: it ends on {date}.': 'Lemondva: ekkor ér véget: {date}.'
+'The last payment was refused. Check your card.': 'Az utolsó fizetést elutasították. Ellenőrizze a kártyáját.'
+'Next payment on {date}.': 'Következő fizetés: {date}.'
+'Card, invoices, change of plan': 'Kártya, számlák, csomagváltás'
+'Keep my subscription': 'Előfizetésem megtartása'
+'Cancel the subscription': 'Előfizetés lemondása'
+'Withdraw from the contract': 'Elállás a szerződéstől'
+'Change plan': 'Csomag módosítása'
+'Payment is not open yet. Ask the people who run this service.': 'A fizetés még nem érhető el. Kérdezze a szolgáltatás üzemeltetőit.'
+Payment: Fizetés
+'per year': évente
+'per month': havonta
+'I accept the': 'Elfogadom az'
+'terms of sale': 'általános szerződési feltételeket'
+', and ask for the service to start now. I can withdraw within 14 days.': ', és kérem a szolgáltatás azonnali megkezdését. 14 napon belül elállhatok.'
+'Subscribe and pay': 'Előfizetés és fizetés'
+'Subscribed on': 'Előfizetés dátuma:'
+Effect: Hatás
+'Today. You are refunded by the same means within 14 days.': 'Ma. A pénzt ugyanazon a módon 14 napon belül visszatérítjük.'
+'On {date}. You keep your plan until then; nothing more is taken.': 'Ekkor: {date}. Addig megtartja a csomagját; több összeget nem vonunk le.'
+'Your mailbox and messages stay. Other mailboxes beyond the free plan close, without being erased.': 'A postafiókja és az üzenetei megmaradnak. Az ingyenes csomagon túli további postafiókok bezárulnak, törlés nélkül.'
+'Confirm the withdrawal': 'Elállás megerősítése'
+'Notify the cancellation': 'Lemondás bejelentése'
+'Your cancellation is recorded. A confirmation was sent to your mailbox.': 'A lemondását rögzítettük. A megerősítést elküldtük a postafiókjába.'
+'Your withdrawal is recorded. A confirmation was sent to your mailbox.': 'Az elállását rögzítettük. A megerősítést elküldtük a postafiókjába.'
+'Your subscription goes on.': 'Az előfizetése folytatódik.'
+'Accept the terms of sale to continue.': 'A folytatáshoz fogadja el az általános szerződési feltételeket.'
+'Payment is not available.': 'A fizetés nem érhető el.'
+'The payment service does not answer. Try again in a moment.': 'A fizetési szolgáltatás nem válaszol. Próbálja újra egy pillanat múlva.'
+'This plan cannot be bought.': 'Ez a csomag nem vásárolható meg.'
+'No payment yet.': 'Még nincs fizetés.'
+'No subscription.': 'Nincs előfizetés.'
+'Payment failed.': 'A fizetés sikertelen.'
+'The 14 days to withdraw are over. You can cancel instead.': 'Az elállásra nyitva álló 14 nap letelt. Helyette lemondhatja.'
+'Your subscription is cancelled': 'Az előfizetése le van mondva'
+'Your subscription will not be renewed. You keep your plan until {date}. This message confirms that we received your cancellation.': 'Az előfizetése nem újul meg. A csomagját megtartja eddig: {date}. Ez az üzenet megerősíti, hogy megkaptuk a lemondását.'
+'Your withdrawal was received': 'Az elállását megkaptuk'
+'You withdrew from your subscription. It is ended, and you will be refunded by the same means within 14 days. This message confirms that we received your request.': 'Elállt az előfizetésétől. Az véget ért, és a pénzt ugyanazon a módon 14 napon belül visszatérítjük. Ez az üzenet megerősíti, hogy megkaptuk a kérését.'
+'Payment refused': 'Fizetés elutasítva'
+'The payment of your subscription was refused. Check your card in Settings › Plan; it will be tried again.': 'Az előfizetése fizetését elutasították. Ellenőrizze a kártyáját a Beállítások › Csomag menüben; újra megpróbáljuk.'
+'This account pays for its plan: change it in Stripe.': 'Ez a fiók fizeti a csomagját: módosítsa a Stripe-ban.'
+'{size} of storage': '{size} tárhely'
+'{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}': '{n, plural, =0 {Nincs másik postafiók} one {# másik postafiók} other {# másik postafiók}}'
+'Continuous transfers': 'Folyamatos átvitelek'
+'One-time transfers': 'Egyszeri átvitelek'
+'API and AI assistants': 'API és MI-asszisztensek'
+'For one mailbox.': 'Egy postafiókhoz.'
+'For several addresses, kept apart.': 'Több cím számára, egymástól elkülönítve.'
+'For those who live in their mail.': 'Azoknak, akik a levelezésükben élnek.'
+'What accounts include, and for how much.': 'Mit tartalmaznak a fiókok, és mennyiért.'
+'Use plans': 'Csomagok használata'
+'Without plans, every account can do everything.': 'Csomagok nélkül minden fiók mindent megtehet.'
+Currency: Pénznem
+'Stripe is connected, in test mode: no money is taken.': 'A Stripe csatlakoztatva van, tesztmódban: nem történik pénzlevonás.'
+'Stripe is connected.': 'A Stripe csatlakoztatva van.'
+'Stripe is not connected (STRIPE_SECRET_KEY): plans can only be given.': 'A Stripe nincs csatlakoztatva (STRIPE_SECRET_KEY): a csomagokat csak ajándékozni lehet.'
+'How to connect it': 'Hogyan csatlakoztassa'
+Monthly: Havi
+Yearly: Éves
+Hidden: Rejtett
+Default: Alapértelmezett
+'On sale': Eladó
+'No Stripe price': 'Nincs Stripe-ár'
+'No plan yet: turn plans on to get a start.': 'Még nincs csomag: kapcsolja be a csomagokat az induláshoz.'
+'New plan': 'Új csomag'
+'Give a plan': 'Csomag ajándékozása'
+'None (free)': 'Nincs (ingyenes)'
+Until: Eddig
+Give: Ajándékozás
+given: ajándékozva
+cancelled: lemondva
+'Price per month ({currency}, tax included)': 'Havi ár ({currency}, adóval)'
+'Price per year ({currency}, tax included)': 'Éves ár ({currency}, adóval)'
+'Stripe price, monthly': 'Stripe-ár, havi'
+'Stripe price, yearly': 'Stripe-ár, éves'
+'Storage (MB)': 'Tárhely (MB)'
+'Other mailboxes': 'Más postafiókok'
+Order: Sorrend
+Highlighted: Kiemelt
+Offered: Ajánlott
+'Prices shown here must match those of Stripe, which takes the payment. A price change does not apply to current subscriptions.': 'Az itt megjelenített áraknak egyezniük kell a Stripe áraival, amely a fizetést végzi. Az árváltozás nem vonatkozik a meglévő előfizetésekre.'
+'Unknown currency.': 'Ismeretlen pénznem.'
+Legal: Jogi
+'Who runs this service. These details complete the legal pages.': 'Ki üzemelteti ezt a szolgáltatást. Ezek az adatok egészítik ki a jogi oldalakat.'
+'See them': Megtekintés
+'The texts are a serious start written for a French operator, not legal advice: have them read by a lawyer before opening the service or selling plans.': 'A szövegek komoly kiindulópontot jelentenek, egy francia üzemeltetőnek írták őket, és nem jogi tanácsadás: a szolgáltatás megnyitása vagy csomagok értékesítése előtt olvastassa át őket ügyvéddel.'
+'Name of the person or company': 'A személy vagy a cég neve'
+'Legal form, capital, registration, VAT': 'Jogi forma, tőke, nyilvántartás, adószám'
+'Postal address': Postacím
+'Publication director': 'Kiadásért felelős vezető'
+'Host: name, address, phone': 'Tárhelyszolgáltató: név, cím, telefon'
+'Consumer mediator: name, website': 'Fogyasztói közvetítő: név, webhely'
+'Law of the contract': 'A szerződésre alkalmazandó jog'
+'One of these texts is too long.': 'Ezen szövegek egyike túl hosszú.'
+'The plan of this account does not include the API.': 'A fiók csomagja nem tartalmazza az API-t.'
+'Your account': Fiókja
+'Running the service': 'A szolgáltatás működtetése'
+Help: Súgó
+'Help centre': Súgóközpont
+Product: Termék
+Presentation: Bemutatkozás
+'Move here': 'Másik postafiók fogadása'
+'What is new': Újdonságok
+'Getting started': 'Első lépések'
+'Solve a problem': 'Probléma megoldása'
+'Mail programs': Levelezőprogramok
+Examples: Példák
+'Host it yourself': 'Saját üzemeltetés'
+'Legal notice': Impresszum
+'Terms of use': 'Felhasználási feltételek'
+Privacy: Adatvédelem
+Cookies: Sütik
+'Acceptable use': 'Elfogadható használat'
+'Terms of sale': 'Általános szerződési feltételek'
+'Cancel a contract': 'Szerződés lemondása'
+Withdraw: Elállás
+'Search the documentation': 'Keresés a dokumentációban'
+'Describe your problem, in your own words': 'Írja le a problémáját, saját szavaival'
+Answers: Válaszok
+'Guides, answers to common problems, API documentation.': 'Útmutatók, válaszok a gyakori problémákra, API-dokumentáció.'
+'How can we help?': 'Miben segíthetünk?'
+'{n, plural, =0 {No answer} one {# answer} other {# answers}} for “{query}”': '{n, plural, =0 {Nincs válasz} one {# válasz} other {# válasz}} erre: „{query}”'
+'Try fewer words, or other ones. You can also browse the subjects below.': 'Próbáljon kevesebb vagy más szót. Az alábbi témák között is böngészhet.'
+'Or write to': 'Vagy írjon ide:'
+'Common questions': 'Gyakori kérdések'
+'I cannot sign in': 'Nem tudok bejelentkezni'
+'I lost my phone': 'Elvesztettem a telefonomat'
+'An expected message does not arrive': 'Egy várt üzenet nem érkezik meg'
+'Move my mail here': 'Levelezésem áthozása ide'
+'Connect another mailbox': 'Másik postafiók csatlakoztatása'
+'Use Thunderbird or a phone': 'Thunderbird vagy telefon használata'
+'Delete thousands of messages': 'Több ezer üzenet törlése'
+'Someone entered my account': 'Valaki belépett a fiókomba'
+'Other pages': 'További oldalak'
+Previous: Előző
+Next: Következő
+'for good': örökre
+'per month, paid yearly ({price})': 'havonta, évente fizetve ({price})'
+'My plan': Csomagom
+Choose: Kiválasztás
+'Create a free account': 'Ingyenes fiók létrehozása'
+'Start free, upgrade later': 'Kezdje ingyen, váltson később'
+'A free mailbox, and plans for those who need more: storage, other mailboxes, transfers.': 'Ingyenes postafiók, és csomagok azoknak, akiknek több kell: tárhely és további postafiókok.'
+'Free to use. Paid to do more.': 'Ingyen használható. Fizetve többet tud.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.': 'Ugyanaz a postafiók mindenkinek: ugyanaz a biztonság, ugyanaz az adatvédelem, nincs hirdetés. A csomagok helyet és postafiókokat adnak hozzá.'
+'Prices include tax. 14 days to change your mind, fully refunded. Cancelled in two clicks.': 'Az árak az adót tartalmazzák. 14 nap a meggondolásra, teljes visszatérítéssel. Két kattintással lemondható.'
+'Payment is not open yet.': 'A fizetés még nem érhető el.'
+'In detail': Részletesen
+'Other mailboxes, each apart': 'További postafiókok, mindegyik külön'
+'Transfer from another provider': 'Átvitel másik szolgáltatótól'
+'Once or continuously': 'Egyszer vagy folyamatosan'
+Once: Egyszer
+'Messages sent per hour': 'Óránként elküldött üzenetek'
+'Yes': Igen
+'No': Nem
+'Two-step verification and application passwords': 'Kétlépéses azonosítás és alkalmazásjelszavak'
+'Clean-up, filters, labels, your own themes': 'Takarítás, szűrők, címkék, saját témák'
+'Any mail program (IMAP, SMTP)': 'Bármely levelezőprogram (IMAP, SMTP)'
+'Full export at any time': 'Teljes exportálás bármikor'
+'No advertising, no trackers': 'Nincs hirdetés, nincsenek nyomkövetők'
+'What happens when I reach my storage?': 'Mi történik, ha betelik a tárhelyem?'
+'You are warned before. Then new messages are refused until you free some room; nothing is erased.': 'Előtte figyelmeztetjük. Ezután az új üzeneteket elutasítjuk, amíg helyet nem szabadít fel; semmi sem törlődik.'
+'And if I stop paying?': 'És ha abbahagyom a fizetést?'
+'Your mailbox and messages stay, on the free plan. Other mailboxes beyond it close without being erased.': 'A postafiókja és az üzenetei megmaradnak, az ingyenes csomagon. Az azon túli további postafiókok törlés nélkül bezárulnak.'
+'Why can the free plan be generous?': 'Miért lehet nagyvonalú az ingyenes csomag?'
+'Messages are compressed on disk without any loss, so a mailbox takes less room than what it holds. And paid plans keep the service going, not advertising.': 'Az üzeneteket veszteség nélkül tömörítjük a lemezen, így a postafiók kevesebb helyet foglal, mint amennyit tartalmaz. A fizetős csomagok tartják fenn a szolgáltatást, nem a hirdetések.'
+'Who sees my card?': 'Ki látja a kártyámat?'
+'Only Stripe, which takes the payment. Its number never reaches us.': 'Csak a Stripe, amely a fizetést végzi. A száma sosem jut el hozzánk.'
+'Withdraw within 14 days.': 'Elállás 14 napon belül.'
+'Cancel a subscription.': 'Előfizetés lemondása.'
+'Withdraw from a contract': 'Elállás a szerződéstől'
+'Your request is recorded. A confirmation was sent to you.': 'A kérését rögzítettük. A megerősítést elküldtük Önnek.'
+'Within 14 days of subscribing, without giving a reason.': 'Az előfizetéstől számított 14 napon belül, indoklás nélkül.'
+'It takes effect at the end of the paid period.': 'A fizetett időszak végén lép hatályba.'
+'to do it at once, or send this form.': 'az azonnali elintézéshez, vagy küldje el ezt az űrlapot.'
+'Your name': 'Az Ön neve'
+'Address of the account': 'A fiók címe'
+'Where to confirm': 'Hová küldjük a megerősítést'
+'Fill in every field.': 'Töltsön ki minden mezőt.'
+'Write to the people who run this service: their address is in the legal notice.': 'Írjon a szolgáltatás üzemeltetőinek: a címük az impresszumban található.'
+'The message could not be sent. Try again in a moment.': 'Az üzenetet nem sikerült elküldeni. Próbálja újra egy pillanat múlva.'
+'Your cancellation was received': 'A lemondását megkaptuk'
+'Free, without a card. {size} to start.': 'Ingyenes, kártya nélkül. {size} az induláshoz.'
+'tracker, advertisement or file from another site': 'nyomkövető, hirdetés vagy fájl másik webhelyről'
+'of your mail in one archive, whenever you like': 'a leveleiből egy archívumban, amikor csak akarja'
+'for your programs, API and MCP for the others': 'a programjaihoz, API és MCP a többiekhez'
+'2 steps': '2 lépés'
+'to open your account, and your keys stay yours': 'a fiókja megnyitásához, és a kulcsai az Önéi maradnak'
+'Several addresses. Never mixed.': 'Több cím. Soha nem keverve.'
+'Connect your work, your association, your own server. Each mailbox opens in its own space, with its own colour, contacts, signature and theme. You cannot answer from the wrong address: the space decides.': 'Csatlakoztassa a munkahelyét, az egyesületét, a saját kiszolgálóját. Minden postafiók a saját terében nyílik meg, saját színnel, névjegyekkel, aláírással és témával. Nem válaszolhat rossz címről: a tér dönt.'
+'How spaces work': 'A terek működése'
+'A connected mailbox in its own space, with its colour': 'Egy csatlakoztatott postafiók a saját terében, a saját színével'
+'Move in without losing anything.': 'Költözzön át, anélkül hogy bármit elveszítene.'
+'Give the address of your current mailbox: messages, folders, dates and read state are copied while you do something else. Nothing is deleted over there. Keep it running, and new messages keep arriving.': 'Adja meg a jelenlegi postafiókja címét: az üzenetek, mappák, dátumok és olvasottsági állapotok átmásolódnak, miközben Ön mással foglalkozik. Odaát semmi sem törlődik. Hagyja működni, és az új üzenetek tovább érkeznek.'
+'Servers are found by themselves.': 'A kiszolgálókat magától megtalálja.'
+'Everything, or the last months.': 'Mindent, vagy az utolsó hónapokat.'
+'That is all': 'Ez minden'
+'A message tells you when it is done.': 'Egy üzenet jelzi, ha elkészült.'
+'Compare in detail': 'Részletes összehasonlítás'
+'terms of use': 'felhasználási feltételeket'
+'and have read the': 'és elolvastam az'
+'privacy policy': 'adatvédelmi tájékoztatót'
+'Accept the terms of use to continue.': 'A folytatáshoz fogadja el a felhasználási feltételeket.'
+'{n} messages sent per hour': '{n, plural, one {# elküldött üzenet óránként} other {# elküldött üzenet óránként}}'
+'Messages weigh {stored} and take {disk} on disk, compressed without loss.': 'Az üzenetek mérete {stored}, a lemezen {disk} helyet foglalnak, veszteségmentesen tömörítve.'
+'{n} % saved.': '{n} % megtakarítva.'
+'Free some room': 'Hely felszabadítása'
+'More storage': 'Több tárhely'
+Free: Ingyenes
+'Unlock your messages': 'Üzenetek feloldása'
+'Your password was reset by someone else than you. Your messages are encrypted: whoever reset it cannot read them, and only you can open them.': 'A jelszavát nem Ön állította vissza. Az üzenetei titkosítva vannak: aki visszaállította, nem tudja elolvasni őket, csak Ön nyithatja meg.'
+'Recovery key, or former password': 'Helyreállítási kulcs vagy korábbi jelszó'
+Unlock: Feloldás
+'I have neither': 'Egyik sincs meg'
+'You can start again with new keys: you will receive and send as before, but the messages of until now will never be readable again, by anyone.': 'Újrakezdhet új kulcsokkal: ugyanúgy fog fogadni és küldeni, de az eddigi üzeneteket soha többé nem olvashatja el senki.'
+'Give up the old messages': 'Régi üzenetek feladása'
+'Type your address to confirm.': 'A megerősítéshez írja be a címét.'
+'This is neither your recovery key nor your former password.': 'Ez nem a helyreállítási kulcsa, és nem is a korábbi jelszava.'
+'New encryption keys': 'Új titkosítási kulcsok'
+'Your account has new encryption keys. Messages received before can no longer be read.': 'A fiókja új titkosítási kulcsokat kapott. A korábban érkezett üzenetek már nem olvashatók.'
+'Messages unlocked': 'Üzenetek feloldva'
+'Your messages were unlocked after a change of password.': 'Az üzenetei fel lettek oldva a jelszómódosítás után.'
+'New recovery key': 'Új helyreállítási kulcs'
+'A recovery key of your messages was created. A former one no longer works.': 'Létrejött az üzenetei helyreállítási kulcsa. A korábbi már nem működik.'
+'Recovery key of your messages': 'Az üzenetei helyreállítási kulcsa'
+'Write it down, away from this computer. If your password is ever reset, it is the only way to read your messages again. It will not be shown again.': 'Írja fel, ettől a számítógéptől távol. Ha a jelszavát valaha visszaállítják, ez az egyetlen módja az üzenetek újbóli elolvasásának. Többé nem jelenik meg.'
+'Encryption of your messages': 'Az üzenetek titkosítása'
+'Each message is encrypted for you when it arrives. Only your password, your application passwords and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Minden üzenet titkosítva lesz az Ön számára, amikor megérkezik. Csak a jelszava, az alkalmazásjelszavai és a helyreállítási kulcsa nyitja meg őket: a szolgáltatás üzemeltetői nem tudják elolvasni őket, még kérésre sem.'
+'How it works, and its limits': 'Hogyan működik, és mik a korlátai'
+'Create your recovery key now. Without it, a forgotten password means losing every message.': 'Hozza létre most a helyreállítási kulcsát. Enélkül az elfelejtett jelszó minden üzenet elvesztését jelenti.'
+'Create a new recovery key? The former one will stop working.': 'Új helyreállítási kulcsot hoz létre? A korábbi nem fog működni.'
+'Create my recovery key': 'Helyreállítási kulcsom létrehozása'
+'Created on {date}': 'Létrehozva: {date}'
+'Keep your recovery key safe, or a forgotten password means losing every message.': 'Őrizze meg biztonságosan a helyreállítási kulcsát, különben egy elfelejtett jelszó minden üzenet elvesztését jelenti.'
+'Create it': Létrehozás
+'Their messages stay locked until they give their recovery key or former password.': 'Az üzeneteik zárva maradnak, amíg meg nem adják a helyreállítási kulcsukat vagy a korábbi jelszavukat.'
+locked: 'Az üzenetei zárolva vannak: először oldja fel őket.'
+'Send later': 'Küldés később'
+'Snooze messages': 'Üzenetek elhalasztása'
+'Misleading links': 'Megtévesztő hivatkozások'
+'Write now, and choose the day and time your message leaves.': 'Írjon most, és válassza ki, mikor menjen el az üzenet.'
+'Put a message aside: it comes back to Inbox, unread, when you chose.': 'Tegyen félre egy üzenetet: a kiválasztott időpontban olvasatlanként visszakerül a Beérkezett üzenetek közé.'
+'A warning above messages whose links lead elsewhere than what they show.': 'Figyelmeztetés azon üzenetek fölött, amelyeknek a hivatkozásai máshová vezetnek, mint amit mutatnak.'
+'Choose a moment to come.': 'Válasszon egy jövőbeli időpontot.'
+'At most one year ahead.': 'Legfeljebb egy évre előre.'
+'This evening': 'Ma este'
+'Tomorrow morning': 'Holnap reggel'
+'Monday morning': 'Hétfő reggel'
+'At most {n} messages can wait.': 'Legfeljebb {n} üzenet várakozhat.'
+'A message sent later is limited to {n} MB.': 'A későbbre időzített üzenet legfeljebb {n} MB lehet.'
+'This message cannot be read any more.': 'Ez az üzenet már nem olvasható.'
+'A scheduled message was not sent': 'Egy időzített üzenet nem lett elküldve'
+'A message you had scheduled could not be sent. You will find it in Scheduled.': 'Egy időzített üzenetet nem sikerült elküldeni. Az Időzítettek között megtalálja.'
+'Sending later is not available.': 'A későbbi küldés nem érhető el.'
+'Message scheduled': 'Üzenet időzítve'
+Beta: Béta
+'Another moment': 'Másik időpont'
+Schedule: Időzítés
+Scheduled: Időzítettek
+'They leave by themselves, even when you are not here. Until then they are kept sealed on the server, which has to be able to send them.': 'Maguktól elmennek, akkor is, ha Ön nincs itt. Addig lezárva tárolódnak a kiszolgálón, amelynek el kell tudnia küldeni őket.'
+'Cancel sending': 'Küldés megszakítása'
+'Nothing is waiting. Choose “Send later” when you write a message.': 'Nincs várakozó üzenet. Íráskor válassza a „Küldés később” lehetőséget.'
+'Cancelled: the message is in Drafts.': 'Megszakítva: az üzenet a Piszkozatokban van.'
+'Too late: this message is leaving.': 'Túl késő: ez az üzenet éppen elmegy.'
+'It may have left: look in Sent before sending it again.': 'Lehet, hogy már elment: nézze meg az Elküldöttek között, mielőtt újra elküldi.'
+done.snoozed: '{n, plural, one {# üzenet elhalasztva} other {# üzenet elhalasztva}}'
+Snooze: Elhalasztás
+'Snooze until': 'Elhalasztás eddig'
+folder.Snoozed: Elhalasztva
+'Some links of this message lead elsewhere than what they show:': 'Ezen az üzeneten néhány hivatkozás máshová vezet, mint amit mutat:'
+'“{shown}” opens {real}': '„{shown}” ezt nyitja meg: {real}'
+'The changes that matter, day by day.': 'A fontos változások, napról napra.'
+New: Új
+Improved: Továbbfejlesztve
+Fixed: Javítva
+Important: Fontos
+Dates: Dátumok
+'Go to a date': 'Ugrás dátumra'
+'Nothing on the day you chose: these are the closest notes.': 'A kiválasztott napon nincs semmi: ezek a legközelebbi jegyzetek.'
+'Nothing yet.': 'Még nincs semmi.'
+'There is something new': 'Van valami új'
+'Release notes': 'Kiadási jegyzetek'
+'Short notes that every user can read, day by day.': 'Rövid jegyzetek, amelyeket minden felhasználó olvashat, napról napra.'
+'Show the notes of the software': 'A szoftver jegyzeteinek megjelenítése'
+'Those that come with each version, besides yours.': 'Azok, amelyek az egyes verziókkal érkeznek, az Önöké mellett.'
+'Your notes': 'Saját jegyzetek'
+'not shown yet': 'még nem látható'
+'Delete this note?': 'Törli ezt a jegyzetet?'
+'No note yet.': 'Még nincs jegyzet.'
+'New note': 'Új jegyzet'
+'Change the note': 'Jegyzet módosítása'
+'A date to come: shown from that day.': 'Jövőbeli dátum: attól a naptól látható.'
+Kind: Típus
+'Title in French': 'Cím franciául'
+'Title in English': 'Cím angolul'
+'Description in French': 'Leírás franciául'
+'Description in English': 'Leírás angolul'
+'Without English, the French text is shown to everyone.': 'Angol nélkül mindenkinek a francia szöveg jelenik meg.'
+Experimental: Kísérleti
+'Experimental tools': 'Kísérleti eszközök'
+'Still being tried out: they may change or go away. Turn on what you like.': 'Még kipróbálás alatt állnak: változhatnak vagy megszűnhetnek. Kapcsolja be, ami tetszik.'
+'Your plan does not include these tools.': 'A csomagja nem tartalmazza ezeket az eszközöket.'
+'No experimental tool at the moment.': 'Jelenleg nincs kísérleti eszköz.'
+'Offered to the plans that include them. Each user can turn them on or off.': 'Azoknak a csomagoknak kínáljuk, amelyek tartalmazzák. Minden felhasználó ki- vagy bekapcsolhatja őket.'
+'Off for everyone': 'Mindenkinek kikapcsolva'
+'Available, off by default': 'Elérhető, alapból kikapcsolva'
+'Available, on by default': 'Elérhető, alapból bekapcsolva'
+'With plans, hours, days and months are set in each plan; the limit per minute applies to all.': 'Csomagokkal az órás, napi és havi korlátokat az egyes csomagok állítják be; a percenkénti korlát mindenkire vonatkozik.'
+'Requests per hour': 'Kérések óránként'
+'Requests per month': 'Kérések havonta'
+'Requests per day': 'Kérések naponta'
+'API requests per hour': 'API-kérések óránként'
+'API requests per day': 'API-kérések naponta'
+'API requests per month': 'API-kérések havonta'
+'Mailboxes received continuously': 'Folyamatosan fogadott postafiókok'
+'Mailboxes received here continuously': 'Itt folyamatosan fogadott postafiókok'
+'{size} of storage, encrypted': '{size} tárhely, titkosítva'
+'{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}': '{n, plural, one {# itt folyamatosan fogadott postafiók} other {# itt folyamatosan fogadott postafiók}}'
+'API: {hour} requests per hour, {day} per day, {month} per month': 'API: óránként {hour}, naponta {day}, havonta {month} kérés'
+'Copy of another mailbox, once': 'Másik postafiók másolata, egyszer'
+Unlimited: Korlátlan
+'Messages encrypted: not even we can read them': 'Tárolt üzenetek titkosítva: még mi sem tudjuk elolvasni őket'
+'Back to administration': 'Vissza az adminisztrációhoz'
+'Back to settings': 'Vissza a beállításokhoz'
+'Back to contacts': 'Vissza a névjegyekhez'
+'Back to help': 'Vissza a súgóhoz'
+'Move all to Trash ({n})': 'Összes áthelyezése a Kukába ({n})'
+'Move the {n} messages of {folder} to Trash?': 'Áthelyezi a(z) {folder} mappa {n} üzenetét a Kukába?'
+'Only Trash can be emptied.': 'Csak a Kuka üríthető.'
+'Keep receiving its messages here': 'Üzeneteinek fogadása itt tovább'
+'New messages arrive every 2 minutes, until you stop it.': 'Az új üzenetek 2 percenként érkeznek, amíg le nem állítja.'
+'Your plan already receives {n, plural, one {# mailbox} other {# mailboxes}} continuously: this one will be copied once.': 'A csomagja már folyamatosan fogad {n, plural, one {# postafiókot} other {# postafiókot}}: ezt egyszer másoljuk át.'
+'Connect and receive': 'Csatlakozás és fogadás'
+'Receive from another mailbox': 'Másik postafiók fogadása'
+'Connect a mailbox': 'Postafiók csatlakoztatása'
+'Connect another mailbox: what it holds is copied here, and its new messages keep arriving. Nothing is deleted over there, and nothing is copied twice.': 'Csatlakoztasson másik postafiókot: a tartalma ide másolódik, az új üzenetei pedig tovább érkeznek. Odaát semmi sem törlődik, és semmi sem másolódik kétszer.'
+'For one mailbox, and one more.': 'Egy postafiókhoz, és még eggyel.'
+'No other mailbox': 'Nincs másik postafiók'
+'At most {n} requests': 'Legfeljebb {n} kérés'
+'Sign in with a passkey': 'Bejelentkezés hozzáférési kulccsal'
+'Use a passkey': 'Hozzáférési kulcs használata'
+Passkeys: 'Hozzáférési kulcsok'
+'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.': 'Jelentkezzen be ujjlenyomattal, arccal vagy az eszköz kódjával, jelszó nélkül. A titkosított üzeneteit is feloldja.'
+'How it works': 'Hogyan működik'
+'used on {date}': 'használva: {date}'
+'never used': 'soha nem használt'
+'Remove this passkey?': 'Eltávolítja ezt a hozzáférési kulcsot?'
+'Name of the passkey': 'A hozzáférési kulcs neve'
+'Name: my phone, my laptop…': 'Név: a telefonom, a laptopom…'
+'Create a passkey': 'Hozzáférési kulcs létrehozása'
+'Passkey created': 'Hozzáférési kulcs létrehozva'
+'Passkey removed': 'Hozzáférési kulcs eltávolítva'
+'New passkey': 'Új hozzáférési kulcs'
+'A passkey was added to your account. It signs in without your password.': 'Hozzáférési kulcsot adtak a fiókjához. Jelszó nélkül be lehet vele jelentkezni.'
+'A passkey was removed from your account.': 'Hozzáférési kulcsot távolítottak el a fiókjából.'
+'You have too many passkeys: remove one first.': 'Túl sok hozzáférési kulcsa van: először távolítson el egyet.'
+'This passkey was refused.': 'Ezt a hozzáférési kulcsot elutasították.'
+'This passkey is already known.': 'Ez a hozzáférési kulcs már ismert.'
+'This passkey is not known here: it may have been removed.': 'Ez a hozzáférési kulcs itt ismeretlen: lehet, hogy eltávolították.'
+'This passkey cannot open your messages any more: sign in with your password and create it again.': 'Ez a hozzáférési kulcs már nem tudja megnyitni az üzeneteit: jelentkezzen be jelszóval, és hozza létre újra.'
+'This took too long. Try again.': 'Ez túl sokáig tartott. Próbálja újra.'
+'This passkey is of another account.': 'Ez a hozzáférési kulcs másik fiókhoz tartozik.'
+'Passkeys are not available.': 'A hozzáférési kulcsok nem érhetők el.'
+'Your messages are locked: unlock them first.': 'Az üzenetei zárolva vannak: először oldja fel őket.'
+'This account is closed or suspended.': 'Ez a fiók le van zárva vagy fel van függesztve.'
+Included: Tartalmazza
+'Not included': 'Nem tartalmazza'
+Explanation: Magyarázat
+'Room for your messages and their attachments. They are compressed and encrypted for you alone.': 'Hely az üzeneteknek és mellékleteiknek. Tömörítve és kizárólag Önnek titkosítva vannak.'
+'Open your other addresses (Gmail, work…) here, each in its own space with its contacts and settings.': 'Nyissa meg itt a többi címét (Gmail, munkahelyi…), mindegyiket a saját terében, névjegyekkel és beállításokkal.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving every 2 minutes.': 'Egy másik postafiók üzenetei ebbe másolódnak, az újak pedig 2 percenként tovább érkeznek.'
+'A limit against abuse: ordinary use never reaches it.': 'Visszaélések elleni korlát: a szokásos használat sosem éri el.'
+'For developers and AI assistants: how many times programs can ask your mailbox for something.': 'Fejlesztőknek és MI-asszisztenseknek: hányszor kérhetnek valamit a programok a postafiókjától.'
+'The same, over 24 hours. Every answer of the API says what is left.': 'Ugyanez 24 órára. Az API minden válasza megmondja, mennyi maradt.'
+'The same, over 30 days.': 'Ugyanez 30 napra.'
+'New tools before everyone else: send later, snooze, warning on misleading links. Each one is turned on or off in the settings.': 'Új eszközök mindenki más előtt: későbbi küldés, elhalasztás, figyelmeztetés a megtévesztő hivatkozásokra. Mindegyik a beállításokban kapcsolható ki és be.'
+'To move here: folders, dates and read state are kept. As many times as you like.': 'Ide költözéshez: a mappák, dátumok és olvasottsági állapotok megmaradnak. Ahányszor csak szeretné.'
+'Each message is encrypted when it arrives. Only your password, your passkeys and your recovery key open it.': 'Minden üzenet titkosítva van, amikor megérkezik. Csak a jelszava, a hozzáférési kulcsai és a helyreállítási kulcsa nyitja meg.'
+'Passkeys, two-step verification, application passwords': 'Hozzáférési kulcsok, kétlépéses azonosítás, alkalmazásjelszavak'
+'Sign in without a password, ask for a code besides it, and give each mail program its own password.': 'Jelentkezzen be jelszó nélkül, kérjen mellé kódot, és adjon minden levelezőprogramnak saját jelszót.'
+'Sort by itself what arrives, delete thousands of messages at once, and choose or make your colours.': 'Rendezze magától az érkező leveleket, törölje több ezer üzenetét egyszerre, és válassza ki vagy készítse el a színeit.'
+'Thunderbird, Apple Mail, Outlook, K-9…: your mailbox works in all of them.': 'Thunderbird, Apple Mail, Outlook, K-9…: a postafiókja mindegyikben működik.'
+'Download your messages, contacts and settings in open formats, whenever you want.': 'Töltse le az üzeneteit, névjegyeit és beállításait nyílt formátumokban, amikor csak akarja.'
+'Nothing is sold or analysed, and images that spy on you are blocked.': 'Semmit sem adunk el és nem elemzünk, és a kémkedő képeket blokkoljuk.'
+'Passkeys do not work on an IP address. On this computer, open:': 'A hozzáférési kulcsok nem működnek IP-címen. Ezen a számítógépen nyissa meg:'
+'Your messages': 'Az Ön üzenetei'
+'Encrypted for you on arrival. We cannot read or retrieve them, even if asked to.': 'Érkezéskor titkosítva az Ön számára. Mi nem tudjuk elolvasni vagy visszaállítani őket, még kérésre sem.'
+'Your finger or your face opens your mailbox, and a fake site gets nothing.': 'Az ujjlenyomata vagy az arca nyitja a postafiókját, a hamis webhely pedig semmit sem kap.'
+'Back to home': 'Vissza a kezdőlapra'
+'Temporary password of {address}': '{address} ideiglenes jelszava'
+'Give it to its owner by a safe way. It will not be shown again.': 'Adja át a tulajdonosának biztonságos úton. Többé nem jelenik meg.'
+'To read their messages, they will need their recovery key, their former password or a passkey.': 'Az üzeneteik elolvasásához szükségük lesz a helyreállítási kulcsukra, a korábbi jelszavukra vagy egy hozzáférési kulcsra.'
+'Will be deleted on {date}': 'Törölve lesz: {date}'
+'See my plan': 'Csomagom megtekintése'
+'No account has this address.': 'Egyetlen fióknak sincs ez a címe.'
+'Accounts have this plan: give them another one first, or hide it.': 'Fiókoknak van ez a csomagja: először adjon nekik másikat, vagy rejtse el.'
+'This is the plan of accounts without another: it stays.': 'Ez a más csomaggal nem rendelkező fiókok csomagja: megmarad.'
+'Plan deleted': 'Csomag törölve'
+'Delete the plan {name}?': 'Törli a(z) {name} csomagot?'
+'Delete this plan': 'Csomag törlése'
+'You can start again with new keys: you will receive and send as before, but the messages of until now leave your mailbox and will never be readable again, by anyone.': 'Újrakezdhet új kulcsokkal: ugyanúgy fog fogadni és küldeni, de az eddigi üzenetek elhagyják a postafiókját, és soha többé nem olvashatja el őket senki.'
+'Each message is encrypted for you when it arrives. Only your password, your passkeys, your application passwords and tokens, and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Minden üzenet titkosítva lesz az Ön számára, amikor megérkezik. Csak a jelszava, a hozzáférési kulcsai, az alkalmazásjelszavai és tokenjei, valamint a helyreállítási kulcsa nyitja meg őket: a szolgáltatás üzemeltetői nem tudják elolvasni őket, még kérésre sem.'
+'Write it down, away from this computer. If your password is ever reset, it opens your messages again; otherwise only your former password or a passkey can. It will not be shown again.': 'Írja fel, ettől a számítógéptől távol. Ha a jelszavát valaha visszaállítják, ez újra megnyitja az üzeneteit; egyébként csak a korábbi jelszava vagy egy hozzáférési kulcs tudja. Többé nem jelenik meg.'
+'Each message is encrypted when it arrives. Only you can open it, with your password, a passkey or your recovery key. The help says what this does not cover.': 'Minden üzenet titkosítva van, amikor megérkezik. Csak Ön nyithatja meg a jelszavával, egy hozzáférési kulccsal vagy a helyreállítási kulcsával. A súgó leírja, mire nem terjed ki.'
+'Still to do': Teendők
+'Complete the legal details: visitors see gaps in the legal pages.': 'Egészítse ki a jogi adatokat: a látogatók hiányosságokat látnak a jogi oldalakon.'
+'Give a support address: people who are stuck have nobody to write to.': 'Adjon meg támogatási címet: akik elakadnak, senkinek sem írhatnak.'
+'Outgoing mail is off: check the DNS records, then allow it.': 'A kimenő levelezés ki van kapcsolva: ellenőrizze a DNS-rekordokat, majd engedélyezze.'
+'Add to contacts': 'Hozzáadás a névjegyekhez'
+'Not known, searched as words: {list}': 'Ismeretlen, szóként keresve: {list}'
+Without: Nélkül
+Either: Vagy
+'You already have a token with this name.': 'Már van ilyen nevű tokenje.'
+Requests: Kérések
+'For the account as a whole, whatever the number of tokens.': 'A fiókra összesen, a tokenek számától függetlenül.'
+'Limits of my plan': 'Csomagom korlátai'
+'This minute': 'Ebben a percben'
+'This hour': 'Ebben az órában'
+'Over 24 hours': '24 órán belül'
+'Over 30 days': '30 napon belül'
+'Revoke {name}? What uses it stops at once.': 'Visszavonja a(z) {name} tokent? Ami használja, azonnal leáll.'
+'All pages': 'Összes oldal'
+done.changed: '{n, plural, one {# üzenet módosult} other {# üzenet módosult}}'
+'Draft moved to Trash': 'A piszkozat a Kukába került'
+'Go to the content': 'Ugrás a tartalomhoz'
+'Other messages being written': 'Más írás alatt álló üzenetek'
+'This message was moved or deleted.': 'Ezt az üzenetet áthelyezték vagy törölték.'
+'You started an answer to this message.': 'Megkezdett egy választ erre az üzenetre.'
+'Go on writing': 'Írás folytatása'
+'Your automatic reply is on.': 'Az automatikus válasza be van kapcsolva.'
+'back on {date}': 'visszatér: {date}'
+'Block {address}? Its messages will go to Junk.': 'Letiltja a(z) {address} címet? Az üzenetei a Levélszemétbe kerülnek.'
+'Create your recovery key: without it, a forgotten password means losing every message.': 'Hozza létre a helyreállítási kulcsát: enélkül az elfelejtett jelszó minden üzenet elvesztését jelenti.'
+Manage: Kezelés
+'Without the sign /': 'Jel nélkül /'
+'Close menus, clear the selection': 'Menük bezárása, kijelölés megszüntetése'
+'In the list, they act on the lines selected, else on the one pointed at.': 'A listában a kijelölt sorokon működnek, ennek hiányában arra, amelyikre mutat.'
+Daylight: Nappal
+Paper: Papír
+Meadow: Rét
+Midnight: Éjfél
+Slate: Pala
+Aurora: 'Sarki fény'
+'Unknown device': 'Ismeretlen eszköz'
+name@example.org: name@example.org
+'And its limits': 'És korlátai'
+'What encryption covers, and what it does not': 'Mire terjed ki a titkosítás, és mire nem'
+'Encrypted for you on arrival. We cannot read or retrieve those stored, even if asked to.': 'Érkezéskor titkosítva az Ön számára. A tároltakat mi nem tudjuk elolvasni vagy visszaállítani, még kérésre sem.'
+'Put a message aside: it comes back to Inbox, unread, when you chose, while the mailbox is open here.': 'Tegyen félre egy üzenetet: a kiválasztott időpontban olvasatlanként visszakerül a Beérkezett üzenetek közé, amíg a postafiók itt nyitva van.'
+'Use 3 to 30 letters without accents, digits, dots or dashes.': 'Használjon 3–30 ékezet nélküli betűt, számjegyet, pontot vagy kötőjelet.'
+'Letters without accents, digits, dots or dashes.': 'Ékezet nélküli betűk, számjegyek, pontok vagy kötőjelek.'
+'Create the account first: your plan is offered right after you sign in.': 'Először hozza létre a fiókot: a csomagját rögtön a bejelentkezés után kínáljuk.'
+'Nobody can give it back to you: your messages are encrypted with it. You will be offered a recovery key.': 'Senki sem adhatja vissza: az üzenetei vele vannak titkosítva. Helyreállítási kulcsot ajánlunk fel.'
+'Sign in to open this page.': 'Az oldal megnyitásához jelentkezzen be.'
+'Forgotten password?': 'Elfelejtette a jelszavát?'
+'I forgot my password': 'Elfelejtettem a jelszavam'
+'{n} others': '{n} másik'
+recovery-key: recovery-key
+'Save as a file': 'Mentés fájlként'
+'I have kept it somewhere safe.': 'Biztonságos helyen megőriztem.'
+Done: Kész
+'Delete the recovery key? A forgotten password would then lose every message.': 'Törli a helyreállítási kulcsot? Az elfelejtett jelszó ekkor minden üzenet elvesztését jelentené.'
+'Delete the recovery key': 'Helyreállítási kulcs törlése'
+'Recovery key deleted': 'Helyreállítási kulcs törölve'
+'The recovery key of your messages was deleted.': 'Az üzenetei helyreállítási kulcsa törölve lett.'
+'Why this page, and what to do': 'Miért ez az oldal, és mit tegyen'
+'Offered until {date}. After that, your account has the free plan: nothing is erased.': 'Ajándékba kapta eddig: {date}. Ezután a fiókja az ingyenes csomagon lesz: semmi sem törlődik.'
+'You pay for no subscription: there is nothing to end.': 'Nem fizet előfizetésért: nincs mit megszüntetni.'
+'to be checked: ': 'ellenőrizendő: '
+'Create it at {site}': 'Hozza létre itt: {site}'
+'Welcome: four things to start well': 'Üdvözöljük: négy dolog a jó kezdéshez'
+'Bring my old messages here': 'Régi üzeneteim áthozása ide'
+'Write my name and signature': 'Nevem és aláírásom megadása'
+'Read my mail on my phone': 'Levelezésem olvasása a telefonomon'
+'Put this away': Eltávolítás
+'Block this sender? Its messages will go to Junk.': 'Letiltja ezt a feladót? Az üzenetei a Levélszemétbe kerülnek.'
+audit.account.create: 'Fiók létrehozva'
+audit.account.password: 'Jelszó visszaállítva'
+audit.account.disable: 'Fiók felfüggesztve'
+audit.account.enable: 'Fiók újra aktív'
+audit.account.quota: 'Tárhely módosítva'
+audit.account.delete: 'Fiók törölve'
+audit.account.delete_request: 'Törlés kérve'
+audit.account.delete_cancel: 'Törlés visszavonva'
+audit.account.reset_2fa: 'Kétlépéses azonosítás eltávolítva'
+audit.account.register: 'Fiók regisztrálva'
+audit.access.update: 'Hozzáférés módosítva'
+audit.invitation.create: 'Meghívó létrehozva'
+audit.invitation.revoke: 'Meghívó visszavonva'
+audit.blocklist.add: 'Feladó letiltva'
+audit.blocklist.remove: 'Feladó tiltása feloldva'
+audit.server.settings: 'Levelezőkiszolgáló módosítva'
+audit.instance.branding: 'Arculat módosítva'
+audit.legal.update: 'Jogi adatok módosítva'
+audit.plans.settings: 'Csomagbeállítások módosítva'
+audit.plan.save: 'Csomag módosítva'
+audit.plan.delete: 'Csomag törölve'
+audit.plan.give: 'Csomag ajándékozva'
+audit.news.save: 'Jegyzet mentve'
+audit.news.delete: 'Jegyzet törölve'
+audit.keys.restart: 'Új titkosítási kulcsok'
+audit.billing.cancel: 'Előfizetés lemondva'
+audit.billing.resume: 'Előfizetés folytatva'
+audit.billing.withdraw: 'Szerződéstől elállás'
+'Used ({n})': 'Használva ({n})'
+'Used by {address}': 'Használja: {address}'
+Day: Nap
+'Download (CSV)': 'Letöltés (CSV)'
+'{name} on {domain}.': '{name} a(z) {domain} domainen.'
+'Take the plan of {address} away?': 'Elveszi a(z) {address} csomagját?'
+'Take away': Elvétel
+'This person has a recovery key.': 'Ennek a személynek van helyreállítási kulcsa.'
+'This person has no recovery key: warn them first.': 'Ennek a személynek nincs helyreállítási kulcsa: előbb figyelmeztesse.'
+'Note saved': 'Jegyzet mentve'
+'Delete the note “{title}”?': 'Törli a(z) „{title}” jegyzetet?'
+'Plain text: no bold, no links; new lines are kept.': 'Egyszerű szöveg: nincs félkövér, nincsenek hivatkozások; az új sorok megmaradnak.'
+'New features before everyone else, while they are being finished. Each one is turned on or off in the settings.': 'Új funkciók mindenki más előtt, amíg készülnek. Mindegyik a beállításokban kapcsolható ki és be.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving. The more often it looks, the sooner they are here.': 'Egy másik postafiók üzenetei ebbe másolódnak, az újak pedig tovább érkeznek. Minél gyakrabban ellenőrzi, annál hamarabb ideérnek.'
+'{n, plural, one {# more address} other {# more addresses}} on this service': '{n, plural, one {# további cím} other {# további cím}} ezen a szolgáltatáson'
+'More addresses on this service': 'További címek ezen a szolgáltatáson'
+'Addresses of yours besides the main one, for shops, work or lists. All arrive in the same mailbox, and you can write from each.': 'Az Ön főcímén kívüli további címei boltokhoz, munkához vagy listákhoz. Mind ugyanabba a postafiókba érkezik, és mindegyikről írhat.'
+'{n, plural, one {# mailbox received here} other {# mailboxes received here}}, {m, plural, one {every minute} other {every # minutes}}': '{n, plural, one {# itt fogadott postafiók} other {# itt fogadott postafiók}}, {m, plural, one {percenként} other {# percenként}}'
+'{n, plural, one {# filter} other {# filters}}': '{n, plural, one {# szűrő} other {# szűrő}}'
+'Rules that sort by themselves what arrives: folder, label, star, forward.': 'Szabályok, amelyek maguktól rendezik az érkező leveleket: mappa, címke, csillag, továbbítás.'
+'They arrive': Megérkeznek
+'{m, plural, one {every minute} other {every # minutes}}': '{m, plural, one {percenként} other {# percenként}}'
+'How can the free plan be free?': 'Hogyan lehet ingyenes az ingyenes csomag?'
+'It is enough for one mailbox, with the same security as the others. Paid plans keep the service going, not advertising.': 'Egy postafiókhoz elég, ugyanazzal a biztonsággal, mint a többi. A fizetős csomagok tartják fenn a szolgáltatást, nem a hirdetések.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room, addresses and mailboxes.': 'Ugyanaz a postafiók mindenkinek: ugyanaz a biztonság, ugyanaz az adatvédelem, nincs hirdetés. A csomagok helyet, címeket és postafiókokat adnak hozzá.'
+'For one mailbox, simply.': 'Egy postafiókhoz, egyszerűen.'
+'Minutes between two receptions': 'Két fogadás közötti percek'
+'Other addresses': 'További címek'
+'New messages keep arriving, until you stop it.': 'Az új üzenetek tovább érkeznek, amíg le nem állítja.'
+'Your plan has no room for another filter.': 'A csomagjában nincs hely újabb szűrőhöz.'
+'Your plan has no room for another address.': 'A csomagjában nincs hely újabb címhez.'
+'{address} no longer receives': 'A(z) {address} már nem fogad'
+'New address': 'Új cím'
+'The address {address} was added to your account.': 'A(z) {address} cím hozzá lett adva a fiókjához.'
+'{address} is yours': 'A(z) {address} az Öné'
+Addresses: Címek
+'Other addresses of yours: one for shops, one for work… All arrive in this mailbox, and you can write from each. One that gets too much mail can be given up.': 'További címei: egy boltokhoz, egy munkához… Mind ebbe a postafiókba érkezik, és mindegyikről írhat. Amelyik túl sok levelet kap, az feladható.'
+'Your main address': 'Az Ön főcíme'
+'Since {date}': 'Ekkortól: {date}'
+'Receives only: beyond your plan': 'Csak fogad: a csomagján túl'
+'Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.': 'Feladja a(z) {address} címet? A rá küldött leveleket elutasítjuk, és senki sem veheti át többé, még Ön sem.'
+'Give up': Feladás
+'What for (a note for you)': 'Mire való (megjegyzés Önnek)'
+'Create the address': 'Cím létrehozása'
+'{n} of {max} addresses used.': '{n} / {max} cím használatban.'
+'All the addresses of your plan are used.': 'A csomagja minden címe használatban van.'
+'Your plan has one address.': 'A csomagja egy címet tartalmaz.'
+'Its messages are copied into this mailbox, then new ones keep arriving by themselves: everything in one place.': 'Az üzenetei ebbe a postafiókba másolódnak, majd az újak maguktól tovább érkeznek: minden egy helyen.'
+'How long before a new message of those mailboxes shows here. The shorter, the sooner you see it.': 'Mennyi idő után jelenik meg itt ezeknek a postafiókoknak egy új üzenete. Minél rövidebb, annál hamarabb látja.'
+'Room for your messages and their attachments. They are compressed without any loss, so more fits.': 'Hely az üzeneteknek és mellékleteiknek. Veszteség nélkül tömörítve vannak, így több fér el.'
+'How often they are checked': 'Milyen gyakran ellenőrzi őket'
+'Clean-up, labels, your own themes': 'Takarítás, címkék, saját témák'
+'Delete thousands of messages at once, group others by subject, and choose or make your colours.': 'Töröljön több ezer üzenetet egyszerre, csoportosítson másokat tárgy szerint, és válassza ki vagy készítse el a színeit.'
+'What another mailbox holds is copied into this one, then its new messages keep arriving by themselves. The plan says how often it is checked.': 'Egy másik postafiók tartalma ide másolódik, majd az új üzenetei maguktól tovább érkeznek. A csomag határozza meg, milyen gyakran ellenőrzi.'
+'How much can be spread over a day, whatever the hour. Every answer says what is left.': 'Mennyi oszlatható el egy napon belül, bármelyik órában. Minden válasz megmondja, mennyi maradt.'
+'The total over 30 days, for regular jobs such as a nightly backup.': 'Az összeg 30 napra, rendszeres feladatokhoz, például éjszakai mentéshez.'
+'Help pages and legal texts are shown in English in this language.': 'A súgóoldalak és a jogi szövegek ezen a nyelven angolul jelennek meg.'
+'This account is suspended. Write to the administrator of this server to know why.': 'Ez a fiók fel van függesztve. Írjon a kiszolgáló rendszergazdájának, hogy megtudja az okát.'
+'This address is not one of ours.': 'Ez a cím nem tőlünk való.'
+'Always for {address}': 'Mindig a(z) {address} címről'
+'Senders whose images always load': 'Feladók, akiknek a képei mindig betöltődnek'
+'Untick a sender and save to hide their images again.': 'Törölje a feladó jelölését, és mentsen, hogy a képei újra rejtve legyenek.'
+Templates: Sablonok
+'Texts you write often: directions, an answer to a common question, a polite no. Put one into a message with the template button of the compose window.': 'Gyakran írt szövegek: útbaigazítás, válasz egy gyakori kérdésre, udvarias elutasítás. Az írási ablak sablon gombjával szúrhat be egyet az üzenetbe.'
+'Edit the template': 'Sablon szerkesztése'
+'New template': 'Új sablon'
+'e.g. How to come to the office': 'pl. Hogyan jut el az irodába'
+optional: 'nem kötelező'
+'Used when the message has no subject yet.': 'Akkor használjuk, ha az üzenetnek még nincs tárgya.'
+'Write the text of the template': 'Írja meg a sablon szövegét'
+'Delete this template': 'Sablon törlése'
+'Your templates': 'Saját sablonok'
+'No templates yet.': 'Még nincs sablon.'
+'Manage templates': 'Sablonok kezelése'
+'Template deleted': 'Sablon törölve'
+'Template created': 'Sablon létrehozva'
+'Template saved': 'Sablon mentve'
+'You have reached the number of templates you can keep.': 'Elérte a megtartható sablonok számát.'
+'Give the template a name.': 'Adjon nevet a sablonnak.'
+'Write the text of the template.': 'Írja meg a sablon szövegét.'
+'{n, plural, =0 {No message in Inbox matches this filter.} one {The filter sorted # message of Inbox.} other {The filter sorted # messages of Inbox.}}': '{n, plural, =0 {Egyetlen beérkezett üzenet sem felel meg ennek a szűrőnek.} one {A szűrő # beérkezett üzenetet rendezett.} other {A szűrő # beérkezett üzenetet rendezett.}}'
+'Run on Inbox now': 'Futtatás a Beérkezett üzenetekre most'
+'Also sort the messages already in Inbox': 'A Beérkezett üzenetek között már lévő üzeneteket is rendezze'
+'Forwarding is left out for them, and deleting moves them to Trash.': 'A továbbítás kimarad náluk, a törlés pedig a Kukába helyezi őket.'
+'Its inbox arrives in': 'A beérkezett üzenetei ide érkeznek:'
+'Your inbox': 'Beérkezett üzenetek'
+'A folder of its own': 'Saját mappa'
+'Its other folders keep their names here.': 'A többi mappája itt megtartja a nevét.'
+Logo: Logó
+'Square, PNG, WebP or JPEG, 200 KB at most. It replaces the envelope next to the name and in the browser tab.': 'Négyzet alakú PNG, WebP vagy JPEG, legfeljebb 200 KB. A név melletti és a böngészőlapon látható borítékot váltja le.'
+'Go back to the envelope': 'Vissza a borítékhoz'
+'The logo must be a PNG, WebP or JPEG image of 200 KB at most, and 1024 pixels at most on each side.': 'A logónak PNG, WebP vagy JPEG képnek kell lennie, legfeljebb 200 KB méretűnek és oldalanként legfeljebb 1024 képpontosnak.'
+'to your mailbox at {domain}': 'a(z) {domain} domainen lévő postafiókjába'
+'Organised by {name}': 'Szervező: {name}'
+Event: Esemény
+'Event cancelled': 'Esemény lemondva'
+'Untitled event': 'Névtelen esemény'
+'Add to my calendar': 'Hozzáadás a naptáramhoz'
+'Going?': 'Részt vesz?'
+Maybe: Talán
+'Accepted: {title}': 'Elfogadva: {title}'
+'Maybe: {title}': 'Talán: {title}'
+'Declined: {title}': 'Elutasítva: {title}'
+'{name} accepted.': '{name} elfogadta.'
+'{name} may come.': '{name} talán eljön.'
+'{name} declined.': '{name} elutasította.'
+'Your answer was sent to {name}': 'A válasza el lett küldve: {name}'
+'Mute this conversation': 'A beszélgetés némítása'
+'Unmute this conversation': 'A beszélgetés némításának feloldása'
+'Conversation unmuted': 'A beszélgetés némítása feloldva'
+'Conversation muted: its new messages go to Archive': 'Beszélgetés némítva: az új üzenetei az Archívumba kerülnek'
+Unsubscribed: Leiratkozva
+'Stop receiving these messages?': 'Leállítja ezeknek az üzeneteknek a fogadását?'
+'Unsubscribed from {name}': 'Leiratkozva innen: {name}'
+'{name} did not take the unsubscription. Use the link of their page instead.': 'A(z) {name} nem fogadta el a leiratkozást. Használja inkább az oldaluk hivatkozását.'
+'Remind me without an answer': 'Emlékeztessen, ha nincs válasz'
+'If nobody answers, the message comes back to Inbox.': 'Ha senki sem válaszol, az üzenet visszakerül a Beérkezett üzenetek közé.'
+Never: Soha
+'{n, plural, one {After # day} other {After # days}}': '{n, plural, one {# nap után} other {# nap után}}'
+'No answer yet': 'Még nincs válasz'
+'Nobody has answered this message yet. You asked to be reminded.': 'Erre az üzenetre még senki sem válaszolt. Emlékeztetőt kért.'
+'Write again': 'Írás újra'
+'Snooze (b)': 'Elhalasztás (b)'
+'Mute the conversation': 'A beszélgetés némítása'
+'Muted conversations': 'Némított beszélgetések'
+'Their new messages go to Archive. Untick one and save to see them in Inbox again.': 'Az új üzeneteik az Archívumba kerülnek. Törölje valamelyik jelölését, és mentsen, hogy újra a Beérkezett üzenetek között lássa.'
+'The name shows {shown}, but this message was sent from {real}.': 'A név ezt mutatja: {shown}, de az üzenetet innen küldték: {real}.'
+'Answers to this message go to {address}, not to the sender.': 'Az erre az üzenetre adott válaszok ide mennek: {address}, nem a feladónak.'
+Pictures: Képek
+'Go to': Ugrás
+'Go to a folder, a label, a setting…': 'Ugrás mappához, címkéhez, beállításhoz…'
+'Nothing by that name.': 'Ilyen névvel nincs semmi.'
+'Search the mail for it': 'Keresés a levelek között'
+'Go to a folder, a label, a setting': 'Ugrás mappához, címkéhez, beállításhoz'
+Mail: Levelek
+'Download (.eml)': 'Letöltés (.eml)'
+'Choose .eml, .mbox or .zip files, of {size} at most.': 'Válasszon legfeljebb {size} méretű .eml, .mbox vagy .zip fájlokat.'
+'You have imported many files today. Try again tomorrow.': 'Ma sok fájlt importált. Próbálja újra holnap.'
+Imported: Importálva
+'The import stopped: {reason}': 'Az importálás leállt: {reason}'
+'{added, plural, =0 {No message added} one {# message added} other {# messages added}}{skipped, plural, =0 {} other {, # already there}}{refused, plural, =0 {} other {, # unreadable}}.': '{added, plural, =0 {Nem került hozzáadásra üzenet} one {# üzenet hozzáadva} other {# üzenet hozzáadva}}{skipped, plural, =0 {} other {, # már megvolt}}{refused, plural, =0 {} other {, # olvashatatlan}}.'
+'Messages saved as files: .eml, .mbox (Thunderbird, Apple Mail, Google Takeout) or the .zip of an export from here. They keep their date; those already in the folder are not added twice.': 'Fájlként mentett üzenetek: .eml, .mbox (Thunderbird, Apple Mail, Google Takeout) vagy az innen exportált .zip. Megtartják a dátumukat; a mappában már meglévők nem kerülnek be kétszer.'
+Files: Fájlok
+'{size} at most in all. For a whole mailbox:': 'Összesen legfeljebb {size}. Egy teljes postafiókhoz:'
+'Put them in': 'Ide kerüljenek'
+'A new folder “Imported”': 'Új „Importált” mappa'
+Importing…: Importálás…
+'Drop .eml or .mbox files to import them here': 'Húzza ide az .eml vagy .mbox fájlokat az importáláshoz'
+'Too many attempts. Try again in a moment.': 'Túl sok próbálkozás. Próbálja újra egy pillanat múlva.'
+'Receive another mailbox': 'Másik postafiók fogadása'
+'Legal pages': 'Jogi oldalak'

@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Hapus {name}'
+'Saved {time}': 'Disimpan {time}'
+'Too large: {size} of {max} allowed': 'Terlalu besar: {size} dari maksimal {max}'
+'Hard to read: {list}': 'Sulit dibaca: {list}'
+'{n} selected': '{n} dipilih'
+'1 new message': '1 pesan baru'
+'{n} new messages': '{n} pesan baru'
+'No answer. Try other words.': 'Tidak ada jawaban. Coba kata lain.'
+'This browser does not know passkeys.': 'Browser ini tidak mendukung kunci sandi.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Kunci sandi memerlukan nama domain: tidak berfungsi pada alamat IP.'
+'Cancelled, or no passkey was found.': 'Dibatalkan, atau kunci sandi tidak ditemukan.'
+'This device already has a passkey for this account.': 'Perangkat ini sudah memiliki kunci sandi untuk akun ini.'
+'One more time, to unlock your messages.': 'Sekali lagi, untuk membuka kunci pesan Anda.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Perangkat ini tidak dapat membuka pesan terenkripsi dengan kunci sandi. Coba browser lain, atau ponsel.'
+'Reload the page and try again.': 'Muat ulang halaman dan coba lagi.'
+Copy: Salin
+Copied: Disalin
+'Your message speaks of an attachment, but has none. Send it?': 'Pesan Anda menyebut lampiran, tetapi tidak ada lampirannya. Kirim?'
+'Send without a subject?': 'Kirim tanpa subjek?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Tindakan ini tidak dapat dilakukan. Yang Anda ketik masih ada di sini: coba lagi, atau muat ulang halaman.'

@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Удалить: {name}'
+'Saved {time}': 'Сохранено {time}'
+'Too large: {size} of {max} allowed': 'Слишком большой: {size} при допустимых {max}'
+'Hard to read: {list}': 'Трудно читать: {list}'
+'{n} selected': 'Выбрано: {n}'
+'1 new message': '1 новое сообщение'
+'{n} new messages': 'Новых сообщений: {n}'
+'No answer. Try other words.': 'Ничего не найдено. Попробуйте другие слова.'
+'This browser does not know passkeys.': 'Этот браузер не поддерживает ключи доступа.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Для ключей доступа нужно доменное имя: с IP-адресом они не работают.'
+'Cancelled, or no passkey was found.': 'Отменено или ключ доступа не найден.'
+'This device already has a passkey for this account.': 'На этом устройстве уже есть ключ доступа для этой учётной записи.'
+'One more time, to unlock your messages.': 'Ещё раз, чтобы разблокировать ваши сообщения.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Это устройство не может открывать зашифрованные сообщения с помощью ключа доступа. Попробуйте другой браузер или телефон.'
+'Reload the page and try again.': 'Перезагрузите страницу и повторите попытку.'
+Copy: Копировать
+Copied: Скопировано
+'Your message speaks of an attachment, but has none. Send it?': 'В сообщении упоминается вложение, но его нет. Отправить?'
+'Send without a subject?': 'Отправить без темы?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Не удалось выполнить действие. Введённый текст сохранён: повторите попытку или перезагрузите страницу.'

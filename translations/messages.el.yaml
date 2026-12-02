@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Κατάργηση {name}'
+'Saved {time}': 'Αποθηκεύτηκε {time}'
+'Too large: {size} of {max} allowed': 'Πολύ μεγάλο: {size} από {max} που επιτρέπονται'
+'Hard to read: {list}': 'Δυσανάγνωστα: {list}'
+'{n} selected': '{n} επιλεγμένα'
+'1 new message': '1 νέο μήνυμα'
+'{n} new messages': '{n} νέα μηνύματα'
+'No answer. Try other words.': 'Καμία απάντηση. Δοκιμάστε άλλες λέξεις.'
+'This browser does not know passkeys.': 'Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει κλειδιά πρόσβασης.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Τα κλειδιά πρόσβασης απαιτούν όνομα τομέα: δεν λειτουργούν με διεύθυνση IP.'
+'Cancelled, or no passkey was found.': 'Ακυρώθηκε ή δεν βρέθηκε κλειδί πρόσβασης.'
+'This device already has a passkey for this account.': 'Αυτή η συσκευή έχει ήδη κλειδί πρόσβασης για αυτόν τον λογαριασμό.'
+'One more time, to unlock your messages.': 'Μία ακόμη φορά, για να ξεκλειδώσετε τα μηνύματά σας.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Αυτή η συσκευή δεν μπορεί να ανοίξει κρυπτογραφημένα μηνύματα με κλειδί πρόσβασης. Δοκιμάστε άλλο πρόγραμμα περιήγησης ή ένα τηλέφωνο.'
+'Reload the page and try again.': 'Φορτώστε ξανά τη σελίδα και δοκιμάστε πάλι.'
+Copy: Αντιγραφή
+Copied: Αντιγράφηκε
+'Your message speaks of an attachment, but has none. Send it?': 'Το μήνυμά σας αναφέρει συνημμένο, αλλά δεν έχει κανένα. Να σταλεί;'
+'Send without a subject?': 'Αποστολή χωρίς θέμα;'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Δεν ήταν δυνατή η ενέργεια. Όσα πληκτρολογήσατε είναι ακόμη εδώ: δοκιμάστε πάλι ή φορτώστε ξανά τη σελίδα.'
