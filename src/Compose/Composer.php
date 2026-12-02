@@ -531,7 +531,10 @@ final readonly class Composer
     private static function prefixed(string $prefix, string $subject): string
     {
         $subject = trim($subject);
-        $pattern = 'Re: ' === $prefix ? '/^(re|aw)\s*:/i' : '/^(fwd?|tr|wg)\s*:/i';
+        // What mail programs write in the eighteen languages, so no "Re: SV: Re:".
+        $pattern = 'Re: ' === $prefix
+            ? '/^(re|aw|sv|vs|odp|r|res|ynt|antw|回复|答复|회신|返信)(\[\d+\])?\s*[:：]/iu'
+            : '/^(fwd?|tr|wg|rv|enc|doorst|vb|vl|pd|i|ilt|転送|转发|전달)(\[\d+\])?\s*[:：]/iu';
 
         return 1 === preg_match($pattern, $subject) ? $subject : $prefix.$subject;
     }
