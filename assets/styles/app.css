@@ -1188,3 +1188,9 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
   .table:not(.table--senders) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .table:not(.table--senders) td, .table:not(.table--senders) th { white-space: nowrap; }
 }
+/* Contact groups: a row of chips above the list. */
+.contact-groups { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px; border-bottom: 1px solid var(--mb-border); }
+.contact-groups .chip--link { height: 26px; font-size: 0.86em; }
+.contact-groups .is-active { background: var(--mb-accent-soft); border-color: var(--mb-accent); font-weight: 600; }
+.contact-groups .chip--action { color: var(--mb-accent); }
+.contact-groups .chip--action .icon { width: 14px; height: 14px; }

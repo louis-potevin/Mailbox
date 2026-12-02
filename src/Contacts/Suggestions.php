@@ -43,9 +43,45 @@ final readonly class Suggestions
     }
 
     /**
-     * @return list<array{address: string, name: string, contact: bool}>
+     * @return list<array{address: string, name: string, contact: bool, members?: list<array{address: string, name: string}>}>
      */
     public function find(string $owner, string $query, int $limit = 8): array
+    {
+        return [...$this->groups($owner, $query), ...$this->people($owner, $query, $limit)];
+    }
+
+    /**
+     * Groups whose name starts with what was typed, with their members.
+     *
+     * @return list<array{address: string, name: string, contact: bool, members: list<array{address: string, name: string}>}>
+     */
+    private function groups(string $owner, string $query): array
+    {
+        $q = self::fold($query);
+        if ('' === $q) {
+            return [];
+        }
+        $groups = [];
+        foreach ($this->contacts->forOwner($owner) as $contact) {
+            foreach ($contact->groups as $group) {
+                if (str_starts_with(self::fold($group), $q)) {
+                    $groups[$group][] = ['address' => $contact->address, 'name' => $contact->name];
+                }
+            }
+        }
+        ksort($groups, \SORT_NATURAL | \SORT_FLAG_CASE);
+        $found = [];
+        foreach (\array_slice($groups, 0, 3, true) as $group => $members) {
+            $found[] = ['address' => '', 'name' => (string) $group, 'contact' => true, 'members' => $members];
+        }
+
+        return $found;
+    }
+
+    /**
+     * @return list<array{address: string, name: string, contact: bool}>
+     */
+    private function people(string $owner, string $query, int $limit): array
     {
         $people = [];
         foreach ($this->correspondents($owner) as $address => [$name, $score]) {

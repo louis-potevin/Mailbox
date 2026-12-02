@@ -20,9 +20,9 @@ final class VCard
         $text = '';
         foreach ($contacts as $c) {
             $lines = ['BEGIN:VCARD', 'VERSION:4.0', 'FN:'.self::escape($c->label()), 'EMAIL:'.self::escape($c->address)];
-            foreach (['ORG' => $c->organization, 'TEL' => $c->phone, 'NOTE' => $c->notes] as $key => $value) {
+            foreach (['ORG' => $c->organization, 'TEL' => $c->phone, 'NOTE' => $c->notes, 'CATEGORIES' => implode(',', array_map(self::escape(...), $c->groups))] as $key => $value) {
                 if ('' !== $value) {
-                    $lines[] = $key.':'.self::escape($value);
+                    $lines[] = $key.':'.('CATEGORIES' === $key ? $value : self::escape($value));
                 }
             }
             $lines[] = 'END:VCARD';
@@ -35,7 +35,7 @@ final class VCard
     /**
      * One entry per address found; cards without one are skipped.
      *
-     * @return list<array{address: string, name: string, organization: string, phone: string, notes: string}>
+     * @return list<array{address: string, name: string, organization: string, phone: string, notes: string, groups: list<string>}>
      */
     public static function read(string $text): array
     {
@@ -48,7 +48,7 @@ final class VCard
         $contacts = [];
         preg_match_all('/^BEGIN:VCARD\s*$(.*?)^END:VCARD\s*$/ims', $text, $cards);
         foreach ($cards[1] as $card) {
-            $values = ['FN' => '', 'N' => '', 'ORG' => '', 'TEL' => '', 'NOTE' => ''];
+            $values = ['FN' => '', 'N' => '', 'ORG' => '', 'TEL' => '', 'NOTE' => '', 'CATEGORIES' => ''];
             $addresses = [];
             foreach (preg_split('/\r?\n/', $card) ?: [] as $line) {
                 if (1 !== preg_match('/^(?:[A-Za-z0-9-]+\.)?([A-Za-z-]+)((?:;[^:]*)?):(.*)$/', $line, $m)) {
@@ -59,7 +59,7 @@ final class VCard
                 if ('EMAIL' === $key) {
                     $addresses[] = mb_strtolower(trim(self::unescape($value)));
                 } elseif (isset($values[$key]) && '' === $values[$key]) {
-                    $values[$key] = trim(\in_array($key, ['N', 'ORG'], true) ? $value : self::unescape($value));
+                    $values[$key] = trim(\in_array($key, ['N', 'ORG', 'CATEGORIES'], true) ? $value : self::unescape($value));
                 }
             }
             $name = $values['FN'];
@@ -73,6 +73,7 @@ final class VCard
                         'address' => mb_substr($address, 0, 254), 'name' => mb_substr($name, 0, 120),
                         'organization' => mb_substr(self::unescape(strtok($values['ORG'], ';') ?: ''), 0, 120),
                         'phone' => mb_substr($values['TEL'], 0, 40), 'notes' => mb_substr($values['NOTE'], 0, 2000),
+                        'groups' => Contact::groupsFrom(implode(',', array_map(self::unescape(...), preg_split('/(?<!\\\\),/', $values['CATEGORIES']) ?: []))),
                     ];
                 }
             }

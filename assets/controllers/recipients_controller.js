@@ -157,7 +157,7 @@ export default class extends Controller {
                 const taken = new Set([...this.form.querySelectorAll('[data-recipients-target=value]')].flatMap((v) => this.parse(v.value).map((e) => e.address.toLowerCase())));
                 // The answer to an earlier text, or of a field already left.
                 if (this.inputTarget.value.trim() !== q || document.activeElement !== this.inputTarget) return;
-                this.show((await response.json()).filter((c) => !taken.has(c.address)), q);
+                this.show((await response.json()).filter((c) => c.members || !taken.has(c.address)), q);
             } catch (error) {
                 if (error.name !== 'AbortError') this.close();
             }
@@ -186,11 +186,16 @@ export default class extends Controller {
             const name = document.createElement('strong');
             name.append(this.mark(contact.name || contact.address, q));
             const address = document.createElement('span');
-            if (contact.name) address.append(this.mark(contact.address, q));
+            if (contact.members) {
+                li.classList.add('is-group');
+                const names = contact.members.map((m) => m.name || m.address);
+                address.textContent = names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3}` : '');
+            } else if (contact.name) address.append(this.mark(contact.address, q));
             li.append(name, address);
             li.addEventListener('mousedown', (event) => {
                 event.preventDefault();
-                this.add(this.format(contact));
+                // A group puts everyone in it, each as their own chip.
+                this.add(contact.members ? contact.members.map((m) => this.format(m)).join(', ') : this.format(contact));
                 this.inputTarget.value = '';
                 this.close();
                 this.inputTarget.focus();

@@ -34,7 +34,12 @@ final class ContactController extends AbstractController
     public function index(Request $request): Response
     {
         $search = $request->query->getString('q');
+        $group = $request->query->getString('group');
         $all = $this->contacts->forOwner($this->owner(), $search);
+        $groups = self::groupsOf($all);
+        if ('' !== $group) {
+            $all = array_values(array_filter($all, static fn (Contact $c): bool => \in_array($group, $c->groups, true)));
+        }
         $selected = null;
         if (Input::int($request->query, 'id') > 0) {
             $selected = $this->own(Input::int($request->query, 'id'));
@@ -44,7 +49,7 @@ final class ContactController extends AbstractController
             $selected->name = mb_substr($request->query->getString('name'), 0, 120);
         }
 
-        return $this->page($all, $selected, $search);
+        return $this->page($all, $selected, $search, groups: $groups, group: $group);
     }
 
     #[Route('', name: 'app_contacts_save', methods: ['POST'])]
@@ -60,6 +65,7 @@ final class ContactController extends AbstractController
         $contact->phone = trim($p->getString('phone'));
         $contact->notes = trim($p->getString('notes'));
         $contact->favorite = $p->getBoolean('favorite');
+        $contact->groups = Contact::groupsFrom($p->getString('groups'));
 
         $errors = $this->validator->validate($contact);
         $duplicate = $this->contacts->findOneBy(['owner' => $contact->owner, 'address' => $contact->address]);
@@ -102,18 +108,39 @@ final class ContactController extends AbstractController
     /**
      * @param list<Contact>         $all
      * @param array<string, string> $errors
+     * @param array<string, int>    $groups
      */
-    private function page(array $all, ?Contact $selected, string $search, array $errors = [], int $status = 200): Response
+    private function page(array $all, ?Contact $selected, string $search, array $errors = [], int $status = 200, ?array $groups = null, string $group = ''): Response
     {
         return $this->render('contacts/index.html.twig', [
             'contacts' => $all,
             'selected' => $selected,
             'search' => $search,
             'errors' => $errors,
+            'groups' => $groups ?? self::groupsOf($this->contacts->forOwner($this->owner())),
+            'group' => $group,
             'folders' => $this->reader->folders(),
             'current' => null,
             'view' => 'contacts',
         ], new Response(status: $status));
+    }
+
+    /**
+     * @param list<Contact> $contacts
+     *
+     * @return array<string, int> group => members
+     */
+    private static function groupsOf(array $contacts): array
+    {
+        $groups = [];
+        foreach ($contacts as $contact) {
+            foreach ($contact->groups as $name) {
+                $groups[$name] = ($groups[$name] ?? 0) + 1;
+            }
+        }
+        uksort($groups, strnatcasecmp(...));
+
+        return $groups;
     }
 
     private function own(int $id): Contact

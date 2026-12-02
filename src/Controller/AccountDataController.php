@@ -194,6 +194,7 @@ final class AccountDataController extends AbstractController
                 $contact->organization = $card['organization'];
                 $contact->phone = $card['phone'];
                 $contact->notes = $card['notes'];
+                $contact->groups = $card['groups'];
                 $new[] = $contact;
             }
         }

@@ -1819,3 +1819,7 @@
 "Messages that look like spam land here. Check now and then that nothing was misjudged.": "Les messages qui ressemblent à du spam arrivent ici. Jetez un œil de temps en temps : une erreur est possible."
 "Archive a message to keep it out of your inbox without deleting it.": "Archivez un message pour le sortir de la boîte de réception sans le supprimer."
 "Snooze a message to have it come back to your inbox when you choose.": "Mettez un message en pause pour qu’il revienne dans votre boîte au moment choisi."
+"Groups": "Groupes"
+"Write to everyone in {group}": "Écrire à tout le groupe {group}"
+"Write to the group": "Écrire au groupe"
+"Separated by commas, like “Family, Team”. Type a group’s name in an address field to write to everyone in it.": "Séparés par des virgules, comme « Famille, Équipe ». Tapez le nom d’un groupe dans un champ d’adresse pour écrire à tous ses membres."

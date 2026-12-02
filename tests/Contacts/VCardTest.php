@@ -15,11 +15,20 @@ final class VCardTest extends TestCase
         $contact = new Contact('me@mail.test', 'lea@example.org', 'Léa; Martin, "Dr"');
         $contact->notes = "Ligne 1\nLigne 2 \\ fin ".str_repeat('é', 100);
         $contact->organization = 'A, B';
+        $contact->groups = ['Famille', 'Équipe; projet'];
         $text = VCard::write([$contact]);
         foreach (explode("\r\n", $text) as $line) {
             self::assertLessThanOrEqual(76, \strlen($line));
         }
-        self::assertSame([['address' => 'lea@example.org', 'name' => 'Léa; Martin, "Dr"', 'organization' => 'A, B', 'phone' => '', 'notes' => $contact->notes]], VCard::read($text));
+        self::assertSame([['address' => 'lea@example.org', 'name' => 'Léa; Martin, "Dr"', 'organization' => 'A, B', 'phone' => '', 'notes' => $contact->notes, 'groups' => ['Famille', 'Équipe; projet']]], VCard::read($text));
+    }
+
+    public function testGroupsAreTrimmedDeduplicatedAndCapped(): void
+    {
+        self::assertSame(['Équipe', 'famille'], Contact::groupsFrom(" Équipe ,, famille,ÉQUIPE,\tFamille  "));
+        self::assertSame([], Contact::groupsFrom(' , '));
+        self::assertCount(Contact::GROUPS, Contact::groupsFrom(implode(',', range(1, 30))));
+        self::assertSame(40, mb_strlen(Contact::groupsFrom(str_repeat('é', 60))[0]));
     }
 
     public function testOtherVersionsAndInjection(): void

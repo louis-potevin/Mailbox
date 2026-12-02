@@ -265,3 +265,4 @@
 "The import stopped: {reason}": "The import stopped: {reason}"
 "{added, plural, =0 {No message added} one {# message added} other {# messages added}}{skipped, plural, =0 {} other {, # already there}}{refused, plural, =0 {} other {, # unreadable}}.": "{added, plural, =0 {No message added} one {# message added} other {# messages added}}{skipped, plural, =0 {} other {, # already there}}{refused, plural, =0 {} other {, # unreadable}}."
 "{size} at most in all. For a whole mailbox:": "{size} at most in all. For a whole mailbox:"
+"Write to everyone in {group}": "Write to everyone in {group}"

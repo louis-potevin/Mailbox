@@ -37,7 +37,17 @@
         <form class="list__filter" method="get" action="{{ path('app_contacts') }}">
             {{ ux_icon('lucide:search', {class: 'icon'}) }}
             <input type="search" name="q" value="{{ search }}" placeholder="{{ 'Filter contacts'|trans }}" aria-label="{{ 'Filter contacts'|trans }}">
+            {% if group %}<input type="hidden" name="group" value="{{ group }}">{% endif %}
         </form>
+        {% if groups %}
+            <nav class="contact-groups" aria-label="{{ 'Groups'|trans }}">
+                <a class="chip chip--link{{ group ? '' : ' is-active' }}" href="{{ path('app_contacts', {q: search ?: null}) }}"{% if not group %} aria-current="page"{% endif %}>{{ 'Everyone'|trans }}</a>
+                {% for name, n in groups %}
+                    <a class="chip chip--link{{ group == name ? ' is-active' : '' }}" href="{{ path('app_contacts', {group: name, q: search ?: null}) }}"{% if group == name %} aria-current="page"{% endif %}>{{ name }} <span class="muted">{{ n }}</span></a>
+                {% endfor %}
+                {% if group %}<a class="chip chip--link chip--action" href="{{ path('app_compose', {to: contacts|map(c => c.address)|join(',')}) }}" title="{{ 'Write to everyone in {group}'|trans({group: group}) }}">{{ ux_icon('lucide:pen-line', {class: 'icon'}) }} {{ 'Write to the group'|trans }}</a>{% endif %}
+            </nav>
+        {% endif %}
         {% if contacts is empty %}
             <div class="empty">
                 {{ ux_icon('lucide:users', {class: 'icon empty__icon'}) }}
@@ -108,6 +118,12 @@
                             <label for="c-phone">{{ 'Phone'|trans }}</label>
                             <input class="input" id="c-phone" type="tel" name="phone" value="{{ selected.phone }}" maxlength="40">
                         </div>
+                    </div>
+                    <div class="field">
+                        <label for="c-groups">{{ 'Groups'|trans }}</label>
+                        <input class="input" id="c-groups" name="groups" value="{{ selected.groups|join(', ') }}" maxlength="450" list="c-groups-known" autocomplete="off" aria-describedby="c-groups-help">
+                        <datalist id="c-groups-known">{% for name in groups|keys %}<option value="{{ name }}">{% endfor %}</datalist>
+                        <p class="field__help" id="c-groups-help">{{ 'Separated by commas, like “Family, Team”. Type a group’s name in an address field to write to everyone in it.'|trans }}</p>
                     </div>
                     <div class="field">
                         <label for="c-notes">{{ 'Notes'|trans }}</label>
