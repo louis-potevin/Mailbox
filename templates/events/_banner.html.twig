@@ -19,6 +19,7 @@
         {% else %}
             {{ art.badge(ev.theme) }}
             <p class="event-bar__text" dir="auto"><strong>{{ ev.title }}</strong>{% if ev.text %} <span>{{ ev.text }}</span>{% endif %}</p>
+            {% if advent() and advent().waiting and not space() %}<a class="event-bar__link" href="{{ path('app_advent') }}">{{ ux_icon('lucide:gift', {class: 'icon', 'aria-hidden': 'true'}) }} {{ 'Today’s door is waiting'|trans }}</a>{% endif %}
             {% if ev.link %}<a class="event-bar__link" href="{{ ev.link }}" {% if ev.link starts with 'https://' %}target="_blank" rel="noopener noreferrer"{% endif %} dir="auto">{{ ev.label }}</a>{% endif %}
         {% endif %}
         {% if ev.preview %}<span class="event-preview">{{ 'Preview: only you see it'|trans }}</span>

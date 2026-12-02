@@ -100,3 +100,5 @@
 
 /* Printed pages stay plain. */
 @media print { .event-site, .event-bar, .event-badge { display: none !important; } :root[data-event] :is(.topbar, .site__head)::after { display: none; } }
+.event-bar__link { display: inline-flex; align-items: center; gap: 4px; }
+.event-bar__link .icon { width: 15px; height: 15px; }

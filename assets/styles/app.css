@@ -1391,3 +1391,39 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
 .item > .event-badge { width: 20px; height: 20px; margin: 0; filter: none; }
 .event-badge { width: 15px; height: 15px; flex: none; }
 .event-art { display: block; height: auto; }
+
+/* Advent calendar: a wall of doors, shuffled, 25 twice as big. */
+:root { --adv-wall: linear-gradient(150deg, #0f3d2a, #1f6b45 55%, #2a8a59); --adv-door: #fbf6ec; --adv-door-ink: #8f1d26; --adv-door-edge: #e7dcc6; --adv-open: #fff; --adv-open-ink: #1d2a22; --adv-gold: #f2c14e; }
+:root[data-color-mode="dark"] { --adv-wall: linear-gradient(150deg, #0a2219, #123d2a 55%, #17523a); --adv-door: #2b2620; --adv-door-ink: #ff9aa2; --adv-door-edge: #3d362d; --adv-open: #1d1f1d; --adv-open-ink: #ece8df; }
+@media (prefers-color-scheme: dark) { :root[data-color-mode="system"] { --adv-wall: linear-gradient(150deg, #0a2219, #123d2a 55%, #17523a); --adv-door: #2b2620; --adv-door-ink: #ff9aa2; --adv-door-edge: #3d362d; --adv-open: #1d1f1d; --adv-open-ink: #ece8df; } }
+.advent { container-type: inline-size; }
+.advent-doors { list-style: none; margin: 0; padding: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(118px, auto); grid-auto-flow: dense; gap: 10px; background: var(--adv-wall); border-radius: calc(var(--mb-radius) * 2); }
+.advent-door { position: relative; display: grid; align-content: space-between; gap: 6px; padding: 10px 12px; background: var(--adv-door); color: var(--adv-door-ink); border: 1px solid var(--adv-door-edge); border-radius: var(--mb-radius); box-shadow: inset 0 -3px 0 var(--adv-door-edge); }
+.advent-door--big { grid-column: span 2; grid-row: span 2; }
+.advent-door__day { font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 700; line-height: 1; }
+.advent-door--big .advent-door__day { font-size: 3.4rem; }
+.advent-door__note { font-size: 0.85em; color: color-mix(in srgb, var(--adv-door-ink) 70%, transparent); display: inline-flex; align-items: center; gap: 4px; }
+.advent-door--closed .advent-door__note .icon { opacity: 0.55; }
+.advent-door--missed { background: repeating-linear-gradient(135deg, var(--adv-door) 0 8px, color-mix(in srgb, var(--adv-door-edge) 60%, var(--adv-door)) 8px 16px); }
+.advent-door--missed .advent-door__day, .advent-door--empty .advent-door__day { opacity: 0.45; }
+.advent-door--today { border-color: var(--adv-gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--adv-gold) 55%, transparent), inset 0 -3px 0 var(--adv-door-edge); }
+.advent-door__open { width: 100%; justify-content: center; white-space: normal; }
+.advent-door--opened { background: var(--adv-open); color: var(--adv-open-ink); }
+.advent-door--opened .advent-door__day { font-size: 1.1rem; color: var(--adv-door-ink); }
+.advent-gift { display: grid; gap: 2px; }
+.advent-gift__icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--adv-gold) 30%, transparent); color: var(--adv-open-ink); }
+.advent-gift__title { font-size: 0.95em; }
+.advent-gift__note { font-size: 0.8em; color: var(--mb-text-muted); }
+.advent-kept { margin-top: 18px; }
+.advent-kept ul, .advent-rules { margin: 6px 0; padding-inline-start: 1.2em; }
+.advent-plans { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.advent-cost { font-weight: 600; }
+.advent-table .input { min-width: 0; }
+.advent-table .input--narrow { width: 6.5em; }
+.advent-table tr.is-invalid th { color: var(--mb-danger, #b3261e); }
+.nav__dot { width: 8px; height: 8px; margin-inline-start: auto; border-radius: 50%; background: var(--mb-accent); flex: none; }
+/* 24 doors and a door of four: 28 squares, 7 or 4 to a row, never a gap. */
+@container (min-width: 760px) { .advent-doors { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@container (max-width: 520px) { .advent-doors { padding: 10px; gap: 6px; grid-auto-rows: minmax(92px, auto); } .advent-door { padding: 8px; } .advent-door__day { font-size: 1.5rem; } .advent-door--big .advent-door__day { font-size: 2.6rem; } }
+@media (prefers-reduced-motion: no-preference) { .advent-door--today { animation: advent-glow 2.4s ease-in-out infinite alternate; } }
+@keyframes advent-glow { to { box-shadow: 0 0 0 6px color-mix(in srgb, var(--adv-gold) 30%, transparent), inset 0 -3px 0 var(--adv-door-edge); } }

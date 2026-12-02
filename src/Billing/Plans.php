@@ -6,6 +6,7 @@ namespace App\Billing;
 
 use App\Entity\ConnectedAccount;
 use App\Entity\Plan;
+use App\Repository\AdventClaimRepository;
 use App\Repository\ConnectedAccountRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\PlanRepository;
@@ -24,6 +25,7 @@ final class Plans
         private readonly SubscriptionRepository $subscriptions,
         private readonly ConnectedAccountRepository $accounts,
         private readonly InstanceSettingsRepository $instance,
+        private readonly AdventClaimRepository $claims,
     ) {
     }
 
@@ -43,35 +45,47 @@ final class Plans
         return (true === $subscription?->isInForce() ? $subscription->plan : null) ?? $this->plans->free();
     }
 
+    /**
+     * The plan whose options apply: the plan in force, or a better one tried
+     * thanks to the Advent calendar (its options, not its storage).
+     */
+    public function limits(string $owner): ?Plan
+    {
+        $plan = $this->of($owner);
+        $trial = null === $plan ? null : $this->claims->trial($owner, new \DateTimeImmutable());
+
+        return null !== $trial && $trial->monthly > $plan->monthly ? $trial : $plan;
+    }
+
     public function spaces(string $owner): int
     {
-        return $this->enabled() ? $this->of($owner)->spaces ?? 0 : self::SPACES_WITHOUT_PLANS;
+        return $this->enabled() ? $this->limits($owner)->spaces ?? 0 : self::SPACES_WITHOUT_PLANS;
     }
 
     /** How many other mailboxes may keep sending their messages here. */
     public function transfers(string $owner): int
     {
-        return $this->enabled() ? $this->of($owner)->transfers ?? 0 : self::SPACES_WITHOUT_PLANS;
+        return $this->enabled() ? $this->limits($owner)->transfers ?? 0 : self::SPACES_WITHOUT_PLANS;
     }
 
     public function receiveMinutes(string $owner): int
     {
-        return $this->of($owner)->receiveMinutes ?? 2;
+        return $this->limits($owner)->receiveMinutes ?? 2;
     }
 
     public function aliases(string $owner): int
     {
-        return $this->enabled() ? $this->of($owner)->aliases ?? 0 : 50;
+        return $this->enabled() ? ($this->limits($owner)->aliases ?? 0) + $this->claims->total($owner, 'aliases') : 50;
     }
 
     public function filters(string $owner): int
     {
-        return $this->enabled() ? $this->of($owner)->filters ?? 0 : 1000;
+        return $this->enabled() ? ($this->limits($owner)->filters ?? 0) + $this->claims->total($owner, 'filters') : 1000;
     }
 
     public function beta(string $owner): bool
     {
-        return !$this->enabled() || true === $this->of($owner)?->beta;
+        return !$this->enabled() || true === $this->limits($owner)?->beta;
     }
 
     /**
@@ -82,7 +96,7 @@ final class Plans
     public function apiRates(string $owner): array
     {
         $settings = $this->instance->current();
-        $plan = $this->of($owner);
+        $plan = $this->limits($owner);
 
         return [
             'minute' => $settings->apiPerMinute,
@@ -94,13 +108,13 @@ final class Plans
 
     public function api(string $owner): bool
     {
-        return !$this->enabled() || true === $this->of($owner)?->api;
+        return !$this->enabled() || true === $this->limits($owner)?->api;
     }
 
     /** Messages an account may send per hour. */
     public function sendPerHour(string $owner): int
     {
-        return $this->of($owner)->sendPerHour ?? 100;
+        return $this->limits($owner)->sendPerHour ?? 100;
     }
 
     /** Storage of a new account, in MB. */

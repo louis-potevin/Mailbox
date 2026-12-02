@@ -103,6 +103,10 @@ class InstanceSettings
     #[ORM\Column(options: ['default' => false])]
     public bool $plansEnabled = false;
 
+    /** The Advent calendar opens its doors from 1 to 25 December (Paris time). */
+    #[ORM\Column(options: ['default' => false])]
+    public bool $adventEnabled = false;
+
     #[ORM\Column(length: 3, options: ['default' => 'EUR'])]
     #[Assert\Currency]
     public string $currency = 'EUR';

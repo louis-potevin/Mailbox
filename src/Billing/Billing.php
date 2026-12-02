@@ -36,6 +36,7 @@ final readonly class Billing
         private PublicUrl $url,
         private LoggerInterface $logger,
         private \App\Repository\NotificationRepository $notifications,
+        private \App\Repository\AdventClaimRepository $claims,
     ) {
     }
 
@@ -64,12 +65,18 @@ final readonly class Billing
         // subscription through every version of the plan (see sync()).
         $promo = $plan->promo();
         $metadata = ['owner' => $owner] + ($promo > 0 ? ['discount_percent' => (string) $promo, 'discount_label' => $plan->promoLabel, 'discount_plan' => (string) $plan->id] : []);
+        // A discount of the Advent calendar, on the first payment only; one
+        // running for everyone (kept for good) is better and goes first.
+        $gift = $promo > 0 ? null : $this->claims->discount($owner, $plan, new \DateTimeImmutable());
+        if (null !== $gift) {
+            $metadata['advent_claim'] = (string) $gift->id;
+        }
         $session = $this->stripe->post('/v1/checkout/sessions', [
             'mode' => 'subscription',
             'line_items' => [['price' => $price, 'quantity' => 1]],
             'client_reference_id' => $owner,
             'subscription_data' => ['metadata' => $metadata],
-        ] + ($promo > 0 ? ['discounts' => [['coupon' => $this->coupon($plan)]]] : []) + [
+        ] + ($promo > 0 ? ['discounts' => [['coupon' => $this->coupon($plan)]]] : []) + (null !== $gift ? ['discounts' => [['coupon' => $this->adventCoupon($gift)]]] : []) + [
             'success_url' => $this->url->base().'/settings/plan?paid=1',
             'cancel_url' => $this->url->base().'/settings/plan',
             'locale' => $locale,
@@ -95,6 +102,34 @@ final readonly class Billing
         $this->plans->save($plan);
 
         return $plan->stripeCoupon;
+    }
+
+    /** A coupon for one payment, made once per gift of the Advent calendar. */
+    private function adventCoupon(\App\Entity\AdventClaim $gift): string
+    {
+        $coupon = $this->stripe->post('/v1/coupons', [
+            'percent_off' => (string) $gift->amount,
+            'duration' => 'once',
+            'name' => mb_substr('Advent −'.$gift->amount.' %', 0, 40),
+            'metadata' => ['advent_claim' => (string) $gift->id],
+        ], 'coupon-advent-'.$gift->id);
+
+        return \is_string($coupon['id'] ?? null) ? $coupon['id'] : throw new StripeException('Payment failed.');
+    }
+
+    /**
+     * Money taken off the next payment (days offered): a credit on the
+     * customer's balance, which Stripe uses before charging the card.
+     */
+    public function credit(string $owner, int $cents, string $key): void
+    {
+        $subscription = $this->paid($owner);
+        $this->stripe->post('/v1/customers/'.rawurlencode((string) $subscription->customerId).'/balance_transactions', [
+            'amount' => (string) -$cents,
+            'currency' => strtolower($this->instance->current()->currency),
+            'description' => 'Advent calendar',
+        ], $key);
+        $this->audit->record('billing.credit', $owner, ['cents' => $cents]);
     }
 
     /** Stripe's page: cards, invoices, change of plan. */
@@ -308,6 +343,7 @@ final readonly class Billing
         $price = (string) ($item['price']['id'] ?? '');
         $kept = null !== $subscription->plan && '' !== $price && \in_array($price, [$subscription->plan->stripeMonthly, $subscription->plan->stripeYearly], true);
         $previous = $subscription->plan;
+        [$previousInterval, $previousDiscount] = [$subscription->interval, $subscription->discountPercent];
         $subscription->plan = $kept ? $subscription->plan : $this->plans->byPrice($price) ?? $subscription->plan;
         // The difference was paid on Stripe's page: the choice is made.
         if (null !== $previous && null !== $subscription->plan && $previous->successor === $subscription->plan) {
@@ -332,6 +368,7 @@ final readonly class Billing
                 $this->logger->error('Discount not ended: {error}', ['error' => $e->getMessage(), 'address' => $subscription->owner]);
             }
         }
+        $this->adventDiscount($subscription, $previous, $previousInterval, $previousDiscount, $metadata, $id);
         $subscription->ending = true === ($data['cancel_at_period_end'] ?? false) || null !== ($data['cancel_at'] ?? null);
         $end = $item['current_period_end'] ?? $data['current_period_end'] ?? null;
         $subscription->periodEnd = \is_int($end) ? new \DateTimeImmutable('@'.$end) : $subscription->periodEnd;
@@ -341,7 +378,6 @@ final readonly class Billing
         $this->apply($owner);
     }
 
-    /** The storage of the plan. Never less than what is used is taken away: the mailbox is only full. */
     /** The storage of a plan changed: for those who have it. */
     public function applyToAll(Plan $plan): void
     {
@@ -352,6 +388,49 @@ final readonly class Billing
         }
     }
 
+    /** The storage changed by something else than the plan (a gift of the calendar). */
+    public function refreshQuota(string $owner): void
+    {
+        $this->apply($owner);
+    }
+
+    /**
+     * A discount of the Advent calendar used: at the first payment (its
+     * coupon was on the payment page), or now, on a move to a better plan,
+     * for the next payment. Never when the next payment would be lower than
+     * what the account paid before the move.
+     *
+     * @param array<mixed> $metadata
+     */
+    private function adventDiscount(Subscription $subscription, ?Plan $previous, string $previousInterval, int $previousDiscount, array $metadata, string $id): void
+    {
+        $taken = $this->claims->find((int) ($metadata['advent_claim'] ?? 0));
+        if (null !== $taken && $taken->owner === $subscription->owner && !$taken->used) {
+            $taken->used = true;
+            $this->claims->save($taken);
+
+            return;
+        }
+        $plan = $subscription->plan;
+        if (null === $previous || null === $plan || $previous->family() === $plan->family() || !\App\Seasonal\Advent::better($plan->family(), $previous->family())) {
+            return;
+        }
+        $gift = $this->claims->discount($subscription->owner, $plan, new \DateTimeImmutable());
+        $monthly = static fn (Plan $p, string $interval, int $percent): int => intdiv(Plan::discounted($p->price($interval), $percent) * ('year' === $interval ? 1 : 12), 12);
+        if (null === $gift || $monthly($plan, $subscription->interval, $gift->amount) <= $monthly($previous, $previousInterval, $previousDiscount)) {
+            return;
+        }
+        try {
+            $this->stripe->post('/v1/subscriptions/'.$id, ['discounts' => [['coupon' => $this->adventCoupon($gift)]], 'metadata' => ['advent_claim' => (string) $gift->id]], 'advent-move-'.$gift->id);
+            $gift->used = true;
+            $this->claims->save($gift);
+            $this->audit->record('billing.advent_discount', $subscription->owner, ['plan' => $plan->name, 'percent' => $gift->amount]);
+        } catch (StripeException $e) {
+            $this->logger->error('Advent discount not applied: {error}', ['error' => $e->getMessage(), 'address' => $subscription->owner]);
+        }
+    }
+
+    /** The storage of the plan, and what the calendar gave. Never less than what is used is taken away: the mailbox is only full. */
     private function apply(string $owner): void
     {
         $plan = $this->current->of($owner);
@@ -359,7 +438,7 @@ final readonly class Billing
             return;
         }
         try {
-            $this->agent->setQuota($owner, $plan->quotaMb);
+            $this->agent->setQuota($owner, $plan->quotaMb + $this->claims->total($owner, 'storage'));
         } catch (AgentException $e) {
             $this->logger->error('Quota not changed: {error}', ['error' => $e->getMessage(), 'address' => $owner]);
         }

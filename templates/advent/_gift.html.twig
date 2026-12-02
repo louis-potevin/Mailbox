@@ -1,0 +1,26 @@
+{# What an opened door gave: a title and a line saying where it went. #}
+{% macro gift(c) %}
+    {% set icons = {aliases: 'lucide:at-sign', filters: 'lucide:filter', storage: 'lucide:hard-drive', trial: 'lucide:sparkles', days: 'lucide:calendar-plus', discount: 'lucide:badge-percent'} %}
+    <span class="advent-gift__icon">{{ ux_icon(icons[c.kind] ?? 'lucide:gift', {class: 'icon', 'aria-hidden': 'true'}) }}</span>
+    <strong class="advent-gift__title">
+        {%- if c.kind == 'aliases' -%}{{ '{n, plural, one {# more address} other {# more addresses}}'|trans({n: c.amount}) }}
+        {%- elseif c.kind == 'filters' -%}{{ '{n, plural, one {# more filter} other {# more filters}}'|trans({n: c.amount}) }}
+        {%- elseif c.kind == 'storage' -%}{{ '{size} more storage'|trans({size: (c.amount * 1048576)|file_size}) }}
+        {%- elseif c.kind == 'trial' -%}{{ '{plan} for {n, plural, one {# day} other {# days}}'|trans({'{plan}': c.target ? c.target.name : '—', n: c.amount}) }}
+        {%- elseif c.kind == 'days' -%}{{ '{n, plural, one {# day offered} other {# days offered}}'|trans({n: c.amount}) }}
+        {%- elseif c.kind == 'discount' -%}{{ '−{percent} % on {plan}'|trans({percent: c.amount, '{plan}': c.target ? c.target.name : '—'}) }}
+        {%- endif -%}
+    </strong>
+    <span class="advent-gift__note">
+        {%- if c.kind in ['aliases', 'filters', 'storage'] -%}{{ 'Yours for good.'|trans }}
+        {%- elseif c.kind == 'trial' -%}{{ 'Its options until {date}.'|trans({date: c.until|format_datetime('medium', 'short')}) }}
+        {%- elseif c.kind == 'days' -%}
+            {%- if c.credit > 0 -%}{{ '{amount} off your next payment.'|trans({amount: c.credit|price}) }}
+            {%- elseif c.extended -%}{{ 'Your plan now runs until {date}.'|trans({date: c.extended|format_date('long')}) }}
+            {%- else -%}{{ 'Your plan has no end date: nothing to add.'|trans }}{%- endif -%}
+        {%- elseif c.kind == 'discount' -%}
+            {%- if c.used -%}{{ 'Used with your payment.'|trans }}
+            {%- else -%}{{ 'On your first payment for {plan}, until 31 December.'|trans({'{plan}': c.target ? c.target.name : '—'}) }}{%- endif -%}
+        {%- endif -%}
+    </span>
+{% endmacro %}

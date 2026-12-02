@@ -99,6 +99,7 @@
     {% endif %}
     <ul class="nav__list nav__list--tools">
         {% if not space() and (beta('schedule') or scheduled_count()) %}<li><a class="nav__item" href="{{ path('app_scheduled') }}" {% if (view ?? '') == 'scheduled' %}aria-current="page"{% endif %}>{{ ux_icon('lucide:calendar-clock', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Scheduled'|trans }}</span>{% if scheduled_count() %} <span class="nav__count">{{ scheduled_count() }}</span>{% endif %}</a></li>{% endif %}
+        {% if not space() and advent() %}<li><a class="nav__item" href="{{ path('app_advent') }}" {% if (view ?? '') == 'advent' %}aria-current="page"{% endif %}>{{ ux_icon('lucide:gift', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Advent calendar'|trans }}</span>{% if advent().waiting %} <span class="nav__dot" title="{{ 'Today’s door is waiting'|trans }}"></span>{% endif %}</a></li>{% endif %}
         <li><a class="nav__item" href="{{ path('app_contacts') }}" {% if (view ?? '') == 'contacts' %}aria-current="page"{% endif %} data-shortcut="g c">{{ ux_icon('lucide:users', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Contacts'|trans }}</span></a></li>
         <li><a class="nav__item" href="{{ path('app_cleanup') }}" {% if (view ?? '') == 'cleanup' %}aria-current="page"{% endif %}>{{ ux_icon('lucide:brush-cleaning', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Clean up'|trans }}</span></a></li>
     </ul>

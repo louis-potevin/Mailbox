@@ -1,0 +1,54 @@
+{% extends 'layout/app.html.twig' %}
+{% import 'advent/_gift.html.twig' as advent %}
+
+{% block title %}{{ 'Advent calendar'|trans }} · {{ instance().name }}{% endblock %}
+{% block sidebar %}{{ include('mailbox/_sidebar.html.twig') }}{% endblock %}
+{% block main_class %}main--page{% endblock %}
+
+{% block content %}
+<div class="page page--wide advent">
+    <header class="page__head">
+        <h1>{{ 'Advent calendar'|trans }}</h1>
+        <p class="page__intro">{{ 'One door a day until 25 December. Each opens on its day only, Paris time: come back tomorrow for the next one.'|trans }}</p>
+    </header>
+
+    {# Shuffled like a calendar on a wall; the order is the same for everyone. #}
+    {% set order = [7, 15, 2, 21, 11, 4, 18, 25, 9, 1, 23, 13, 6, 17, 3, 20, 10, 24, 14, 5, 19, 8, 22, 12, 16] %}
+    <ol class="advent-doors">
+        {% for day in order %}
+            {% set claim = opened[day] ?? null %}
+            {% set state = claim ? 'opened' : (day == today ? (doors[day] ? 'today' : 'empty') : (day < today ? 'missed' : 'closed')) %}
+            <li class="advent-door advent-door--{{ state }}{{ day == 25 ? ' advent-door--big' }}" id="door-{{ day }}">
+                <span class="advent-door__day" aria-hidden="true">{{ day }}</span>
+                {% if state == 'opened' %}
+                    <div class="advent-gift"><span class="visually-hidden">{{ '{day} December'|trans({day: day}) }}:</span> {{ advent.gift(claim) }}</div>
+                {% elseif state == 'today' %}
+                    <form method="post" action="{{ path('app_advent_open', {day: day}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('advent') }}">
+                        <button class="button button--primary advent-door__open">{{ ux_icon('lucide:gift', {class: 'icon', 'aria-hidden': 'true'}) }} {{ 'Open the door of {day} December'|trans({day: day}) }}</button>
+                    </form>
+                {% elseif state == 'missed' %}
+                    <span class="advent-door__note">{{ 'Missed'|trans }}<span class="visually-hidden">: {{ '{day} December'|trans({day: day}) }}</span></span>
+                {% elseif state == 'empty' %}
+                    <span class="advent-door__note">{{ 'Nothing today'|trans }}</span>
+                {% else %}
+                    <span class="advent-door__note">{{ ux_icon('lucide:lock', {class: 'icon', 'aria-hidden': 'true'}) }}<span class="visually-hidden">{{ 'Opens on {day} December'|trans({day: day}) }}</span></span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+
+    {% if trial or kept.aliases or kept.filters or kept.storage %}
+        <section class="setting advent-kept">
+            <h2>{{ 'What the calendar gave you'|trans }}</h2>
+            <ul>
+                {% if trial %}<li>{{ 'You are trying {plan}: its options are yours for now.'|trans({'{plan}': trial.name}) }}</li>{% endif %}
+                {% if kept.aliases %}<li>{{ '{n, plural, one {# more address} other {# more addresses}}'|trans({n: kept.aliases}) }}</li>{% endif %}
+                {% if kept.filters %}<li>{{ '{n, plural, one {# more filter} other {# more filters}}'|trans({n: kept.filters}) }}</li>{% endif %}
+                {% if kept.storage %}<li>{{ '{size} more storage'|trans({size: (kept.storage * 1048576)|file_size}) }}</li>{% endif %}
+            </ul>
+            <p class="field__help"><a href="{{ path('app_settings_plan') }}">{{ 'See your plan'|trans }}</a></p>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

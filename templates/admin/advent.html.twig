@@ -1,0 +1,74 @@
+{% extends 'admin/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+
+{% block title %}{{ 'Advent calendar'|trans }} · {{ parent() }}{% endblock %}
+
+{% block admin %}
+    {% set kind_names = {aliases: 'More addresses', filters: 'More filters', storage: 'More storage (MB)', trial: 'Try a better plan (days)', days: 'Days offered', discount: 'Discount on a better plan (%)'} %}
+    <header class="page__head"><h1>{{ 'Advent calendar'|trans }}</h1>
+        <p class="page__intro">{{ 'From 1 to 25 December, one door a day, Paris time. A door opens on its day only: before, it is closed; after, it is missed. Each plan has its own calendar.'|trans }}</p></header>
+
+    <form class="form" method="post" action="{{ path('app_admin_advent_settings') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+        <section class="setting">
+            {{ forms.toggle('enabled', 'Open the calendar in December', settings.adventEnabled, settings.plansEnabled ? 'Accounts see it in the mailbox from 1 to 25 December.' : 'Plans must be turned on: the calendar gives according to them.') }}
+            <div class="form__actions"><button class="button button--small">{{ 'Save'|trans }}</button></div>
+        </section>
+    </form>
+
+    <section class="setting">
+        <h2>{{ 'Why it costs nothing'|trans }}</h2>
+        <ul class="advent-rules">
+            <li>{{ 'Addresses, filters and storage are kept for good: they cost close to nothing.'|trans }}</li>
+            <li>{{ 'A trial lends the options of a better plan for a few days, not its storage.'|trans }}</li>
+            <li>{{ 'Days offered are taken off the next payment of accounts that pay, at most 18 in all (5 % of a year).'|trans }}</li>
+            <li>{{ 'A discount only lowers a payment higher than the one made today: the first payment, or a move to a better plan. Used before 31 December, once.'|trans }}</li>
+        </ul>
+    </section>
+
+    {% if plans is empty %}
+        <p class="item__meta">{{ 'No plan is sold yet.'|trans }}</p>
+    {% else %}
+        <nav class="segmented advent-plans" aria-label="{{ 'Plans'|trans }}">
+            {% for p in plans %}<a class="button button--small {{ p.id == plan.id ? 'button--primary' : 'button--ghost' }}" href="{{ path('app_admin_advent', {plan: p.id}) }}" {% if p.id == plan.id %}aria-current="page"{% endif %}>{{ p.name }}</a>{% endfor %}
+        </nav>
+
+        <section class="setting">
+            <h2>{{ 'Calendar of {plan}'|trans({'{plan}': plan.name}) }}</h2>
+            {% if cost.days > 0 %}
+                <p class="advent-cost">{{ '{days, plural, one {# day offered} other {# days offered}}: at most {month} for an account paying monthly, {year} for one paying yearly ({share} % of a year).'|trans({days: cost.days, month: cost.month|price, year: cost.year|price, share: cost.share|format_number}) }}</p>
+            {% else %}
+                <p class="advent-cost">{{ 'No day offered: this calendar costs close to nothing.'|trans }}</p>
+            {% endif %}
+            {{ forms.error(errors, 0) }}
+            <form method="post" action="{{ path('app_admin_advent_plan', {id: plan.id}) }}" data-turbo-confirm="{{ 'Replace the 25 doors with the suggested calendar?'|trans }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                <button class="button button--small" name="suggest" value="1">{{ ux_icon('lucide:sparkles', {class: 'icon'}) }} {{ 'Fill with a suggested calendar'|trans }}</button>
+            </form>
+
+            <form class="form" method="post" action="{{ path('app_admin_advent_plan', {id: plan.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                <table class="table advent-table">
+                    <thead><tr><th scope="col">{{ 'Day'|trans }}</th><th scope="col">{{ 'Gift'|trans }}</th><th scope="col">{{ 'How much'|trans }}</th><th scope="col">{{ 'Plan'|trans }}</th></tr></thead>
+                    <tbody>
+                    {% for day in 1..25 %}
+                        {% set g = gifts[day] ?? null %}
+                        {% set row = rows[day] ?? {kind: g ? g.kind : '', amount: g ? g.amount : '', target: g and g.target ? g.target.id : ''} %}
+                        <tr {% if errors[day] is defined %}class="is-invalid"{% endif %}>
+                            <th scope="row">{{ day }}{% if day == 25 %} ★{% endif %}</th>
+                            <td><select class="input" name="doors[{{ day }}][kind]" aria-label="{{ 'Gift of day {day}'|trans({day: day}) }}">
+                                <option value="">—</option>
+                                {% for k in kinds %}{% if not (k == 'days' and plan.isFree) and not (k in ['trial', 'discount'] and better is empty) %}<option value="{{ k }}" {{ row.kind == k ? 'selected' }}>{{ kind_names[k]|trans }}</option>{% endif %}{% endfor %}
+                            </select>{{ forms.error(errors, day) }}</td>
+                            <td><input class="input input--narrow" type="number" name="doors[{{ day }}][amount]" value="{{ row.amount }}" min="1" max="5120" aria-label="{{ 'How much, day {day}'|trans({day: day}) }}"></td>
+                            <td>{% if better is not empty %}<select class="input" name="doors[{{ day }}][target]" aria-label="{{ 'Plan of day {day}'|trans({day: day}) }}"><option value="">—</option>{% for b in better %}<option value="{{ b.id }}" {{ row.target == b.id ? 'selected' }}>{{ b.name }}</option>{% endfor %}</select>{% endif %}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                <p class="field__help">{{ 'Limits: addresses 1–5, filters 1–50, storage 100–5120 MB, trial 1–14 days, days offered 1–7, discount 5–50 %. The plan column is used by trials and discounts only.'|trans }}</p>
+                <div class="form__actions"><button class="button button--primary">{{ 'Save'|trans }}</button></div>
+            </form>
+        </section>
+    {% endif %}
+{% endblock %}
