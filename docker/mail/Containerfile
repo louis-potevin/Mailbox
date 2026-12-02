@@ -1,5 +1,6 @@
 # Mail server for Mailbox: Postfix (SMTP), Dovecot (IMAP, LMTP, SASL, Sieve),
-# Rspamd (spam, DKIM, limits) and the agent the web application talks to.
+# Rspamd (spam, DKIM, limits), ClamAV (viruses) and the agent the web
+# application talks to.
 # Mirrors the setup described in docs/mail-server.md for a Debian host.
 FROM docker.io/library/golang:1-trixie AS agent
 WORKDIR /src
@@ -12,6 +13,7 @@ FROM docker.io/library/debian:trixie-slim
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       postfix dovecot-imapd dovecot-lmtpd dovecot-sieve dovecot-auth-lua lua-luaossl rspamd valkey-server \
+      clamav-daemon clamav-freshclam fangfrisch \
       ca-certificates openssl procps \
  && rm -rf /var/lib/apt/lists/*
 
@@ -27,10 +29,13 @@ COPY sieve/ /etc/dovecot/sieve/
 COPY postfix/main.cf postfix/master.cf /etc/postfix/
 COPY rspamd/ /etc/rspamd/local.d/
 COPY rspamd-lua/ /etc/rspamd/lua.local.d/
+COPY clamav/clamd.conf clamav/freshclam.conf /etc/clamav/
+COPY clamav/fangfrisch.conf /etc/fangfrisch.conf
 COPY mailbox-user entrypoint.sh /usr/local/bin/
 RUN sievec /etc/dovecot/sieve/before.sieve
 
 # Users, keys, settings and mail live in volumes; see entrypoint.sh.
-VOLUME ["/var/lib/mailbox", "/var/mail/vhosts"]
+# Virus signatures are kept between restarts: a fresh download is ~300 MB.
+VOLUME ["/var/lib/mailbox", "/var/mail/vhosts", "/var/lib/clamav"]
 EXPOSE 25 587 993
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

@@ -144,6 +144,24 @@ of a shared machine (`read -rs p; echo "$p" | mailbox-user add ...`).
 DKIM signs outgoing mail so that receivers can check it really comes from
 your domain. See [`docs/dkim.md`](dkim.md).
 
+## 7b. Virus scanning
+
+```sh
+apt install clamav-daemon clamav-freshclam fangfrisch
+cp docker/mail/clamav/clamd.conf docker/mail/clamav/freshclam.conf /etc/clamav/
+cp docker/mail/clamav/fangfrisch.conf /etc/fangfrisch.conf
+cp docker/mail/rspamd/antivirus*.conf docker/mail/rspamd/force_actions.conf \
+   docker/mail/rspamd/mime_types.conf /etc/rspamd/local.d/
+sudo -u clamav fangfrisch --conf /etc/fangfrisch.conf initdb
+systemctl restart clamav-freshclam clamav-daemon rspamd
+```
+
+Fangfrisch then needs a timer (every 30 minutes: `fangfrisch --conf
+/etc/fangfrisch.conf refresh`, as the `clamav` user). Test with the EICAR file:
+the message must be refused with "it contains malware". The web application
+asks the same daemon (`MAILBOX_CLAMD=tcp://127.0.0.1:3310`) before it shows a
+file.
+
 ## 8. Firewall
 
 Open 25, 587 and 993 (and 80 for certificate renewals). Nothing else is

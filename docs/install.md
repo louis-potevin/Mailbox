@@ -7,6 +7,9 @@
   block it: receiving is then impossible, and sending needs a relay
   (Administration › Mail server › Relay host).
 - A reverse proxy with HTTPS (Caddy, nginx, Traefik) for the web interface.
+- About 3 GB of memory: ClamAV, which reads every message for malware, takes
+  2 GB on its own. On a smaller machine set `ANTIVIRUS=off` and `CLAMD=` in
+  `.env.compose`; mail is then not scanned.
 
 ## 1. Configure
 
@@ -18,6 +21,10 @@ cp .env.compose.example .env.compose
 Fill in `.env.compose`: your domain, the server's name, the administrators,
 and two secrets (`openssl rand -hex 32` each). Leave `MAIL_OUTBOUND=no` for
 now: nothing can leave the server.
+
+At the first start the mail server downloads the virus signatures (about
+300 MB, one or two minutes); until they are ready, incoming mail is
+deferred and senders try again.
 
 ## 2. TLS certificate of the mail server
 
@@ -79,7 +86,7 @@ details; they depend on your country and are not included.
 Keep a copy of `.env.compose` apart: `APP_SECRET` cannot be replaced.
 
 Back up the `state` (accounts, keys), `mail` and `app` (preferences, contacts)
-volumes. To update: `git pull`, then `up -d --build`; the database is migrated
+volumes (`clamav` only holds signatures: no need). To update: `git pull`, then `up -d --build`; the database is migrated
 at start.
 
 ## Webmail for an existing provider

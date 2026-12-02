@@ -8,10 +8,13 @@
 #                        can leave a development machine by mistake.
 #   MAILBOX_AGENT_TOKEN  secret shared with the web application; without it
 #                        the agent does not start
+#   MAIL_ANTIVIRUS       "off" leaves ClamAV out (it needs about 2 GB of
+#                        memory). Otherwise every message is scanned, and none
+#                        is accepted while the scanner is not ready.
 set -euo pipefail
 
 : "${MAIL_DOMAIN:?MAIL_DOMAIN is required}"
-export MAIL_DOMAIN MAIL_HOSTNAME="${MAIL_HOSTNAME:-$MAIL_DOMAIN}" MAIL_OUTBOUND="${MAIL_OUTBOUND:-no}"
+export MAIL_DOMAIN MAIL_HOSTNAME="${MAIL_HOSTNAME:-$MAIL_DOMAIN}" MAIL_OUTBOUND="${MAIL_OUTBOUND:-no}" MAIL_ANTIVIRUS="${MAIL_ANTIVIRUS:-on}"
 state=/var/lib/mailbox
 
 # Users, certificate, keys and settings persist in the state volume.
@@ -67,6 +70,18 @@ chown vmail:vmail /var/mail/vhosts
 install -d -o valkey -g valkey "$state/valkey"
 rm -f /run/dovecot/master.pid /var/spool/postfix/pid/master.pid
 
+# Virus signatures: ClamAV's own, then Sanesecurity and URLhaus. The first
+# download takes a minute or two; until clamd answers, Rspamd defers mail.
+if [ "$MAIL_ANTIVIRUS" = off ]; then
+  rm -f /etc/rspamd/local.d/antivirus.conf
+else
+  install -d -o clamav -g clamav /run/clamav /var/log/clamav /var/lib/clamav
+  if ! ls /var/lib/clamav/main.c[lv]d >/dev/null 2>&1; then
+    freshclam --foreground --stdout --quiet || echo "freshclam: no signatures yet, retrying in the background" >&2
+  fi
+  [ -s /var/lib/clamav/fangfrisch.sqlite ] || setpriv --reuid=clamav --regid=clamav --clear-groups fangfrisch --conf /etc/fangfrisch.conf initdb
+fi
+
 # Every service in the foreground of this script: if one dies, the container
 # stops (and is restarted) instead of running half broken.
 pids=()
@@ -76,6 +91,11 @@ run dovecot -F
 run rspamd -f -u _rspamd -g _rspamd
 run postfix start-fg
 if [ -n "${MAILBOX_AGENT_TOKEN:-}" ]; then run mailbox-agent serve; fi
+if [ "$MAIL_ANTIVIRUS" != off ]; then
+  run freshclam --daemon --foreground
+  run bash -c 'until ls /var/lib/clamav/main.c[lv]d >/dev/null 2>&1; do sleep 15; done; exec clamd --foreground'
+  run setpriv --reuid=clamav --regid=clamav --clear-groups bash -c 'while :; do fangfrisch --conf /etc/fangfrisch.conf refresh || true; sleep 1800; done'
+fi
 trap 'kill "${pids[@]}" 2>/dev/null || true' TERM INT
 wait -n || true
 kill "${pids[@]}" 2>/dev/null || true

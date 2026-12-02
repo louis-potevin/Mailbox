@@ -11,8 +11,10 @@ services:
       MAIL_HOSTNAME: ${MAIL_HOSTNAME:?}
       MAIL_OUTBOUND: ${MAIL_OUTBOUND:-no}
       MAILBOX_AGENT_TOKEN: ${AGENT_TOKEN:?}
+      # "off" leaves the virus scanner out (it needs about 2 GB of memory).
+      MAIL_ANTIVIRUS: ${ANTIVIRUS:-on}
     ports: ["25:25", "587:587", "993:993", "${WEB_BIND:-127.0.0.1:8000}:8000"]
-    volumes: ["state:/var/lib/mailbox", "mail:/var/mail/vhosts"]
+    volumes: ["state:/var/lib/mailbox", "mail:/var/mail/vhosts", "clamav:/var/lib/clamav"]
     stop_grace_period: 30s
 
   web:
@@ -37,6 +39,8 @@ services:
       MAILBOX_TLS_VERIFY: ${TLS_VERIFY:-1}
       MAILBOX_AGENT_URL: http://127.0.0.1:8025
       MAILBOX_AGENT_TOKEN: ${AGENT_TOKEN}
+      # Empty when ANTIVIRUS=off: the web application then checks nothing.
+      MAILBOX_CLAMD: ${CLAMD-tcp://127.0.0.1:3310}
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
       MAILBOX_URL: ${URL:?}
       DATABASE_URL: ${DATABASE_URL:-sqlite:////app/var/data_prod.db}
@@ -47,4 +51,4 @@ services:
       MAILBOX_DELETION_DAYS: ${DELETION_DAYS:-14}
     volumes: ["app:/app/var", "caddy:/data"]
 
-volumes: {state: , mail: , app: , caddy: }
+volumes: {state: , mail: , app: , caddy: , clamav: }

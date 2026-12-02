@@ -48,6 +48,7 @@ case "${1:-}" in
         -e MAIL_DOMAIN="$MAIL_DOMAIN" -e MAILBOX_AGENT_TOKEN="$(agent_token)" \
         -v mailbox-state:/var/lib/mailbox \
         -v mailbox-mail:/var/mail/vhosts \
+        -v mailbox-clamav:/var/lib/clamav \
         localhost/mailbox-mail:dev >/dev/null
     fi
     [ -d "$root/vendor" ] || "$0" composer install --no-interaction
@@ -68,7 +69,7 @@ case "${1:-}" in
   down) podman pod stop "$POD" >/dev/null && echo stopped ;;
   destroy)
     podman pod rm -f "$POD" >/dev/null 2>&1 || true
-    podman volume rm -f mailbox-state mailbox-mail mailbox-composer-cache >/dev/null 2>&1 || true
+    podman volume rm -f mailbox-state mailbox-mail mailbox-clamav mailbox-composer-cache >/dev/null 2>&1 || true
     echo "pod and volumes removed"
     ;;
   user) shift; podman exec -i mailbox-mail mailbox-user "$@" ;;
