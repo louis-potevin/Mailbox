@@ -1,0 +1,4 @@
+{# The air of the event running: snow, confetti, hearts… Decoration only. #}
+{%- set ev = site_event() -%}
+{%- set kind = ev ? {christmas: 'snow', newyear: 'confetti', valentine: 'hearts', easter: 'petals', summer: 'bubbles', halloween: 'bats'}[ev.theme] ?? null : null -%}
+{%- if kind -%}<div class="event-ambient event-ambient--{{ kind }}" aria-hidden="true">{% for i in 1..14 %}<i></i>{% endfor %}</div>{%- endif -%}

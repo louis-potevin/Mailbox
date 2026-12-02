@@ -1,7 +1,9 @@
 <turbo-frame id="reader" data-turbo-action="advance">
     {% if message is null %}
         <div class="bar"></div>
+        {{ include('events/_ambient.html.twig') }}
         <div class="reader__placeholder">
+            {% if site_event() %}{% import 'events/_art.html.twig' as event_art %}<div class="reader__event">{{ event_art.art(site_event().theme) }}<p class="reader__event-title">{{ site_event().title }}</p></div>{% endif %}
             {% if gone|default(false) %}<p>{{ 'This message was moved or deleted.'|trans }}</p>{% endif %}
             <p>{{ (current ?? null) and current.total == 0 ? '' : (current ?? null) ? (current.unseen ? '{n, plural, one {# unread message} other {# unread messages}}'|trans({n: current.unseen}) : 'Nothing unread'|trans) : 'Select a message to read it'|trans }}</p>
             {% if user_settings().keyboardShortcuts and not ((current ?? null) and current.total == 0) %}<p class="reader__hint"><kbd>j</kbd> <kbd>k</kbd> {{ 'move ·'|trans }} <kbd>o</kbd> {{ 'open ·'|trans }} <kbd>c</kbd> {{ 'write ·'|trans }} <kbd>?</kbd> {{ 'all shortcuts'|trans }}</p>{% endif %}

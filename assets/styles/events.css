@@ -102,3 +102,213 @@
 @media print { .event-site, .event-bar, .event-badge { display: none !important; } :root[data-event] :is(.topbar, .site__head)::after { display: none; } }
 .event-bar__link { display: inline-flex; align-items: center; gap: 4px; }
 .event-bar__link .icon { width: 15px; height: 15px; }
+
+.reader__event-title { margin: 0 0 10px; font-size: 1.7rem; line-height: 1.15; color: var(--mb-text); }
+
+/* ==== identity: generated, do not edit by hand ==== */
+
+/* Display faces (OFL / Apache), only downloaded while their event runs. */
+@font-face { font-family: "Mailbox Christmas"; font-weight: 700; font-display: swap; src: url("../fonts/events/mountains-of-christmas-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mailbox New Year"; font-weight: 400; font-display: swap; src: url("../fonts/events/limelight-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mailbox New Year"; font-weight: 400; font-display: swap; src: url("../fonts/events/limelight-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Mailbox Valentine"; font-weight: 700; font-display: swap; src: url("../fonts/events/dancing-script-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mailbox Valentine"; font-weight: 700; font-display: swap; src: url("../fonts/events/dancing-script-latin-ext-700.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Mailbox Easter"; font-weight: 600; font-display: swap; src: url("../fonts/events/fredoka-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mailbox Easter"; font-weight: 600; font-display: swap; src: url("../fonts/events/fredoka-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Mailbox Summer"; font-weight: 400; font-display: swap; src: url("../fonts/events/pacifico-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mailbox Summer"; font-weight: 400; font-display: swap; src: url("../fonts/events/pacifico-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Mailbox Halloween"; font-weight: 400; font-display: swap; src: url("../fonts/events/creepster-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mailbox Black Friday"; font-weight: 400; font-display: swap; src: url("../fonts/events/anton-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mailbox Black Friday"; font-weight: 400; font-display: swap; src: url("../fonts/events/anton-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* The ribbon becomes the edge of each event, below the header. */
+:root[data-event] :is(.topbar, .site__head)::after { height: var(--ev-edge-h, 10px); bottom: calc(-1 * var(--ev-edge-h, 10px)); background: var(--ev-edge) repeat-x left top / auto 100%; z-index: 4; }
+:root[data-event] .topbar { z-index: 3; }
+
+/* ---- christmas */
+:root[data-event="christmas"] { --ev-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10' width='24' height='10'%3E%3Crect width='24' height='10' fill='%23b8262f'/%3E%3Cpath d='M0 2.5l6 5 6-5 6 5 6-5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='6' cy='2' r='1' fill='%23fff'/%3E%3Ccircle cx='18' cy='2' r='1' fill='%23fff'/%3E%3C/svg%3E"); --ev-edge-h: 10px; --ev-display: 'Mailbox Christmas', var(--mb-font, "IBM Plex Sans"), sans-serif; }
+:root[data-event="christmas"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #123d2b; --mb-text: #f4efe3; --mb-text-muted: #a9c2b2; --mb-border: #1f5a40; --mb-surface: #184a32; --mb-bg: #184a32; --mb-accent-soft: #24573c; --mb-selection: #2d6a4b; --mb-accent: #ff8f96; --mb-accent-text: #2a0a0d; --mb-focus: #ff8f96; color: var(--mb-text); }
+:root[data-event="christmas"] .site__head { background: var(--mb-sidebar); }
+:root[data-event="christmas"] body, :root[data-event="christmas"] .site { background-color: #fbf8f2; }
+:root[data-event="christmas"][data-color-mode="dark"] :is(body, .site) { background-color: #141a16; }
+@media (prefers-color-scheme: dark) { :root[data-event="christmas"][data-color-mode="system"] :is(body, .site) { background-color: #141a16; } }
+:root[data-event="christmas"] :is(.brand > span, .site__head .brand, .page__head h1, .hero h1, .event-site__title, .reader__event-title) { font-family: var(--ev-display); font-weight: 400; letter-spacing: 0; }
+:root[data-event="christmas"] .page__head h1 { font-size: calc(1em * 1.12); }
+:root[data-event="christmas"] .event-site__title { font-size: calc(clamp(1.35rem, 3vw, 1.9rem) * 1.12 * 1.15); }
+:root[data-event="christmas"] .reader__event-title { font-size: calc(1.7rem * 1.12); }
+:root[data-event="christmas"] .hero h1 { font-size: calc(clamp(2.5rem, 6vw, 4.25rem) * 1.12); line-height: 1.1; }
+:root[data-event="christmas"] .button--primary { background: #b8262f; border-color: #8f1d26; box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.18); }
+
+/* ---- newyear */
+:root[data-event="newyear"] { --ev-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10' width='24' height='10'%3E%3Crect width='24' height='10' fill='%230e1330'/%3E%3Cpath d='M0 0a12 9.5 0 0 0 24 0z' fill='%23d4a017'/%3E%3Cpath d='M12 0L3 6M12 0l-4 8.6M12 0v9.5M12 0l4 8.6M12 0l9 6' stroke='%230e1330' stroke-width='1'/%3E%3C/svg%3E"); --ev-edge-h: 10px; --ev-display: 'Mailbox New Year', var(--mb-font, "IBM Plex Sans"), sans-serif; }
+:root[data-event="newyear"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #0e1330; --mb-text: #f6f0dc; --mb-text-muted: #a8a9c8; --mb-border: #272d5c; --mb-surface: #151b44; --mb-bg: #151b44; --mb-accent-soft: #202758; --mb-selection: #2a3266; --mb-accent: #f2c14e; --mb-accent-text: #1d1500; --mb-focus: #f2c14e; color: var(--mb-text); }
+:root[data-event="newyear"] .site__head { background: var(--mb-sidebar); }
+:root[data-event="newyear"] body, :root[data-event="newyear"] .site { background-color: #f7f6fb; }
+:root[data-event="newyear"][data-color-mode="dark"] :is(body, .site) { background-color: #0b0e22; }
+@media (prefers-color-scheme: dark) { :root[data-event="newyear"][data-color-mode="system"] :is(body, .site) { background-color: #0b0e22; } }
+:root[data-event="newyear"] :is(.brand > span, .site__head .brand, .page__head h1, .hero h1, .event-site__title, .reader__event-title) { font-family: var(--ev-display); font-weight: 400; letter-spacing: 0.02em; }
+:root[data-event="newyear"] .page__head h1 { font-size: calc(1em * 1.04); }
+:root[data-event="newyear"] .event-site__title { font-size: calc(clamp(1.35rem, 3vw, 1.9rem) * 1.04 * 1.15); }
+:root[data-event="newyear"] .reader__event-title { font-size: calc(1.7rem * 1.04); }
+:root[data-event="newyear"] .hero h1 { font-size: calc(clamp(2.5rem, 6vw, 4.25rem) * 1.04); line-height: 1.1; }
+:root[data-event="newyear"] .button--primary { background: linear-gradient(180deg, #f5d27a, #c99412); border-color: #a9790c; color: #1d1500; }
+:root[data-event="newyear"] .brand > span { background: linear-gradient(90deg, #f7e3a1, #d4a017 45%, #fff2c4 60%, #c99412); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---- valentine */
+:root[data-event="valentine"] { --ev-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 9' width='20' height='9'%3E%3Cpath d='M0 0h20a10 9 0 0 1-20 0z' fill='%23f29ab5'/%3E%3Ccircle cx='10' cy='4' r='1.6' fill='%23fff'/%3E%3Ccircle cx='5' cy='2.2' r='1.1' fill='%23fff'/%3E%3Ccircle cx='15' cy='2.2' r='1.1' fill='%23fff'/%3E%3C/svg%3E"); --ev-edge-h: 9px; --ev-display: 'Mailbox Valentine', var(--mb-font, "IBM Plex Sans"), sans-serif; }
+:root[data-event="valentine"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #fff0f3; --mb-text: #4a1426; --mb-text-muted: #9b5a6e; --mb-border: #f6c9d4; --mb-surface: #ffffff; --mb-bg: #ffffff; --mb-accent-soft: #fde1e8; --mb-selection: #fcd5de; --mb-accent: #c2185b; --mb-accent-text: #fff; --mb-focus: #c2185b; color: var(--mb-text); }
+:root[data-event="valentine"] .site__head { background: var(--mb-sidebar); }
+:root[data-event="valentine"] body, :root[data-event="valentine"] .site { background-color: #fff8fa; }
+:root[data-event="valentine"][data-color-mode="dark"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #2a1119; --mb-text: #ffe3ea; --mb-text-muted: #d49aaa; --mb-border: #4a2030; --mb-surface: #331520; --mb-bg: #331520; --mb-accent-soft: #43192a; --mb-selection: #55203a; --mb-accent: #ff7aa8; --mb-accent-text: #2a0614; --mb-focus: #ff7aa8; }
+@media (prefers-color-scheme: dark) { :root[data-event="valentine"][data-color-mode="system"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #2a1119; --mb-text: #ffe3ea; --mb-text-muted: #d49aaa; --mb-border: #4a2030; --mb-surface: #331520; --mb-bg: #331520; --mb-accent-soft: #43192a; --mb-selection: #55203a; --mb-accent: #ff7aa8; --mb-accent-text: #2a0614; --mb-focus: #ff7aa8; } }
+:root[data-event="valentine"][data-color-mode="dark"] :is(body, .site) { background-color: #1c0f14; }
+@media (prefers-color-scheme: dark) { :root[data-event="valentine"][data-color-mode="system"] :is(body, .site) { background-color: #1c0f14; } }
+:root[data-event="valentine"] :is(.brand > span, .site__head .brand, .page__head h1, .hero h1, .event-site__title, .reader__event-title) { font-family: var(--ev-display); font-weight: 400; letter-spacing: 0; }
+:root[data-event="valentine"] .page__head h1 { font-size: calc(1em * 1.22); }
+:root[data-event="valentine"] .event-site__title { font-size: calc(clamp(1.35rem, 3vw, 1.9rem) * 1.22 * 1.15); }
+:root[data-event="valentine"] .reader__event-title { font-size: calc(1.7rem * 1.22); }
+:root[data-event="valentine"] .hero h1 { font-size: calc(clamp(2.5rem, 6vw, 4.25rem) * 1.22); line-height: 1.1; }
+:root[data-event="valentine"] .button--primary { border-radius: 999px; }
+
+/* ---- easter */
+:root[data-event="easter"] { --ev-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 14' width='64' height='14'%3E%3Cpath d='M0 1.5Q32 4 64 1.5' fill='none' stroke='%239a8f7a' stroke-width='1'/%3E%3Cpath d='M3 2h12l-6 11z' fill='%23c9b6f2'/%3E%3Cpath d='M19 2.6h12l-6 11z' fill='%23a9e2bd'/%3E%3Cpath d='M35 2.6h12l-6 11z' fill='%23ffe08a'/%3E%3Cpath d='M51 2h12l-6 11z' fill='%23ffbfd0'/%3E%3C/svg%3E"); --ev-edge-h: 14px; --ev-display: 'Mailbox Easter', var(--mb-font, "IBM Plex Sans"), sans-serif; }
+:root[data-event="easter"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #f4fbec; --mb-text: #2f3b1e; --mb-text-muted: #6f7d5b; --mb-border: #d9ecc4; --mb-surface: #ffffff; --mb-bg: #ffffff; --mb-accent-soft: #e6f4d6; --mb-selection: #dff0cb; --mb-accent: #6a4bc4; --mb-accent-text: #fff; --mb-focus: #6a4bc4; color: var(--mb-text); }
+:root[data-event="easter"] .site__head { background: var(--mb-sidebar); }
+:root[data-event="easter"] body, :root[data-event="easter"] .site { background-color: #fbfdf7; }
+:root[data-event="easter"][data-color-mode="dark"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #1b2414; --mb-text: #eef6e4; --mb-text-muted: #a5b394; --mb-border: #2e3d22; --mb-surface: #222d19; --mb-bg: #222d19; --mb-accent-soft: #2b3a20; --mb-selection: #34472a; --mb-accent: #b9a2ff; --mb-accent-text: #1a1033; --mb-focus: #b9a2ff; }
+@media (prefers-color-scheme: dark) { :root[data-event="easter"][data-color-mode="system"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #1b2414; --mb-text: #eef6e4; --mb-text-muted: #a5b394; --mb-border: #2e3d22; --mb-surface: #222d19; --mb-bg: #222d19; --mb-accent-soft: #2b3a20; --mb-selection: #34472a; --mb-accent: #b9a2ff; --mb-accent-text: #1a1033; --mb-focus: #b9a2ff; } }
+:root[data-event="easter"][data-color-mode="dark"] :is(body, .site) { background-color: #141911; }
+@media (prefers-color-scheme: dark) { :root[data-event="easter"][data-color-mode="system"] :is(body, .site) { background-color: #141911; } }
+:root[data-event="easter"] :is(.brand > span, .site__head .brand, .page__head h1, .hero h1, .event-site__title, .reader__event-title) { font-family: var(--ev-display); font-weight: 400; letter-spacing: 0; }
+:root[data-event="easter"] .page__head h1 { font-size: calc(1em * 1.05); }
+:root[data-event="easter"] .event-site__title { font-size: calc(clamp(1.35rem, 3vw, 1.9rem) * 1.05 * 1.15); }
+:root[data-event="easter"] .reader__event-title { font-size: calc(1.7rem * 1.05); }
+:root[data-event="easter"] .hero h1 { font-size: calc(clamp(2.5rem, 6vw, 4.25rem) * 1.05); line-height: 1.1; }
+:root[data-event="easter"] .button--primary { border-radius: 999px; }
+
+/* ---- summer */
+:root[data-event="summer"] { --ev-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' width='40' height='10'%3E%3Cpath d='M0 0h40v4.5q-5 4.5-10 0t-10 0-10 0-10 0z' fill='%2319a7c9'/%3E%3Cpath d='M0 4.5q5-3 10 0t10 0 10 0 10 0' fill='none' stroke='%23fff' stroke-opacity='.8' stroke-width='1.2'/%3E%3C/svg%3E"); --ev-edge-h: 10px; --ev-display: 'Mailbox Summer', var(--mb-font, "IBM Plex Sans"), sans-serif; }
+:root[data-event="summer"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #eaf7fb; --mb-text: #0c3a4a; --mb-text-muted: #4c7a88; --mb-border: #c4e5ee; --mb-surface: #ffffff; --mb-bg: #ffffff; --mb-accent-soft: #d5f0f7; --mb-selection: #c9ecf6; --mb-accent: #0b7fa6; --mb-accent-text: #fff; --mb-focus: #0b7fa6; color: var(--mb-text); }
+:root[data-event="summer"] .site__head { background: var(--mb-sidebar); }
+:root[data-event="summer"] body, :root[data-event="summer"] .site { background-color: #fffcf4; }
+:root[data-event="summer"][data-color-mode="dark"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #0c2530; --mb-text: #e4f6fb; --mb-text-muted: #8fb8c4; --mb-border: #18404f; --mb-surface: #10303c; --mb-bg: #10303c; --mb-accent-soft: #15394a; --mb-selection: #1b4a5c; --mb-accent: #5fd0ef; --mb-accent-text: #05222c; --mb-focus: #5fd0ef; }
+@media (prefers-color-scheme: dark) { :root[data-event="summer"][data-color-mode="system"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #0c2530; --mb-text: #e4f6fb; --mb-text-muted: #8fb8c4; --mb-border: #18404f; --mb-surface: #10303c; --mb-bg: #10303c; --mb-accent-soft: #15394a; --mb-selection: #1b4a5c; --mb-accent: #5fd0ef; --mb-accent-text: #05222c; --mb-focus: #5fd0ef; } }
+:root[data-event="summer"][data-color-mode="dark"] :is(body, .site) { background-color: #0b1a20; }
+@media (prefers-color-scheme: dark) { :root[data-event="summer"][data-color-mode="system"] :is(body, .site) { background-color: #0b1a20; } }
+:root[data-event="summer"] :is(.brand > span, .site__head .brand, .page__head h1, .hero h1, .event-site__title, .reader__event-title) { font-family: var(--ev-display); font-weight: 400; letter-spacing: 0; }
+:root[data-event="summer"] .page__head h1 { font-size: calc(1em * 1.06); }
+:root[data-event="summer"] .event-site__title { font-size: calc(clamp(1.35rem, 3vw, 1.9rem) * 1.06 * 1.15); }
+:root[data-event="summer"] .reader__event-title { font-size: calc(1.7rem * 1.06); }
+:root[data-event="summer"] .hero h1 { font-size: calc(clamp(2.5rem, 6vw, 4.25rem) * 1.06); line-height: 1.1; }
+:root[data-event="summer"] .button--primary { border-radius: 999px; }
+
+/* ---- halloween */
+:root[data-event="halloween"] { --ev-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14' width='48' height='14'%3E%3Cpath d='M0 0h48v3h-3v2a1.5 1.5 0 0 1-3 0V3h-7v8a2 2 0 0 1-4 0V3H21v4a2 2 0 0 1-4 0V3H8v7a2 2 0 0 1-4 0V3H0z' fill='%23e8670c'/%3E%3C/svg%3E"); --ev-edge-h: 14px; --ev-display: 'Mailbox Halloween', var(--mb-font, "IBM Plex Sans"), sans-serif; }
+:root[data-event="halloween"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #1a1024; --mb-text: #f3e8ff; --mb-text-muted: #b39ccc; --mb-border: #34204a; --mb-surface: #251833; --mb-bg: #251833; --mb-accent-soft: #2f1f42; --mb-selection: #3d2656; --mb-accent: #ff8a3d; --mb-accent-text: #1f0b00; --mb-focus: #ff8a3d; color: var(--mb-text); }
+:root[data-event="halloween"] .site__head { background: var(--mb-sidebar); }
+:root[data-event="halloween"] body, :root[data-event="halloween"] .site { background-color: #f8f5fb; }
+:root[data-event="halloween"][data-color-mode="dark"] :is(body, .site) { background-color: #120b18; }
+@media (prefers-color-scheme: dark) { :root[data-event="halloween"][data-color-mode="system"] :is(body, .site) { background-color: #120b18; } }
+:root[data-event="halloween"] :is(.brand > span, .site__head .brand, .page__head h1, .hero h1, .event-site__title, .reader__event-title) { font-family: var(--ev-display); font-weight: 400; letter-spacing: 0.03em; }
+:root[data-event="halloween"] .page__head h1 { font-size: calc(1em * 1.1); }
+:root[data-event="halloween"] .event-site__title { font-size: calc(clamp(1.35rem, 3vw, 1.9rem) * 1.1 * 1.15); }
+:root[data-event="halloween"] .reader__event-title { font-size: calc(1.7rem * 1.1); }
+:root[data-event="halloween"] .hero h1 { font-size: calc(clamp(2.5rem, 6vw, 4.25rem) * 1.1); line-height: 1.1; }
+:root[data-event="halloween"] .button--primary { background: #e8670c; border-color: #b84f06; color: #fff; box-shadow: 0 0 0 0 rgb(232 103 12 / 0), 0 0 14px rgb(232 103 12 / 0.35); }
+
+/* ---- blackfriday */
+:root[data-event="blackfriday"] { --ev-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 10' width='28' height='10'%3E%3Crect width='28' height='10' fill='%23ffd400'/%3E%3Cpath d='M0 10L7 0h7L7 10zM14 10l7-10h7l-7 10z' fill='%230a0a0a'/%3E%3C/svg%3E"); --ev-edge-h: 10px; --ev-display: 'Mailbox Black Friday', var(--mb-font, "IBM Plex Sans"), sans-serif; }
+:root[data-event="blackfriday"] :is(.topbar, .sidebar, .site__head, .admin-nav) { --mb-sidebar: #0a0a0a; --mb-text: #ffffff; --mb-text-muted: #bdbdbd; --mb-border: #2a2a2a; --mb-surface: #1a1a1a; --mb-bg: #1a1a1a; --mb-accent-soft: #262626; --mb-selection: #333333; --mb-accent: #ffd400; --mb-accent-text: #000; --mb-focus: #ffd400; color: var(--mb-text); }
+:root[data-event="blackfriday"] .site__head { background: var(--mb-sidebar); }
+:root[data-event="blackfriday"] body, :root[data-event="blackfriday"] .site { background-color: #ffffff; }
+:root[data-event="blackfriday"][data-color-mode="dark"] :is(body, .site) { background-color: #0d0d0d; }
+@media (prefers-color-scheme: dark) { :root[data-event="blackfriday"][data-color-mode="system"] :is(body, .site) { background-color: #0d0d0d; } }
+:root[data-event="blackfriday"] :is(.brand > span, .site__head .brand, .page__head h1, .hero h1, .event-site__title, .reader__event-title) { font-family: var(--ev-display); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
+:root[data-event="blackfriday"] .page__head h1 { font-size: calc(1em * 1.0); }
+:root[data-event="blackfriday"] .event-site__title { font-size: calc(clamp(1.35rem, 3vw, 1.9rem) * 1.0 * 1.15); }
+:root[data-event="blackfriday"] .reader__event-title { font-size: calc(1.7rem * 1.0); }
+:root[data-event="blackfriday"] .hero h1 { font-size: calc(clamp(2.5rem, 6vw, 4.25rem) * 1.0); line-height: 1.1; }
+:root[data-event="blackfriday"] .button--primary { background: #ffd400; border: 2px solid #000; color: #000; border-radius: 0; box-shadow: 3px 3px 0 #000; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* The air of each event: in the reading pane while it is empty, and over the pages of the site. Never on a message. */
+.event-ambient { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.site > .event-ambient { position: fixed; z-index: 6; }
+.event-ambient i { position: absolute; display: block; width: 14px; height: 14px; background: center / contain no-repeat; opacity: 0.8; will-change: transform; }
+.reader > turbo-frame:has(> .reader__placeholder) { position: relative; overflow: hidden; }
+.reader__placeholder { position: relative; z-index: 1; }
+.reader__event .event-art { width: min(280px, 70%); margin: 0 auto 14px; }
+.event-ambient--snow i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg stroke='%238fb6d8' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M10 1v18M2.2 5.5l15.6 9M2.2 14.5l15.6-9'/%3E%3Cpath d='M10 4l-2-2M10 4l2-2M10 16l-2 2M10 16l2 2' /%3E%3C/g%3E%3C/svg%3E"); }
+.event-ambient--hearts i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 17S1 11.5 1 5.6A4.6 4.6 0 0 1 10 3.7a4.6 4.6 0 0 1 9 1.9C19 11.5 10 17 10 17z' fill='%23e8507a'/%3E%3C/svg%3E"); }
+.event-ambient--petals i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1c5 4 6 10 0 18C4 11 5 5 10 1z' fill='%23d9c6ff'/%3E%3C/svg%3E"); }
+.event-ambient--bubbles i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='%23bfeaf5' fill-opacity='.35' stroke='%234fb7d4' stroke-width='1.3'/%3E%3Ccircle cx='7' cy='7' r='2' fill='%23fff'/%3E%3C/svg%3E"); }
+.event-ambient--bats i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 18'%3E%3Cpath d='M20 6c1-3 2-3 3 0 3-1 6-5 6-5 2 3 5 4 10 3-4 3-4 8-8 9-1-3-4-3-6-1-2-2-3 0-5 3-2-3-3-5-5-3-2-2-5-2-6 1-4-1-4-6-8-9 5 1 8 0 10-3 0 0 3 4 6 5 1-3 2-3 3 0z' fill='%232a1838'/%3E%3C/svg%3E"); }
+.event-ambient--confetti i { width: 7px; height: 12px; border-radius: 1px; background: #d4a017; }
+.event-ambient--confetti i:nth-child(5n+1) { background: #e86f9b; }
+.event-ambient--confetti i:nth-child(5n+2) { background: #7aa2ff; }
+.event-ambient--confetti i:nth-child(5n+3) { background: #f2c14e; }
+.event-ambient--confetti i:nth-child(5n+4) { background: #ffffff; }
+.event-ambient--confetti i:nth-child(5n+5) { background: #9be3c4; }
+.event-ambient--bats i { width: 34px; height: 16px; opacity: 0.55; }
+.event-ambient--hearts i, .event-ambient--bubbles i { width: 16px; height: 16px; }
+.event-ambient i:nth-child(1) { left: 43%; top: -24px; --s: 0.59; animation-delay: -13.3s; animation-duration: 12.2s; }
+.event-ambient--bats i:nth-child(1), .event-ambient--hearts i:nth-child(1), .event-ambient--bubbles i:nth-child(1) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(1) { bottom: auto; top: 72%; left: -40px; animation-duration: 19.5s; }
+.event-ambient i:nth-child(2) { left: 14%; top: -24px; --s: 0.93; animation-delay: -5.1s; animation-duration: 9.5s; }
+.event-ambient--bats i:nth-child(2), .event-ambient--hearts i:nth-child(2), .event-ambient--bubbles i:nth-child(2) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(2) { bottom: auto; top: 8%; left: -40px; animation-duration: 15.2s; }
+.event-ambient i:nth-child(3) { left: 13%; top: -24px; --s: 0.62; animation-delay: -6.1s; animation-duration: 9.6s; }
+.event-ambient--bats i:nth-child(3), .event-ambient--hearts i:nth-child(3), .event-ambient--bubbles i:nth-child(3) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(3) { bottom: auto; top: 58%; left: -40px; animation-duration: 15.4s; }
+.event-ambient i:nth-child(4) { left: 9%; top: -24px; --s: 0.72; animation-delay: -11.6s; animation-duration: 10.0s; }
+.event-ambient--bats i:nth-child(4), .event-ambient--hearts i:nth-child(4), .event-ambient--bubbles i:nth-child(4) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(4) { bottom: auto; top: 78%; left: -40px; animation-duration: 16.0s; }
+.event-ambient i:nth-child(5) { left: 9%; top: -24px; --s: 1.28; animation-delay: -8.1s; animation-duration: 12.2s; }
+.event-ambient--bats i:nth-child(5), .event-ambient--hearts i:nth-child(5), .event-ambient--bubbles i:nth-child(5) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(5) { bottom: auto; top: 9%; left: -40px; animation-duration: 19.5s; }
+.event-ambient i:nth-child(6) { left: 73%; top: -24px; --s: 0.66; animation-delay: -12.0s; animation-duration: 11.3s; }
+.event-ambient--bats i:nth-child(6), .event-ambient--hearts i:nth-child(6), .event-ambient--bubbles i:nth-child(6) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(6) { bottom: auto; top: 19%; left: -40px; animation-duration: 18.1s; }
+.event-ambient i:nth-child(7) { left: 75%; top: -24px; --s: 0.69; animation-delay: -4.3s; animation-duration: 15.5s; }
+.event-ambient--bats i:nth-child(7), .event-ambient--hearts i:nth-child(7), .event-ambient--bubbles i:nth-child(7) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(7) { bottom: auto; top: 78%; left: -40px; animation-duration: 24.8s; }
+.event-ambient i:nth-child(8) { left: 75%; top: -24px; --s: 0.96; animation-delay: -8.9s; animation-duration: 12.0s; }
+.event-ambient--bats i:nth-child(8), .event-ambient--hearts i:nth-child(8), .event-ambient--bubbles i:nth-child(8) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(8) { bottom: auto; top: 12%; left: -40px; animation-duration: 19.2s; }
+.event-ambient i:nth-child(9) { left: 74%; top: -24px; --s: 1.06; animation-delay: -0.8s; animation-duration: 10.6s; }
+.event-ambient--bats i:nth-child(9), .event-ambient--hearts i:nth-child(9), .event-ambient--bubbles i:nth-child(9) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(9) { bottom: auto; top: 58%; left: -40px; animation-duration: 17.0s; }
+.event-ambient i:nth-child(10) { left: 42%; top: -24px; --s: 0.82; animation-delay: -6.5s; animation-duration: 16.4s; }
+.event-ambient--bats i:nth-child(10), .event-ambient--hearts i:nth-child(10), .event-ambient--bubbles i:nth-child(10) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(10) { bottom: auto; top: 35%; left: -40px; animation-duration: 26.2s; }
+.event-ambient i:nth-child(11) { left: 25%; top: -24px; --s: 0.98; animation-delay: -9.8s; animation-duration: 11.0s; }
+.event-ambient--bats i:nth-child(11), .event-ambient--hearts i:nth-child(11), .event-ambient--bubbles i:nth-child(11) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(11) { bottom: auto; top: 71%; left: -40px; animation-duration: 17.6s; }
+.event-ambient i:nth-child(12) { left: 65%; top: -24px; --s: 0.77; animation-delay: -12.3s; animation-duration: 14.8s; }
+.event-ambient--bats i:nth-child(12), .event-ambient--hearts i:nth-child(12), .event-ambient--bubbles i:nth-child(12) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(12) { bottom: auto; top: 13%; left: -40px; animation-duration: 23.7s; }
+.event-ambient i:nth-child(13) { left: 17%; top: -24px; --s: 0.81; animation-delay: -7.2s; animation-duration: 10.3s; }
+.event-ambient--bats i:nth-child(13), .event-ambient--hearts i:nth-child(13), .event-ambient--bubbles i:nth-child(13) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(13) { bottom: auto; top: 66%; left: -40px; animation-duration: 16.5s; }
+.event-ambient i:nth-child(14) { left: 55%; top: -24px; --s: 1.12; animation-delay: -0.5s; animation-duration: 14.3s; }
+.event-ambient--bats i:nth-child(14), .event-ambient--hearts i:nth-child(14), .event-ambient--bubbles i:nth-child(14) { top: auto; bottom: -24px; }
+.event-ambient--bats i:nth-child(14) { bottom: auto; top: 77%; left: -40px; animation-duration: 22.9s; }
+@media (prefers-reduced-motion: no-preference) {
+  .event-ambient--snow i, .event-ambient--petals i { animation-name: ev-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .event-ambient--confetti i { animation-name: ev-confetti; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .event-ambient--hearts i, .event-ambient--bubbles i { animation-name: ev-rise; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .event-ambient--bats i { animation-name: ev-fly; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+}
+@keyframes ev-fall { from { transform: translate(0, 0) rotate(0) scale(var(--s)); } 50% { transform: translate(18px, 55vh) rotate(160deg) scale(var(--s)); } to { transform: translate(-10px, 110vh) rotate(320deg) scale(var(--s)); } }
+@keyframes ev-confetti { from { transform: translateY(0) rotateX(0) rotateZ(0) scale(var(--s)); } to { transform: translateY(110vh) rotateX(720deg) rotateZ(240deg) scale(var(--s)); } }
+@keyframes ev-rise { from { transform: translate(0, 0) scale(var(--s)); opacity: 0; } 10% { opacity: 0.8; } 50% { transform: translate(-14px, -55vh) scale(var(--s)); } to { transform: translate(10px, -110vh) scale(var(--s)); opacity: 0; } }
+@keyframes ev-fly { from { transform: translate(0, 0) scale(var(--s)); } 25% { transform: translate(30vw, -30px) scale(var(--s)) scaleY(0.6); } 50% { transform: translate(60vw, 10px) scale(var(--s)); } 75% { transform: translate(90vw, -20px) scale(var(--s)) scaleY(0.6); } to { transform: translate(125vw, 0) scale(var(--s)); } }
+@media (prefers-reduced-motion: reduce) { .event-ambient { display: none; } }
+/* Halloween: a web in the corner of the empty reading pane. */
+:root[data-event="halloween"] .reader > turbo-frame:has(> .reader__placeholder)::before { content: ""; position: absolute; top: 0; inset-inline-end: 0; width: 180px; height: 180px; opacity: 0.35; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%236b5a80' stroke-width='.8'%3E%3Cpath d='M100 0L0 100M100 0L30 100M100 0L65 100M100 0L0 30M100 0L0 65M100 0v100M100 0H0'/%3E%3Cpath d='M80 0q2 14 20 20M58 0q4 30 42 42M36 0q6 46 64 64M14 0q8 62 86 86'/%3E%3C/g%3E%3C/svg%3E") no-repeat top right / contain; }
+[dir="rtl"] :root[data-event="halloween"] .reader > turbo-frame::before { transform: scaleX(-1); }
+/* Black Friday: the price tag, everywhere a title is. */
+:root[data-event="blackfriday"] .page__head h1 { display: inline-block; padding: 2px 12px; background: #ffd400; color: #000; box-shadow: 4px 4px 0 currentColor; }
+:root[data-event="blackfriday"][data-color-mode="dark"] .page__head h1 { box-shadow: 4px 4px 0 #fff; }
+:root[data-event="blackfriday"] .hero h1 { -webkit-text-stroke: 0; }
+@media print { .event-ambient { display: none; } }
+/* ==== end of identity ==== */

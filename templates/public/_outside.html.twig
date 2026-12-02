@@ -22,6 +22,7 @@
 
 {% block body %}
 <div class="site">
+    {{ include('events/_ambient.html.twig') }}
     <header class="site__head">
         <a class="brand" href="{{ path('app_home', {_locale: locale|default(app.request.locale)}) }}">{{ include('_brand_mark.html.twig') }} <span>{{ instance().name }}</span></a>
         <nav class="site__nav" aria-label="{{ 'Pages'|trans }}">
