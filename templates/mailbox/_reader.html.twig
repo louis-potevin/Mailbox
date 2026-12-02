@@ -79,6 +79,9 @@
                 {% if folder and not folder.isInbox %}<span class="chip chip--folder">{{ folder_name(folder, true) }}</span>{% endif %}
             </header>
 
+            {% if '$followup' in message.keywords %}
+                <p class="notice">{{ ux_icon('lucide:bell-ring', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ 'Nobody has answered this message yet. You asked to be reminded.'|trans }}</span> <a href="{{ path('app_compose', {reply: message.uid, path: message.folderPath, mode: 'all'}) }}" data-turbo-frame="reply">{{ 'Write again'|trans }}</a></p>
+            {% endif %}
             {% if pending|default(null) %}
                 <p class="notice">{{ ux_icon('lucide:square-pen', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ 'You started an answer to this message.'|trans }}</span> <a href="{{ path('app_compose', {draft: pending}) }}" data-turbo-frame="compose-dock">{{ 'Go on writing'|trans }}</a></p>
             {% endif %}

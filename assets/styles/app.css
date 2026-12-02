@@ -1131,3 +1131,10 @@ body:not(:has(#compose-dock .compose)) #compose-others { right: 24px; }
 @media (max-width: 420px) { .menu--languages { grid-template-columns: 1fr 1fr; } }
 form.who__unsubscribe { display: inline; }
 form.who__unsubscribe .link-button { padding: 0; font: inherit; color: var(--mb-accent); text-decoration: underline; }
+/* Remind me without an answer */
+.follow-up { min-width: 16rem; }
+.follow-up .menu__hint { display: block; margin: 0 0 0.4rem; padding: 0 0.6rem; font-size: 0.85em; color: var(--mb-text-muted); }
+.follow-up label { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem; border-radius: var(--mb-radius); cursor: pointer; }
+.follow-up label:hover { background: var(--mb-hover, var(--mb-accent-soft)); }
+.menu-button:has(input[name="follow_up"]:checked:not([value=""])) > .icon-button { color: var(--mb-accent); background: var(--mb-accent-soft); }
+.chip--followup { color: var(--mb-accent); border-color: currentColor; }

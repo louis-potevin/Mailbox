@@ -12,7 +12,9 @@ use App\Compose\BodySanitizer;
 use App\Compose\ComposeException;
 use App\Compose\Composer;
 use App\Compose\Draft;
+use App\Entity\FollowUp;
 use App\Http\Input;
+use App\Mail\FollowUps;
 use App\Mail\MailboxReader;
 use App\Repository\UserSettingsRepository;
 use App\Schedule\Scheduler;
@@ -39,6 +41,7 @@ final class ComposeController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly Scheduler $scheduler,
         private readonly Features $features,
+        private readonly FollowUps $followUps,
     ) {
     }
 
@@ -90,7 +93,11 @@ final class ComposeController extends AbstractController
                     if (!$sendLimit->allows($this->owner(), \count(AddressList::parse($draft->to.','.$draft->cc.','.$draft->bcc)[0]))) {
                         throw new ComposeException('You have sent many messages in the last hour. Wait a little before sending more.');
                     }
-                    $this->composer->send($draft, $settings);
+                    $messageId = $this->composer->send($draft, $settings);
+                    $days = $request->getPayload()->getInt('follow_up');
+                    if (\in_array($days, FollowUp::DAYS, true) && '' !== $messageId) {
+                        $this->followUps->remind($messageId, $days);
+                    }
                     $sent = true;
                     $done = 'Message sent';
                     break;

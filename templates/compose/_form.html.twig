@@ -120,6 +120,18 @@
                     </div>
                 </span>
             {% endif %}
+            {% set pop = 'pop-' ~ random(100000, 99999999) %}
+            <span class="menu-button">
+                <button type="button" class="icon-button" popovertarget="{{ pop }}" title="{{ 'Remind me without an answer'|trans }}">{{ ux_icon('lucide:bell-ring', {class: 'icon'}) }}</button>
+                <div popover id="{{ pop }}" class="popover menu follow-up">
+                    <p class="popover__title">{{ 'Remind me without an answer'|trans }}</p>
+                    <p class="menu__hint">{{ 'If nobody answers, the message comes back to Inbox.'|trans }}</p>
+                    <label class="radio"><input type="radio" name="follow_up" value="" checked> {{ 'Never'|trans }}</label>
+                    {% for days in [1, 3, 7] %}
+                        <label class="radio"><input type="radio" name="follow_up" value="{{ days }}"> {{ '{n, plural, one {After # day} other {After # days}}'|trans({n: days}) }}</label>
+                    {% endfor %}
+                </div>
+            </span>
             <button type="button" class="icon-button" data-action="compose#format" title="{{ 'Formatting'|trans }}" aria-expanded="false">{{ ux_icon('lucide:type', {class: 'icon'}) }}</button>
             <button type="button" class="icon-button" data-action="attachments#pick" title="{{ 'Attach files'|trans }}">{{ ux_icon('lucide:paperclip', {class: 'icon'}) }}</button>
             {% set pop = 'pop-' ~ random(100000, 99999999) %}

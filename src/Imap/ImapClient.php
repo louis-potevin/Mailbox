@@ -304,6 +304,26 @@ final class ImapClient
     }
 
     /**
+     * Copies messages, leaving them where they are.
+     *
+     * @param list<int> $uids
+     *
+     * @return list<int> UIDs of the copies, when the server tells them (UIDPLUS)
+     */
+    public function copy(array $uids, string $destination): array
+    {
+        $copies = [];
+        foreach ([] === $uids ? [] : self::sequenceSets($uids) as $set) {
+            $response = $this->command(\sprintf('UID COPY %s ?', $set), [$destination]);
+            if (null !== $response->code && 'COPYUID' === strtoupper(self::string($response->code[0] ?? ''))) {
+                array_push($copies, ...self::parseSet(self::string($response->code[3] ?? '')));
+            }
+        }
+
+        return $copies;
+    }
+
+    /**
      * "4:6,9" → [4, 5, 6, 9], at most 200000 numbers.
      *
      * @return list<int>

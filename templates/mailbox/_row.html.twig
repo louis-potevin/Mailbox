@@ -38,6 +38,7 @@
         <div class="row__line">
             {% if mixed %}<span class="chip chip--folder">{{ folder_name(row_folder) }}</span>{% endif %}
             {% if until[item.uid] is defined %}<span class="chip">{{ ux_icon('lucide:alarm-clock', {class: 'icon'}) }} {{ 'back on {date}'|trans({date: until[item.uid]|format_datetime('short', 'short')}) }}</span>{% endif %}
+            {% if '$followup' in item.keywords %}<span class="chip chip--followup">{{ ux_icon('lucide:bell-ring', {class: 'icon'}) }} {{ 'No answer yet'|trans }}</span>{% endif %}
             {% for l in labels_of(item.keywords) %}<span class="chip" data-hue="{{ l.hue }}">{{ l.name }}</span>{% endfor %}
             <span class="row__subject">{{ item.subject ?: '(no subject)'|trans }}</span>
             {% if user_settings().showPreview and item.preview %}<span class="row__preview">{{ item.preview }}</span>{% endif %}

@@ -16,6 +16,7 @@ use App\Http\LocalUrl;
 use App\Imap\ImapClient;
 use App\Imap\SearchCriteria;
 use App\Mail\FolderView;
+use App\Mail\FollowUps;
 use App\Mail\MailboxReader;
 use App\Mail\MailboxWriter;
 use App\Mail\MessageSummary;
@@ -59,6 +60,7 @@ final class MailboxController extends AbstractController
         private readonly Snoozer $snoozer,
         private readonly Composer $composer,
         private readonly SnoozeRepository $snoozes,
+        private readonly FollowUps $followUps,
     ) {
     }
 
@@ -113,6 +115,7 @@ final class MailboxController extends AbstractController
     {
         if ($folder->isInbox()) {
             $this->snoozer->wake();
+            $this->followUps->check();
         }
         $filter = \in_array($request->query->getString('filter'), ['unread', 'starred'], true) ? $request->query->getString('filter') : 'all';
         $criteria = $this->listCriteria($query, $filter);
@@ -612,7 +615,7 @@ final class MailboxController extends AbstractController
     #[Route('/live', name: 'app_live', methods: ['GET'])]
     public function live(Request $request): JsonResponse
     {
-        $woken = $this->snoozer->wake();
+        $woken = $this->snoozer->wake() + $this->followUps->check();
         $counts = [];
         $inbox = null;
         foreach ($this->reader->folders() as $folder) {
