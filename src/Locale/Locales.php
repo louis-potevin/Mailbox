@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Locale;
+
+/**
+ * Languages of the interface, each named in its own language. English is
+ * the source: a text missing from a translation is shown in English. Help
+ * pages and legal texts exist in English and French; the other languages
+ * show them in English.
+ */
+final class Locales
+{
+    /** Route requirement for the addresses per language (/de/docs). Keep in step with NAMES and config/services.yaml. */
+    public const string PATTERN = 'en|fr|de|es|it|pt|nl|pl|uk|ja';
+
+    public const array NAMES = [
+        'en' => 'English',
+        'fr' => 'Français',
+        'de' => 'Deutsch',
+        'es' => 'Español',
+        'it' => 'Italiano',
+        'pt' => 'Português',
+        'nl' => 'Nederlands',
+        'pl' => 'Polski',
+        'uk' => 'Українська',
+        'ja' => '日本語',
+    ];
+
+    public const array CODES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'pl', 'uk', 'ja'];
+
+    /** Locale used for the Open Graph tags. */
+    public const array REGIONS = ['en' => 'en_US', 'fr' => 'fr_FR', 'de' => 'de_DE', 'es' => 'es_ES', 'it' => 'it_IT', 'pt' => 'pt_PT', 'nl' => 'nl_NL', 'pl' => 'pl_PL', 'uk' => 'uk_UA', 'ja' => 'ja_JP'];
+
+    /** Languages whose written pages (help, legal) exist; the others read English. */
+    public const array WRITTEN = ['en', 'fr'];
+
+    public static function written(string $locale): string
+    {
+        return \in_array($locale, self::WRITTEN, true) ? $locale : 'en';
+    }
+}

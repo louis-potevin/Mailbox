@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Вилучити {name}'
+'Saved {time}': 'Збережено {time}'
+'Too large: {size} of {max} allowed': 'Завелике: {size} при дозволених {max}'
+'Hard to read: {list}': 'Важко читається: {list}'
+'{n} selected': 'Вибрано: {n}'
+'1 new message': '1 нове повідомлення'
+'{n} new messages': 'Нових повідомлень: {n}'
+'No answer. Try other words.': 'Немає відповіді. Спробуйте інші слова.'
+'This browser does not know passkeys.': 'Цей браузер не підтримує ключі доступу.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Ключам доступу потрібне доменне ім’я: з IP-адресою вони не працюють.'
+'Cancelled, or no passkey was found.': 'Скасовано, або ключ доступу не знайдено.'
+'This device already has a passkey for this account.': 'На цьому пристрої вже є ключ доступу для цього облікового запису.'
+'One more time, to unlock your messages.': 'Ще раз, щоб розблокувати ваші повідомлення.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Цей пристрій не може відкривати зашифровані повідомлення за допомогою ключа доступу. Спробуйте інший браузер або телефон.'
+'Reload the page and try again.': 'Перезавантажте сторінку й спробуйте ще раз.'
+Copy: Копіювати
+Copied: Скопійовано
+'Your message speaks of an attachment, but has none. Send it?': 'У повідомленні йдеться про вкладення, але його немає. Надіслати?'
+'Send without a subject?': 'Надіслати без теми?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Не вдалося це зробити. Введене вами все ще тут: спробуйте ще раз або перезавантажте сторінку.'

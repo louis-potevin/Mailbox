@@ -40,9 +40,9 @@ security:
                 interval: '15 minutes'
 
     access_control:
-        - { path: '^/(en|fr)?$', roles: PUBLIC_ACCESS }
-        - { path: '^/((en|fr)/)?(docs|legal)(/|$)', roles: PUBLIC_ACCESS }
-        - { path: '^/((en|fr)/)?pricing$', roles: PUBLIC_ACCESS }
+        - { path: '^/(en|fr|de|es|it|pt|nl|pl|uk|ja)?$', roles: PUBLIC_ACCESS }
+        - { path: '^/((en|fr|de|es|it|pt|nl|pl|uk|ja)/)?(docs|legal)(/|$)', roles: PUBLIC_ACCESS }
+        - { path: '^/((en|fr|de|es|it|pt|nl|pl|uk|ja)/)?pricing$', roles: PUBLIC_ACCESS }
         - { path: '^/(cancel|withdraw|webhooks/stripe)$', roles: PUBLIC_ACCESS }
         - { path: '^/(robots\.txt|sitemap\.xml|llms\.txt|register|mail/config-v1\.1\.xml)$', roles: PUBLIC_ACCESS }
         - { path: '^/passkey/(options|login)$', roles: PUBLIC_ACCESS }
@@ -54,7 +54,7 @@ security:
         - { path: '^/themes?\.css$', roles: PUBLIC_ACCESS }
         - { path: ^/manifest\.webmanifest$, roles: PUBLIC_ACCESS }
         - { path: ^/color-mode/, roles: PUBLIC_ACCESS }
-        - { path: '^/((en|fr)/)?news$', roles: PUBLIC_ACCESS }
+        - { path: '^/((en|fr|de|es|it|pt|nl|pl|uk|ja)/)?news$', roles: PUBLIC_ACCESS }
         - { path: ^/locale/, roles: PUBLIC_ACCESS }
         - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/, roles: ROLE_USER }

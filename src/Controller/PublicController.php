@@ -9,6 +9,7 @@ use App\Api\PublicUrl;
 use App\Billing\Billing;
 use App\Documentation\Documentation;
 use App\Documentation\Legal;
+use App\Locale\Locales;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\PlanRepository;
 use App\Server\MailServerAgent;
@@ -49,7 +50,7 @@ final class PublicController extends AbstractController
     }
 
     #[Route('/', name: 'app_root', methods: ['GET'])]
-    #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => 'en|fr'], methods: ['GET'])]
+    #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => Locales::PATTERN], methods: ['GET'])]
     public function home(MailServerAgent $agent, PlanRepository $plans, Billing $billing): Response
     {
         $settings = $this->instance->current();
@@ -62,7 +63,7 @@ final class PublicController extends AbstractController
 
     /** Help centre. */
     #[Route('/docs', name: 'app_help', methods: ['GET'], priority: 2)]
-    #[Route('/{_locale}/docs', name: 'app_help_locale', requirements: ['_locale' => 'en|fr'], methods: ['GET'], priority: 2)]
+    #[Route('/{_locale}/docs', name: 'app_help_locale', requirements: ['_locale' => Locales::PATTERN], methods: ['GET'], priority: 2)]
     public function help(Request $request): Response
     {
         $query = mb_substr(trim($request->query->getString('q')), 0, 200);
@@ -77,7 +78,7 @@ final class PublicController extends AbstractController
 
     /** Answers while typing. */
     #[Route('/docs/search', name: 'app_docs_search', methods: ['GET'], priority: 2)]
-    #[Route('/{_locale}/docs/search', name: 'app_docs_search_locale', requirements: ['_locale' => 'en|fr'], methods: ['GET'], priority: 2)]
+    #[Route('/{_locale}/docs/search', name: 'app_docs_search_locale', requirements: ['_locale' => Locales::PATTERN], methods: ['GET'], priority: 2)]
     public function search(Request $request): JsonResponse
     {
         $locale = $request->getLocale();
@@ -92,7 +93,7 @@ final class PublicController extends AbstractController
     }
 
     #[Route('/docs/{page}', name: 'app_docs', requirements: ['page' => '[a-z]+'], methods: ['GET'])]
-    #[Route('/{_locale}/docs/{page}', name: 'app_docs_locale', requirements: ['_locale' => 'en|fr', 'page' => '[a-z]+'], methods: ['GET'])]
+    #[Route('/{_locale}/docs/{page}', name: 'app_docs_locale', requirements: ['_locale' => Locales::PATTERN, 'page' => '[a-z]+'], methods: ['GET'])]
     public function docs(string $page, Request $request): Response
     {
         $content = $this->documentation->page($request->getLocale(), $page) ?? throw new NotFoundHttpException();
@@ -106,7 +107,7 @@ final class PublicController extends AbstractController
     }
 
     #[Route('/legal/{page}', name: 'app_legal', requirements: ['page' => '[a-z]+'], defaults: ['page' => 'notice'], methods: ['GET'])]
-    #[Route('/{_locale}/legal/{page}', name: 'app_legal_locale', requirements: ['_locale' => 'en|fr', 'page' => '[a-z]+'], defaults: ['page' => 'notice'], methods: ['GET'])]
+    #[Route('/{_locale}/legal/{page}', name: 'app_legal_locale', requirements: ['_locale' => Locales::PATTERN, 'page' => '[a-z]+'], defaults: ['page' => 'notice'], methods: ['GET'])]
     public function legal(string $page, Request $request, Legal $legal): Response
     {
         $content = $legal->page($request->getLocale(), $page) ?? throw new NotFoundHttpException();

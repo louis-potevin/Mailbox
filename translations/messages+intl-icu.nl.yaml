@@ -1,0 +1,1725 @@
+# Generated from the English texts; keep placeholders and ICU plurals as they are.
+'(no recipient)': '(geen ontvanger)'
+'(no subject)': '(geen onderwerp)'
+'(unknown sender)': '(onbekende afzender)'
+'/ unlimited': '/ onbeperkt'
+'0 for unlimited.': '0 voor onbeperkt.'
+'Accept and delete silently': 'Accepteren en stilzwijgend verwijderen'
+Account: Account
+'Accounts are not available.': 'Accounts zijn niet beschikbaar.'
+Accounts: Accounts
+Action: Actie
+Actions: Acties
+Active: Actief
+'Add a condition': 'Voorwaarde toevoegen'
+'Add an action': 'Actie toevoegen'
+Added: Toegevoegd
+'Address or domain': 'Adres of domein'
+Address: Adres
+Administration: Beheer
+'All appearance settings': 'Alle weergave-instellingen'
+'Answer messages automatically while you are away. Each sender gets the reply at most once a day.': 'Beantwoord berichten automatisch terwijl je weg bent. Elke afzender krijgt het antwoord hooguit één keer per dag.'
+Answered: Beantwoord
+Appearance: Weergave
+Archive: Archiveren
+'At least 12 characters. A sentence of several words is easy to remember and hard to guess.': 'Minstens 12 tekens. Een zin van meerdere woorden is makkelijk te onthouden en moeilijk te raden.'
+'At the top level': 'Niet in een andere map'
+'Attach files': 'Bestanden toevoegen'
+Attachments: Bijlagen
+'Audit log': Auditlog
+'Automatic reply': 'Automatisch antwoord'
+'Back to mail': 'Terug naar e-mail'
+'Back to the list (u)': 'Terug naar de lijst (u)'
+'Back to the list': 'Terug naar de lijst'
+Back: Terug
+Bcc: Bcc
+'Be careful with links and attachments.': 'Wees voorzichtig met links en bijlagen.'
+'Bigger than': 'Groter dan'
+'Block a sender': 'Een afzender blokkeren'
+'Block for everyone': 'Voor iedereen blokkeren'
+'Block list': Blokkeerlijst
+'Block {address}': '{address} blokkeren'
+Block: Blokkeren
+'Blocked (development)': 'Geblokkeerd (ontwikkeling)'
+'Blocked for everyone': 'Voor iedereen geblokkeerd'
+'Blocked senders': 'Geblokkeerde afzenders'
+Blocked: Geblokkeerd
+Bold: Vet
+Branding: Huisstijl
+Cancel: Annuleren
+Cc: Cc
+'Change password': 'Wachtwoord wijzigen'
+'Changes are saved and applied as soon as you make them.': 'Wijzigingen worden opgeslagen en direct toegepast.'
+'Check again': 'Opnieuw controleren'
+'Choose a folder…': 'Kies een map…'
+'Clear formatting': 'Opmaak wissen'
+Clear: Wissen
+'Close and keep the draft': 'Sluiten en concept bewaren'
+'Close menus and dialogs': 'Menu’s en dialogen sluiten'
+Close: Sluiten
+'Colour mode': Kleurmodus
+Colour: Kleur
+Contact: Contact
+Contacts: Contacten
+Copy: Kopiëren
+'Corner radius': Hoekafronding
+Corners: Hoeken
+'Create one': 'Maak er een'
+Create: Aanmaken
+'Current password': 'Huidig wachtwoord'
+'DNS changes can take up to an hour to appear.': 'DNS-wijzigingen kunnen tot een uur duren voordat ze zichtbaar zijn.'
+'DNS records': DNS-records
+'Dark theme': 'Donker thema'
+Date: Datum
+'Default quota for new accounts (MB)': 'Standaardquotum voor nieuwe accounts (MB)'
+'Default reply': Standaardantwoord
+'Default themes': Standaardthema’s
+'Delete account and all its mail': 'Account en alle e-mail verwijderen'
+'Delete every message in {folder} for good?': 'Alle berichten in {folder} definitief verwijderen?'
+'Delete for good': 'Definitief verwijderen'
+'Delete for good? It cannot be recovered.': 'Definitief verwijderen? Dit kan niet ongedaan worden gemaakt.'
+'Delete the selected messages for good? They cannot be recovered.': 'De geselecteerde berichten definitief verwijderen? Dit kan niet ongedaan worden gemaakt.'
+'Delete this message for good? It cannot be recovered.': 'Dit bericht definitief verwijderen? Dit kan niet ongedaan worden gemaakt.'
+'Delete without notice': 'Stilzwijgend verwijderen'
+'Delete {name} from your contacts?': '{name} uit je contacten verwijderen?'
+'Delete “{name}” and its {n, plural, one {# message} other {# messages}}?': '“{name}” en {n, plural, one {# bericht} other {# berichten}} verwijderen?'
+'Delete “{name}”? Messages keep their folders.': '“{name}” verwijderen? De berichten blijven in hun mappen.'
+'Delete “{name}”?': '“{name}” verwijderen?'
+Delete: Verwijderen
+Deleted: Verwijderd
+'Deliver to Junk': 'In Spam plaatsen'
+'Delivery queue': Bezorgwachtrij
+Density: Dichtheid
+Details: Details
+'Dinner on Saturday?': 'Zaterdag uit eten?'
+'Disable sign-in': 'Inloggen uitschakelen'
+Disabled: Uitgeschakeld
+Discard: Verwerpen
+Dismiss: Negeren
+'Display name': Weergavenaam
+'Do this': 'Doe dit'
+Download: Downloaden
+Draft: Concept
+Drafts: Concepten
+'Edit filter': 'Filter bewerken'
+'Edit theme': 'Thema bewerken'
+Edit: Bewerken
+'Email address': E-mailadres
+'Empty {folder}': '{folder} legen'
+'Empty: generate one': 'Leeg: genereer er een'
+'Enable sign-in': 'Inloggen inschakelen'
+Enabled: Ingeschakeld
+Enlarge: Vergroten
+'Every administrative action, newest first. Entries cannot be edited.': 'Elke beheeractie, nieuwste eerst. Items kunnen niet worden bewerkt.'
+'Every change shows in the preview. Saving applies the theme.': 'Elke wijziging is te zien in het voorbeeld. Met opslaan pas je het thema toe.'
+'Everything is in place.': 'Alles staat klaar.'
+'Everything is read': 'Alles is gelezen'
+'Export as JSON': 'Exporteren als JSON'
+Field: Veld
+'Filter accounts': 'Accounts filteren'
+'Filter by person, action or target': 'Filteren op persoon, actie of doel'
+'Filter contacts': 'Contacten filteren'
+'Filter messages like this': 'Berichten zoals dit filteren'
+Filter: Filter
+Filters: Filters
+'Folder name': Mapnaam
+Folder: Map
+'Folders hold messages on the server: every mail app you use sees them too. A message lives in one folder; use labels to put it in several groups.': 'Mappen bewaren berichten op de server: elke mail-app die je gebruikt ziet ze ook. Een bericht staat in één map; gebruik labels om het in meerdere groepen te zetten.'
+Folders: Mappen
+Font: Lettertype
+'For people who have not chosen one.': 'Voor mensen die er nog geen hebben gekozen.'
+Formatting: Opmaak
+'Forward (f)': 'Doorsturen (f)'
+'Forward to': 'Doorsturen naar'
+Forward: Doorsturen
+'Forwarded message': 'Doorgestuurd bericht'
+Found: Gevonden
+From: Van
+'Go to Drafts': 'Naar Concepten'
+'Go to Inbox': 'Naar Postvak IN'
+'Go to Sent': 'Naar Verzonden'
+'Go to Starred': 'Naar Met ster'
+'Has attachments': 'Heeft bijlagen'
+'Hello, I am away until Monday 2 December with limited access to my mail. For anything urgent, write to…': 'Hallo, ik ben tot maandag 2 december weg en kan mijn e-mail maar beperkt lezen. Schrijf voor dringende zaken naar…'
+'Help address': Hulpadres
+'Here is the final version, with the figures we discussed on Monday.': 'Hier is de definitieve versie, met de cijfers die we maandag hebben besproken.'
+'How messages are listed and opened.': 'Hoe berichten worden getoond en geopend.'
+'How this instance presents itself to its users.': 'Hoe deze instantie zich presenteert aan haar gebruikers.'
+'How you appear to the people you write to, and how you write.': 'Hoe je overkomt bij de mensen aan wie je schrijft en hoe je schrijft.'
+Identity: Identiteit
+'Import a theme (.json)': 'Een thema importeren (.json)'
+Inbox: 'Postvak IN'
+'Inside {folder}': 'In {folder}'
+Inside: In
+Italic: Cursief
+'Junk threshold': Spamdrempel
+Junk: Spam
+Keep: Bewaren
+'Keyboard shortcuts (?)': 'Sneltoetsen (?)'
+'Keyboard shortcuts': Sneltoetsen
+Label: Label
+'Labels group messages across folders.': 'Labels groeperen berichten over mappen heen.'
+'Labels group messages across folders: a message can have several. They are stored on the server as IMAP keywords, so they follow the messages.': 'Labels groeperen berichten over mappen heen: een bericht kan er meerdere hebben en ze gaan met het bericht mee.'
+Labels: Labels
+Language: Taal
+'Largest message (MB)': 'Grootste bericht (MB)'
+'Last time: {date}.': 'Laatste keer: {date}.'
+'Leave empty to generate one': 'Leeg laten om er een te genereren'
+'Leave the dates empty to reply until you turn it off.': 'Laat de datums leeg om te blijven antwoorden tot je het uitzet.'
+'Light theme': 'Licht thema'
+'Limits the damage of a stolen password.': 'Beperkt de schade van een gestolen wachtwoord.'
+Limits: Limieten
+'Link (Ctrl+K)': 'Link (Ctrl+K)'
+Link: Link
+'Lower is stricter: more messages go to Junk.': 'Lager is strenger: meer berichten gaan naar Spam.'
+'Mail server': Mailserver
+'Mail stored': 'Opgeslagen e-mail'
+'Mail works; {n, plural, one {# optional improvement.} other {# optional improvements.}}': 'E-mail werkt; {n, plural, one {# optionele verbetering.} other {# optionele verbeteringen.}}'
+'Mailboxes on {domain}. People sign in to Mailbox and to any mail app with these addresses.': 'Mailboxen op {domain}. Mensen loggen met deze adressen in op Mailbox en in elke mail-app.'
+'Make a theme from any colour, font and corner style, then use it as your light or dark theme.': 'Maak een thema van elke kleur, elk lettertype en elke hoekstijl en gebruik het als je lichte of donkere thema.'
+'Manage folders': 'Mappen beheren'
+'Manage labels': 'Labels beheren'
+'Mark as read': 'Markeren als gelezen'
+'Mark as unread': 'Markeren als ongelezen'
+Match: Overeenkomst
+Me: Ik
+'Message actions': Berichtacties
+'Message body': Berichttekst
+'Message list': Berichtenlijst
+Message: Bericht
+'Messages from these addresses or domains never reach your inbox.': 'Berichten van deze adressen of domeinen komen nooit in je inbox terecht.'
+'Messages per account per hour': 'Berichten per account per uur'
+'Messages stay here until you delete them.': 'Berichten blijven hier staan tot je ze verwijdert.'
+Messages: Berichten
+Minimise: Minimaliseren
+More: Meer
+'Move to Junk': 'Naar Spam verplaatsen'
+'Move to Trash': 'Naar Prullenbak verplaatsen'
+'Move to': 'Verplaatsen naar'
+'Move up': Omhoog
+'Move down': Omlaag
+'Moved to Junk': 'Naar Spam verplaatst'
+Name: Naam
+Navigation: Navigatie
+'New account': 'Nieuw account'
+'New contact': 'Nieuw contact'
+'New dark theme': 'Nieuw donker thema'
+'New filter': 'Nieuw filter'
+'New folder': 'Nieuwe map'
+'New label': 'Nieuw label'
+'New light theme': 'Nieuw licht thema'
+'New message': 'Nieuw bericht'
+'New messages will appear here.': 'Nieuwe berichten verschijnen hier.'
+'New name': 'Nieuwe naam'
+'New password again': 'Nieuw wachtwoord nogmaals'
+'New password for {address}: {password}': 'Nieuw wachtwoord voor {address}: {password}'
+'New password': 'Nieuw wachtwoord'
+'New theme': 'Nieuw thema'
+Newer: Nieuwer
+'Next / previous message': 'Volgend / vorig bericht'
+'No account.': 'Geen account.'
+'No administrative action yet.': 'Nog geen beheeracties.'
+'No contacts yet': 'Nog geen contacten'
+'No entries.': 'Geen items.'
+'No filters yet': 'Nog geen filters'
+'No folders yet.': 'Nog geen mappen.'
+'No labels yet.': 'Nog geen labels.'
+'No labels yet': 'Nog geen labels'
+'No mail server agent is configured: this instance uses an external mail provider, where accounts and server settings are managed. Set {url} and {token} to manage your own Postfix and Dovecot from here.': 'Er is geen mailserveragent geconfigureerd: deze instantie gebruikt een externe e-mailprovider, waar accounts en serverinstellingen worden beheerd. Stel {url} en {token} in om hier je eigen Postfix en Dovecot te beheren.'
+'No message matches your search': 'Geen bericht komt overeen met je zoekopdracht'
+'No message with this label': 'Geen bericht met dit label'
+'No starred messages': 'Geen berichten met ster'
+'Nobody is blocked for everyone.': 'Niemand is voor iedereen geblokkeerd.'
+'Nobody is blocked. You can also block a sender from the “More” menu of a message.': 'Niemand is geblokkeerd. Je kunt een afzender ook blokkeren via het menu “Meer” van een bericht.'
+'Nobody matches': 'Niemand komt overeen'
+'Not available.': 'Niet beschikbaar.'
+'Note (optional)': 'Notitie (optioneel)'
+Note: Notitie
+Notes: Notities
+'Nothing here': 'Hier staat niets'
+'Nothing unread': 'Niets ongelezen'
+'Notice on the sign-in page': 'Bericht op de inlogpagina'
+'Off': Uit
+'Offered on the sign-in page to people who cannot sign in.': 'Wordt op de inlogpagina getoond aan mensen die niet kunnen inloggen.'
+Older: Ouder
+'On {date}, {name} wrote:': 'Op {date} schreef {name}:'
+'Open in a new tab': 'In een nieuw tabblad openen'
+'Open in a window': 'In een venster openen'
+'Open message': 'Bericht openen'
+'Open the menu': 'Menu openen'
+'Open the report': 'Het rapport openen'
+'Opening messages': 'Berichten openen'
+Operator: Operator
+Organisation: Organisatie
+Other: Overig
+'Out of office': Afwezig
+'Outgoing mail': 'Uitgaande e-mail'
+Overview: Overzicht
+Password: Wachtwoord
+'People you write to are added here automatically.': 'Mensen aan wie je schrijft worden hier automatisch toegevoegd.'
+Phone: Telefoon
+Phrase: Zin
+Preview: Voorbeeld
+'Quarterly report': Kwartaalrapport
+'Quota (MB)': 'Quotum (MB)'
+'Quota (MB, 0 = unlimited)': 'Quotum (MB, 0 = onbeperkt)'
+'Quota in MB': 'Quotum in MB'
+Quote: Citaat
+'Reading pane': Leesvenster
+Reading: Lezen
+'Received after (or before:)': 'Ontvangen na (of before:)'
+'Received and sent, attachments included. Most providers accept 25 MB.': 'Ontvangen en verzonden, inclusief bijlagen. De meeste providers accepteren 25 MB.'
+'Recent activity': 'Recente activiteit'
+Recipient: Ontvanger
+'Recipients per message': 'Ontvangers per bericht'
+'Recipients see “{name}”.': 'Ontvangers zien “{name}”.'
+Refresh: Vernieuwen
+'Refuse at reception (sender is told)': 'Weigeren bij ontvangst (afzender krijgt bericht)'
+Refused: Geweigerd
+'Relay host': Relayhost
+'Remote images are hidden to protect your privacy: they can tell the sender you opened this message.': 'Externe afbeeldingen zijn verborgen om je privacy te beschermen: ze kunnen de afzender laten weten dat je dit bericht hebt geopend.'
+'Remove star': 'Ster verwijderen'
+Remove: Verwijderen
+Rename: Hernoemen
+'Reply (r)': 'Beantwoorden (r)'
+'Reply all (a)': 'Allen beantwoorden (a)'
+'Reply all': 'Allen beantwoorden'
+'Reply to': 'Antwoorden naar'
+Reply: Beantwoorden
+'Report as junk': 'Melden als spam'
+'Reset password': 'Wachtwoord opnieuw instellen'
+Restore: Herstellen
+'Rules applied by the server when a message arrives, in this order, even when Mailbox is closed.': 'Regels die de server toepast zodra een bericht binnenkomt, in deze volgorde, ook als Mailbox gesloten is.'
+'Safety and speed': 'Veiligheid en snelheid'
+'Same as browser': 'Zoals de browser'
+'Save and apply': 'Opslaan en toepassen'
+'Save filter': 'Filter opslaan'
+Save: Opslaan
+'Saved, but not applied: {reason}': 'Opgeslagen, maar niet toegepast: {reason}'
+'Search all folders': 'In alle mappen zoeken'
+'Search all mail': 'In alle e-mail zoeken'
+'Search in {folder}': 'Zoeken in {folder}'
+'Search mail': 'E-mail zoeken'
+'Search operators': Zoekoperatoren
+Search: Zoeken
+'Select a message to read it': 'Selecteer een bericht om het te lezen'
+'Select all': 'Alles selecteren'
+'Select message': 'Bericht selecteren'
+'Select someone to see or edit their details.': 'Selecteer iemand om de gegevens te bekijken of te bewerken.'
+Select: Selecteren
+'Selected messages': 'Geselecteerde berichten'
+'Send (Ctrl+Enter)': 'Verzenden (Ctrl+Enter)'
+'Send now': 'Nu verzenden'
+'Send through another server (needed when your network blocks port 25). Empty: deliver directly.': 'Via een andere server verzenden (nodig als je netwerk poort 25 blokkeert). Leeg: rechtstreeks bezorgen.'
+Send: Verzenden
+Sender: Afzender
+'Senders blocked for every account of {domain}. Users also have their own list in their settings.': 'Afzenders die voor alle accounts van {domain} zijn geblokkeerd. Gebruikers hebben in hun instellingen ook een eigen lijst.'
+'Sending in': 'Verzenden over'
+Sending: Verzenden
+Sent: Verzonden
+'Set password': 'Wachtwoord instellen'
+Set: Instellen
+'Settings applied to Postfix and Dovecot through the mail server agent.': 'Instellingen die via de mailserveragent op Postfix en Dovecot worden toegepast.'
+'Settings › Reading': 'Instellingen › Lezen'
+Settings: Instellingen
+Shadows: Schaduwen
+'Shape and type': 'Vorm en lettertype'
+'Shortcuts can be turned off in': 'Sneltoetsen kun je uitschakelen in'
+'Show images': 'Afbeeldingen tonen'
+'Show original': 'Origineel tonen'
+'Show the password': 'Wachtwoord tonen'
+'Show the quoted message': 'Het geciteerde bericht tonen'
+Show: Tonen
+'Shown in the sidebar, the tab title and the sign-in page.': 'Wordt getoond in de zijbalk, de tabtitel en de inlogpagina.'
+'Sign in': Inloggen
+'Sign out': Uitloggen
+Signature: Handtekening
+'Sort newsletters, invoices or notifications automatically. Tip: open a message, then “More › Filter messages like this”.': 'Sorteer nieuwsbrieven, facturen of meldingen automatisch. Tip: open een bericht en kies “Meer › Berichten zoals dit filteren”.'
+Spam: Spam
+'Star important messages to find them here.': 'Geef belangrijke berichten een ster om ze hier terug te vinden.'
+Star: 'Ster geven'
+Starred: 'Met ster'
+'Start from': 'Beginnen met'
+Status: Status
+Storage: Opslag
+Subject: Onderwerp
+'TLS certificate': TLS-certificaat
+Tagline: Slogan
+Target: Doel
+'Text size': Tekstgrootte
+'Theme “{name}” saved and applied': 'Thema “{name}” opgeslagen en toegepast'
+Theme: Thema
+'This message is in Trash.': 'Dit bericht staat in de Prullenbak.'
+'This message was filed as junk. Be careful with its links and attachments, and never send a password in reply.': 'Dit bericht is als spam gefilterd. Wees voorzichtig met de links en bijlagen en stuur nooit een wachtwoord als antwoord.'
+'Time during which you can cancel a message after pressing Send.': 'Tijd waarin je een bericht nog kunt annuleren nadat je op Verzenden hebt gedrukt.'
+'To publish': 'Te publiceren'
+To: Aan
+Trash: Prullenbak
+'Trouble signing in? Write to': 'Problemen met inloggen? Schrijf naar'
+'Turn off': Uitzetten
+'Turn on': Aanzetten
+'Type the address to confirm': 'Typ het adres ter bevestiging'
+'Type {address}': 'Typ {address}'
+Unblock: Deblokkeren
+'Undo send': 'Verzenden ongedaan maken'
+Undo: 'Ongedaan maken'
+'Unread (also read, starred, answered)': 'Ongelezen (ook gelezen, met ster, beantwoord)'
+Unread: Ongelezen
+'Until (included)': 'Tot en met'
+Uptime: 'Actief sinds'
+'Used in dark mode.': 'Wordt gebruikt in de donkere modus.'
+'Used in light mode.': 'Wordt gebruikt in de lichte modus.'
+Value: Waarde
+'What the world needs to know about {domain} to deliver mail to {host} and trust the mail it sends.': 'Wat de wereld over {domain} moet weten om e-mail naar {host} te bezorgen en de verzonden e-mail te vertrouwen.'
+'What to do': 'Wat te doen'
+'When a message arrives and': 'Als er een bericht binnenkomt en'
+When: Wanneer
+Who: Wie
+'With a label': 'Met een label'
+'With attachments': 'Met bijlagen'
+Write: Schrijven
+Writing: Schrijven
+Yesterday: Gisteren
+'You have not made a theme yet.': 'Je hebt nog geen thema gemaakt.'
+'You wrote to them {n, plural, one {once} other {# times}}.': 'Je hebt hen {n, plural, one {één keer} other {# keer}} geschreven.'
+'Your Name': 'Je naam'
+'Your e-ticket': 'Je e-ticket'
+'Your folders': 'Je mappen'
+'Your inbox is empty': 'Je inbox is leeg'
+'Your labels': 'Je labels'
+'Your password is checked by the mail server and never stored.': 'Je wachtwoord wordt gecontroleerd door de mailserver, die er alleen een vingerafdruk van bewaart.'
+'Your password is managed by your mail provider.': 'Je wachtwoord wordt beheerd door je e-mailprovider.'
+'Your themes': 'Je thema’s'
+'all shortcuts': 'alle sneltoetsen'
+all: alle
+any: 'een of meer'
+'of these are true': 'van deze voorwaarden zijn waar'
+'e.g. Alice Martin': 'bijv. Alice Martin'
+'e.g. Invoices': 'bijv. Facturen'
+'e.g. Mail for the Martin family': 'bijv. E-mail voor de familie Martin'
+'e.g. Maintenance on Sunday from 8 to 9 am.': 'bijv. Onderhoud op zondag van 8 tot 9 uur.'
+'e.g. Newsletters': 'bijv. Nieuwsbrieven'
+firstname: voornaam
+me: mij
+'messages waiting': 'berichten in de wachtrij'
+'move ·': 'niets in de wachtrij'
+'nothing waiting': 'verplaatsen ·'
+'open ·': 'openen ·'
+'senders and domains': 'afzenders en domeinen'
+'spammer@example.org or example.org': 'spammer@example.org of example.org'
+'system folder': 'map van de mailbox, altijd aanwezig'
+to: aan
+value: waarde
+'write ·': 'schrijven ·'
+you: jij
+and: en
+or: of
+'{address} blocked for everyone': '{address} voor iedereen geblokkeerd'
+'{address} blocked': '{address} geblokkeerd'
+'{address} created. Temporary password: {password}': '{address} aangemaakt. Tijdelijk wachtwoord: {password}'
+'{address} created': '{address} aangemaakt'
+'{address} deleted': '{address} verwijderd'
+'{address} disabled': '{address} uitgeschakeld'
+'{address} enabled': '{address} ingeschakeld'
+'{address} unblocked for everyone': '{address} voor iedereen gedeblokkeerd'
+'{address} unblocked': '{address} gedeblokkeerd'
+'{from}–{to} of {total}': '{from}–{to} van {total}'
+'{n, plural, one {# message} other {# messages}}': '{n, plural, one {# bericht} other {# berichten}}'
+'{n, plural, one {# record needs fixing.} other {# records need fixing.}}': '{n, plural, one {# record moet worden hersteld.} other {# records moeten worden hersteld.}}'
+'{n, plural, one {# unread message} other {# unread messages}}': '{n, plural, one {# ongelezen bericht} other {# ongelezen berichten}}'
+'{n} disabled': '{n} uitgeschakeld'
+'{n} unread': '{n} ongelezen'
+'{size} free on disk': '{size} vrij op schijf'
+'{what}: saved here, but no mail server agent is configured. They take effect once Mailbox manages its own mail server (see the installation guide).': '{what}: hier opgeslagen, maar er is geen mailserveragent geconfigureerd. Ze worden actief zodra Mailbox zijn eigen mailserver beheert (zie de installatiehandleiding).'
+'done.marked read': '{n, plural, one {Bericht} other {# berichten}} gemarkeerd als gelezen'
+'done.marked unread': '{n, plural, one {Bericht} other {# berichten}} gemarkeerd als ongelezen'
+done.starred: '{n, plural, one {Bericht} other {# berichten}} met ster'
+done.unstarred: '{n, plural, one {Bericht} other {# berichten}} zonder ster'
+done.archived: '{n, plural, one {Bericht} other {# berichten}} gearchiveerd'
+'done.moved to junk': '{n, plural, one {Bericht} other {# berichten}} naar Spam verplaatst'
+'done.moved to inbox': '{n, plural, one {Bericht} other {# berichten}} naar Postvak IN verplaatst'
+'done.moved to trash': '{n, plural, one {Bericht} other {# berichten}} naar Prullenbak verplaatst'
+done.moved: '{n, plural, one {Bericht} other {# berichten}} naar {folder} verplaatst'
+done.restored: '{n, plural, one {Bericht} other {# berichten}} hersteld'
+done.deleted: '{n, plural, =0 {Niets te verwijderen} one {Bericht definitief verwijderd} other {# berichten definitief verwijderd}}'
+Accent: Accent
+'Add it to replies and forwards': 'Toevoegen aan antwoorden en doorgestuurde berichten'
+All: Alle
+'Always show remote images': 'Externe afbeeldingen altijd tonen'
+'Ask before deleting for good': 'Vragen voor definitief verwijderen'
+'Asks unknown servers to retry later: stops most spam robots, delays first messages by a few minutes.': 'Vraagt onbekende servers het later opnieuw te proberen: stopt de meeste spambots, maar vertraagt eerste berichten met een paar minuten.'
+Auto: Auto
+'Automatic replies': 'Automatische antwoorden'
+Automation: Automatisering
+'Avoids confirming your address to unknown senders.': 'Voorkomt dat je adres wordt bevestigd aan onbekende afzenders.'
+Background: Achtergrond
+'Behind everything': 'Achter alles'
+Below: Eronder
+'Bold (Ctrl+B)': 'Vet (Ctrl+B)'
+Border: Rand
+'Bulleted list': Opsommingslijst
+'Buttons and links': 'Knoppen en links'
+Comfortable: Ruim
+Compact: Compact
+Confirmations: Bevestigingen
+Danger: Gevaar
+Dark: Donker
+'Dates, previews, hints': 'Datums, voorvertoningen, hints'
+'Deliver mail to other domains': 'Mail naar andere domeinen bezorgen'
+'Do not run the following filters on matching messages.': 'Voer de volgende filters niet uit op overeenkomende berichten.'
+'Errors and deletion': 'Fouten en verwijderen'
+Favourite: Favoriet
+Focus: Focus
+'Folder list': Maplijst
+Geometric: Geometrisch
+Greylisting: Greylisting
+'Group conversations': 'Gesprekken groeperen'
+'Hover backgrounds': 'Achtergronden bij aanwijzen'
+Humanist: Humanistisch
+'Italic (Ctrl+I)': 'Cursief (Ctrl+I)'
+'Keyboard focus ring': 'Focusring voor toetsenbord'
+'Let users make their own themes': 'Gebruikers hun eigen thema’s laten maken'
+Light: Licht
+'Lines between areas': 'Lijnen tussen vlakken'
+'Main text': Hoofdtekst
+'Match my device': 'Zoals mijn apparaat'
+'Menus and dialogs': 'Menu’s en dialogen'
+'Message list and reading pane': 'Berichtenlijst en leesvenster'
+Mono: Mono
+None: Geen
+'Not junk': 'Geen spam'
+'Not recommended: images loaded from the internet tell senders when and where you read their messages.': 'Niet aanbevolen: afbeeldingen die van internet worden geladen laten afzenders weten wanneer en waar je hun berichten leest.'
+'Numbered list': 'Genummerde lijst'
+'Only reply to my contacts': 'Alleen antwoorden aan mijn contacten'
+'Only when I ask': 'Alleen als ik erom vraag'
+Personal: Persoonlijk
+'Press ? anywhere to see them.': 'Druk overal op ? om ze te zien.'
+'Raised surface': 'Verhoogd vlak'
+'Reply automatically': 'Automatisch antwoorden'
+Right: Rechts
+'Secondary text': 'Secundaire tekst'
+'Selected row and folder': 'Geselecteerde rij en map'
+Selection: Selectie
+Serif: Serif
+'Show a preview line': 'Een voorbeeldregel tonen'
+'Show the other messages of a conversation when you open one.': 'Toon de andere berichten van een gesprek wanneer je er een opent.'
+Sidebar: Zijbalk
+'Soft accent': 'Zacht accent'
+Soft: Zacht
+Spacious: Ruimtelijk
+'Stars and warnings': 'Sterren en waarschuwingen'
+'Stop here': 'Stop hier'
+Strikethrough: Doorhalen
+Strong: Sterk
+Success: Gelukt
+'Suggested first when you type an address.': 'Wordt als eerste voorgesteld wanneer je een adres typt.'
+Surface: Vlak
+Surfaces: Vlakken
+System: Systeem
+'Text on accent buttons': 'Tekst op accentknoppen'
+'Text on accent': 'Tekst op accent'
+Text: Tekst
+'The first words of each message under its subject.': 'De eerste woorden van elk bericht onder het onderwerp.'
+'Turn off to keep mail inside the domain (tests, or while DNS is not ready).': 'Zet uit om e-mail binnen het domein te houden (tests, of zolang DNS niet klaar is).'
+'Turned on': Aangezet
+'Underline (Ctrl+U)': 'Onderstrepen (Ctrl+U)'
+'Unread senders and subjects': 'Afzenders en onderwerpen van ongelezen berichten'
+Warning: Waarschuwing
+'When opened': 'Bij openen'
+Body: Tekst
+'Size (KB)': 'Grootte (KB)'
+contains: bevat
+'does not contain': 'bevat niet'
+is: is
+'starts with': 'begint met'
+'ends with': 'eindigt op'
+'is larger than': 'is groter dan'
+'is smaller than': 'is kleiner dan'
+'Move to folder': 'Naar map verplaatsen'
+'Apply label': 'Label toepassen'
+B: B
+KB: KB
+MB: MB
+GB: GB
+'Contact saved': 'Contact opgeslagen'
+'Contact deleted': 'Contact verwijderd'
+'Restore this message before answering it.': 'Herstel dit bericht voordat je het beantwoordt.'
+'Appearance saved': 'Weergave opgeslagen'
+'Theme deleted': 'Thema verwijderd'
+'This file is not a Mailbox theme.': 'Dit bestand is geen Mailbox-thema.'
+'Theme imported': 'Thema geïmporteerd'
+'Password changed. Use it next time you sign in.': 'Wachtwoord gewijzigd. Gebruik het de volgende keer dat je inlogt.'
+'Password changed': 'Wachtwoord gewijzigd'
+'Folder created': 'Map aangemaakt'
+'Folder renamed': 'Map hernoemd'
+'Folder deleted': 'Map verwijderd'
+'Label deleted': 'Label verwijderd'
+'A label with this name already exists.': 'Er bestaat al een label met deze naam.'
+'Label saved': 'Label opgeslagen'
+'Label created': 'Label aangemaakt'
+'Label applied': 'Label toegepast'
+'Label removed': 'Label verwijderd'
+'Only administrators can reject senders for everyone.': 'Alleen beheerders kunnen afzenders voor iedereen weigeren.'
+'This sender is already blocked.': 'Deze afzender is al geblokkeerd.'
+'You cannot block yourself.': 'Je kunt jezelf niet blokkeren.'
+'You cannot block your own domain.': 'Je kunt je eigen domein niet blokkeren.'
+'Filter saved': 'Filter opgeslagen'
+'Filter deleted': 'Filter verwijderd'
+'Write the message your correspondents will receive.': 'Schrijf het bericht dat je correspondenten ontvangen.'
+'Account saved': 'Account opgeslagen'
+'Reading settings saved': 'Leesinstellingen opgeslagen'
+'Automatic reply turned on': 'Automatisch antwoord aangezet'
+'Automatic reply saved': 'Automatisch antwoord opgeslagen'
+'Enter a valid address.': 'Voer een geldig adres in.'
+'Quota updated': 'Quotum bijgewerkt'
+'Server settings saved and applied': 'Serverinstellingen opgeslagen en toegepast'
+'Branding saved': 'Huisstijl opgeslagen'
+'Message sent': 'Bericht verzonden'
+'Draft saved': 'Concept opgeslagen'
+'Draft discarded': 'Concept verworpen'
+'You have sent many messages in the last hour. Wait a little before sending more.': 'Je hebt het afgelopen uur veel berichten verzonden. Wacht even voordat je er meer verzendt.'
+'Passwords need at least 12 characters.': 'Wachtwoorden moeten minstens 12 tekens hebben.'
+'Accounts must be on the domain of this instance.': 'Accounts moeten op het domein van deze instantie staan.'
+'You cannot disable your own account.': 'Je kunt je eigen account niet uitschakelen.'
+'You cannot delete your own account.': 'Je kunt je eigen account niet verwijderen.'
+'Type the address to confirm the deletion.': 'Typ het adres om het verwijderen te bevestigen.'
+'No message selected.': 'Geen bericht geselecteerd.'
+'Unknown folder.': 'Onbekende map.'
+'This is not possible in this folder.': 'Dit kan niet in deze map.'
+'Unknown label.': 'Onbekend label.'
+'This message is no longer in Trash.': 'Dit bericht staat niet meer in de Prullenbak.'
+'Unknown parent folder.': 'Onbekende bovenliggende map.'
+'This character separates folders and cannot be used in a name.': 'Dit teken scheidt mappen en kan niet in een naam worden gebruikt.'
+'A folder with this name already exists.': 'Er bestaat al een map met deze naam.'
+'The server refused to create this folder.': 'De server weigerde deze map aan te maken.'
+'Special folders cannot be renamed.': 'Speciale mappen kunnen niet worden hernoemd.'
+'The server refused to rename this folder.': 'De server weigerde deze map te hernoemen.'
+'Special folders cannot be deleted.': 'Speciale mappen kunnen niet worden verwijderd.'
+'The server refused to delete this folder (it may still contain sub-folders).': 'De server weigerde deze map te verwijderen (misschien bevat hij nog submappen).'
+'Folder names are 1 to 100 characters, without * or %.': 'Mapnamen bestaan uit 1 tot 100 tekens, zonder * of %.'
+'This name is reserved.': 'Deze naam is gereserveerd.'
+'Your current password is not correct.': 'Je huidige wachtwoord is onjuist.'
+'No mail server agent is configured (MAILBOX_AGENT_URL).': 'Er is geen mailserveragent geconfigureerd (MAILBOX_AGENT_URL).'
+'The mail server agent cannot be reached.': 'De mailserveragent is niet bereikbaar.'
+'Add at least one recipient.': 'Voeg minstens één ontvanger toe.'
+'Check the address: {list}': 'Controleer het adres: {list}'
+'At most {n} recipients per field.': 'Maximaal {n} ontvangers per veld.'
+'Attachments are limited to {n} MB per message.': 'Bijlagen zijn beperkt tot {n} MB per bericht.'
+'The mail server refused your credentials. Sign out and in again.': 'De mailserver weigerde je inloggegevens. Log uit en log opnieuw in.'
+'The mail server does not let you send from this address.': 'Met de mailserver kun je niet vanaf dit adres verzenden.'
+'The mail server refused a recipient: {reply}': 'De mailserver weigerde een ontvanger: {reply}'
+'The message is too large for the mail server.': 'Het bericht is te groot voor de mailserver.'
+'Cannot reach the mail server to send. Try again in a moment.': 'De mailserver is niet bereikbaar om te verzenden. Probeer het zo opnieuw.'
+'The message could not be sent: {reply}': 'Het bericht kon niet worden verzonden: {reply}'
+'Give the label a name.': 'Geef het label een naam.'
+'Give the filter a name.': 'Geef het filter een naam.'
+'Give the theme a name.': 'Geef het thema een naam.'
+'Add at least one condition.': 'Voeg minstens één voorwaarde toe.'
+'Add at least one action.': 'Voeg minstens één actie toe.'
+'Forwarding needs a valid address.': 'Doorsturen vereist een geldig adres.'
+'Choose the folder to move to.': 'Kies de map om naartoe te verplaatsen.'
+'The end date must come after the start date.': 'De einddatum moet na de begindatum liggen.'
+'Enter an address or a domain.': 'Voer een adres of een domein in.'
+'Enter an address (name@example.org) or a domain (@example.org).': 'Voer een adres (naam@example.org) of een domein (@example.org) in.'
+'This is not a valid address.': 'Dit is geen geldig adres.'
+'You already have a contact with this address.': 'Je hebt al een contact met dit adres.'
+'Use host, host:port or [host]:port.': 'Gebruik host, host:poort of [host]:poort.'
+'Passwords are managed by your mail provider.': 'Wachtwoorden worden beheerd door je e-mailprovider.'
+'Use at least 12 characters.': 'Gebruik minstens 12 tekens.'
+'The two new passwords are different.': 'De twee nieuwe wachtwoorden verschillen.'
+'Your session has expired, please sign in again.': 'Je sessie is verlopen. Log opnieuw in.'
+'No MX record: nobody can send you mail.': 'Geen MX-record: niemand kan je e-mail sturen.'
+'MX points elsewhere: mail goes to another server.': 'MX verwijst elders naartoe: e-mail gaat naar een andere server.'
+'Several MX records: check that all of them are yours.': 'Meerdere MX-records: controleer of ze allemaal van jou zijn.'
+'Mail for {domain} is delivered to {host}.': 'E-mail voor {domain} wordt bezorgd bij {host}.'
+'{host} has no address.': '{host} heeft geen adres.'
+'{host} resolves.': '{host} wordt omgezet.'
+'No SPF record.': 'Geen SPF-record.'
+'Several SPF records: receivers ignore all of them.': 'Meerdere SPF-records: ontvangers negeren ze allemaal.'
+'SPF does not seem to include this server (mx).': 'SPF lijkt deze server (mx) niet te bevatten.'
+'"+all" lets anyone send as you.': '"+all" laat iedereen als jou verzenden.'
+'SPF allows this server.': 'SPF staat deze server toe.'
+'No DKIM key published for selector {selector}.': 'Geen DKIM-sleutel gepubliceerd voor selector {selector}.'
+"The published key differs from the server's key.": 'De gepubliceerde sleutel verschilt van de sleutel van de server.'
+'DKIM key published.': 'DKIM-sleutel gepubliceerd.'
+'No DMARC policy.': 'Geen DMARC-beleid.'
+'Policy "none": spoofed mail is still delivered.': 'Beleid "none": vervalste e-mail wordt nog steeds bezorgd.'
+'DMARC policy in place.': 'DMARC-beleid actief.'
+'Cannot check without an address.': 'Zonder adres kan niet worden gecontroleerd.'
+'Reverse DNS matches {host}.': 'Reverse DNS komt overeen met {host}.'
+'Reverse DNS does not return {host}.': 'Reverse DNS geeft {host} niet terug.'
+'Mail apps can find the server.': 'Mail-apps kunnen de server vinden.'
+'Optional: mail apps will ask users for the server.': 'Optioneel: mail-apps vragen gebruikers om de server.'
+'Optional, not set up.': 'Optioneel, niet ingesteld.'
+'MTA-STS announced.': 'MTA-STS aangekondigd.'
+'Tells other servers where to deliver mail for {domain}.': 'Vertelt andere servers waar de e-mail voor {domain} moet worden bezorgd.'
+'The mail server name must resolve to its public address.': 'De naam van de mailserver moet worden omgezet naar het openbare adres.'
+'Lists the servers allowed to send mail for {domain}; without it, mail is often marked as spam.': 'Somt de servers op die e-mail voor {domain} mogen verzenden; zonder dit wordt e-mail vaak als spam gemarkeerd.'
+'Signs outgoing mail so receivers can check it really comes from {domain}.': 'Ondertekent uitgaande e-mail zodat ontvangers kunnen controleren dat die echt van {domain} komt.'
+'Tells receivers what to do with mail failing SPF and DKIM (protects against spoofing).': 'Vertelt ontvangers wat ze moeten doen met e-mail die SPF en DKIM niet doorstaat (beschermt tegen vervalsing).'
+"Receivers check that the server's address resolves back to its name. Set it at your hosting provider.": 'Ontvangers controleren of het adres van de server terug naar zijn naam wordt omgezet. Stel dit in bij je hostingprovider.'
+'Lets mail apps (Thunderbird, phones) find the server settings by themselves.': 'Laat mail-apps (Thunderbird, telefoons) de serverinstellingen zelf vinden.'
+'Optional: forces other servers to use TLS when they deliver to you.': 'Optioneel: dwingt andere servers TLS te gebruiken wanneer ze bij jou bezorgen.'
+'PTR (reverse)': 'PTR (reverse)'
+'Autoconfiguration (SRV)': 'Automatische configuratie (SRV)'
+'All main colour pairs are readable.': 'Alle belangrijke kleurparen zijn goed leesbaar.'
+'Are you sure?': 'Weet je het zeker?'
+Copied: Gekopieerd
+'Dates and previews': 'Datums en voorvertoningen'
+'Discard this message?': 'Dit bericht verwerpen?'
+'Folder names': Mapnamen
+'Hide the password': 'Wachtwoord verbergen'
+'Link address (https://…)': 'Linkadres (https://…)'
+Links: Links
+'Links must start with https://, http:// or mailto:': 'Links moeten beginnen met https://, http:// of mailto:'
+'Not saved: connection lost': 'Niet opgeslagen: verbinding verbroken'
+'Text on buttons': 'Tekst op knoppen'
+'Text on the message list': 'Tekst in de berichtenlijst'
+folder.Inbox: 'Postvak IN'
+folder.Drafts: Concepten
+folder.Sent: Verzonden
+folder.Archive: Archief
+folder.Junk: Spam
+folder.Trash: Prullenbak
+'High contrast': 'Hoog contrast'
+'These files could not be attached: {list}': 'Deze bestanden konden niet worden toegevoegd: {list}'
+'Not sent: your message is still here.': 'Niet verzonden: je bericht staat er nog.'
+'A message is still being sent.': 'Er wordt nog een bericht verzonden.'
+Continue: Doorgaan
+Insert: Invoegen
+'Link address': Linkadres
+'Write your message': 'Schrijf je bericht'
+'Remove the quote': 'Citaat verwijderen'
+'Desktop notifications': Bureaubladmeldingen
+'While Mailbox is open in a tab. The browser asks for your permission.': 'Zolang Mailbox in een tabblad openstaat. De browser vraagt om je toestemming.'
+'New messages': 'Nieuwe berichten'
+'Mark all as read': 'Alles als gelezen markeren'
+'{used} of {limit}': '{used} van {limit}'
+'Sender verified': 'Afzender geverifieerd'
+'Sender verified: this message really comes from {domain}': 'Afzender geverifieerd: dit bericht komt echt van {domain}'
+'This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.': 'Dit bericht komt mogelijk niet van {address}: de herkomst kon niet worden bewezen. Vertrouw de links en verzoeken erin niet.'
+Unsubscribe: Afmelden
+Resize: 'Formaat wijzigen'
+Print: Afdrukken
+'This page does not exist': 'Deze pagina bestaat niet'
+'You cannot open this page': 'Je kunt deze pagina niet openen'
+'Too many requests': 'Te veel verzoeken'
+'The mail server is unavailable': 'De mailserver is niet beschikbaar'
+'Something went wrong': 'Er is iets misgegaan'
+'The message may have been moved or deleted.': 'Het bericht is mogelijk verplaatst of verwijderd.'
+'Try again in a moment. Your messages are safe on the mail server.': 'Probeer het zo opnieuw. Je berichten staan veilig op de mailserver.'
+'Go back and try again.': 'Ga terug en probeer het opnieuw.'
+Undone: 'Ongedaan gemaakt'
+Outbox: 'Postvak UIT'
+'Go to a page or a date': 'Naar een pagina of datum gaan'
+'Page (of {n})': 'Pagina (van {n})'
+Go: Ga
+'Newest messages': 'Nieuwste berichten'
+'Oldest messages': 'Oudste berichten'
+'Messages before': 'Berichten van vóór'
+'Lines per page': 'Regels per pagina'
+'Every line of this page is selected.': 'Alle regels op deze pagina zijn geselecteerd.'
+'Select everything that matches ({n})': 'Alles selecteren wat overeenkomt ({n})'
+'Select all {n} conversations': 'Alle {n} gesprekken selecteren'
+'Select all {n} messages': 'Alle {n} berichten selecteren'
+'Apply this to all {n}? It may take a moment.': 'Dit op alle {n} toepassen? Het kan even duren.'
+'No message matches any more.': 'Geen enkel bericht komt nog overeen.'
+'Clean up': Opruimen
+'{n, plural, one {# message} other {# messages}} in {folder}, {size}.': '{n, plural, one {# bericht} other {# berichten}} in {folder}, {size}.'
+'Only the most recent ones are listed by sender.': 'Alleen de meest recente worden per afzender weergegeven.'
+'In one click': 'Met één klik'
+'Newsletters and notifications': 'Nieuwsbrieven en meldingen'
+'Messages with an unsubscribe link.': 'Berichten met een afmeldlink.'
+'Newsletters you never opened': 'Nieuwsbrieven die je nooit hebt geopend'
+'With an unsubscribe link, still unread.': 'Met een afmeldlink, nog ongelezen.'
+'Older than a year': 'Ouder dan een jaar'
+'Starred messages are kept.': 'Berichten met een ster blijven bewaard.'
+'Read, older than 30 days': 'Gelezen, ouder dan 30 dagen'
+'Larger than 5 MB': 'Groter dan 5 MB'
+'What takes the most space.': 'Wat de meeste ruimte inneemt.'
+'{n, plural, =0 {No message} one {# message} other {# messages}}': '{n, plural, =0 {Geen bericht} one {# bericht} other {# berichten}}'
+'{action}: {n, plural, one {# message} other {# messages}}?': '{action}: {n, plural, one {# bericht} other {# berichten}}?'
+'By sender': 'Per afzender'
+'This folder is empty.': 'Deze map is leeg.'
+Size: Grootte
+Latest: Laatste
+Security: Beveiliging
+'Who can open your mailbox, and how.': 'Wie je mailbox kan openen, en hoe.'
+'Your recovery codes': 'Je herstelcodes'
+'Each one works once, if you lose your phone. Keep them somewhere safe: they will not be shown again.': 'Elke code werkt één keer, voor als je je telefoon kwijtraakt. Bewaar ze op een veilige plek: ze worden niet opnieuw getoond.'
+'Password for {name}': 'Wachtwoord voor {name}'
+'Type it in the application instead of your own password. It will not be shown again.': 'Typ het in de app in plaats van je eigen wachtwoord. Het wordt niet opnieuw getoond.'
+User: Gebruiker
+'This service requires two-step verification. Set up a method to open your mailbox.': 'Deze dienst vereist tweestapsverificatie. Stel een methode in om je mailbox te openen.'
+'Two-step verification': Tweestapsverificatie
+'On': Aan
+'After your password, a code from something only you have. Set up several methods, in case you lose one.': 'Na je wachtwoord een code van iets wat alleen jij hebt. Stel meerdere methoden in, voor het geval je er een kwijtraakt.'
+'Authenticator application': Authenticator-app
+'Recommended: works offline, nothing to intercept.': 'Aanbevolen: werkt offline en valt niet te onderscheppen.'
+'Code by mail': 'Code per e-mail'
+'Sent to another address of yours.': 'Verzonden naar een ander adres van jou.'
+'Code by SMS': 'Code per sms'
+'Better than nothing, but text messages can be hijacked.': 'Beter dan niets, maar sms-berichten kunnen worden onderschept.'
+Change: Wijzigen
+'Set up': Instellen
+'Your password': 'Je wachtwoord'
+'Asked first': 'Eerst gevraagd'
+'Recovery codes': Herstelcodes
+'{n, plural, =0 {None left: create new ones now.} one {# code left.} other {# codes left.}}': '{n, plural, =0 {Geen over: maak nu nieuwe aan.} one {# code over.} other {# codes over.}}'
+'Create new codes? The old ones will stop working.': 'Nieuwe codes aanmaken? De oude werken dan niet meer.'
+'New codes': 'Nieuwe codes'
+'Trusted browsers': 'Vertrouwde browsers'
+'They do not ask for a code for 30 days.': 'Ze vragen 30 dagen lang niet om een code.'
+'Forget all': 'Alles vergeten'
+'Mail applications still accept your password alone.': 'Mail-apps accepteren nog steeds alleen je wachtwoord.'
+'They cannot ask for a code. Close this door: they will then need an application password, and those signed in with your password will stop working.': 'Ze kunnen niet om een code vragen. Sluit deze deur: ze hebben dan een app-wachtwoord nodig en apps die met je wachtwoord zijn ingelogd, werken niet meer.'
+'Protect mail applications': 'Mail-apps beschermen'
+'Application passwords': App-wachtwoorden
+'For Thunderbird, a phone, a printer… One per application: removing it disconnects only that one.': 'Voor Thunderbird, een telefoon, een printer… Eén per app: als je er een verwijdert, wordt alleen die app losgekoppeld.'
+'Receive and send': 'Ontvangen en verzenden'
+'Receive only': 'Alleen ontvangen'
+'Send only': 'Alleen verzenden'
+'Disconnect {name}?': '{name} loskoppelen?'
+Application: App
+'e.g. Phone': 'bijv. Telefoon'
+Allowed: Toegestaan
+'Create a password': 'Een wachtwoord aanmaken'
+'Signed-in browsers': 'Ingelogde browsers'
+'This one': Deze
+'Sign out every other device?': 'Alle andere apparaten uitloggen?'
+'Sign out everywhere else': 'Overal elders uitloggen'
+'QR code to scan with the application': 'QR-code om met de app te scannen'
+'Open your authenticator application (Aegis, Ente Auth, Google Authenticator, a password manager…).': 'Open je authenticator-app (Aegis, Ente Auth, Google Authenticator, een wachtwoordmanager…).'
+'Scan this code, or': 'Scan deze code, of'
+'open it on this device': 'open hem op dit apparaat'
+'You can also type this key:': 'Je kunt ook deze sleutel typen:'
+'Code shown by the application': 'Code die de app toont'
+'Another address of yours': 'Een ander adres van jou'
+'Protect that mailbox well: whoever reads it can read the codes.': 'Bescherm die mailbox goed: wie hem kan lezen, kan de codes lezen.'
+'Phone number, with its country code': 'Telefoonnummer, met landnummer'
+'It is used for these codes only.': 'Het wordt alleen voor deze codes gebruikt.'
+'Send another code': 'Nog een code sturen'
+'Send a code': 'Een code sturen'
+'Code sent to {destination}': 'Code verzonden naar {destination}'
+Verification: Verificatie
+'This code is not correct, or too old.': 'Deze code is onjuist of te oud.'
+'Type one of the recovery codes you kept.': 'Typ een van de herstelcodes die je hebt bewaard.'
+'Type the code shown by your authenticator application.': 'Typ de code die je authenticator-app toont.'
+'A code was sent to {destination}.': 'Er is een code verzonden naar {destination}.'
+'Recovery code': Herstelcode
+Code: Code
+'Do not ask again on this browser for 30 days': 'Niet opnieuw vragen in deze browser gedurende 30 dagen'
+Verify: Verifiëren
+'Use the authenticator application': 'De authenticator-app gebruiken'
+'Get a code by mail': 'Een code per e-mail ontvangen'
+'Get a code by SMS': 'Een code per sms ontvangen'
+'Use a recovery code': 'Een herstelcode gebruiken'
+'Confirm it is you': 'Bevestig dat jij het bent'
+'This page changes the security of your account: type your password again.': 'Deze pagina wijzigt de beveiliging van je account: typ je wachtwoord opnieuw.'
+'Your password is not correct.': 'Je wachtwoord is onjuist.'
+'Too many tries. Wait 15 minutes.': 'Te veel pogingen. Wacht 15 minuten.'
+'A new code was sent.': 'Er is een nieuwe code verzonden.'
+'Verification method added': 'Verificatiemethode toegevoegd'
+'Verification method removed': 'Verificatiemethode verwijderd'
+'Two-step verification is off': 'Tweestapsverificatie is uitgezet'
+'Mail applications now need their own password': 'Mail-apps hebben nu een eigen wachtwoord nodig'
+'Every browser will ask for a code again': 'Elke browser vraagt weer om een code'
+'Name the application.': 'Geef de app een naam.'
+'Remove application passwords you no longer use first.': 'Verwijder eerst app-wachtwoorden die je niet meer gebruikt.'
+'{name} can no longer connect': '{name} kan niet meer verbinden'
+'Your other devices were signed out': 'Je andere apparaten zijn uitgelogd'
+'{device} signed out': '{device} uitgelogd'
+'Password changed. Your other devices were signed out.': 'Wachtwoord gewijzigd. Je andere apparaten zijn uitgelogd.'
+'Use another address than this account’s: you could not read the code before signing in.': 'Gebruik een ander adres dan dat van dit account: je zou de code niet kunnen lezen voordat je inlogt.'
+'Enter the number with its country code, such as +33 6 12 34 56 78.': 'Voer het nummer in met landnummer, zoals +33 6 12 34 56 78.'
+'Two-step verification is required here: add another method first.': 'Tweestapsverificatie is hier verplicht: voeg eerst een andere methode toe.'
+'Turn on two-step verification first.': 'Zet eerst tweestapsverificatie aan.'
+'Too many codes were sent. Try again later.': 'Er zijn te veel codes verzonden. Probeer het later opnieuw.'
+'The code could not be sent. Try another method.': 'De code kon niet worden verzonden. Probeer een andere methode.'
+'Too many wrong codes. Try again in 15 minutes.': 'Te veel onjuiste codes. Probeer het over 15 minuten opnieuw.'
+'You were signed out from another device.': 'Je sessie is beëindigd: vanaf een ander apparaat, of na een wachtwoordwijziging.'
+'{code} is your {name} code. Never share it.': '{code} is je {name}-code. Deel hem nooit.'
+'{code} is your {name} code': '{code} is je {name}-code'
+"Your verification code for {address}:\n\n{code}\n\nIt works for 10 minutes. Never share it: nobody from {name} will ask for it.\nIf you did not try to sign in, someone knows your password: change it now.": |-
+    Je verificatiecode voor {address}:
+
+    {code}
+
+    Hij werkt 10 minuten. Deel hem nooit: niemand van {name} vraagt erom.
+    Als jij niet probeerde in te loggen, kent iemand je wachtwoord: wijzig het nu.
+"When: {date}\nFrom: {ip}, {browser}": |-
+    Wanneer: {date}
+    Van: {ip}, {browser}
+'If it was not you, change your password in Settings › Security and sign out the other devices.': 'Als jij het niet was, wijzig dan je wachtwoord in Instellingen › Beveiliging en log de andere apparaten uit.'
+'Two-step verification changed': 'Tweestapsverificatie gewijzigd'
+'A verification method was added to your account: {method}.': 'Er is een verificatiemethode aan je account toegevoegd: {method}.'
+'A verification method was removed from your account: {method}.': 'Er is een verificatiemethode van je account verwijderd: {method}.'
+'New recovery codes': 'Nieuwe herstelcodes'
+'New recovery codes were created for your account. The old ones no longer work.': 'Er zijn nieuwe herstelcodes voor je account aangemaakt. De oude werken niet meer.'
+'An administrator turned off two-step verification for your account. Turn it on again in Settings › Security.': 'Een beheerder heeft tweestapsverificatie voor je account uitgezet. Zet het opnieuw aan in Instellingen › Beveiliging.'
+'New application password': 'Nieuw app-wachtwoord'
+'An application password was created: {name}.': 'Er is een app-wachtwoord aangemaakt: {name}.'
+'New sign-in to your account': 'Nieuwe aanmelding bij je account'
+'Your account was opened from a new device: {device}.': 'Je account is geopend vanaf een nieuw apparaat: {device}.'
+'Wrong verification codes': 'Onjuiste verificatiecodes'
+'Someone knows your password and typed several wrong verification codes. If it was not you, change your password now.': 'Iemand kent je wachtwoord en typte meerdere onjuiste verificatiecodes. Als jij het niet was, wijzig dan nu je wachtwoord.'
+'Your password was changed': 'Je wachtwoord is gewijzigd'
+'The password of your account was changed.': 'Het wachtwoord van je account is gewijzigd.'
+'This code was already used: wait for the next one.': 'Deze code is al gebruikt: wacht op de volgende.'
+Access: Toegang
+'Who can join, how accounts are protected, and what programs may do.': 'Wie zich kan aanmelden, hoe accounts worden beschermd en wat programma’s mogen doen.'
+'Invitation link': Uitnodigingslink
+'It creates one account, within 14 days. It will not be shown again.': 'Hij maakt één account aan, binnen 14 dagen. Hij wordt niet opnieuw getoond.'
+'New accounts': 'Nieuwe accounts'
+'Administrators only': 'Alleen beheerders'
+'With an invitation': 'Met een uitnodiging'
+Everyone: Iedereen
+'Open registration attracts people who send spam: your server’s reputation is shared by all its users.': 'Open registratie trekt mensen aan die spam sturen: de reputatie van je server wordt gedeeld door al zijn gebruikers.'
+Optional: Optioneel
+'Required for administrators': 'Verplicht voor beheerders'
+'Required for everyone': 'Verplicht voor iedereen'
+'Public pages': 'Openbare pagina’s'
+'Home page': Startpagina
+'Presents the service to visitors. Otherwise they get the sign-in page.': 'Presenteert de dienst aan bezoekers. Anders krijgen ze de inlogpagina.'
+'Let search engines list it': 'Zoekmachines laten indexeren'
+'The home page and the documentation only, never mailboxes.': 'Alleen de startpagina en de documentatie, nooit mailboxen.'
+'API and MCP': 'API en MCP'
+'Let users connect programs': 'Gebruikers programma’s laten koppelen'
+'With tokens they create and can revoke, limited to what they allow.': 'Met tokens die ze zelf aanmaken en kunnen intrekken, beperkt tot wat ze toestaan.'
+'Requests per minute and account': 'Verzoeken per minuut en account'
+'Requests per day and account': 'Verzoeken per dag en account'
+Invitations: Uitnodigingen
+'Links work once invitations are allowed above.': 'Links werken zodra hierboven uitnodigingen zijn toegestaan.'
+Invitation: Uitnodiging
+'Until {date}': 'Tot {date}'
+Revoke: Intrekken
+'For whom': 'Voor wie'
+'For whom (a note for you)': 'Voor wie (een notitie voor jezelf)'
+'Create a link': 'Een link aanmaken'
+'Your data': 'Je gegevens'
+'Take everything with you, or leave.': 'Neem alles mee, of vertrek.'
+Export: Exporteren
+'A ZIP archive with every message (.eml, readable by all mail programs), your contacts, labels and filters.': 'Een ZIP-archief met elk bericht (.eml, leesbaar in alle mailprogramma’s), je contacten, labels en filters.'
+'Download everything': 'Alles downloaden'
+'Contacts only': 'Alleen contacten'
+'Free up space': 'Ruimte vrijmaken'
+'Delete thousands of messages at once: by sender, by age, by size.': 'Verwijder duizenden berichten tegelijk: per afzender, leeftijd of grootte.'
+'Delete my account': 'Mijn account verwijderen'
+'Your account is managed by your mail provider.': 'Je account wordt beheerd door je e-mailprovider.'
+'Every message, contact and setting is erased and cannot be recovered.': 'Elk bericht, elk contact en elke instelling wordt gewist en kan niet worden hersteld.'
+'Your address stops working, and nobody can ever register it again.': 'Je adres werkt niet meer en niemand kan het ooit opnieuw registreren.'
+'Application passwords and API tokens stop at once.': 'App-wachtwoorden en API-tokens stoppen onmiddellijk.'
+'You have {n, plural, one {# day} other {# days}} to change your mind: just sign in.': 'Je hebt {n, plural, one {# dag} other {# dagen}} om van gedachten te veranderen: log in en kies ervoor je account te behouden.'
+'Account deletion': 'Account verwijderen'
+'This account will be deleted': 'Dit account wordt verwijderd'
+'Everything will be erased on {date}.': 'Alles wordt gewist op {date}.'
+'Keep my account': 'Mijn account behouden'
+'Your account is kept': 'Je account blijft behouden'
+'The deletion of your account was cancelled.': 'Het verwijderen van je account is geannuleerd.'
+'Your account will be deleted': 'Je account wordt verwijderd'
+'You asked to delete your account. Everything will be erased on {date}. To keep it, sign in before that day.': 'Je hebt gevraagd je account te verwijderen. Alles wordt gewist op {date}. Log vóór die dag in om het te behouden.'
+'Type your address to confirm the deletion.': 'Typ je adres om het verwijderen te bevestigen.'
+'This account administers the service. Remove it from the administrators first.': 'Dit account beheert de dienst. Haal het eerst uit de beheerders.'
+'You can export your data three times a day.': 'Je kunt je gegevens drie keer per dag exporteren.'
+'Choose a vCard file (.vcf) of 5 MB at most.': 'Kies een vCard-bestand (.vcf) van maximaal 5 MB.'
+'{n, plural, =0 {No new contact in this file} one {# contact imported} other {# contacts imported}}': '{n, plural, =0 {Geen nieuwe contacten in dit bestand} one {# contact geïmporteerd} other {# contacten geïmporteerd}}'
+'Import or export': 'Importeren of exporteren'
+'Export all (vCard)': 'Alles exporteren (vCard)'
+'Import a vCard file': 'Een vCard-bestand importeren'
+Import: Importeren
+'Turn off two-step verification for {address}? Make sure it is really its owner asking.': 'Tweestapsverificatie uitzetten voor {address}? Zorg dat de eigenaar er echt om vraagt.'
+'Turn off two-step verification': 'Tweestapsverificatie uitzetten'
+'Two-step verification is off for {address}': 'Tweestapsverificatie is uitgezet voor {address}'
+'Cancel the deletion': 'Verwijderen annuleren'
+'Deleted on {date}': 'Verwijderd op {date}'
+'{address} is kept': '{address} blijft behouden'
+Developers: Ontwikkelaars
+'Connect programs and AI assistants to your mailbox.': 'Koppel programma’s en AI-assistenten aan je mailbox.'
+Documentation: Documentatie
+'The API is turned off on this service.': 'De API is uitgezet op deze dienst.'
+'Token “{name}”': 'Token “{name}”'
+'Copy it now: it will not be shown again. Whoever has it can do what you allowed.': 'Kopieer het nu: het wordt niet opnieuw getoond. Wie het heeft, kan doen wat je hebt toegestaan.'
+'API tokens': API-tokens
+'New token': 'Nieuw token'
+'e.g. Backup script': 'bijv. Back-upscript'
+'It may': Mag
+Expires: Verloopt
+'in {n} days': 'over {n} dagen'
+never: nooit
+'Create the token': 'Het token aanmaken'
+'Connected applications': 'Gekoppelde apps'
+'No application is connected.': 'Er is geen app gekoppeld.'
+'AI assistants (MCP)': 'AI-assistenten (MCP)'
+'Give this address to an assistant that supports MCP (Claude, ChatGPT, Cursor…). It will ask for your permission here.': 'Geef dit adres aan een assistent die MCP ondersteunt (Claude, ChatGPT, Cursor…). Hij vraagt hier om je toestemming.'
+'Prefer reading and drafts: a malicious message could try to make an assistant act. Allow sending only to assistants that ask you each time.': 'Kies liever lezen en concepten: een kwaadaardig bericht kan proberen een assistent aan het handelen te krijgen. Sta verzenden alleen toe aan assistenten die er elke keer om vragen.'
+'Last used {date} from {ip}': 'Laatst gebruikt {date} vanaf {ip}'
+'Never used': 'Nooit gebruikt'
+Expired: Verlopen
+'Expires on {date}': 'Verloopt op {date}'
+'Never expires': 'Verloopt nooit'
+'Read messages and folders': 'Berichten en mappen lezen'
+'Organise: read state, labels, folders, Trash': 'Ordenen: leesstatus, labels, mappen, Prullenbak'
+'Send messages in your name': 'Berichten in je naam verzenden'
+'Delete messages for good': 'Berichten definitief verwijderen'
+'Read contacts': 'Contacten lezen'
+'Change contacts': 'Contacten wijzigen'
+'Give the token a name, and choose what it may do.': 'Geef het token een naam en kies wat het mag doen.'
+'Remove tokens you no longer use first.': 'Verwijder eerst tokens die je niet meer gebruikt.'
+'Connect an application': 'Een app koppelen'
+'{name} wants to access your mailbox': '{name} wil toegang tot je mailbox'
+'The access goes to a program on this computer ({host}).': 'De toegang gaat naar een programma op deze computer ({host}).'
+'The access goes to {host}. The name above is what the application says of itself: continue only if you started this.': 'De toegang gaat naar {host}. De naam hierboven is wat de app over zichzelf zegt: ga alleen door als jij dit hebt gestart.'
+'It will be able to': 'Het kan'
+Sensitive: Gevoelig
+'You can end this access at any time in Settings › Developers.': 'Je kunt deze toegang op elk moment beëindigen in Instellingen › Ontwikkelaars.'
+Refuse: Weigeren
+Allow: Toestaan
+'This application cannot be connected': 'Deze app kan niet worden gekoppeld'
+'It did not identify itself correctly, or asked to be answered at an address it did not declare. Nothing was shared.': 'Ze heeft zich niet correct geïdentificeerd of vroeg om antwoord op een adres dat ze niet had opgegeven. Er is niets gedeeld.'
+'New API token': 'Nieuw API-token'
+'An API token was created for your account: {name} ({scopes}).': 'Er is een API-token aangemaakt voor je account: {name} ({scopes}).'
+'Application connected': 'App gekoppeld'
+'An application was connected to your account: {name} ({scopes}).': 'Er is een app aan je account gekoppeld: {name} ({scopes}).'
+'Application disconnected': 'App losgekoppeld'
+'The access of {name} was used twice in a suspicious way. It was ended; connect the application again if you use it.': 'De toegang van {name} is twee keer op verdachte wijze gebruikt. Hij is beëindigd; koppel de app opnieuw als je hem gebruikt.'
+'Using it': Gebruik
+'For developers': 'Voor ontwikkelaars'
+'API reference': API-referentie
+'Every operation of the API, with examples.': 'Elke bewerking van de API, met voorbeelden.'
+Site: Site
+API: API
+'Open my mailbox': 'Mijn mailbox openen'
+'Create an account': 'Een account aanmaken'
+'Mail that stays yours': 'E-mail die van jou blijft'
+'Mail that stays yours.': 'E-mail die van jou blijft.'
+'A fast, private mailbox: search, clean-up of thousands of messages, two-step verification, your own themes, an API and an MCP server.': 'Een snelle, privé mailbox: zoeken, duizenden berichten opruimen, tweestapsverificatie, je eigen thema’s, een API en een MCP-server.'
+'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.': 'Een mailbox op {domain} die meteen opent, niets voor je verbergt en niets over je verklapt.'
+'The inbox: folders, messages, and an open conversation': 'De inbox: mappen, berichten en een geopend gesprek'
+'Eight thousand messages, one click.': 'Achtduizend berichten, één klik.'
+'See who fills your mailbox, unsubscribe, and delete everything from one sender, older than a year or larger than 5 MB. Changed your mind? Undo it, all of it.': 'Zie wie je mailbox volstuurt, meld je af en verwijder alles van één afzender, ouder dan een jaar of groter dan 5 MB. Bedacht je je? Maak alles ongedaan.'
+'How to clean up': 'Zo ruim je op'
+'The clean-up page: senders by number of messages': 'De opruimpagina: afzenders op aantal berichten'
+'Private, and you can check.': 'Privé, en je kunt het controleren.'
+'Checked by the mail server, never stored. A copy of our database opens no mailbox.': 'Er wordt alleen een vingerafdruk van bewaard. Een kopie van onze database opent geen enkele mailbox.'
+'By application, mail or SMS, with recovery codes. Mail programs get their own passwords.': 'Per app, e-mail of sms, met herstelcodes. Mailprogramma’s krijgen hun eigen wachtwoorden.'
+Trackers: Trackers
+'Remote pictures stay hidden until you ask. Messages are shown in isolation, without scripts.': 'Externe afbeeldingen blijven verborgen tot je erom vraagt. Berichten worden geïsoleerd getoond, zonder scripts.'
+Impostors: Oplichters
+'A mark when a sender is proved, a warning when they are not.': 'Een markering wanneer een afzender is bewezen, een waarschuwing wanneer dat niet zo is.'
+Leaving: Vertrekken
+'Export every message and contact, or delete your account, whenever you like.': 'Exporteer elk bericht en elk contact, of verwijder je account, wanneer je wilt.'
+'On this site': 'Op deze site'
+'No advertising, no analytics, no file from another site.': 'Geen reclame, geen analytics, geen bestand van een andere site.'
+'Your colours, your layout.': 'Jouw kleuren, jouw indeling.'
+'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.': 'Lichte en donkere thema’s, drie dichtheden, het leesvenster waar jij het wilt en een editor om je eigen thema te maken terwijl je het ziet veranderen.'
+'The theme editor with its live preview': 'De thema-editor met live voorbeeld'
+'Yours to program.': 'Aan jou om te programmeren.'
+'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.': 'Een REST-API met beperkte tokens, OAuth 2.1 voor apps en een MCP-server zodat AI-assistenten binnen jouw grenzen werken.'
+'Archive last year’s newsletters': 'Nieuwsbrieven van vorig jaar archiveren'
+Questions: Vragen
+'Can I use my phone or Thunderbird?': 'Kan ik mijn telefoon of Thunderbird gebruiken?'
+'Yes, any program that speaks IMAP and SMTP. Thunderbird finds the settings by itself; the documentation gives them for the others.': 'Ja, elk programma dat IMAP en SMTP spreekt. Thunderbird vindt de instellingen zelf; de documentatie geeft ze voor de rest.'
+'How do I get an address?': 'Hoe krijg ik een adres?'
+'Create an account: choose a name and a password. Nothing else is asked.': 'Maak een account aan: kies een naam en een wachtwoord. Meer wordt niet gevraagd.'
+'With an invitation link from someone who runs this service.': 'Met een uitnodigingslink van iemand die deze dienst beheert.'
+'From the people who run this service: they create the accounts.': 'Van de mensen die deze dienst beheren: zij maken de accounts aan.'
+'What happens if I lose my phone?': 'Wat gebeurt er als ik mijn telefoon kwijtraak?'
+'Use one of your ten recovery codes, or another verification method. Without any, only an administrator can help, after making sure that it is you.': 'Gebruik een van je tien herstelcodes of een andere verificatiemethode. Zonder die kan alleen een beheerder helpen, nadat die zich ervan heeft vergewist dat jij het bent.'
+'Can AI assistants read my mail?': 'Kunnen AI-assistenten mijn e-mail lezen?'
+'Only those you connect, for what you tick, until you end it. Nothing here reads your mail to train anything or show advertising.': 'Alleen die je koppelt, voor wat je aanvinkt, tot je het beëindigt. Niets hier leest je e-mail om iets te trainen of om reclame te tonen.'
+'Base address:': 'Basisadres:'
+'Tokens and limits': 'Tokens en limieten'
+Scope: Bereik
+Request: Verzoek
+Response: Antwoord
+'On this page': 'Op deze pagina'
+'You need an invitation. This link is wrong, was used, or has expired.': 'Je hebt een uitnodiging nodig. Deze link is onjuist, is al gebruikt of is verlopen.'
+'Accounts are created by the people who run this service.': 'Accounts worden aangemaakt door de mensen die deze dienst beheren.'
+'Your address': 'Je adres'
+'Name shown to others (optional)': 'Naam die anderen zien (optioneel)'
+'Password again': 'Wachtwoord nogmaals'
+'Create my account': 'Mijn account aanmaken'
+'Already have one?': 'Heb je er al een?'
+'Use 3 to 30 letters, digits, dots or dashes.': 'Gebruik 3 tot 30 letters, cijfers, punten of streepjes.'
+'This address is not available.': 'Dit adres is niet beschikbaar.'
+'Your password must not contain your address.': 'Je wachtwoord mag je adres niet bevatten.'
+'The two passwords are different.': 'De twee wachtwoorden verschillen.'
+'Too many accounts were created from your network. Try again tomorrow.': 'Er zijn te veel accounts aangemaakt vanaf je netwerk. Probeer het morgen opnieuw.'
+'Your account is ready: sign in.': 'Je account is klaar: log in.'
+'The mail server is unavailable, try again in a moment.': 'De mailserver is niet beschikbaar, probeer het zo opnieuw.'
+'Set up two-step verification for your own account first.': 'Stel eerst tweestapsverificatie in voor je eigen account.'
+Pages: Pagina’s
+'Delete all ({n})': 'Alles verwijderen ({n})'
+'Delete the {n} messages of {folder} for good? They cannot be recovered.': 'De {n} berichten in {folder} definitief verwijderen? Ze kunnen niet worden hersteld.'
+'Why {name}': 'Waarom {name}'
+'Nothing is final': 'Niets is definitief'
+'Take back a message for 30 seconds after sending it. Undo a move, even of thousands of messages.': 'Haal een bericht 30 seconden na het verzenden nog terug. Maak een verplaatsing ongedaan, zelfs van duizenden berichten.'
+'You are not the product': 'Jij bent niet het product'
+'No advertising, no profile, no tracker. Nothing here reads your mail to sell you something.': 'Geen reclame, geen profiel, geen tracker. Niets hier leest je e-mail om je iets te verkopen.'
+'Everything is at hand': 'Alles binnen handbereik'
+'Read, answer and search without changing page. Common actions have a key.': 'Lees, beantwoord en zoek zonder van pagina te wisselen. Veelgebruikte acties hebben een sneltoets.'
+'It looks the way you want': 'Het ziet eruit zoals jij wilt'
+'Density, layout, themes: down to the last colour, with a live preview.': 'Dichtheid, indeling, thema’s: tot op de laatste kleur, met live voorbeeld.'
+'It speaks to everything': 'Het praat met alles'
+'IMAP and SMTP for any program, an API for yours, MCP for AI assistants. You open each door, and you close it.': 'IMAP en SMTP voor elk programma, een API voor het jouwe, MCP voor AI-assistenten. Jij opent elke deur en jij sluit hem.'
+'You can leave': 'Je kunt weg'
+'Every message and contact in one archive, in formats that all programs read. Or run it on your own server.': 'Elk bericht en elk contact in één archief, in formaten die alle programma’s lezen. Of draai het op je eigen server.'
+'Write without losing your place.': 'Schrijf zonder je plek kwijt te raken.'
+'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.': 'Een nieuw bericht opent in een venster dat met je meegaat van map naar map. Antwoorden openen onder het bericht. Concepten worden tijdens het typen bewaard en als de verbinding wegvalt, gaat niets van wat je schreef verloren.'
+'A message being written over the inbox': 'Een bericht in de maak boven de inbox'
+'Ready when you are.': 'Klaar wanneer jij het bent.'
+'Go to Contacts': 'Naar Contacten'
+Mailboxes: Mailboxen
+'Open your other addresses here, each one apart: its own messages, contacts, labels, signature and theme. Nothing mixes.': 'Open hier je andere adressen, elk apart: eigen berichten, contacten, labels, handtekening en thema. Er loopt niets door elkaar.'
+'Your mailbox on this service': 'Je mailbox bij deze dienst'
+Open: Openen
+'Beyond your plan': 'Buiten je abonnement'
+'Disconnect {name}? Its contacts and settings here are erased; its messages stay at its provider.': '{name} loskoppelen? De contacten en instellingen ervan worden hier gewist en de berichten ervan worden hier niet meer ontvangen; die bij de provider blijven staan.'
+'Add a mailbox': 'Een mailbox toevoegen'
+'{n} of {max} mailboxes used.': '{n} van {max} mailboxen in gebruik.'
+'Any provider with IMAP, or your own server.': 'Elke provider met IMAP, of je eigen server.'
+'Your plan includes {n, plural, =0 {no other mailbox} one {# other mailbox} other {# other mailboxes}}.': 'Je abonnement bevat {n, plural, =0 {geen andere mailbox} one {# andere mailbox} other {# andere mailboxen}}.'
+'See the plans': 'Abonnementen bekijken'
+'Bring everything here instead?': 'Alles hierheen halen?'
+'A transfer copies the messages of another mailbox into this one, once or continuously.': 'Ontvang de berichten van een andere mailbox in deze, eenmalig of doorlopend.'
+Transfer: 'Een andere mailbox ontvangen'
+'Password of this mailbox': 'Wachtwoord van deze mailbox'
+'Leave empty to keep it.': 'Leeg laten om het te behouden.'
+'Encrypted with a key that only your password opens: it cannot be read from our servers while you are away.': 'Versleuteld met een sleutel die alleen je wachtwoord opent: het kan niet van onze servers worden gelezen terwijl je weg bent.'
+'How it looks here': 'Hoe het hier eruitziet'
+'e.g. Work': 'bijv. Werk'
+Servers: Servers
+'User name': Gebruikersnaam
+'Usually the whole address.': 'Meestal het volledige adres.'
+'Receiving server (IMAP)': 'Inkomende server (IMAP)'
+Port: Poort
+'Sending server (SMTP)': 'Uitgaande server (SMTP)'
+Connect: Koppelen
+'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.': 'Deze provider accepteert alleen zijn eigen inlogpagina of heeft geen IMAP: hij kan voorlopig niet worden gekoppeld.'
+'This provider wants a password made for applications: create one in its security settings, and use it here.': 'Deze provider wil een wachtwoord dat voor apps is gemaakt: maak er een aan in zijn beveiligingsinstellingen en gebruik het hier.'
+'{name} is connected': '{name} is gekoppeld'
+'{name} is no longer connected. Its messages stay at its provider.': '{name} is niet meer gekoppeld. De berichten blijven bij de provider.'
+'Enter the password of this mailbox.': 'Voer het wachtwoord van deze mailbox in.'
+'This is your own mailbox.': 'Dit is je eigen mailbox.'
+'This mailbox is already connected.': 'Deze mailbox is al gekoppeld.'
+'Mailbox connected': 'Mailbox gekoppeld'
+'The mailbox {address} was connected to your account.': 'De mailbox {address} is aan je account gekoppeld.'
+'The server refused this password. Some providers want a password made for applications.': 'De server weigerde dit wachtwoord. Sommige providers willen een wachtwoord dat voor apps is gemaakt.'
+'The IMAP server does not answer. Check its name and port.': 'De IMAP-server antwoordt niet. Controleer de naam en de poort.'
+'This server does not exist.': 'Deze server bestaat niet.'
+'This server cannot be used.': 'Deze server kan niet worden gebruikt.'
+'Enter the name of a server.': 'Voer de naam van een server in.'
+'IMAP uses port 993 or 143.': 'IMAP gebruikt poort 993 of 143.'
+'SMTP uses port 465 or 587.': 'SMTP gebruikt poort 465 of 587.'
+'This mailbox refused its password. Enter it again.': 'Deze mailbox weigerde zijn wachtwoord. Voer het opnieuw in.'
+'Your password was reset: enter the password of this mailbox again.': 'Je wachtwoord is opnieuw ingesteld: voer het wachtwoord van deze mailbox opnieuw in.'
+'The server of this mailbox does not answer. Try again in a moment.': 'De server van deze mailbox antwoordt niet. Probeer het zo opnieuw.'
+'Enter the password': 'Voer het wachtwoord in'
+'Try again': 'Opnieuw proberen'
+'Back to my mailbox': 'Terug naar mijn mailbox'
+'This mailbox has no sending server. Add one in Settings › Mailboxes.': 'Deze mailbox heeft geen uitgaande server. Voeg er een toe in Instellingen › Mailboxen.'
+'Copy another mailbox into this one: folders, dates, read state. Nothing is deleted over there, and nothing is copied twice.': 'Kopieer een andere mailbox naar deze: mappen, datums, leesstatus. Daar wordt niets verwijderd en er wordt niets twee keer gekopieerd.'
+'Transfers are not available on this service.': 'Een andere mailbox ontvangen is niet beschikbaar op deze dienst.'
+'New transfer': 'Een andere mailbox ontvangen'
+'Address of the other mailbox': 'Adres van de andere mailbox'
+'Finished: {copied} copied, {skipped} already here': 'Klaar: {copied} gekopieerd, {skipped} al aanwezig'
+Paused: Gepauzeerd
+'Up to date. New messages arrive every {n} minutes.': 'Bijgewerkt. Nieuwe berichten komen binnen {n, plural, one {elke minuut} other {elke # minuten}}.'
+Starting…: Starten…
+'{seen} of {total}': '{seen} van {total}'
+Pause: Pauzeren
+Stop: Stoppen
+Resume: Hervatten
+'What to bring': 'Wat moet er mee'
+'All of them': Alle
+'Of the last 3 months': 'Van de afgelopen 3 maanden'
+'Of the last year': 'Van het afgelopen jaar'
+'Of the last 3 years': 'Van de afgelopen 3 jaar'
+'Label them with their address': 'Label ze met hun adres'
+'To tell them apart, and find them all again.': 'Om ze uit elkaar te houden en ze allemaal terug te vinden.'
+'Keep bringing new messages': 'Nieuwe berichten blijven ophalen'
+'Every 5 minutes, until you stop it.': 'Elke 5 minuten, tot je het stopt.'
+'Bringing new messages continuously is part of another plan.': 'Nieuwe berichten doorlopend ophalen hoort bij een ander abonnement.'
+'A transfer works while you are away, so its passwords are kept encrypted on the server until it ends, then erased.': 'Berichten worden ontvangen terwijl je weg bent, dus het wachtwoord blijft op de server beveiligd bewaard tot je stopt en wordt dan gewist.'
+'Start the transfer': 'De overdracht starten'
+'Transfer started': 'Ontvangst gestart'
+'A transfer of {address} into your mailbox was started.': 'Je mailbox ontvangt nu {address}.'
+'Transfer finished: {address}': '{address}: alles is ontvangen'
+'{copied} messages of {address} were copied here; {skipped} were already here.': '{copied} berichten van {address} zijn hierheen gekopieerd; {skipped} waren er al.'
+'Transfer stopped: {address}': '{address}: ontvangst gestopt'
+'The transfer of {address} stopped. Open Settings › Transfer to see why and resume it.': 'De ontvangst van {address} is gestopt. Open Instellingen › Een andere mailbox ontvangen om te zien waarom en hervat hem.'
+'This mailbox is already being transferred.': 'Deze mailbox wordt hier al ontvangen.'
+'The source mailbox is no longer connected.': 'De bronmailbox is niet meer gekoppeld.'
+'Continuous transfers are not part of your plan any more.': 'Je abonnement bevat deze doorlopende ontvangst niet meer.'
+'One of the mailboxes refused its password.': 'Een van de mailboxen weigerde zijn wachtwoord.'
+'Your mailbox is full. Free some space, then resume.': 'Je mailbox is vol. Maak ruimte vrij en hervat dan.'
+'A server does not answer.': 'Een server antwoordt niet.'
+'A server does not answer. Trying again soon.': 'Een server antwoordt niet. Binnenkort opnieuw geprobeerd.'
+Plan: Abonnement
+Plans: Abonnementen
+'What your account includes.': 'Wat je account bevat.'
+'This service has no plans: everything is included.': 'Deze dienst heeft geen abonnementen: alles is inbegrepen.'
+'Payments are in test mode: no money is taken.': 'Betalingen staan in testmodus: er wordt geen geld afgeschreven.'
+'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.': 'Bedankt. Je abonnement wordt bijgewerkt zodra de betaling is bevestigd, meestal binnen een minuut.'
+'Offered until {date}.': 'Aangeboden tot {date}.'
+'Offered by the people who run this service.': 'Aangeboden door de mensen die deze dienst beheren.'
+'Cancelled: it ends on {date}.': 'Geannuleerd: het eindigt op {date}.'
+'The last payment was refused. Check your card.': 'De laatste betaling is geweigerd. Controleer je kaart.'
+'Next payment on {date}.': 'Volgende betaling op {date}.'
+'Card, invoices, change of plan': 'Kaart, facturen, abonnement wijzigen'
+'Keep my subscription': 'Mijn abonnement behouden'
+'Cancel the subscription': 'Het abonnement opzeggen'
+'Withdraw from the contract': 'Afzien van het contract'
+'Change plan': 'Abonnement wijzigen'
+'Payment is not open yet. Ask the people who run this service.': 'Betalen is nog niet geopend. Vraag het aan de mensen die deze dienst beheren.'
+Payment: Betaling
+'per year': 'per jaar'
+'per month': 'per maand'
+'I accept the': 'Ik accepteer de'
+'terms of sale': verkoopvoorwaarden
+', and ask for the service to start now. I can withdraw within 14 days.': ', en vraag om de dienst nu te laten beginnen. Ik kan binnen 14 dagen afzien.'
+'Subscribe and pay': 'Abonneren en betalen'
+'Subscribed on': 'Geabonneerd op'
+Effect: Effect
+'Today. You are refunded by the same means within 14 days.': 'Vandaag. Je krijgt binnen 14 dagen je geld terug op dezelfde manier.'
+'On {date}. You keep your plan until then; nothing more is taken.': 'Op {date}. Tot dan behoud je je abonnement; er wordt niets meer afgeschreven.'
+'Your mailbox and messages stay. Other mailboxes beyond the free plan close, without being erased.': 'Je mailbox en berichten blijven bestaan. Andere mailboxen buiten het gratis abonnement worden gesloten, zonder te worden gewist.'
+'Confirm the withdrawal': 'Het afzien bevestigen'
+'Notify the cancellation': 'De opzegging doorgeven'
+'Your cancellation is recorded. A confirmation was sent to your mailbox.': 'Je opzegging is geregistreerd. Er is een bevestiging naar je mailbox gestuurd.'
+'Your withdrawal is recorded. A confirmation was sent to your mailbox.': 'Je afstand van het contract is geregistreerd. Er is een bevestiging naar je mailbox gestuurd.'
+'Your subscription goes on.': 'Je abonnement loopt door.'
+'Accept the terms of sale to continue.': 'Accepteer de verkoopvoorwaarden om door te gaan.'
+'Payment is not available.': 'Betalen is niet beschikbaar.'
+'The payment service does not answer. Try again in a moment.': 'De betaaldienst antwoordt niet. Probeer het zo opnieuw.'
+'This plan cannot be bought.': 'Dit abonnement kan niet worden gekocht.'
+'No payment yet.': 'Nog geen betaling.'
+'No subscription.': 'Geen abonnement.'
+'Payment failed.': 'Betaling mislukt.'
+'The 14 days to withdraw are over. You can cancel instead.': 'De 14 dagen om af te zien zijn voorbij. Je kunt in plaats daarvan opzeggen.'
+'Your subscription is cancelled': 'Je abonnement is opgezegd'
+'Your subscription will not be renewed. You keep your plan until {date}. This message confirms that we received your cancellation.': 'Je abonnement wordt niet verlengd. Je behoudt je abonnement tot {date}. Dit bericht bevestigt dat we je opzegging hebben ontvangen.'
+'Your withdrawal was received': 'Je afstand is ontvangen'
+'You withdrew from your subscription. It is ended, and you will be refunded by the same means within 14 days. This message confirms that we received your request.': 'Je hebt afgezien van je abonnement. Het is beëindigd en je krijgt binnen 14 dagen je geld terug op dezelfde manier. Dit bericht bevestigt dat we je verzoek hebben ontvangen.'
+'Payment refused': 'Betaling geweigerd'
+'The payment of your subscription was refused. Check your card in Settings › Plan; it will be tried again.': 'De betaling van je abonnement is geweigerd. Controleer je kaart in Instellingen › Abonnement; er wordt opnieuw geprobeerd.'
+'This account pays for its plan: change it in Stripe.': 'Dit account betaalt zijn abonnement: wijzig het in Stripe.'
+'{size} of storage': '{size} opslag'
+'{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}': '{n, plural, =0 {Geen andere mailbox} one {# andere mailbox} other {# andere mailboxen}}'
+'Continuous transfers': 'Doorlopende overdrachten'
+'One-time transfers': 'Eenmalige overdrachten'
+'API and AI assistants': 'API en AI-assistenten'
+'For one mailbox.': 'Voor één mailbox.'
+'For several addresses, kept apart.': 'Voor meerdere adressen, gescheiden gehouden.'
+'For those who live in their mail.': 'Voor wie in zijn e-mail leeft.'
+'What accounts include, and for how much.': 'Wat accounts bevatten en tegen welke prijs.'
+'Use plans': 'Abonnementen gebruiken'
+'Without plans, every account can do everything.': 'Zonder abonnementen kan elk account alles.'
+Currency: Valuta
+'Stripe is connected, in test mode: no money is taken.': 'Stripe is gekoppeld, in testmodus: er wordt geen geld afgeschreven.'
+'Stripe is connected.': 'Stripe is gekoppeld.'
+'Stripe is not connected (STRIPE_SECRET_KEY): plans can only be given.': 'Stripe is niet gekoppeld (STRIPE_SECRET_KEY): abonnementen kunnen alleen worden geschonken.'
+'How to connect it': 'Zo koppel je het'
+Monthly: Maandelijks
+Yearly: Jaarlijks
+Hidden: Verborgen
+Default: Standaard
+'On sale': 'Te koop'
+'No Stripe price': 'Geen Stripe-prijs'
+'No plan yet: turn plans on to get a start.': 'Nog geen abonnement: zet abonnementen aan om een start te krijgen.'
+'New plan': 'Nieuw abonnement'
+'Give a plan': 'Een abonnement schenken'
+'None (free)': 'Geen (gratis)'
+Until: Tot
+Give: Schenken
+given: geschonken
+cancelled: geannuleerd
+'Price per month ({currency}, tax included)': 'Prijs per maand ({currency}, incl. btw)'
+'Price per year ({currency}, tax included)': 'Prijs per jaar ({currency}, incl. btw)'
+'Stripe price, monthly': 'Stripe-prijs, maandelijks'
+'Stripe price, yearly': 'Stripe-prijs, jaarlijks'
+'Storage (MB)': 'Opslag (MB)'
+'Other mailboxes': 'Andere mailboxen'
+Order: Volgorde
+Highlighted: Uitgelicht
+Offered: Aangeboden
+'Prices shown here must match those of Stripe, which takes the payment. A price change does not apply to current subscriptions.': 'De hier getoonde prijzen moeten overeenkomen met die van Stripe, dat de betaling int. Een prijswijziging geldt niet voor lopende abonnementen.'
+'Unknown currency.': 'Onbekende valuta.'
+Legal: Juridisch
+'Who runs this service. These details complete the legal pages.': 'Wie deze dienst beheert. Deze gegevens vullen de juridische pagina’s aan.'
+'See them': Bekijken
+'The texts are a serious start written for a French operator, not legal advice: have them read by a lawyer before opening the service or selling plans.': 'De teksten zijn een serieuze basis, geschreven voor een Franse beheerder, en geen juridisch advies: laat ze door een jurist lezen voordat je de dienst opent of abonnementen verkoopt.'
+'Name of the person or company': 'Naam van de persoon of het bedrijf'
+'Legal form, capital, registration, VAT': 'Rechtsvorm, kapitaal, inschrijving, btw'
+'Postal address': Postadres
+'Publication director': 'Verantwoordelijke uitgever'
+'Host: name, address, phone': 'Host: naam, adres, telefoon'
+'Consumer mediator: name, website': 'Consumentenbemiddelaar: naam, website'
+'Law of the contract': 'Toepasselijk recht'
+'One of these texts is too long.': 'Een van deze teksten is te lang.'
+'The plan of this account does not include the API.': 'Het abonnement van dit account bevat de API niet.'
+'Your account': 'Je account'
+'Running the service': 'De dienst beheren'
+Help: Help
+'Help centre': Helpcentrum
+Product: Product
+Presentation: Presentatie
+'Move here': 'Een andere mailbox ontvangen'
+'What is new': 'Wat is er nieuw'
+'Getting started': 'Aan de slag'
+'Solve a problem': 'Een probleem oplossen'
+'Mail programs': Mailprogramma’s
+Examples: Voorbeelden
+'Host it yourself': 'Zelf hosten'
+'Legal notice': 'Juridische kennisgeving'
+'Terms of use': Gebruiksvoorwaarden
+Privacy: Privacy
+Cookies: Cookies
+'Acceptable use': 'Aanvaardbaar gebruik'
+'Terms of sale': Verkoopvoorwaarden
+'Cancel a contract': 'Een contract opzeggen'
+Withdraw: Afzien
+'Search the documentation': 'De documentatie doorzoeken'
+'Describe your problem, in your own words': 'Beschrijf je probleem in je eigen woorden'
+Answers: Antwoorden
+'Guides, answers to common problems, API documentation.': 'Handleidingen, antwoorden op veelvoorkomende problemen, API-documentatie.'
+'How can we help?': 'Waarmee kunnen we je helpen?'
+'{n, plural, =0 {No answer} one {# answer} other {# answers}} for “{query}”': '{n, plural, =0 {Geen antwoord} one {# antwoord} other {# antwoorden}} voor “{query}”'
+'Try fewer words, or other ones. You can also browse the subjects below.': 'Probeer minder woorden of andere. Je kunt ook de onderwerpen hieronder bekijken.'
+'Or write to': 'Of schrijf naar'
+'Common questions': 'Veelgestelde vragen'
+'I cannot sign in': 'Ik kan niet inloggen'
+'I lost my phone': 'Ik ben mijn telefoon kwijt'
+'An expected message does not arrive': 'Een verwacht bericht komt niet aan'
+'Move my mail here': 'Mijn e-mail hierheen verhuizen'
+'Connect another mailbox': 'Een andere mailbox koppelen'
+'Use Thunderbird or a phone': 'Thunderbird of een telefoon gebruiken'
+'Delete thousands of messages': 'Duizenden berichten verwijderen'
+'Someone entered my account': 'Iemand is in mijn account binnengekomen'
+'Other pages': 'Andere pagina’s'
+Previous: Vorige
+Next: Volgende
+'for good': definitief
+'per month, paid yearly ({price})': 'per maand, jaarlijks betaald ({price})'
+'My plan': 'Mijn abonnement'
+Choose: Kiezen
+'Create a free account': 'Een gratis account aanmaken'
+'Start free, upgrade later': 'Begin gratis, upgrade later'
+'A free mailbox, and plans for those who need more: storage, other mailboxes, transfers.': 'Een gratis mailbox en abonnementen voor wie meer nodig heeft: opslag en andere mailboxen.'
+'Free to use. Paid to do more.': 'Gratis te gebruiken. Betalen om meer te doen.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.': 'Dezelfde mailbox voor iedereen: dezelfde beveiliging, dezelfde privacy, geen reclame. Abonnementen voegen ruimte en mailboxen toe.'
+'Prices include tax. 14 days to change your mind, fully refunded. Cancelled in two clicks.': 'Prijzen zijn inclusief btw. 14 dagen om van gedachten te veranderen, volledig terugbetaald. Opzeggen in twee klikken.'
+'Payment is not open yet.': 'Betalen is nog niet geopend.'
+'In detail': 'In detail'
+'Other mailboxes, each apart': 'Andere mailboxen, elk apart'
+'Transfer from another provider': 'Overzetten van een andere provider'
+'Once or continuously': 'Eenmalig of doorlopend'
+Once: Eenmalig
+'Messages sent per hour': 'Verzonden berichten per uur'
+'Yes': Ja
+'No': Nee
+'Two-step verification and application passwords': 'Tweestapsverificatie en app-wachtwoorden'
+'Clean-up, filters, labels, your own themes': 'Opruimen, filters, labels, je eigen thema’s'
+'Any mail program (IMAP, SMTP)': 'Elk mailprogramma (IMAP, SMTP)'
+'Full export at any time': 'Volledige export op elk moment'
+'No advertising, no trackers': 'Geen reclame, geen trackers'
+'What happens when I reach my storage?': 'Wat gebeurt er als mijn opslag vol is?'
+'You are warned before. Then new messages are refused until you free some room; nothing is erased.': 'Je wordt eerst gewaarschuwd. Daarna worden nieuwe berichten geweigerd tot je ruimte vrijmaakt; er wordt niets gewist.'
+'And if I stop paying?': 'En als ik stop met betalen?'
+'Your mailbox and messages stay, on the free plan. Other mailboxes beyond it close without being erased.': 'Je mailbox en berichten blijven bestaan, in het gratis abonnement. Andere mailboxen daarbuiten worden gesloten zonder te worden gewist.'
+'Why can the free plan be generous?': 'Waarom kan het gratis abonnement royaal zijn?'
+'Messages are compressed on disk without any loss, so a mailbox takes less room than what it holds. And paid plans keep the service going, not advertising.': 'Berichten worden zonder verlies op schijf gecomprimeerd, dus een mailbox neemt minder ruimte in dan wat erin zit. En betaalde abonnementen houden de dienst draaiende, niet reclame.'
+'Who sees my card?': 'Wie ziet mijn kaart?'
+'Only Stripe, which takes the payment. Its number never reaches us.': 'Alleen Stripe, dat de betaling int. Het nummer bereikt ons nooit.'
+'Withdraw within 14 days.': 'Binnen 14 dagen afzien.'
+'Cancel a subscription.': 'Een abonnement opzeggen.'
+'Withdraw from a contract': 'Afzien van een contract'
+'Your request is recorded. A confirmation was sent to you.': 'Je verzoek is geregistreerd. Er is een bevestiging naar je gestuurd.'
+'Within 14 days of subscribing, without giving a reason.': 'Binnen 14 dagen na het afsluiten, zonder opgave van reden.'
+'It takes effect at the end of the paid period.': 'Het gaat in aan het einde van de betaalde periode.'
+'to do it at once, or send this form.': 'om het meteen te doen, of stuur dit formulier.'
+'Your name': 'Je naam'
+'Address of the account': 'Adres van het account'
+'Where to confirm': 'Waar bevestigen'
+'Fill in every field.': 'Vul elk veld in.'
+'Write to the people who run this service: their address is in the legal notice.': 'Schrijf naar de mensen die deze dienst beheren: hun adres staat in de juridische kennisgeving.'
+'The message could not be sent. Try again in a moment.': 'Het bericht kon niet worden verzonden. Probeer het zo opnieuw.'
+'Your cancellation was received': 'Je opzegging is ontvangen'
+'Free, without a card. {size} to start.': 'Gratis, zonder kaart. {size} om mee te beginnen.'
+'tracker, advertisement or file from another site': 'tracker, advertentie of bestand van een andere site'
+'of your mail in one archive, whenever you like': 'van je e-mail in één archief, wanneer je maar wilt'
+'for your programs, API and MCP for the others': 'voor je programma’s, API en MCP voor de rest'
+'2 steps': '2 stappen'
+'to open your account, and your keys stay yours': 'om je account te openen, en je sleutels blijven van jou'
+'Several addresses. Never mixed.': 'Meerdere adressen. Nooit door elkaar.'
+'Connect your work, your association, your own server. Each mailbox opens in its own space, with its own colour, contacts, signature and theme. You cannot answer from the wrong address: the space decides.': 'Koppel je werk, je vereniging, je eigen server. Elke mailbox opent in een eigen ruimte, met eigen kleur, contacten, handtekening en thema. Je kunt niet vanaf het verkeerde adres antwoorden: de ruimte bepaalt het.'
+'How spaces work': 'Zo werken ruimtes'
+'A connected mailbox in its own space, with its colour': 'Een gekoppelde mailbox in een eigen ruimte, met zijn kleur'
+'Move in without losing anything.': 'Verhuis zonder iets te verliezen.'
+'Give the address of your current mailbox: messages, folders, dates and read state are copied while you do something else. Nothing is deleted over there. Keep it running, and new messages keep arriving.': 'Geef het adres van je huidige mailbox: berichten, mappen, datums en leesstatus worden gekopieerd terwijl jij iets anders doet. Daar wordt niets verwijderd. Laat het draaien en nieuwe berichten blijven binnenkomen.'
+'Servers are found by themselves.': 'Servers worden vanzelf gevonden.'
+'Everything, or the last months.': 'Alles, of de laatste maanden.'
+'That is all': 'Dat is alles'
+'A message tells you when it is done.': 'Een bericht laat je weten wanneer het klaar is.'
+'Compare in detail': 'Details vergelijken'
+'terms of use': gebruiksvoorwaarden
+'and have read the': 'en heb het'
+'privacy policy': privacybeleid
+'Accept the terms of use to continue.': 'Accepteer de gebruiksvoorwaarden om door te gaan.'
+'{n} messages sent per hour': '{n, plural, one {# bericht verzonden per uur} other {# berichten verzonden per uur}}'
+'Messages weigh {stored} and take {disk} on disk, compressed without loss.': 'Berichten wegen {stored} en nemen {disk} op schijf in, zonder verlies gecomprimeerd.'
+'{n} % saved.': '{n} % bespaard.'
+'Free some room': 'Ruimte vrijmaken'
+'More storage': 'Meer opslag'
+Free: Gratis
+'Unlock your messages': 'Je berichten ontgrendelen'
+'Your password was reset by someone else than you. Your messages are encrypted: whoever reset it cannot read them, and only you can open them.': 'Je wachtwoord is opnieuw ingesteld door iemand anders dan jij. Je berichten zijn versleuteld: wie het opnieuw instelde kan ze niet lezen en alleen jij kunt ze openen.'
+'Recovery key, or former password': 'Herstelsleutel of vorig wachtwoord'
+Unlock: Ontgrendelen
+'I have neither': 'Ik heb geen van beide'
+'You can start again with new keys: you will receive and send as before, but the messages of until now will never be readable again, by anyone.': 'Je kunt opnieuw beginnen met nieuwe sleutels: je ontvangt en verzendt als vanouds, maar de berichten van tot nu toe zijn nooit meer leesbaar, voor niemand.'
+'Give up the old messages': 'De oude berichten opgeven'
+'Type your address to confirm.': 'Typ je adres ter bevestiging.'
+'This is neither your recovery key nor your former password.': 'Dit is niet je herstelsleutel en ook niet je vorige wachtwoord.'
+'New encryption keys': 'Nieuwe versleutelingssleutels'
+'Your account has new encryption keys. Messages received before can no longer be read.': 'Je account heeft nieuwe versleutelingssleutels. Eerder ontvangen berichten kunnen niet meer worden gelezen.'
+'Messages unlocked': 'Berichten ontgrendeld'
+'Your messages were unlocked after a change of password.': 'Je berichten zijn ontgrendeld na een wachtwoordwijziging.'
+'New recovery key': 'Nieuwe herstelsleutel'
+'A recovery key of your messages was created. A former one no longer works.': 'Er is een herstelsleutel voor je berichten aangemaakt. Een eerdere werkt niet meer.'
+'Recovery key of your messages': 'Herstelsleutel van je berichten'
+'Write it down, away from this computer. If your password is ever reset, it is the only way to read your messages again. It will not be shown again.': 'Schrijf hem op, ver van deze computer. Als je wachtwoord ooit opnieuw wordt ingesteld, is dit de enige manier om je berichten weer te lezen. Hij wordt niet opnieuw getoond.'
+'Encryption of your messages': 'Versleuteling van je berichten'
+'Each message is encrypted for you when it arrives. Only your password, your application passwords and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Elk bericht wordt bij aankomst voor jou versleuteld. Alleen je wachtwoord, je app-wachtwoorden en je herstelsleutel openen ze: de mensen die deze dienst beheren kunnen ze niet lezen, ook niet als er om wordt gevraagd.'
+'How it works, and its limits': 'Hoe het werkt en wat de grenzen zijn'
+'Create your recovery key now. Without it, a forgotten password means losing every message.': 'Maak nu je herstelsleutel aan. Zonder sleutel betekent een vergeten wachtwoord dat je al je berichten kwijt bent.'
+'Create a new recovery key? The former one will stop working.': 'Een nieuwe herstelsleutel aanmaken? De vorige werkt dan niet meer.'
+'Create my recovery key': 'Mijn herstelsleutel aanmaken'
+'Created on {date}': 'Aangemaakt op {date}'
+'Keep your recovery key safe, or a forgotten password means losing every message.': 'Bewaar je herstelsleutel goed, anders betekent een vergeten wachtwoord dat je al je berichten kwijt bent.'
+'Create it': Aanmaken
+'Their messages stay locked until they give their recovery key or former password.': 'Hun berichten blijven vergrendeld tot ze hun herstelsleutel of vorige wachtwoord opgeven.'
+locked: 'Je berichten zijn vergrendeld: ontgrendel ze eerst.'
+'Send later': 'Later verzenden'
+'Snooze messages': 'Berichten uitstellen'
+'Misleading links': 'Misleidende links'
+'Write now, and choose the day and time your message leaves.': 'Schrijf nu en kies de dag en het tijdstip waarop je bericht vertrekt.'
+'Put a message aside: it comes back to Inbox, unread, when you chose.': 'Leg een bericht opzij: het komt ongelezen terug in Postvak IN op het moment dat je kiest.'
+'A warning above messages whose links lead elsewhere than what they show.': 'Een waarschuwing boven berichten met links die ergens anders naartoe leiden dan getoond wordt.'
+'Choose a moment to come.': 'Kies een moment in de toekomst.'
+'At most one year ahead.': 'Maximaal een jaar vooruit.'
+'This evening': Vanavond
+'Tomorrow morning': Morgenochtend
+'Monday morning': Maandagochtend
+'At most {n} messages can wait.': 'Maximaal {n} berichten kunnen wachten.'
+'A message sent later is limited to {n} MB.': 'Een later verzonden bericht is beperkt tot {n} MB.'
+'This message cannot be read any more.': 'Dit bericht kan niet meer worden gelezen.'
+'A scheduled message was not sent': 'Een ingepland bericht is niet verzonden'
+'A message you had scheduled could not be sent. You will find it in Scheduled.': 'Een bericht dat je had ingepland kon niet worden verzonden. Je vindt het in Gepland.'
+'Sending later is not available.': 'Later verzenden is niet beschikbaar.'
+'Message scheduled': 'Bericht ingepland'
+Beta: Bèta
+'Another moment': 'Een ander moment'
+Schedule: Inplannen
+Scheduled: Gepland
+'They leave by themselves, even when you are not here. Until then they are kept sealed on the server, which has to be able to send them.': 'Ze vertrekken vanzelf, ook als je er niet bent. Tot dan worden ze beveiligd op de server bewaard, die ze moet kunnen verzenden.'
+'Cancel sending': 'Verzenden annuleren'
+'Nothing is waiting. Choose “Send later” when you write a message.': 'Er staat niets te wachten. Kies “Later verzenden” wanneer je een bericht schrijft.'
+'Cancelled: the message is in Drafts.': 'Geannuleerd: het bericht staat in Concepten.'
+'Too late: this message is leaving.': 'Te laat: dit bericht wordt verzonden.'
+'It may have left: look in Sent before sending it again.': 'Het is mogelijk al verzonden: kijk in Verzonden voordat je het opnieuw verzendt.'
+done.snoozed: '{n, plural, one {# bericht uitgesteld} other {# berichten uitgesteld}}'
+Snooze: Uitstellen
+'Snooze until': 'Uitstellen tot'
+folder.Snoozed: Uitgesteld
+'Some links of this message lead elsewhere than what they show:': 'Sommige links in dit bericht leiden ergens anders naartoe dan getoond wordt:'
+'“{shown}” opens {real}': '“{shown}” opent {real}'
+'The changes that matter, day by day.': 'De wijzigingen die ertoe doen, dag na dag.'
+New: Nieuw
+Improved: Verbeterd
+Fixed: Opgelost
+Important: Belangrijk
+Dates: Datums
+'Go to a date': 'Naar een datum gaan'
+'Nothing on the day you chose: these are the closest notes.': 'Niets op de dag die je koos: dit zijn de dichtstbijzijnde notities.'
+'Nothing yet.': 'Nog niets.'
+'There is something new': 'Er is iets nieuws'
+'Release notes': Release-notities
+'Short notes that every user can read, day by day.': 'Korte notities die elke gebruiker kan lezen, dag na dag.'
+'Show the notes of the software': 'De notities van de software tonen'
+'Those that come with each version, besides yours.': 'Die bij elke versie horen, naast die van jou.'
+'Your notes': 'Je notities'
+'not shown yet': 'nog niet getoond'
+'Delete this note?': 'Deze notitie verwijderen?'
+'No note yet.': 'Nog geen notitie.'
+'New note': 'Nieuwe notitie'
+'Change the note': 'De notitie wijzigen'
+'A date to come: shown from that day.': 'Een datum in de toekomst: getoond vanaf die dag.'
+Kind: Soort
+'Title in French': 'Titel in het Frans'
+'Title in English': 'Titel in het Engels'
+'Description in French': 'Beschrijving in het Frans'
+'Description in English': 'Beschrijving in het Engels'
+'Without English, the French text is shown to everyone.': 'Zonder Engels wordt de Franse tekst aan iedereen getoond.'
+Experimental: Experimenteel
+'Experimental tools': 'Experimentele functies'
+'Still being tried out: they may change or go away. Turn on what you like.': 'Nog in beproeving: ze kunnen veranderen of verdwijnen. Zet aan wat je bevalt.'
+'Your plan does not include these tools.': 'Je abonnement bevat deze functies niet.'
+'No experimental tool at the moment.': 'Momenteel geen experimentele functies.'
+'Offered to the plans that include them. Each user can turn them on or off.': 'Aangeboden aan de abonnementen die ze bevatten. Elke gebruiker kan ze aan- of uitzetten.'
+'Off for everyone': 'Voor iedereen uit'
+'Available, off by default': 'Beschikbaar, standaard uit'
+'Available, on by default': 'Beschikbaar, standaard aan'
+'With plans, hours, days and months are set in each plan; the limit per minute applies to all.': 'Bij abonnementen worden uren, dagen en maanden per abonnement ingesteld; de limiet per minuut geldt voor alle.'
+'Requests per hour': 'Verzoeken per uur'
+'Requests per month': 'Verzoeken per maand'
+'Requests per day': 'Verzoeken per dag'
+'API requests per hour': 'API-verzoeken per uur'
+'API requests per day': 'API-verzoeken per dag'
+'API requests per month': 'API-verzoeken per maand'
+'Mailboxes received continuously': 'Doorlopend ontvangen mailboxen'
+'Mailboxes received here continuously': 'Hier doorlopend ontvangen mailboxen'
+'{size} of storage, encrypted': '{size} opslag, versleuteld'
+'{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}': '{n, plural, one {# mailbox hier doorlopend ontvangen} other {# mailboxen hier doorlopend ontvangen}}'
+'API: {hour} requests per hour, {day} per day, {month} per month': 'API: {hour} verzoeken per uur, {day} per dag, {month} per maand'
+'Copy of another mailbox, once': 'Kopie van een andere mailbox, eenmalig'
+Unlimited: Onbeperkt
+'Messages encrypted: not even we can read them': 'Opgeslagen berichten versleuteld: zelfs wij kunnen ze niet lezen'
+'Back to administration': 'Terug naar beheer'
+'Back to settings': 'Terug naar instellingen'
+'Back to contacts': 'Terug naar contacten'
+'Back to help': 'Terug naar help'
+'Move all to Trash ({n})': 'Alles naar Prullenbak verplaatsen ({n})'
+'Move the {n} messages of {folder} to Trash?': 'De {n} berichten in {folder} naar de Prullenbak verplaatsen?'
+'Only Trash can be emptied.': 'Alleen de Prullenbak kan worden geleegd.'
+'Keep receiving its messages here': 'Blijf de berichten ervan hier ontvangen'
+'New messages arrive every 2 minutes, until you stop it.': 'Nieuwe berichten komen om de 2 minuten binnen, tot je het stopt.'
+'Your plan already receives {n, plural, one {# mailbox} other {# mailboxes}} continuously: this one will be copied once.': 'Je abonnement ontvangt al {n, plural, one {# mailbox} other {# mailboxen}} doorlopend: deze wordt eenmalig gekopieerd.'
+'Connect and receive': 'Koppelen en ontvangen'
+'Receive from another mailbox': 'Een andere mailbox ontvangen'
+'Connect a mailbox': 'Een mailbox koppelen'
+'Connect another mailbox: what it holds is copied here, and its new messages keep arriving. Nothing is deleted over there, and nothing is copied twice.': 'Koppel een andere mailbox: wat erin zit wordt hierheen gekopieerd en nieuwe berichten blijven binnenkomen. Daar wordt niets verwijderd en er wordt niets twee keer gekopieerd.'
+'For one mailbox, and one more.': 'Voor één mailbox en nog een.'
+'No other mailbox': 'Geen andere mailbox'
+'At most {n} requests': 'Maximaal {n} verzoeken'
+'Sign in with a passkey': 'Inloggen met een passkey'
+'Use a passkey': 'Een passkey gebruiken'
+Passkeys: Passkeys
+'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.': 'Log in met je vinger, je gezicht of de code van je apparaat, zonder wachtwoord. Hij ontgrendelt ook je versleutelde berichten.'
+'How it works': 'Hoe het werkt'
+'used on {date}': 'gebruikt op {date}'
+'never used': 'nooit gebruikt'
+'Remove this passkey?': 'Deze passkey verwijderen?'
+'Name of the passkey': 'Naam van de passkey'
+'Name: my phone, my laptop…': 'Naam: mijn telefoon, mijn laptop…'
+'Create a passkey': 'Een passkey aanmaken'
+'Passkey created': 'Passkey aangemaakt'
+'Passkey removed': 'Passkey verwijderd'
+'New passkey': 'Nieuwe passkey'
+'A passkey was added to your account. It signs in without your password.': 'Er is een passkey aan je account toegevoegd. Hij logt in zonder je wachtwoord.'
+'A passkey was removed from your account.': 'Er is een passkey van je account verwijderd.'
+'You have too many passkeys: remove one first.': 'Je hebt te veel passkeys: verwijder er eerst een.'
+'This passkey was refused.': 'Deze passkey is geweigerd.'
+'This passkey is already known.': 'Deze passkey is al bekend.'
+'This passkey is not known here: it may have been removed.': 'Deze passkey is hier niet bekend: hij is mogelijk verwijderd.'
+'This passkey cannot open your messages any more: sign in with your password and create it again.': 'Deze passkey kan je berichten niet meer openen: log in met je wachtwoord en maak hem opnieuw aan.'
+'This took too long. Try again.': 'Dit duurde te lang. Probeer het opnieuw.'
+'This passkey is of another account.': 'Deze passkey hoort bij een ander account.'
+'Passkeys are not available.': 'Passkeys zijn niet beschikbaar.'
+'Your messages are locked: unlock them first.': 'Je berichten zijn vergrendeld: ontgrendel ze eerst.'
+'This account is closed or suspended.': 'Dit account is gesloten of geschorst.'
+Included: Inbegrepen
+'Not included': 'Niet inbegrepen'
+Explanation: Uitleg
+'Room for your messages and their attachments. They are compressed and encrypted for you alone.': 'Ruimte voor je berichten en hun bijlagen. Ze worden gecomprimeerd en alleen voor jou versleuteld.'
+'Open your other addresses (Gmail, work…) here, each in its own space with its contacts and settings.': 'Open je andere adressen (Gmail, werk…) hier, elk in een eigen ruimte met eigen contacten en instellingen.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving every 2 minutes.': 'De berichten van een andere mailbox worden naar deze gekopieerd en nieuwe blijven om de 2 minuten binnenkomen.'
+'A limit against abuse: ordinary use never reaches it.': 'Een limiet tegen misbruik: bij normaal gebruik haal je hem nooit.'
+'For developers and AI assistants: how many times programs can ask your mailbox for something.': 'Voor ontwikkelaars en AI-assistenten: hoe vaak programma’s je mailbox om iets kunnen vragen.'
+'The same, over 24 hours. Every answer of the API says what is left.': 'Hetzelfde, over 24 uur. Elk antwoord van de API zegt wat er nog over is.'
+'The same, over 30 days.': 'Hetzelfde, over 30 dagen.'
+'New tools before everyone else: send later, snooze, warning on misleading links. Each one is turned on or off in the settings.': 'Nieuwe functies vóór iedereen: later verzenden, uitstellen, waarschuwing bij misleidende links. Elke functie zet je aan of uit in de instellingen.'
+'To move here: folders, dates and read state are kept. As many times as you like.': 'Om hierheen te verhuizen: mappen, datums en leesstatus blijven behouden. Zo vaak je wilt.'
+'Each message is encrypted when it arrives. Only your password, your passkeys and your recovery key open it.': 'Elk bericht wordt bij aankomst versleuteld. Alleen je wachtwoord, je passkeys en je herstelsleutel openen het.'
+'Passkeys, two-step verification, application passwords': 'Passkeys, tweestapsverificatie, app-wachtwoorden'
+'Sign in without a password, ask for a code besides it, and give each mail program its own password.': 'Log in zonder wachtwoord, vraag daarnaast om een code en geef elk mailprogramma een eigen wachtwoord.'
+'Sort by itself what arrives, delete thousands of messages at once, and choose or make your colours.': 'Sorteer automatisch wat binnenkomt, verwijder duizenden berichten tegelijk en kies of maak je eigen kleuren.'
+'Thunderbird, Apple Mail, Outlook, K-9…: your mailbox works in all of them.': 'Thunderbird, Apple Mail, Outlook, K-9…: je mailbox werkt in al deze programma’s.'
+'Download your messages, contacts and settings in open formats, whenever you want.': 'Download je berichten, contacten en instellingen in open formaten, wanneer je maar wilt.'
+'Nothing is sold or analysed, and images that spy on you are blocked.': 'Er wordt niets verkocht of geanalyseerd en afbeeldingen die je bespioneren worden geblokkeerd.'
+'Passkeys do not work on an IP address. On this computer, open:': 'Passkeys werken niet op een IP-adres. Open op deze computer:'
+'Your messages': 'Je berichten'
+'Encrypted for you on arrival. We cannot read or retrieve them, even if asked to.': 'Bij aankomst voor jou versleuteld. Wij kunnen ze niet lezen of ophalen, ook niet als er om wordt gevraagd.'
+'Your finger or your face opens your mailbox, and a fake site gets nothing.': 'Je vinger of je gezicht opent je mailbox en een nepsite krijgt niets.'
+'Back to home': 'Terug naar start'
+'Temporary password of {address}': 'Tijdelijk wachtwoord van {address}'
+'Give it to its owner by a safe way. It will not be shown again.': 'Geef het via een veilige weg aan de eigenaar. Het wordt niet opnieuw getoond.'
+'To read their messages, they will need their recovery key, their former password or a passkey.': 'Om hun berichten te lezen hebben ze hun herstelsleutel, hun vorige wachtwoord of een passkey nodig.'
+'Will be deleted on {date}': 'Wordt verwijderd op {date}'
+'See my plan': 'Mijn abonnement bekijken'
+'No account has this address.': 'Geen enkel account heeft dit adres.'
+'Accounts have this plan: give them another one first, or hide it.': 'Er zijn accounts met dit abonnement: geef ze eerst een ander of verberg het.'
+'This is the plan of accounts without another: it stays.': 'Dit is het abonnement van accounts zonder ander abonnement: het blijft.'
+'Plan deleted': 'Abonnement verwijderd'
+'Delete the plan {name}?': 'Het abonnement {name} verwijderen?'
+'Delete this plan': 'Dit abonnement verwijderen'
+'You can start again with new keys: you will receive and send as before, but the messages of until now leave your mailbox and will never be readable again, by anyone.': 'Je kunt opnieuw beginnen met nieuwe sleutels: je ontvangt en verzendt als vanouds, maar de berichten van tot nu toe verlaten je mailbox en zijn nooit meer leesbaar, voor niemand.'
+'Each message is encrypted for you when it arrives. Only your password, your passkeys, your application passwords and tokens, and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Elk bericht wordt bij aankomst voor jou versleuteld. Alleen je wachtwoord, je passkeys, je app-wachtwoorden en tokens en je herstelsleutel openen ze: de mensen die deze dienst beheren kunnen ze niet lezen, ook niet als er om wordt gevraagd.'
+'Write it down, away from this computer. If your password is ever reset, it opens your messages again; otherwise only your former password or a passkey can. It will not be shown again.': 'Schrijf hem op, ver van deze computer. Als je wachtwoord ooit opnieuw wordt ingesteld, opent hij je berichten weer; anders kunnen alleen je vorige wachtwoord of een passkey dat. Hij wordt niet opnieuw getoond.'
+'Each message is encrypted when it arrives. Only you can open it, with your password, a passkey or your recovery key. The help says what this does not cover.': 'Elk bericht wordt bij aankomst versleuteld. Alleen jij kunt het openen, met je wachtwoord, een passkey of je herstelsleutel. De help vermeldt wat dit niet dekt.'
+'Still to do': 'Nog te doen'
+'Complete the legal details: visitors see gaps in the legal pages.': 'Vul de juridische gegevens aan: bezoekers zien gaten in de juridische pagina’s.'
+'Give a support address: people who are stuck have nobody to write to.': 'Geef een supportadres op: mensen die vastlopen hebben niemand om naar te schrijven.'
+'Outgoing mail is off: check the DNS records, then allow it.': 'Uitgaande e-mail staat uit: controleer de DNS-records en sta het dan toe.'
+'Add to contacts': 'Aan contacten toevoegen'
+'Not known, searched as words: {list}': 'Onbekend, gezocht als woorden: {list}'
+Without: Zonder
+Either: 'Een van beide'
+'You already have a token with this name.': 'Je hebt al een token met deze naam.'
+Requests: Verzoeken
+'For the account as a whole, whatever the number of tokens.': 'Voor het account als geheel, ongeacht het aantal tokens.'
+'Limits of my plan': 'Limieten van mijn abonnement'
+'This minute': 'Deze minuut'
+'This hour': 'Dit uur'
+'Over 24 hours': 'Over 24 uur'
+'Over 30 days': 'Over 30 dagen'
+'Revoke {name}? What uses it stops at once.': '{name} intrekken? Alles wat het gebruikt stopt onmiddellijk.'
+'All pages': 'Alle pagina’s'
+done.changed: '{n, plural, one {# bericht gewijzigd} other {# berichten gewijzigd}}'
+'Draft moved to Trash': 'Concept naar Prullenbak verplaatst'
+'Go to the content': 'Naar de inhoud gaan'
+'Other messages being written': 'Andere berichten in de maak'
+'This message was moved or deleted.': 'Dit bericht is verplaatst of verwijderd.'
+'You started an answer to this message.': 'Je bent een antwoord op dit bericht begonnen.'
+'Go on writing': 'Verder schrijven'
+'Your automatic reply is on.': 'Je automatische antwoord staat aan.'
+'back on {date}': 'terug op {date}'
+'Block {address}? Its messages will go to Junk.': '{address} blokkeren? De berichten ervan gaan naar Spam.'
+'Create your recovery key: without it, a forgotten password means losing every message.': 'Maak je herstelsleutel aan: zonder sleutel betekent een vergeten wachtwoord dat je al je berichten kwijt bent.'
+Manage: Beheren
+'Without the sign /': 'Zonder het teken /'
+'Close menus, clear the selection': 'Menu’s sluiten, selectie wissen'
+'In the list, they act on the lines selected, else on the one pointed at.': 'In de lijst werken ze op de geselecteerde regels, anders op de regel waarop je wijst.'
+Daylight: Daglicht
+Paper: Papier
+Meadow: Weide
+Midnight: Middernacht
+Slate: Leisteen
+Aurora: Aurora
+'Unknown device': 'Onbekend apparaat'
+name@example.org: name@example.org
+'And its limits': 'En de grenzen ervan'
+'What encryption covers, and what it does not': 'Wat versleuteling dekt en wat niet'
+'Encrypted for you on arrival. We cannot read or retrieve those stored, even if asked to.': 'Bij aankomst voor jou versleuteld. Wij kunnen opgeslagen berichten niet lezen of ophalen, ook niet als er om wordt gevraagd.'
+'Put a message aside: it comes back to Inbox, unread, when you chose, while the mailbox is open here.': 'Leg een bericht opzij: het komt ongelezen terug in Postvak IN op het moment dat je kiest, zolang de mailbox hier openstaat.'
+'Use 3 to 30 letters without accents, digits, dots or dashes.': 'Gebruik 3 tot 30 letters zonder accenten, cijfers, punten of streepjes.'
+'Letters without accents, digits, dots or dashes.': 'Letters zonder accenten, cijfers, punten of streepjes.'
+'Create the account first: your plan is offered right after you sign in.': 'Maak eerst het account aan: je abonnement wordt direct na het inloggen aangeboden.'
+'Nobody can give it back to you: your messages are encrypted with it. You will be offered a recovery key.': 'Niemand kan het je teruggeven: je berichten zijn ermee versleuteld. Je krijgt een herstelsleutel aangeboden.'
+'Sign in to open this page.': 'Log in om deze pagina te openen.'
+'Forgotten password?': 'Wachtwoord vergeten?'
+'I forgot my password': 'Ik ben mijn wachtwoord vergeten'
+'{n} others': '{n} anderen'
+recovery-key: herstelsleutel
+'Save as a file': 'Opslaan als bestand'
+'I have kept it somewhere safe.': 'Ik heb hem op een veilige plek bewaard.'
+Done: Klaar
+'Delete the recovery key? A forgotten password would then lose every message.': 'De herstelsleutel verwijderen? Bij een vergeten wachtwoord zijn dan al je berichten kwijt.'
+'Delete the recovery key': 'De herstelsleutel verwijderen'
+'Recovery key deleted': 'Herstelsleutel verwijderd'
+'The recovery key of your messages was deleted.': 'De herstelsleutel van je berichten is verwijderd.'
+'Why this page, and what to do': 'Waarom deze pagina en wat te doen'
+'Offered until {date}. After that, your account has the free plan: nothing is erased.': 'Aangeboden tot {date}. Daarna heeft je account het gratis abonnement: er wordt niets gewist.'
+'You pay for no subscription: there is nothing to end.': 'Je betaalt voor geen enkel abonnement: er valt niets te beëindigen.'
+'to be checked: ': 'te controleren: '
+'Create it at {site}': 'Maak hem aan op {site}'
+'Welcome: four things to start well': 'Welkom: vier dingen om goed te beginnen'
+'Bring my old messages here': 'Mijn oude berichten hierheen halen'
+'Write my name and signature': 'Mijn naam en handtekening schrijven'
+'Read my mail on my phone': 'Mijn e-mail op mijn telefoon lezen'
+'Put this away': 'Dit wegzetten'
+'Block this sender? Its messages will go to Junk.': 'Deze afzender blokkeren? De berichten ervan gaan naar Spam.'
+audit.account.create: 'Account aangemaakt'
+audit.account.password: 'Wachtwoord opnieuw ingesteld'
+audit.account.disable: 'Account geschorst'
+audit.account.enable: 'Account weer actief'
+audit.account.quota: 'Opslag gewijzigd'
+audit.account.delete: 'Account verwijderd'
+audit.account.delete_request: 'Verwijdering aangevraagd'
+audit.account.delete_cancel: 'Verwijdering geannuleerd'
+audit.account.reset_2fa: 'Tweestapsverificatie verwijderd'
+audit.account.register: 'Account geregistreerd'
+audit.access.update: 'Toegang gewijzigd'
+audit.invitation.create: 'Uitnodiging aangemaakt'
+audit.invitation.revoke: 'Uitnodiging ingetrokken'
+audit.blocklist.add: 'Afzender geblokkeerd'
+audit.blocklist.remove: 'Afzender gedeblokkeerd'
+audit.server.settings: 'Mailserver gewijzigd'
+audit.instance.branding: 'Huisstijl gewijzigd'
+audit.legal.update: 'Juridische gegevens gewijzigd'
+audit.plans.settings: 'Abonnementsinstellingen gewijzigd'
+audit.plan.save: 'Abonnement gewijzigd'
+audit.plan.delete: 'Abonnement verwijderd'
+audit.plan.give: 'Abonnement geschonken'
+audit.news.save: 'Notitie opgeslagen'
+audit.news.delete: 'Notitie verwijderd'
+audit.keys.restart: 'Nieuwe versleutelingssleutels'
+audit.billing.cancel: 'Abonnement opgezegd'
+audit.billing.resume: 'Abonnement hervat'
+audit.billing.withdraw: 'Contract ontbonden'
+'Used ({n})': 'Gebruikt ({n})'
+'Used by {address}': 'Gebruikt door {address}'
+Day: Dag
+'Download (CSV)': 'Downloaden (CSV)'
+'{name} on {domain}.': '{name} op {domain}.'
+'Take the plan of {address} away?': 'Het abonnement van {address} afnemen?'
+'Take away': Afnemen
+'This person has a recovery key.': 'Deze persoon heeft een herstelsleutel.'
+'This person has no recovery key: warn them first.': 'Deze persoon heeft geen herstelsleutel: waarschuw hem eerst.'
+'Note saved': 'Notitie opgeslagen'
+'Delete the note “{title}”?': 'De notitie “{title}” verwijderen?'
+'Plain text: no bold, no links; new lines are kept.': 'Platte tekst: geen vet, geen links; nieuwe regels blijven behouden.'
+'New features before everyone else, while they are being finished. Each one is turned on or off in the settings.': 'Nieuwe functies vóór iedereen, terwijl ze nog worden afgemaakt. Elke functie zet je aan of uit in de instellingen.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving. The more often it looks, the sooner they are here.': 'De berichten van een andere mailbox worden naar deze gekopieerd en nieuwe blijven binnenkomen. Hoe vaker er wordt gekeken, hoe eerder ze er zijn.'
+'{n, plural, one {# more address} other {# more addresses}} on this service': '{n, plural, one {# extra adres} other {# extra adressen}} bij deze dienst'
+'More addresses on this service': 'Extra adressen bij deze dienst'
+'Addresses of yours besides the main one, for shops, work or lists. All arrive in the same mailbox, and you can write from each.': 'Adressen van jou naast het hoofdadres, voor winkels, werk of lijsten. Alles komt in dezelfde mailbox aan en je kunt vanaf elk adres schrijven.'
+'{n, plural, one {# mailbox received here} other {# mailboxes received here}}, {m, plural, one {every minute} other {every # minutes}}': '{n, plural, one {# mailbox hier ontvangen} other {# mailboxen hier ontvangen}}, {m, plural, one {elke minuut} other {elke # minuten}}'
+'{n, plural, one {# filter} other {# filters}}': '{n, plural, one {# filter} other {# filters}}'
+'Rules that sort by themselves what arrives: folder, label, star, forward.': 'Regels die automatisch sorteren wat binnenkomt: map, label, ster, doorsturen.'
+'They arrive': 'Ze komen binnen'
+'{m, plural, one {every minute} other {every # minutes}}': '{m, plural, one {elke minuut} other {elke # minuten}}'
+'How can the free plan be free?': 'Hoe kan het gratis abonnement gratis zijn?'
+'It is enough for one mailbox, with the same security as the others. Paid plans keep the service going, not advertising.': 'Het volstaat voor één mailbox, met dezelfde beveiliging als de andere. Betaalde abonnementen houden de dienst draaiende, niet reclame.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room, addresses and mailboxes.': 'Dezelfde mailbox voor iedereen: dezelfde beveiliging, dezelfde privacy, geen reclame. Abonnementen voegen ruimte, adressen en mailboxen toe.'
+'For one mailbox, simply.': 'Gewoon voor één mailbox.'
+'Minutes between two receptions': 'Minuten tussen twee ontvangsten'
+'Other addresses': 'Andere adressen'
+'New messages keep arriving, until you stop it.': 'Nieuwe berichten blijven binnenkomen, tot je het stopt.'
+'Your plan has no room for another filter.': 'Je abonnement heeft geen ruimte voor nog een filter.'
+'Your plan has no room for another address.': 'Je abonnement heeft geen ruimte voor nog een adres.'
+'{address} no longer receives': '{address} ontvangt niet meer'
+'New address': 'Nieuw adres'
+'The address {address} was added to your account.': 'Het adres {address} is aan je account toegevoegd.'
+'{address} is yours': '{address} is van jou'
+Addresses: Adressen
+'Other addresses of yours: one for shops, one for work… All arrive in this mailbox, and you can write from each. One that gets too much mail can be given up.': 'Andere adressen van jou: een voor winkels, een voor werk… Alles komt in deze mailbox aan en je kunt vanaf elk adres schrijven. Een adres dat te veel e-mail krijgt kun je opgeven.'
+'Your main address': 'Je hoofdadres'
+'Since {date}': 'Sinds {date}'
+'Receives only: beyond your plan': 'Ontvangt alleen: buiten je abonnement'
+'Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.': '{address} opgeven? E-mail ernaartoe wordt geweigerd en niemand kan het ooit weer nemen, ook jij niet.'
+'Give up': Opgeven
+'What for (a note for you)': 'Waarvoor (een notitie voor jezelf)'
+'Create the address': 'Het adres aanmaken'
+'{n} of {max} addresses used.': '{n} van {max} adressen in gebruik.'
+'All the addresses of your plan are used.': 'Alle adressen van je abonnement zijn in gebruik.'
+'Your plan has one address.': 'Je abonnement heeft één adres.'
+'Its messages are copied into this mailbox, then new ones keep arriving by themselves: everything in one place.': 'De berichten ervan worden naar deze mailbox gekopieerd en nieuwe blijven vanzelf binnenkomen: alles op één plek.'
+'How long before a new message of those mailboxes shows here. The shorter, the sooner you see it.': 'Hoe lang het duurt voordat een nieuw bericht van die mailboxen hier verschijnt. Hoe korter, hoe eerder je het ziet.'
+'Room for your messages and their attachments. They are compressed without any loss, so more fits.': 'Ruimte voor je berichten en hun bijlagen. Ze worden zonder verlies gecomprimeerd, dus er past meer in.'
+'How often they are checked': 'Hoe vaak ze worden gecontroleerd'
+'Clean-up, labels, your own themes': 'Opruimen, labels, je eigen thema’s'
+'Delete thousands of messages at once, group others by subject, and choose or make your colours.': 'Verwijder duizenden berichten tegelijk, groepeer andere op onderwerp en kies of maak je eigen kleuren.'
+'What another mailbox holds is copied into this one, then its new messages keep arriving by themselves. The plan says how often it is checked.': 'Wat in een andere mailbox zit wordt naar deze gekopieerd, daarna blijven nieuwe berichten vanzelf binnenkomen. Het abonnement bepaalt hoe vaak er wordt gekeken.'
+'How much can be spread over a day, whatever the hour. Every answer says what is left.': 'Hoeveel er over een dag kan worden verspreid, ongeacht het uur. Elk antwoord zegt wat er nog over is.'
+'The total over 30 days, for regular jobs such as a nightly backup.': 'Het totaal over 30 dagen, voor regelmatige taken zoals een nachtelijke back-up.'

@@ -44,7 +44,7 @@ class UserSettings
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
-    public const LANGUAGES = ['auto', 'en', 'fr'];
+    public const LANGUAGES = ['auto', ...\App\Locale\Locales::CODES];
 
     /** "auto" follows the browser. */
     #[ORM\Column(length: 5, options: ['default' => 'auto'])]

@@ -1,0 +1,1725 @@
+# Generated from the English texts; keep placeholders and ICU plurals as they are.
+'(no recipient)': '(nessun destinatario)'
+'(no subject)': '(nessun oggetto)'
+'(unknown sender)': '(mittente sconosciuto)'
+'/ unlimited': '/ illimitato'
+'0 for unlimited.': '0 per illimitato.'
+'Accept and delete silently': 'Accetta ed elimina in silenzio'
+Account: Account
+'Accounts are not available.': 'Gli account non sono disponibili.'
+Accounts: Account
+Action: Azione
+Actions: Azioni
+Active: Attivo
+'Add a condition': 'Aggiungi una condizione'
+'Add an action': "Aggiungi un'azione"
+Added: Aggiunto
+'Address or domain': 'Indirizzo o dominio'
+Address: Indirizzo
+Administration: Amministrazione
+'All appearance settings': 'Tutte le impostazioni di aspetto'
+'Answer messages automatically while you are away. Each sender gets the reply at most once a day.': 'Rispondi automaticamente ai messaggi mentre sei assente. Ogni mittente riceve la risposta al massimo una volta al giorno.'
+Answered: 'Con risposta'
+Appearance: Aspetto
+Archive: Archivia
+'At least 12 characters. A sentence of several words is easy to remember and hard to guess.': 'Almeno 12 caratteri. Una frase di più parole è facile da ricordare e difficile da indovinare.'
+'At the top level': "Non in un'altra cartella"
+'Attach files': 'Allega file'
+Attachments: Allegati
+'Audit log': 'Registro di controllo'
+'Automatic reply': 'Risposta automatica'
+'Back to mail': 'Torna alla posta'
+'Back to the list (u)': "Torna all'elenco (u)"
+'Back to the list': "Torna all'elenco"
+Back: Indietro
+Bcc: Ccn
+'Be careful with links and attachments.': 'Fai attenzione a link e allegati.'
+'Bigger than': 'Più grande di'
+'Block a sender': 'Blocca un mittente'
+'Block for everyone': 'Blocca per tutti'
+'Block list': 'Elenco dei bloccati'
+'Block {address}': 'Blocca {address}'
+Block: Blocca
+'Blocked (development)': 'Bloccato (sviluppo)'
+'Blocked for everyone': 'Bloccato per tutti'
+'Blocked senders': 'Mittenti bloccati'
+Blocked: Bloccato
+Bold: Grassetto
+Branding: Personalizzazione
+Cancel: Annulla
+Cc: Cc
+'Change password': 'Cambia password'
+'Changes are saved and applied as soon as you make them.': 'Le modifiche vengono salvate e applicate subito.'
+'Check again': Ricontrolla
+'Choose a folder…': 'Scegli una cartella…'
+'Clear formatting': 'Cancella formattazione'
+Clear: Cancella
+'Close and keep the draft': 'Chiudi e conserva la bozza'
+'Close menus and dialogs': 'Chiudi menu e finestre di dialogo'
+Close: Chiudi
+'Colour mode': 'Modalità colore'
+Colour: Colore
+Contact: Contatto
+Contacts: Contatti
+Copy: Copia
+'Corner radius': 'Raggio degli angoli'
+Corners: Angoli
+'Create one': 'Creane uno'
+Create: Crea
+'Current password': 'Password attuale'
+'DNS changes can take up to an hour to appear.': "Le modifiche DNS possono richiedere fino a un'ora per comparire."
+'DNS records': 'Record DNS'
+'Dark theme': 'Tema scuro'
+Date: Data
+'Default quota for new accounts (MB)': 'Quota predefinita per i nuovi account (MB)'
+'Default reply': 'Risposta predefinita'
+'Default themes': 'Temi predefiniti'
+'Delete account and all its mail': "Elimina l'account e tutta la sua posta"
+'Delete every message in {folder} for good?': 'Eliminare definitivamente tutti i messaggi in {folder}?'
+'Delete for good': 'Elimina definitivamente'
+'Delete for good? It cannot be recovered.': 'Eliminare definitivamente? Non sarà possibile recuperarlo.'
+'Delete the selected messages for good? They cannot be recovered.': 'Eliminare definitivamente i messaggi selezionati? Non sarà possibile recuperarli.'
+'Delete this message for good? It cannot be recovered.': 'Eliminare definitivamente questo messaggio? Non sarà possibile recuperarlo.'
+'Delete without notice': 'Elimina senza avviso'
+'Delete {name} from your contacts?': 'Eliminare {name} dai contatti?'
+'Delete “{name}” and its {n, plural, one {# message} other {# messages}}?': 'Eliminare “{name}” e {n, plural, one {il suo # messaggio} other {i suoi # messaggi}}?'
+'Delete “{name}”? Messages keep their folders.': 'Eliminare “{name}”? I messaggi restano nelle loro cartelle.'
+'Delete “{name}”?': 'Eliminare “{name}”?'
+Delete: Elimina
+Deleted: Eliminato
+'Deliver to Junk': 'Recapita in Spam'
+'Delivery queue': 'Coda di consegna'
+Density: Densità
+Details: Dettagli
+'Dinner on Saturday?': 'Cena sabato?'
+'Disable sign-in': "Disattiva l'accesso"
+Disabled: Disattivato
+Discard: Scarta
+Dismiss: Chiudi
+'Display name': 'Nome visualizzato'
+'Do this': 'Fai questo'
+Download: Scarica
+Draft: Bozza
+Drafts: Bozze
+'Edit filter': 'Modifica filtro'
+'Edit theme': 'Modifica tema'
+Edit: Modifica
+'Email address': 'Indirizzo email'
+'Empty {folder}': 'Svuota {folder}'
+'Empty: generate one': 'Vuoto: ne verrà generata una'
+'Enable sign-in': "Attiva l'accesso"
+Enabled: Attivato
+Enlarge: Ingrandisci
+'Every administrative action, newest first. Entries cannot be edited.': 'Ogni azione amministrativa, dalla più recente. Le voci non sono modificabili.'
+'Every change shows in the preview. Saving applies the theme.': "Ogni modifica appare nell'anteprima. Il tema viene applicato al salvataggio."
+'Everything is in place.': 'È tutto a posto.'
+'Everything is read': 'Hai letto tutto'
+'Export as JSON': 'Esporta come JSON'
+Field: Campo
+'Filter accounts': 'Filtra account'
+'Filter by person, action or target': 'Filtra per persona, azione o destinazione'
+'Filter contacts': 'Filtra contatti'
+'Filter messages like this': 'Filtra messaggi come questo'
+Filter: Filtro
+Filters: Filtri
+'Folder name': 'Nome della cartella'
+Folder: Cartella
+'Folders hold messages on the server: every mail app you use sees them too. A message lives in one folder; use labels to put it in several groups.': 'Le cartelle contengono i messaggi sul server: le vedono anche tutte le app di posta che usi. Un messaggio sta in una sola cartella; usa le etichette per inserirlo in più gruppi.'
+Folders: Cartelle
+Font: Carattere
+'For people who have not chosen one.': 'Per chi non ne ha scelto uno.'
+Formatting: Formattazione
+'Forward (f)': 'Inoltra (f)'
+'Forward to': 'Inoltra a'
+Forward: Inoltra
+'Forwarded message': 'Messaggio inoltrato'
+Found: Trovati
+From: Da
+'Go to Drafts': 'Vai a Bozze'
+'Go to Inbox': 'Vai a Posta in arrivo'
+'Go to Sent': 'Vai a Posta inviata'
+'Go to Starred': 'Vai a Speciali'
+'Has attachments': 'Con allegati'
+'Hello, I am away until Monday 2 December with limited access to my mail. For anything urgent, write to…': 'Buongiorno, sono assente fino a lunedì 2 dicembre e ho un accesso limitato alla posta. Per qualsiasi urgenza, scrivi a…'
+'Help address': 'Indirizzo di assistenza'
+'Here is the final version, with the figures we discussed on Monday.': 'Ecco la versione definitiva, con le cifre di cui abbiamo parlato lunedì.'
+'How messages are listed and opened.': 'Come vengono elencati e aperti i messaggi.'
+'How this instance presents itself to its users.': 'Come si presenta questa istanza ai suoi utenti.'
+'How you appear to the people you write to, and how you write.': 'Come appari a chi ti scrive e come scrivi.'
+Identity: Identità
+'Import a theme (.json)': 'Importa un tema (.json)'
+Inbox: 'Posta in arrivo'
+'Inside {folder}': 'In {folder}'
+Inside: In
+Italic: Corsivo
+'Junk threshold': 'Soglia dello spam'
+Junk: Spam
+Keep: Mantieni
+'Keyboard shortcuts (?)': 'Scorciatoie da tastiera (?)'
+'Keyboard shortcuts': 'Scorciatoie da tastiera'
+Label: Etichetta
+'Labels group messages across folders.': 'Le etichette raggruppano i messaggi tra le cartelle.'
+'Labels group messages across folders: a message can have several. They are stored on the server as IMAP keywords, so they follow the messages.': "Le etichette raggruppano i messaggi tra le cartelle: un messaggio può averne più d'una e le porta con sé."
+Labels: Etichette
+Language: Lingua
+'Largest message (MB)': 'Messaggio più grande (MB)'
+'Last time: {date}.': 'Ultima volta: {date}.'
+'Leave empty to generate one': 'Lascia vuoto per generarne una'
+'Leave the dates empty to reply until you turn it off.': 'Lascia vuote le date per rispondere finché non lo disattivi.'
+'Light theme': 'Tema chiaro'
+'Limits the damage of a stolen password.': 'Limita i danni di una password rubata.'
+Limits: Limiti
+'Link (Ctrl+K)': 'Link (Ctrl+K)'
+Link: Link
+'Lower is stricter: more messages go to Junk.': 'Più basso è, più è severo: più messaggi finiscono in Spam.'
+'Mail server': 'Server di posta'
+'Mail stored': 'Posta archiviata'
+'Mail works; {n, plural, one {# optional improvement.} other {# optional improvements.}}': 'La posta funziona; {n, plural, one {# miglioramento facoltativo.} other {# miglioramenti facoltativi.}}'
+'Mailboxes on {domain}. People sign in to Mailbox and to any mail app with these addresses.': 'Caselle di posta su {domain}. Gli utenti accedono a Mailbox e a qualsiasi app di posta con questi indirizzi.'
+'Make a theme from any colour, font and corner style, then use it as your light or dark theme.': 'Crea un tema con qualsiasi colore, carattere e stile degli angoli, poi usalo come tema chiaro o scuro.'
+'Manage folders': 'Gestisci cartelle'
+'Manage labels': 'Gestisci etichette'
+'Mark as read': 'Segna come letto'
+'Mark as unread': 'Segna come da leggere'
+Match: Corrispondenza
+Me: Io
+'Message actions': 'Azioni sul messaggio'
+'Message body': 'Corpo del messaggio'
+'Message list': 'Elenco dei messaggi'
+Message: Messaggio
+'Messages from these addresses or domains never reach your inbox.': 'I messaggi di questi indirizzi o domini non arrivano mai nella tua posta in arrivo.'
+'Messages per account per hour': "Messaggi per account all'ora"
+'Messages stay here until you delete them.': 'I messaggi restano qui finché non li elimini.'
+Messages: Messaggi
+Minimise: 'Riduci a icona'
+More: Altro
+'Move to Junk': 'Sposta in Spam'
+'Move to Trash': 'Sposta nel Cestino'
+'Move to': 'Sposta in'
+'Move up': 'Sposta su'
+'Move down': 'Sposta giù'
+'Moved to Junk': 'Spostato in Spam'
+Name: Nome
+Navigation: Navigazione
+'New account': 'Nuovo account'
+'New contact': 'Nuovo contatto'
+'New dark theme': 'Nuovo tema scuro'
+'New filter': 'Nuovo filtro'
+'New folder': 'Nuova cartella'
+'New label': 'Nuova etichetta'
+'New light theme': 'Nuovo tema chiaro'
+'New message': 'Nuovo messaggio'
+'New messages will appear here.': 'I nuovi messaggi appariranno qui.'
+'New name': 'Nuovo nome'
+'New password again': 'Ripeti la nuova password'
+'New password for {address}: {password}': 'Nuova password per {address}: {password}'
+'New password': 'Nuova password'
+'New theme': 'Nuovo tema'
+Newer: 'Più recente'
+'Next / previous message': 'Messaggio successivo / precedente'
+'No account.': 'Nessun account.'
+'No administrative action yet.': 'Nessuna azione amministrativa finora.'
+'No contacts yet': 'Ancora nessun contatto'
+'No entries.': 'Nessuna voce.'
+'No filters yet': 'Ancora nessun filtro'
+'No folders yet.': 'Ancora nessuna cartella.'
+'No labels yet.': 'Ancora nessuna etichetta.'
+'No labels yet': 'Ancora nessuna etichetta'
+'No mail server agent is configured: this instance uses an external mail provider, where accounts and server settings are managed. Set {url} and {token} to manage your own Postfix and Dovecot from here.': 'Nessun agente del server di posta è configurato: questa istanza usa un provider di posta esterno, dove si gestiscono account e impostazioni del server. Imposta {url} e {token} per gestire da qui i tuoi Postfix e Dovecot.'
+'No message matches your search': 'Nessun messaggio corrisponde alla ricerca'
+'No message with this label': 'Nessun messaggio con questa etichetta'
+'No starred messages': 'Nessun messaggio speciale'
+'Nobody is blocked for everyone.': 'Nessuno è bloccato per tutti.'
+'Nobody is blocked. You can also block a sender from the “More” menu of a message.': 'Nessuno è bloccato. Puoi anche bloccare un mittente dal menu “Altro” di un messaggio.'
+'Nobody matches': 'Nessuna corrispondenza'
+'Not available.': 'Non disponibile.'
+'Note (optional)': 'Nota (facoltativa)'
+Note: Nota
+Notes: Note
+'Nothing here': 'Niente qui'
+'Nothing unread': 'Niente da leggere'
+'Notice on the sign-in page': 'Avviso nella pagina di accesso'
+'Off': Disattivato
+'Offered on the sign-in page to people who cannot sign in.': 'Mostrato nella pagina di accesso a chi non riesce ad accedere.'
+Older: 'Meno recente'
+'On {date}, {name} wrote:': 'Il {date}, {name} ha scritto:'
+'Open in a new tab': 'Apri in una nuova scheda'
+'Open in a window': 'Apri in una finestra'
+'Open message': 'Apri messaggio'
+'Open the menu': 'Apri il menu'
+'Open the report': 'Apri il rapporto'
+'Opening messages': 'Apertura dei messaggi'
+Operator: Operatore
+Organisation: Organizzazione
+Other: Altro
+'Out of office': 'Fuori sede'
+'Outgoing mail': 'Posta in uscita'
+Overview: Panoramica
+Password: Password
+'People you write to are added here automatically.': 'Le persone a cui scrivi vengono aggiunte qui automaticamente.'
+Phone: Telefono
+Phrase: Frase
+Preview: Anteprima
+'Quarterly report': 'Rapporto trimestrale'
+'Quota (MB)': 'Quota (MB)'
+'Quota (MB, 0 = unlimited)': 'Quota (MB, 0 = illimitata)'
+'Quota in MB': 'Quota in MB'
+Quote: Citazione
+'Reading pane': 'Riquadro di lettura'
+Reading: Lettura
+'Received after (or before:)': 'Ricevuti dopo (o before:)'
+'Received and sent, attachments included. Most providers accept 25 MB.': 'Ricevuti e inviati, allegati inclusi. La maggior parte dei provider accetta 25 MB.'
+'Recent activity': 'Attività recente'
+Recipient: Destinatario
+'Recipients per message': 'Destinatari per messaggio'
+'Recipients see “{name}”.': 'I destinatari vedono “{name}”.'
+Refresh: Aggiorna
+'Refuse at reception (sender is told)': 'Rifiuta alla ricezione (il mittente viene avvisato)'
+Refused: Rifiutato
+'Relay host': 'Host di inoltro'
+'Remote images are hidden to protect your privacy: they can tell the sender you opened this message.': 'Le immagini remote sono nascoste per proteggere la tua privacy: possono segnalare al mittente che hai aperto questo messaggio.'
+'Remove star': 'Rimuovi la stella'
+Remove: Rimuovi
+Rename: Rinomina
+'Reply (r)': 'Rispondi (r)'
+'Reply all (a)': 'Rispondi a tutti (a)'
+'Reply all': 'Rispondi a tutti'
+'Reply to': 'Rispondi a'
+Reply: Rispondi
+'Report as junk': 'Segnala come spam'
+'Reset password': 'Reimposta password'
+Restore: Ripristina
+'Rules applied by the server when a message arrives, in this order, even when Mailbox is closed.': "Regole applicate dal server all'arrivo di un messaggio, in quest'ordine, anche quando Mailbox è chiuso."
+'Safety and speed': 'Sicurezza e velocità'
+'Same as browser': 'Come il browser'
+'Save and apply': 'Salva e applica'
+'Save filter': 'Salva filtro'
+Save: Salva
+'Saved, but not applied: {reason}': 'Salvato, ma non applicato: {reason}'
+'Search all folders': 'Cerca in tutte le cartelle'
+'Search all mail': 'Cerca in tutta la posta'
+'Search in {folder}': 'Cerca in {folder}'
+'Search mail': 'Cerca nella posta'
+'Search operators': 'Operatori di ricerca'
+Search: Cerca
+'Select a message to read it': 'Seleziona un messaggio per leggerlo'
+'Select all': 'Seleziona tutto'
+'Select message': 'Seleziona messaggio'
+'Select someone to see or edit their details.': 'Seleziona una persona per vederne o modificarne i dettagli.'
+Select: Seleziona
+'Selected messages': 'Messaggi selezionati'
+'Send (Ctrl+Enter)': 'Invia (Ctrl+Invio)'
+'Send now': 'Invia ora'
+'Send through another server (needed when your network blocks port 25). Empty: deliver directly.': 'Invia tramite un altro server (necessario se la tua rete blocca la porta 25). Vuoto: consegna diretta.'
+Send: Invia
+Sender: Mittente
+'Senders blocked for every account of {domain}. Users also have their own list in their settings.': 'Mittenti bloccati per tutti gli account di {domain}. Gli utenti hanno anche un proprio elenco nelle impostazioni.'
+'Sending in': 'In invio da'
+Sending: Invio
+Sent: Inviati
+'Set password': 'Imposta password'
+Set: Imposta
+'Settings applied to Postfix and Dovecot through the mail server agent.': "Impostazioni applicate a Postfix e Dovecot tramite l'agente del server di posta."
+'Settings › Reading': 'Impostazioni › Lettura'
+Settings: Impostazioni
+Shadows: Ombre
+'Shape and type': 'Forma e testo'
+'Shortcuts can be turned off in': 'Le scorciatoie si possono disattivare in'
+'Show images': 'Mostra immagini'
+'Show original': 'Mostra originale'
+'Show the password': 'Mostra la password'
+'Show the quoted message': 'Mostra il messaggio citato'
+Show: Mostra
+'Shown in the sidebar, the tab title and the sign-in page.': 'Mostrato nella barra laterale, nel titolo della scheda e nella pagina di accesso.'
+'Sign in': Accedi
+'Sign out': Esci
+Signature: Firma
+'Sort newsletters, invoices or notifications automatically. Tip: open a message, then “More › Filter messages like this”.': 'Ordina automaticamente newsletter, fatture o notifiche. Suggerimento: apri un messaggio, poi “Altro › Filtra messaggi come questo”.'
+Spam: Spam
+'Star important messages to find them here.': 'Aggiungi una stella ai messaggi importanti per trovarli qui.'
+Star: 'Aggiungi stella'
+Starred: Speciali
+'Start from': 'Inizia da'
+Status: Stato
+Storage: 'Spazio di archiviazione'
+Subject: Oggetto
+'TLS certificate': 'Certificato TLS'
+Tagline: Slogan
+Target: Destinazione
+'Text size': 'Dimensione del testo'
+'Theme “{name}” saved and applied': 'Tema “{name}” salvato e applicato'
+Theme: Tema
+'This message is in Trash.': 'Questo messaggio è nel Cestino.'
+'This message was filed as junk. Be careful with its links and attachments, and never send a password in reply.': 'Questo messaggio è stato classificato come spam. Fai attenzione a link e allegati e non inviare mai una password in risposta.'
+'Time during which you can cancel a message after pressing Send.': 'Tempo a disposizione per annullare un messaggio dopo aver premuto Invia.'
+'To publish': 'Da pubblicare'
+To: A
+Trash: Cestino
+'Trouble signing in? Write to': 'Problemi di accesso? Scrivi a'
+'Turn off': Disattiva
+'Turn on': Attiva
+'Type the address to confirm': "Digita l'indirizzo per confermare"
+'Type {address}': 'Digita {address}'
+Unblock: Sblocca
+'Undo send': 'Annulla invio'
+Undo: Annulla
+'Unread (also read, starred, answered)': 'Non letti (anche letti, speciali, con risposta)'
+Unread: 'Da leggere'
+'Until (included)': 'Fino al (incluso)'
+Uptime: 'In esecuzione da'
+'Used in dark mode.': 'Usato in modalità scura.'
+'Used in light mode.': 'Usato in modalità chiara.'
+Value: Valore
+'What the world needs to know about {domain} to deliver mail to {host} and trust the mail it sends.': 'Quello che il mondo deve sapere su {domain} per recapitare la posta a {host} e fidarsi della posta che invia.'
+'What to do': 'Cosa fare'
+'When a message arrives and': 'Quando arriva un messaggio e'
+When: Quando
+Who: Chi
+'With a label': "Con un'etichetta"
+'With attachments': 'Con allegati'
+Write: Scrivi
+Writing: Scrittura
+Yesterday: Ieri
+'You have not made a theme yet.': 'Non hai ancora creato nessun tema.'
+'You wrote to them {n, plural, one {once} other {# times}}.': 'Gli hai scritto {n, plural, one {una volta} other {# volte}}.'
+'Your Name': 'Il tuo nome'
+'Your e-ticket': 'Il tuo biglietto elettronico'
+'Your folders': 'Le tue cartelle'
+'Your inbox is empty': 'La tua posta in arrivo è vuota'
+'Your labels': 'Le tue etichette'
+'Your password is checked by the mail server and never stored.': "La tua password viene verificata dal server di posta, che ne conserva solo un'impronta."
+'Your password is managed by your mail provider.': 'La tua password è gestita dal tuo provider di posta.'
+'Your themes': 'I tuoi temi'
+'all shortcuts': 'tutte le scorciatoie'
+all: tutte
+any: qualsiasi
+'of these are true': 'di queste condizioni è vera'
+'e.g. Alice Martin': 'es. Alice Martin'
+'e.g. Invoices': 'es. Fatture'
+'e.g. Mail for the Martin family': 'es. Posta della famiglia Martin'
+'e.g. Maintenance on Sunday from 8 to 9 am.': 'es. Manutenzione domenica dalle 8 alle 9.'
+'e.g. Newsletters': 'es. Newsletter'
+firstname: nome
+me: io
+'messages waiting': 'messaggi in attesa'
+'move ·': 'sposta ·'
+'nothing waiting': 'niente in attesa'
+'open ·': 'apri ·'
+'senders and domains': 'mittenti e domini'
+'spammer@example.org or example.org': 'spammer@example.org o example.org'
+'system folder': 'cartella della casella di posta, sempre presente'
+to: a
+value: valore
+'write ·': 'scrivi ·'
+you: tu
+and: e
+or: o
+'{address} blocked for everyone': '{address} bloccato per tutti'
+'{address} blocked': '{address} bloccato'
+'{address} created. Temporary password: {password}': '{address} creato. Password temporanea: {password}'
+'{address} created': '{address} creato'
+'{address} deleted': '{address} eliminato'
+'{address} disabled': '{address} disattivato'
+'{address} enabled': '{address} attivato'
+'{address} unblocked for everyone': '{address} sbloccato per tutti'
+'{address} unblocked': '{address} sbloccato'
+'{from}–{to} of {total}': '{from}–{to} di {total}'
+'{n, plural, one {# message} other {# messages}}': '{n, plural, one {# messaggio} other {# messaggi}}'
+'{n, plural, one {# record needs fixing.} other {# records need fixing.}}': '{n, plural, one {# record da correggere.} other {# record da correggere.}}'
+'{n, plural, one {# unread message} other {# unread messages}}': '{n, plural, one {# messaggio da leggere} other {# messaggi da leggere}}'
+'{n} disabled': '{n} disattivati'
+'{n} unread': '{n} da leggere'
+'{size} free on disk': '{size} liberi su disco'
+'{what}: saved here, but no mail server agent is configured. They take effect once Mailbox manages its own mail server (see the installation guide).': "{what}: salvato qui, ma nessun agente del server di posta è configurato. Avrà effetto quando Mailbox gestirà il proprio server di posta (vedi la guida all'installazione)."
+'done.marked read': '{n, plural, one {Messaggio segnato come letto} other {# messaggi segnati come letti}}'
+'done.marked unread': '{n, plural, one {Messaggio segnato come da leggere} other {# messaggi segnati come da leggere}}'
+done.starred: '{n, plural, one {Messaggio contrassegnato con una stella} other {# messaggi contrassegnati con una stella}}'
+done.unstarred: '{n, plural, one {Stella rimossa dal messaggio} other {Stella rimossa da # messaggi}}'
+done.archived: '{n, plural, one {Messaggio archiviato} other {# messaggi archiviati}}'
+'done.moved to junk': '{n, plural, one {Messaggio spostato in Spam} other {# messaggi spostati in Spam}}'
+'done.moved to inbox': '{n, plural, one {Messaggio spostato in Posta in arrivo} other {# messaggi spostati in Posta in arrivo}}'
+'done.moved to trash': '{n, plural, one {Messaggio spostato nel Cestino} other {# messaggi spostati nel Cestino}}'
+done.moved: '{n, plural, one {Messaggio spostato in {folder}} other {# messaggi spostati in {folder}}}'
+done.restored: '{n, plural, one {Messaggio ripristinato} other {# messaggi ripristinati}}'
+done.deleted: '{n, plural, =0 {Niente da eliminare} one {Messaggio eliminato definitivamente} other {# messaggi eliminati definitivamente}}'
+Accent: 'Colore principale'
+'Add it to replies and forwards': 'Aggiungilo alle risposte e agli inoltri'
+All: Tutti
+'Always show remote images': 'Mostra sempre le immagini remote'
+'Ask before deleting for good': 'Chiedi conferma prima di eliminare definitivamente'
+'Asks unknown servers to retry later: stops most spam robots, delays first messages by a few minutes.': 'Chiede ai server sconosciuti di riprovare più tardi: blocca la maggior parte dei robot di spam, ma ritarda di qualche minuto i primi messaggi.'
+Auto: Auto
+'Automatic replies': 'Risposte automatiche'
+Automation: Automazione
+'Avoids confirming your address to unknown senders.': 'Evita di confermare il tuo indirizzo a mittenti sconosciuti.'
+Background: Sfondo
+'Behind everything': 'Dietro a tutto'
+Below: Sotto
+'Bold (Ctrl+B)': 'Grassetto (Ctrl+B)'
+Border: Bordo
+'Bulleted list': 'Elenco puntato'
+'Buttons and links': 'Pulsanti e link'
+Comfortable: Comodo
+Compact: Compatto
+Confirmations: Conferme
+Danger: Pericolo
+Dark: Scuro
+'Dates, previews, hints': 'Date, anteprime, suggerimenti'
+'Deliver mail to other domains': 'Consegna la posta ad altri domini'
+'Do not run the following filters on matching messages.': 'Non eseguire i filtri seguenti sui messaggi corrispondenti.'
+'Errors and deletion': 'Errori ed eliminazione'
+Favourite: Preferito
+Focus: Focus
+'Folder list': 'Elenco delle cartelle'
+Geometric: Geometrico
+Greylisting: Greylisting
+'Group conversations': 'Raggruppa le conversazioni'
+'Hover backgrounds': 'Sfondi al passaggio del mouse'
+Humanist: Umanistico
+'Italic (Ctrl+I)': 'Corsivo (Ctrl+I)'
+'Keyboard focus ring': 'Anello di focus da tastiera'
+'Let users make their own themes': 'Consenti agli utenti di creare i propri temi'
+Light: Chiaro
+'Lines between areas': 'Linee tra le aree'
+'Main text': 'Testo principale'
+'Match my device': 'Come il mio dispositivo'
+'Menus and dialogs': 'Menu e finestre di dialogo'
+'Message list and reading pane': 'Elenco dei messaggi e riquadro di lettura'
+Mono: Monospazio
+None: Nessuno
+'Not junk': 'Non è spam'
+'Not recommended: images loaded from the internet tell senders when and where you read their messages.': 'Sconsigliato: le immagini caricate da internet dicono ai mittenti quando e dove leggi i loro messaggi.'
+'Numbered list': 'Elenco numerato'
+'Only reply to my contacts': 'Rispondi solo ai miei contatti'
+'Only when I ask': 'Solo se lo chiedo'
+Personal: Personale
+'Press ? anywhere to see them.': 'Premi ? in qualsiasi punto per vederle.'
+'Raised surface': 'Superficie in rilievo'
+'Reply automatically': 'Rispondi automaticamente'
+Right: Destra
+'Secondary text': 'Testo secondario'
+'Selected row and folder': 'Riga e cartella selezionate'
+Selection: Selezione
+Serif: Morbido
+'Show a preview line': 'Mostra una riga di anteprima'
+'Show the other messages of a conversation when you open one.': 'Quando ne apri una, mostra gli altri messaggi della conversazione.'
+Sidebar: 'Barra laterale'
+'Soft accent': 'Colore principale tenue'
+Soft: Morbido
+Spacious: Spazioso
+'Stars and warnings': 'Stelle e avvisi'
+'Stop here': 'Fermati qui'
+Strikethrough: Barrato
+Strong: Intenso
+Success: Successo
+'Suggested first when you type an address.': 'Suggerito per primo quando digiti un indirizzo.'
+Surface: Superficie
+Surfaces: Superfici
+System: Sistema
+'Text on accent buttons': 'Testo sui pulsanti colorati'
+'Text on accent': 'Testo sul colore principale'
+Text: Testo
+'The first words of each message under its subject.': "Le prime parole di ogni messaggio sotto l'oggetto."
+'Turn off to keep mail inside the domain (tests, or while DNS is not ready).': "Disattiva per tenere la posta all'interno del dominio (test o DNS non ancora pronto)."
+'Turned on': Attivato
+'Underline (Ctrl+U)': 'Sottolineato (Ctrl+U)'
+'Unread senders and subjects': 'Mittenti e oggetti dei messaggi da leggere'
+Warning: Avviso
+'When opened': "All'apertura"
+Body: Corpo
+'Size (KB)': 'Dimensione (KB)'
+contains: contiene
+'does not contain': 'non contiene'
+is: è
+'starts with': 'inizia con'
+'ends with': 'finisce con'
+'is larger than': 'è più grande di'
+'is smaller than': 'è più piccolo di'
+'Move to folder': 'Sposta nella cartella'
+'Apply label': 'Applica etichetta'
+B: B
+KB: KB
+MB: MB
+GB: GB
+'Contact saved': 'Contatto salvato'
+'Contact deleted': 'Contatto eliminato'
+'Restore this message before answering it.': 'Ripristina questo messaggio prima di rispondere.'
+'Appearance saved': 'Aspetto salvato'
+'Theme deleted': 'Tema eliminato'
+'This file is not a Mailbox theme.': 'Questo file non è un tema di Mailbox.'
+'Theme imported': 'Tema importato'
+'Password changed. Use it next time you sign in.': 'Password cambiata. Usala al prossimo accesso.'
+'Password changed': 'Password cambiata'
+'Folder created': 'Cartella creata'
+'Folder renamed': 'Cartella rinominata'
+'Folder deleted': 'Cartella eliminata'
+'Label deleted': 'Etichetta eliminata'
+'A label with this name already exists.': "Esiste già un'etichetta con questo nome."
+'Label saved': 'Etichetta salvata'
+'Label created': 'Etichetta creata'
+'Label applied': 'Etichetta applicata'
+'Label removed': 'Etichetta rimossa'
+'Only administrators can reject senders for everyone.': 'Solo gli amministratori possono rifiutare i mittenti per tutti.'
+'This sender is already blocked.': 'Questo mittente è già bloccato.'
+'You cannot block yourself.': 'Non puoi bloccare te stesso.'
+'You cannot block your own domain.': 'Non puoi bloccare il tuo dominio.'
+'Filter saved': 'Filtro salvato'
+'Filter deleted': 'Filtro eliminato'
+'Write the message your correspondents will receive.': 'Scrivi il messaggio che riceveranno i tuoi corrispondenti.'
+'Account saved': 'Account salvato'
+'Reading settings saved': 'Impostazioni di lettura salvate'
+'Automatic reply turned on': 'Risposta automatica attivata'
+'Automatic reply saved': 'Risposta automatica salvata'
+'Enter a valid address.': 'Inserisci un indirizzo valido.'
+'Quota updated': 'Quota aggiornata'
+'Server settings saved and applied': 'Impostazioni del server salvate e applicate'
+'Branding saved': 'Personalizzazione salvata'
+'Message sent': 'Messaggio inviato'
+'Draft saved': 'Bozza salvata'
+'Draft discarded': 'Bozza scartata'
+'You have sent many messages in the last hour. Wait a little before sending more.': "Hai inviato molti messaggi nell'ultima ora. Aspetta un po' prima di inviarne altri."
+'Passwords need at least 12 characters.': 'Le password devono avere almeno 12 caratteri.'
+'Accounts must be on the domain of this instance.': 'Gli account devono appartenere al dominio di questa istanza.'
+'You cannot disable your own account.': 'Non puoi disattivare il tuo account.'
+'You cannot delete your own account.': 'Non puoi eliminare il tuo account.'
+'Type the address to confirm the deletion.': "Digita l'indirizzo per confermare l'eliminazione."
+'No message selected.': 'Nessun messaggio selezionato.'
+'Unknown folder.': 'Cartella sconosciuta.'
+'This is not possible in this folder.': 'Non è possibile in questa cartella.'
+'Unknown label.': 'Etichetta sconosciuta.'
+'This message is no longer in Trash.': 'Questo messaggio non è più nel Cestino.'
+'Unknown parent folder.': 'Cartella principale sconosciuta.'
+'This character separates folders and cannot be used in a name.': 'Questo carattere separa le cartelle e non può essere usato in un nome.'
+'A folder with this name already exists.': 'Esiste già una cartella con questo nome.'
+'The server refused to create this folder.': 'Il server ha rifiutato di creare questa cartella.'
+'Special folders cannot be renamed.': 'Le cartelle speciali non possono essere rinominate.'
+'The server refused to rename this folder.': 'Il server ha rifiutato di rinominare questa cartella.'
+'Special folders cannot be deleted.': 'Le cartelle speciali non possono essere eliminate.'
+'The server refused to delete this folder (it may still contain sub-folders).': 'Il server ha rifiutato di eliminare questa cartella (potrebbe contenere ancora sottocartelle).'
+'Folder names are 1 to 100 characters, without * or %.': 'I nomi delle cartelle vanno da 1 a 100 caratteri, senza * né %.'
+'This name is reserved.': 'Questo nome è riservato.'
+'Your current password is not correct.': 'La password attuale non è corretta.'
+'No mail server agent is configured (MAILBOX_AGENT_URL).': 'Nessun agente del server di posta è configurato (MAILBOX_AGENT_URL).'
+'The mail server agent cannot be reached.': "Impossibile raggiungere l'agente del server di posta."
+'Add at least one recipient.': 'Aggiungi almeno un destinatario.'
+'Check the address: {list}': "Controlla l'indirizzo: {list}"
+'At most {n} recipients per field.': 'Al massimo {n} destinatari per campo.'
+'Attachments are limited to {n} MB per message.': 'Gli allegati sono limitati a {n} MB per messaggio.'
+'The mail server refused your credentials. Sign out and in again.': 'Il server di posta ha rifiutato le tue credenziali. Esci e accedi di nuovo.'
+'The mail server does not let you send from this address.': 'Il server di posta non ti consente di inviare da questo indirizzo.'
+'The mail server refused a recipient: {reply}': 'Il server di posta ha rifiutato un destinatario: {reply}'
+'The message is too large for the mail server.': 'Il messaggio è troppo grande per il server di posta.'
+'Cannot reach the mail server to send. Try again in a moment.': 'Impossibile raggiungere il server di posta per inviare. Riprova tra un momento.'
+'The message could not be sent: {reply}': 'Impossibile inviare il messaggio: {reply}'
+'Give the label a name.': "Dai un nome all'etichetta."
+'Give the filter a name.': 'Dai un nome al filtro.'
+'Give the theme a name.': 'Dai un nome al tema.'
+'Add at least one condition.': 'Aggiungi almeno una condizione.'
+'Add at least one action.': "Aggiungi almeno un'azione."
+'Forwarding needs a valid address.': "L'inoltro richiede un indirizzo valido."
+'Choose the folder to move to.': 'Scegli la cartella di destinazione.'
+'The end date must come after the start date.': 'La data di fine deve essere successiva a quella di inizio.'
+'Enter an address or a domain.': 'Inserisci un indirizzo o un dominio.'
+'Enter an address (name@example.org) or a domain (@example.org).': 'Inserisci un indirizzo (nome@example.org) o un dominio (@example.org).'
+'This is not a valid address.': 'Questo indirizzo non è valido.'
+'You already have a contact with this address.': 'Hai già un contatto con questo indirizzo.'
+'Use host, host:port or [host]:port.': 'Usa host, host:porta o [host]:porta.'
+'Passwords are managed by your mail provider.': 'Le password sono gestite dal tuo provider di posta.'
+'Use at least 12 characters.': 'Usa almeno 12 caratteri.'
+'The two new passwords are different.': 'Le due nuove password sono diverse.'
+'Your session has expired, please sign in again.': 'La sessione è scaduta, accedi di nuovo.'
+'No MX record: nobody can send you mail.': 'Nessun record MX: nessuno può inviarti posta.'
+'MX points elsewhere: mail goes to another server.': "L'MX punta altrove: la posta va a un altro server."
+'Several MX records: check that all of them are yours.': 'Più record MX: controlla che siano tutti tuoi.'
+'Mail for {domain} is delivered to {host}.': 'La posta per {domain} viene consegnata a {host}.'
+'{host} has no address.': '{host} non ha un indirizzo.'
+'{host} resolves.': '{host} viene risolto.'
+'No SPF record.': 'Nessun record SPF.'
+'Several SPF records: receivers ignore all of them.': 'Più record SPF: i destinatari li ignorano tutti.'
+'SPF does not seem to include this server (mx).': "L'SPF non sembra includere questo server (mx)."
+'"+all" lets anyone send as you.': '"+all" permette a chiunque di inviare a nome tuo.'
+'SPF allows this server.': "L'SPF autorizza questo server."
+'No DKIM key published for selector {selector}.': 'Nessuna chiave DKIM pubblicata per il selettore {selector}.'
+"The published key differs from the server's key.": 'La chiave pubblicata è diversa da quella del server.'
+'DKIM key published.': 'Chiave DKIM pubblicata.'
+'No DMARC policy.': 'Nessuna policy DMARC.'
+'Policy "none": spoofed mail is still delivered.': 'Policy "none": la posta contraffatta viene comunque consegnata.'
+'DMARC policy in place.': 'Policy DMARC attiva.'
+'Cannot check without an address.': 'Impossibile verificare senza un indirizzo.'
+'Reverse DNS matches {host}.': 'Il DNS inverso corrisponde a {host}.'
+'Reverse DNS does not return {host}.': 'Il DNS inverso non restituisce {host}.'
+'Mail apps can find the server.': 'Le app di posta trovano il server.'
+'Optional: mail apps will ask users for the server.': 'Facoltativo: le app di posta chiederanno agli utenti il server.'
+'Optional, not set up.': 'Facoltativo, non configurato.'
+'MTA-STS announced.': 'MTA-STS annunciato.'
+'Tells other servers where to deliver mail for {domain}.': 'Indica agli altri server dove consegnare la posta per {domain}.'
+'The mail server name must resolve to its public address.': 'Il nome del server di posta deve risolvere il suo indirizzo pubblico.'
+'Lists the servers allowed to send mail for {domain}; without it, mail is often marked as spam.': 'Elenca i server autorizzati a inviare posta per {domain}; senza, la posta finisce spesso in Spam.'
+'Signs outgoing mail so receivers can check it really comes from {domain}.': 'Firma la posta in uscita, così i destinatari possono verificare che provenga davvero da {domain}.'
+'Tells receivers what to do with mail failing SPF and DKIM (protects against spoofing).': 'Indica ai destinatari cosa fare con la posta che non supera SPF e DKIM (protegge dalla contraffazione).'
+"Receivers check that the server's address resolves back to its name. Set it at your hosting provider.": "I destinatari verificano che l'indirizzo del server risolva di nuovo il suo nome. Impostalo presso il tuo provider di hosting."
+'Lets mail apps (Thunderbird, phones) find the server settings by themselves.': 'Permette alle app di posta (Thunderbird, telefoni) di trovare da sole le impostazioni del server.'
+'Optional: forces other servers to use TLS when they deliver to you.': 'Facoltativo: obbliga gli altri server a usare TLS quando consegnano a te.'
+'PTR (reverse)': 'PTR (inverso)'
+'Autoconfiguration (SRV)': 'Configurazione automatica (SRV)'
+'All main colour pairs are readable.': 'Tutte le coppie di colori principali sono leggibili.'
+'Are you sure?': 'Vuoi continuare?'
+Copied: Copiato
+'Dates and previews': 'Date e anteprime'
+'Discard this message?': 'Scartare questo messaggio?'
+'Folder names': 'Nomi delle cartelle'
+'Hide the password': 'Nascondi la password'
+'Link address (https://…)': 'Indirizzo del link (https://…)'
+Links: Link
+'Links must start with https://, http:// or mailto:': 'I link devono iniziare con https://, http:// o mailto:'
+'Not saved: connection lost': 'Non salvato: connessione persa'
+'Text on buttons': 'Testo sui pulsanti'
+'Text on the message list': "Testo nell'elenco dei messaggi"
+folder.Inbox: 'Posta in arrivo'
+folder.Drafts: Bozze
+folder.Sent: 'Posta inviata'
+folder.Archive: Archivio
+folder.Junk: Spam
+folder.Trash: Cestino
+'High contrast': 'Contrasto elevato'
+'These files could not be attached: {list}': 'Impossibile allegare questi file: {list}'
+'Not sent: your message is still here.': 'Non inviato: il tuo messaggio è ancora qui.'
+'A message is still being sent.': 'Un messaggio è ancora in fase di invio.'
+Continue: Continua
+Insert: Inserisci
+'Link address': 'Indirizzo del link'
+'Write your message': 'Scrivi il tuo messaggio'
+'Remove the quote': 'Rimuovi la citazione'
+'Desktop notifications': 'Notifiche desktop'
+'While Mailbox is open in a tab. The browser asks for your permission.': 'Mentre Mailbox è aperto in una scheda. Il browser chiede la tua autorizzazione.'
+'New messages': 'Nuovi messaggi'
+'Mark all as read': 'Segna tutto come letto'
+'{used} of {limit}': '{used} di {limit}'
+'Sender verified': 'Mittente verificato'
+'Sender verified: this message really comes from {domain}': 'Mittente verificato: questo messaggio proviene davvero da {domain}'
+'This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.': "Questo messaggio potrebbe non provenire da {address}: non è stato possibile provarne l'origine. Non fidarti dei suoi link o delle sue richieste."
+Unsubscribe: 'Annulla iscrizione'
+Resize: Ridimensiona
+Print: Stampa
+'This page does not exist': 'Questa pagina non esiste'
+'You cannot open this page': 'Non puoi aprire questa pagina'
+'Too many requests': 'Troppe richieste'
+'The mail server is unavailable': 'Il server di posta non è disponibile'
+'Something went wrong': 'Qualcosa è andato storto'
+'The message may have been moved or deleted.': 'Il messaggio potrebbe essere stato spostato o eliminato.'
+'Try again in a moment. Your messages are safe on the mail server.': 'Riprova tra un momento. I tuoi messaggi sono al sicuro sul server di posta.'
+'Go back and try again.': 'Torna indietro e riprova.'
+Undone: Annullato
+Outbox: 'In uscita'
+'Go to a page or a date': 'Vai a una pagina o a una data'
+'Page (of {n})': 'Pagina (di {n})'
+Go: Vai
+'Newest messages': 'Messaggi più recenti'
+'Oldest messages': 'Messaggi meno recenti'
+'Messages before': 'Messaggi precedenti a'
+'Lines per page': 'Righe per pagina'
+'Every line of this page is selected.': 'Tutte le righe di questa pagina sono selezionate.'
+'Select everything that matches ({n})': 'Seleziona tutto ciò che corrisponde ({n})'
+'Select all {n} conversations': 'Seleziona tutte le {n} conversazioni'
+'Select all {n} messages': 'Seleziona tutti i {n} messaggi'
+'Apply this to all {n}? It may take a moment.': 'Applicare a tutti i {n}? Potrebbe richiedere un momento.'
+'No message matches any more.': 'Nessun messaggio corrisponde più.'
+'Clean up': Pulizia
+'{n, plural, one {# message} other {# messages}} in {folder}, {size}.': '{n, plural, one {# messaggio} other {# messaggi}} in {folder}, {size}.'
+'Only the most recent ones are listed by sender.': 'Solo i più recenti sono elencati per mittente.'
+'In one click': 'Con un clic'
+'Newsletters and notifications': 'Newsletter e notifiche'
+'Messages with an unsubscribe link.': "Messaggi con un link per annullare l'iscrizione."
+'Newsletters you never opened': 'Newsletter mai aperte'
+'With an unsubscribe link, still unread.': "Con un link per annullare l'iscrizione, ancora da leggere."
+'Older than a year': 'Più vecchi di un anno'
+'Starred messages are kept.': 'I messaggi con stella vengono conservati.'
+'Read, older than 30 days': 'Letti, più vecchi di 30 giorni'
+'Larger than 5 MB': 'Più grandi di 5 MB'
+'What takes the most space.': 'Ciò che occupa più spazio.'
+'{n, plural, =0 {No message} one {# message} other {# messages}}': '{n, plural, =0 {Nessun messaggio} one {# messaggio} other {# messaggi}}'
+'{action}: {n, plural, one {# message} other {# messages}}?': '{action}: {n, plural, one {# messaggio} other {# messaggi}}?'
+'By sender': 'Per mittente'
+'This folder is empty.': 'Questa cartella è vuota.'
+Size: Dimensione
+Latest: 'Più recente'
+Security: Sicurezza
+'Who can open your mailbox, and how.': 'Chi può aprire la tua casella di posta e come.'
+'Your recovery codes': 'I tuoi codici di recupero'
+'Each one works once, if you lose your phone. Keep them somewhere safe: they will not be shown again.': 'Ognuno funziona una sola volta, se perdi il telefono. Conservali in un posto sicuro: non verranno più mostrati.'
+'Password for {name}': 'Password per {name}'
+'Type it in the application instead of your own password. It will not be shown again.': "Digitala nell'app al posto della tua password. Non verrà più mostrata."
+User: Utente
+'This service requires two-step verification. Set up a method to open your mailbox.': 'Questo servizio richiede la verifica in due passaggi. Configura un metodo per aprire la tua casella di posta.'
+'Two-step verification': 'Verifica in due passaggi'
+'On': Attiva
+'After your password, a code from something only you have. Set up several methods, in case you lose one.': 'Dopo la password, un codice da qualcosa che solo tu possiedi. Configura più metodi, nel caso ne perdessi uno.'
+'Authenticator application': 'App di autenticazione'
+'Recommended: works offline, nothing to intercept.': 'Consigliato: funziona offline, niente da intercettare.'
+'Code by mail': 'Codice via email'
+'Sent to another address of yours.': 'Inviato a un altro tuo indirizzo.'
+'Code by SMS': 'Codice via SMS'
+'Better than nothing, but text messages can be hijacked.': 'Meglio di niente, ma gli SMS possono essere intercettati.'
+Change: Cambia
+'Set up': Configura
+'Your password': 'La tua password'
+'Asked first': 'Chiesto per primo'
+'Recovery codes': 'Codici di recupero'
+'{n, plural, =0 {None left: create new ones now.} one {# code left.} other {# codes left.}}': '{n, plural, =0 {Nessuno rimasto: creane subito di nuovi.} one {# codice rimasto.} other {# codici rimasti.}}'
+'Create new codes? The old ones will stop working.': 'Creare nuovi codici? Quelli vecchi smetteranno di funzionare.'
+'New codes': 'Nuovi codici'
+'Trusted browsers': 'Browser attendibili'
+'They do not ask for a code for 30 days.': 'Non chiedono un codice per 30 giorni.'
+'Forget all': 'Dimenticali tutti'
+'Mail applications still accept your password alone.': 'Le app di posta accettano ancora solo la tua password.'
+'They cannot ask for a code. Close this door: they will then need an application password, and those signed in with your password will stop working.': 'Non possono chiedere un codice. Chiudi questa porta: avranno bisogno di una password per app e quelle collegate con la tua password smetteranno di funzionare.'
+'Protect mail applications': 'Proteggi le app di posta'
+'Application passwords': 'Password per app'
+'For Thunderbird, a phone, a printer… One per application: removing it disconnects only that one.': 'Per Thunderbird, un telefono, una stampante… Una per app: rimuoverla scollega solo quella.'
+'Receive and send': 'Ricezione e invio'
+'Receive only': 'Solo ricezione'
+'Send only': 'Solo invio'
+'Disconnect {name}?': 'Scollegare {name}?'
+Application: App
+'e.g. Phone': 'es. Telefono'
+Allowed: Consentito
+'Create a password': 'Crea una password'
+'Signed-in browsers': 'Browser connessi'
+'This one': Questo
+'Sign out every other device?': 'Disconnettere tutti gli altri dispositivi?'
+'Sign out everywhere else': 'Esci da tutti gli altri'
+'QR code to scan with the application': "Codice QR da scansionare con l'app"
+'Open your authenticator application (Aegis, Ente Auth, Google Authenticator, a password manager…).': 'Apri la tua app di autenticazione (Aegis, Ente Auth, Google Authenticator, un gestore di password…).'
+'Scan this code, or': 'Scansiona questo codice, oppure'
+'open it on this device': 'aprilo su questo dispositivo'
+'You can also type this key:': 'Puoi anche digitare questa chiave:'
+'Code shown by the application': "Codice mostrato dall'app"
+'Another address of yours': 'Un altro tuo indirizzo'
+'Protect that mailbox well: whoever reads it can read the codes.': 'Proteggi bene quella casella di posta: chiunque la legga può leggere i codici.'
+'Phone number, with its country code': 'Numero di telefono, con prefisso internazionale'
+'It is used for these codes only.': 'Viene usato solo per questi codici.'
+'Send another code': 'Invia un altro codice'
+'Send a code': 'Invia un codice'
+'Code sent to {destination}': 'Codice inviato a {destination}'
+Verification: Verifica
+'This code is not correct, or too old.': 'Questo codice non è corretto o è scaduto.'
+'Type one of the recovery codes you kept.': 'Digita uno dei codici di recupero che hai conservato.'
+'Type the code shown by your authenticator application.': 'Digita il codice mostrato dalla tua app di autenticazione.'
+'A code was sent to {destination}.': 'Un codice è stato inviato a {destination}.'
+'Recovery code': 'Codice di recupero'
+Code: Codice
+'Do not ask again on this browser for 30 days': 'Non chiedere più su questo browser per 30 giorni'
+Verify: Verifica
+'Use the authenticator application': "Usa l'app di autenticazione"
+'Get a code by mail': 'Ricevi un codice via email'
+'Get a code by SMS': 'Ricevi un codice via SMS'
+'Use a recovery code': 'Usa un codice di recupero'
+'Confirm it is you': 'Conferma che sei tu'
+'This page changes the security of your account: type your password again.': 'Questa pagina modifica la sicurezza del tuo account: digita di nuovo la password.'
+'Your password is not correct.': 'La password non è corretta.'
+'Too many tries. Wait 15 minutes.': 'Troppi tentativi. Attendi 15 minuti.'
+'A new code was sent.': 'È stato inviato un nuovo codice.'
+'Verification method added': 'Metodo di verifica aggiunto'
+'Verification method removed': 'Metodo di verifica rimosso'
+'Two-step verification is off': 'La verifica in due passaggi è disattivata'
+'Mail applications now need their own password': 'Le app di posta ora richiedono una password propria'
+'Every browser will ask for a code again': 'Ogni browser chiederà di nuovo un codice'
+'Name the application.': "Dai un nome all'app."
+'Remove application passwords you no longer use first.': 'Rimuovi prima le password per app che non usi più.'
+'{name} can no longer connect': '{name} non può più connettersi'
+'Your other devices were signed out': 'Gli altri tuoi dispositivi sono stati disconnessi'
+'{device} signed out': '{device} disconnesso'
+'Password changed. Your other devices were signed out.': 'Password cambiata. Gli altri tuoi dispositivi sono stati disconnessi.'
+'Use another address than this account’s: you could not read the code before signing in.': 'Usa un indirizzo diverso da quello di questo account: non potresti leggere il codice prima di accedere.'
+'Enter the number with its country code, such as +33 6 12 34 56 78.': 'Inserisci il numero con il prefisso internazionale, ad esempio +39 333 123 4567.'
+'Two-step verification is required here: add another method first.': 'Qui la verifica in due passaggi è obbligatoria: aggiungi prima un altro metodo.'
+'Turn on two-step verification first.': 'Attiva prima la verifica in due passaggi.'
+'Too many codes were sent. Try again later.': 'Sono stati inviati troppi codici. Riprova più tardi.'
+'The code could not be sent. Try another method.': 'Impossibile inviare il codice. Prova un altro metodo.'
+'Too many wrong codes. Try again in 15 minutes.': 'Troppi codici errati. Riprova tra 15 minuti.'
+'You were signed out from another device.': 'La tua sessione è stata chiusa: da un altro dispositivo o dopo un cambio di password.'
+'{code} is your {name} code. Never share it.': '{code} è il tuo codice {name}. Non condividerlo mai.'
+'{code} is your {name} code': '{code} è il tuo codice {name}'
+"Your verification code for {address}:\n\n{code}\n\nIt works for 10 minutes. Never share it: nobody from {name} will ask for it.\nIf you did not try to sign in, someone knows your password: change it now.": |-
+    Il tuo codice di verifica per {address}:
+
+    {code}
+
+    È valido per 10 minuti. Non condividerlo mai: nessuno di {name} te lo chiederà.
+    Se non hai provato ad accedere, qualcuno conosce la tua password: cambiala subito.
+"When: {date}\nFrom: {ip}, {browser}": |-
+    Quando: {date}
+    Da: {ip}, {browser}
+'If it was not you, change your password in Settings › Security and sign out the other devices.': 'Se non eri tu, cambia la password in Impostazioni › Sicurezza ed esci dagli altri dispositivi.'
+'Two-step verification changed': 'Verifica in due passaggi modificata'
+'A verification method was added to your account: {method}.': 'È stato aggiunto un metodo di verifica al tuo account: {method}.'
+'A verification method was removed from your account: {method}.': 'È stato rimosso un metodo di verifica dal tuo account: {method}.'
+'New recovery codes': 'Nuovi codici di recupero'
+'New recovery codes were created for your account. The old ones no longer work.': 'Sono stati creati nuovi codici di recupero per il tuo account. I vecchi non funzionano più.'
+'An administrator turned off two-step verification for your account. Turn it on again in Settings › Security.': 'Un amministratore ha disattivato la verifica in due passaggi per il tuo account. Riattivala in Impostazioni › Sicurezza.'
+'New application password': 'Nuova password per app'
+'An application password was created: {name}.': 'È stata creata una password per app: {name}.'
+'New sign-in to your account': 'Nuovo accesso al tuo account'
+'Your account was opened from a new device: {device}.': 'Il tuo account è stato aperto da un nuovo dispositivo: {device}.'
+'Wrong verification codes': 'Codici di verifica errati'
+'Someone knows your password and typed several wrong verification codes. If it was not you, change your password now.': 'Qualcuno conosce la tua password e ha digitato diversi codici di verifica errati. Se non eri tu, cambia subito la password.'
+'Your password was changed': 'La tua password è stata cambiata'
+'The password of your account was changed.': 'La password del tuo account è stata cambiata.'
+'This code was already used: wait for the next one.': 'Questo codice è già stato usato: attendi il prossimo.'
+Access: Accesso
+'Who can join, how accounts are protected, and what programs may do.': 'Chi può iscriversi, come sono protetti gli account e cosa possono fare i programmi.'
+'Invitation link': 'Link di invito'
+'It creates one account, within 14 days. It will not be shown again.': 'Crea un account, entro 14 giorni. Non verrà più mostrato.'
+'New accounts': 'Nuovi account'
+'Administrators only': 'Solo amministratori'
+'With an invitation': 'Con un invito'
+Everyone: Tutti
+'Open registration attracts people who send spam: your server’s reputation is shared by all its users.': 'La registrazione aperta attira chi invia spam: la reputazione del tuo server è condivisa da tutti i suoi utenti.'
+Optional: Facoltativa
+'Required for administrators': 'Obbligatoria per gli amministratori'
+'Required for everyone': 'Obbligatoria per tutti'
+'Public pages': 'Pagine pubbliche'
+'Home page': 'Pagina iniziale'
+'Presents the service to visitors. Otherwise they get the sign-in page.': 'Presenta il servizio ai visitatori. Altrimenti vedono la pagina di accesso.'
+'Let search engines list it': 'Consenti ai motori di ricerca di indicizzarla'
+'The home page and the documentation only, never mailboxes.': 'Solo la pagina iniziale e la documentazione, mai le caselle di posta.'
+'API and MCP': 'API e MCP'
+'Let users connect programs': 'Consenti agli utenti di collegare programmi'
+'With tokens they create and can revoke, limited to what they allow.': 'Con token che creano e possono revocare, limitati a ciò che consentono.'
+'Requests per minute and account': 'Richieste al minuto per account'
+'Requests per day and account': 'Richieste al giorno per account'
+Invitations: Inviti
+'Links work once invitations are allowed above.': 'I link funzionano solo se gli inviti sono consentiti qui sopra.'
+Invitation: Invito
+'Until {date}': 'Fino al {date}'
+Revoke: Revoca
+'For whom': 'Per chi'
+'For whom (a note for you)': 'Per chi (una nota per te)'
+'Create a link': 'Crea un link'
+'Your data': 'I tuoi dati'
+'Take everything with you, or leave.': 'Porta via tutto, o vai via.'
+Export: Esporta
+'A ZIP archive with every message (.eml, readable by all mail programs), your contacts, labels and filters.': 'Un archivio ZIP con tutti i messaggi (.eml, leggibili da qualsiasi programma di posta), i contatti, le etichette e i filtri.'
+'Download everything': 'Scarica tutto'
+'Contacts only': 'Solo i contatti'
+'Free up space': 'Libera spazio'
+'Delete thousands of messages at once: by sender, by age, by size.': 'Elimina migliaia di messaggi in una volta: per mittente, per età, per dimensione.'
+'Delete my account': 'Elimina il mio account'
+'Your account is managed by your mail provider.': 'Il tuo account è gestito dal tuo provider di posta.'
+'Every message, contact and setting is erased and cannot be recovered.': 'Ogni messaggio, contatto e impostazione viene cancellato e non può essere recuperato.'
+'Your address stops working, and nobody can ever register it again.': 'Il tuo indirizzo smette di funzionare e nessuno potrà mai più registrarlo.'
+'Application passwords and API tokens stop at once.': 'Le password per app e i token API si interrompono subito.'
+'You have {n, plural, one {# day} other {# days}} to change your mind: just sign in.': 'Hai {n, plural, one {# giorno} other {# giorni}} per cambiare idea: accedi e scegli di mantenere il tuo account.'
+'Account deletion': "Eliminazione dell'account"
+'This account will be deleted': 'Questo account sarà eliminato'
+'Everything will be erased on {date}.': 'Tutto sarà cancellato il {date}.'
+'Keep my account': 'Mantieni il mio account'
+'Your account is kept': 'Il tuo account è mantenuto'
+'The deletion of your account was cancelled.': "L'eliminazione del tuo account è stata annullata."
+'Your account will be deleted': 'Il tuo account sarà eliminato'
+'You asked to delete your account. Everything will be erased on {date}. To keep it, sign in before that day.': 'Hai chiesto di eliminare il tuo account. Tutto sarà cancellato il {date}. Per mantenerlo, accedi prima di quel giorno.'
+'Type your address to confirm the deletion.': "Digita il tuo indirizzo per confermare l'eliminazione."
+'This account administers the service. Remove it from the administrators first.': 'Questo account amministra il servizio. Rimuovilo prima dagli amministratori.'
+'You can export your data three times a day.': 'Puoi esportare i tuoi dati tre volte al giorno.'
+'Choose a vCard file (.vcf) of 5 MB at most.': 'Scegli un file vCard (.vcf) di al massimo 5 MB.'
+'{n, plural, =0 {No new contact in this file} one {# contact imported} other {# contacts imported}}': '{n, plural, =0 {Nessun nuovo contatto in questo file} one {# contatto importato} other {# contatti importati}}'
+'Import or export': 'Importa o esporta'
+'Export all (vCard)': 'Esporta tutto (vCard)'
+'Import a vCard file': 'Importa un file vCard'
+Import: Importa
+'Turn off two-step verification for {address}? Make sure it is really its owner asking.': 'Disattivare la verifica in due passaggi per {address}? Assicurati che sia davvero il titolare a chiederlo.'
+'Turn off two-step verification': 'Disattiva la verifica in due passaggi'
+'Two-step verification is off for {address}': 'La verifica in due passaggi è disattivata per {address}'
+'Cancel the deletion': "Annulla l'eliminazione"
+'Deleted on {date}': 'Eliminato il {date}'
+'{address} is kept': '{address} è mantenuto'
+Developers: Sviluppatori
+'Connect programs and AI assistants to your mailbox.': 'Collega programmi e assistenti IA alla tua casella di posta.'
+Documentation: Documentazione
+'The API is turned off on this service.': "L'API è disattivata su questo servizio."
+'Token “{name}”': 'Token “{name}”'
+'Copy it now: it will not be shown again. Whoever has it can do what you allowed.': 'Copialo ora: non verrà più mostrato. Chi lo possiede può fare ciò che hai consentito.'
+'API tokens': 'Token API'
+'New token': 'Nuovo token'
+'e.g. Backup script': 'es. Script di backup'
+'It may': Può
+Expires: Scade
+'in {n} days': 'tra {n} giorni'
+never: mai
+'Create the token': 'Crea il token'
+'Connected applications': 'App collegate'
+'No application is connected.': 'Nessuna app collegata.'
+'AI assistants (MCP)': 'Assistenti IA (MCP)'
+'Give this address to an assistant that supports MCP (Claude, ChatGPT, Cursor…). It will ask for your permission here.': "Dai questo indirizzo a un assistente che supporta MCP (Claude, ChatGPT, Cursor…). Ti chiederà l'autorizzazione qui."
+'Prefer reading and drafts: a malicious message could try to make an assistant act. Allow sending only to assistants that ask you each time.': "Meglio la lettura e le bozze: un messaggio malevolo potrebbe tentare di far agire un assistente. Consenti l'invio solo agli assistenti che te lo chiedono ogni volta."
+'Last used {date} from {ip}': 'Ultimo utilizzo {date} da {ip}'
+'Never used': 'Mai usato'
+Expired: Scaduto
+'Expires on {date}': 'Scade il {date}'
+'Never expires': 'Non scade mai'
+'Read messages and folders': 'Leggere messaggi e cartelle'
+'Organise: read state, labels, folders, Trash': 'Organizzare: stato di lettura, etichette, cartelle, Cestino'
+'Send messages in your name': 'Inviare messaggi a tuo nome'
+'Delete messages for good': 'Eliminare definitivamente i messaggi'
+'Read contacts': 'Leggere i contatti'
+'Change contacts': 'Modificare i contatti'
+'Give the token a name, and choose what it may do.': 'Dai un nome al token e scegli cosa può fare.'
+'Remove tokens you no longer use first.': 'Rimuovi prima i token che non usi più.'
+'Connect an application': "Collega un'app"
+'{name} wants to access your mailbox': '{name} vuole accedere alla tua casella di posta'
+'The access goes to a program on this computer ({host}).': "L'accesso va a un programma su questo computer ({host})."
+'The access goes to {host}. The name above is what the application says of itself: continue only if you started this.': "L'accesso va a {host}. Il nome qui sopra è quello che l'app dichiara di sé: continua solo se l'hai avviato tu."
+'It will be able to': Potrà
+Sensitive: Sensibile
+'You can end this access at any time in Settings › Developers.': 'Puoi revocare questo accesso in qualsiasi momento in Impostazioni › Sviluppatori.'
+Refuse: Rifiuta
+Allow: Consenti
+'This application cannot be connected': 'Impossibile collegare questa app'
+'It did not identify itself correctly, or asked to be answered at an address it did not declare. Nothing was shared.': 'Non si è identificata correttamente o ha chiesto di ricevere la risposta a un indirizzo che non ha dichiarato. Non è stato condiviso nulla.'
+'New API token': 'Nuovo token API'
+'An API token was created for your account: {name} ({scopes}).': 'È stato creato un token API per il tuo account: {name} ({scopes}).'
+'Application connected': 'App collegata'
+'An application was connected to your account: {name} ({scopes}).': "È stata collegata un'app al tuo account: {name} ({scopes})."
+'Application disconnected': 'App scollegata'
+'The access of {name} was used twice in a suspicious way. It was ended; connect the application again if you use it.': "L'accesso di {name} è stato usato due volte in modo sospetto. È stato interrotto; ricollega l'app se la usi."
+'Using it': Utilizzo
+'For developers': 'Per sviluppatori'
+'API reference': 'Riferimento API'
+'Every operation of the API, with examples.': "Tutte le operazioni dell'API, con esempi."
+Site: Sito
+API: API
+'Open my mailbox': 'Apri la mia casella di posta'
+'Create an account': 'Crea un account'
+'Mail that stays yours': 'Una posta che resta tua'
+'Mail that stays yours.': 'Una posta che resta tua.'
+'A fast, private mailbox: search, clean-up of thousands of messages, two-step verification, your own themes, an API and an MCP server.': "Una casella di posta veloce e privata: ricerca, pulizia di migliaia di messaggi, verifica in due passaggi, temi personalizzati, un'API e un server MCP."
+'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.': 'Una casella di posta su {domain} che si apre subito, non ti nasconde nulla e non dice nulla di te.'
+'The inbox: folders, messages, and an open conversation': 'La posta in arrivo: cartelle, messaggi e una conversazione aperta'
+'Eight thousand messages, one click.': 'Ottomila messaggi, un clic.'
+'See who fills your mailbox, unsubscribe, and delete everything from one sender, older than a year or larger than 5 MB. Changed your mind? Undo it, all of it.': "Scopri chi riempie la tua casella, annulla l'iscrizione ed elimina tutto da un mittente, più vecchio di un anno o più grande di 5 MB. Hai cambiato idea? Annulla, tutto quanto."
+'How to clean up': 'Come fare pulizia'
+'The clean-up page: senders by number of messages': 'La pagina di pulizia: mittenti per numero di messaggi'
+'Private, and you can check.': 'Privato, e puoi verificarlo.'
+'Checked by the mail server, never stored. A copy of our database opens no mailbox.': "Ne viene conservata solo un'impronta. Una copia del nostro database non apre nessuna casella."
+'By application, mail or SMS, with recovery codes. Mail programs get their own passwords.': 'Con app, email o SMS, e codici di recupero. I programmi di posta hanno password proprie.'
+Trackers: Tracker
+'Remote pictures stay hidden until you ask. Messages are shown in isolation, without scripts.': 'Le immagini remote restano nascoste finché non lo chiedi. I messaggi vengono mostrati in isolamento, senza script.'
+Impostors: Impostori
+'A mark when a sender is proved, a warning when they are not.': 'Un segno quando un mittente è verificato, un avviso quando non lo è.'
+Leaving: 'Andare via'
+'Export every message and contact, or delete your account, whenever you like.': 'Esporta tutti i messaggi e i contatti, o elimina il tuo account, quando vuoi.'
+'On this site': 'Su questo sito'
+'No advertising, no analytics, no file from another site.': 'Nessuna pubblicità, nessuna analisi, nessun file da altri siti.'
+'Your colours, your layout.': 'I tuoi colori, la tua disposizione.'
+'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.': 'Temi chiari e scuri, tre densità, il riquadro di lettura dove vuoi e un editor per creare il tuo tema guardandolo cambiare.'
+'The theme editor with its live preview': "L'editor dei temi con l'anteprima dal vivo"
+'Yours to program.': 'Da programmare a modo tuo.'
+'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.': "Un'API REST con token mirati, OAuth 2.1 per le app e un server MCP perché gli assistenti IA lavorino entro i limiti che stabilisci."
+'Archive last year’s newsletters': "Archivia le newsletter dell'anno scorso"
+Questions: Domande
+'Can I use my phone or Thunderbird?': 'Posso usare il telefono o Thunderbird?'
+'Yes, any program that speaks IMAP and SMTP. Thunderbird finds the settings by itself; the documentation gives them for the others.': 'Sì, qualsiasi programma che parli IMAP e SMTP. Thunderbird trova da solo le impostazioni; la documentazione le indica per gli altri.'
+'How do I get an address?': 'Come ottengo un indirizzo?'
+'Create an account: choose a name and a password. Nothing else is asked.': 'Crea un account: scegli un nome e una password. Non viene chiesto altro.'
+'With an invitation link from someone who runs this service.': 'Con un link di invito da parte di chi gestisce questo servizio.'
+'From the people who run this service: they create the accounts.': 'Da chi gestisce questo servizio: sono loro a creare gli account.'
+'What happens if I lose my phone?': 'Cosa succede se perdo il telefono?'
+'Use one of your ten recovery codes, or another verification method. Without any, only an administrator can help, after making sure that it is you.': 'Usa uno dei tuoi dieci codici di recupero o un altro metodo di verifica. Senza nessuno dei due, solo un amministratore può aiutarti, dopo essersi assicurato che sei tu.'
+'Can AI assistants read my mail?': 'Gli assistenti IA possono leggere la mia posta?'
+'Only those you connect, for what you tick, until you end it. Nothing here reads your mail to train anything or show advertising.': 'Solo quelli che colleghi, per ciò che spunti, finché non li scolleghi. Nulla qui legge la tua posta per addestrare qualcosa o mostrare pubblicità.'
+'Base address:': 'Indirizzo di base:'
+'Tokens and limits': 'Token e limiti'
+Scope: Ambito
+Request: Richiesta
+Response: Risposta
+'On this page': 'In questa pagina'
+'You need an invitation. This link is wrong, was used, or has expired.': 'Serve un invito. Questo link è sbagliato, è già stato usato o è scaduto.'
+'Accounts are created by the people who run this service.': 'Gli account vengono creati da chi gestisce questo servizio.'
+'Your address': 'Il tuo indirizzo'
+'Name shown to others (optional)': 'Nome mostrato agli altri (facoltativo)'
+'Password again': 'Ripeti la password'
+'Create my account': 'Crea il mio account'
+'Already have one?': 'Ne hai già uno?'
+'Use 3 to 30 letters, digits, dots or dashes.': 'Usa da 3 a 30 lettere, cifre, punti o trattini.'
+'This address is not available.': 'Questo indirizzo non è disponibile.'
+'Your password must not contain your address.': 'La password non deve contenere il tuo indirizzo.'
+'The two passwords are different.': 'Le due password sono diverse.'
+'Too many accounts were created from your network. Try again tomorrow.': 'Dalla tua rete sono stati creati troppi account. Riprova domani.'
+'Your account is ready: sign in.': 'Il tuo account è pronto: accedi.'
+'The mail server is unavailable, try again in a moment.': 'Il server di posta non è disponibile, riprova tra un momento.'
+'Set up two-step verification for your own account first.': 'Configura prima la verifica in due passaggi per il tuo account.'
+Pages: Pagine
+'Delete all ({n})': 'Elimina tutti ({n})'
+'Delete the {n} messages of {folder} for good? They cannot be recovered.': 'Eliminare definitivamente i {n} messaggi di {folder}? Non sarà possibile recuperarli.'
+'Why {name}': 'Perché {name}'
+'Nothing is final': 'Niente è definitivo'
+'Take back a message for 30 seconds after sending it. Undo a move, even of thousands of messages.': "Riprendi un messaggio entro 30 secondi dall'invio. Annulla uno spostamento, anche di migliaia di messaggi."
+'You are not the product': 'Il prodotto non sei tu'
+'No advertising, no profile, no tracker. Nothing here reads your mail to sell you something.': 'Nessuna pubblicità, nessun profilo, nessun tracker. Nulla qui legge la tua posta per venderti qualcosa.'
+'Everything is at hand': 'Tutto a portata di mano'
+'Read, answer and search without changing page. Common actions have a key.': 'Leggi, rispondi e cerca senza cambiare pagina. Le azioni più comuni hanno una scorciatoia.'
+'It looks the way you want': "Ha l'aspetto che vuoi"
+'Density, layout, themes: down to the last colour, with a live preview.': "Densità, disposizione, temi: fino all'ultimo colore, con anteprima dal vivo."
+'It speaks to everything': 'Parla con tutto'
+'IMAP and SMTP for any program, an API for yours, MCP for AI assistants. You open each door, and you close it.': "IMAP e SMTP per qualsiasi programma, un'API per i tuoi, MCP per gli assistenti IA. Ogni porta la apri tu, e la chiudi tu."
+'You can leave': 'Puoi andartene'
+'Every message and contact in one archive, in formats that all programs read. Or run it on your own server.': 'Tutti i messaggi e i contatti in un solo archivio, in formati che ogni programma legge. Oppure installalo sul tuo server.'
+'Write without losing your place.': 'Scrivi senza perdere il filo.'
+'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.': "Un nuovo messaggio si apre in una finestra che ti segue da una cartella all'altra. Le risposte si aprono sotto il messaggio. Le bozze si salvano da sole mentre scrivi e, se la connessione cade, non perdi nulla di ciò che hai scritto."
+'A message being written over the inbox': 'Un messaggio in scrittura sopra la posta in arrivo'
+'Ready when you are.': 'Pronto quando lo sei tu.'
+'Go to Contacts': 'Vai a Contatti'
+Mailboxes: 'Caselle di posta'
+'Open your other addresses here, each one apart: its own messages, contacts, labels, signature and theme. Nothing mixes.': 'Apri qui i tuoi altri indirizzi, ciascuno a parte: messaggi, contatti, etichette, firma e tema propri. Niente si mescola.'
+'Your mailbox on this service': 'La tua casella di posta su questo servizio'
+Open: Apri
+'Beyond your plan': 'Oltre il tuo piano'
+'Disconnect {name}? Its contacts and settings here are erased; its messages stay at its provider.': 'Scollegare {name}? I suoi contatti e le sue impostazioni qui vengono cancellati e i suoi messaggi non vengono più ricevuti qui; quelli presso il suo provider restano.'
+'Add a mailbox': 'Aggiungi una casella di posta'
+'{n} of {max} mailboxes used.': '{n} caselle di posta su {max} usate.'
+'Any provider with IMAP, or your own server.': 'Qualsiasi provider con IMAP, o il tuo server.'
+'Your plan includes {n, plural, =0 {no other mailbox} one {# other mailbox} other {# other mailboxes}}.': "Il tuo piano include {n, plural, =0 {nessun'altra casella di posta} one {# altra casella di posta} other {# altre caselle di posta}}."
+'See the plans': 'Vedi i piani'
+'Bring everything here instead?': 'Portare tutto qui?'
+'A transfer copies the messages of another mailbox into this one, once or continuously.': "Ricevi i messaggi di un'altra casella di posta in questa, una volta o in continuo."
+Transfer: "Ricevi un'altra casella"
+'Password of this mailbox': 'Password di questa casella di posta'
+'Leave empty to keep it.': 'Lascia vuoto per mantenerla.'
+'Encrypted with a key that only your password opens: it cannot be read from our servers while you are away.': 'Cifrata con una chiave che solo la tua password apre: non può essere letta dai nostri server mentre sei assente.'
+'How it looks here': 'Come appare qui'
+'e.g. Work': 'es. Lavoro'
+Servers: Server
+'User name': 'Nome utente'
+'Usually the whole address.': "Di solito l'indirizzo completo."
+'Receiving server (IMAP)': 'Server di ricezione (IMAP)'
+Port: Porta
+'Sending server (SMTP)': 'Server di invio (SMTP)'
+Connect: Collega
+'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.': 'Questo provider accetta solo la propria pagina di accesso oppure non ha IMAP: per ora non può essere collegato.'
+'This provider wants a password made for applications: create one in its security settings, and use it here.': 'Questo provider richiede una password creata per le app: creane una nelle sue impostazioni di sicurezza e usala qui.'
+'{name} is connected': '{name} è collegata'
+'{name} is no longer connected. Its messages stay at its provider.': '{name} non è più collegata. I suoi messaggi restano presso il suo provider.'
+'Enter the password of this mailbox.': 'Inserisci la password di questa casella di posta.'
+'This is your own mailbox.': 'Questa è la tua casella di posta.'
+'This mailbox is already connected.': 'Questa casella di posta è già collegata.'
+'Mailbox connected': 'Casella di posta collegata'
+'The mailbox {address} was connected to your account.': 'La casella di posta {address} è stata collegata al tuo account.'
+'The server refused this password. Some providers want a password made for applications.': 'Il server ha rifiutato questa password. Alcuni provider richiedono una password creata per le app.'
+'The IMAP server does not answer. Check its name and port.': 'Il server IMAP non risponde. Controlla il nome e la porta.'
+'This server does not exist.': 'Questo server non esiste.'
+'This server cannot be used.': 'Questo server non può essere usato.'
+'Enter the name of a server.': 'Inserisci il nome di un server.'
+'IMAP uses port 993 or 143.': 'IMAP usa la porta 993 o 143.'
+'SMTP uses port 465 or 587.': 'SMTP usa la porta 465 o 587.'
+'This mailbox refused its password. Enter it again.': 'Questa casella di posta ha rifiutato la password. Inseriscila di nuovo.'
+'Your password was reset: enter the password of this mailbox again.': 'La tua password è stata reimpostata: inserisci di nuovo la password di questa casella di posta.'
+'The server of this mailbox does not answer. Try again in a moment.': 'Il server di questa casella di posta non risponde. Riprova tra un momento.'
+'Enter the password': 'Inserisci la password'
+'Try again': Riprova
+'Back to my mailbox': 'Torna alla mia casella di posta'
+'This mailbox has no sending server. Add one in Settings › Mailboxes.': 'Questa casella di posta non ha un server di invio. Aggiungine uno in Impostazioni › Caselle di posta.'
+'Copy another mailbox into this one: folders, dates, read state. Nothing is deleted over there, and nothing is copied twice.': "Copia un'altra casella di posta in questa: cartelle, date, stato di lettura. Nulla viene eliminato dall'altra parte e nulla viene copiato due volte."
+'Transfers are not available on this service.': "Ricevere un'altra casella di posta non è disponibile su questo servizio."
+'New transfer': "Ricevi un'altra casella"
+'Address of the other mailbox': "Indirizzo dell'altra casella di posta"
+'Finished: {copied} copied, {skipped} already here': 'Completato: {copied} copiati, {skipped} già presenti'
+Paused: 'In pausa'
+'Up to date. New messages arrive every {n} minutes.': 'Aggiornata. I nuovi messaggi arrivano {n, plural, one {ogni minuto} other {ogni # minuti}}.'
+Starting…: 'Avvio in corso…'
+'{seen} of {total}': '{seen} di {total}'
+Pause: Pausa
+Stop: Interrompi
+Resume: Riprendi
+'What to bring': 'Cosa portare'
+'All of them': Tutti
+'Of the last 3 months': 'Degli ultimi 3 mesi'
+'Of the last year': "Dell'ultimo anno"
+'Of the last 3 years': 'Degli ultimi 3 anni'
+'Label them with their address': 'Etichettali con il loro indirizzo'
+'To tell them apart, and find them all again.': 'Per distinguerli e ritrovarli tutti.'
+'Keep bringing new messages': 'Continua a portare i nuovi messaggi'
+'Every 5 minutes, until you stop it.': 'Ogni 5 minuti, finché non lo interrompi.'
+'Bringing new messages continuously is part of another plan.': 'Portare i nuovi messaggi in continuo fa parte di un altro piano.'
+'A transfer works while you are away, so its passwords are kept encrypted on the server until it ends, then erased.': 'I messaggi vengono ricevuti mentre sei assente, quindi la password resta custodita sul server finché non interrompi, poi viene cancellata.'
+'Start the transfer': 'Avvia il trasferimento'
+'Transfer started': 'Ricezione avviata'
+'A transfer of {address} into your mailbox was started.': 'La tua casella di posta ora riceve {address}.'
+'Transfer finished: {address}': '{address}: tutto ricevuto'
+'{copied} messages of {address} were copied here; {skipped} were already here.': '{copied} messaggi di {address} sono stati copiati qui; {skipped} erano già presenti.'
+'Transfer stopped: {address}': '{address}: ricezione interrotta'
+'The transfer of {address} stopped. Open Settings › Transfer to see why and resume it.': "La ricezione di {address} si è interrotta. Apri Impostazioni › Ricevi un'altra casella per vedere perché e riprenderla."
+'This mailbox is already being transferred.': 'Questa casella di posta è già ricevuta qui.'
+'The source mailbox is no longer connected.': 'La casella di origine non è più collegata.'
+'Continuous transfers are not part of your plan any more.': 'Il tuo piano non include più questa ricezione continua.'
+'One of the mailboxes refused its password.': 'Una delle caselle di posta ha rifiutato la password.'
+'Your mailbox is full. Free some space, then resume.': 'La tua casella di posta è piena. Libera dello spazio, poi riprendi.'
+'A server does not answer.': 'Un server non risponde.'
+'A server does not answer. Trying again soon.': 'Un server non risponde. Nuovo tentativo a breve.'
+Plan: Piano
+Plans: Piani
+'What your account includes.': 'Cosa include il tuo account.'
+'This service has no plans: everything is included.': 'Questo servizio non ha piani: è tutto incluso.'
+'Payments are in test mode: no money is taken.': 'I pagamenti sono in modalità di prova: non viene addebitato nulla.'
+'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.': 'Grazie. Il tuo piano viene aggiornato non appena il pagamento è confermato, di solito entro un minuto.'
+'Offered until {date}.': 'Offerto fino al {date}.'
+'Offered by the people who run this service.': 'Offerto da chi gestisce questo servizio.'
+'Cancelled: it ends on {date}.': 'Annullato: termina il {date}.'
+'The last payment was refused. Check your card.': "L'ultimo pagamento è stato rifiutato. Controlla la tua carta."
+'Next payment on {date}.': 'Prossimo pagamento il {date}.'
+'Card, invoices, change of plan': 'Carta, fatture, cambio di piano'
+'Keep my subscription': 'Mantieni il mio abbonamento'
+'Cancel the subscription': "Annulla l'abbonamento"
+'Withdraw from the contract': 'Recedi dal contratto'
+'Change plan': 'Cambia piano'
+'Payment is not open yet. Ask the people who run this service.': 'Il pagamento non è ancora aperto. Chiedi a chi gestisce questo servizio.'
+Payment: Pagamento
+'per year': "all'anno"
+'per month': 'al mese'
+'I accept the': 'Accetto le'
+'terms of sale': 'condizioni di vendita'
+', and ask for the service to start now. I can withdraw within 14 days.': ' e chiedo che il servizio inizi subito. Posso recedere entro 14 giorni.'
+'Subscribe and pay': 'Abbonati e paga'
+'Subscribed on': 'Abbonato dal'
+Effect: Effetto
+'Today. You are refunded by the same means within 14 days.': 'Oggi. Ricevi il rimborso con lo stesso mezzo di pagamento entro 14 giorni.'
+'On {date}. You keep your plan until then; nothing more is taken.': 'Il {date}. Mantieni il tuo piano fino ad allora; non viene addebitato altro.'
+'Your mailbox and messages stay. Other mailboxes beyond the free plan close, without being erased.': 'La tua casella di posta e i messaggi restano. Le altre caselle oltre il piano gratuito vengono chiuse, senza essere cancellate.'
+'Confirm the withdrawal': 'Conferma il recesso'
+'Notify the cancellation': 'Comunica la disdetta'
+'Your cancellation is recorded. A confirmation was sent to your mailbox.': 'La tua disdetta è stata registrata. Una conferma è stata inviata alla tua casella di posta.'
+'Your withdrawal is recorded. A confirmation was sent to your mailbox.': 'Il tuo recesso è stato registrato. Una conferma è stata inviata alla tua casella di posta.'
+'Your subscription goes on.': 'Il tuo abbonamento continua.'
+'Accept the terms of sale to continue.': 'Accetta le condizioni di vendita per continuare.'
+'Payment is not available.': 'Il pagamento non è disponibile.'
+'The payment service does not answer. Try again in a moment.': 'Il servizio di pagamento non risponde. Riprova tra un momento.'
+'This plan cannot be bought.': 'Questo piano non può essere acquistato.'
+'No payment yet.': 'Ancora nessun pagamento.'
+'No subscription.': 'Nessun abbonamento.'
+'Payment failed.': 'Pagamento non riuscito.'
+'The 14 days to withdraw are over. You can cancel instead.': 'I 14 giorni per recedere sono scaduti. Puoi invece disdire.'
+'Your subscription is cancelled': 'Il tuo abbonamento è stato annullato'
+'Your subscription will not be renewed. You keep your plan until {date}. This message confirms that we received your cancellation.': 'Il tuo abbonamento non verrà rinnovato. Mantieni il tuo piano fino al {date}. Questo messaggio conferma che abbiamo ricevuto la tua disdetta.'
+'Your withdrawal was received': 'Il tuo recesso è stato ricevuto'
+'You withdrew from your subscription. It is ended, and you will be refunded by the same means within 14 days. This message confirms that we received your request.': 'Hai receduto dal tuo abbonamento. È terminato e riceverai il rimborso con lo stesso mezzo di pagamento entro 14 giorni. Questo messaggio conferma che abbiamo ricevuto la tua richiesta.'
+'Payment refused': 'Pagamento rifiutato'
+'The payment of your subscription was refused. Check your card in Settings › Plan; it will be tried again.': 'Il pagamento del tuo abbonamento è stato rifiutato. Controlla la tua carta in Impostazioni › Piano; verrà fatto un nuovo tentativo.'
+'This account pays for its plan: change it in Stripe.': 'Questo account paga il proprio piano: modificalo in Stripe.'
+'{size} of storage': '{size} di spazio di archiviazione'
+'{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}': "{n, plural, =0 {Nessun'altra casella di posta} one {# altra casella di posta} other {# altre caselle di posta}}"
+'Continuous transfers': 'Trasferimenti continui'
+'One-time transfers': 'Trasferimenti una tantum'
+'API and AI assistants': 'API e assistenti IA'
+'For one mailbox.': 'Per una sola casella di posta.'
+'For several addresses, kept apart.': 'Per più indirizzi, tenuti separati.'
+'For those who live in their mail.': 'Per chi vive nella posta.'
+'What accounts include, and for how much.': 'Cosa includono gli account e a che prezzo.'
+'Use plans': 'Usa i piani'
+'Without plans, every account can do everything.': 'Senza piani, ogni account può fare tutto.'
+Currency: Valuta
+'Stripe is connected, in test mode: no money is taken.': 'Stripe è collegato, in modalità di prova: non viene addebitato nulla.'
+'Stripe is connected.': 'Stripe è collegato.'
+'Stripe is not connected (STRIPE_SECRET_KEY): plans can only be given.': 'Stripe non è collegato (STRIPE_SECRET_KEY): i piani possono solo essere assegnati.'
+'How to connect it': 'Come collegarlo'
+Monthly: Mensile
+Yearly: Annuale
+Hidden: Nascosto
+Default: Predefinito
+'On sale': 'In vendita'
+'No Stripe price': 'Nessun prezzo Stripe'
+'No plan yet: turn plans on to get a start.': 'Ancora nessun piano: attiva i piani per iniziare.'
+'New plan': 'Nuovo piano'
+'Give a plan': 'Assegna un piano'
+'None (free)': 'Nessuno (gratuito)'
+Until: 'Fino al'
+Give: Assegna
+given: assegnato
+cancelled: annullato
+'Price per month ({currency}, tax included)': 'Prezzo al mese ({currency}, tasse incluse)'
+'Price per year ({currency}, tax included)': "Prezzo all'anno ({currency}, tasse incluse)"
+'Stripe price, monthly': 'Prezzo Stripe, mensile'
+'Stripe price, yearly': 'Prezzo Stripe, annuale'
+'Storage (MB)': 'Spazio di archiviazione (MB)'
+'Other mailboxes': 'Altre caselle di posta'
+Order: Ordine
+Highlighted: 'In evidenza'
+Offered: Offerto
+'Prices shown here must match those of Stripe, which takes the payment. A price change does not apply to current subscriptions.': 'I prezzi mostrati qui devono corrispondere a quelli di Stripe, che incassa il pagamento. Una modifica di prezzo non si applica agli abbonamenti in corso.'
+'Unknown currency.': 'Valuta sconosciuta.'
+Legal: 'Note legali'
+'Who runs this service. These details complete the legal pages.': 'Chi gestisce questo servizio. Questi dati completano le pagine legali.'
+'See them': Vedi
+'The texts are a serious start written for a French operator, not legal advice: have them read by a lawyer before opening the service or selling plans.': 'I testi sono una base seria scritta per un gestore francese, non una consulenza legale: fai leggere i testi a un avvocato prima di aprire il servizio o vendere piani.'
+'Name of the person or company': "Nome della persona o dell'azienda"
+'Legal form, capital, registration, VAT': 'Forma giuridica, capitale, registrazione, partita IVA'
+'Postal address': 'Indirizzo postale'
+'Publication director': 'Direttore della pubblicazione'
+'Host: name, address, phone': 'Hosting: nome, indirizzo, telefono'
+'Consumer mediator: name, website': 'Mediatore dei consumatori: nome, sito web'
+'Law of the contract': 'Legge applicabile al contratto'
+'One of these texts is too long.': 'Uno di questi testi è troppo lungo.'
+'The plan of this account does not include the API.': "Il piano di questo account non include l'API."
+'Your account': 'Il tuo account'
+'Running the service': 'Gestione del servizio'
+Help: Assistenza
+'Help centre': 'Centro assistenza'
+Product: Prodotto
+Presentation: Presentazione
+'Move here': "Ricevi un'altra casella"
+'What is new': Novità
+'Getting started': 'Per iniziare'
+'Solve a problem': 'Risolvi un problema'
+'Mail programs': 'Programmi di posta'
+Examples: Esempi
+'Host it yourself': 'Ospitalo tu'
+'Legal notice': 'Note legali'
+'Terms of use': "Condizioni d'uso"
+Privacy: Privacy
+Cookies: Cookie
+'Acceptable use': 'Uso accettabile'
+'Terms of sale': 'Condizioni di vendita'
+'Cancel a contract': 'Disdici un contratto'
+Withdraw: Recedi
+'Search the documentation': 'Cerca nella documentazione'
+'Describe your problem, in your own words': 'Descrivi il tuo problema con parole tue'
+Answers: Risposte
+'Guides, answers to common problems, API documentation.': "Guide, risposte ai problemi comuni, documentazione dell'API."
+'How can we help?': 'Come possiamo aiutarti?'
+'{n, plural, =0 {No answer} one {# answer} other {# answers}} for “{query}”': '{n, plural, =0 {Nessuna risposta} one {# risposta} other {# risposte}} per “{query}”'
+'Try fewer words, or other ones. You can also browse the subjects below.': 'Prova con meno parole o con parole diverse. Puoi anche sfogliare gli argomenti qui sotto.'
+'Or write to': 'Oppure scrivi a'
+'Common questions': 'Domande frequenti'
+'I cannot sign in': 'Non riesco ad accedere'
+'I lost my phone': 'Ho perso il telefono'
+'An expected message does not arrive': 'Un messaggio atteso non arriva'
+'Move my mail here': 'Sposta qui la mia posta'
+'Connect another mailbox': "Collega un'altra casella di posta"
+'Use Thunderbird or a phone': 'Usa Thunderbird o un telefono'
+'Delete thousands of messages': 'Elimina migliaia di messaggi'
+'Someone entered my account': 'Qualcuno è entrato nel mio account'
+'Other pages': 'Altre pagine'
+Previous: Precedente
+Next: Successiva
+'for good': definitivamente
+'per month, paid yearly ({price})': 'al mese, pagato annualmente ({price})'
+'My plan': 'Il mio piano'
+Choose: Scegli
+'Create a free account': 'Crea un account gratuito'
+'Start free, upgrade later': 'Inizia gratis, passa a un piano superiore più tardi'
+'A free mailbox, and plans for those who need more: storage, other mailboxes, transfers.': 'Una casella di posta gratuita e piani per chi ha bisogno di più: spazio e altre caselle.'
+'Free to use. Paid to do more.': 'Gratis da usare. A pagamento per fare di più.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.': 'La stessa casella di posta per tutti: la stessa sicurezza, la stessa privacy, nessuna pubblicità. I piani aggiungono spazio e caselle.'
+'Prices include tax. 14 days to change your mind, fully refunded. Cancelled in two clicks.': 'I prezzi includono le tasse. 14 giorni per cambiare idea, rimborso totale. Disdetta in due clic.'
+'Payment is not open yet.': 'Il pagamento non è ancora aperto.'
+'In detail': 'Nel dettaglio'
+'Other mailboxes, each apart': 'Altre caselle di posta, ciascuna a parte'
+'Transfer from another provider': 'Trasferimento da un altro provider'
+'Once or continuously': 'Una volta o in continuo'
+Once: 'Una volta'
+'Messages sent per hour': "Messaggi inviati all'ora"
+'Yes': Sì
+'No': 'No'
+'Two-step verification and application passwords': 'Verifica in due passaggi e password per app'
+'Clean-up, filters, labels, your own themes': 'Pulizia, filtri, etichette, temi personalizzati'
+'Any mail program (IMAP, SMTP)': 'Qualsiasi programma di posta (IMAP, SMTP)'
+'Full export at any time': 'Esportazione completa in qualsiasi momento'
+'No advertising, no trackers': 'Nessuna pubblicità, nessun tracker'
+'What happens when I reach my storage?': 'Cosa succede quando raggiungo il limite di spazio?'
+'You are warned before. Then new messages are refused until you free some room; nothing is erased.': "Vieni avvisato prima. Poi i nuovi messaggi vengono rifiutati finché non liberi un po' di spazio; nulla viene cancellato."
+'And if I stop paying?': 'E se smetto di pagare?'
+'Your mailbox and messages stay, on the free plan. Other mailboxes beyond it close without being erased.': 'La tua casella di posta e i messaggi restano, con il piano gratuito. Le altre caselle oltre quel limite vengono chiuse senza essere cancellate.'
+'Why can the free plan be generous?': 'Perché il piano gratuito può essere generoso?'
+'Messages are compressed on disk without any loss, so a mailbox takes less room than what it holds. And paid plans keep the service going, not advertising.': 'I messaggi sono compressi su disco senza alcuna perdita, quindi una casella occupa meno spazio di quanto contiene. E sono i piani a pagamento a sostenere il servizio, non la pubblicità.'
+'Who sees my card?': 'Chi vede la mia carta?'
+'Only Stripe, which takes the payment. Its number never reaches us.': 'Solo Stripe, che incassa il pagamento. Il numero non arriva mai a noi.'
+'Withdraw within 14 days.': 'Recedi entro 14 giorni.'
+'Cancel a subscription.': 'Disdici un abbonamento.'
+'Withdraw from a contract': 'Recedere da un contratto'
+'Your request is recorded. A confirmation was sent to you.': 'La tua richiesta è stata registrata. Ti abbiamo inviato una conferma.'
+'Within 14 days of subscribing, without giving a reason.': "Entro 14 giorni dall'abbonamento, senza dover dare un motivo."
+'It takes effect at the end of the paid period.': 'Ha effetto al termine del periodo pagato.'
+'to do it at once, or send this form.': 'per farlo subito, oppure invia questo modulo.'
+'Your name': 'Il tuo nome'
+'Address of the account': "Indirizzo dell'account"
+'Where to confirm': 'Dove confermare'
+'Fill in every field.': 'Compila tutti i campi.'
+'Write to the people who run this service: their address is in the legal notice.': 'Scrivi a chi gestisce questo servizio: il loro indirizzo è nelle note legali.'
+'The message could not be sent. Try again in a moment.': 'Non è stato possibile inviare il messaggio. Riprova tra un momento.'
+'Your cancellation was received': 'La tua disdetta è stata ricevuta'
+'Free, without a card. {size} to start.': 'Gratis, senza carta. {size} per iniziare.'
+'tracker, advertisement or file from another site': 'tracker, pubblicità o file da altri siti'
+'of your mail in one archive, whenever you like': 'della tua posta in un unico archivio, quando vuoi'
+'for your programs, API and MCP for the others': 'per i tuoi programmi, API e MCP per gli altri'
+'2 steps': '2 passaggi'
+'to open your account, and your keys stay yours': 'per aprire il tuo account, e le tue chiavi restano tue'
+'Several addresses. Never mixed.': 'Più indirizzi. Mai mescolati.'
+'Connect your work, your association, your own server. Each mailbox opens in its own space, with its own colour, contacts, signature and theme. You cannot answer from the wrong address: the space decides.': "Collega il lavoro, la tua associazione, il tuo server. Ogni casella di posta si apre nel proprio spazio, con colore, contatti, firma e tema propri. Non puoi rispondere dall'indirizzo sbagliato: decide lo spazio."
+'How spaces work': 'Come funzionano gli spazi'
+'A connected mailbox in its own space, with its colour': 'Una casella di posta collegata nel proprio spazio, con il suo colore'
+'Move in without losing anything.': 'Trasloca senza perdere nulla.'
+'Give the address of your current mailbox: messages, folders, dates and read state are copied while you do something else. Nothing is deleted over there. Keep it running, and new messages keep arriving.': "Indica l'indirizzo della tua casella di posta attuale: messaggi, cartelle, date e stato di lettura vengono copiati mentre fai altro. Nulla viene eliminato dall'altra parte. Lasciala attiva e i nuovi messaggi continueranno ad arrivare."
+'Servers are found by themselves.': 'I server vengono trovati da soli.'
+'Everything, or the last months.': 'Tutto, o solo gli ultimi mesi.'
+'That is all': 'Ecco fatto'
+'A message tells you when it is done.': 'Un messaggio ti avvisa quando ha finito.'
+'Compare in detail': 'Confronta nel dettaglio'
+'terms of use': "condizioni d'uso"
+'and have read the': "e ho letto l'"
+'privacy policy': 'informativa sulla privacy'
+'Accept the terms of use to continue.': "Accetta le condizioni d'uso per continuare."
+'{n} messages sent per hour': "{n, plural, one {# messaggio inviato all'ora} other {# messaggi inviati all'ora}}"
+'Messages weigh {stored} and take {disk} on disk, compressed without loss.': 'I messaggi pesano {stored} e occupano {disk} su disco, compressi senza perdite.'
+'{n} % saved.': '{n} % risparmiato.'
+'Free some room': 'Libera spazio'
+'More storage': 'Più spazio'
+Free: Gratuito
+'Unlock your messages': 'Sblocca i tuoi messaggi'
+'Your password was reset by someone else than you. Your messages are encrypted: whoever reset it cannot read them, and only you can open them.': "La tua password è stata reimpostata da qualcuno che non sei tu. I tuoi messaggi sono cifrati: chi l'ha reimpostata non può leggerli e solo tu puoi aprirli."
+'Recovery key, or former password': 'Chiave di recupero o vecchia password'
+Unlock: Sblocca
+'I have neither': 'Non ho nessuna delle due'
+'You can start again with new keys: you will receive and send as before, but the messages of until now will never be readable again, by anyone.': 'Puoi ricominciare con nuove chiavi: riceverai e invierai come prima, ma i messaggi di finora non saranno mai più leggibili, da nessuno.'
+'Give up the old messages': 'Rinuncia ai vecchi messaggi'
+'Type your address to confirm.': 'Digita il tuo indirizzo per confermare.'
+'This is neither your recovery key nor your former password.': 'Questa non è né la tua chiave di recupero né la tua vecchia password.'
+'New encryption keys': 'Nuove chiavi di cifratura'
+'Your account has new encryption keys. Messages received before can no longer be read.': 'Il tuo account ha nuove chiavi di cifratura. I messaggi ricevuti prima non sono più leggibili.'
+'Messages unlocked': 'Messaggi sbloccati'
+'Your messages were unlocked after a change of password.': 'I tuoi messaggi sono stati sbloccati dopo un cambio di password.'
+'New recovery key': 'Nuova chiave di recupero'
+'A recovery key of your messages was created. A former one no longer works.': 'È stata creata una chiave di recupero dei tuoi messaggi. Quella precedente non funziona più.'
+'Recovery key of your messages': 'Chiave di recupero dei tuoi messaggi'
+'Write it down, away from this computer. If your password is ever reset, it is the only way to read your messages again. It will not be shown again.': "Annotala, lontano da questo computer. Se la tua password venisse reimpostata, è l'unico modo per leggere di nuovo i tuoi messaggi. Non verrà più mostrata."
+'Encryption of your messages': 'Cifratura dei tuoi messaggi'
+'Each message is encrypted for you when it arrives. Only your password, your application passwords and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Ogni messaggio viene cifrato per te quando arriva. Solo la tua password, le tue password per app e la tua chiave di recupero li aprono: chi gestisce questo servizio non può leggerli, nemmeno se richiesto.'
+'How it works, and its limits': 'Come funziona e i suoi limiti'
+'Create your recovery key now. Without it, a forgotten password means losing every message.': 'Crea subito la tua chiave di recupero. Senza, una password dimenticata significa perdere tutti i messaggi.'
+'Create a new recovery key? The former one will stop working.': 'Creare una nuova chiave di recupero? Quella precedente smetterà di funzionare.'
+'Create my recovery key': 'Crea la mia chiave di recupero'
+'Created on {date}': 'Creata il {date}'
+'Keep your recovery key safe, or a forgotten password means losing every message.': 'Conserva al sicuro la tua chiave di recupero, altrimenti una password dimenticata significa perdere tutti i messaggi.'
+'Create it': Creala
+'Their messages stay locked until they give their recovery key or former password.': 'I suoi messaggi restano bloccati finché non fornisce la chiave di recupero o la vecchia password.'
+locked: 'I tuoi messaggi sono bloccati: sbloccali prima.'
+'Send later': 'Invia più tardi'
+'Snooze messages': 'Posticipa i messaggi'
+'Misleading links': 'Link ingannevoli'
+'Write now, and choose the day and time your message leaves.': 'Scrivi ora e scegli giorno e ora di partenza del messaggio.'
+'Put a message aside: it comes back to Inbox, unread, when you chose.': 'Metti da parte un messaggio: tornerà nella Posta in arrivo, da leggere, quando hai scelto.'
+'A warning above messages whose links lead elsewhere than what they show.': 'Un avviso sopra i messaggi i cui link portano altrove rispetto a ciò che mostrano.'
+'Choose a moment to come.': 'Scegli un momento futuro.'
+'At most one year ahead.': 'Al massimo un anno in anticipo.'
+'This evening': 'Questa sera'
+'Tomorrow morning': 'Domani mattina'
+'Monday morning': 'Lunedì mattina'
+'At most {n} messages can wait.': 'Al massimo {n} messaggi possono essere in attesa.'
+'A message sent later is limited to {n} MB.': 'Un messaggio inviato più tardi è limitato a {n} MB.'
+'This message cannot be read any more.': 'Questo messaggio non può più essere letto.'
+'A scheduled message was not sent': 'Un messaggio programmato non è stato inviato'
+'A message you had scheduled could not be sent. You will find it in Scheduled.': 'Non è stato possibile inviare un messaggio che avevi programmato. Lo trovi in Programmati.'
+'Sending later is not available.': "L'invio differito non è disponibile."
+'Message scheduled': 'Messaggio programmato'
+Beta: Beta
+'Another moment': 'Un altro momento'
+Schedule: Programma
+Scheduled: Programmati
+'They leave by themselves, even when you are not here. Until then they are kept sealed on the server, which has to be able to send them.': 'Partono da soli, anche quando non ci sei. Fino ad allora restano custoditi sul server, che deve poterli inviare.'
+'Cancel sending': "Annulla l'invio"
+'Nothing is waiting. Choose “Send later” when you write a message.': 'Niente in attesa. Scegli “Invia più tardi” quando scrivi un messaggio.'
+'Cancelled: the message is in Drafts.': 'Annullato: il messaggio è nelle Bozze.'
+'Too late: this message is leaving.': 'Troppo tardi: questo messaggio sta partendo.'
+'It may have left: look in Sent before sending it again.': 'Potrebbe essere partito: controlla in Posta inviata prima di inviarlo di nuovo.'
+done.snoozed: '{n, plural, one {# messaggio posticipato} other {# messaggi posticipati}}'
+Snooze: Posticipa
+'Snooze until': 'Posticipa fino a'
+folder.Snoozed: Posticipati
+'Some links of this message lead elsewhere than what they show:': 'Alcuni link di questo messaggio portano altrove rispetto a ciò che mostrano:'
+'“{shown}” opens {real}': '“{shown}” apre {real}'
+'The changes that matter, day by day.': 'Le modifiche che contano, giorno per giorno.'
+New: Novità
+Improved: Migliorato
+Fixed: Corretto
+Important: Importante
+Dates: Date
+'Go to a date': 'Vai a una data'
+'Nothing on the day you chose: these are the closest notes.': 'Niente nel giorno scelto: ecco le note più vicine.'
+'Nothing yet.': 'Ancora niente.'
+'There is something new': "C'è una novità"
+'Release notes': 'Note di rilascio'
+'Short notes that every user can read, day by day.': 'Brevi note che ogni utente può leggere, giorno per giorno.'
+'Show the notes of the software': 'Mostra le note del software'
+'Those that come with each version, besides yours.': 'Quelle fornite con ogni versione, oltre alle tue.'
+'Your notes': 'Le tue note'
+'not shown yet': 'non ancora mostrata'
+'Delete this note?': 'Eliminare questa nota?'
+'No note yet.': 'Ancora nessuna nota.'
+'New note': 'Nuova nota'
+'Change the note': 'Modifica la nota'
+'A date to come: shown from that day.': 'Una data futura: mostrata a partire da quel giorno.'
+Kind: Tipo
+'Title in French': 'Titolo in francese'
+'Title in English': 'Titolo in inglese'
+'Description in French': 'Descrizione in francese'
+'Description in English': 'Descrizione in inglese'
+'Without English, the French text is shown to everyone.': "Senza l'inglese, il testo francese viene mostrato a tutti."
+Experimental: Sperimentale
+'Experimental tools': 'Strumenti sperimentali'
+'Still being tried out: they may change or go away. Turn on what you like.': 'Ancora in prova: potrebbero cambiare o sparire. Attiva quelli che ti piacciono.'
+'Your plan does not include these tools.': 'Il tuo piano non include questi strumenti.'
+'No experimental tool at the moment.': 'Nessuno strumento sperimentale al momento.'
+'Offered to the plans that include them. Each user can turn them on or off.': 'Offerti ai piani che li includono. Ogni utente può attivarli o disattivarli.'
+'Off for everyone': 'Disattivato per tutti'
+'Available, off by default': 'Disponibile, disattivato per impostazione predefinita'
+'Available, on by default': 'Disponibile, attivato per impostazione predefinita'
+'With plans, hours, days and months are set in each plan; the limit per minute applies to all.': 'Con i piani, ore, giorni e mesi si impostano in ciascun piano; il limite al minuto vale per tutti.'
+'Requests per hour': "Richieste all'ora"
+'Requests per month': 'Richieste al mese'
+'Requests per day': 'Richieste al giorno'
+'API requests per hour': "Richieste API all'ora"
+'API requests per day': 'Richieste API al giorno'
+'API requests per month': 'Richieste API al mese'
+'Mailboxes received continuously': 'Caselle di posta ricevute in continuo'
+'Mailboxes received here continuously': 'Caselle di posta ricevute qui in continuo'
+'{size} of storage, encrypted': '{size} di spazio di archiviazione, cifrato'
+'{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}': '{n, plural, one {# casella di posta ricevuta qui in continuo} other {# caselle di posta ricevute qui in continuo}}'
+'API: {hour} requests per hour, {day} per day, {month} per month': "API: {hour} richieste all'ora, {day} al giorno, {month} al mese"
+'Copy of another mailbox, once': "Copia di un'altra casella di posta, una volta"
+Unlimited: Illimitato
+'Messages encrypted: not even we can read them': 'Messaggi archiviati cifrati: nemmeno noi possiamo leggerli'
+'Back to administration': "Torna all'amministrazione"
+'Back to settings': 'Torna alle impostazioni'
+'Back to contacts': 'Torna ai contatti'
+'Back to help': "Torna all'assistenza"
+'Move all to Trash ({n})': 'Sposta tutti nel Cestino ({n})'
+'Move the {n} messages of {folder} to Trash?': 'Spostare i {n} messaggi di {folder} nel Cestino?'
+'Only Trash can be emptied.': 'Solo il Cestino può essere svuotato.'
+'Keep receiving its messages here': 'Continua a ricevere qui i suoi messaggi'
+'New messages arrive every 2 minutes, until you stop it.': 'I nuovi messaggi arrivano ogni 2 minuti, finché non lo interrompi.'
+'Your plan already receives {n, plural, one {# mailbox} other {# mailboxes}} continuously: this one will be copied once.': 'Il tuo piano riceve già {n, plural, one {# casella di posta} other {# caselle di posta}} in continuo: questa verrà copiata una sola volta.'
+'Connect and receive': 'Collega e ricevi'
+'Receive from another mailbox': "Ricevi un'altra casella"
+'Connect a mailbox': 'Collega una casella di posta'
+'Connect another mailbox: what it holds is copied here, and its new messages keep arriving. Nothing is deleted over there, and nothing is copied twice.': "Collega un'altra casella di posta: il suo contenuto viene copiato qui e i nuovi messaggi continuano ad arrivare. Nulla viene eliminato dall'altra parte e nulla viene copiato due volte."
+'For one mailbox, and one more.': 'Per una casella di posta, e una in più.'
+'No other mailbox': "Nessun'altra casella di posta"
+'At most {n} requests': 'Al massimo {n} richieste'
+'Sign in with a passkey': 'Accedi con una passkey'
+'Use a passkey': 'Usa una passkey'
+Passkeys: Passkey
+'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.': 'Accedi con il dito, il volto o il codice del dispositivo, senza password. Sblocca anche i tuoi messaggi cifrati.'
+'How it works': 'Come funziona'
+'used on {date}': 'usata il {date}'
+'never used': 'mai usata'
+'Remove this passkey?': 'Rimuovere questa passkey?'
+'Name of the passkey': 'Nome della passkey'
+'Name: my phone, my laptop…': 'Nome: il mio telefono, il mio portatile…'
+'Create a passkey': 'Crea una passkey'
+'Passkey created': 'Passkey creata'
+'Passkey removed': 'Passkey rimossa'
+'New passkey': 'Nuova passkey'
+'A passkey was added to your account. It signs in without your password.': 'È stata aggiunta una passkey al tuo account. Permette di accedere senza password.'
+'A passkey was removed from your account.': 'Una passkey è stata rimossa dal tuo account.'
+'You have too many passkeys: remove one first.': 'Hai troppe passkey: rimuovine una prima.'
+'This passkey was refused.': 'Questa passkey è stata rifiutata.'
+'This passkey is already known.': 'Questa passkey è già nota.'
+'This passkey is not known here: it may have been removed.': 'Questa passkey non è nota qui: potrebbe essere stata rimossa.'
+'This passkey cannot open your messages any more: sign in with your password and create it again.': 'Questa passkey non può più aprire i tuoi messaggi: accedi con la password e creala di nuovo.'
+'This took too long. Try again.': 'Ci è voluto troppo tempo. Riprova.'
+'This passkey is of another account.': 'Questa passkey appartiene a un altro account.'
+'Passkeys are not available.': 'Le passkey non sono disponibili.'
+'Your messages are locked: unlock them first.': 'I tuoi messaggi sono bloccati: sbloccali prima.'
+'This account is closed or suspended.': 'Questo account è chiuso o sospeso.'
+Included: Incluso
+'Not included': 'Non incluso'
+Explanation: Spiegazione
+'Room for your messages and their attachments. They are compressed and encrypted for you alone.': 'Spazio per i tuoi messaggi e i relativi allegati. Sono compressi e cifrati solo per te.'
+'Open your other addresses (Gmail, work…) here, each in its own space with its contacts and settings.': 'Apri qui i tuoi altri indirizzi (Gmail, lavoro…), ciascuno nel proprio spazio con contatti e impostazioni propri.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving every 2 minutes.': "I messaggi di un'altra casella di posta vengono copiati in questa e i nuovi continuano ad arrivare ogni 2 minuti."
+'A limit against abuse: ordinary use never reaches it.': 'Un limite contro gli abusi: un uso normale non lo raggiunge mai.'
+'For developers and AI assistants: how many times programs can ask your mailbox for something.': 'Per sviluppatori e assistenti IA: quante volte i programmi possono chiedere qualcosa alla tua casella di posta.'
+'The same, over 24 hours. Every answer of the API says what is left.': "Lo stesso, nell'arco di 24 ore. Ogni risposta dell'API indica quante ne restano."
+'The same, over 30 days.': "Lo stesso, nell'arco di 30 giorni."
+'New tools before everyone else: send later, snooze, warning on misleading links. Each one is turned on or off in the settings.': 'Nuovi strumenti prima di tutti: invia più tardi, posticipa, avviso sui link ingannevoli. Ognuno si attiva o disattiva nelle impostazioni.'
+'To move here: folders, dates and read state are kept. As many times as you like.': 'Per trasferirti qui: cartelle, date e stato di lettura vengono mantenuti. Quante volte vuoi.'
+'Each message is encrypted when it arrives. Only your password, your passkeys and your recovery key open it.': 'Ogni messaggio viene cifrato quando arriva. Solo la tua password, le tue passkey e la tua chiave di recupero lo aprono.'
+'Passkeys, two-step verification, application passwords': 'Passkey, verifica in due passaggi, password per app'
+'Sign in without a password, ask for a code besides it, and give each mail program its own password.': 'Accedi senza password, chiedi un codice in più e dai a ogni programma di posta la sua password.'
+'Sort by itself what arrives, delete thousands of messages at once, and choose or make your colours.': 'Smista da solo ciò che arriva, elimina migliaia di messaggi in una volta e scegli o crea i tuoi colori.'
+'Thunderbird, Apple Mail, Outlook, K-9…: your mailbox works in all of them.': 'Thunderbird, Apple Mail, Outlook, K-9…: la tua casella di posta funziona con tutti.'
+'Download your messages, contacts and settings in open formats, whenever you want.': 'Scarica messaggi, contatti e impostazioni in formati aperti, quando vuoi.'
+'Nothing is sold or analysed, and images that spy on you are blocked.': 'Nulla viene venduto né analizzato e le immagini che ti spiano sono bloccate.'
+'Passkeys do not work on an IP address. On this computer, open:': 'Le passkey non funzionano con un indirizzo IP. Su questo computer, apri:'
+'Your messages': 'I tuoi messaggi'
+'Encrypted for you on arrival. We cannot read or retrieve them, even if asked to.': "Cifrati per te all'arrivo. Non possiamo leggerli né recuperarli, nemmeno se richiesto."
+'Your finger or your face opens your mailbox, and a fake site gets nothing.': 'Il tuo dito o il tuo volto aprono la tua casella di posta e un sito falso non ottiene nulla.'
+'Back to home': 'Torna alla home'
+'Temporary password of {address}': 'Password temporanea di {address}'
+'Give it to its owner by a safe way. It will not be shown again.': 'Consegnala al titolare in modo sicuro. Non verrà più mostrata.'
+'To read their messages, they will need their recovery key, their former password or a passkey.': 'Per leggere i suoi messaggi, servirà la sua chiave di recupero, la vecchia password o una passkey.'
+'Will be deleted on {date}': 'Verrà eliminato il {date}'
+'See my plan': 'Vedi il mio piano'
+'No account has this address.': 'Nessun account ha questo indirizzo.'
+'Accounts have this plan: give them another one first, or hide it.': 'Alcuni account hanno questo piano: assegna prima un altro piano, oppure nascondilo.'
+'This is the plan of accounts without another: it stays.': 'Questo è il piano degli account che non ne hanno un altro: resta.'
+'Plan deleted': 'Piano eliminato'
+'Delete the plan {name}?': 'Eliminare il piano {name}?'
+'Delete this plan': 'Elimina questo piano'
+'You can start again with new keys: you will receive and send as before, but the messages of until now leave your mailbox and will never be readable again, by anyone.': 'Puoi ricominciare con nuove chiavi: riceverai e invierai come prima, ma i messaggi di finora lasceranno la tua casella di posta e non saranno mai più leggibili, da nessuno.'
+'Each message is encrypted for you when it arrives. Only your password, your passkeys, your application passwords and tokens, and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Ogni messaggio viene cifrato per te quando arriva. Solo la tua password, le tue passkey, le tue password per app e token e la tua chiave di recupero li aprono: chi gestisce questo servizio non può leggerli, nemmeno se richiesto.'
+'Write it down, away from this computer. If your password is ever reset, it opens your messages again; otherwise only your former password or a passkey can. It will not be shown again.': 'Annotala, lontano da questo computer. Se la tua password venisse reimpostata, riapre i tuoi messaggi; altrimenti possono farlo solo la vecchia password o una passkey. Non verrà più mostrata.'
+'Each message is encrypted when it arrives. Only you can open it, with your password, a passkey or your recovery key. The help says what this does not cover.': "Ogni messaggio viene cifrato quando arriva. Solo tu puoi aprirlo, con la password, una passkey o la chiave di recupero. L'assistenza spiega cosa non è coperto."
+'Still to do': 'Ancora da fare'
+'Complete the legal details: visitors see gaps in the legal pages.': 'Completa i dati legali: i visitatori vedono lacune nelle pagine legali.'
+'Give a support address: people who are stuck have nobody to write to.': 'Indica un indirizzo di assistenza: chi è in difficoltà non ha nessuno a cui scrivere.'
+'Outgoing mail is off: check the DNS records, then allow it.': 'La posta in uscita è disattivata: controlla i record DNS, poi consentila.'
+'Add to contacts': 'Aggiungi ai contatti'
+'Not known, searched as words: {list}': 'Non riconosciuto, cercato come parole: {list}'
+Without: Senza
+Either: 'Uno dei due'
+'You already have a token with this name.': 'Hai già un token con questo nome.'
+Requests: Richieste
+'For the account as a whole, whatever the number of tokens.': "Per l'account nel suo insieme, qualunque sia il numero di token."
+'Limits of my plan': 'Limiti del mio piano'
+'This minute': 'Questo minuto'
+'This hour': "Quest'ora"
+'Over 24 hours': 'Nelle 24 ore'
+'Over 30 days': 'Nei 30 giorni'
+'Revoke {name}? What uses it stops at once.': 'Revocare {name}? Ciò che lo usa si interrompe subito.'
+'All pages': 'Tutte le pagine'
+done.changed: '{n, plural, one {# messaggio modificato} other {# messaggi modificati}}'
+'Draft moved to Trash': 'Bozza spostata nel Cestino'
+'Go to the content': 'Vai al contenuto'
+'Other messages being written': 'Altri messaggi in scrittura'
+'This message was moved or deleted.': 'Questo messaggio è stato spostato o eliminato.'
+'You started an answer to this message.': 'Hai iniziato una risposta a questo messaggio.'
+'Go on writing': 'Continua a scrivere'
+'Your automatic reply is on.': 'La tua risposta automatica è attiva.'
+'back on {date}': 'di ritorno il {date}'
+'Block {address}? Its messages will go to Junk.': 'Bloccare {address}? I suoi messaggi andranno in Spam.'
+'Create your recovery key: without it, a forgotten password means losing every message.': 'Crea la tua chiave di recupero: senza, una password dimenticata significa perdere tutti i messaggi.'
+Manage: Gestisci
+'Without the sign /': 'Senza il segno /'
+'Close menus, clear the selection': 'Chiudi i menu, annulla la selezione'
+'In the list, they act on the lines selected, else on the one pointed at.': "Nell'elenco agiscono sulle righe selezionate, altrimenti su quella indicata."
+Daylight: Giorno
+Paper: Carta
+Meadow: Prato
+Midnight: Mezzanotte
+Slate: Ardesia
+Aurora: Aurora
+'Unknown device': 'Dispositivo sconosciuto'
+name@example.org: nome@example.org
+'And its limits': 'E i suoi limiti'
+'What encryption covers, and what it does not': 'Cosa copre la cifratura e cosa no'
+'Encrypted for you on arrival. We cannot read or retrieve those stored, even if asked to.': "Cifrati per te all'arrivo. Non possiamo leggere né recuperare quelli archiviati, nemmeno se richiesto."
+'Put a message aside: it comes back to Inbox, unread, when you chose, while the mailbox is open here.': 'Metti da parte un messaggio: tornerà nella Posta in arrivo, da leggere, quando hai scelto, mentre la casella di posta è aperta qui.'
+'Use 3 to 30 letters without accents, digits, dots or dashes.': 'Usa da 3 a 30 lettere senza accenti, cifre, punti o trattini.'
+'Letters without accents, digits, dots or dashes.': 'Lettere senza accenti, cifre, punti o trattini.'
+'Create the account first: your plan is offered right after you sign in.': "Crea prima l'account: il tuo piano ti viene proposto subito dopo l'accesso."
+'Nobody can give it back to you: your messages are encrypted with it. You will be offered a recovery key.': 'Nessuno può restituirtela: i tuoi messaggi sono cifrati con essa. Ti verrà proposta una chiave di recupero.'
+'Sign in to open this page.': 'Accedi per aprire questa pagina.'
+'Forgotten password?': 'Password dimenticata?'
+'I forgot my password': 'Ho dimenticato la password'
+'{n} others': '{n} altri'
+recovery-key: chiave-di-recupero
+'Save as a file': 'Salva come file'
+'I have kept it somewhere safe.': "L'ho conservata in un posto sicuro."
+Done: Fatto
+'Delete the recovery key? A forgotten password would then lose every message.': 'Eliminare la chiave di recupero? Una password dimenticata farebbe perdere tutti i messaggi.'
+'Delete the recovery key': 'Elimina la chiave di recupero'
+'Recovery key deleted': 'Chiave di recupero eliminata'
+'The recovery key of your messages was deleted.': 'La chiave di recupero dei tuoi messaggi è stata eliminata.'
+'Why this page, and what to do': 'Perché questa pagina e cosa fare'
+'Offered until {date}. After that, your account has the free plan: nothing is erased.': 'Offerto fino al {date}. Dopo, il tuo account avrà il piano gratuito: nulla viene cancellato.'
+'You pay for no subscription: there is nothing to end.': "Non paghi nessun abbonamento: non c'è nulla da terminare."
+'to be checked: ': 'da verificare: '
+'Create it at {site}': 'Creala su {site}'
+'Welcome: four things to start well': 'Benvenuto: quattro cose per iniziare bene'
+'Bring my old messages here': 'Porta qui i miei vecchi messaggi'
+'Write my name and signature': 'Scrivi il mio nome e la mia firma'
+'Read my mail on my phone': 'Leggi la mia posta sul telefono'
+'Put this away': 'Metti da parte'
+'Block this sender? Its messages will go to Junk.': 'Bloccare questo mittente? I suoi messaggi andranno in Spam.'
+audit.account.create: 'Account creato'
+audit.account.password: 'Password reimpostata'
+audit.account.disable: 'Account sospeso'
+audit.account.enable: 'Account di nuovo attivo'
+audit.account.quota: 'Spazio di archiviazione modificato'
+audit.account.delete: 'Account eliminato'
+audit.account.delete_request: 'Eliminazione richiesta'
+audit.account.delete_cancel: 'Eliminazione annullata'
+audit.account.reset_2fa: 'Verifica in due passaggi rimossa'
+audit.account.register: 'Account registrato'
+audit.access.update: 'Accesso modificato'
+audit.invitation.create: 'Invito creato'
+audit.invitation.revoke: 'Invito revocato'
+audit.blocklist.add: 'Mittente bloccato'
+audit.blocklist.remove: 'Mittente sbloccato'
+audit.server.settings: 'Server di posta modificato'
+audit.instance.branding: 'Personalizzazione modificata'
+audit.legal.update: 'Dati legali modificati'
+audit.plans.settings: 'Impostazioni dei piani modificate'
+audit.plan.save: 'Piano modificato'
+audit.plan.delete: 'Piano eliminato'
+audit.plan.give: 'Piano assegnato'
+audit.news.save: 'Nota salvata'
+audit.news.delete: 'Nota eliminata'
+audit.keys.restart: 'Nuove chiavi di cifratura'
+audit.billing.cancel: 'Abbonamento annullato'
+audit.billing.resume: 'Abbonamento ripreso'
+audit.billing.withdraw: 'Recesso dal contratto'
+'Used ({n})': 'Usato ({n})'
+'Used by {address}': 'Usato da {address}'
+Day: Giorno
+'Download (CSV)': 'Scarica (CSV)'
+'{name} on {domain}.': '{name} su {domain}.'
+'Take the plan of {address} away?': 'Togliere il piano a {address}?'
+'Take away': Togli
+'This person has a recovery key.': 'Questa persona ha una chiave di recupero.'
+'This person has no recovery key: warn them first.': 'Questa persona non ha una chiave di recupero: avvisala prima.'
+'Note saved': 'Nota salvata'
+'Delete the note “{title}”?': 'Eliminare la nota “{title}”?'
+'Plain text: no bold, no links; new lines are kept.': 'Testo semplice: niente grassetto, niente link; gli a capo vengono mantenuti.'
+'New features before everyone else, while they are being finished. Each one is turned on or off in the settings.': 'Nuove funzioni prima di tutti, mentre vengono completate. Ognuna si attiva o disattiva nelle impostazioni.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving. The more often it looks, the sooner they are here.': "I messaggi di un'altra casella di posta vengono copiati in questa e i nuovi continuano ad arrivare. Più spesso la controlla, prima arrivano qui."
+'{n, plural, one {# more address} other {# more addresses}} on this service': '{n, plural, one {# indirizzo in più} other {# indirizzi in più}} su questo servizio'
+'More addresses on this service': 'Altri indirizzi su questo servizio'
+'Addresses of yours besides the main one, for shops, work or lists. All arrive in the same mailbox, and you can write from each.': 'Indirizzi tuoi oltre a quello principale, per negozi, lavoro o liste. Arrivano tutti nella stessa casella di posta e puoi scrivere da ciascuno.'
+'{n, plural, one {# mailbox received here} other {# mailboxes received here}}, {m, plural, one {every minute} other {every # minutes}}': '{n, plural, one {# casella di posta ricevuta qui} other {# caselle di posta ricevute qui}}, {m, plural, one {ogni minuto} other {ogni # minuti}}'
+'{n, plural, one {# filter} other {# filters}}': '{n, plural, one {# filtro} other {# filtri}}'
+'Rules that sort by themselves what arrives: folder, label, star, forward.': 'Regole che smistano da sole ciò che arriva: cartella, etichetta, stella, inoltro.'
+'They arrive': Arrivano
+'{m, plural, one {every minute} other {every # minutes}}': '{m, plural, one {ogni minuto} other {ogni # minuti}}'
+'How can the free plan be free?': 'Come può essere gratuito il piano gratuito?'
+'It is enough for one mailbox, with the same security as the others. Paid plans keep the service going, not advertising.': 'Basta per una casella di posta, con la stessa sicurezza delle altre. I piani a pagamento sostengono il servizio, non la pubblicità.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room, addresses and mailboxes.': 'La stessa casella di posta per tutti: la stessa sicurezza, la stessa privacy, nessuna pubblicità. I piani aggiungono spazio, indirizzi e caselle.'
+'For one mailbox, simply.': 'Per una casella di posta, semplicemente.'
+'Minutes between two receptions': "Minuti tra una ricezione e l'altra"
+'Other addresses': 'Altri indirizzi'
+'New messages keep arriving, until you stop it.': 'I nuovi messaggi continuano ad arrivare, finché non lo interrompi.'
+'Your plan has no room for another filter.': 'Il tuo piano non ha spazio per un altro filtro.'
+'Your plan has no room for another address.': 'Il tuo piano non ha spazio per un altro indirizzo.'
+'{address} no longer receives': '{address} non riceve più'
+'New address': 'Nuovo indirizzo'
+'The address {address} was added to your account.': "L'indirizzo {address} è stato aggiunto al tuo account."
+'{address} is yours': '{address} è tuo'
+Addresses: Indirizzi
+'Other addresses of yours: one for shops, one for work… All arrive in this mailbox, and you can write from each. One that gets too much mail can be given up.': 'Altri tuoi indirizzi: uno per i negozi, uno per il lavoro… Arrivano tutti in questa casella di posta e puoi scrivere da ciascuno. Uno che riceve troppa posta può essere abbandonato.'
+'Your main address': 'Il tuo indirizzo principale'
+'Since {date}': 'Dal {date}'
+'Receives only: beyond your plan': 'Solo ricezione: oltre il tuo piano'
+'Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.': 'Abbandonare {address}? La posta inviata a questo indirizzo verrà rifiutata e nessuno potrà mai più riprenderlo, nemmeno tu.'
+'Give up': Abbandona
+'What for (a note for you)': 'A cosa serve (una nota per te)'
+'Create the address': "Crea l'indirizzo"
+'{n} of {max} addresses used.': '{n} indirizzi su {max} usati.'
+'All the addresses of your plan are used.': 'Tutti gli indirizzi del tuo piano sono usati.'
+'Your plan has one address.': 'Il tuo piano ha un indirizzo.'
+'Its messages are copied into this mailbox, then new ones keep arriving by themselves: everything in one place.': 'I suoi messaggi vengono copiati in questa casella di posta, poi i nuovi continuano ad arrivare da soli: tutto in un unico posto.'
+'How long before a new message of those mailboxes shows here. The shorter, the sooner you see it.': 'Quanto tempo passa prima che un nuovo messaggio di queste caselle compaia qui. Più è breve, prima lo vedi.'
+'Room for your messages and their attachments. They are compressed without any loss, so more fits.': 'Spazio per i tuoi messaggi e i relativi allegati. Sono compressi senza alcuna perdita, quindi ne entrano di più.'
+'How often they are checked': 'Ogni quanto vengono controllate'
+'Clean-up, labels, your own themes': 'Pulizia, etichette, temi personalizzati'
+'Delete thousands of messages at once, group others by subject, and choose or make your colours.': 'Elimina migliaia di messaggi in una volta, raggruppa gli altri per argomento e scegli o crea i tuoi colori.'
+'What another mailbox holds is copied into this one, then its new messages keep arriving by themselves. The plan says how often it is checked.': "Ciò che contiene un'altra casella di posta viene copiato in questa, poi i suoi nuovi messaggi continuano ad arrivare da soli. Il piano stabilisce ogni quanto viene controllata."
+'How much can be spread over a day, whatever the hour. Every answer says what is left.': "Quanto si può distribuire nell'arco di un giorno, a qualsiasi ora. Ogni risposta indica quanto resta."
+'The total over 30 days, for regular jobs such as a nightly backup.': 'Il totale nei 30 giorni, per attività regolari come un backup notturno.'

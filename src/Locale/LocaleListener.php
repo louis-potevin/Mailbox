@@ -20,7 +20,7 @@ use Symfony\Component\Translation\LocaleSwitcher;
 #[AsEventListener(event: KernelEvents::REQUEST, priority: 6)]
 final readonly class LocaleListener
 {
-    public const array LOCALES = ['en', 'fr'];
+    public const array LOCALES = Locales::CODES;
     public const string COOKIE = 'mailbox_locale';
 
     public function __construct(

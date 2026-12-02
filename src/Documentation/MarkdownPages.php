@@ -35,7 +35,7 @@ final readonly class MarkdownPages
 
     public function directory(string $kind, string $locale): string
     {
-        return $this->root.'/'.$kind.'/'.('fr' === $locale ? 'fr' : 'en');
+        return $this->root.'/'.$kind.'/'.\App\Locale\Locales::written($locale);
     }
 
     public function page(string $kind, string $locale, string $name): ?Page

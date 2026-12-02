@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': '{name} を削除'
+'Saved {time}': '{time} に保存'
+'Too large: {size} of {max} allowed': '大きすぎます: 上限 {max} に対して {size}'
+'Hard to read: {list}': '読みにくい組み合わせ: {list}'
+'{n} selected': '{n} 件選択中'
+'1 new message': '新着メッセージ 1 件'
+'{n} new messages': '新着メッセージ {n} 件'
+'No answer. Try other words.': 回答がありません。別の言葉でお試しください。
+'This browser does not know passkeys.': このブラウザーはパスキーに対応していません。
+'Passkeys need a domain name: they do not work on an IP address.': 'パスキーにはドメイン名が必要です。IP アドレスでは使えません。'
+'Cancelled, or no passkey was found.': キャンセルされたか、パスキーが見つかりませんでした。
+'This device already has a passkey for this account.': このデバイスには、すでにこのアカウントのパスキーがあります。
+'One more time, to unlock your messages.': もう一度、メッセージのロックを解除します。
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': このデバイスでは、パスキーで暗号化メッセージを開けません。別のブラウザーかスマートフォンをお試しください。
+'Reload the page and try again.': ページを再読み込みして、もう一度お試しください。
+Copy: コピー
+Copied: コピーしました
+'Your message speaks of an attachment, but has none. Send it?': 'メッセージに添付ファイルについての記載がありますが、添付されていません。送信しますか?'
+'Send without a subject?': '件名なしで送信しますか?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 操作を完了できませんでした。入力した内容はそのまま残っています。もう一度お試しいただくか、ページを再読み込みしてください。

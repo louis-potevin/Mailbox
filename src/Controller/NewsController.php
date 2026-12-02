@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Locale\Locales;
 use App\News\News;
 use App\Security\MailUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -15,7 +16,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class NewsController extends AbstractController
 {
     #[Route('/news', name: 'app_news', methods: ['GET'])]
-    #[Route('/{_locale}/news', name: 'app_news_locale', requirements: ['_locale' => 'en|fr'], methods: ['GET'])]
+    #[Route('/{_locale}/news', name: 'app_news_locale', requirements: ['_locale' => Locales::PATTERN], methods: ['GET'])]
     public function index(Request $request, News $news): Response
     {
         $days = $news->all($request->getLocale());

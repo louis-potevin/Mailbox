@@ -78,6 +78,7 @@ final class MailExtension extends AbstractExtension
             new TwigFunction('user_labels', $this->userLabels(...)),
             new TwigFunction('labels_of', $this->labelsOf(...)),
             new TwigFunction('instance', $this->instance(...)),
+            new TwigFunction('locales', static fn (): array => \App\Locale\Locales::NAMES),
         ];
     }
 

@@ -1,0 +1,1725 @@
+# Generated from the English texts; keep placeholders and ICU plurals as they are.
+'(no recipient)': (宛先なし)
+'(no subject)': (件名なし)
+'(unknown sender)': (送信者不明)
+'/ unlimited': '/ 無制限'
+'0 for unlimited.': '無制限にするには 0 を入力します。'
+'Accept and delete silently': 受け付けて、通知せずに削除
+Account: アカウント
+'Accounts are not available.': アカウントは利用できません。
+Accounts: アカウント
+Action: 操作
+Actions: 操作
+Active: 有効
+'Add a condition': 条件を追加
+'Add an action': 操作を追加
+Added: 追加日
+'Address or domain': アドレスまたはドメイン
+Address: アドレス
+Administration: 管理
+'All appearance settings': 外観の設定をすべて表示
+'Answer messages automatically while you are away. Each sender gets the reply at most once a day.': '不在の間、メッセージに自動で返信します。同じ送信者への返信は 1 日に 1 回までです。'
+Answered: 返信済み
+Appearance: 外観
+Archive: アーカイブ
+'At least 12 characters. A sentence of several words is easy to remember and hard to guess.': '12 文字以上。複数の単語でできた文章なら、覚えやすく推測されにくくなります。'
+'At the top level': 他のフォルダー内ではない
+'Attach files': ファイルを添付
+Attachments: 添付ファイル
+'Audit log': 監査ログ
+'Automatic reply': 自動返信
+'Back to mail': メールに戻る
+'Back to the list (u)': '一覧に戻る (u)'
+'Back to the list': 一覧に戻る
+Back: 戻る
+Bcc: Bcc
+'Be careful with links and attachments.': リンクや添付ファイルにはご注意ください。
+'Bigger than': 次より大きい
+'Block a sender': 送信者をブロック
+'Block for everyone': 全員に対してブロック
+'Block list': ブロックリスト
+'Block {address}': '{address} をブロック'
+Block: ブロック
+'Blocked (development)': 'ブロック済み (開発用)'
+'Blocked for everyone': 全員に対してブロック済み
+'Blocked senders': ブロックした送信者
+Blocked: ブロック済み
+Bold: 太字
+Branding: ブランディング
+Cancel: キャンセル
+Cc: Cc
+'Change password': パスワードを変更
+'Changes are saved and applied as soon as you make them.': 変更はすぐに保存され、反映されます。
+'Check again': 再確認
+'Choose a folder…': フォルダーを選択…
+'Clear formatting': 書式をクリア
+Clear: クリア
+'Close and keep the draft': 下書きを残して閉じる
+'Close menus and dialogs': メニューとダイアログを閉じる
+Close: 閉じる
+'Colour mode': カラーモード
+Colour: カラー
+Contact: 連絡先
+Contacts: 連絡先
+Copy: コピー
+'Corner radius': 角の丸み
+Corners: 角
+'Create one': 新規作成
+Create: 作成
+'Current password': 現在のパスワード
+'DNS changes can take up to an hour to appear.': 'DNS の変更が反映されるまで最大 1 時間かかることがあります。'
+'DNS records': 'DNS レコード'
+'Dark theme': ダークテーマ
+Date: 日付
+'Default quota for new accounts (MB)': '新規アカウントの既定の容量 (MB)'
+'Default reply': 既定の返信
+'Default themes': 既定のテーマ
+'Delete account and all its mail': アカウントとすべてのメールを削除
+'Delete every message in {folder} for good?': '{folder} のメッセージをすべて完全に削除しますか?'
+'Delete for good': 完全に削除
+'Delete for good? It cannot be recovered.': '完全に削除しますか? 元に戻せません。'
+'Delete the selected messages for good? They cannot be recovered.': '選択したメッセージを完全に削除しますか? 元に戻せません。'
+'Delete this message for good? It cannot be recovered.': 'このメッセージを完全に削除しますか? 元に戻せません。'
+'Delete without notice': 通知せずに削除
+'Delete {name} from your contacts?': '{name} を連絡先から削除しますか?'
+'Delete “{name}” and its {n, plural, one {# message} other {# messages}}?': '「{name}」と、その {n, plural, other {# 件のメッセージ}}を削除しますか?'
+'Delete “{name}”? Messages keep their folders.': '「{name}」を削除しますか? メッセージは元のフォルダーに残ります。'
+'Delete “{name}”?': '「{name}」を削除しますか?'
+Delete: 削除
+Deleted: 削除済み
+'Deliver to Junk': 迷惑メールに振り分け
+'Delivery queue': 配信キュー
+Density: 表示密度
+Details: 詳細
+'Dinner on Saturday?': '土曜日に夕食はどう?'
+'Disable sign-in': サインインを無効にする
+Disabled: 無効
+Discard: 破棄
+Dismiss: 閉じる
+'Display name': 表示名
+'Do this': 実行する操作
+Download: ダウンロード
+Draft: 下書き
+Drafts: 下書き
+'Edit filter': フィルターを編集
+'Edit theme': テーマを編集
+Edit: 編集
+'Email address': メールアドレス
+'Empty {folder}': '{folder} を空にする'
+'Empty: generate one': 空欄の場合は自動生成
+'Enable sign-in': サインインを有効にする
+Enabled: 有効
+Enlarge: 拡大
+'Every administrative action, newest first. Entries cannot be edited.': すべての管理操作を新しい順に表示します。エントリーは編集できません。
+'Every change shows in the preview. Saving applies the theme.': 変更はすべてプレビューに反映されます。保存するとテーマが適用されます。
+'Everything is in place.': すべて整っています。
+'Everything is read': すべて既読です
+'Export as JSON': 'JSON でエクスポート'
+Field: フィールド
+'Filter accounts': アカウントを絞り込む
+'Filter by person, action or target': ユーザー、操作、対象で絞り込む
+'Filter contacts': 連絡先を絞り込む
+'Filter messages like this': このようなメッセージをフィルター
+Filter: フィルター
+Filters: フィルター
+'Folder name': フォルダー名
+Folder: フォルダー
+'Folders hold messages on the server: every mail app you use sees them too. A message lives in one folder; use labels to put it in several groups.': 'フォルダーはサーバー上にメッセージを保存するので、お使いのどのメールアプリからも同じように見えます。1 通のメッセージは 1 つのフォルダーに入ります。複数のグループに分けたいときはラベルを使います。'
+Folders: フォルダー
+Font: フォント
+'For people who have not chosen one.': まだ選んでいない人向けの設定です。
+Formatting: 書式
+'Forward (f)': '転送 (f)'
+'Forward to': 転送先
+Forward: 転送
+'Forwarded message': 転送されたメッセージ
+Found: 見つかりました
+From: 差出人
+'Go to Drafts': 下書きへ移動
+'Go to Inbox': 受信トレイへ移動
+'Go to Sent': 送信済みへ移動
+'Go to Starred': スター付きへ移動
+'Has attachments': 添付ファイルあり
+'Hello, I am away until Monday 2 December with limited access to my mail. For anything urgent, write to…': 'こんにちは。12 月 2 日 (月) までメールを十分に確認できません。お急ぎの場合は次のアドレスまでご連絡ください…'
+'Help address': ヘルプ用アドレス
+'Here is the final version, with the figures we discussed on Monday.': 月曜日にお話しした数字を入れた最終版です。
+'How messages are listed and opened.': メッセージの一覧と開き方を設定します。
+'How this instance presents itself to its users.': このインスタンスがユーザーに表示される際の見え方を設定します。
+'How you appear to the people you write to, and how you write.': 宛先に表示される名前と、書き方に関する設定です。
+Identity: ID
+'Import a theme (.json)': 'テーマをインポート (.json)'
+Inbox: 受信トレイ
+'Inside {folder}': '{folder} 内'
+Inside: 内部
+Italic: 斜体
+'Junk threshold': 迷惑メールのしきい値
+Junk: 迷惑メール
+Keep: 保持
+'Keyboard shortcuts (?)': 'キーボードショートカット (?)'
+'Keyboard shortcuts': キーボードショートカット
+Label: ラベル
+'Labels group messages across folders.': ラベルを使うと、フォルダーをまたいでメッセージをグループ化できます。
+'Labels group messages across folders: a message can have several. They are stored on the server as IMAP keywords, so they follow the messages.': 'ラベルを使うと、フォルダーをまたいでメッセージをグループ化できます。1 通に複数のラベルを付けることができ、移動してもラベルは付いたままです。'
+Labels: ラベル
+Language: 言語
+'Largest message (MB)': '最大メッセージサイズ (MB)'
+'Last time: {date}.': '前回: {date}'
+'Leave empty to generate one': 空欄の場合は自動生成
+'Leave the dates empty to reply until you turn it off.': 日付を空にすると、オフにするまで返信を続けます。
+'Light theme': ライトテーマ
+'Limits the damage of a stolen password.': パスワードが盗まれた場合の被害を抑えます。
+Limits: 制限
+'Link (Ctrl+K)': 'リンク (Ctrl+K)'
+Link: リンク
+'Lower is stricter: more messages go to Junk.': 値が小さいほど厳格になり、より多くのメッセージが迷惑メールに振り分けられます。
+'Mail server': メールサーバー
+'Mail stored': 保存済みメール
+'Mail works; {n, plural, one {# optional improvement.} other {# optional improvements.}}': 'メールは正常に動作しています。{n, plural, other {# 件の任意の改善項目があります。}}'
+'Mailboxes on {domain}. People sign in to Mailbox and to any mail app with these addresses.': '{domain} のメールボックスです。ユーザーはこれらのアドレスで Mailbox や各種メールアプリにサインインします。'
+'Make a theme from any colour, font and corner style, then use it as your light or dark theme.': 好きなカラー、フォント、角のスタイルでテーマを作成し、ライトテーマまたはダークテーマとして使えます。
+'Manage folders': フォルダーを管理
+'Manage labels': ラベルを管理
+'Mark as read': 既読にする
+'Mark as unread': 未読にする
+Match: 一致条件
+Me: 自分
+'Message actions': メッセージの操作
+'Message body': メッセージ本文
+'Message list': メッセージ一覧
+Message: メッセージ
+'Messages from these addresses or domains never reach your inbox.': これらのアドレスやドメインからのメッセージは、受信トレイに届きません。
+'Messages per account per hour': 'アカウントごとの 1 時間あたりのメッセージ数'
+'Messages stay here until you delete them.': メッセージは削除するまでここに残ります。
+Messages: メッセージ
+Minimise: 最小化
+More: その他
+'Move to Junk': 迷惑メールに移動
+'Move to Trash': ゴミ箱に移動
+'Move to': 移動先
+'Move up': 上へ移動
+'Move down': 下へ移動
+'Moved to Junk': 迷惑メールに移動しました
+Name: 名前
+Navigation: ナビゲーション
+'New account': 新規アカウント
+'New contact': 新規連絡先
+'New dark theme': 新しいダークテーマ
+'New filter': 新規フィルター
+'New folder': 新規フォルダー
+'New label': 新規ラベル
+'New light theme': 新しいライトテーマ
+'New message': 新規メッセージ
+'New messages will appear here.': 新着メッセージはここに表示されます。
+'New name': 新しい名前
+'New password again': '新しいパスワード (確認)'
+'New password for {address}: {password}': '{address} の新しいパスワード: {password}'
+'New password': 新しいパスワード
+'New theme': 新規テーマ
+Newer: 新しい順
+'Next / previous message': '前 / 次のメッセージ'
+'No account.': アカウントがありません。
+'No administrative action yet.': 管理操作はまだありません。
+'No contacts yet': 連絡先はまだありません
+'No entries.': エントリーはありません。
+'No filters yet': フィルターはまだありません
+'No folders yet.': フォルダーはまだありません。
+'No labels yet.': ラベルはまだありません。
+'No labels yet': ラベルはまだありません
+'No mail server agent is configured: this instance uses an external mail provider, where accounts and server settings are managed. Set {url} and {token} to manage your own Postfix and Dovecot from here.': 'メールサーバーエージェントが設定されていません。このインスタンスは外部のメールプロバイダーを使用しており、アカウントとサーバーの設定はプロバイダー側で管理されます。ここから独自の Postfix と Dovecot を管理するには、{url} と {token} を設定してください。'
+'No message matches your search': 検索に一致するメッセージはありません
+'No message with this label': このラベルのメッセージはありません
+'No starred messages': スター付きのメッセージはありません
+'Nobody is blocked for everyone.': 全員に対してブロックしている送信者はいません。
+'Nobody is blocked. You can also block a sender from the “More” menu of a message.': ブロックしている送信者はいません。メッセージの「その他」メニューから送信者をブロックすることもできます。
+'Nobody matches': 一致する人はいません
+'Not available.': 利用できません。
+'Note (optional)': 'メモ (任意)'
+Note: メモ
+Notes: メモ
+'Nothing here': ここには何もありません
+'Nothing unread': 未読はありません
+'Notice on the sign-in page': サインインページのお知らせ
+'Off': オフ
+'Offered on the sign-in page to people who cannot sign in.': サインインできない人向けに、サインインページに表示されます。
+Older: 古い順
+'On {date}, {name} wrote:': '{date}、{name} さんが書きました:'
+'Open in a new tab': 新しいタブで開く
+'Open in a window': 別ウィンドウで開く
+'Open message': メッセージを開く
+'Open the menu': メニューを開く
+'Open the report': レポートを開く
+'Opening messages': メッセージの開き方
+Operator: 演算子
+Organisation: 組織
+Other: その他
+'Out of office': 不在
+'Outgoing mail': 送信メール
+Overview: 概要
+Password: パスワード
+'People you write to are added here automatically.': メールを送った相手は自動的にここに追加されます。
+Phone: 電話番号
+Phrase: フレーズ
+Preview: プレビュー
+'Quarterly report': 四半期レポート
+'Quota (MB)': '容量 (MB)'
+'Quota (MB, 0 = unlimited)': '容量 (MB、0 = 無制限)'
+'Quota in MB': '容量 (MB)'
+Quote: 引用
+'Reading pane': 閲覧ウィンドウ
+Reading: 閲覧
+'Received after (or before:)': '次の日付以降に受信 (または before:)'
+'Received and sent, attachments included. Most providers accept 25 MB.': '受信・送信とも、添付ファイルを含みます。ほとんどのプロバイダーは 25 MB まで対応しています。'
+'Recent activity': 最近のアクティビティ
+Recipient: 受信者
+'Recipients per message': '1 通あたりの受信者数'
+'Recipients see “{name}”.': '受信者には「{name}」と表示されます。'
+Refresh: 更新
+'Refuse at reception (sender is told)': '受信時に拒否 (送信者に通知)'
+Refused: 拒否済み
+'Relay host': リレーホスト
+'Remote images are hidden to protect your privacy: they can tell the sender you opened this message.': プライバシー保護のため、外部の画像は非表示になっています。表示すると、メッセージを開いたことが送信者に伝わる場合があります。
+'Remove star': スターを外す
+Remove: 削除
+Rename: 名前を変更
+'Reply (r)': '返信 (r)'
+'Reply all (a)': '全員に返信 (a)'
+'Reply all': 全員に返信
+'Reply to': 返信先
+Reply: 返信
+'Report as junk': 迷惑メールとして報告
+'Reset password': パスワードをリセット
+Restore: 元に戻す
+'Rules applied by the server when a message arrives, in this order, even when Mailbox is closed.': 'メッセージが届いたときにサーバーが、この順番で適用するルールです。Mailbox を閉じていても動作します。'
+'Safety and speed': 安全性と速度
+'Same as browser': ブラウザーに合わせる
+'Save and apply': 保存して適用
+'Save filter': フィルターを保存
+Save: 保存
+'Saved, but not applied: {reason}': '保存しましたが、適用されていません: {reason}'
+'Search all folders': すべてのフォルダーを検索
+'Search all mail': すべてのメールを検索
+'Search in {folder}': '{folder} 内を検索'
+'Search mail': メールを検索
+'Search operators': 検索演算子
+Search: 検索
+'Select a message to read it': メッセージを選択すると表示されます
+'Select all': すべて選択
+'Select message': メッセージを選択
+'Select someone to see or edit their details.': 連絡先を選択すると、詳細を確認・編集できます。
+Select: 選択
+'Selected messages': 選択したメッセージ
+'Send (Ctrl+Enter)': '送信 (Ctrl+Enter)'
+'Send now': 今すぐ送信
+'Send through another server (needed when your network blocks port 25). Empty: deliver directly.': '別のサーバー経由で送信します (ネットワークがポート 25 をブロックしている場合に必要)。空欄の場合は直接配信します。'
+Send: 送信
+Sender: 送信者
+'Senders blocked for every account of {domain}. Users also have their own list in their settings.': '{domain} のすべてのアカウントに対してブロックしている送信者です。ユーザーは設定で自分用のリストも持てます。'
+'Sending in': 送信元
+Sending: 送信
+Sent: 送信済み
+'Set password': パスワードを設定
+Set: 設定
+'Settings applied to Postfix and Dovecot through the mail server agent.': 'Postfix と Dovecot に、メールサーバーエージェント経由で適用される設定です。'
+'Settings › Reading': '設定 › 閲覧'
+Settings: 設定
+Shadows: 影
+'Shape and type': 形と文字
+'Shortcuts can be turned off in': 'ショートカットは次の画面でオフにできます:'
+'Show images': 画像を表示
+'Show original': 元のメッセージを表示
+'Show the password': パスワードを表示
+'Show the quoted message': 引用されたメッセージを表示
+Show: 表示
+'Shown in the sidebar, the tab title and the sign-in page.': サイドバー、タブのタイトル、サインインページに表示されます。
+'Sign in': サインイン
+'Sign out': サインアウト
+Signature: 署名
+'Sort newsletters, invoices or notifications automatically. Tip: open a message, then “More › Filter messages like this”.': 'ニュースレター、請求書、通知を自動で振り分けます。ヒント: メッセージを開いて「その他 › このようなメッセージをフィルター」を選びます。'
+Spam: 迷惑メール
+'Star important messages to find them here.': 重要なメッセージにスターを付けると、ここで見つけられます。
+Star: スターを付ける
+Starred: スター付き
+'Start from': 開始条件
+Status: ステータス
+Storage: ストレージ
+Subject: 件名
+'TLS certificate': 'TLS 証明書'
+Tagline: キャッチコピー
+Target: 対象
+'Text size': 文字サイズ
+'Theme “{name}” saved and applied': 'テーマ「{name}」を保存して適用しました'
+Theme: テーマ
+'This message is in Trash.': このメッセージはゴミ箱にあります。
+'This message was filed as junk. Be careful with its links and attachments, and never send a password in reply.': このメッセージは迷惑メールとして処理されました。リンクや添付ファイルにはご注意ください。また、返信でパスワードを送らないでください。
+'Time during which you can cancel a message after pressing Send.': 送信ボタンを押してから、メッセージの送信を取り消せる時間です。
+'To publish': 公開用
+To: 宛先
+Trash: ゴミ箱
+'Trouble signing in? Write to': 'サインインでお困りですか? こちらまでご連絡ください:'
+'Turn off': オフにする
+'Turn on': オンにする
+'Type the address to confirm': 確認のためアドレスを入力
+'Type {address}': '{address} と入力'
+Unblock: ブロックを解除
+'Undo send': 送信を取り消す
+Undo: 元に戻す
+'Unread (also read, starred, answered)': '未読 (既読、スター付き、返信済みも含む)'
+Unread: 未読
+'Until (included)': '終了日 (含む)'
+Uptime: 稼働開始
+'Used in dark mode.': ダークモードで使用されます。
+'Used in light mode.': ライトモードで使用されます。
+Value: 値
+'What the world needs to know about {domain} to deliver mail to {host} and trust the mail it sends.': '{domain} 宛てのメールを {host} に届け、送信したメールを信頼してもらうために、外部に公開しておく必要がある情報です。'
+'What to do': 実行内容
+'When a message arrives and': メッセージが届いて、さらに
+When: 条件
+Who: 対象者
+'With a label': ラベルあり
+'With attachments': 添付ファイルあり
+Write: 作成
+Writing: 作成
+Yesterday: 昨日
+'You have not made a theme yet.': まだテーマを作成していません。
+'You wrote to them {n, plural, one {once} other {# times}}.': 'この相手には {n, plural, other {# 回}}メールを送っています。'
+'Your Name': お名前
+'Your e-ticket': 'e チケット'
+'Your folders': フォルダー
+'Your inbox is empty': 受信トレイは空です
+'Your labels': ラベル
+'Your password is checked by the mail server and never stored.': パスワードはメールサーバーで検証され、サーバーにはそのフィンガープリントだけが保存されます。
+'Your password is managed by your mail provider.': パスワードはメールプロバイダーが管理しています。
+'Your themes': 自分のテーマ
+'all shortcuts': すべてのショートカット
+all: すべて
+any: いずれか
+'of these are true': のすべてが当てはまる
+'e.g. Alice Martin': '例: 山田 花子'
+'e.g. Invoices': '例: 請求書'
+'e.g. Mail for the Martin family': '例: 山田家のメール'
+'e.g. Maintenance on Sunday from 8 to 9 am.': '例: 日曜日の 8 時から 9 時までメンテナンスを行います。'
+'e.g. Newsletters': '例: ニュースレター'
+firstname: 名
+me: 自分
+'messages waiting': 件のメッセージが待機中
+'move ·': 待機中なし
+'nothing waiting': '移動 ·'
+'open ·': '開く ·'
+'senders and domains': 送信者とドメイン
+'spammer@example.org or example.org': 'spammer@example.org または example.org'
+'system folder': 'メールボックスの標準フォルダー (常に表示)'
+to: 宛先
+value: 値
+'write ·': '作成 ·'
+you: 自分
+and: および
+or: または
+'{address} blocked for everyone': '{address} を全員に対してブロックしました'
+'{address} blocked': '{address} をブロックしました'
+'{address} created. Temporary password: {password}': '{address} を作成しました。仮パスワード: {password}'
+'{address} created': '{address} を作成しました'
+'{address} deleted': '{address} を削除しました'
+'{address} disabled': '{address} を無効にしました'
+'{address} enabled': '{address} を有効にしました'
+'{address} unblocked for everyone': '{address} の全員に対するブロックを解除しました'
+'{address} unblocked': '{address} のブロックを解除しました'
+'{from}–{to} of {total}': '{total} 件中 {from}–{to} 件'
+'{n, plural, one {# message} other {# messages}}': '{n, plural, other {# 件のメッセージ}}'
+'{n, plural, one {# record needs fixing.} other {# records need fixing.}}': '{n, plural, other {# 件のレコードの修正が必要です。}}'
+'{n, plural, one {# unread message} other {# unread messages}}': '{n, plural, other {# 件の未読メッセージ}}'
+'{n} disabled': '{n} 件無効'
+'{n} unread': '未読 {n} 件'
+'{size} free on disk': 'ディスクの空き容量 {size}'
+'{what}: saved here, but no mail server agent is configured. They take effect once Mailbox manages its own mail server (see the installation guide).': '{what}: ここには保存されましたが、メールサーバーエージェントが設定されていません。Mailbox が独自のメールサーバーを管理するようになると有効になります (インストールガイドを参照)。'
+'done.marked read': '{n, plural, other {# 件のメッセージ}}を既読にしました'
+'done.marked unread': '{n, plural, other {# 件のメッセージ}}を未読にしました'
+done.starred: '{n, plural, other {# 件のメッセージ}}にスターを付けました'
+done.unstarred: '{n, plural, other {# 件のメッセージ}}のスターを外しました'
+done.archived: '{n, plural, other {# 件のメッセージ}}をアーカイブしました'
+'done.moved to junk': '{n, plural, other {# 件のメッセージ}}を迷惑メールに移動しました'
+'done.moved to inbox': '{n, plural, other {# 件のメッセージ}}を受信トレイに移動しました'
+'done.moved to trash': '{n, plural, other {# 件のメッセージ}}をゴミ箱に移動しました'
+done.moved: '{n, plural, other {# 件のメッセージ}}を {folder} に移動しました'
+done.restored: '{n, plural, other {# 件のメッセージ}}を元に戻しました'
+done.deleted: '{n, plural, =0 {削除するものはありません} other {# 件のメッセージを完全に削除しました}}'
+Accent: アクセント
+'Add it to replies and forwards': 返信と転送に追加する
+All: すべて
+'Always show remote images': 外部の画像を常に表示
+'Ask before deleting for good': 完全に削除する前に確認する
+'Asks unknown servers to retry later: stops most spam robots, delays first messages by a few minutes.': 未知のサーバーに後でもう一度送るよう求めます。ほとんどのスパムロボットを防げますが、最初のメッセージが数分遅れます。
+Auto: 自動
+'Automatic replies': 自動返信
+Automation: 自動化
+'Avoids confirming your address to unknown senders.': 未知の送信者に、あなたのアドレスが有効だと知られるのを避けます。
+Background: 背景
+'Behind everything': 最背面
+Below: 下
+'Bold (Ctrl+B)': '太字 (Ctrl+B)'
+Border: 枠線
+'Bulleted list': 箇条書き
+'Buttons and links': ボタンとリンク
+Comfortable: ゆったり
+Compact: コンパクト
+Confirmations: 確認
+Danger: 危険
+Dark: ダーク
+'Dates, previews, hints': 日付、プレビュー、ヒント
+'Deliver mail to other domains': 他のドメイン宛てにメールを配信する
+'Do not run the following filters on matching messages.': 該当するメッセージには、次のフィルターを実行しません。
+'Errors and deletion': エラーと削除
+Favourite: お気に入り
+Focus: フォーカス
+'Folder list': フォルダー一覧
+Geometric: 幾何学的
+Greylisting: グレーリスティング
+'Group conversations': 会話をまとめる
+'Hover backgrounds': ホバー時の背景
+Humanist: ヒューマニスト
+'Italic (Ctrl+I)': '斜体 (Ctrl+I)'
+'Keyboard focus ring': キーボードフォーカスの枠
+'Let users make their own themes': ユーザーが自分のテーマを作成できるようにする
+Light: ライト
+'Lines between areas': 領域の区切り線
+'Main text': 本文
+'Match my device': デバイスに合わせる
+'Menus and dialogs': メニューとダイアログ
+'Message list and reading pane': メッセージ一覧と閲覧ウィンドウ
+Mono: 等幅
+None: なし
+'Not junk': 迷惑メールではない
+'Not recommended: images loaded from the internet tell senders when and where you read their messages.': '非推奨: インターネットから読み込まれる画像は、メッセージをいつどこで読んだかを送信者に伝えます。'
+'Numbered list': 番号付きリスト
+'Only reply to my contacts': 連絡先にだけ返信する
+'Only when I ask': 操作したときだけ
+Personal: 個人用
+'Press ? anywhere to see them.': 'どの画面でも ? を押すと表示されます。'
+'Raised surface': 浮き上がった面
+'Reply automatically': 自動で返信する
+Right: 右
+'Secondary text': 補助テキスト
+'Selected row and folder': 選択中の行とフォルダー
+Selection: 選択
+Serif: セリフ
+'Show a preview line': プレビュー行を表示
+'Show the other messages of a conversation when you open one.': 会話を開いたときに、その会話の他のメッセージも表示します。
+Sidebar: サイドバー
+'Soft accent': やわらかいアクセント
+Soft: やわらか
+Spacious: ゆとり
+'Stars and warnings': スターと警告
+'Stop here': ここで止める
+Strikethrough: 取り消し線
+Strong: 濃い
+Success: 成功
+'Suggested first when you type an address.': アドレスを入力すると最初に候補として表示されます。
+Surface: 面
+Surfaces: 面
+System: システム
+'Text on accent buttons': アクセントボタン上のテキスト
+'Text on accent': アクセント上のテキスト
+Text: テキスト
+'The first words of each message under its subject.': 各メッセージの件名の下に、冒頭の数語を表示します。
+'Turn off to keep mail inside the domain (tests, or while DNS is not ready).': 'ドメイン内でメールを完結させたいとき (テスト時や DNS の準備前) はオフにします。'
+'Turned on': オン
+'Underline (Ctrl+U)': '下線 (Ctrl+U)'
+'Unread senders and subjects': 未読の送信者と件名
+Warning: 警告
+'When opened': 開いたとき
+Body: 本文
+'Size (KB)': 'サイズ (KB)'
+contains: を含む
+'does not contain': を含まない
+is: と一致する
+'starts with': で始まる
+'ends with': で終わる
+'is larger than': より大きい
+'is smaller than': より小さい
+'Move to folder': フォルダーに移動
+'Apply label': ラベルを付ける
+B: B
+KB: KB
+MB: MB
+GB: GB
+'Contact saved': 連絡先を保存しました
+'Contact deleted': 連絡先を削除しました
+'Restore this message before answering it.': 返信する前に、このメッセージをゴミ箱から戻してください。
+'Appearance saved': 外観を保存しました
+'Theme deleted': テーマを削除しました
+'This file is not a Mailbox theme.': 'このファイルは Mailbox のテーマではありません。'
+'Theme imported': テーマをインポートしました
+'Password changed. Use it next time you sign in.': パスワードを変更しました。次回のサインインから使えます。
+'Password changed': パスワードを変更しました
+'Folder created': フォルダーを作成しました
+'Folder renamed': フォルダー名を変更しました
+'Folder deleted': フォルダーを削除しました
+'Label deleted': ラベルを削除しました
+'A label with this name already exists.': 同じ名前のラベルがすでにあります。
+'Label saved': ラベルを保存しました
+'Label created': ラベルを作成しました
+'Label applied': ラベルを付けました
+'Label removed': ラベルを外しました
+'Only administrators can reject senders for everyone.': 全員に対する送信者の拒否は、管理者のみ設定できます。
+'This sender is already blocked.': この送信者はすでにブロックされています。
+'You cannot block yourself.': 自分自身はブロックできません。
+'You cannot block your own domain.': 自分のドメインはブロックできません。
+'Filter saved': フィルターを保存しました
+'Filter deleted': フィルターを削除しました
+'Write the message your correspondents will receive.': 相手に届くメッセージを入力してください。
+'Account saved': アカウントを保存しました
+'Reading settings saved': 閲覧設定を保存しました
+'Automatic reply turned on': 自動返信をオンにしました
+'Automatic reply saved': 自動返信を保存しました
+'Enter a valid address.': 有効なアドレスを入力してください。
+'Quota updated': 容量を更新しました
+'Server settings saved and applied': サーバー設定を保存して適用しました
+'Branding saved': ブランディングを保存しました
+'Message sent': メッセージを送信しました
+'Draft saved': 下書きを保存しました
+'Draft discarded': 下書きを破棄しました
+'You have sent many messages in the last hour. Wait a little before sending more.': '直近 1 時間に多くのメッセージを送信しました。しばらくしてからもう一度お試しください。'
+'Passwords need at least 12 characters.': 'パスワードは 12 文字以上にしてください。'
+'Accounts must be on the domain of this instance.': アカウントは、このインスタンスのドメインのものにしてください。
+'You cannot disable your own account.': 自分のアカウントは無効にできません。
+'You cannot delete your own account.': 自分のアカウントは削除できません。
+'Type the address to confirm the deletion.': 削除を確定するには、アドレスを入力してください。
+'No message selected.': メッセージが選択されていません。
+'Unknown folder.': 不明なフォルダーです。
+'This is not possible in this folder.': このフォルダーではできません。
+'Unknown label.': 不明なラベルです。
+'This message is no longer in Trash.': このメッセージはすでにゴミ箱にありません。
+'Unknown parent folder.': 不明な親フォルダーです。
+'This character separates folders and cannot be used in a name.': この文字はフォルダーの区切りとして使われるため、名前には使えません。
+'A folder with this name already exists.': 同じ名前のフォルダーがすでにあります。
+'The server refused to create this folder.': サーバーがこのフォルダーの作成を拒否しました。
+'Special folders cannot be renamed.': 標準フォルダーの名前は変更できません。
+'The server refused to rename this folder.': サーバーがこのフォルダーの名前変更を拒否しました。
+'Special folders cannot be deleted.': 標準フォルダーは削除できません。
+'The server refused to delete this folder (it may still contain sub-folders).': 'サーバーがこのフォルダーの削除を拒否しました (サブフォルダーが残っている可能性があります)。'
+'Folder names are 1 to 100 characters, without * or %.': 'フォルダー名は * と % を含まない 1～100 文字にしてください。'
+'This name is reserved.': この名前は予約されています。
+'Your current password is not correct.': 現在のパスワードが正しくありません。
+'No mail server agent is configured (MAILBOX_AGENT_URL).': 'メールサーバーエージェントが設定されていません (MAILBOX_AGENT_URL)。'
+'The mail server agent cannot be reached.': メールサーバーエージェントに接続できません。
+'Add at least one recipient.': '受信者を 1 人以上追加してください。'
+'Check the address: {list}': 'アドレスを確認してください: {list}'
+'At most {n} recipients per field.': '1 つの欄に入力できる受信者は {n} 人までです。'
+'Attachments are limited to {n} MB per message.': '添付ファイルは 1 通あたり {n} MB までです。'
+'The mail server refused your credentials. Sign out and in again.': メールサーバーが認証情報を拒否しました。いったんサインアウトして、もう一度サインインしてください。
+'The mail server does not let you send from this address.': メールサーバーが、このアドレスからの送信を許可していません。
+'The mail server refused a recipient: {reply}': 'メールサーバーが受信者を拒否しました: {reply}'
+'The message is too large for the mail server.': メッセージがメールサーバーの上限を超えています。
+'Cannot reach the mail server to send. Try again in a moment.': メールサーバーに接続できず、送信できません。しばらくしてからもう一度お試しください。
+'The message could not be sent: {reply}': 'メッセージを送信できませんでした: {reply}'
+'Give the label a name.': ラベルの名前を入力してください。
+'Give the filter a name.': フィルターの名前を入力してください。
+'Give the theme a name.': テーマの名前を入力してください。
+'Add at least one condition.': '条件を 1 つ以上追加してください。'
+'Add at least one action.': '操作を 1 つ以上追加してください。'
+'Forwarding needs a valid address.': 転送には有効なアドレスが必要です。
+'Choose the folder to move to.': 移動先のフォルダーを選択してください。
+'The end date must come after the start date.': 終了日は開始日より後にしてください。
+'Enter an address or a domain.': アドレスまたはドメインを入力してください。
+'Enter an address (name@example.org) or a domain (@example.org).': 'アドレス (name@example.org) またはドメイン (@example.org) を入力してください。'
+'This is not a valid address.': 有効なアドレスではありません。
+'You already have a contact with this address.': このアドレスの連絡先はすでにあります。
+'Use host, host:port or [host]:port.': 'host、host:port、または [host]:port の形式で入力してください。'
+'Passwords are managed by your mail provider.': パスワードはメールプロバイダーが管理しています。
+'Use at least 12 characters.': '12 文字以上にしてください。'
+'The two new passwords are different.': 新しいパスワードが一致しません。
+'Your session has expired, please sign in again.': セッションの有効期限が切れました。もう一度サインインしてください。
+'No MX record: nobody can send you mail.': 'MX レコードがありません。メールを受信できません。'
+'MX points elsewhere: mail goes to another server.': 'MX が別の場所を指しています。メールは別のサーバーに届きます。'
+'Several MX records: check that all of them are yours.': 'MX レコードが複数あります。すべて自分のものか確認してください。'
+'Mail for {domain} is delivered to {host}.': '{domain} 宛てのメールは {host} に配信されます。'
+'{host} has no address.': '{host} にはアドレスがありません。'
+'{host} resolves.': '{host} は名前解決できます。'
+'No SPF record.': 'SPF レコードがありません。'
+'Several SPF records: receivers ignore all of them.': 'SPF レコードが複数あります。受信側はどれも無視します。'
+'SPF does not seem to include this server (mx).': 'SPF にこのサーバー (mx) が含まれていないようです。'
+'"+all" lets anyone send as you.': 「+all」では、誰でもあなたになりすまして送信できます。
+'SPF allows this server.': 'SPF はこのサーバーを許可しています。'
+'No DKIM key published for selector {selector}.': 'セレクター {selector} の DKIM 鍵が公開されていません。'
+"The published key differs from the server's key.": 公開されている鍵がサーバーの鍵と異なります。
+'DKIM key published.': 'DKIM 鍵が公開されています。'
+'No DMARC policy.': 'DMARC ポリシーがありません。'
+'Policy "none": spoofed mail is still delivered.': ポリシーが「none」のため、なりすましメールも配信されます。
+'DMARC policy in place.': 'DMARC ポリシーが設定されています。'
+'Cannot check without an address.': アドレスがないと確認できません。
+'Reverse DNS matches {host}.': '逆引き DNS が {host} と一致しています。'
+'Reverse DNS does not return {host}.': '逆引き DNS が {host} を返していません。'
+'Mail apps can find the server.': メールアプリがサーバーを見つけられます。
+'Optional: mail apps will ask users for the server.': '任意: メールアプリがユーザーにサーバーを尋ねます。'
+'Optional, not set up.': '任意の設定です (未設定)。'
+'MTA-STS announced.': 'MTA-STS を通知しています。'
+'Tells other servers where to deliver mail for {domain}.': '{domain} 宛てのメールをどこに配信するかを、他のサーバーに伝えます。'
+'The mail server name must resolve to its public address.': メールサーバーの名前は、公開アドレスに解決できる必要があります。
+'Lists the servers allowed to send mail for {domain}; without it, mail is often marked as spam.': '{domain} としてメールを送信できるサーバーを列挙します。設定がないと、メールが迷惑メールと判定されやすくなります。'
+'Signs outgoing mail so receivers can check it really comes from {domain}.': '送信メールに署名を付け、受信側が {domain} から本当に届いたものか確認できるようにします。'
+'Tells receivers what to do with mail failing SPF and DKIM (protects against spoofing).': 'SPF と DKIM に失敗したメールをどう扱うかを受信側に伝えます (なりすまし対策)。'
+"Receivers check that the server's address resolves back to its name. Set it at your hosting provider.": 受信側は、サーバーのアドレスから元の名前に逆引きできるかを確認します。ホスティングプロバイダーで設定してください。
+'Lets mail apps (Thunderbird, phones) find the server settings by themselves.': 'メールアプリ (Thunderbird やスマートフォン) が、サーバー設定を自動で見つけられるようにします。'
+'Optional: forces other servers to use TLS when they deliver to you.': '任意: 他のサーバーが、あなた宛ての配信に TLS を使うよう強制します。'
+'PTR (reverse)': 'PTR (逆引き)'
+'Autoconfiguration (SRV)': '自動設定 (SRV)'
+'All main colour pairs are readable.': 主要な配色の組み合わせは、すべて読みやすい状態です。
+'Are you sure?': 'よろしいですか?'
+Copied: コピーしました
+'Dates and previews': 日付とプレビュー
+'Discard this message?': 'このメッセージを破棄しますか?'
+'Folder names': フォルダー名
+'Hide the password': パスワードを隠す
+'Link address (https://…)': 'リンク先のアドレス (https://…)'
+Links: リンク
+'Links must start with https://, http:// or mailto:': 'リンクは https://、http://、または mailto: で始めてください。'
+'Not saved: connection lost': '保存されていません: 接続が切れました'
+'Text on buttons': ボタンのテキスト
+'Text on the message list': メッセージ一覧のテキスト
+folder.Inbox: 受信トレイ
+folder.Drafts: 下書き
+folder.Sent: 送信済み
+folder.Archive: アーカイブ
+folder.Junk: 迷惑メール
+folder.Trash: ゴミ箱
+'High contrast': ハイコントラスト
+'These files could not be attached: {list}': '次のファイルは添付できませんでした: {list}'
+'Not sent: your message is still here.': 送信されていません。メッセージはそのまま残っています。
+'A message is still being sent.': メッセージを送信中です。
+Continue: 続ける
+Insert: 挿入
+'Link address': リンク先のアドレス
+'Write your message': メッセージを入力
+'Remove the quote': 引用を削除
+'Desktop notifications': デスクトップ通知
+'While Mailbox is open in a tab. The browser asks for your permission.': 'Mailbox をタブで開いている間のみ有効です。ブラウザーが許可を求めます。'
+'New messages': 新着メッセージ
+'Mark all as read': すべて既読にする
+'{used} of {limit}': '{used} / {limit}'
+'Sender verified': 送信者を確認済み
+'Sender verified: this message really comes from {domain}': '送信者を確認済み: このメッセージは確かに {domain} から届いています'
+'This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.': 'このメッセージは {address} から送信されたものではない可能性があります。送信元を証明できませんでした。リンクや依頼内容を信用しないでください。'
+Unsubscribe: 配信停止
+Resize: サイズ変更
+Print: 印刷
+'This page does not exist': このページは存在しません
+'You cannot open this page': このページは開けません
+'Too many requests': リクエストが多すぎます
+'The mail server is unavailable': メールサーバーが利用できません
+'Something went wrong': 問題が発生しました
+'The message may have been moved or deleted.': メッセージが移動または削除された可能性があります。
+'Try again in a moment. Your messages are safe on the mail server.': しばらくしてからもう一度お試しください。メッセージはメールサーバー上で安全に保管されています。
+'Go back and try again.': 前のページに戻って、もう一度お試しください。
+Undone: 元に戻しました
+Outbox: 送信トレイ
+'Go to a page or a date': ページまたは日付へ移動
+'Page (of {n})': 'ページ (全 {n} ページ)'
+Go: 移動
+'Newest messages': 最新のメッセージ
+'Oldest messages': 最も古いメッセージ
+'Messages before': この日より前のメッセージ
+'Lines per page': '1 ページの行数'
+'Every line of this page is selected.': このページのすべての行を選択しています。
+'Select everything that matches ({n})': '条件に一致するものをすべて選択 ({n})'
+'Select all {n} conversations': '{n} 件の会話をすべて選択'
+'Select all {n} messages': '{n} 件のメッセージをすべて選択'
+'Apply this to all {n}? It may take a moment.': '{n} 件すべてに適用しますか? 少し時間がかかることがあります。'
+'No message matches any more.': 一致するメッセージはもうありません。
+'Clean up': 整理
+'{n, plural, one {# message} other {# messages}} in {folder}, {size}.': '{folder} 内の {n, plural, other {# 件のメッセージ}}、{size}。'
+'Only the most recent ones are listed by sender.': 送信者別には、新しいものだけを表示しています。
+'In one click': ワンクリックで
+'Newsletters and notifications': ニュースレターと通知
+'Messages with an unsubscribe link.': 配信停止リンクのあるメッセージです。
+'Newsletters you never opened': 一度も開いていないニュースレター
+'With an unsubscribe link, still unread.': 配信停止リンクがあり、まだ未読のものです。
+'Older than a year': '1 年より古い'
+'Starred messages are kept.': スター付きのメッセージは残ります。
+'Read, older than 30 days': '既読で 30 日より古い'
+'Larger than 5 MB': '5 MB を超える'
+'What takes the most space.': 最も容量を使っているもの。
+'{n, plural, =0 {No message} one {# message} other {# messages}}': '{n, plural, =0 {メッセージなし} other {# 件のメッセージ}}'
+'{action}: {n, plural, one {# message} other {# messages}}?': '{action}: {n, plural, other {# 件のメッセージ}}ですか?'
+'By sender': 送信者別
+'This folder is empty.': このフォルダーは空です。
+Size: サイズ
+Latest: 最新
+Security: セキュリティ
+'Who can open your mailbox, and how.': メールボックスを開ける人と、その方法を設定します。
+'Your recovery codes': リカバリーコード
+'Each one works once, if you lose your phone. Keep them somewhere safe: they will not be shown again.': 'スマートフォンをなくした場合に、それぞれ 1 回だけ使えます。再表示されないので、安全な場所に保管してください。'
+'Password for {name}': '{name} のパスワード'
+'Type it in the application instead of your own password. It will not be shown again.': ご自身のパスワードの代わりに、アプリに入力してください。再表示されません。
+User: ユーザー
+'This service requires two-step verification. Set up a method to open your mailbox.': 'このサービスでは 2 段階認証が必須です。メールボックスを開くための方法を設定してください。'
+'Two-step verification': '2 段階認証'
+'On': オン
+'After your password, a code from something only you have. Set up several methods, in case you lose one.': 'パスワードの次に、あなただけが持つものから得たコードを入力します。1 つをなくしても困らないよう、複数の方法を設定しておきましょう。'
+'Authenticator application': 認証アプリ
+'Recommended: works offline, nothing to intercept.': 'おすすめ: オフラインで使え、傍受されるものがありません。'
+'Code by mail': メールで受け取るコード
+'Sent to another address of yours.': ご自身の別のアドレスに送信されます。
+'Code by SMS': 'SMS で受け取るコード'
+'Better than nothing, but text messages can be hijacked.': 'ないよりは安全ですが、SMS は乗っ取られる可能性があります。'
+Change: 変更
+'Set up': 設定
+'Your password': パスワード
+'Asked first': 最初に確認
+'Recovery codes': リカバリーコード
+'{n, plural, =0 {None left: create new ones now.} one {# code left.} other {# codes left.}}': '{n, plural, =0 {残りがありません。今すぐ新しく作成してください。} other {残り # 個です。}}'
+'Create new codes? The old ones will stop working.': '新しいコードを作成しますか? 古いコードは使えなくなります。'
+'New codes': 新しいコード
+'Trusted browsers': 信頼済みのブラウザー
+'They do not ask for a code for 30 days.': '30 日間はコードの入力を求められません。'
+'Forget all': すべて解除
+'Mail applications still accept your password alone.': メールアプリが、パスワードだけで接続できる状態です。
+'They cannot ask for a code. Close this door: they will then need an application password, and those signed in with your password will stop working.': メールアプリはコードを入力できません。この入り口を閉じると、アプリパスワードが必要になり、パスワードでサインインしていたアプリは使えなくなります。
+'Protect mail applications': メールアプリを保護
+'Application passwords': アプリパスワード
+'For Thunderbird, a phone, a printer… One per application: removing it disconnects only that one.': 'Thunderbird、スマートフォン、プリンターなど向けです。アプリごとに 1 つ作成し、削除すると、そのアプリだけが切断されます。'
+'Receive and send': 受信と送信
+'Receive only': 受信のみ
+'Send only': 送信のみ
+'Disconnect {name}?': '{name} の接続を解除しますか?'
+Application: アプリ
+'e.g. Phone': '例: スマートフォン'
+Allowed: 許可
+'Create a password': パスワードを作成
+'Signed-in browsers': サインイン中のブラウザー
+'This one': このブラウザー
+'Sign out every other device?': '他のすべてのデバイスをサインアウトしますか?'
+'Sign out everywhere else': 他のすべてのデバイスをサインアウト
+'QR code to scan with the application': 'アプリでスキャンする QR コード'
+'Open your authenticator application (Aegis, Ente Auth, Google Authenticator, a password manager…).': '認証アプリ (Aegis、Ente Auth、Google 認証システム、パスワードマネージャーなど) を開いてください。'
+'Scan this code, or': このコードをスキャンするか、
+'open it on this device': このデバイスで開く
+'You can also type this key:': '次のキーを入力することもできます:'
+'Code shown by the application': アプリに表示されたコード
+'Another address of yours': ご自身の別のアドレス
+'Protect that mailbox well: whoever reads it can read the codes.': そのメールボックスはしっかり保護してください。読める人はコードも読めてしまいます。
+'Phone number, with its country code': 国番号付きの電話番号
+'It is used for these codes only.': このコードにのみ使用されます。
+'Send another code': 別のコードを送信
+'Send a code': コードを送信
+'Code sent to {destination}': '{destination} にコードを送信しました'
+Verification: 確認
+'This code is not correct, or too old.': コードが正しくないか、有効期限が切れています。
+'Type one of the recovery codes you kept.': '保管しているリカバリーコードのどれか 1 つを入力してください。'
+'Type the code shown by your authenticator application.': 認証アプリに表示されたコードを入力してください。
+'A code was sent to {destination}.': '{destination} にコードを送信しました。'
+'Recovery code': リカバリーコード
+Code: コード
+'Do not ask again on this browser for 30 days': 'このブラウザーでは 30 日間、再度確認しない'
+Verify: 確認する
+'Use the authenticator application': 認証アプリを使う
+'Get a code by mail': メールでコードを受け取る
+'Get a code by SMS': 'SMS でコードを受け取る'
+'Use a recovery code': リカバリーコードを使う
+'Confirm it is you': 本人確認
+'This page changes the security of your account: type your password again.': このページはアカウントのセキュリティを変更します。もう一度パスワードを入力してください。
+'Your password is not correct.': パスワードが正しくありません。
+'Too many tries. Wait 15 minutes.': '試行回数が多すぎます。15 分お待ちください。'
+'A new code was sent.': 新しいコードを送信しました。
+'Verification method added': 確認方法を追加しました
+'Verification method removed': 確認方法を削除しました
+'Two-step verification is off': '2 段階認証がオフです'
+'Mail applications now need their own password': メールアプリには専用のパスワードが必要になりました
+'Every browser will ask for a code again': すべてのブラウザーで、再びコードの入力が求められます
+'Name the application.': アプリの名前を入力してください。
+'Remove application passwords you no longer use first.': 先に、使っていないアプリパスワードを削除してください。
+'{name} can no longer connect': '{name} は接続できなくなりました'
+'Your other devices were signed out': 他のデバイスをサインアウトしました
+'{device} signed out': '{device} をサインアウトしました'
+'Password changed. Your other devices were signed out.': パスワードを変更しました。他のデバイスはサインアウトされました。
+'Use another address than this account’s: you could not read the code before signing in.': このアカウントとは別のアドレスを使ってください。サインイン前はコードを読めないためです。
+'Enter the number with its country code, such as +33 6 12 34 56 78.': '国番号付きで入力してください (例: +33 6 12 34 56 78)。'
+'Two-step verification is required here: add another method first.': 'ここでは 2 段階認証が必須です。先に別の方法を追加してください。'
+'Turn on two-step verification first.': '先に 2 段階認証をオンにしてください。'
+'Too many codes were sent. Try again later.': 送信されたコードが多すぎます。しばらくしてからもう一度お試しください。
+'The code could not be sent. Try another method.': コードを送信できませんでした。別の方法をお試しください。
+'Too many wrong codes. Try again in 15 minutes.': '誤ったコードが多すぎます。15 分後にもう一度お試しください。'
+'You were signed out from another device.': セッションが終了しました。別のデバイスからの操作か、パスワードの変更が原因です。
+'{code} is your {name} code. Never share it.': '{code} は {name} の認証コードです。他人に教えないでください。'
+'{code} is your {name} code': '{code} は {name} の認証コードです'
+"Your verification code for {address}:\n\n{code}\n\nIt works for 10 minutes. Never share it: nobody from {name} will ask for it.\nIf you did not try to sign in, someone knows your password: change it now.": |-
+    {address} の認証コード:
+
+    {code}
+
+    10 分間有効です。他人に教えないでください。{name} の担当者がコードを尋ねることはありません。
+    サインインを試みた覚えがない場合は、パスワードが知られています。今すぐ変更してください。
+"When: {date}\nFrom: {ip}, {browser}": |-
+    日時: {date}
+    送信元: {ip}、{browser}
+'If it was not you, change your password in Settings › Security and sign out the other devices.': '心当たりがない場合は、設定 › セキュリティでパスワードを変更し、他のデバイスをサインアウトしてください。'
+'Two-step verification changed': '2 段階認証が変更されました'
+'A verification method was added to your account: {method}.': 'アカウントに確認方法が追加されました: {method}。'
+'A verification method was removed from your account: {method}.': 'アカウントから確認方法が削除されました: {method}。'
+'New recovery codes': 新しいリカバリーコード
+'New recovery codes were created for your account. The old ones no longer work.': アカウントの新しいリカバリーコードが作成されました。古いコードは使えなくなります。
+'An administrator turned off two-step verification for your account. Turn it on again in Settings › Security.': '管理者があなたのアカウントの 2 段階認証をオフにしました。設定 › セキュリティで、もう一度オンにしてください。'
+'New application password': 新しいアプリパスワード
+'An application password was created: {name}.': 'アプリパスワードが作成されました: {name}。'
+'New sign-in to your account': アカウントへの新しいサインイン
+'Your account was opened from a new device: {device}.': '新しいデバイスからアカウントが開かれました: {device}。'
+'Wrong verification codes': 誤った認証コード
+'Someone knows your password and typed several wrong verification codes. If it was not you, change your password now.': パスワードを知っている誰かが、誤った認証コードを何度も入力しました。心当たりがない場合は、今すぐパスワードを変更してください。
+'Your password was changed': パスワードが変更されました
+'The password of your account was changed.': アカウントのパスワードが変更されました。
+'This code was already used: wait for the next one.': このコードはすでに使用されています。次のコードをお待ちください。
+Access: アクセス
+'Who can join, how accounts are protected, and what programs may do.': 参加できる人、アカウントの保護方法、プログラムに許可する操作を設定します。
+'Invitation link': 招待リンク
+'It creates one account, within 14 days. It will not be shown again.': 'アカウントを 1 つ作成できます。有効期間は 14 日間です。再表示されません。'
+'New accounts': 新規アカウント
+'Administrators only': 管理者のみ
+'With an invitation': 招待制
+Everyone: 誰でも
+'Open registration attracts people who send spam: your server’s reputation is shared by all its users.': 誰でも登録できるようにすると、スパムを送る人が集まります。サーバーの評判は、すべてのユーザーで共有されます。
+Optional: 任意
+'Required for administrators': 管理者は必須
+'Required for everyone': 全員必須
+'Public pages': 公開ページ
+'Home page': ホームページ
+'Presents the service to visitors. Otherwise they get the sign-in page.': 訪問者にサービスを紹介します。オフの場合は、サインインページが表示されます。
+'Let search engines list it': 検索エンジンへの掲載を許可
+'The home page and the documentation only, never mailboxes.': ホームページとドキュメントのみが対象で、メールボックスは含まれません。
+'API and MCP': 'API と MCP'
+'Let users connect programs': ユーザーによるプログラムの接続を許可
+'With tokens they create and can revoke, limited to what they allow.': ユーザーが作成・無効化できるトークンを使い、許可した範囲に限定されます。
+'Requests per minute and account': 'アカウントごとの 1 分あたりのリクエスト数'
+'Requests per day and account': 'アカウントごとの 1 日あたりのリクエスト数'
+Invitations: 招待
+'Links work once invitations are allowed above.': 上で招待を許可すると、リンクが使えるようになります。
+Invitation: 招待
+'Until {date}': '{date} まで'
+Revoke: 無効にする
+'For whom': 対象者
+'For whom (a note for you)': '対象者 (自分用のメモ)'
+'Create a link': リンクを作成
+'Your data': データ
+'Take everything with you, or leave.': すべてを持ち出すことも、やめることもできます。
+Export: エクスポート
+'A ZIP archive with every message (.eml, readable by all mail programs), your contacts, labels and filters.': 'すべてのメッセージ (.eml 形式で、どのメールソフトでも開けます)、連絡先、ラベル、フィルターを ZIP アーカイブにまとめます。'
+'Download everything': すべてダウンロード
+'Contacts only': 連絡先のみ
+'Free up space': 空き容量を増やす
+'Delete thousands of messages at once: by sender, by age, by size.': 送信者別、期間別、サイズ別に、数千件のメッセージをまとめて削除します。
+'Delete my account': アカウントを削除
+'Your account is managed by your mail provider.': アカウントはメールプロバイダーが管理しています。
+'Every message, contact and setting is erased and cannot be recovered.': すべてのメッセージ、連絡先、設定が消去され、元に戻せません。
+'Your address stops working, and nobody can ever register it again.': アドレスは使えなくなり、今後は誰も登録できなくなります。
+'Application passwords and API tokens stop at once.': 'アプリパスワードと API トークンは、直ちに無効になります。'
+'You have {n, plural, one {# day} other {# days}} to change your mind: just sign in.': '考え直す時間が {n, plural, other {# 日}}あります。サインインして、アカウントを残す選択をしてください。'
+'Account deletion': アカウントの削除
+'This account will be deleted': このアカウントは削除されます
+'Everything will be erased on {date}.': '{date} にすべて消去されます。'
+'Keep my account': アカウントを残す
+'Your account is kept': アカウントは残されます
+'The deletion of your account was cancelled.': アカウントの削除を取り消しました。
+'Your account will be deleted': アカウントは削除されます
+'You asked to delete your account. Everything will be erased on {date}. To keep it, sign in before that day.': 'アカウントの削除を申請しました。{date} にすべて消去されます。残すには、その日までにサインインしてください。'
+'Type your address to confirm the deletion.': 削除を確定するには、アドレスを入力してください。
+'This account administers the service. Remove it from the administrators first.': このアカウントはサービスを管理しています。先に管理者から外してください。
+'You can export your data three times a day.': 'データのエクスポートは 1 日 3 回までです。'
+'Choose a vCard file (.vcf) of 5 MB at most.': '5 MB 以下の vCard ファイル (.vcf) を選んでください。'
+'{n, plural, =0 {No new contact in this file} one {# contact imported} other {# contacts imported}}': '{n, plural, =0 {このファイルに新しい連絡先はありません} other {# 件の連絡先をインポートしました}}'
+'Import or export': インポートとエクスポート
+'Export all (vCard)': 'すべてエクスポート (vCard)'
+'Import a vCard file': 'vCard ファイルをインポート'
+Import: インポート
+'Turn off two-step verification for {address}? Make sure it is really its owner asking.': '{address} の 2 段階認証をオフにしますか? 本人からの依頼であることを必ず確認してください。'
+'Turn off two-step verification': '2 段階認証をオフにする'
+'Two-step verification is off for {address}': '{address} の 2 段階認証をオフにしました'
+'Cancel the deletion': 削除を取り消す
+'Deleted on {date}': '{date} に削除'
+'{address} is kept': '{address} は残されます'
+Developers: 開発者
+'Connect programs and AI assistants to your mailbox.': 'プログラムや AI アシスタントをメールボックスに接続します。'
+Documentation: ドキュメント
+'The API is turned off on this service.': 'このサービスでは API がオフになっています。'
+'Token “{name}”': 'トークン「{name}」'
+'Copy it now: it will not be shown again. Whoever has it can do what you allowed.': 今すぐコピーしてください。再表示されません。トークンを持つ人は、許可された操作を行えます。
+'API tokens': 'API トークン'
+'New token': 新規トークン
+'e.g. Backup script': '例: バックアップスクリプト'
+'It may': 許可する操作
+Expires: 有効期限
+'in {n} days': '{n} 日後'
+never: なし
+'Create the token': トークンを作成
+'Connected applications': 接続中のアプリ
+'No application is connected.': 接続中のアプリはありません。
+'AI assistants (MCP)': 'AI アシスタント (MCP)'
+'Give this address to an assistant that supports MCP (Claude, ChatGPT, Cursor…). It will ask for your permission here.': 'MCP に対応したアシスタント (Claude、ChatGPT、Cursor など) にこのアドレスを渡してください。許可の確認はここに表示されます。'
+'Prefer reading and drafts: a malicious message could try to make an assistant act. Allow sending only to assistants that ask you each time.': 閲覧と下書きにとどめることをおすすめします。悪意のあるメッセージが、アシスタントを操ろうとする可能性があります。送信は、毎回確認を求めるアシスタントにのみ許可してください。
+'Last used {date} from {ip}': '最終使用: {date}、{ip} から'
+'Never used': 未使用
+Expired: 期限切れ
+'Expires on {date}': '{date} に期限切れ'
+'Never expires': 無期限
+'Read messages and folders': メッセージとフォルダーの読み取り
+'Organise: read state, labels, folders, Trash': '整理: 既読状態、ラベル、フォルダー、ゴミ箱'
+'Send messages in your name': あなたの名前でメッセージを送信
+'Delete messages for good': メッセージを完全に削除
+'Read contacts': 連絡先の読み取り
+'Change contacts': 連絡先の変更
+'Give the token a name, and choose what it may do.': トークンの名前を入力し、許可する操作を選んでください。
+'Remove tokens you no longer use first.': 先に、使っていないトークンを削除してください。
+'Connect an application': アプリを接続
+'{name} wants to access your mailbox': '{name} がメールボックスへのアクセスを求めています'
+'The access goes to a program on this computer ({host}).': 'このコンピューター上のプログラム ({host}) にアクセスが渡されます。'
+'The access goes to {host}. The name above is what the application says of itself: continue only if you started this.': 'アクセスは {host} に渡されます。上の名前はアプリ自身の申告です。心当たりがある場合のみ続けてください。'
+'It will be able to': できること
+Sensitive: 重要
+'You can end this access at any time in Settings › Developers.': 'このアクセスは、設定 › 開発者からいつでも終了できます。'
+Refuse: 拒否
+Allow: 許可
+'This application cannot be connected': このアプリは接続できません
+'It did not identify itself correctly, or asked to be answered at an address it did not declare. Nothing was shared.': アプリが正しく名乗らなかったか、宣言していないアドレスへの応答を求めました。何も共有されていません。
+'New API token': '新しい API トークン'
+'An API token was created for your account: {name} ({scopes}).': 'アカウントの API トークンが作成されました: {name} ({scopes})。'
+'Application connected': アプリを接続しました
+'An application was connected to your account: {name} ({scopes}).': 'アカウントにアプリが接続されました: {name} ({scopes})。'
+'Application disconnected': アプリの接続を解除しました
+'The access of {name} was used twice in a suspicious way. It was ended; connect the application again if you use it.': '{name} のアクセスが、不審な方法で 2 回使われました。アクセスは終了しました。使い続ける場合は、アプリをもう一度接続してください。'
+'Using it': 使い方
+'For developers': 開発者向け
+'API reference': 'API リファレンス'
+'Every operation of the API, with examples.': 'API のすべての操作を、例つきで紹介します。'
+Site: サイト
+API: API
+'Open my mailbox': メールボックスを開く
+'Create an account': アカウントを作成
+'Mail that stays yours': 自分だけのメール
+'Mail that stays yours.': 自分だけのメール。
+'A fast, private mailbox: search, clean-up of thousands of messages, two-step verification, your own themes, an API and an MCP server.': '高速でプライベートなメールボックス。検索、数千件のメッセージの整理、2 段階認証、オリジナルテーマ、API、MCP サーバーを備えています。'
+'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.': '{domain} のメールボックスは、すぐに開き、何も隠さず、あなたのことを何も語りません。'
+'The inbox: folders, messages, and an open conversation': '受信トレイ: フォルダー、メッセージ、開いている会話'
+'Eight thousand messages, one click.': '8,000 件のメッセージを、ワンクリックで。'
+'See who fills your mailbox, unsubscribe, and delete everything from one sender, older than a year or larger than 5 MB. Changed your mind? Undo it, all of it.': 'メールボックスを埋めている送信者を確認して、配信を停止し、その送信者のメールをまとめて削除できます。1 年より古いものや 5 MB を超えるものも対象です。気が変わっても、すべて元に戻せます。'
+'How to clean up': 整理の方法
+'The clean-up page: senders by number of messages': '整理ページ: メッセージ数順の送信者'
+'Private, and you can check.': プライベートで、確かめられる。
+'Checked by the mail server, never stored. A copy of our database opens no mailbox.': 保存されるのはフィンガープリントだけです。データベースのコピーがあっても、メールボックスは開けません。
+'By application, mail or SMS, with recovery codes. Mail programs get their own passwords.': 'アプリ、メール、SMS に対応し、リカバリーコードも使えます。メールソフトには専用のパスワードを発行します。'
+Trackers: トラッカー
+'Remote pictures stay hidden until you ask. Messages are shown in isolation, without scripts.': 外部の画像は、操作するまで表示されません。メッセージはスクリプトなしで、隔離して表示されます。
+Impostors: なりすまし
+'A mark when a sender is proved, a warning when they are not.': 送信者が確認できると印が付き、確認できないと警告が表示されます。
+Leaving: 退会
+'Export every message and contact, or delete your account, whenever you like.': いつでも、すべてのメッセージと連絡先をエクスポートしたり、アカウントを削除したりできます。
+'On this site': このサイトでは
+'No advertising, no analytics, no file from another site.': 広告も、アクセス解析も、外部サイトのファイルもありません。
+'Your colours, your layout.': あなたの色、あなたのレイアウト。
+'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.': 'ライトとダークのテーマ、3 段階の表示密度、好きな位置に置ける閲覧ウィンドウ。変化を見ながら、自分だけのテーマを作れるエディターもあります。'
+'The theme editor with its live preview': ライブプレビュー付きのテーマエディター
+'Yours to program.': 自由にプログラムできます。
+'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.': '権限を絞れるトークンの REST API、アプリ向けの OAuth 2.1、そして AI アシスタントがあなたの設定した範囲で動作する MCP サーバー。'
+'Archive last year’s newsletters': 昨年のニュースレターをアーカイブ
+Questions: よくある質問
+'Can I use my phone or Thunderbird?': 'スマートフォンや Thunderbird は使えますか?'
+'Yes, any program that speaks IMAP and SMTP. Thunderbird finds the settings by itself; the documentation gives them for the others.': 'はい、IMAP と SMTP に対応していればどのプログラムでも使えます。Thunderbird は設定を自動で見つけます。他のソフトの設定はドキュメントに記載しています。'
+'How do I get an address?': 'アドレスはどうすれば取得できますか?'
+'Create an account: choose a name and a password. Nothing else is asked.': アカウントを作成してください。名前とパスワードを決めるだけで、他に入力することはありません。
+'With an invitation link from someone who runs this service.': このサービスの運営者から届く招待リンクが必要です。
+'From the people who run this service: they create the accounts.': このサービスの運営者に依頼してください。アカウントは運営者が作成します。
+'What happens if I lose my phone?': 'スマートフォンをなくしたらどうなりますか?'
+'Use one of your ten recovery codes, or another verification method. Without any, only an administrator can help, after making sure that it is you.': '10 個のリカバリーコードのどれか、または別の確認方法を使ってください。どちらもない場合は、管理者が本人確認をしたうえで対応します。'
+'Can AI assistants read my mail?': 'AI アシスタントは私のメールを読めますか?'
+'Only those you connect, for what you tick, until you end it. Nothing here reads your mail to train anything or show advertising.': あなたが接続したものだけが、チェックを入れた範囲で、解除するまで読めます。ここでは、学習や広告表示のためにメールが読まれることはありません。
+'Base address:': 'ベースアドレス:'
+'Tokens and limits': トークンと制限
+Scope: スコープ
+Request: リクエスト
+Response: レスポンス
+'On this page': このページの内容
+'You need an invitation. This link is wrong, was used, or has expired.': 招待が必要です。このリンクは誤っているか、使用済みか、有効期限が切れています。
+'Accounts are created by the people who run this service.': アカウントは、このサービスの運営者が作成します。
+'Your address': あなたのアドレス
+'Name shown to others (optional)': '他の人に表示される名前 (任意)'
+'Password again': 'パスワード (確認)'
+'Create my account': アカウントを作成
+'Already have one?': 'アカウントをお持ちですか?'
+'Use 3 to 30 letters, digits, dots or dashes.': '3～30 文字の英字、数字、ドット、ハイフンを使ってください。'
+'This address is not available.': このアドレスは使用できません。
+'Your password must not contain your address.': パスワードにアドレスを含めないでください。
+'The two passwords are different.': '2 つのパスワードが一致しません。'
+'Too many accounts were created from your network. Try again tomorrow.': お使いのネットワークから作成されたアカウントが多すぎます。明日もう一度お試しください。
+'Your account is ready: sign in.': アカウントの準備ができました。サインインしてください。
+'The mail server is unavailable, try again in a moment.': メールサーバーが利用できません。しばらくしてからもう一度お試しください。
+'Set up two-step verification for your own account first.': '先に、ご自身のアカウントの 2 段階認証を設定してください。'
+Pages: ページ
+'Delete all ({n})': 'すべて削除 ({n})'
+'Delete the {n} messages of {folder} for good? They cannot be recovered.': '{folder} の {n} 件のメッセージを完全に削除しますか? 元に戻せません。'
+'Why {name}': '{name} が選ばれる理由'
+'Nothing is final': 取り返しがつかないことはありません
+'Take back a message for 30 seconds after sending it. Undo a move, even of thousands of messages.': '送信後 30 秒間は、メッセージを取り消せます。数千件のメッセージの移動も元に戻せます。'
+'You are not the product': あなたは商品ではありません
+'No advertising, no profile, no tracker. Nothing here reads your mail to sell you something.': 広告も、プロファイリングも、トラッカーもありません。何かを売るためにメールが読まれることはありません。
+'Everything is at hand': すべて手元で
+'Read, answer and search without changing page. Common actions have a key.': ページを切り替えずに、読む、返信する、検索するができます。よく使う操作にはキーが割り当てられています。
+'It looks the way you want': 見た目は思いのまま
+'Density, layout, themes: down to the last colour, with a live preview.': 表示密度、レイアウト、テーマを、色のひとつひとつまで、ライブプレビューで調整できます。
+'It speaks to everything': 何とでもつながる
+'IMAP and SMTP for any program, an API for yours, MCP for AI assistants. You open each door, and you close it.': 'どんなプログラムにも IMAP と SMTP、あなたのアプリには API、AI アシスタントには MCP。それぞれの入り口は、あなたが開け、あなたが閉じます。'
+'You can leave': いつでもやめられる
+'Every message and contact in one archive, in formats that all programs read. Or run it on your own server.': 'すべてのメッセージと連絡先を、どのソフトでも読める形式の 1 つのアーカイブにまとめます。自分のサーバーで運用することもできます。'
+'Write without losing your place.': 今の画面のまま書ける。
+'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.': 新規メッセージは、フォルダーを移動してもついてくるウィンドウで開きます。返信はメッセージの下に開きます。下書きは入力中に自動保存され、接続が切れても、書いた内容は失われません。
+'A message being written over the inbox': 受信トレイの上で作成中のメッセージ
+'Ready when you are.': 準備ができたら、いつでも。
+'Go to Contacts': 連絡先へ移動
+Mailboxes: メールボックス
+'Open your other addresses here, each one apart: its own messages, contacts, labels, signature and theme. Nothing mixes.': 他のアドレスをここで開けます。それぞれ独立していて、メッセージ、連絡先、ラベル、署名、テーマが混ざることはありません。
+'Your mailbox on this service': このサービスのあなたのメールボックス
+Open: 開く
+'Beyond your plan': プランの上限を超えています
+'Disconnect {name}? Its contacts and settings here are erased; its messages stay at its provider.': '{name} の接続を解除しますか? ここでの連絡先と設定は消去され、ここではメッセージを受信しなくなります。プロバイダー側のメッセージは残ります。'
+'Add a mailbox': メールボックスを追加
+'{n} of {max} mailboxes used.': '{max} 個中 {n} 個のメールボックスを使用中です。'
+'Any provider with IMAP, or your own server.': 'IMAP に対応したプロバイダーなら、どこでも。ご自身のサーバーでも構いません。'
+'Your plan includes {n, plural, =0 {no other mailbox} one {# other mailbox} other {# other mailboxes}}.': 'ご利用のプランには、{n, plural, =0 {他のメールボックスは含まれていません} other {他のメールボックスが # 個含まれています}}。'
+'See the plans': プランを見る
+'Bring everything here instead?': 'すべてをこちらに移しませんか?'
+'A transfer copies the messages of another mailbox into this one, once or continuously.': '他のメールボックスのメッセージを、1 回だけ、または継続的に、こちらで受信します。'
+Transfer: 他のメールボックスを受信
+'Password of this mailbox': このメールボックスのパスワード
+'Leave empty to keep it.': 空欄のままにすると変更されません。
+'Encrypted with a key that only your password opens: it cannot be read from our servers while you are away.': パスワードを知っている人だけが開ける鍵で暗号化されます。ご不在の間は、当社のサーバーからは読み取れません。
+'How it looks here': ここでの表示
+'e.g. Work': '例: 仕事'
+Servers: サーバー
+'User name': ユーザー名
+'Usually the whole address.': 通常はアドレス全体です。
+'Receiving server (IMAP)': '受信サーバー (IMAP)'
+Port: ポート
+'Sending server (SMTP)': '送信サーバー (SMTP)'
+Connect: 接続
+'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.': 'このプロバイダーは専用のサインインページしか受け付けないか、IMAP に対応していません。現時点では接続できません。'
+'This provider wants a password made for applications: create one in its security settings, and use it here.': このプロバイダーでは、アプリ用のパスワードが必要です。プロバイダーのセキュリティ設定で作成し、ここで使ってください。
+'{name} is connected': '{name} に接続しました'
+'{name} is no longer connected. Its messages stay at its provider.': '{name} は接続されなくなりました。メッセージはプロバイダー側に残ります。'
+'Enter the password of this mailbox.': このメールボックスのパスワードを入力してください。
+'This is your own mailbox.': これはご自身のメールボックスです。
+'This mailbox is already connected.': このメールボックスはすでに接続されています。
+'Mailbox connected': メールボックスを接続しました
+'The mailbox {address} was connected to your account.': 'メールボックス {address} がアカウントに接続されました。'
+'The server refused this password. Some providers want a password made for applications.': サーバーがこのパスワードを拒否しました。アプリ用のパスワードが必要なプロバイダーもあります。
+'The IMAP server does not answer. Check its name and port.': 'IMAP サーバーが応答しません。名前とポートを確認してください。'
+'This server does not exist.': このサーバーは存在しません。
+'This server cannot be used.': このサーバーは使用できません。
+'Enter the name of a server.': サーバー名を入力してください。
+'IMAP uses port 993 or 143.': 'IMAP はポート 993 または 143 を使います。'
+'SMTP uses port 465 or 587.': 'SMTP はポート 465 または 587 を使います。'
+'This mailbox refused its password. Enter it again.': このメールボックスがパスワードを拒否しました。もう一度入力してください。
+'Your password was reset: enter the password of this mailbox again.': パスワードがリセットされました。このメールボックスのパスワードをもう一度入力してください。
+'The server of this mailbox does not answer. Try again in a moment.': このメールボックスのサーバーが応答しません。しばらくしてからもう一度お試しください。
+'Enter the password': パスワードを入力
+'Try again': 再試行
+'Back to my mailbox': 自分のメールボックスに戻る
+'This mailbox has no sending server. Add one in Settings › Mailboxes.': 'このメールボックスには送信サーバーがありません。設定 › メールボックスで追加してください。'
+'Copy another mailbox into this one: folders, dates, read state. Nothing is deleted over there, and nothing is copied twice.': 他のメールボックスの内容を、フォルダー、日付、既読状態ごとこちらにコピーします。元のメールは削除されず、二重にコピーされることもありません。
+'Transfers are not available on this service.': このサービスでは、他のメールボックスの受信は利用できません。
+'New transfer': 他のメールボックスを受信
+'Address of the other mailbox': 他のメールボックスのアドレス
+'Finished: {copied} copied, {skipped} already here': '完了: {copied} 件をコピー、{skipped} 件は取り込み済み'
+Paused: 一時停止中
+'Up to date. New messages arrive every {n} minutes.': '最新の状態です。新着メッセージは {n, plural, other {# 分}}ごとに届きます。'
+Starting…: 開始中…
+'{seen} of {total}': '{total} 件中 {seen} 件'
+Pause: 一時停止
+Stop: 停止
+Resume: 再開
+'What to bring': 取り込む範囲
+'All of them': すべて
+'Of the last 3 months': '直近 3 か月'
+'Of the last year': '直近 1 年'
+'Of the last 3 years': '直近 3 年'
+'Label them with their address': 元のアドレスをラベルとして付ける
+'To tell them apart, and find them all again.': 区別しやすくなり、まとめて探せます。
+'Keep bringing new messages': 新着メッセージを取り込み続ける
+'Every 5 minutes, until you stop it.': '停止するまで、5 分ごとに取り込みます。'
+'Bringing new messages continuously is part of another plan.': 新着メッセージの継続的な取り込みは、別のプランで利用できます。
+'A transfer works while you are away, so its passwords are kept encrypted on the server until it ends, then erased.': 不在の間もメッセージを受信するため、パスワードはサーバー上で保護された状態で保管され、停止すると消去されます。
+'Start the transfer': 転送を開始
+'Transfer started': 受信を開始しました
+'A transfer of {address} into your mailbox was started.': 'メールボックスが {address} を受信するようになりました。'
+'Transfer finished: {address}': '{address}: すべて受信しました'
+'{copied} messages of {address} were copied here; {skipped} were already here.': '{address} の {copied} 件のメッセージをコピーしました。{skipped} 件は取り込み済みでした。'
+'Transfer stopped: {address}': '{address}: 受信を停止しました'
+'The transfer of {address} stopped. Open Settings › Transfer to see why and resume it.': '{address} の受信が停止しました。設定 › 他のメールボックスを受信を開いて、原因を確認し、再開してください。'
+'This mailbox is already being transferred.': このメールボックスはすでにこちらで受信しています。
+'The source mailbox is no longer connected.': 元のメールボックスは接続されなくなりました。
+'Continuous transfers are not part of your plan any more.': ご利用のプランには、この継続的な受信は含まれなくなりました。
+'One of the mailboxes refused its password.': いずれかのメールボックスがパスワードを拒否しました。
+'Your mailbox is full. Free some space, then resume.': メールボックスがいっぱいです。空き容量を増やしてから再開してください。
+'A server does not answer.': サーバーが応答しません。
+'A server does not answer. Trying again soon.': サーバーが応答しません。まもなく再試行します。
+Plan: プラン
+Plans: プラン
+'What your account includes.': アカウントに含まれる内容です。
+'This service has no plans: everything is included.': このサービスにはプランがありません。すべての機能が含まれています。
+'Payments are in test mode: no money is taken.': 決済はテストモードです。請求は発生しません。
+'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.': 'ありがとうございます。決済が確認され次第、プランが更新されます (通常は 1 分以内)。'
+'Offered until {date}.': '{date} まで無料で利用できます。'
+'Offered by the people who run this service.': このサービスの運営者から提供されています。
+'Cancelled: it ends on {date}.': '解約済み: {date} に終了します。'
+'The last payment was refused. Check your card.': 前回のお支払いが拒否されました。カードをご確認ください。
+'Next payment on {date}.': '次回のお支払い: {date}。'
+'Card, invoices, change of plan': カード、請求書、プラン変更
+'Keep my subscription': サブスクリプションを継続
+'Cancel the subscription': サブスクリプションを解約
+'Withdraw from the contract': 契約を撤回
+'Change plan': プランを変更
+'Payment is not open yet. Ask the people who run this service.': 決済はまだ開始されていません。このサービスの運営者にお問い合わせください。
+Payment: お支払い
+'per year': 年額
+'per month': 月額
+'I accept the': 私は
+'terms of sale': 販売条件
+', and ask for the service to start now. I can withdraw within 14 days.': 'に同意し、サービスをすぐに開始するよう依頼します。14 日以内であれば撤回できます。'
+'Subscribe and pay': 申し込んで支払う
+'Subscribed on': 申込日
+Effect: 反映時期
+'Today. You are refunded by the same means within 14 days.': '今日です。14 日以内に、同じ方法で返金されます。'
+'On {date}. You keep your plan until then; nothing more is taken.': '{date} です。それまでプランは使え、追加の請求はありません。'
+'Your mailbox and messages stay. Other mailboxes beyond the free plan close, without being erased.': メールボックスとメッセージは残ります。無料プランを超える他のメールボックスは、消去されずに閉じられます。
+'Confirm the withdrawal': 撤回を確定
+'Notify the cancellation': 解約を通知
+'Your cancellation is recorded. A confirmation was sent to your mailbox.': 解約を受け付けました。確認メールをメールボックスに送信しました。
+'Your withdrawal is recorded. A confirmation was sent to your mailbox.': 撤回を受け付けました。確認メールをメールボックスに送信しました。
+'Your subscription goes on.': サブスクリプションは継続されます。
+'Accept the terms of sale to continue.': 続けるには販売条件に同意してください。
+'Payment is not available.': 決済は利用できません。
+'The payment service does not answer. Try again in a moment.': 決済サービスが応答しません。しばらくしてからもう一度お試しください。
+'This plan cannot be bought.': このプランは購入できません。
+'No payment yet.': まだお支払いがありません。
+'No subscription.': サブスクリプションはありません。
+'Payment failed.': お支払いに失敗しました。
+'The 14 days to withdraw are over. You can cancel instead.': '撤回できる 14 日間が過ぎました。代わりに解約できます。'
+'Your subscription is cancelled': サブスクリプションを解約しました
+'Your subscription will not be renewed. You keep your plan until {date}. This message confirms that we received your cancellation.': 'サブスクリプションは更新されません。{date} までプランをご利用いただけます。このメッセージは、解約を受け付けたことをお知らせするものです。'
+'Your withdrawal was received': 撤回を受け付けました
+'You withdrew from your subscription. It is ended, and you will be refunded by the same means within 14 days. This message confirms that we received your request.': 'サブスクリプションを撤回しました。サブスクリプションは終了し、14 日以内に同じ方法で返金されます。このメッセージは、お申し出を受け付けたことをお知らせするものです。'
+'Payment refused': お支払いが拒否されました
+'The payment of your subscription was refused. Check your card in Settings › Plan; it will be tried again.': 'サブスクリプションのお支払いが拒否されました。設定 › プランでカードをご確認ください。再度、決済を試みます。'
+'This account pays for its plan: change it in Stripe.': 'このアカウントはプランの料金を支払い済みです。変更は Stripe で行ってください。'
+'{size} of storage': 'ストレージ {size}'
+'{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}': '{n, plural, =0 {他のメールボックスなし} other {他のメールボックス # 個}}'
+'Continuous transfers': 継続的な転送
+'One-time transfers': '1 回限りの転送'
+'API and AI assistants': 'API と AI アシスタント'
+'For one mailbox.': 'メールボックス 1 つ向け。'
+'For several addresses, kept apart.': 複数のアドレスを、分けて使いたい方向け。
+'For those who live in their mail.': メールを生活の中心にしている方向け。
+'What accounts include, and for how much.': アカウントに含まれる内容と、その料金を設定します。
+'Use plans': プランを使う
+'Without plans, every account can do everything.': プランがない場合は、すべてのアカウントがすべての機能を使えます。
+Currency: 通貨
+'Stripe is connected, in test mode: no money is taken.': 'Stripe に接続済み (テストモード)。請求は発生しません。'
+'Stripe is connected.': 'Stripe に接続済みです。'
+'Stripe is not connected (STRIPE_SECRET_KEY): plans can only be given.': 'Stripe に接続されていません (STRIPE_SECRET_KEY)。プランは付与のみ可能です。'
+'How to connect it': 接続方法
+Monthly: 月額
+Yearly: 年額
+Hidden: 非表示
+Default: 既定
+'On sale': 販売中
+'No Stripe price': 'Stripe の価格なし'
+'No plan yet: turn plans on to get a start.': プランはまだありません。プランをオンにして始めましょう。
+'New plan': 新規プラン
+'Give a plan': プランを付与
+'None (free)': 'なし (無料)'
+Until: 期限
+Give: 付与
+given: 付与済み
+cancelled: 解約済み
+'Price per month ({currency}, tax included)': '月額料金 ({currency}、税込)'
+'Price per year ({currency}, tax included)': '年額料金 ({currency}、税込)'
+'Stripe price, monthly': 'Stripe の価格 (月額)'
+'Stripe price, yearly': 'Stripe の価格 (年額)'
+'Storage (MB)': 'ストレージ (MB)'
+'Other mailboxes': 他のメールボックス
+Order: 並び順
+Highlighted: 強調表示
+Offered: 提供
+'Prices shown here must match those of Stripe, which takes the payment. A price change does not apply to current subscriptions.': 'ここに表示する価格は、決済を行う Stripe の価格と一致させてください。価格を変更しても、現在のサブスクリプションには適用されません。'
+'Unknown currency.': 不明な通貨です。
+Legal: 法的情報
+'Who runs this service. These details complete the legal pages.': このサービスの運営者の情報です。これらの情報は、法的ページに反映されます。
+'See them': 表示
+'The texts are a serious start written for a French operator, not legal advice: have them read by a lawyer before opening the service or selling plans.': 文面はフランスの事業者向けにまとめた基本案であり、法的助言ではありません。サービスの公開やプランの販売を始める前に、弁護士の確認を受けてください。
+'Name of the person or company': 個人または会社の名称
+'Legal form, capital, registration, VAT': 法的形態、資本金、登記、VAT
+'Postal address': 所在地
+'Publication director': 発行責任者
+'Host: name, address, phone': 'ホスティング事業者: 名称、住所、電話番号'
+'Consumer mediator: name, website': '消費者調停人: 名称、ウェブサイト'
+'Law of the contract': 契約の準拠法
+'One of these texts is too long.': いずれかの文章が長すぎます。
+'The plan of this account does not include the API.': 'このアカウントのプランには API が含まれていません。'
+'Your account': アカウント
+'Running the service': サービスの運営
+Help: ヘルプ
+'Help centre': ヘルプセンター
+Product: 製品
+Presentation: 概要
+'Move here': 他のメールボックスを受信
+'What is new': 最新情報
+'Getting started': はじめに
+'Solve a problem': 問題を解決
+'Mail programs': メールソフト
+Examples: 使用例
+'Host it yourself': 自分でホスティング
+'Legal notice': 法的表示
+'Terms of use': 利用規約
+Privacy: プライバシー
+Cookies: Cookie
+'Acceptable use': 利用ポリシー
+'Terms of sale': 販売条件
+'Cancel a contract': 契約を解約
+Withdraw: 撤回
+'Search the documentation': ドキュメントを検索
+'Describe your problem, in your own words': 困っていることを、自分の言葉で入力してください
+Answers: 回答
+'Guides, answers to common problems, API documentation.': 'ガイド、よくある問題への回答、API ドキュメント。'
+'How can we help?': 'お困りですか?'
+'{n, plural, =0 {No answer} one {# answer} other {# answers}} for “{query}”': '「{query}」の検索結果: {n, plural, =0 {回答なし} other {# 件の回答}}'
+'Try fewer words, or other ones. You can also browse the subjects below.': キーワードを減らすか、別の言葉でお試しください。下のトピックから探すこともできます。
+'Or write to': または、こちらまで
+'Common questions': よくある質問
+'I cannot sign in': サインインできない
+'I lost my phone': スマートフォンをなくした
+'An expected message does not arrive': 届くはずのメッセージが届かない
+'Move my mail here': メールをこちらに移行する
+'Connect another mailbox': 他のメールボックスを接続
+'Use Thunderbird or a phone': 'Thunderbird やスマートフォンを使う'
+'Delete thousands of messages': 数千件のメッセージを削除
+'Someone entered my account': 他の人にアカウントに入られました
+'Other pages': その他のページ
+Previous: 前へ
+Next: 次へ
+'for good': 完全に
+'per month, paid yearly ({price})': '月額 (年払い {price})'
+'My plan': マイプラン
+Choose: 選択
+'Create a free account': 無料アカウントを作成
+'Start free, upgrade later': 無料で始めて、あとからアップグレード
+'A free mailbox, and plans for those who need more: storage, other mailboxes, transfers.': 無料のメールボックスと、容量や他のメールボックスが必要な方向けのプランがあります。
+'Free to use. Paid to do more.': 無料で使えて、有料でさらに広がります。
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.': 全員が同じメールボックスを使えます。セキュリティもプライバシーも同じで、広告はありません。プランでは容量とメールボックスが増えます。
+'Prices include tax. 14 days to change your mind, fully refunded. Cancelled in two clicks.': '価格は税込です。14 日以内なら気が変わっても全額返金。解約は 2 クリックで完了します。'
+'Payment is not open yet.': 決済はまだ開始されていません。
+'In detail': 詳細
+'Other mailboxes, each apart': '他のメールボックス (それぞれ独立)'
+'Transfer from another provider': 他のプロバイダーからの移行
+'Once or continuously': '1 回のみ、または継続'
+Once: '1 回のみ'
+'Messages sent per hour': '1 時間あたりの送信メッセージ数'
+'Yes': あり
+'No': なし
+'Two-step verification and application passwords': '2 段階認証とアプリパスワード'
+'Clean-up, filters, labels, your own themes': 整理、フィルター、ラベル、オリジナルテーマ
+'Any mail program (IMAP, SMTP)': 'あらゆるメールソフト (IMAP、SMTP)'
+'Full export at any time': いつでもすべてをエクスポート
+'No advertising, no trackers': 広告もトラッカーもなし
+'What happens when I reach my storage?': 'ストレージの上限に達するとどうなりますか?'
+'You are warned before. Then new messages are refused until you free some room; nothing is erased.': 事前に警告されます。その後は、空き容量を作るまで新着メッセージが拒否されますが、何も消去されません。
+'And if I stop paying?': '支払いをやめたらどうなりますか?'
+'Your mailbox and messages stay, on the free plan. Other mailboxes beyond it close without being erased.': メールボックスとメッセージは無料プランのまま残ります。それを超える他のメールボックスは、消去されずに閉じられます。
+'Why can the free plan be generous?': '無料プランはなぜ充実しているのですか?'
+'Messages are compressed on disk without any loss, so a mailbox takes less room than what it holds. And paid plans keep the service going, not advertising.': メッセージはディスク上で無劣化圧縮されるため、実際の内容より少ない容量で済みます。サービスの運営費は広告ではなく、有料プランでまかなっています。
+'Who sees my card?': 'カード情報は誰に見えますか?'
+'Only Stripe, which takes the payment. Its number never reaches us.': '決済を処理する Stripe だけです。カード番号が当社に届くことはありません。'
+'Withdraw within 14 days.': '14 日以内なら撤回できます。'
+'Cancel a subscription.': サブスクリプションを解約します。
+'Withdraw from a contract': 契約を撤回
+'Your request is recorded. A confirmation was sent to you.': リクエストを受け付けました。確認メールをお送りしました。
+'Within 14 days of subscribing, without giving a reason.': '申し込みから 14 日以内なら、理由を問わず撤回できます。'
+'It takes effect at the end of the paid period.': 有料期間の終了時に反映されます。
+'to do it at once, or send this form.': すぐに手続きするか、このフォームを送信してください。
+'Your name': お名前
+'Address of the account': アカウントのアドレス
+'Where to confirm': 確認の送信先
+'Fill in every field.': すべての項目を入力してください。
+'Write to the people who run this service: their address is in the legal notice.': このサービスの運営者にご連絡ください。連絡先は法的表示に記載されています。
+'The message could not be sent. Try again in a moment.': メッセージを送信できませんでした。しばらくしてからもう一度お試しください。
+'Your cancellation was received': 解約を受け付けました
+'Free, without a card. {size} to start.': '無料、カード不要。最初から {size} 使えます。'
+'tracker, advertisement or file from another site': トラッカー、広告、外部サイトのファイル
+'of your mail in one archive, whenever you like': 'のメールを、いつでも 1 つのアーカイブに'
+'for your programs, API and MCP for the others': 'プログラム向けの API、その他向けの MCP'
+'2 steps': '2 段階'
+'to open your account, and your keys stay yours': アカウントを開くために使い、鍵は常にあなたのものです
+'Several addresses. Never mixed.': 複数のアドレスを、混ぜずに。
+'Connect your work, your association, your own server. Each mailbox opens in its own space, with its own colour, contacts, signature and theme. You cannot answer from the wrong address: the space decides.': 仕事用、団体用、自分のサーバーを接続できます。メールボックスはそれぞれ専用のスペースで開き、色、連絡先、署名、テーマも別々です。間違ったアドレスから返信することはありません。スペースが決めてくれます。
+'How spaces work': スペースのしくみ
+'A connected mailbox in its own space, with its colour': 色分けされた専用スペースにある、接続済みのメールボックス
+'Move in without losing anything.': 何も失わずに引っ越し。
+'Give the address of your current mailbox: messages, folders, dates and read state are copied while you do something else. Nothing is deleted over there. Keep it running, and new messages keep arriving.': 現在のメールボックスのアドレスを入力してください。ほかの作業をしている間に、メッセージ、フォルダー、日付、既読状態がコピーされます。元のメールは削除されません。そのまま使い続ければ、新着メッセージも届き続けます。
+'Servers are found by themselves.': サーバーは自動で見つかります。
+'Everything, or the last months.': すべてでも、直近数か月でも。
+'That is all': これで完了
+'A message tells you when it is done.': 完了すると、メッセージでお知らせします。
+'Compare in detail': 詳しく比較
+'terms of use': 利用規約
+'and have read the': に同意し、
+'privacy policy': プライバシーポリシー
+'Accept the terms of use to continue.': 続けるには利用規約に同意してください。
+'{n} messages sent per hour': '{n, plural, other {1 時間あたり # 件のメッセージを送信}}'
+'Messages weigh {stored} and take {disk} on disk, compressed without loss.': 'メッセージの合計サイズは {stored} で、ディスク上では無劣化圧縮により {disk} です。'
+'{n} % saved.': '{n} % 節約できました。'
+'Free some room': 空き容量を増やす
+'More storage': ストレージを増やす
+Free: 無料
+'Unlock your messages': メッセージのロックを解除
+'Your password was reset by someone else than you. Your messages are encrypted: whoever reset it cannot read them, and only you can open them.': あなた以外の誰かがパスワードをリセットしました。メッセージは暗号化されているため、リセットした人は読めません。開けるのはあなただけです。
+'Recovery key, or former password': リカバリーキーまたは以前のパスワード
+Unlock: ロックを解除
+'I have neither': どちらもない
+'You can start again with new keys: you will receive and send as before, but the messages of until now will never be readable again, by anyone.': 新しい鍵でやり直せます。これまでどおり送受信できますが、これまでのメッセージは誰にも二度と読めなくなります。
+'Give up the old messages': 以前のメッセージをあきらめる
+'Type your address to confirm.': 確認のため、アドレスを入力してください。
+'This is neither your recovery key nor your former password.': リカバリーキーでも以前のパスワードでもありません。
+'New encryption keys': 新しい暗号化キー
+'Your account has new encryption keys. Messages received before can no longer be read.': アカウントに新しい暗号化キーが作成されました。以前に受信したメッセージは読めなくなります。
+'Messages unlocked': メッセージのロックを解除しました
+'Your messages were unlocked after a change of password.': パスワードの変更後、メッセージのロックが解除されました。
+'New recovery key': 新しいリカバリーキー
+'A recovery key of your messages was created. A former one no longer works.': メッセージのリカバリーキーが作成されました。以前のキーは使えなくなります。
+'Recovery key of your messages': メッセージのリカバリーキー
+'Write it down, away from this computer. If your password is ever reset, it is the only way to read your messages again. It will not be shown again.': このコンピューターとは別の場所に書き留めてください。パスワードがリセットされた場合、メッセージを再び読む唯一の方法になります。再表示されません。
+'Encryption of your messages': メッセージの暗号化
+'Each message is encrypted for you when it arrives. Only your password, your application passwords and your recovery key open them: the people who run this service cannot read them, even if asked to.': メッセージは、届いた時点であなた用に暗号化されます。開けるのは、あなたのパスワード、アプリパスワード、リカバリーキーだけです。このサービスの運営者は、求められても読むことができません。
+'How it works, and its limits': しくみと制限
+'Create your recovery key now. Without it, a forgotten password means losing every message.': 今すぐリカバリーキーを作成してください。作成しないと、パスワードを忘れたときにすべてのメッセージを失います。
+'Create a new recovery key? The former one will stop working.': '新しいリカバリーキーを作成しますか? 以前のキーは使えなくなります。'
+'Create my recovery key': リカバリーキーを作成
+'Created on {date}': '{date} に作成'
+'Keep your recovery key safe, or a forgotten password means losing every message.': リカバリーキーを安全に保管してください。ないと、パスワードを忘れたときにすべてのメッセージを失います。
+'Create it': 作成する
+'Their messages stay locked until they give their recovery key or former password.': リカバリーキーか以前のパスワードが入力されるまで、メッセージはロックされたままです。
+locked: メッセージがロックされています。先にロックを解除してください。
+'Send later': 送信予約
+'Snooze messages': スヌーズ
+'Misleading links': 紛らわしいリンク
+'Write now, and choose the day and time your message leaves.': 今書いて、メッセージを送る日時を選べます。
+'Put a message aside: it comes back to Inbox, unread, when you chose.': メッセージを保留にすると、指定した日時に未読の状態で受信トレイに戻ります。
+'A warning above messages whose links lead elsewhere than what they show.': 表示されている内容と異なる場所に移動するリンクがあるメッセージの上に、警告を表示します。
+'Choose a moment to come.': 日時を指定してください。
+'At most one year ahead.': '最長 1 年先まで指定できます。'
+'This evening': 今晩
+'Tomorrow morning': 明日の朝
+'Monday morning': 月曜日の朝
+'At most {n} messages can wait.': '待機できるメッセージは最大 {n} 件です。'
+'A message sent later is limited to {n} MB.': '送信予約のメッセージは {n} MB までです。'
+'This message cannot be read any more.': このメッセージは読めなくなりました。
+'A scheduled message was not sent': 予約したメッセージが送信されませんでした
+'A message you had scheduled could not be sent. You will find it in Scheduled.': 予約したメッセージを送信できませんでした。「送信予約済み」に入っています。
+'Sending later is not available.': 送信予約は利用できません。
+'Message scheduled': メッセージを予約しました
+Beta: ベータ
+'Another moment': 別の日時
+Schedule: 予約
+Scheduled: 送信予約済み
+'They leave by themselves, even when you are not here. Until then they are kept sealed on the server, which has to be able to send them.': ご不在でも自動で送信されます。それまでは、送信できるよう、サーバー上で保護された状態で保管されます。
+'Cancel sending': 送信をキャンセル
+'Nothing is waiting. Choose “Send later” when you write a message.': 待機中のものはありません。メッセージを書くときに「送信予約」を選んでください。
+'Cancelled: the message is in Drafts.': キャンセルしました。メッセージは下書きにあります。
+'Too late: this message is leaving.': 間に合いませんでした。このメッセージは送信中です。
+'It may have left: look in Sent before sending it again.': すでに送信された可能性があります。もう一度送る前に、送信済みを確認してください。
+done.snoozed: '{n, plural, other {# 件のメッセージをスヌーズしました}}'
+Snooze: スヌーズ
+'Snooze until': スヌーズ期限
+folder.Snoozed: スヌーズ中
+'Some links of this message lead elsewhere than what they show:': 'このメッセージには、表示されている内容と異なる場所に移動するリンクがあります:'
+'“{shown}” opens {real}': '「{shown}」は {real} を開きます'
+'The changes that matter, day by day.': 重要な変更を、日ごとにお知らせします。
+New: 新機能
+Improved: 改善
+Fixed: 修正
+Important: 重要
+Dates: 日付
+'Go to a date': 日付へ移動
+'Nothing on the day you chose: these are the closest notes.': 指定した日にはありません。最も近いお知らせです。
+'Nothing yet.': まだありません。
+'There is something new': 新着情報があります
+'Release notes': リリースノート
+'Short notes that every user can read, day by day.': すべてのユーザーが読める短いお知らせを、日ごとに掲載します。
+'Show the notes of the software': ソフトウェアのリリースノートを表示
+'Those that come with each version, besides yours.': ご利用中のもの以外に、各バージョンに付属するものです。
+'Your notes': 自分のノート
+'not shown yet': まだ表示されていません
+'Delete this note?': 'このノートを削除しますか?'
+'No note yet.': ノートはまだありません。
+'New note': 新規ノート
+'Change the note': ノートを編集
+'A date to come: shown from that day.': '今後の日付: その日から表示されます。'
+Kind: 種類
+'Title in French': 'タイトル (フランス語)'
+'Title in English': 'タイトル (英語)'
+'Description in French': '説明 (フランス語)'
+'Description in English': '説明 (英語)'
+'Without English, the French text is shown to everyone.': 英語がない場合は、フランス語の文章がすべての人に表示されます。
+Experimental: 試験的
+'Experimental tools': 試験的なツール
+'Still being tried out: they may change or go away. Turn on what you like.': まだ試用中のため、変更や廃止の可能性があります。気に入ったものをオンにしてください。
+'Your plan does not include these tools.': ご利用のプランには、これらのツールは含まれていません。
+'No experimental tool at the moment.': 現在、試験的なツールはありません。
+'Offered to the plans that include them. Each user can turn them on or off.': 対象のプランで提供されます。各ユーザーがオン・オフを切り替えられます。
+'Off for everyone': 全員オフ
+'Available, off by default': 利用可、既定はオフ
+'Available, on by default': 利用可、既定はオン
+'With plans, hours, days and months are set in each plan; the limit per minute applies to all.': 'プランがある場合、時間・日・月ごとの上限は各プランで設定し、1 分あたりの上限はすべてに適用されます。'
+'Requests per hour': '1 時間あたりのリクエスト数'
+'Requests per month': '1 か月あたりのリクエスト数'
+'Requests per day': '1 日あたりのリクエスト数'
+'API requests per hour': '1 時間あたりの API リクエスト数'
+'API requests per day': '1 日あたりの API リクエスト数'
+'API requests per month': '1 か月あたりの API リクエスト数'
+'Mailboxes received continuously': 継続的に受信するメールボックス
+'Mailboxes received here continuously': ここで継続的に受信するメールボックス
+'{size} of storage, encrypted': '暗号化されたストレージ {size}'
+'{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}': '{n, plural, other {ここで継続的に受信するメールボックス # 個}}'
+'API: {hour} requests per hour, {day} per day, {month} per month': 'API: 1 時間あたり {hour} 件、1 日あたり {day} 件、1 か月あたり {month} 件'
+'Copy of another mailbox, once': '他のメールボックスのコピー (1 回のみ)'
+Unlimited: 無制限
+'Messages encrypted: not even we can read them': '保存されたメッセージは暗号化: 当社でも読めません'
+'Back to administration': 管理に戻る
+'Back to settings': 設定に戻る
+'Back to contacts': 連絡先に戻る
+'Back to help': ヘルプに戻る
+'Move all to Trash ({n})': 'すべてゴミ箱に移動 ({n})'
+'Move the {n} messages of {folder} to Trash?': '{folder} の {n} 件のメッセージをゴミ箱に移動しますか?'
+'Only Trash can be emptied.': 空にできるのはゴミ箱だけです。
+'Keep receiving its messages here': メッセージをこちらで受信し続ける
+'New messages arrive every 2 minutes, until you stop it.': '新着メッセージは、停止するまで 2 分ごとに届きます。'
+'Your plan already receives {n, plural, one {# mailbox} other {# mailboxes}} continuously: this one will be copied once.': 'ご利用のプランでは、すでに {n, plural, other {# 個のメールボックス}}を継続的に受信しています。このメールボックスは 1 回だけコピーされます。'
+'Connect and receive': 接続して受信
+'Receive from another mailbox': 他のメールボックスを受信
+'Connect a mailbox': メールボックスを接続
+'Connect another mailbox: what it holds is copied here, and its new messages keep arriving. Nothing is deleted over there, and nothing is copied twice.': 他のメールボックスを接続すると、その内容がこちらにコピーされ、新着メッセージも届き続けます。元のメールは削除されず、二重にコピーされることもありません。
+'For one mailbox, and one more.': 'メールボックス 1 つ + 追加で 1 つ。'
+'No other mailbox': 他のメールボックスなし
+'At most {n} requests': '最大 {n} リクエスト'
+'Sign in with a passkey': パスキーでサインイン
+'Use a passkey': パスキーを使う
+Passkeys: パスキー
+'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.': 指紋、顔、またはデバイスのコードでサインインでき、パスワードは不要です。暗号化されたメッセージのロック解除にも使えます。
+'How it works': しくみ
+'used on {date}': '{date} に使用'
+'never used': 未使用
+'Remove this passkey?': 'このパスキーを削除しますか?'
+'Name of the passkey': パスキーの名前
+'Name: my phone, my laptop…': '名前: 自分のスマートフォン、ノートパソコン…'
+'Create a passkey': パスキーを作成
+'Passkey created': パスキーを作成しました
+'Passkey removed': パスキーを削除しました
+'New passkey': 新しいパスキー
+'A passkey was added to your account. It signs in without your password.': アカウントにパスキーが追加されました。パスワードなしでサインインできます。
+'A passkey was removed from your account.': アカウントからパスキーが削除されました。
+'You have too many passkeys: remove one first.': 'パスキーが多すぎます。先に 1 つ削除してください。'
+'This passkey was refused.': このパスキーは拒否されました。
+'This passkey is already known.': このパスキーはすでに登録されています。
+'This passkey is not known here: it may have been removed.': このパスキーはここに登録されていません。削除された可能性があります。
+'This passkey cannot open your messages any more: sign in with your password and create it again.': このパスキーでは、もうメッセージを開けません。パスワードでサインインし、パスキーを作成し直してください。
+'This took too long. Try again.': 時間がかかりすぎました。もう一度お試しください。
+'This passkey is of another account.': このパスキーは別のアカウントのものです。
+'Passkeys are not available.': パスキーは利用できません。
+'Your messages are locked: unlock them first.': メッセージがロックされています。先にロックを解除してください。
+'This account is closed or suspended.': このアカウントは閉鎖または停止されています。
+Included: 含まれる
+'Not included': 含まれない
+Explanation: 説明
+'Room for your messages and their attachments. They are compressed and encrypted for you alone.': メッセージと添付ファイルを保存する容量です。圧縮され、あなただけのために暗号化されます。
+'Open your other addresses (Gmail, work…) here, each in its own space with its contacts and settings.': '他のアドレス (Gmail、仕事用など) をここで開けます。それぞれ専用のスペースで、連絡先も設定も別々です。'
+'The messages of another mailbox are copied into this one, and new ones keep arriving every 2 minutes.': '他のメールボックスのメッセージがこちらにコピーされ、新着メッセージも 2 分ごとに届き続けます。'
+'A limit against abuse: ordinary use never reaches it.': 不正利用を防ぐための制限です。通常の使い方では上限に達しません。
+'For developers and AI assistants: how many times programs can ask your mailbox for something.': '開発者と AI アシスタント向け: プログラムがメールボックスにリクエストできる回数です。'
+'The same, over 24 hours. Every answer of the API says what is left.': '同じ内容を、24 時間あたりで設定します。API の応答ごとに、残りの回数が示されます。'
+'The same, over 30 days.': '同じ内容を、30 日あたりで設定します。'
+'New tools before everyone else: send later, snooze, warning on misleading links. Each one is turned on or off in the settings.': '一般公開より先に新しいツールを使えます: 送信予約、スヌーズ、紛らわしいリンクの警告。設定でそれぞれオン・オフを切り替えられます。'
+'To move here: folders, dates and read state are kept. As many times as you like.': こちらへ移行するために使います。フォルダー、日付、既読状態が保たれ、何度でも実行できます。
+'Each message is encrypted when it arrives. Only your password, your passkeys and your recovery key open it.': メッセージは、届いた時点で暗号化されます。開けるのは、あなたのパスワード、パスキー、リカバリーキーだけです。
+'Passkeys, two-step verification, application passwords': 'パスキー、2 段階認証、アプリパスワード'
+'Sign in without a password, ask for a code besides it, and give each mail program its own password.': パスワードなしでサインインしたり、追加でコードを求めたり、メールソフトごとに専用のパスワードを発行したりできます。
+'Sort by itself what arrives, delete thousands of messages at once, and choose or make your colours.': 届いたメールを自動で振り分け、数千件のメッセージをまとめて削除し、好きな色を選ぶことも作ることもできます。
+'Thunderbird, Apple Mail, Outlook, K-9…: your mailbox works in all of them.': 'Thunderbird、Apple Mail、Outlook、K-9 など、どれでもメールボックスが使えます。'
+'Download your messages, contacts and settings in open formats, whenever you want.': メッセージ、連絡先、設定を、いつでもオープンな形式でダウンロードできます。
+'Nothing is sold or analysed, and images that spy on you are blocked.': 何も販売されず、分析もされません。あなたを監視する画像はブロックされます。
+'Passkeys do not work on an IP address. On this computer, open:': 'パスキーは IP アドレスでは使えません。このコンピューターでは、次のアドレスを開いてください:'
+'Your messages': メッセージ
+'Encrypted for you on arrival. We cannot read or retrieve them, even if asked to.': 届いた時点であなた用に暗号化されます。当社は、求められても読むことも取り出すこともできません。
+'Your finger or your face opens your mailbox, and a fake site gets nothing.': 指紋や顔でメールボックスを開け、偽のサイトには何も渡りません。
+'Back to home': ホームに戻る
+'Temporary password of {address}': '{address} の仮パスワード'
+'Give it to its owner by a safe way. It will not be shown again.': 安全な方法で本人に渡してください。再表示されません。
+'To read their messages, they will need their recovery key, their former password or a passkey.': メッセージを読むには、リカバリーキー、以前のパスワード、またはパスキーが必要です。
+'Will be deleted on {date}': '{date} に削除されます'
+'See my plan': マイプランを見る
+'No account has this address.': このアドレスのアカウントはありません。
+'Accounts have this plan: give them another one first, or hide it.': このプランのアカウントがあります。先に別のプランを割り当てるか、このプランを非表示にしてください。
+'This is the plan of accounts without another: it stays.': これは、他のプランがないアカウントのプランです。削除できません。
+'Plan deleted': プランを削除しました
+'Delete the plan {name}?': 'プラン「{name}」を削除しますか?'
+'Delete this plan': このプランを削除
+'You can start again with new keys: you will receive and send as before, but the messages of until now leave your mailbox and will never be readable again, by anyone.': 新しい鍵でやり直せます。これまでどおり送受信できますが、これまでのメッセージはメールボックスから消え、誰にも二度と読めなくなります。
+'Each message is encrypted for you when it arrives. Only your password, your passkeys, your application passwords and tokens, and your recovery key open them: the people who run this service cannot read them, even if asked to.': メッセージは、届いた時点であなた用に暗号化されます。開けるのは、あなたのパスワード、パスキー、アプリパスワードとトークン、リカバリーキーだけです。このサービスの運営者は、求められても読むことができません。
+'Write it down, away from this computer. If your password is ever reset, it opens your messages again; otherwise only your former password or a passkey can. It will not be shown again.': このコンピューターとは別の場所に書き留めてください。パスワードがリセットされた場合は、これでメッセージを再び開けます。そうでない場合は、以前のパスワードかパスキーでのみ開けます。再表示されません。
+'Each message is encrypted when it arrives. Only you can open it, with your password, a passkey or your recovery key. The help says what this does not cover.': メッセージは、届いた時点で暗号化されます。開けるのは、パスワード、パスキー、リカバリーキーを持つあなただけです。対象外のものはヘルプで説明しています。
+'Still to do': 未完了
+'Complete the legal details: visitors see gaps in the legal pages.': 法的情報を入力してください。訪問者が、法的ページの空白を目にします。
+'Give a support address: people who are stuck have nobody to write to.': サポート用のアドレスを設定してください。困った人が連絡できる相手がいません。
+'Outgoing mail is off: check the DNS records, then allow it.': '送信メールがオフです。DNS レコードを確認してから、許可してください。'
+'Add to contacts': 連絡先に追加
+'Not known, searched as words: {list}': '未登録のため、単語として検索します: {list}'
+Without: なし
+Either: いずれか
+'You already have a token with this name.': この名前のトークンはすでにあります。
+Requests: リクエスト
+'For the account as a whole, whatever the number of tokens.': トークンの数にかかわらず、アカウント全体に対する上限です。
+'Limits of my plan': マイプランの上限
+'This minute': 'この 1 分間'
+'This hour': 'この 1 時間'
+'Over 24 hours': '24 時間あたり'
+'Over 30 days': '30 日あたり'
+'Revoke {name}? What uses it stops at once.': '{name} を無効にしますか? これを使っているものはすぐに停止します。'
+'All pages': すべてのページ
+done.changed: '{n, plural, other {# 件のメッセージを変更しました}}'
+'Draft moved to Trash': 下書きをゴミ箱に移動しました
+'Go to the content': 本文へ移動
+'Other messages being written': 作成中の他のメッセージ
+'This message was moved or deleted.': このメッセージは移動または削除されました。
+'You started an answer to this message.': このメッセージへの返信を作成し始めています。
+'Go on writing': 書き続ける
+'Your automatic reply is on.': 自動返信がオンです。
+'back on {date}': '{date} に復帰'
+'Block {address}? Its messages will go to Junk.': '{address} をブロックしますか? このアドレスからのメッセージは迷惑メールに入ります。'
+'Create your recovery key: without it, a forgotten password means losing every message.': リカバリーキーを作成してください。作成しないと、パスワードを忘れたときにすべてのメッセージを失います。
+Manage: 管理
+'Without the sign /': 「/」なし
+'Close menus, clear the selection': メニューを閉じて、選択を解除
+'In the list, they act on the lines selected, else on the one pointed at.': 一覧では、選択した行に対して実行されます。選択がない場合は、指しているメッセージが対象です。
+Daylight: デイライト
+Paper: ペーパー
+Meadow: メドウ
+Midnight: ミッドナイト
+Slate: スレート
+Aurora: オーロラ
+'Unknown device': 不明なデバイス
+name@example.org: name@example.org
+'And its limits': 制限
+'What encryption covers, and what it does not': 暗号化の対象と対象外
+'Encrypted for you on arrival. We cannot read or retrieve those stored, even if asked to.': 届いた時点であなた用に暗号化されます。保存済みのものは、求められても、当社には読むことも取り出すこともできません。
+'Put a message aside: it comes back to Inbox, unread, when you chose, while the mailbox is open here.': 'メッセージを保留にすると、指定した日時に未読の状態で受信トレイに戻ります (ここでメールボックスを開いている間)。'
+'Use 3 to 30 letters without accents, digits, dots or dashes.': 'アクセントなしの英字、数字、ドット、ハイフンを 3～30 文字で使ってください。'
+'Letters without accents, digits, dots or dashes.': アクセントなしの英字、数字、ドット、ハイフン。
+'Create the account first: your plan is offered right after you sign in.': 先にアカウントを作成してください。サインイン後すぐに、プランをご案内します。
+'Nobody can give it back to you: your messages are encrypted with it. You will be offered a recovery key.': 誰にも元に戻せません。メッセージはこれで暗号化されています。リカバリーキーをご案内します。
+'Sign in to open this page.': サインインしてこのページを開いてください。
+'Forgotten password?': 'パスワードをお忘れですか?'
+'I forgot my password': パスワードを忘れた
+'{n} others': 'ほか {n} 件'
+recovery-key: recovery-key
+'Save as a file': ファイルとして保存
+'I have kept it somewhere safe.': 安全な場所に保管しました。
+Done: 完了
+'Delete the recovery key? A forgotten password would then lose every message.': 'リカバリーキーを削除しますか? パスワードを忘れると、すべてのメッセージを失います。'
+'Delete the recovery key': リカバリーキーを削除
+'Recovery key deleted': リカバリーキーを削除しました
+'The recovery key of your messages was deleted.': メッセージのリカバリーキーを削除しました。
+'Why this page, and what to do': このページが表示された理由と対処法
+'Offered until {date}. After that, your account has the free plan: nothing is erased.': '{date} まで無料で提供されます。その後は無料プランになりますが、何も消去されません。'
+'You pay for no subscription: there is nothing to end.': 有料のサブスクリプションはありません。終了するものもありません。
+'to be checked: ': '要確認: '
+'Create it at {site}': '{site} で作成'
+'Welcome: four things to start well': 'ようこそ。始めるための 4 つのこと'
+'Bring my old messages here': 以前のメッセージをこちらに移す
+'Write my name and signature': 名前と署名を設定
+'Read my mail on my phone': スマートフォンでメールを読む
+'Put this away': これを閉じる
+'Block this sender? Its messages will go to Junk.': 'この送信者をブロックしますか? このアドレスからのメッセージは迷惑メールに入ります。'
+audit.account.create: アカウントを作成しました
+audit.account.password: パスワードをリセットしました
+audit.account.disable: アカウントを停止しました
+audit.account.enable: アカウントを再開しました
+audit.account.quota: ストレージを変更しました
+audit.account.delete: アカウントを削除しました
+audit.account.delete_request: 削除を申請しました
+audit.account.delete_cancel: 削除を取り消しました
+audit.account.reset_2fa: '2 段階認証を解除しました'
+audit.account.register: アカウントを登録しました
+audit.access.update: アクセスを変更しました
+audit.invitation.create: 招待を作成しました
+audit.invitation.revoke: 招待を無効にしました
+audit.blocklist.add: 送信者をブロックしました
+audit.blocklist.remove: 送信者のブロックを解除しました
+audit.server.settings: メールサーバーを変更しました
+audit.instance.branding: ブランディングを変更しました
+audit.legal.update: 法的情報を変更しました
+audit.plans.settings: プラン設定を変更しました
+audit.plan.save: プランを変更しました
+audit.plan.delete: プランを削除しました
+audit.plan.give: プランを付与しました
+audit.news.save: ノートを保存しました
+audit.news.delete: ノートを削除しました
+audit.keys.restart: 新しい暗号化キー
+audit.billing.cancel: サブスクリプションを解約しました
+audit.billing.resume: サブスクリプションを再開しました
+audit.billing.withdraw: 契約を撤回しました
+'Used ({n})': '使用済み ({n})'
+'Used by {address}': '{address} が使用'
+Day: 日
+'Download (CSV)': 'ダウンロード (CSV)'
+'{name} on {domain}.': '{domain} の {name}。'
+'Take the plan of {address} away?': '{address} のプランを取り消しますか?'
+'Take away': 取り消す
+'This person has a recovery key.': この人はリカバリーキーを持っています。
+'This person has no recovery key: warn them first.': この人はリカバリーキーを持っていません。先に知らせてください。
+'Note saved': ノートを保存しました
+'Delete the note “{title}”?': 'ノート「{title}」を削除しますか?'
+'Plain text: no bold, no links; new lines are kept.': 'プレーンテキスト: 太字やリンクは使えず、改行は保持されます。'
+'New features before everyone else, while they are being finished. Each one is turned on or off in the settings.': 開発中の新機能を、一般公開より先に使えます。設定でそれぞれオン・オフを切り替えられます。
+'The messages of another mailbox are copied into this one, and new ones keep arriving. The more often it looks, the sooner they are here.': 他のメールボックスのメッセージがこちらにコピーされ、新着メッセージも届き続けます。確認の頻度が高いほど、早く届きます。
+'{n, plural, one {# more address} other {# more addresses}} on this service': 'このサービスで追加のアドレス {n, plural, other {# 個}}'
+'More addresses on this service': このサービスの追加アドレス
+'Addresses of yours besides the main one, for shops, work or lists. All arrive in the same mailbox, and you can write from each.': メインのアドレスとは別に、買い物、仕事、リスト用などのアドレスを持てます。すべて同じメールボックスに届き、それぞれのアドレスから送信できます。
+'{n, plural, one {# mailbox received here} other {# mailboxes received here}}, {m, plural, one {every minute} other {every # minutes}}': 'ここで受信するメールボックス {n, plural, other {# 個}}、{m, plural, other {# 分ごと}}'
+'{n, plural, one {# filter} other {# filters}}': '{n, plural, other {# 件のフィルター}}'
+'Rules that sort by themselves what arrives: folder, label, star, forward.': 届いたメールを自動で振り分けるルールです。フォルダー、ラベル、スター、転送を設定できます。
+'They arrive': 届く間隔
+'{m, plural, one {every minute} other {every # minutes}}': '{m, plural, other {# 分ごと}}'
+'How can the free plan be free?': '無料プランはなぜ無料でいられるのですか?'
+'It is enough for one mailbox, with the same security as the others. Paid plans keep the service going, not advertising.': 'メールボックス 1 つには十分で、セキュリティは他のプランと同じです。サービスの運営費は広告ではなく、有料プランでまかなっています。'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room, addresses and mailboxes.': 全員が同じメールボックスを使えます。セキュリティもプライバシーも同じで、広告はありません。プランでは容量、アドレス、メールボックスが増えます。
+'For one mailbox, simply.': 'シンプルに、メールボックス 1 つ向け。'
+'Minutes between two receptions': '受信の間隔 (分)'
+'Other addresses': 他のアドレス
+'New messages keep arriving, until you stop it.': 新着メッセージは、停止するまで届き続けます。
+'Your plan has no room for another filter.': ご利用のプランでは、これ以上フィルターを追加できません。
+'Your plan has no room for another address.': ご利用のプランでは、これ以上アドレスを追加できません。
+'{address} no longer receives': '{address} は受信しなくなりました'
+'New address': 新しいアドレス
+'The address {address} was added to your account.': 'アドレス {address} がアカウントに追加されました。'
+'{address} is yours': '{address} はあなたのものです'
+Addresses: アドレス
+'Other addresses of yours: one for shops, one for work… All arrive in this mailbox, and you can write from each. One that gets too much mail can be given up.': メインとは別のアドレスです。買い物用、仕事用など。すべてこのメールボックスに届き、それぞれのアドレスから送信できます。メールが多すぎるアドレスは、手放すことができます。
+'Your main address': メインのアドレス
+'Since {date}': '{date} から'
+'Receives only: beyond your plan': '受信のみ: プランの上限を超えています'
+'Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.': '{address} を手放しますか? このアドレス宛てのメールは拒否され、あなたを含め、誰も二度と取得できません。'
+'Give up': 手放す
+'What for (a note for you)': '用途 (自分用のメモ)'
+'Create the address': アドレスを作成
+'{n} of {max} addresses used.': '{max} 個中 {n} 個のアドレスを使用中です。'
+'All the addresses of your plan are used.': ご利用のプランのアドレスをすべて使用しています。
+'Your plan has one address.': 'ご利用のプランにはアドレスが 1 つあります。'
+'Its messages are copied into this mailbox, then new ones keep arriving by themselves: everything in one place.': 'メッセージがこのメールボックスにコピーされ、新着メッセージも自動で届き続けます。すべてを 1 か所で扱えます。'
+'How long before a new message of those mailboxes shows here. The shorter, the sooner you see it.': それらのメールボックスの新着メッセージが、ここに表示されるまでの時間です。短いほど早く確認できます。
+'Room for your messages and their attachments. They are compressed without any loss, so more fits.': メッセージと添付ファイルを保存する容量です。無劣化圧縮のため、より多く保存できます。
+'How often they are checked': 確認の頻度
+'Clean-up, labels, your own themes': 整理、ラベル、オリジナルテーマ
+'Delete thousands of messages at once, group others by subject, and choose or make your colours.': 数千件のメッセージをまとめて削除し、件名ごとにグループ化し、好きな色を選ぶことも作ることもできます。
+'What another mailbox holds is copied into this one, then its new messages keep arriving by themselves. The plan says how often it is checked.': 他のメールボックスの内容がこちらにコピーされ、新着メッセージも自動で届き続けます。確認の頻度はプランによって決まります。
+'How much can be spread over a day, whatever the hour. Every answer says what is left.': '1 日あたりに使える合計量です。時間帯は問いません。応答ごとに、残りの量が示されます。'
+'The total over 30 days, for regular jobs such as a nightly backup.': '30 日間の合計です。夜間バックアップなど、定期的な処理向けです。'

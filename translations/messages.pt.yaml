@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Remover {name}'
+'Saved {time}': 'Guardado {time}'
+'Too large: {size} of {max} allowed': 'Demasiado grande: {size} de {max} permitidos'
+'Hard to read: {list}': 'Difícil de ler: {list}'
+'{n} selected': '{n} selecionadas'
+'1 new message': '1 nova mensagem'
+'{n} new messages': '{n} novas mensagens'
+'No answer. Try other words.': 'Sem resposta. Experimente outras palavras.'
+'This browser does not know passkeys.': 'Este navegador não suporta chaves de acesso.'
+'Passkeys need a domain name: they do not work on an IP address.': 'As chaves de acesso precisam de um nome de domínio: não funcionam num endereço IP.'
+'Cancelled, or no passkey was found.': 'Cancelado, ou nenhuma chave de acesso foi encontrada.'
+'This device already has a passkey for this account.': 'Este dispositivo já tem uma chave de acesso para esta conta.'
+'One more time, to unlock your messages.': 'Mais uma vez, para desbloquear as suas mensagens.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Este dispositivo não consegue abrir mensagens cifradas com uma chave de acesso. Experimente outro navegador ou um telemóvel.'
+'Reload the page and try again.': 'Recarregue a página e tente novamente.'
+Copy: Copiar
+Copied: Copiado
+'Your message speaks of an attachment, but has none. Send it?': 'A sua mensagem fala de um anexo, mas não tem nenhum. Enviar?'
+'Send without a subject?': 'Enviar sem assunto?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Não foi possível concluir. O que escreveu continua aqui: tente novamente ou recarregue a página.'

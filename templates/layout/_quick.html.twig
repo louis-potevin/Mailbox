@@ -35,7 +35,7 @@
     <form popover id="{{ pop }}" class="popover popover--right menu" method="post" action="{{ path('app_preference_language') }}" data-turbo="false">
         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
         <input type="hidden" name="back" value="{{ app.request.requestUri }}">
-        {% for code, name in {auto: 'Same as browser'|trans, en: 'English', fr: 'Français'} %}
+        {% for code, name in {auto: 'Same as browser'|trans}|merge(locales()) %}
             <button name="language" value="{{ code }}" {% if code != 'auto' %}lang="{{ code }}"{% endif %}>{{ name }} {% if prefs.language == code %}{{ ux_icon('lucide:check', {class: 'icon menu__check'}) }}{% endif %}</button>
         {% endfor %}
     </form>

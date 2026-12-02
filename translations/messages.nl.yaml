@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': '{name} verwijderen'
+'Saved {time}': 'Opgeslagen {time}'
+'Too large: {size} of {max} allowed': 'Te groot: {size} van maximaal {max}'
+'Hard to read: {list}': 'Slecht leesbaar: {list}'
+'{n} selected': '{n} geselecteerd'
+'1 new message': '1 nieuw bericht'
+'{n} new messages': '{n} nieuwe berichten'
+'No answer. Try other words.': 'Geen antwoord. Probeer andere woorden.'
+'This browser does not know passkeys.': 'Deze browser kent geen passkeys.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Passkeys hebben een domeinnaam nodig: ze werken niet op een IP-adres.'
+'Cancelled, or no passkey was found.': 'Geannuleerd, of er is geen passkey gevonden.'
+'This device already has a passkey for this account.': 'Dit apparaat heeft al een passkey voor dit account.'
+'One more time, to unlock your messages.': 'Nog één keer, om je berichten te ontgrendelen.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Dit apparaat kan versleutelde berichten niet met een passkey openen. Probeer een andere browser of een telefoon.'
+'Reload the page and try again.': 'Laad de pagina opnieuw en probeer het nog eens.'
+Copy: Kopiëren
+Copied: Gekopieerd
+'Your message speaks of an attachment, but has none. Send it?': 'Je bericht noemt een bijlage, maar er is geen. Toch verzenden?'
+'Send without a subject?': 'Zonder onderwerp verzenden?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Dit is niet gelukt. Wat je typte staat er nog: probeer het opnieuw of laad de pagina opnieuw.'

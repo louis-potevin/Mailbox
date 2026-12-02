@@ -7,15 +7,15 @@
     {% set description = block('description') is defined ? block('description')|striptags|trim : '' %}
     <meta name="description" content="{{ description }}">
     <link rel="canonical" href="{{ base }}/{{ locale }}{{ here }}">
-    {% for other in ['en', 'fr'] %}<link rel="alternate" hreflang="{{ other }}" href="{{ base }}/{{ other }}{{ here }}">{% endfor %}
+    {% for other in locales()|keys %}<link rel="alternate" hreflang="{{ other }}" href="{{ base }}/{{ other }}{{ here }}">{% endfor %}
     <link rel="alternate" hreflang="x-default" href="{{ base }}{{ here ?: '/' }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ instance().name }}">
     <meta property="og:title" content="{{ block('title')|striptags|trim }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ base }}/{{ locale }}{{ here }}">
-    <meta property="og:image" content="{{ base }}{{ asset('images/inbox-' ~ app.request.locale ~ '-light.webp') }}">
-    <meta property="og:locale" content="{{ locale == 'fr' ? 'fr_FR' : 'en_US' }}">
+    <meta property="og:image" content="{{ base }}{{ asset('images/inbox-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-light.webp') }}">
+    <meta property="og:locale" content="{{ constant('App\\Locale\\Locales::REGIONS')[locale] ?? 'en_US' }}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="{{ asset('styles/public.css') }}" data-turbo-track="reload">
 {% endblock %}
@@ -44,7 +44,7 @@
     <footer class="site__foot">
         <div class="site__columns">
             <div><p class="site__brand">{{ instance().name }}</p>{% if instance().tagline %}<p>{{ instance().tagline }}</p>{% endif %}
-                <nav class="site__languages" aria-label="{{ 'Language'|trans }}">{% for code, name in {en: 'English', fr: 'Français'} %}<a href="/{{ code }}{{ here }}" lang="{{ code }}" hreflang="{{ code }}" {% if app.request.locale == code %}aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+                <nav class="site__languages" aria-label="{{ 'Language'|trans }}">{% for code, name in locales() %}<a href="/{{ code }}{{ here }}" lang="{{ code }}" hreflang="{{ code }}" {% if app.request.locale == code %}aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}</nav>
             </div>
             <nav aria-labelledby="foot-product"><p id="foot-product">{{ 'Product'|trans }}</p><ul>
                 <li><a href="{{ path('app_home', {_locale: app.request.locale}) }}">{{ 'Presentation'|trans }}</a></li>

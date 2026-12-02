@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': '{name} entfernen'
+'Saved {time}': 'Gespeichert {time}'
+'Too large: {size} of {max} allowed': 'Zu groß: {size} von {max} erlaubt'
+'Hard to read: {list}': 'Schwer lesbar: {list}'
+'{n} selected': '{n} ausgewählt'
+'1 new message': '1 neue Nachricht'
+'{n} new messages': '{n} neue Nachrichten'
+'No answer. Try other words.': 'Keine Antwort. Versuchen Sie andere Wörter.'
+'This browser does not know passkeys.': 'Dieser Browser unterstützt keine Passkeys.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Passkeys benötigen einen Domainnamen: Mit einer IP-Adresse funktionieren sie nicht.'
+'Cancelled, or no passkey was found.': 'Abgebrochen, oder es wurde kein Passkey gefunden.'
+'This device already has a passkey for this account.': 'Dieses Gerät hat bereits einen Passkey für dieses Konto.'
+'One more time, to unlock your messages.': 'Noch einmal, um Ihre Nachrichten zu entsperren.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Dieses Gerät kann verschlüsselte Nachrichten nicht mit einem Passkey öffnen. Versuchen Sie einen anderen Browser oder ein Smartphone.'
+'Reload the page and try again.': 'Laden Sie die Seite neu und versuchen Sie es erneut.'
+Copy: Kopieren
+Copied: Kopiert
+'Your message speaks of an attachment, but has none. Send it?': 'Ihre Nachricht erwähnt einen Anhang, hat aber keinen. Trotzdem senden?'
+'Send without a subject?': 'Ohne Betreff senden?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Das war nicht möglich. Ihre Eingabe ist noch da: Versuchen Sie es erneut oder laden Sie die Seite neu.'

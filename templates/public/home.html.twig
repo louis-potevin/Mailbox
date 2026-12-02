@@ -19,8 +19,8 @@
             {% if offers and not is_granted('ROLE_USER') %}<p class="hero__note">{{ 'Free, without a card. {size} to start.'|trans({size: (offers|first.quotaMb * 1048576)|file_size}) }}</p>{% endif %}
         </div>
         <picture class="shot ">
-                <source srcset="{{ asset('images/inbox-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
-                <img src="{{ asset('images/inbox-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The inbox: folders, messages, and an open conversation'|trans }}" fetchpriority="high">
+                <source srcset="{{ asset('images/inbox-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/inbox-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The inbox: folders, messages, and an open conversation'|trans }}" fetchpriority="high">
             </picture>
     </section>
 
@@ -50,8 +50,8 @@
             <a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'mailboxes'}) }}">{{ 'How spaces work'|trans }}</a>
         </div>
         <picture class="shot">
-                <source srcset="{{ asset('images/spaces-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
-                <img src="{{ asset('images/spaces-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'A connected mailbox in its own space, with its colour'|trans }}" loading="lazy">
+                <source srcset="{{ asset('images/spaces-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/spaces-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'A connected mailbox in its own space, with its colour'|trans }}" loading="lazy">
             </picture>
     </section>
 
@@ -74,8 +74,8 @@
             <a href="{{ path('app_docs_locale', {_locale: app.request.locale, page: 'cleanup'}) }}">{{ 'How to clean up'|trans }}</a>
         </div>
         <picture class="shot ">
-                <source srcset="{{ asset('images/cleanup-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
-                <img src="{{ asset('images/cleanup-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The clean-up page: senders by number of messages'|trans }}" loading="lazy">
+                <source srcset="{{ asset('images/cleanup-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/cleanup-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The clean-up page: senders by number of messages'|trans }}" loading="lazy">
             </picture>
     </section>
 
@@ -85,8 +85,8 @@
             <p>{{ 'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.'|trans }}</p>
         </div>
         <picture class="shot">
-                <source srcset="{{ asset('images/compose-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
-                <img src="{{ asset('images/compose-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'A message being written over the inbox'|trans }}" loading="lazy">
+                <source srcset="{{ asset('images/compose-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/compose-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'A message being written over the inbox'|trans }}" loading="lazy">
             </picture>
     </section>
 
@@ -110,8 +110,8 @@
             <p>{{ 'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.'|trans }}</p>
         </div>
         <picture class="shot ">
-                <source srcset="{{ asset('images/themes-' ~ app.request.locale ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
-                <img src="{{ asset('images/themes-' ~ app.request.locale ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The theme editor with its live preview'|trans }}" loading="lazy">
+                <source srcset="{{ asset('images/themes-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/themes-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-light.webp') }}" width="1440" height="900" alt="{{ 'The theme editor with its live preview'|trans }}" loading="lazy">
             </picture>
     </section>
 

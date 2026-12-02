@@ -22,11 +22,11 @@ final readonly class Trail
 
     /** @var array<string, array{string, string}> part => its routes, its addresses */
     private const array PARTS = [
-        'home' => ['/^app_(root|home)$/', '#^/(en|fr)?$#'],
+        'home' => ['/^app_(root|home)$/', '#^/([a-z]{2})?$#'],
         'admin' => ['/^app_admin/', '#^/admin(/|$)#'],
-        'settings' => ['/^app_(settings|security_setup|plan_end|transfer_new|news|pricing)/', '#^/(settings|((en|fr)/)?(news|pricing))(/|$)#'],
+        'settings' => ['/^app_(settings|security_setup|plan_end|transfer_new|news|pricing)/', '#^/(settings|([a-z]{2}/)?(news|pricing))(/|$)#'],
         'contacts' => ['/^app_contacts$/', '#^/contacts$#'],
-        'help' => ['/^app_(help|docs|legal)/', '#^/((en|fr)/)?(docs|legal)(/|$)#'],
+        'help' => ['/^app_(help|docs|legal)/', '#^/([a-z]{2}/)?(docs|legal)(/|$)#'],
         'mail' => ['/^app_(folder|message|starred|label|search|cleanup|compose|scheduled)$/', '#^/(folder|message|starred|label|search|cleanup|compose|scheduled)(/|$)#'],
     ];
     private const array ROOTS = ['mail', 'home'];

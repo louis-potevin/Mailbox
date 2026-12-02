@@ -114,6 +114,7 @@ kbd {
 .input:disabled { background: var(--mb-bg); color: var(--mb-text-muted); }
 textarea.input { resize: vertical; line-height: 1.5; }
 select.input { padding-right: 2rem; }
+.input--short { max-width: 20rem; }
 .input--inline { display: inline-block; width: auto; min-height: 1.9rem; padding: 0.15rem 1.8rem 0.15rem 0.5rem; font-weight: 600; }
 .input-group { display: flex; align-items: stretch; }
 .input-group .input { border-top-right-radius: 0; border-bottom-right-radius: 0; }

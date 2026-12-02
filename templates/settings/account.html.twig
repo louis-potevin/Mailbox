@@ -30,10 +30,14 @@
 
         <section class="setting">
             <h2>{{ 'Language'|trans }}</h2>
-            <div class="segmented" role="radiogroup" aria-label="{{ 'Language'|trans }}">
-                {% for code, name in {auto: 'Same as browser'|trans, en: 'English', fr: 'Français'} %}
-                    <label><input type="radio" name="language" value="{{ code }}" {{ settings.language == code ? 'checked' }}><span>{{ name }}</span></label>
-                {% endfor %}
+            <div class="field">
+                <label class="visually-hidden" for="language">{{ 'Language'|trans }}</label>
+                <select class="input input--short" id="language" name="language">
+                    {% for code, name in {auto: 'Same as browser'|trans}|merge(locales()) %}
+                        <option value="{{ code }}" {% if code != 'auto' %}lang="{{ code }}"{% endif %} {{ settings.language == code ? 'selected' }}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+                {% if settings.language not in ['auto', 'en', 'fr'] %}<p class="field__help">{{ 'Help pages and legal texts are shown in English in this language.'|trans }}</p>{% endif %}
             </div>
         </section>
 
