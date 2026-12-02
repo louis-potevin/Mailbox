@@ -5,7 +5,7 @@
 {% set action_path = current ? current.path : 'INBOX' %}
 {% set mixed = current is null %}
 
-<section class="list" aria-label="{{ 'Messages'|trans }}" data-controller="selection message-list" data-selection-total-value="{{ page.total }}" data-selection-confirm-value="{{ 'Apply this to all {n}? It may take a moment.'|trans({n: page.total}) }}" data-action="click->selection#range">
+<section class="list" aria-label="{{ 'Messages'|trans }}" data-controller="selection message-list{{ current and not current.is('\\Drafts') and not current.is('\\Trash') ? ' file-drop' }}" data-selection-total-value="{{ page.total }}" data-selection-confirm-value="{{ 'Apply this to all {n}? It may take a moment.'|trans({n: page.total}) }}" data-action="click->selection#range dragover->file-drop#over dragleave->file-drop#leave drop->file-drop#drop"{% if current %} data-file-drop-url-value="{{ path('app_data_import') }}" data-file-drop-token-value="{{ csrf_token('settings') }}" data-file-drop-folder-value="{{ current.path }}" data-file-drop-busy-value="{{ 'Importing…'|trans }}" data-drop-label="{{ 'Drop .eml or .mbox files to import them here'|trans }}"{% endif %}>
     {# One form for the toolbar and the per-row buttons. In views spanning
        several folders, rows post to their own folder (formaction). #}
     <form id="bulk" method="post" action="{{ mixed ? path('app_message_actions') : path('app_message_action', {path: action_path}) }}" data-turbo-frame="_top">

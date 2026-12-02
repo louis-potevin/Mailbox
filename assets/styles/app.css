@@ -1159,3 +1159,8 @@ form.who__unsubscribe .link-button { padding: 0; font: inherit; color: var(--mb-
 .palette__empty { margin: 0; padding: 16px; color: var(--mb-text-muted); }
 input[type="file"].input { padding: 4px; height: auto; }
 input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4px 10px; border: 1px solid var(--mb-border); border-radius: var(--mb-radius); background: var(--mb-surface-raised, var(--mb-surface)); color: var(--mb-text); font: inherit; cursor: pointer; }
+/* Mail files dragged over the list */
+.list.is-file-target { position: relative; }
+.list.is-file-target::after, .list[aria-busy="true"]::after { content: attr(data-drop-label); position: absolute; inset: 8px; display: grid; place-items: center; padding: 24px; text-align: center; border: 2px dashed var(--mb-accent); border-radius: var(--mb-radius-lg); background: color-mix(in srgb, var(--mb-surface) 88%, transparent); color: var(--mb-accent); font-weight: 600; z-index: 5; pointer-events: none; }
+.list[aria-busy="true"] { position: relative; }
+.list[aria-busy="true"]::after { content: attr(data-busy-text); }

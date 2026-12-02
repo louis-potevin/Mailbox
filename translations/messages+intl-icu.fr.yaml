@@ -1805,3 +1805,5 @@
 "{size} at most in all. For a whole mailbox:": "{size} au plus en tout. Pour une boîte entière :"
 "Put them in": "Les mettre dans"
 "A new folder “Imported”": "Un nouveau dossier « Importés »"
+"Importing…": "Import en cours…"
+"Drop .eml or .mbox files to import them here": "Déposez des fichiers .eml ou .mbox pour les importer ici"
