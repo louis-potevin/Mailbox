@@ -51,6 +51,25 @@ final class Locales
     /** Languages whose written pages (help, legal) exist; the others read English. */
     public const array WRITTEN = ['en', 'fr'];
 
+    /**
+     * The languages by their own names, in the order a reader looks for
+     * them: Latin script first, alphabetically, then the other scripts.
+     *
+     * @return array<string, string>
+     */
+    public static function sorted(): array
+    {
+        $names = self::NAMES;
+        $collator = new \Collator('root');
+        uksort($names, static function (string $a, string $b) use ($names, $collator): int {
+            $latin = static fn (string $name): bool => 1 === preg_match('/^\p{Latin}/u', $name);
+
+            return $latin($names[$b]) <=> $latin($names[$a]) ?: (int) $collator->compare($names[$a], $names[$b]);
+        });
+
+        return $names;
+    }
+
     /** Languages written from right to left. */
     public const array RTL = ['ar', 'he', 'fa'];
 
