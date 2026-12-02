@@ -23,7 +23,7 @@ final class ReadReceipt
             'Reporting-UA: Mailbox',
             'Original-Recipient: rfc822;'.$reader,
             'Final-Recipient: rfc822;'.$reader,
-            null === $messageId ? null : 'Original-Message-ID: <'.$messageId.'>',
+            null === $messageId || 1 !== preg_match('/^[\x21-\x3b\x3d\x3f-\x7e]{1,500}$/', $messageId) ? null : 'Original-Message-ID: <'.$messageId.'>',
             'Disposition: manual-action/MDN-sent-manually; displayed',
         ]))."\r\n";
         $email = new Email()

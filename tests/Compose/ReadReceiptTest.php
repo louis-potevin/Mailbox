@@ -35,4 +35,12 @@ final class ReadReceiptTest extends TestCase
         self::assertFalse(ReadReceipt::trusted(null, 'someone@example.org', 'bob@mail.test'));
         self::assertFalse(ReadReceipt::trusted('fail', 'someone@example.org', 'bob@mail.test'));
     }
+
+    public function testAMalformedMessageIdIsLeftOut(): void
+    {
+        $email = ReadReceipt::build('a@b.example', 'me@mail.test', 'Read: x', "x@y>\r\nDisposition: forged", 'Opened.', new \DateTimeImmutable('2026-12-02 10:00'));
+        self::assertStringNotContainsString('forged', $email->getBody()->toString());
+        $email = ReadReceipt::build('a@b.example', 'me@mail.test', 'Read: x', 'abc.123@example.org', 'Opened.', new \DateTimeImmutable('2026-12-02 10:00'));
+        self::assertStringContainsString('Original-Message-ID: <abc.123@example.org>', $email->getBody()->toString());
+    }
 }
