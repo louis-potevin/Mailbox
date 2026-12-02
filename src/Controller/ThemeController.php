@@ -58,20 +58,23 @@ final class ThemeController extends AbstractController
 
     /** Lets browsers install the application. */
     #[Route('/manifest.webmanifest', name: 'app_manifest', methods: ['GET'])]
-    public function manifest(InstanceSettingsRepository $instance, AssetMapperInterface $assets): JsonResponse
+    public function manifest(InstanceSettingsRepository $instance, AssetMapperInterface $assets, Request $request, \Symfony\Contracts\Translation\TranslatorInterface $translator): JsonResponse
     {
         $name = $instance->current()->name;
+        $locale = $request->getLocale();
 
         return new JsonResponse([
             'name' => $name,
             'short_name' => $name,
+            'lang' => $locale,
+            'dir' => \in_array($locale, \App\Locale\Locales::RTL, true) ? 'rtl' : 'ltr',
             'start_url' => $this->generateUrl('app_mailbox'),
             'scope' => $this->generateUrl('app_root'),
             'display' => 'standalone',
             'background_color' => '#f4f5f7',
             'theme_color' => '#2f5fd0',
             'icons' => [['src' => $assets->getPublicPath('favicon.svg'), 'sizes' => 'any', 'type' => 'image/svg+xml', 'purpose' => 'any']],
-            'shortcuts' => [['name' => 'Compose', 'url' => $this->generateUrl('app_compose')]],
+            'shortcuts' => [['name' => $translator->trans('New message'), 'url' => $this->generateUrl('app_compose')]],
         ], headers: ['Content-Type' => 'application/manifest+json']);
     }
 
