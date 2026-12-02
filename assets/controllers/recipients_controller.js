@@ -17,6 +17,8 @@ export default class extends Controller {
         this.onCommit = () => this.commit();
         this.form = this.element.closest('form');
         this.form.addEventListener('compose:commit', this.onCommit);
+        // Another script changed the field (recipients moved to Bcc).
+        this.element.addEventListener('recipients:set', (event) => { this.addresses = this.parse(event.detail); this.render(); });
         this.render(false);
     }
 

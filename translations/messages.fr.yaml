@@ -19,3 +19,6 @@
 "Your message speaks of an attachment, but has none. Send it?": "Votre message parle d’une pièce jointe, mais n’en a pas. L’envoyer ?"
 "Send without a subject?": "Envoyer sans objet ?"
 "This could not be done. What you typed is still here: try again, or reload the page.": "Cela n’a pas pu être fait. Votre saisie est toujours là : réessayez, ou rechargez la page."
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Chacun verra les {n} adresses des champs À et Cc. Les mettre en Cci à la place ?"
+"Send as it is": "Envoyer tel quel"
+"Put them in Bcc": "Les mettre en Cci"

@@ -1,6 +1,6 @@
 import { Controller } from '@hotwired/stimulus';
 import { t } from '../i18n.js';
-import { confirmDialog } from '../dialog.js';
+import { confirmDialog, chooseDialog } from '../dialog.js';
 
 /* "Attached", in the eighteen languages of the interface: a message that says so and has no file is held back. */
 const ATTACHMENT = new RegExp([
@@ -21,7 +21,7 @@ const ATTACHMENT = new RegExp([
  */
 export default class extends Controller {
     static targets = ['from', 'draftUid', 'status', 'sendButton', 'countdown', 'ccRow', 'bccRow', 'variantField', 'focus', 'formatting', 'title', 'subject'];
-    static values = { autosaveUrl: String, undoSeconds: Number, variant: String, signatures: Object };
+    static values = { autosaveUrl: String, undoSeconds: Number, variant: String, signatures: Object, me: String };
 
     connect() {
         this.previousFrom = this.hasFromTarget ? this.fromTarget.value : '';
@@ -205,12 +205,37 @@ export default class extends Controller {
         }
     }
 
+    /*
+     * Many people of several places in To and Cc: each one would get all the
+     * others' addresses. Offered: Bcc for them, and one's own address in To.
+     */
+    async private() {
+        const field = (name) => this.element.querySelector(`input[type=hidden][name="${name}"]`);
+        const addresses = (name) => (field(name)?.value.match(/[^\s<>,;"]+@[^\s<>,;"]+/g) ?? []);
+        const visible = [...addresses('to'), ...addresses('cc')];
+        const places = new Set(visible.map((a) => a.split('@').pop().toLowerCase()));
+        if (visible.length <= 10 || places.size < 2) return true;
+        const choice = await chooseDialog(t('Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?', { n: visible.length }), [
+            { value: 'send', label: t('Send as it is') },
+            { value: 'bcc', label: t('Put them in Bcc'), primary: true },
+        ]);
+        if (choice !== 'bcc') return choice === 'send';
+        const own = this.hasFromTarget && this.fromTarget.value ? this.fromTarget.value : this.meValue;
+        const set = (name, value) => field(name)?.closest('[data-controller~="recipients"]')?.dispatchEvent(new CustomEvent('recipients:set', { detail: value }));
+        set('bcc', [field('bcc')?.value, field('to')?.value, field('cc')?.value].filter(Boolean).join(', '));
+        set('cc', '');
+        set('to', own);
+        this.bccRowTarget.hidden = false;
+        return true;
+    }
+
     /* What people forget. */
     async sure() {
         const button = this.sendButtonTarget;
         const text = (this.element.querySelector('.editor__text')?.innerText ?? '').replace(/^--\s[\s\S]*$/m, '');
         const files = this.element.querySelector('input[type=file]')?.files.length || this.element.querySelector('[name="keep[]"]:checked');
         if (!files && ATTACHMENT.test(text) && !await confirmDialog(t('Your message speaks of an attachment, but has none. Send it?'), null, button)) return false;
+        if (!await this.private()) return false;
         return this.subjectTarget.value.trim() !== '' || confirmDialog(t('Send without a subject?'), null, button);
     }
 

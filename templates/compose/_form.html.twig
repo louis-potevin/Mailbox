@@ -7,6 +7,7 @@
       data-compose-variant-value="{{ variant }}"
       data-compose-autosave-url-value="{{ path('app_compose_autosave') }}"
       data-compose-undo-seconds-value="{{ prefs.undoSendSeconds }}"
+      data-compose-me-value="{{ app.user.mailAddress }}"
       data-compose-signatures-value="{{ (signatures ?? {})|json_encode }}"
       data-attachments-max-value="{{ max_mb * 1024 * 1024 }}"
       data-action="input->compose#changed submit->compose#submitting keydown.ctrl+enter->compose#send keydown.meta+enter->compose#send dragover->attachments#over dragleave->attachments#leave drop->attachments#drop">
