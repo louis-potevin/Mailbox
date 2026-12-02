@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Mail;
 
+use App\Calendar\IcsParser;
+use App\Calendar\Invitation;
 use App\Imap\BodyPart;
 use App\Imap\Exception\CommandFailed;
 use App\Imap\ImapClient;
@@ -37,6 +39,7 @@ final class MailboxReader
         private readonly MailboxSession $mailbox,
         private readonly MailHtmlSanitizer $sanitizer,
         #[Autowire(param: 'mailbox.hostname')] private readonly string $hostname,
+        #[Autowire(env: 'MAILBOX_TIMEZONE')] private readonly string $timezone = 'UTC',
     ) {
     }
 
@@ -240,7 +243,31 @@ final class MailboxReader
             draft: self::hasFlag($flags, '\\Draft'),
             authentication: $this->authentication($message),
             unsubscribe: self::unsubscribe((string) $message->getHeader('List-Unsubscribe')?->getRawValue()),
+            invitation: $this->invitation($message, $parts),
         );
+    }
+
+    /**
+     * The event of an invitation: a text/calendar part, often an alternative
+     * to the text, sometimes an .ics attachment.
+     *
+     * @param list<IMessagePart> $attachments
+     */
+    private function invitation(IMessage $message, array $attachments): ?Invitation
+    {
+        foreach ([...$message->getAllPartsByMimeType('text/calendar'), ...$message->getAllPartsByMimeType('application/ics'), ...$attachments] as $part) {
+            $type = strtolower((string) $part->getContentType());
+            if (!\in_array($type, ['text/calendar', 'application/ics'], true) && !str_ends_with(strtolower((string) $part->getFilename()), '.ics')) {
+                continue;
+            }
+            $index = array_search($part, $attachments, true);
+            $invitation = IcsParser::parse((string) $part->getContent(), $this->timezone, false === $index ? null : $index);
+            if (null !== $invitation) {
+                return $invitation;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -307,6 +334,15 @@ final class MailboxReader
             'mimeType' => strtolower((string) $part->getContentType('application/octet-stream')),
             'content' => (string) $part->getContent(),
         ];
+    }
+
+    /** The iCalendar text of a message's event, to add it to a calendar. */
+    public function calendar(string $folderPath, int $uid): ?string
+    {
+        $message = Message::from($this->raw($folderPath, $uid)[1], false);
+        $part = $message->getPartByMimeType('text/calendar') ?? $message->getPartByMimeType('application/ics');
+
+        return $part?->getContent();
     }
 
     /**
@@ -450,6 +486,10 @@ final class MailboxReader
             $cid = trim((string) $part->getContentId(), '<>');
             if ('' !== $cid && str_contains($html, 'cid:'.$cid)) {
                 $inline[$cid] = $part;
+                continue;
+            }
+            // The event of an invitation, sent beside the text: shown as an event, not a file.
+            if ('text/calendar' === strtolower((string) $part->getContentType()) && null === $part->getFilename()) {
                 continue;
             }
             $attachments[] = $part;

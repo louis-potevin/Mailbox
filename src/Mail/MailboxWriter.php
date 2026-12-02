@@ -162,6 +162,18 @@ final readonly class MailboxWriter
         return self::done('restored', \count($uids));
     }
 
+    /**
+     * Adds or removes flags of one message (an invitation's answer).
+     *
+     * @param list<string> $flags
+     */
+    public function setKeywords(string $folderPath, int $uid, array $flags, bool $add): void
+    {
+        if ([] !== $flags) {
+            $this->select($folderPath)->store([$uid], $flags, $add);
+        }
+    }
+
     public function markAllRead(string $folderPath): int
     {
         $client = $this->select($folderPath);

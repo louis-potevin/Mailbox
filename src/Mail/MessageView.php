@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Mail;
 
+use App\Calendar\Invitation;
+
 /**
  * A message opened for reading.
  */
@@ -41,6 +43,8 @@ final readonly class MessageView
         /** 'pass', 'fail', or null when nothing is known. */
         public ?string $authentication = null,
         public ?string $unsubscribe = null,
+        /** An event carried by the message, when there is one. */
+        public ?Invitation $invitation = null,
     ) {
     }
 

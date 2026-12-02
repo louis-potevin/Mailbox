@@ -1,0 +1,37 @@
+{# An event carried by the message: when, where, who asks, and a way to keep it. #}
+<section class="event{{ event.isCancelled ? ' event--cancelled' : '' }}" aria-label="{{ 'Event'|trans }}">
+    <div class="event__day" aria-hidden="true">
+        <span>{{ event.start|format_date(pattern: 'MMM') }}</span>
+        <strong>{{ event.start|format_date(pattern: 'd') }}</strong>
+    </div>
+    <div class="event__main">
+        <p class="event__kind">{{ (event.isCancelled ? 'Event cancelled' : (event.method == 'REQUEST' ? 'Invitation' : 'Event'))|trans }}</p>
+        <h3 class="event__title">{{ event.title ?: 'Untitled event'|trans }}</h3>
+        <p class="event__line">{{ ux_icon('lucide:clock', {class: 'icon', 'aria-hidden': 'true'}) }}
+            <span>
+            {%- if event.allDay -%}
+                {{ event.start|format_date('full') }}{% if event.lastDay %} – {{ event.lastDay|format_date('full') }}{% endif %}
+            {%- else -%}
+                {{ event.start|format_datetime('full', 'short') }}{% if event.end %} – {{ event.end|date('Y-m-d') == event.start|date('Y-m-d') ? event.end|format_time('short') : event.end|format_datetime('full', 'short') }}{% endif %}
+            {%- endif -%}
+            </span>
+        </p>
+        {% if event.location %}<p class="event__line">{{ ux_icon('lucide:map-pin', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ event.location }}</span></p>{% endif %}
+        {% if event.organizer %}<p class="event__line">{{ ux_icon('lucide:user', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ 'Organised by {name}'|trans({name: event.organizerName ?: event.organizer}) }}</span></p>{% endif %}
+        {% if not event.isCancelled %}
+            {% if event.asksAnswer %}
+                {% set given = message.keywords|filter(k => k starts with '$rsvp_')|first|default('')|replace({'$rsvp_': ''}) %}
+                <form class="event__answer" method="post">
+                    <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+                    <span>{{ 'Going?'|trans }}</span>
+                    {% for answer, label in {yes: 'Yes', maybe: 'Maybe', no: 'No'} %}
+                        <button class="button button--small{{ given == answer ? ' is-chosen' : '' }}" formaction="{{ path('app_message_event_answer', {uid: message.uid, answer: answer, path: message.folderPath}) }}" aria-pressed="{{ given == answer ? 'true' : 'false' }}">{{ label|trans }}</button>
+                    {% endfor %}
+                </form>
+            {% endif %}
+            <p class="event__actions">
+                <a class="button button--small" href="{{ event.attachment is not null ? path('app_attachment', {uid: message.uid, path: message.folderPath, index: event.attachment}) : path('app_message_event', {uid: message.uid, path: message.folderPath}) }}" data-turbo="false" download>{{ ux_icon('lucide:calendar-plus', {class: 'icon'}) }} {{ 'Add to my calendar'|trans }}</a>
+            </p>
+        {% endif %}
+    </div>
+</section>

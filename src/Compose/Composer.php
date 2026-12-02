@@ -197,6 +197,26 @@ final readonly class Composer
     }
 
     /**
+     * Sends a message made elsewhere (an answer to an invitation) from the
+     * mailbox's own address, and keeps it in Sent.
+     *
+     * @throws ComposeException
+     */
+    public function sendPrepared(Email $email, UserSettings $settings): void
+    {
+        $email->from(new MimeAddress($this->mailbox->address(), $settings->displayName));
+        try {
+            $sent = $this->transport()->send($email);
+        } catch (TransportExceptionInterface $e) {
+            [$text, $parameters] = self::explain($e);
+            throw new ComposeException($text, $parameters, $e);
+        }
+        if ('smtp.gmail.com' !== $this->mailbox->space()?->smtpHost) {
+            $this->mailbox->client()->append($this->specialPath('\\Sent', 'Sent'), $sent?->toString() ?? $email->toString(), ['\\Seen']);
+        }
+    }
+
+    /**
      * Ready to be sent without its author.
      *
      * @return array{subject: string, recipients: list<string>, raw: string, draft: string}

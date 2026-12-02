@@ -58,6 +58,7 @@
                 </p>
             {% endif %}
 
+            {% if message.invitation and message.invitation.method != 'REPLY' %}{{ include('mailbox/_invitation.html.twig', {event: message.invitation}) }}{% endif %}
             {% if message.attachments is not empty %}
                 <ul class="attachments" aria-label="{{ 'Attachments'|trans }}">
                     {% for file in message.attachments %}

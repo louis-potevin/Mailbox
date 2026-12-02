@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Beta\Feature;
 use App\Beta\Features;
+use App\Calendar\InvitationReply;
 use App\Compose\ComposeException;
 use App\Compose\Composer;
 use App\Entity\Label;
@@ -318,6 +319,55 @@ final class MailboxController extends AbstractController
             $settings->imageSenders = \array_slice([...$settings->imageSenders, mb_strtolower($sender)], -UserSettings::IMAGE_SENDERS);
             $settings->touch();
             $this->settings->save($settings);
+        }
+
+        return $this->redirectToRoute('app_message_part', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
+    }
+
+    /** The event of an invitation, as a file that calendars open. */
+    #[Route('/event/{uid}/{path}', name: 'app_message_event', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
+    public function event(int $uid, string $path): Response
+    {
+        try {
+            $ics = $this->reader->calendar($path, $uid);
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+        if (null === $ics) {
+            throw new NotFoundHttpException();
+        }
+
+        return new Response($ics, 200, [
+            'Content-Type' => 'text/calendar; charset=utf-8',
+            'Content-Disposition' => HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, 'invitation.ics'),
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    /** Yes, maybe or no to an invitation: the organiser is told, the message remembers. */
+    #[Route('/event/{uid}/{answer}/{path}', name: 'app_message_event_answer', requirements: ['uid' => '\d+', 'answer' => 'yes|maybe|no', 'path' => Requirement::CATCH_ALL], methods: ['POST'])]
+    public function answerEvent(int $uid, string $answer, string $path, Request $request, InvitationReply $replies, Composer $composer): Response
+    {
+        if (!$this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token'))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
+        }
+        try {
+            $event = $this->reader->message($path, $uid, false, false)->invitation;
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+        if (null === $event || !$event->asksAnswer()) {
+            throw new NotFoundHttpException();
+        }
+        $settings = $this->settings->forAddress($this->owner());
+        try {
+            $composer->sendPrepared($replies->build($event, $answer, $this->user()->mailAddress(), $settings->displayName), $settings);
+            $keywords = array_column(InvitationReply::ANSWERS, 1);
+            $this->writer->setKeywords($path, $uid, array_values(array_diff($keywords, [InvitationReply::ANSWERS[$answer][1]])), false);
+            $this->writer->setKeywords($path, $uid, [InvitationReply::ANSWERS[$answer][1], '\\Answered'], true);
+            $this->addFlash('done', t('Your answer was sent to {name}', ['name' => $event->organizerName ?: $event->organizer]));
+        } catch (ComposeException $e) {
+            $this->addFlash('error', t($e->getMessage(), $e->parameters));
         }
 
         return $this->redirectToRoute('app_message_part', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
