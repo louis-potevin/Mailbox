@@ -25,6 +25,9 @@
     - kind: new
       fr: ['Taille du texte', 'Quatre tailles, de petite à très grande, appliquées aussi au contenu des messages : Réglages › Apparence.']
       en: ['Text size', 'Four sizes, from small to larger, applied to the messages themselves too: Settings › Appearance.']
+    - kind: improved
+      fr: ['Contacts depuis Gmail ou Outlook', 'L’import de contacts lit aussi les fichiers CSV exportés par Google Contacts et Outlook, libellés compris.']
+      en: ['Contacts from Gmail or Outlook', 'Importing contacts also reads the CSV files exported by Google Contacts and Outlook, labels included.']
     - kind: new
       fr: ['Gestes sur mobile', 'Poussez une ligne à gauche pour archiver, à droite pour marquer lu ou non lu.']
       en: ['Swipe on mobile', 'Push a line left to archive it, right to mark it read or unread.']

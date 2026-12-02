@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Contacts\ContactCsv;
 use App\Contacts\VCard;
 use App\Entity\Contact;
 use App\Imap\Exception\ImapException;
@@ -187,7 +188,7 @@ final class AccountDataController extends AbstractController
     {
         $file = $request->files->get('file');
         if (!$file instanceof UploadedFile || !$file->isValid() || $file->getSize() > 5 * 1024 * 1024) {
-            $this->addFlash('error', 'Choose a vCard file (.vcf) of 5 MB at most.');
+            $this->addFlash('error', 'Choose a vCard (.vcf) or CSV file of 5 MB at most.');
 
             return $this->redirectToRoute('app_contacts', status: Response::HTTP_SEE_OTHER);
         }
@@ -196,7 +197,9 @@ final class AccountDataController extends AbstractController
             $known[$contact->address] = true;
         }
         $new = [];
-        foreach (\array_slice(VCard::read($file->getContent()), 0, 5000) as $card) {
+        $text = $file->getContent();
+        $cards = ContactCsv::looksLikeCsv($text) ? ContactCsv::read($text) : VCard::read($text);
+        foreach (\array_slice($cards, 0, 5000) as $card) {
             if (!isset($known[$card['address']])) {
                 $known[$card['address']] = true;
                 $contact = new Contact($user->getAddress(), $card['address'], $card['name']);

@@ -27,8 +27,8 @@
                     {% if group %}<a href="{{ path('app_contacts_export', {group: group}) }}" data-turbo="false">{{ ux_icon('lucide:download', {class: 'icon'}) }} {{ 'Export {group} (vCard)'|trans({group: group}) }}</a>{% endif %}
                     <form class="stack-form" method="post" action="{{ path('app_contacts_import') }}" enctype="multipart/form-data">
                         <input type="hidden" name="_token" value="{{ csrf_token('contacts') }}">
-                        <label class="popover__title" for="{{ pop }}-f">{{ 'Import a vCard file'|trans }}</label>
-                        <input class="input" id="{{ pop }}-f" type="file" name="file" accept=".vcf,text/vcard" required>
+                        <label class="popover__title" for="{{ pop }}-f">{{ 'Import contacts (vCard or CSV)'|trans }}</label>
+                        <input class="input" id="{{ pop }}-f" type="file" name="file" accept=".vcf,.csv,text/vcard,text/csv" required>
                         <button class="button button--small">{{ 'Import'|trans }}</button>
                     </form>
                 </div>

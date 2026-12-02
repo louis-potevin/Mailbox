@@ -1849,3 +1849,5 @@
 "This page is not translated yet: here it is in English.": "Cette page n’est pas encore traduite : la voici en anglais."
 "Download the Sieve script": "Télécharger le script Sieve"
 "The rules as the server runs them, blocked senders and vacation reply included.": "Les règles telles que le serveur les applique, expéditeurs bloqués et réponse d’absence compris."
+"Import contacts (vCard or CSV)": "Importer des contacts (vCard ou CSV)"
+"Choose a vCard (.vcf) or CSV file of 5 MB at most.": "Choisissez un fichier vCard (.vcf) ou CSV de 5 Mo au plus."
