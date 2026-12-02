@@ -12,6 +12,10 @@ L’icône palette de la barre du haut change de thème tout de suite. « Automa
 
 Réglages › Apparence : densité compacte, normale ou aérée ; volet de lecture à droite, en bas ou absent.
 
+## Taille du texte
+
+Petite, normale, grande ou très grande, dans Réglages › Apparence. Les messages eux-mêmes grandissent avec le reste, images et mise en page comprises.
+
 ## Créer un thème
 
 **Nouveau thème** part d’un thème existant. Chaque couleur change l’aperçu en direct, et un avertissement apparaît quand un texte devient difficile à lire. Un thème s’exporte et s’importe en fichier JSON.

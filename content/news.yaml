@@ -23,6 +23,15 @@
       fr: ['Une signature par adresse', 'Chacune de vos autres adresses peut signer à sa façon ; la signature change avec l’adresse choisie dans De.']
       en: ['A signature per address', 'Each of your other addresses can sign its own way; the signature changes with the address chosen in From.']
     - kind: new
+      fr: ['Taille du texte', 'Quatre tailles, de petite à très grande, appliquées aussi au contenu des messages : Réglages › Apparence.']
+      en: ['Text size', 'Four sizes, from small to larger, applied to the messages themselves too: Settings › Appearance.']
+    - kind: new
+      fr: ['Derniers échanges', 'La fiche d’un contact montre vos derniers messages avec lui.']
+      en: ['Latest exchanges', 'A contact’s card shows your latest messages with them.']
+    - kind: important
+      fr: ['Mots de passe plus sûrs', 'Les mots de passe trop faciles à deviner (suites de touches, mots les plus utilisés) sont refusés. La vérification se fait ici, sans rien envoyer ailleurs.']
+      en: ['Safer passwords', 'Passwords too easy to guess (keyboard runs, the most used words) are refused. The check happens here, nothing is sent elsewhere.']
+    - kind: new
       fr: ['Recherches gardées', 'Gardez une recherche fréquente dans la barre latérale, comme un dossier : le signet à côté des résultats.']
       en: ['Kept searches', 'Keep a frequent search in the side bar, like a folder: the bookmark next to the results.']
     - kind: new
