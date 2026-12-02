@@ -2,7 +2,7 @@ import { Controller } from '@hotwired/stimulus';
 import { t } from '../i18n.js';
 import { confirmDialog, chooseDialog } from '../dialog.js';
 
-/* "Attached", in the eighteen languages of the interface: a message that says so and has no file is held back. */
+/* "Attached", in the languages of the interface: a message that says so and has no file is held back. */
 const ATTACHMENT = new RegExp([
     '(?<!\\p{L})(?:attach(?:ed|ment)|enclosed',
     'pi[èe]ces?\\s+jointes?|ci-joint|en\\s+pj(?!\\p{L})',
@@ -10,8 +10,10 @@ const ATTACHMENT = new RegExp([
     'adjunt[oa]s?|allegat[oaie]|anex[oa]s?|anexad[oa]',
     'bijlage|bijgevoegd|za[łl][ąa]cz|вкладен|прикріпл',
     'bifoga|bilaga|vedh[æa]ft|vedlagt|vedlegg|liite(?!\\p{L})|liitteen|liitetty',
-    'p[řr][íi]lo[hz]|p[řr]ilo[žz]en|ekte(?!\\p{L})|ek\\s+dosya)',
-    '添付|附件|附上|첨부',
+    'p[řr][íi]lo[hz]|p[řr]ilo[žz]en|ekte(?!\\p{L})|ek\\s+dosya',
+    'вложени|прикрепл|ata[șşs]a(?:t|m|ment)|anex[aă]t?|csatol|mell[ée]kel',
+    'συνημμ[εέ]ν|επισυν[αά]π|lampir|terlampir|[đd][íi]nh\\s+k[èe]m)',
+    '添付|附件|附上|첨부|مرفق|أرفق|ارفق|מצורפ|מצורף|צירפתי|پیوست',
 ].join('|'), 'iu');
 
 /*
