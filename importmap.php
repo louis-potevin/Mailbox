@@ -61,6 +61,8 @@ return [
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
     'linkifyjs' => ['version' => '4.4.0'],
     'orderedmap' => ['version' => '2.1.1'],
+    'pdfjs-dist/build/pdf.min.mjs' => ['version' => '6.5.438'],
+    'pdfjs-dist/build/pdf.worker.min.mjs' => ['version' => '6.5.438'],
     'prosemirror-commands' => ['version' => '1.7.2'],
     'prosemirror-dropcursor' => ['version' => '1.8.4'],
     'prosemirror-gapcursor' => ['version' => '1.4.1'],

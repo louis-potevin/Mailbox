@@ -1284,3 +1284,25 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
 .tabs a { white-space: nowrap; }
 /* Each paragraph written takes the direction of its own words. */
 .editor__text > p, .editor__text li, .editor__text blockquote, .compose__subject, textarea.input { unicode-bidi: plaintext; }
+
+/* Attachments opened over the page. */
+.viewer { width: min(64rem, calc(100vw - 2rem)); height: calc(100vh - 3rem); max-height: none; display: none; grid-template-rows: auto minmax(0, 1fr); }
+.viewer[open] { display: grid; }
+.viewer[data-kind="image"] { width: auto; max-width: calc(100vw - 2rem); height: auto; max-height: calc(100vh - 3rem); }
+.viewer__head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--mb-border); min-width: 0; }
+.viewer__title { flex: 1; min-width: 0; margin: 0; font-size: 1rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; }
+.viewer__status { color: var(--mb-text-muted); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; margin-inline-end: 8px; }
+.viewer__body { overflow: auto; min-height: 0; background: var(--mb-bg); outline: none; overscroll-behavior: contain; }
+.viewer__image { display: block; max-width: 100%; max-height: calc(100vh - 3rem - 52px); margin: 0 auto; object-fit: contain; }
+.viewer[data-kind="image"] .viewer__body { display: grid; place-items: center; background: var(--mb-surface-raised); }
+.viewer__text { margin: 0; padding: 20px 24px; font: .875rem/1.6 ui-monospace, "IBM Plex Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--mb-text); unicode-bidi: plaintext; }
+.viewer__frame { display: block; width: 100%; height: 100%; border: 0; background: var(--mb-surface-raised); }
+.viewer__pages { display: grid; gap: 12px; padding: 16px; justify-items: center; }
+.viewer__page { width: min(100%, 52rem); background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 20%); }
+.viewer__page canvas { display: block; width: 100%; height: 100%; }
+.viewer__failed { padding: 32px; text-align: center; color: var(--mb-text-muted); }
+@media (max-width: 40rem) {
+  .viewer, .viewer[data-kind="image"] { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .viewer__pages { padding: 8px; gap: 8px; }
+  .viewer__image { max-height: calc(100dvh - 52px); }
+}

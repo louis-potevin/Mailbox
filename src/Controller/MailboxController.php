@@ -278,7 +278,7 @@ final class MailboxController extends AbstractController
         // policy that forbids scripts; anything else is a download, never
         // rendered on this origin.
         if ('message/rfc822' === $file['mimeType'] && $request->query->getBoolean('view')) {
-            return $this->attachedMessage($file['content']);
+            return $this->attachedMessage($file['content'], $request);
         }
         $text = self::isText($file['mimeType'], $file['filename']);
         $previewable = $text || \in_array($file['mimeType'], ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'application/pdf'], true);
@@ -298,11 +298,19 @@ final class MailboxController extends AbstractController
     }
 
     /** A forwarded message, opened on its own page: headers, then its body made safe. */
-    private function attachedMessage(string $raw): Response
+    private function attachedMessage(string $raw, Request $request): Response
     {
-        $response = $this->render('mailbox/attached.html.twig', ['message' => $this->reader->attached($raw)]);
+        // Shown in the page's viewer, it takes the theme's colours (only plain hex values).
+        $colours = [];
+        foreach (['bg', 'fg', 'line', 'muted', 'link'] as $key) {
+            $value = $request->query->getString($key);
+            if (1 === preg_match('/^[0-9a-f]{6}$/i', $value)) {
+                $colours[$key] = '#'.$value;
+            }
+        }
+        $response = $this->render('mailbox/attached.html.twig', ['message' => $this->reader->attached($raw), 'colours' => $colours]);
         $response->headers->add([
-            'Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; form-action 'none'; base-uri 'none'; sandbox allow-popups allow-popups-to-escape-sandbox",
+            'Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'; sandbox allow-popups allow-popups-to-escape-sandbox",
             'X-Content-Type-Options' => 'nosniff',
             'Referrer-Policy' => 'no-referrer',
             'Cache-Control' => 'private, no-store',

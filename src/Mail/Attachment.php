@@ -23,6 +23,22 @@ final readonly class Attachment
         return \in_array($this->mimeType, ['image/png', 'image/jpeg', 'image/gif', 'image/webp'], true);
     }
 
+    /**
+     * How the file can be shown inside the page: a picture, a PDF drawn by
+     * PDF.js, plain text, or a forwarded message; null when it is only
+     * downloaded.
+     */
+    public function viewer(): ?string
+    {
+        return match (true) {
+            $this->isImage() => 'image',
+            'application/pdf' === $this->mimeType && $this->size <= 50_000_000 => 'pdf',
+            'message/rfc822' === $this->mimeType => 'message',
+            \App\Controller\MailboxController::isText($this->mimeType, $this->filename) && $this->size <= 2_000_000 => 'text',
+            default => null,
+        };
+    }
+
     /** Lucide icon for the file type. */
     public function icon(): string
     {

@@ -1,0 +1,13 @@
+{# Attachments open here, over the page, in the colours of the theme. #}
+<dialog class="dialog viewer" data-controller="viewer" data-action="close->viewer#reset keydown->viewer#key" aria-labelledby="viewer-title"
+        data-viewer-page-value="{{ 'Page {page} of {pages}'|trans({page: '%page%', pages: '%pages%'}) }}"
+        data-viewer-failed-value="{{ 'This file could not be shown. Download it to open it.'|trans }}">
+    <header class="viewer__head">
+        <h2 class="viewer__title" id="viewer-title" data-viewer-target="title"></h2>
+        <span class="viewer__status" data-viewer-target="status" aria-live="polite"></span>
+        <a class="icon-button" data-viewer-target="download" href="#" data-turbo="false" download title="{{ 'Download'|trans }}">{{ ux_icon('lucide:download', {class: 'icon'}) }}</a>
+        <a class="icon-button" data-viewer-target="tab" href="#" target="_blank" rel="noopener" data-turbo="false" title="{{ 'Open in a new tab'|trans }}">{{ ux_icon('lucide:external-link', {class: 'icon'}) }}</a>
+        <button type="button" class="icon-button" data-action="viewer#close" title="{{ 'Close'|trans }}">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>
+    </header>
+    <div class="viewer__body" data-viewer-target="body" tabindex="-1"></div>
+</dialog>

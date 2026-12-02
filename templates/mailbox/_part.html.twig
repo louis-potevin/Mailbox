@@ -90,7 +90,7 @@
                 {% if pictures is not empty %}
                     <ul class="pictures" aria-label="{{ 'Pictures'|trans }}">
                         {% for file in pictures|slice(0, 12) %}
-                            <li><a href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index, view: 1}) }}" target="_blank" rel="noopener" data-turbo="false" title="{{ file.filename }}"><img src="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index, view: 1}) }}" alt="{{ file.filename }}" loading="lazy" decoding="async"></a></li>
+                            <li><a href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index, view: 1}) }}" target="_blank" rel="noopener" data-turbo="false" title="{{ file.filename }}" data-viewer="image" data-viewer-name="{{ file.filename }}" data-viewer-download="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index}) }}"><img src="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index, view: 1}) }}" alt="{{ file.filename }}" loading="lazy" decoding="async"></a></li>
                         {% endfor %}
                     </ul>
                 {% endif %}
@@ -98,7 +98,7 @@
                     {% for file in message.attachments %}
                         <li class="attachment">
                             {{ ux_icon(file.icon, {class: 'icon attachment__icon', 'aria-hidden': 'true'}) }}
-                            <a class="attachment__name" href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index, view: file.isImage or file.mimeType in ['application/pdf', 'message/rfc822'] or file.mimeType in ['text/plain', 'text/csv', 'text/x-log', 'text/markdown'] ? 1 : null}) }}" target="_blank" rel="noopener" data-turbo="false">{{ file.filename }}</a>
+                            <a class="attachment__name" href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index, view: file.viewer ? 1 : null}) }}" target="_blank" rel="noopener" data-turbo="false"{% if file.viewer %} data-viewer="{{ file.viewer }}" data-viewer-name="{{ file.filename }}" data-viewer-download="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index}) }}"{% endif %}>{{ file.filename }}</a>
                             <span class="attachment__size">{{ file.size|file_size }}</span>
                             <a class="icon-button icon-button--small" href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index}) }}" data-turbo="false" title="{{ 'Download'|trans }}">{{ ux_icon('lucide:download', {class: 'icon'}) }}</a>
                         </li>

@@ -229,13 +229,14 @@ final class MailboxReader
      * A message attached to another (a forward as attachment), to be read
      * as it is: its headers, and its body made safe, without remote images.
      *
-     * @return array{subject: string, from: list<Address>, to: list<Address>, date: ?\DateTimeImmutable, html: string}
+     * @return array{subject: string, from: list<Address>, to: list<Address>, date: ?\DateTimeImmutable, html: string, isHtml: bool}
      */
     public function attached(string $raw): array
     {
         $message = Message::from($raw, false);
         [, $inline] = self::splitAttachments($message);
         $html = $message->getHtmlContent();
+        $isHtml = null !== $html;
         $html = null !== $html
             ? $this->sanitizer->sanitize(self::embedInlineImages($html, $inline), false)
             : '<pre style="white-space: pre-wrap; font: inherit">'.htmlspecialchars((string) $message->getTextContent()).'</pre>';
@@ -246,6 +247,7 @@ final class MailboxReader
             'to' => self::addresses($message, 'To'),
             'date' => self::date($message),
             'html' => $html,
+            'isHtml' => $isHtml,
         ];
     }
 
@@ -384,7 +386,8 @@ final class MailboxReader
         return [
             'filename' => self::filename($part, $index),
             'mimeType' => strtolower((string) $part->getContentType('application/octet-stream')),
-            'content' => (string) $part->getContent(),
+            // The file's own bytes: getContent() would re-encode a text file to UTF-8 from a guessed charset.
+            'content' => self::bytes($part),
         ];
     }
 
@@ -550,13 +553,18 @@ final class MailboxReader
         return [$attachments, $inline];
     }
 
+    private static function bytes(IMessagePart $part): string
+    {
+        return (string) $part->getBinaryContentStream()?->getContents();
+    }
+
     private static function attachmentView(IMessagePart $part, int $index): Attachment
     {
         return new Attachment(
             index: $index,
             filename: self::filename($part, $index),
             mimeType: strtolower((string) $part->getContentType('application/octet-stream')),
-            size: \strlen((string) $part->getContent()),
+            size: \strlen(self::bytes($part)),
         );
     }
 

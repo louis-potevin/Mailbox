@@ -9,14 +9,18 @@
 <base target="_blank">
 <title>{{ message.subject ?: '(no subject)'|trans }}</title>
 <style>
-html { color-scheme: light; }
-body { max-width: 52rem; margin: 0 auto; padding: 24px 16px 48px; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; background: #fff; overflow-wrap: anywhere; }
+{% set c = {bg: '#ffffff', fg: '#1f2328', line: '#d0d7de', muted: '#57606a', link: '#0b57d0'}|merge(colours ?? {}) %}
+html { color-scheme: light dark; }
+body { max-width: 52rem; margin: 0 auto; padding: 24px 16px 48px; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: {{ c.fg }}; background: {{ c.bg }}; overflow-wrap: anywhere; }
+dl { border-color: {{ c.line }} !important; color: {{ c.muted }} !important; }
+/* A message written in HTML keeps its own colours: it lies on white paper. */
+.body--html { padding: 16px; border-radius: 8px; background: #fff; color: #1f2328; }
 h1 { margin: 0 0 12px; font-size: 1.35rem; unicode-bidi: plaintext; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid #d0d7de; color: #57606a; font-size: 0.93em; }
 dt { font-weight: 600; } dd { margin: 0; unicode-bidi: plaintext; }
 .body img { max-width: 100%; height: auto; }
-.body blockquote { margin: 0.5em 0; padding-inline-start: 1em; border-inline-start: 3px solid #d0d7de; color: #57606a; }
-.body a { color: #0b57d0; }
+.body blockquote { margin: 0.5em 0; padding-inline-start: 1em; border-inline-start: 3px solid {{ c.line }}; color: {{ c.muted }}; }
+.body a { color: {{ c.link }}; } .body--html a { color: #0b57d0; }
 </style>
 </head>
 <body>
@@ -26,6 +30,6 @@ dt { font-weight: 600; } dd { margin: 0; unicode-bidi: plaintext; }
     {% if message.to is not empty %}<dt>{{ 'To'|trans }}</dt><dd>{{ message.to|join(', ') }}</dd>{% endif %}
     {% if message.date %}<dt>{{ 'Date'|trans }}</dt><dd>{{ message.date|format_datetime('long', 'short', locale: app.request.locale) }}</dd>{% endif %}
 </dl>
-<div class="body" dir="auto">{{ message.html|raw }}</div>
+<div class="body{{ message.isHtml ? ' body--html' }}" dir="auto">{{ message.html|raw }}</div>
 </body>
 </html>

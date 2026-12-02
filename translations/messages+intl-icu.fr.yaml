@@ -1858,3 +1858,5 @@
 "Read: {subject}": "Lu : {subject}"
 "Your message “{subject}” was opened on {date}.": "Votre message « {subject} » a été ouvert le {date, date, long} à {date, time, short}."
 "Left": "À gauche"
+"Page {page} of {pages}": "Page {page} sur {pages}"
+"This file could not be shown. Download it to open it.": "Ce fichier ne peut pas être affiché. Téléchargez-le pour l’ouvrir."
