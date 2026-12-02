@@ -20,6 +20,8 @@ description: All the keys to go fast.
 | `g` then `d` | Drafts |
 | `g` then `c` | Contacts |
 
+Press `Ctrl+K` (`⌘K` on a Mac) anywhere to go to a folder, a label or a setting by typing a few letters of its name.
+
 ## Act
 
 | Key | Action |

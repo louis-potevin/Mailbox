@@ -20,6 +20,8 @@ description: Toutes les touches pour aller vite.
 | `g` puis `d` | Brouillons |
 | `g` puis `c` | Contacts |
 
+Appuyez sur `Ctrl+K` (`⌘K` sur Mac) n’importe où pour aller à un dossier, un libellé ou un réglage en tapant quelques lettres de son nom.
+
 ## Agir
 
 | Touche | Action |
