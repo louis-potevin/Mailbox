@@ -22,3 +22,5 @@ Copied: 복사됨
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "받는 사람과 참조의 주소 {n}개가 모든 수신자에게 표시됩니다. 대신 숨은참조로 옮길까요?"
 "Send as it is": "그대로 보내기"
 "Put them in Bcc": "숨은참조로 옮기기"
+"Did you mean {address}?": "{address}을(를) 입력하려고 하셨나요?"
+"{address} looks like a typo. Send anyway?": "{address}에 오타가 있는 것 같습니다. 그래도 보내시겠어요?"

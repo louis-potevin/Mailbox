@@ -22,3 +22,5 @@ Copied: Copiato
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Tutti vedranno i {n} indirizzi di A e Cc. Spostarli in Ccn?"
 "Send as it is": "Invia così"
 "Put them in Bcc": "Spostali in Ccn"
+"Did you mean {address}?": "Intendevi {address}?"
+"{address} looks like a typo. Send anyway?": "{address} sembra un errore di battitura. Inviare comunque?"

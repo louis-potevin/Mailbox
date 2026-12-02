@@ -22,3 +22,5 @@ Copied: Copiado
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Todos verán las {n} direcciones de Para y Cc. ¿Ponerlas en Cco?"
 "Send as it is": "Enviar así"
 "Put them in Bcc": "Ponerlas en Cco"
+"Did you mean {address}?": "¿Querías decir {address}?"
+"{address} looks like a typo. Send anyway?": "{address} parece tener una errata. ¿Enviar de todos modos?"

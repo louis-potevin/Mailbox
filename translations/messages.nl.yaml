@@ -22,3 +22,5 @@ Copied: Gekopieerd
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Iedereen ziet de {n} adressen in Aan en Cc. In plaats daarvan in Bcc zetten?"
 "Send as it is": "Zo verzenden"
 "Put them in Bcc": "In Bcc zetten"
+"Did you mean {address}?": "Bedoelde je {address}?"
+"{address} looks like a typo. Send anyway?": "{address} lijkt een typfout. Toch verzenden?"

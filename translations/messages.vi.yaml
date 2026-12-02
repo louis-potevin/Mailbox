@@ -22,3 +22,5 @@ Copied: 'Đã sao chép'
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Mọi người sẽ thấy {n} địa chỉ trong Đến và Cc. Chuyển chúng sang Bcc?"
 "Send as it is": "Gửi luôn"
 "Put them in Bcc": "Chuyển sang Bcc"
+"Did you mean {address}?": "Có phải ý bạn là {address}?"
+"{address} looks like a typo. Send anyway?": "{address} có vẻ bị gõ sai. Vẫn gửi?"

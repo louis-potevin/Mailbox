@@ -22,3 +22,5 @@ Copied: コピーしました
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "宛先と Cc の {n} 件のアドレスが全員に表示されます。代わりに Bcc に移しますか？"
 "Send as it is": "このまま送信"
 "Put them in Bcc": "Bcc に移す"
+"Did you mean {address}?": "もしかして {address} ですか?"
+"{address} looks like a typo. Send anyway?": "{address} は入力ミスのようです。このまま送信しますか?"

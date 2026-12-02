@@ -22,3 +22,5 @@ Copied: 已复制
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "所有人都会看到“收件人”和“抄送”中的 {n} 个地址。改为密送吗？"
 "Send as it is": "按原样发送"
 "Put them in Bcc": "改为密送"
+"Did you mean {address}?": "你是想输入 {address} 吗？"
+"{address} looks like a typo. Send anyway?": "{address} 似乎有拼写错误。仍要发送吗？"
