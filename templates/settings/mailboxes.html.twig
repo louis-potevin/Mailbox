@@ -18,7 +18,7 @@
             {% for a in spaces %}
                 <li class="item">
                     <span class="space-mark" data-hue="{{ a.hue }}" aria-hidden="true">{{ a.title|initials }}</span>
-                    <div class="item__main"><strong>{{ a.title }}</strong><span class="item__meta">{{ a.address }} · {{ a.imapHost }}</span></div>
+                    <div class="item__main"><strong>{{ a.address }}{% if a.label %} <span class="tag" data-hue="{{ a.hue }}">{{ a.label }}</span>{% endif %}</strong><span class="item__meta">{{ a.imapHost }}</span></div>
                     {% if open[loop.index0] %}<a class="button button--small" href="/s/{{ a.id }}/mail" data-turbo="false">{{ 'Open'|trans }}</a>{% else %}<span class="tag tag--warning">{{ 'Beyond your plan'|trans }}</span>{% endif %}
                     <a class="button button--small button--ghost" href="{{ path('app_settings_mailboxes_edit', {id: a.id}) }}">{{ 'Change'|trans }}</a>
                     <form method="post" action="{{ path('app_settings_mailboxes_remove', {id: a.id}) }}" data-turbo-confirm="{{ 'Disconnect {name}? Its contacts and settings here are erased; its messages stay at its provider.'|trans({name: a.title}) }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--small button--ghost">{{ 'Remove'|trans }}</button></form>
@@ -30,10 +30,10 @@
     <section class="setting">
         <h2>{{ 'Add a mailbox'|trans }}</h2>
         {% if spaces|length < allowed %}
-            <form class="inline-form" method="get" action="{{ path('app_settings_mailboxes_new') }}">
-                <label class="visually-hidden" for="address">{{ 'Address'|trans }}</label>
-                <input class="input" type="email" id="address" name="address" placeholder="{{ 'name@example.org'|trans }}" autocomplete="off" required>
-                <button class="button button--primary">{{ 'Continue'|trans }}</button>
+            <form class="form form--narrow" method="get" action="{{ path('app_settings_mailboxes_new') }}">
+                {{ include('settings/_address_input.html.twig', {id: 'local', domains: domains}) }}
+                <div class="field"><label for="label">{{ 'Name (optional)'|trans }}</label><input class="input" id="label" name="label" maxlength="40" placeholder="{{ 'e.g. Work'|trans }}"><p class="field__help">{{ 'Shown next to the address, in the list of mailboxes and when you switch.'|trans }}</p></div>
+                <div class="form__actions"><button class="button button--primary">{{ 'Continue'|trans }}</button></div>
             </form>
             <p class="field__help">{{ '{n} of {max} mailboxes used.'|trans({n: spaces|length, max: allowed}) }} {{ 'Any provider with IMAP, or your own server.'|trans }}</p>
         {% elseif plans_enabled %}

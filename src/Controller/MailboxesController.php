@@ -22,6 +22,7 @@ use App\Server\SecurityNotifier;
 use App\Space\ServerFinder;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -50,6 +51,7 @@ final class MailboxesController extends AbstractController
         private readonly SecurityNotifier $notifier,
         private readonly ValidatorInterface $validator,
         #[Target('connect')] private readonly RateLimiterFactoryInterface $limiter,
+        #[Autowire(param: 'mailbox.domain')] private readonly string $domain,
     ) {
     }
 
@@ -61,6 +63,7 @@ final class MailboxesController extends AbstractController
         return $this->render('settings/mailboxes.html.twig', [
             'section' => 'mailboxes',
             'spaces' => $spaces,
+            'domains' => $this->domains($user->getAddress()),
             'allowed' => $this->plans->spaces($user->getAddress()),
             'plans_enabled' => $this->plans->enabled(),
             'open' => array_map(fn (ConnectedAccount $a): bool => $this->plans->allowsSpace($user->getAddress(), $a), $spaces),
@@ -78,7 +81,9 @@ final class MailboxesController extends AbstractController
         }
         $account = new ConnectedAccount($owner);
         $account->hue = (3 + 5 * \count($this->accounts->spaces($owner))) % 12;
-        $address = mb_strtolower(trim($request->query->getString('address')));
+        $q = $request->query;
+        $address = self::address($q->getString('local'), $q->getString('domain'), $q->getString('other')) ?? mb_strtolower(trim($q->getString('address')));
+        $account->label = mb_substr(trim($q->getString('label')), 0, 40);
         $note = null;
         if ('' !== $address && $request->isMethod('GET')) {
             $found = $finder->find($address);
@@ -87,6 +92,38 @@ final class MailboxesController extends AbstractController
         }
 
         return $this->form($request, $account, $note, true);
+    }
+
+    /**
+     * An address from its name and a domain picked in the list, or typed
+     * under "Other domain". A whole address typed in the name is kept.
+     */
+    public static function address(string $local, string $domain, string $other): ?string
+    {
+        $local = mb_strtolower(trim($local));
+        if ('' === $local) {
+            return null;
+        }
+        if (str_contains($local, '@')) {
+            return $local;
+        }
+        $domain = mb_strtolower(ltrim(trim('' === $domain ? $other : $domain), '@'));
+
+        return '' === $domain ? $local : $local.'@'.$domain;
+    }
+
+    /**
+     * The domains offered when adding a mailbox: this service's, those of the
+     * mailboxes already connected (domains the person added), then the
+     * common providers.
+     *
+     * @return list<string>
+     */
+    private function domains(string $owner): array
+    {
+        $own = array_map(static fn (ConnectedAccount $a): string => mb_strtolower(substr($a->address, (int) strrpos($a->address, '@') + 1)), $this->accounts->forOwner($owner));
+
+        return array_values(array_unique(array_filter([$this->domain, ...$own, ...ServerFinder::SUGGESTED])));
     }
 
     #[Route('/{id}', name: 'app_settings_mailboxes_edit', requirements: ['id' => '[0-9a-f]{16}'], methods: ['GET', 'POST'])]

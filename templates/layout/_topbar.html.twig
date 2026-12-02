@@ -56,7 +56,7 @@
                 <nav class="menu menu--spaces" aria-label="{{ 'Mailboxes'|trans }}">
                     <a href="/mail" data-turbo="false" {% if not here %}aria-current="true"{% endif %}><span class="space-mark space-mark--small" aria-hidden="true">{{ app.user.address|initials }}</span> <span class="menu__text">{{ app.user.address }}</span>{% if not here %}{{ ux_icon('lucide:check', {class: 'icon menu__check'}) }}{% endif %}</a>
                     {% for s in spaces() %}
-                        <a href="/s/{{ s.id }}/mail" data-turbo="false" {% if here and here.id == s.id %}aria-current="true"{% endif %}><span class="space-mark space-mark--small" data-hue="{{ s.hue }}" aria-hidden="true">{{ s.title|initials }}</span> <span class="menu__text">{{ s.title }}</span>{% if here and here.id == s.id %}{{ ux_icon('lucide:check', {class: 'icon menu__check'}) }}{% endif %}</a>
+                        <a href="/s/{{ s.id }}/mail" data-turbo="false" {% if here and here.id == s.id %}aria-current="true"{% endif %}><span class="space-mark space-mark--small" data-hue="{{ s.hue }}" aria-hidden="true">{{ s.title|initials }}</span> <span class="menu__text">{{ s.address }}{% if s.label %} <span class="tag" data-hue="{{ s.hue }}">{{ s.label }}</span>{% endif %}</span>{% if here and here.id == s.id %}{{ ux_icon('lucide:check', {class: 'icon menu__check'}) }}{% endif %}</a>
                     {% endfor %}
                     <a href="/settings/mailboxes" data-turbo="false">{{ ux_icon('lucide:plus', {class: 'icon'}) }} {{ 'Add a mailbox'|trans }}</a>
                     <hr>

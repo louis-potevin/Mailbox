@@ -1,0 +1,19 @@
+{# An address as a name and a domain chosen in a list ("Other domain" opens
+   a field). Expects `domains` (first is the default) and `id`. A whole
+   address pasted in the name is split by the address controller, and kept
+   whole by the server without JavaScript. #}
+<div class="field" data-controller="address">
+    <label for="{{ id }}">{{ 'Address'|trans }}</label>
+    <div class="address-input">
+        <input class="input address-input__local" id="{{ id }}" name="local" placeholder="{{ 'name'|trans }}" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email" required data-address-target="local" data-action="address#split">
+        <span class="address-input__at" aria-hidden="true">@</span>
+        <select class="input address-input__domain" name="domain" aria-label="{{ 'Domain'|trans }}" data-address-target="domain" data-action="address#pick">
+            {% for d in domains %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+            <option value="">{{ 'Other domain…'|trans }}</option>
+        </select>
+    </div>
+    <div class="address-input__other" data-address-target="otherField">
+        <label class="field__help" for="{{ id }}-other">{{ 'Other domain (when it is not in the list)'|trans }}</label>
+        <input class="input" id="{{ id }}-other" name="other" placeholder="example.org" autocomplete="off" autocapitalize="none" spellcheck="false" data-address-target="other">
+    </div>
+</div>

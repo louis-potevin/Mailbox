@@ -14,6 +14,9 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  */
 final readonly class ServerFinder
 {
+    /** Domains offered first when adding a mailbox: the common ones that open with IMAP. */
+    public const array SUGGESTED = ['gmail.com', 'icloud.com', 'yahoo.com', 'yahoo.fr', 'orange.fr', 'free.fr', 'sfr.fr', 'laposte.net', 'gmx.com', 'fastmail.com'];
+
     private const array PROVIDERS = [
         'imap.gmail.com:993 smtp.gmail.com:465' => ['gmail.com', 'googlemail.com'],
         'imap.mail.yahoo.com:993 smtp.mail.yahoo.com:465' => ['yahoo.com', 'yahoo.fr', 'ymail.com', 'rocketmail.com', 'aol.com'],
