@@ -12,8 +12,8 @@ namespace App\Locale;
  */
 final class Locales
 {
-    /** Route requirement for the addresses per language (/de/docs). Keep in step with NAMES and config/services.yaml. */
-    public const string PATTERN = 'en|fr|de|es|it|pt|nl|pl|uk|ja';
+    /** Route requirement for the addresses per language (/de/docs). Keep in step with NAMES and config/packages/security.yaml. */
+    public const string PATTERN = 'en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko';
 
     public const array NAMES = [
         'en' => 'English',
@@ -26,12 +26,20 @@ final class Locales
         'pl' => 'Polski',
         'uk' => 'Українська',
         'ja' => '日本語',
+        'sv' => 'Svenska',
+        'da' => 'Dansk',
+        'nb' => 'Norsk bokmål',
+        'fi' => 'Suomi',
+        'cs' => 'Čeština',
+        'tr' => 'Türkçe',
+        'zh' => '简体中文',
+        'ko' => '한국어',
     ];
 
-    public const array CODES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'pl', 'uk', 'ja'];
+    public const array CODES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'pl', 'uk', 'ja', 'sv', 'da', 'nb', 'fi', 'cs', 'tr', 'zh', 'ko'];
 
     /** Locale used for the Open Graph tags. */
-    public const array REGIONS = ['en' => 'en_US', 'fr' => 'fr_FR', 'de' => 'de_DE', 'es' => 'es_ES', 'it' => 'it_IT', 'pt' => 'pt_PT', 'nl' => 'nl_NL', 'pl' => 'pl_PL', 'uk' => 'uk_UA', 'ja' => 'ja_JP'];
+    public const array REGIONS = ['en' => 'en_US', 'fr' => 'fr_FR', 'de' => 'de_DE', 'es' => 'es_ES', 'it' => 'it_IT', 'pt' => 'pt_PT', 'nl' => 'nl_NL', 'pl' => 'pl_PL', 'uk' => 'uk_UA', 'ja' => 'ja_JP', 'sv' => 'sv_SE', 'da' => 'da_DK', 'nb' => 'nb_NO', 'fi' => 'fi_FI', 'cs' => 'cs_CZ', 'tr' => 'tr_TR', 'zh' => 'zh_CN', 'ko' => 'ko_KR'];
 
     /** Languages whose written pages (help, legal) exist; the others read English. */
     public const array WRITTEN = ['en', 'fr'];

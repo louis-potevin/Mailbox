@@ -1,0 +1,1762 @@
+# Generated from the English texts; keep placeholders and ICU plurals as they are.
+'(no recipient)': （无收件人）
+'(no subject)': （无主题）
+'(unknown sender)': （发件人未知）
+'/ unlimited': '/ 不限'
+'0 for unlimited.': '0 表示不限。'
+'Accept and delete silently': 接受并静默删除
+Account: 账号
+'Accounts are not available.': 账号功能不可用。
+Accounts: 账号
+Action: 操作
+Actions: 操作
+Active: 已启用
+'Add a condition': 添加条件
+'Add an action': 添加操作
+Added: 已添加
+'Address or domain': 地址或域名
+Address: 地址
+Administration: 管理
+'All appearance settings': 全部外观设置
+'Answer messages automatically while you are away. Each sender gets the reply at most once a day.': 你离开期间自动回复邮件。每位发件人每天最多收到一次回复。
+Answered: 已回复
+Appearance: 外观
+Archive: 归档
+'At least 12 characters. A sentence of several words is easy to remember and hard to guess.': '至少 12 个字符。由几个词组成的句子既容易记住，又难以猜到。'
+'At the top level': 不在其他文件夹内
+'Attach files': 添加文件
+Attachments: 附件
+'Audit log': 审计日志
+'Automatic reply': 自动回复
+'Back to mail': 返回邮件
+'Back to the list (u)': '返回列表 (u)'
+'Back to the list': 返回列表
+Back: 返回
+Bcc: 密送
+'Be careful with links and attachments.': 请谨慎对待链接和附件。
+'Bigger than': 大于
+'Block a sender': 屏蔽发件人
+'Block for everyone': 对所有人屏蔽
+'Block list': 屏蔽列表
+'Block {address}': '屏蔽 {address}'
+Block: 屏蔽
+'Blocked (development)': 已屏蔽（开发）
+'Blocked for everyone': 已对所有人屏蔽
+'Blocked senders': 已屏蔽的发件人
+Blocked: 已屏蔽
+Bold: 粗体
+Branding: 品牌
+Cancel: 取消
+Cc: 抄送
+'Change password': 修改密码
+'Changes are saved and applied as soon as you make them.': 更改会即时保存并生效。
+'Check again': 重新检查
+'Choose a folder…': 选择文件夹…
+'Clear formatting': 清除格式
+Clear: 清除
+'Close and keep the draft': 关闭并保留草稿
+'Close menus and dialogs': 关闭菜单和对话框
+Close: 关闭
+'Colour mode': 颜色模式
+Colour: 颜色
+Contact: 联系人
+Contacts: 联系人
+Copy: 复制
+'Corner radius': 圆角大小
+Corners: 圆角
+'Create one': 立即创建
+Create: 创建
+'Current password': 当前密码
+'DNS changes can take up to an hour to appear.': 'DNS 更改最长可能需要一小时才会生效。'
+'DNS records': 'DNS 记录'
+'Dark theme': 深色主题
+Date: 日期
+'Default quota for new accounts (MB)': '新账号的默认配额 (MB)'
+'Default reply': 默认回复
+'Default themes': 默认主题
+'Delete account and all its mail': 永久删除账号及其全部邮件
+'Delete every message in {folder} for good?': '要永久删除{folder}中的所有邮件吗？'
+'Delete for good': 永久删除
+'Delete for good? It cannot be recovered.': 永久删除？此操作无法撤销。
+'Delete the selected messages for good? They cannot be recovered.': 永久删除所选邮件？此操作无法撤销。
+'Delete this message for good? It cannot be recovered.': 永久删除这封邮件？此操作无法撤销。
+'Delete without notice': 直接删除，不通知
+'Delete {name} from your contacts?': '要从联系人中删除 {name} 吗？'
+'Delete “{name}” and its {n, plural, one {# message} other {# messages}}?': '删除“{name}”及其 {n, plural, other {# 封邮件}}？'
+'Delete “{name}”? Messages keep their folders.': '删除“{name}”？邮件仍保留在原文件夹中。'
+'Delete “{name}”?': '删除“{name}”？'
+Delete: 删除
+Deleted: 已删除
+'Deliver to Junk': 投递到垃圾邮件
+'Delivery queue': 投递队列
+Density: 密度
+Details: 详情
+'Dinner on Saturday?': 周六一起吃晚饭？
+'Disable sign-in': 停用登录
+Disabled: 已停用
+Discard: 放弃
+Dismiss: 忽略
+'Display name': 显示名称
+'Do this': 执行此操作
+Download: 下载
+Draft: 草稿
+Drafts: 草稿
+'Edit filter': 编辑过滤规则
+'Edit theme': 编辑主题
+Edit: 编辑
+'Email address': 电子邮件地址
+'Empty {folder}': '清空{folder}'
+'Empty: generate one': 留空则自动生成
+'Enable sign-in': 启用登录
+Enabled: 已启用
+Enlarge: 放大
+'Every administrative action, newest first. Entries cannot be edited.': 所有管理操作，按时间倒序排列。记录无法修改。
+'Every change shows in the preview. Saving applies the theme.': 所有更改都会在预览中显示。保存后即应用主题。
+'Everything is in place.': 一切就绪。
+'Everything is read': 邮件已全部读完
+'Export as JSON': '导出为 JSON'
+Field: 字段
+'Filter accounts': 筛选账号
+'Filter by person, action or target': 按人员、操作或对象筛选
+'Filter contacts': 筛选联系人
+'Filter messages like this': 筛选类似邮件
+Filter: 筛选
+Filters: 过滤规则
+'Folder name': 文件夹名称
+Folder: 文件夹
+'Folders hold messages on the server: every mail app you use sees them too. A message lives in one folder; use labels to put it in several groups.': 文件夹将邮件保存在服务器上，因此你使用的所有邮件应用都能看到它们。一封邮件只能放在一个文件夹中；如需归入多个分组，请使用标签。
+Folders: 文件夹
+Font: 字体
+'For people who have not chosen one.': 适用于尚未自行选择的用户。
+Formatting: 格式
+'Forward (f)': '转发 (f)'
+'Forward to': 转发给
+Forward: 转发
+'Forwarded message': 转发的邮件
+Found: 已找到
+From: 发件人
+'Go to Drafts': 前往草稿箱
+'Go to Inbox': 前往收件箱
+'Go to Sent': 前往已发送
+'Go to Starred': 前往已加星标
+'Has attachments': 含附件
+'Hello, I am away until Monday 2 December with limited access to my mail. For anything urgent, write to…': '你好，我在 12 月 2 日星期一前不在，查看邮件的条件有限。如有急事，请联系……'
+'Help address': 帮助地址
+'Here is the final version, with the figures we discussed on Monday.': 这是最终版本，包含我们周一讨论的数据。
+'How messages are listed and opened.': 邮件的列出和打开方式。
+'How this instance presents itself to its users.': 此实例向用户展示自身的方式。
+'How you appear to the people you write to, and how you write.': 你在收件人眼中的形象，以及你的写信方式。
+Identity: 身份
+'Import a theme (.json)': '导入主题 (.json)'
+Inbox: 收件箱
+'Inside {folder}': '在{folder}内'
+Inside: 在内
+Italic: 斜体
+'Junk threshold': 垃圾邮件阈值
+Junk: 垃圾邮件
+Keep: 保留
+'Keyboard shortcuts (?)': '键盘快捷键 (?)'
+'Keyboard shortcuts': 键盘快捷键
+Label: 标签
+'Labels group messages across folders.': 标签可跨文件夹对邮件分组。
+'Labels group messages across folders: a message can have several. They are stored on the server as IMAP keywords, so they follow the messages.': 标签可跨文件夹对邮件分组：一封邮件可以有多个标签，并且标签会跟随邮件。
+Labels: 标签
+Language: 语言
+'Largest message (MB)': '最大邮件大小 (MB)'
+'Last time: {date}.': '上次：{date}。'
+'Leave empty to generate one': 留空则自动生成
+'Leave the dates empty to reply until you turn it off.': 日期留空则持续回复，直到你手动关闭。
+'Light theme': 浅色主题
+'Limits the damage of a stolen password.': 可降低密码被盗造成的损失。
+Limits: 限制
+'Link (Ctrl+K)': '链接 (Ctrl+K)'
+Link: 链接
+'Lower is stricter: more messages go to Junk.': 数值越低越严格：更多邮件会进入垃圾邮件。
+'Mail server': 邮件服务器
+'Mail stored': 已存储邮件
+'Mail works; {n, plural, one {# optional improvement.} other {# optional improvements.}}': '邮件功能正常；{n, plural, other {还有 # 项可选改进。}}'
+'Mailboxes on {domain}. People sign in to Mailbox and to any mail app with these addresses.': '{domain} 上的邮箱。用户使用这些地址登录 Mailbox 和任何邮件应用。'
+'Make a theme from any colour, font and corner style, then use it as your light or dark theme.': 用任意颜色、字体和圆角样式制作主题，然后将其用作浅色或深色主题。
+'Manage folders': 管理文件夹
+'Manage labels': 管理标签
+'Mark as read': 标为已读
+'Mark as unread': 标为未读
+Match: 匹配
+Me: 我
+'Message actions': 邮件操作
+'Message body': 邮件正文
+'Message list': 邮件列表
+Message: 邮件
+'Messages from these addresses or domains never reach your inbox.': 来自这些地址或域名的邮件永远不会进入你的收件箱。
+'Messages per account per hour': 每个账号每小时的邮件数
+'Messages stay here until you delete them.': 邮件会保留在这里，直到你将其删除。
+Messages: 邮件
+Minimise: 最小化
+More: 更多
+'Move to Junk': 移至垃圾邮件
+'Move to Trash': 移至回收站
+'Move to': 移至
+'Move up': 上移
+'Move down': 下移
+'Moved to Junk': 已移至垃圾邮件
+Name: 名称
+Navigation: 导航
+'New account': 新建账号
+'New contact': 新建联系人
+'New dark theme': 新建深色主题
+'New filter': 新建过滤规则
+'New folder': 新建文件夹
+'New label': 新建标签
+'New light theme': 新建浅色主题
+'New message': 新邮件
+'New messages will appear here.': 新邮件会显示在这里。
+'New name': 新名称
+'New password again': 再次输入新密码
+'New password for {address}: {password}': '{address} 的新密码：{password}'
+'New password': 新密码
+'New theme': 新建主题
+Newer: 较新
+'Next / previous message': '下一封 / 上一封邮件'
+'No account.': 没有账号。
+'No administrative action yet.': 尚无管理操作。
+'No contacts yet': 暂无联系人
+'No entries.': 暂无记录。
+'No filters yet': 暂无过滤规则
+'No folders yet.': 暂无文件夹。
+'No labels yet.': 暂无标签。
+'No labels yet': 暂无标签
+'No mail server agent is configured: this instance uses an external mail provider, where accounts and server settings are managed. Set {url} and {token} to manage your own Postfix and Dovecot from here.': '未配置邮件服务器代理：此实例使用外部邮件服务商，账号和服务器设置由其管理。设置 {url} 和 {token} 后，即可在此管理你自己的 Postfix 和 Dovecot。'
+'No message matches your search': 没有符合搜索条件的邮件
+'No message with this label': 没有带此标签的邮件
+'No starred messages': 没有已加星标的邮件
+'Nobody is blocked for everyone.': 没有对所有人屏蔽的发件人。
+'Nobody is blocked. You can also block a sender from the “More” menu of a message.': 没有已屏蔽的发件人。你也可以在邮件的“更多”菜单中屏蔽发件人。
+'Nobody matches': 无匹配项
+'Not available.': 不可用。
+'Note (optional)': 备注（可选）
+Note: 备注
+Notes: 备注
+'Nothing here': 这里空空如也
+'Nothing unread': 没有未读邮件
+'Notice on the sign-in page': 登录页公告
+'Off': 关
+'Offered on the sign-in page to people who cannot sign in.': 显示在登录页上，供无法登录的用户查看。
+Older: 较早
+'On {date}, {name} wrote:': '{date}，{name}写道：'
+'Open in a new tab': 在新标签页中打开
+'Open in a window': 在窗口中打开
+'Open message': 打开邮件
+'Open the menu': 打开菜单
+'Open the report': 打开报告
+'Opening messages': 打开邮件
+Operator: 运算符
+Organisation: 组织
+Other: 其他
+'Out of office': 外出
+'Outgoing mail': 发件
+Overview: 概览
+Password: 密码
+'People you write to are added here automatically.': 你写信的对象会自动添加到这里。
+Phone: 电话
+Phrase: 短语
+Preview: 预览
+'Quarterly report': 季度报告
+'Quota (MB)': '配额 (MB)'
+'Quota (MB, 0 = unlimited)': '配额 (MB，0 = 不限)'
+'Quota in MB': 配额（MB）
+Quote: 引用
+'Reading pane': 阅读窗格
+Reading: 阅读
+'Received after (or before:)': '收到时间晚于（或 before:）'
+'Received and sent, attachments included. Most providers accept 25 MB.': '收到和发送的邮件，含附件。大多数服务商接受 25 MB。'
+'Recent activity': 最近活动
+Recipient: 收件人
+'Recipients per message': 每封邮件的收件人数
+'Recipients see “{name}”.': '收件人看到的名称为“{name}”。'
+Refresh: 刷新
+'Refuse at reception (sender is told)': 在接收时拒绝（会通知发件人）
+Refused: 已拒绝
+'Relay host': 中继主机
+'Remote images are hidden to protect your privacy: they can tell the sender you opened this message.': 为保护你的隐私，已隐藏远程图片：它们可能让发件人知道你已打开此邮件。
+'Remove star': 取消星标
+Remove: 移除
+Rename: 重命名
+'Reply (r)': '回复 (r)'
+'Reply all (a)': '全部回复 (a)'
+'Reply all': 全部回复
+'Reply to': 回复至
+Reply: 回复
+'Report as junk': 举报为垃圾邮件
+'Reset password': 重置密码
+Restore: 恢复
+'Rules applied by the server when a message arrives, in this order, even when Mailbox is closed.': '邮件送达时由服务器按此顺序应用的规则，即使 Mailbox 已关闭也会生效。'
+'Safety and speed': 安全与速度
+'Same as browser': 跟随浏览器
+'Save and apply': 保存并应用
+'Save filter': 保存过滤规则
+Save: 保存
+'Saved, but not applied: {reason}': '已保存，但未应用：{reason}'
+'Search all folders': 搜索所有文件夹
+'Search all mail': 搜索所有邮件
+'Search in {folder}': '在{folder}中搜索'
+'Search mail': 搜索邮件
+'Search operators': 搜索运算符
+Search: 搜索
+'Select a message to read it': 选择一封邮件进行阅读
+'Select all': 全选
+'Select message': 选择邮件
+'Select someone to see or edit their details.': 选择联系人以查看或编辑其详细信息。
+Select: 选择
+'Selected messages': 所选邮件
+'Send (Ctrl+Enter)': '发送 (Ctrl+Enter)'
+'Send now': 立即发送
+'Send through another server (needed when your network blocks port 25). Empty: deliver directly.': '通过其他服务器发送（当你的网络屏蔽 25 端口时需要）。留空则直接投递。'
+Send: 发送
+Sender: 发件人
+'Senders blocked for every account of {domain}. Users also have their own list in their settings.': '已对 {domain} 的所有账号屏蔽的发件人。用户也可以在自己的设置中维护个人列表。'
+'Sending in': 发送中
+Sending: 正在发送
+Sent: 已发送
+'Set password': 设置密码
+Set: 设置
+'Settings applied to Postfix and Dovecot through the mail server agent.': '通过邮件服务器代理应用于 Postfix 和 Dovecot 的设置。'
+'Settings › Reading': '设置 › 阅读'
+Settings: 设置
+Shadows: 阴影
+'Shape and type': 形状与字体
+'Shortcuts can be turned off in': 可在以下位置关闭快捷键：
+'Show images': 显示图片
+'Show original': 显示原始邮件
+'Show the password': 显示密码
+'Show the quoted message': 显示引用的邮件
+Show: 显示
+'Shown in the sidebar, the tab title and the sign-in page.': 显示在侧边栏、标签页标题和登录页上。
+'Sign in': 登录
+'Sign out': 退出登录
+Signature: 签名
+'Sort newsletters, invoices or notifications automatically. Tip: open a message, then “More › Filter messages like this”.': '自动整理新闻邮件、账单或通知。提示：打开一封邮件，然后选择“更多 › 筛选类似邮件”。'
+Spam: 垃圾邮件
+'Star important messages to find them here.': 为重要邮件加星标，即可在这里找到它们。
+Star: 加星标
+Starred: 已加星标
+'Start from': 起始于
+Status: 状态
+Storage: 存储空间
+Subject: 主题
+'TLS certificate': 'TLS 证书'
+Tagline: 标语
+Target: 目标
+'Text size': 文字大小
+'Theme “{name}” saved and applied': '主题“{name}”已保存并应用'
+Theme: 主题
+'This message is in Trash.': 这封邮件在回收站中。
+'This message was filed as junk. Be careful with its links and attachments, and never send a password in reply.': 这封邮件已被归为垃圾邮件。请谨慎对待其中的链接和附件，切勿回复密码。
+'Time during which you can cancel a message after pressing Send.': 点击“发送”后可撤销邮件的时间。
+'To publish': 待发布
+To: 收件人
+Trash: 回收站
+'Trouble signing in? Write to': 无法登录？请联系
+'Turn off': 关闭
+'Turn on': 开启
+'Type the address to confirm': 输入地址以确认
+'Type {address}': '输入 {address}'
+Unblock: 取消屏蔽
+'Undo send': 撤销发送
+Undo: 撤销
+'Unread (also read, starred, answered)': 未读（也包括已读、已加星标、已回复）
+Unread: 未读
+'Until (included)': 截止日期（含）
+Uptime: 已运行
+'Used in dark mode.': 用于深色模式。
+'Used in light mode.': 用于浅色模式。
+Value: 值
+'What the world needs to know about {domain} to deliver mail to {host} and trust the mail it sends.': '为向 {host} 投递邮件并让人信任它发出的邮件，全世界需要了解的关于 {domain} 的信息。'
+'What to do': 执行操作
+'When a message arrives and': 当邮件送达且
+When: 时间
+Who: 谁
+'With a label': 带标签
+'With attachments': 含附件
+Write: 写邮件
+Writing: 撰写
+Yesterday: 昨天
+'You have not made a theme yet.': 你还没有制作主题。
+'You wrote to them {n, plural, one {once} other {# times}}.': '你给对方写过 {n, plural, other {# 封邮件}}。'
+'Your Name': 你的姓名
+'Your e-ticket': 你的电子票
+'Your folders': 你的文件夹
+'Your inbox is empty': 收件箱为空
+'Your labels': 你的标签
+'Your password is checked by the mail server and never stored.': 你的密码由邮件服务器校验，服务器只保存其指纹。
+'Your password is managed by your mail provider.': 你的密码由邮件服务商管理。
+'Your themes': 你的主题
+'all shortcuts': 所有快捷键
+all: 全部
+any: 任一
+'of these are true': 条件成立
+'e.g. Alice Martin': 例如：张伟
+'e.g. Invoices': 例如：账单
+'e.g. Mail for the Martin family': 例如：张家的邮箱
+'e.g. Maintenance on Sunday from 8 to 9 am.': '例如：周日上午 8 点至 9 点进行维护。'
+'e.g. Newsletters': 例如：新闻邮件
+firstname: 名字
+me: 我
+'messages waiting': 封邮件待处理
+'move ·': '移动 ·'
+'nothing waiting': 没有等待中的邮件
+'open ·': '打开 ·'
+'senders and domains': 发件人和域名
+'spammer@example.org or example.org': 'spammer@example.org 或 example.org'
+'system folder': 邮箱中的文件夹，始终存在
+to: 至
+value: 值
+'write ·': '撰写 ·'
+you: 你
+and: 且
+or: 或
+'{address} blocked for everyone': '已对所有人屏蔽 {address}'
+'{address} blocked': '已屏蔽 {address}'
+'{address} created. Temporary password: {password}': '已创建 {address}。临时密码：{password}'
+'{address} created': '已创建 {address}'
+'{address} deleted': '已删除 {address}'
+'{address} disabled': '已停用 {address}'
+'{address} enabled': '已启用 {address}'
+'{address} unblocked for everyone': '已对所有人取消屏蔽 {address}'
+'{address} unblocked': '已取消屏蔽 {address}'
+'{from}–{to} of {total}': '第 {from}–{to} 项，共 {total} 项'
+'{n, plural, one {# message} other {# messages}}': '{n, plural, other {# 封邮件}}'
+'{n, plural, one {# record needs fixing.} other {# records need fixing.}}': '{n, plural, other {# 条记录需要修复。}}'
+'{n, plural, one {# unread message} other {# unread messages}}': '{n, plural, other {# 封未读邮件}}'
+'{n} disabled': '{n} 个已停用'
+'{n} unread': '{n} 封未读'
+'{size} free on disk': '磁盘剩余 {size}'
+'{what}: saved here, but no mail server agent is configured. They take effect once Mailbox manages its own mail server (see the installation guide).': '{what}：已在此保存，但未配置邮件服务器代理。待 Mailbox 管理自己的邮件服务器后才会生效（参见安装指南）。'
+'done.marked read': '{n, plural, other {# 封邮件}}已标为已读'
+'done.marked unread': '{n, plural, other {# 封邮件}}已标为未读'
+done.starred: '{n, plural, other {# 封邮件}}已加星标'
+done.unstarred: '{n, plural, other {# 封邮件}}已取消星标'
+done.archived: '{n, plural, other {# 封邮件}}已归档'
+'done.moved to junk': '{n, plural, other {# 封邮件}}已移至垃圾邮件'
+'done.moved to inbox': '{n, plural, other {# 封邮件}}已移至收件箱'
+'done.moved to trash': '{n, plural, other {# 封邮件}}已移至回收站'
+done.moved: '{n, plural, other {# 封邮件}}已移至{folder}'
+done.restored: '{n, plural, other {# 封邮件}}已恢复'
+done.deleted: '{n, plural, =0 {没有可删除的邮件} other {# 封邮件已永久删除}}'
+Accent: 强调色
+'Add it to replies and forwards': 添加到回复和转发中
+All: 全部
+'Always show remote images': 始终显示远程图片
+'Ask before deleting for good': 永久删除前先询问
+'Asks unknown servers to retry later: stops most spam robots, delays first messages by a few minutes.': 要求未知服务器稍后重试：可拦截大多数垃圾邮件机器人，但首批邮件会延迟几分钟。
+Auto: 自动
+'Automatic replies': 自动回复
+Automation: 自动化
+'Avoids confirming your address to unknown senders.': 避免向未知发件人确认你的地址。
+Background: 背景
+'Behind everything': 最底层
+Below: 下方
+'Bold (Ctrl+B)': '粗体 (Ctrl+B)'
+Border: 边框
+'Bulleted list': 项目符号列表
+'Buttons and links': 按钮和链接
+Comfortable: 舒适
+Compact: 紧凑
+Confirmations: 确认
+Danger: 危险
+Dark: 深色
+'Dates, previews, hints': 日期、预览、提示
+'Deliver mail to other domains': 向其他域名投递邮件
+'Do not run the following filters on matching messages.': 不对符合条件的邮件运行以下过滤规则。
+'Errors and deletion': 错误和删除
+Favourite: 收藏
+Focus: 焦点
+'Folder list': 文件夹列表
+Geometric: 几何
+Greylisting: 灰名单
+'Group conversations': 将会话合并显示
+'Hover backgrounds': 悬停背景
+Humanist: 人文
+'Italic (Ctrl+I)': '斜体 (Ctrl+I)'
+'Keyboard focus ring': 键盘焦点环
+'Let users make their own themes': 允许用户制作自己的主题
+Light: 浅色
+'Lines between areas': 区域分隔线
+'Main text': 正文
+'Match my device': 跟随我的设备
+'Menus and dialogs': 菜单和对话框
+'Message list and reading pane': 邮件列表和阅读窗格
+Mono: 等宽
+None: 无
+'Not junk': 不是垃圾邮件
+'Not recommended: images loaded from the internet tell senders when and where you read their messages.': 不推荐：从互联网加载的图片会告知发件人你在何时何地阅读了邮件。
+'Numbered list': 编号列表
+'Only reply to my contacts': 仅回复我的联系人
+'Only when I ask': 仅在我需要时
+Personal: 个人
+'Press ? anywhere to see them.': '在任意位置按 ? 即可查看。'
+'Raised surface': 浮起表面
+'Reply automatically': 自动回复
+Right: 右侧
+'Secondary text': 次要文字
+'Selected row and folder': 选中的行和文件夹
+Selection: 选中项
+Serif: 衬线
+'Show a preview line': 显示预览行
+'Show the other messages of a conversation when you open one.': 打开会话时显示其中的其他邮件。
+Sidebar: 侧边栏
+'Soft accent': 柔和强调色
+Soft: 柔和
+Spacious: 宽松
+'Stars and warnings': 星标和警告
+'Stop here': 到此为止
+Strikethrough: 删除线
+Strong: 强
+Success: 成功
+'Suggested first when you type an address.': 输入地址时优先推荐。
+Surface: 表面
+Surfaces: 表面
+System: 系统
+'Text on accent buttons': 强调色按钮上的文字
+'Text on accent': 强调色上的文字
+Text: 文字
+'The first words of each message under its subject.': 每封邮件主题下方显示开头的几个字。
+'Turn off to keep mail inside the domain (tests, or while DNS is not ready).': '关闭后，邮件仅在域名内部流转（用于测试，或 DNS 尚未就绪时）。'
+'Turned on': 已开启
+'Underline (Ctrl+U)': '下划线 (Ctrl+U)'
+'Unread senders and subjects': 未读的发件人和主题
+Warning: 警告
+'When opened': 打开时
+Body: 正文
+'Size (KB)': '大小 (KB)'
+contains: 包含
+'does not contain': 不包含
+is: 是
+'starts with': 开头为
+'ends with': 结尾为
+'is larger than': 大于
+'is smaller than': 小于
+'Move to folder': 移至文件夹
+'Apply label': 应用标签
+B: B
+KB: KB
+MB: MB
+GB: GB
+'Contact saved': 联系人已保存
+'Contact deleted': 联系人已删除
+'Restore this message before answering it.': 请先恢复这封邮件，再进行回复。
+'Appearance saved': 外观已保存
+'Theme deleted': 主题已删除
+'This file is not a Mailbox theme.': '此文件不是 Mailbox 主题。'
+'Theme imported': 主题已导入
+'Password changed. Use it next time you sign in.': 密码已修改。下次登录时请使用新密码。
+'Password changed': 密码已修改
+'Folder created': 文件夹已创建
+'Folder renamed': 文件夹已重命名
+'Folder deleted': 文件夹已删除
+'Label deleted': 标签已删除
+'A label with this name already exists.': 已存在同名标签。
+'Label saved': 标签已保存
+'Label created': 标签已创建
+'Label applied': 已应用标签
+'Label removed': 已移除标签
+'Only administrators can reject senders for everyone.': 只有管理员才能对所有人拒收发件人。
+'This sender is already blocked.': 已屏蔽此发件人。
+'You cannot block yourself.': 你不能屏蔽自己。
+'You cannot block your own domain.': 你不能屏蔽自己的域名。
+'Filter saved': 过滤规则已保存
+'Filter deleted': 过滤规则已删除
+'Write the message your correspondents will receive.': 请写下收件人将收到的邮件内容。
+'Account saved': 账号已保存
+'Reading settings saved': 阅读设置已保存
+'Automatic reply turned on': 自动回复已开启
+'Automatic reply saved': 自动回复已保存
+'Enter a valid address.': 请输入有效的地址。
+'Quota updated': 配额已更新
+'Server settings saved and applied': 服务器设置已保存并应用
+'Branding saved': 品牌设置已保存
+'Message sent': 邮件已发送
+'Draft saved': 草稿已保存
+'Draft discarded': 草稿已丢弃
+'You have sent many messages in the last hour. Wait a little before sending more.': 过去一小时你发送的邮件过多。请稍等片刻再继续发送。
+'Passwords need at least 12 characters.': '密码至少需要 12 个字符。'
+'Accounts must be on the domain of this instance.': 账号必须属于此实例的域名。
+'You cannot disable your own account.': 你不能停用自己的账号。
+'You cannot delete your own account.': 你不能删除自己的账号。
+'Type the address to confirm the deletion.': 请输入地址以确认删除。
+'No message selected.': 未选择邮件。
+'Unknown folder.': 未知文件夹。
+'This is not possible in this folder.': 此文件夹中无法执行该操作。
+'Unknown label.': 未知标签。
+'This message is no longer in Trash.': 这封邮件已不在回收站中。
+'Unknown parent folder.': 未知的上级文件夹。
+'This character separates folders and cannot be used in a name.': 此字符用于分隔文件夹，不能用在名称中。
+'A folder with this name already exists.': 已存在同名文件夹。
+'The server refused to create this folder.': 服务器拒绝创建此文件夹。
+'Special folders cannot be renamed.': 无法重命名系统文件夹。
+'The server refused to rename this folder.': 服务器拒绝重命名此文件夹。
+'Special folders cannot be deleted.': 无法删除系统文件夹。
+'The server refused to delete this folder (it may still contain sub-folders).': 服务器拒绝删除此文件夹（其中可能仍有子文件夹）。
+'Folder names are 1 to 100 characters, without * or %.': '文件夹名称为 1 到 100 个字符，且不能包含 * 或 %。'
+'This name is reserved.': 此名称为保留名称。
+'Your current password is not correct.': 当前密码不正确。
+'No mail server agent is configured (MAILBOX_AGENT_URL).': '未配置邮件服务器代理 (MAILBOX_AGENT_URL)。'
+'The mail server agent cannot be reached.': 无法连接邮件服务器代理。
+'Add at least one recipient.': 请至少添加一位收件人。
+'Check the address: {list}': '请检查地址：{list}'
+'At most {n} recipients per field.': '每个字段最多 {n} 位收件人。'
+'Attachments are limited to {n} MB per message.': '每封邮件的附件大小上限为 {n} MB。'
+'The mail server refused your credentials. Sign out and in again.': 邮件服务器拒绝了你的凭据。请退出后重新登录。
+'The mail server does not let you send from this address.': 邮件服务器不允许你使用此地址发送邮件。
+'The mail server refused a recipient: {reply}': '邮件服务器拒绝了一位收件人：{reply}'
+'The message is too large for the mail server.': 邮件过大，邮件服务器无法接收。
+'Cannot reach the mail server to send. Try again in a moment.': 无法连接邮件服务器发送邮件。请稍后重试。
+'The message could not be sent: {reply}': '邮件未能发送：{reply}'
+'Give the label a name.': 请为标签命名。
+'Give the filter a name.': 请为过滤规则命名。
+'Give the theme a name.': 请为主题命名。
+'Add at least one condition.': 请至少添加一个条件。
+'Add at least one action.': 请至少添加一个操作。
+'Forwarding needs a valid address.': 转发需要填写有效的地址。
+'Choose the folder to move to.': 请选择要移至的文件夹。
+'The end date must come after the start date.': 结束日期必须晚于开始日期。
+'Enter an address or a domain.': 请输入地址或域名。
+'Enter an address (name@example.org) or a domain (@example.org).': '请输入地址 (name@example.org) 或域名 (@example.org)。'
+'This is not a valid address.': 这不是有效的地址。
+'You already have a contact with this address.': 你已有使用此地址的联系人。
+'Use host, host:port or [host]:port.': '请使用 host、host:port 或 [host]:port。'
+'Passwords are managed by your mail provider.': 密码由你的邮件服务商管理。
+'Use at least 12 characters.': '请至少使用 12 个字符。'
+'The two new passwords are different.': 两次输入的新密码不一致。
+'Your session has expired, please sign in again.': 会话已过期，请重新登录。
+'No MX record: nobody can send you mail.': '没有 MX 记录：没有人能给你发邮件。'
+'MX points elsewhere: mail goes to another server.': 'MX 指向其他位置：邮件会送往另一台服务器。'
+'Several MX records: check that all of them are yours.': '存在多条 MX 记录：请确认它们都属于你。'
+'Mail for {domain} is delivered to {host}.': '{domain} 的邮件投递至 {host}。'
+'{host} has no address.': '{host} 没有地址。'
+'{host} resolves.': '{host} 可解析。'
+'No SPF record.': '没有 SPF 记录。'
+'Several SPF records: receivers ignore all of them.': '存在多条 SPF 记录：收件方会忽略所有记录。'
+'SPF does not seem to include this server (mx).': 'SPF 似乎未包含此服务器 (mx)。'
+'"+all" lets anyone send as you.': '"+all" 会允许任何人冒用你的身份发送邮件。'
+'SPF allows this server.': 'SPF 允许此服务器。'
+'No DKIM key published for selector {selector}.': '选择器 {selector} 未发布 DKIM 密钥。'
+"The published key differs from the server's key.": 已发布的密钥与服务器的密钥不一致。
+'DKIM key published.': '已发布 DKIM 密钥。'
+'No DMARC policy.': '没有 DMARC 策略。'
+'Policy "none": spoofed mail is still delivered.': '策略为 "none"：伪造的邮件仍会被投递。'
+'DMARC policy in place.': '已设置 DMARC 策略。'
+'Cannot check without an address.': 没有地址，无法检查。
+'Reverse DNS matches {host}.': '反向 DNS 与 {host} 一致。'
+'Reverse DNS does not return {host}.': '反向 DNS 未返回 {host}。'
+'Mail apps can find the server.': 邮件应用可以找到服务器。
+'Optional: mail apps will ask users for the server.': 可选：邮件应用会要求用户填写服务器。
+'Optional, not set up.': 可选，尚未设置。
+'MTA-STS announced.': '已发布 MTA-STS。'
+'Tells other servers where to deliver mail for {domain}.': '告知其他服务器将 {domain} 的邮件投递到哪里。'
+'The mail server name must resolve to its public address.': 邮件服务器名称必须解析到其公网地址。
+'Lists the servers allowed to send mail for {domain}; without it, mail is often marked as spam.': '列出获准代表 {domain} 发送邮件的服务器；没有它，邮件常被标为垃圾邮件。'
+'Signs outgoing mail so receivers can check it really comes from {domain}.': '为发出的邮件签名，让收件方能确认邮件确实来自 {domain}。'
+'Tells receivers what to do with mail failing SPF and DKIM (protects against spoofing).': '告知收件方如何处理未通过 SPF 和 DKIM 的邮件（防范伪造）。'
+"Receivers check that the server's address resolves back to its name. Set it at your hosting provider.": 收件方会检查服务器地址能否反向解析回其名称。请在你的托管服务商处设置。
+'Lets mail apps (Thunderbird, phones) find the server settings by themselves.': 让邮件应用（Thunderbird、手机等）自动找到服务器设置。
+'Optional: forces other servers to use TLS when they deliver to you.': '可选：强制其他服务器在向你投递邮件时使用 TLS。'
+'PTR (reverse)': PTR（反向）
+'Autoconfiguration (SRV)': '自动配置 (SRV)'
+'All main colour pairs are readable.': 所有主要颜色搭配均清晰可读。
+'Are you sure?': 确定吗？
+Copied: 已复制
+'Dates and previews': 日期和预览
+'Discard this message?': 要放弃这封邮件吗？
+'Folder names': 文件夹名称
+'Hide the password': 隐藏密码
+'Link address (https://…)': '链接地址 (https://…)'
+Links: 链接
+'Links must start with https://, http:// or mailto:': '链接必须以 https://、http:// 或 mailto: 开头'
+'Not saved: connection lost': 未保存：连接已断开
+'Text on buttons': 按钮上的文字
+'Text on the message list': 邮件列表上的文字
+folder.Inbox: 收件箱
+folder.Drafts: 草稿
+folder.Sent: 已发送
+folder.Archive: 归档
+folder.Junk: 垃圾邮件
+folder.Trash: 回收站
+'High contrast': 高对比度
+'These files could not be attached: {list}': '这些文件无法添加为附件：{list}'
+'Not sent: your message is still here.': 未发送：你的邮件仍在这里。
+'A message is still being sent.': 仍有邮件正在发送。
+Continue: 继续
+Insert: 插入
+'Link address': 链接地址
+'Write your message': 撰写邮件
+'Remove the quote': 移除引用
+'Desktop notifications': 桌面通知
+'While Mailbox is open in a tab. The browser asks for your permission.': 'Mailbox 在标签页中打开时有效。浏览器会请求你的许可。'
+'New messages': 新邮件
+'Mark all as read': 全部标为已读
+'{used} of {limit}': '已用 {used}，共 {limit}'
+'Sender verified': 发件人已验证
+'Sender verified: this message really comes from {domain}': '发件人已验证：这封邮件确实来自 {domain}'
+'This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.': '这封邮件可能并非来自 {address}：无法证明其来源。请勿相信其中的链接或要求。'
+Unsubscribe: 退订
+Resize: 调整大小
+Print: 打印
+'This page does not exist': 此页面不存在
+'You cannot open this page': 你无法打开此页面
+'Too many requests': 请求过多
+'The mail server is unavailable': 邮件服务器不可用
+'Something went wrong': 出了点问题
+'The message may have been moved or deleted.': 邮件可能已被移动或删除。
+'Try again in a moment. Your messages are safe on the mail server.': 请稍后重试。你的邮件在邮件服务器上是安全的。
+'Go back and try again.': 请返回并重试。
+Undone: 已撤销
+Outbox: 发件箱
+'Go to a page or a date': 转到页面或日期
+'Page (of {n})': '页码（共 {n} 页）'
+Go: 前往
+'Newest messages': 最新邮件
+'Oldest messages': 最早邮件
+'Messages before': 此日期之前的邮件
+'Lines per page': 每页行数
+'Every line of this page is selected.': 本页所有行均已选中。
+'Select everything that matches ({n})': '选择所有符合条件的项目（{n}）'
+'Select all {n} conversations': '选择全部 {n} 个会话'
+'Select all {n} messages': '选择全部 {n} 封邮件'
+'Apply this to all {n}? It may take a moment.': '要对全部 {n} 项应用此操作吗？可能需要一些时间。'
+'No message matches any more.': 已没有符合条件的邮件。
+'Clean up': 清理
+'{n, plural, one {# message} other {# messages}} in {folder}, {size}.': '{folder}中有 {n, plural, other {# 封邮件}}，共 {size}。'
+'Only the most recent ones are listed by sender.': 仅按发件人列出最近的邮件。
+'In one click': 一键操作
+'Newsletters and notifications': 新闻邮件和通知
+'Messages with an unsubscribe link.': 带有退订链接的邮件。
+'Newsletters you never opened': 从未打开的新闻邮件
+'With an unsubscribe link, still unread.': 带有退订链接且仍未读。
+'Older than a year': 超过一年的邮件
+'Starred messages are kept.': 已加星标的邮件会保留。
+'Read, older than 30 days': '已读且超过 30 天'
+'Larger than 5 MB': '大于 5 MB'
+'What takes the most space.': 占用空间最多的邮件。
+'{n, plural, =0 {No message} one {# message} other {# messages}}': '{n, plural, =0 {没有邮件} other {# 封邮件}}'
+'{action}: {n, plural, one {# message} other {# messages}}?': '{action}：{n, plural, other {# 封邮件}}？'
+'By sender': 按发件人
+'This folder is empty.': 此文件夹为空。
+Size: 大小
+Latest: 最新
+Security: 安全
+'Who can open your mailbox, and how.': 谁可以打开你的邮箱，以及如何打开。
+'Your recovery codes': 你的恢复码
+'Each one works once, if you lose your phone. Keep them somewhere safe: they will not be shown again.': 如果丢失手机，每个恢复码可使用一次。请妥善保管：它们不会再次显示。
+'Password for {name}': '{name}的密码'
+'Type it in the application instead of your own password. It will not be shown again.': 请在该应用中输入它，而不是你自己的密码。它不会再次显示。
+User: 用户
+'This service requires two-step verification. Set up a method to open your mailbox.': 此服务要求两步验证。请先设置一种验证方式，才能打开你的邮箱。
+'Two-step verification': 两步验证
+'On': 开
+'After your password, a code from something only you have. Set up several methods, in case you lose one.': 输入密码后，还需输入只有你持有的设备生成的验证码。请设置多种验证方式，以防丢失其中一种。
+'Authenticator application': 验证器应用
+'Recommended: works offline, nothing to intercept.': 推荐：可离线使用，无可拦截之处。
+'Code by mail': 邮件验证码
+'Sent to another address of yours.': 发送到你的另一个地址。
+'Code by SMS': 短信验证码
+'Better than nothing, but text messages can be hijacked.': 总比没有好，但短信可能被劫持。
+Change: 更改
+'Set up': 设置
+'Your password': 你的密码
+'Asked first': 先询问
+'Recovery codes': 恢复码
+'{n, plural, =0 {None left: create new ones now.} one {# code left.} other {# codes left.}}': '{n, plural, =0 {已用完：请立即创建新的恢复码。} other {还剩 # 个恢复码。}}'
+'Create new codes? The old ones will stop working.': 要创建新的恢复码吗？旧的将失效。
+'New codes': 新恢复码
+'Trusted browsers': 受信任的浏览器
+'They do not ask for a code for 30 days.': '30 天内不会要求输入验证码。'
+'Forget all': 全部清除
+'Mail applications still accept your password alone.': 邮件应用仍可仅凭密码登录。
+'They cannot ask for a code. Close this door: they will then need an application password, and those signed in with your password will stop working.': 它们无法要求输入验证码。关闭这个入口后，它们将需要使用应用专用密码，而使用你的密码登录的应用将无法继续使用。
+'Protect mail applications': 保护邮件应用
+'Application passwords': 应用专用密码
+'For Thunderbird, a phone, a printer… One per application: removing it disconnects only that one.': '适用于 Thunderbird、手机、打印机等。每个应用一个：移除某个密码只会断开对应的那个应用。'
+'Receive and send': 收发邮件
+'Receive only': 仅接收
+'Send only': 仅发送
+'Disconnect {name}?': '要断开 {name} 吗？'
+Application: 应用
+'e.g. Phone': 例如：手机
+Allowed: 允许
+'Create a password': 创建密码
+'Signed-in browsers': 已登录的浏览器
+'This one': 当前
+'Sign out every other device?': 要退出其他所有设备吗？
+'Sign out everywhere else': 退出其他所有设备
+'QR code to scan with the application': 用应用扫描的二维码
+'Open your authenticator application (Aegis, Ente Auth, Google Authenticator, a password manager…).': '打开你的验证器应用（Aegis、Ente Auth、Google Authenticator、密码管理器等）。'
+'Scan this code, or': 扫描此二维码，或
+'open it on this device': 在此设备上打开
+'You can also type this key:': 你也可以手动输入此密钥：
+'Code shown by the application': 应用显示的验证码
+'Another address of yours': 你的另一个地址
+'Protect that mailbox well: whoever reads it can read the codes.': 请妥善保护那个邮箱：能读取它的人就能看到验证码。
+'Phone number, with its country code': 手机号码（含国家/地区区号）
+'It is used for these codes only.': 仅用于接收这些验证码。
+'Send another code': 重新发送验证码
+'Send a code': 发送验证码
+'Code sent to {destination}': '验证码已发送至 {destination}'
+Verification: 验证
+'This code is not correct, or too old.': 验证码不正确或已过期。
+'Type one of the recovery codes you kept.': 请输入你保存的某个恢复码。
+'Type the code shown by your authenticator application.': 请输入验证器应用显示的验证码。
+'A code was sent to {destination}.': '验证码已发送至 {destination}。'
+'Recovery code': 恢复码
+Code: 验证码
+'Do not ask again on this browser for 30 days': '30 天内不在此浏览器上再次询问'
+Verify: 验证
+'Use the authenticator application': 使用验证器应用
+'Get a code by mail': 通过邮件获取验证码
+'Get a code by SMS': 通过短信获取验证码
+'Use a recovery code': 使用恢复码
+'Confirm it is you': 确认是你本人
+'This page changes the security of your account: type your password again.': 此页面会更改你账号的安全设置：请重新输入密码。
+'Your password is not correct.': 密码不正确。
+'Too many tries. Wait 15 minutes.': '尝试次数过多。请等待 15 分钟。'
+'A new code was sent.': 已发送新的验证码。
+'Verification method added': 已添加验证方式
+'Verification method removed': 已移除验证方式
+'Two-step verification is off': 两步验证已关闭
+'Mail applications now need their own password': 邮件应用现在需要使用自己的密码
+'Every browser will ask for a code again': 所有浏览器都将再次要求输入验证码
+'Name the application.': 请为应用命名。
+'Remove application passwords you no longer use first.': 请先移除不再使用的应用专用密码。
+'{name} can no longer connect': '{name} 将无法再连接'
+'Your other devices were signed out': 你的其他设备已退出登录
+'{device} signed out': '{device} 已退出登录'
+'Password changed. Your other devices were signed out.': 密码已修改。你的其他设备已退出登录。
+'Use another address than this account’s: you could not read the code before signing in.': 请使用与此账号不同的地址：登录前你将无法读取验证码。
+'Enter the number with its country code, such as +33 6 12 34 56 78.': '请输入含国家/地区区号的号码，例如 +33 6 12 34 56 78。'
+'Two-step verification is required here: add another method first.': 此处要求使用两步验证：请先添加另一种验证方式。
+'Turn on two-step verification first.': 请先开启两步验证。
+'Too many codes were sent. Try again later.': 发送的验证码过多。请稍后重试。
+'The code could not be sent. Try another method.': 验证码无法发送。请尝试其他方式。
+'Too many wrong codes. Try again in 15 minutes.': '错误的验证码过多。请 15 分钟后重试。'
+'You were signed out from another device.': 你的会话已结束：可能是在其他设备上操作，或密码已更改。
+'{code} is your {name} code. Never share it.': '{code} 是你的 {name} 验证码。请勿告诉他人。'
+'{code} is your {name} code': '{code} 是你的 {name} 验证码'
+"Your verification code for {address}:\n\n{code}\n\nIt works for 10 minutes. Never share it: nobody from {name} will ask for it.\nIf you did not try to sign in, someone knows your password: change it now.": |-
+    你的 {address} 验证码：
+
+    {code}
+
+    10 分钟内有效。请勿告诉他人：{name} 的工作人员绝不会向你索要。
+    如果你没有尝试登录，说明有人知道你的密码：请立即修改。
+"When: {date}\nFrom: {ip}, {browser}": |-
+    时间：{date}
+    来源：{ip}，{browser}
+'If it was not you, change your password in Settings › Security and sign out the other devices.': '如果不是你本人，请在“设置 › 安全”中修改密码，并退出其他设备。'
+'Two-step verification changed': 两步验证已更改
+'A verification method was added to your account: {method}.': '你的账号已添加一种验证方式：{method}。'
+'A verification method was removed from your account: {method}.': '你的账号已移除一种验证方式：{method}。'
+'New recovery codes': 新的恢复码
+'New recovery codes were created for your account. The old ones no longer work.': 你的账号已创建新的恢复码。旧的恢复码已失效。
+'An administrator turned off two-step verification for your account. Turn it on again in Settings › Security.': '管理员已为你的账号关闭两步验证。请在“设置 › 安全”中重新开启。'
+'New application password': 新的应用专用密码
+'An application password was created: {name}.': '已创建应用专用密码：{name}。'
+'New sign-in to your account': 账号有新的登录
+'Your account was opened from a new device: {device}.': '你的账号已在新设备上登录：{device}。'
+'Wrong verification codes': 验证码输入错误
+'Someone knows your password and typed several wrong verification codes. If it was not you, change your password now.': 有人知道你的密码，并多次输入了错误的验证码。如果不是你本人，请立即修改密码。
+'Your password was changed': 你的密码已修改
+'The password of your account was changed.': 你的账号密码已被修改。
+'This code was already used: wait for the next one.': 此验证码已被使用：请等待下一个。
+Access: 访问
+'Who can join, how accounts are protected, and what programs may do.': 谁可以加入、账号如何受保护，以及程序可以做什么。
+'Invitation link': 邀请链接
+'It creates one account, within 14 days. It will not be shown again.': '可在 14 天内创建一个账号。它不会再次显示。'
+'New accounts': 新账号
+'Administrators only': 仅管理员
+'With an invitation': 凭邀请
+Everyone: 所有人
+'Open registration attracts people who send spam: your server’s reputation is shared by all its users.': 开放注册会吸引发送垃圾邮件的人：服务器的信誉由所有用户共同承担。
+Optional: 可选
+'Required for administrators': 管理员必须使用
+'Required for everyone': 所有人必须使用
+'Public pages': 公开页面
+'Home page': 首页
+'Presents the service to visitors. Otherwise they get the sign-in page.': 向访客介绍此服务。否则访客将看到登录页。
+'Let search engines list it': 允许搜索引擎收录
+'The home page and the documentation only, never mailboxes.': 仅限首页和文档，绝不包括邮箱。
+'API and MCP': 'API 和 MCP'
+'Let users connect programs': 允许用户连接程序
+'With tokens they create and can revoke, limited to what they allow.': 通过他们自己创建、随时可撤销的令牌，且仅限于其允许的范围。
+'Requests per minute and account': 每个账号每分钟的请求数
+'Requests per day and account': 每个账号每天的请求数
+Invitations: 邀请
+'Links work once invitations are allowed above.': 上方允许邀请后，链接才会生效。
+Invitation: 邀请
+'Until {date}': '有效期至 {date}'
+Revoke: 撤销
+'For whom': 给谁
+'For whom (a note for you)': 给谁（仅供你自己备注）
+'Create a link': 创建链接
+'Your data': 你的数据
+'Take everything with you, or leave.': 带走一切，或者离开。
+Export: 导出
+'A ZIP archive with every message (.eml, readable by all mail programs), your contacts, labels and filters.': '一个 ZIP 压缩包，包含所有邮件（.eml，所有邮件程序均可读取）、联系人、标签和过滤规则。'
+'Download everything': 下载全部内容
+'Contacts only': 仅联系人
+'Free up space': 释放空间
+'Delete thousands of messages at once: by sender, by age, by size.': 一次删除数千封邮件：按发件人、时间或大小。
+'Delete my account': 删除我的账号
+'Your account is managed by your mail provider.': 你的账号由你的邮件服务商管理。
+'Every message, contact and setting is erased and cannot be recovered.': 所有邮件、联系人和设置都将被清除，且无法恢复。
+'Your address stops working, and nobody can ever register it again.': 你的地址将失效，任何人都无法再注册它。
+'Application passwords and API tokens stop at once.': '应用专用密码和 API 令牌将立即失效。'
+'You have {n, plural, one {# day} other {# days}} to change your mind: just sign in.': '你有 {n, plural, other {# 天}}时间改变主意：登录后选择保留账号即可。'
+'Account deletion': 账号删除
+'This account will be deleted': 此账号将被删除
+'Everything will be erased on {date}.': '所有内容将于 {date} 清除。'
+'Keep my account': 保留我的账号
+'Your account is kept': 你的账号已保留
+'The deletion of your account was cancelled.': 账号删除已取消。
+'Your account will be deleted': 你的账号将被删除
+'You asked to delete your account. Everything will be erased on {date}. To keep it, sign in before that day.': '你已申请删除账号。所有内容将于 {date} 清除。如需保留，请在当天之前登录。'
+'Type your address to confirm the deletion.': 输入你的地址以确认删除。
+'This account administers the service. Remove it from the administrators first.': 此账号负责管理本服务。请先将其从管理员中移除。
+'You can export your data three times a day.': 你每天最多可导出三次数据。
+'Choose a vCard file (.vcf) of 5 MB at most.': '请选择不超过 5 MB 的 vCard 文件 (.vcf)。'
+'{n, plural, =0 {No new contact in this file} one {# contact imported} other {# contacts imported}}': '{n, plural, =0 {此文件中没有新联系人} other {已导入 # 位联系人}}'
+'Import or export': 导入或导出
+'Export all (vCard)': '全部导出 (vCard)'
+'Import a vCard file': '导入 vCard 文件'
+Import: 导入
+'Turn off two-step verification for {address}? Make sure it is really its owner asking.': '要关闭 {address} 的两步验证吗？请确认确实是账号所有者本人提出的请求。'
+'Turn off two-step verification': 关闭两步验证
+'Two-step verification is off for {address}': '已关闭 {address} 的两步验证'
+'Cancel the deletion': 取消删除
+'Deleted on {date}': '已于 {date} 删除'
+'{address} is kept': '已保留 {address}'
+Developers: 开发者
+'Connect programs and AI assistants to your mailbox.': '将程序和 AI 助手连接到你的邮箱。'
+Documentation: 文档
+'The API is turned off on this service.': '此服务已关闭 API。'
+'Token “{name}”': '令牌“{name}”'
+'Copy it now: it will not be shown again. Whoever has it can do what you allowed.': 请立即复制：它不会再次显示。持有它的人可以执行你所允许的操作。
+'API tokens': 'API 令牌'
+'New token': 新建令牌
+'e.g. Backup script': 例如：备份脚本
+'It may': 允许的操作
+Expires: 过期时间
+'in {n} days': '{n} 天后'
+never: 永不
+'Create the token': 创建令牌
+'Connected applications': 已连接的应用
+'No application is connected.': 没有已连接的应用。
+'AI assistants (MCP)': 'AI 助手 (MCP)'
+'Give this address to an assistant that supports MCP (Claude, ChatGPT, Cursor…). It will ask for your permission here.': '把此地址提供给支持 MCP 的助手（Claude、ChatGPT、Cursor 等）。它会在此处请求你的许可。'
+'Prefer reading and drafts: a malicious message could try to make an assistant act. Allow sending only to assistants that ask you each time.': 建议只授予读取和草稿权限：恶意邮件可能诱使助手执行操作。仅允许每次都先征求你同意的助手发送邮件。
+'Last used {date} from {ip}': '上次使用于 {date}，来自 {ip}'
+'Never used': 从未使用
+Expired: 已过期
+'Expires on {date}': '于 {date} 过期'
+'Never expires': 永不过期
+'Read messages and folders': 读取邮件和文件夹
+'Organise: read state, labels, folders, Trash': 整理：已读状态、标签、文件夹、回收站
+'Send messages in your name': 以你的名义发送邮件
+'Delete messages for good': 永久删除邮件
+'Read contacts': 读取联系人
+'Change contacts': 修改联系人
+'Give the token a name, and choose what it may do.': 请为令牌命名，并选择它的权限。
+'Remove tokens you no longer use first.': 请先移除不再使用的令牌。
+'Connect an application': 连接应用
+'{name} wants to access your mailbox': '{name} 想要访问你的邮箱'
+'The access goes to a program on this computer ({host}).': '此访问将授予本机上的程序（{host}）。'
+'The access goes to {host}. The name above is what the application says of itself: continue only if you started this.': '此访问将授予 {host}。上方的名称是应用的自我声明：仅当这是你本人发起的操作时才继续。'
+'It will be able to': 它将可以
+Sensitive: 敏感
+'You can end this access at any time in Settings › Developers.': '你可以随时在“设置 › 开发者”中结束此访问。'
+Refuse: 拒绝
+Allow: 允许
+'This application cannot be connected': 无法连接此应用
+'It did not identify itself correctly, or asked to be answered at an address it did not declare. Nothing was shared.': 它未能正确表明身份，或要求把回应发送到一个它未声明的地址。未共享任何内容。
+'New API token': '新的 API 令牌'
+'An API token was created for your account: {name} ({scopes}).': '已为你的账号创建 API 令牌：{name}（{scopes}）。'
+'Application connected': 应用已连接
+'An application was connected to your account: {name} ({scopes}).': '已有应用连接到你的账号：{name}（{scopes}）。'
+'Application disconnected': 应用已断开连接
+'The access of {name} was used twice in a suspicious way. It was ended; connect the application again if you use it.': '{name} 的访问权限被可疑地使用了两次，已被终止；如仍需使用，请重新连接该应用。'
+'Using it': 使用方法
+'For developers': 面向开发者
+'API reference': 'API 参考'
+'Every operation of the API, with examples.': 'API 的所有操作，附示例。'
+Site: 网站
+API: API
+'Open my mailbox': 打开我的邮箱
+'Create an account': 创建账号
+'Mail that stays yours': 邮件，始终属于你
+'Mail that stays yours.': 邮件，始终属于你。
+'A fast, private mailbox: search, clean-up of thousands of messages, two-step verification, your own themes, an API and an MCP server.': '快速、私密的邮箱：搜索、数千封邮件的清理、两步验证、专属主题、API 和 MCP 服务器。'
+'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.': '一个 {domain} 上的邮箱：打开即用，对你毫无隐瞒，也不泄露你的任何信息。'
+'The inbox: folders, messages, and an open conversation': 收件箱：文件夹、邮件和打开的会话
+'Eight thousand messages, one click.': 八千封邮件，一键搞定。
+'See who fills your mailbox, unsubscribe, and delete everything from one sender, older than a year or larger than 5 MB. Changed your mind? Undo it, all of it.': '看看谁塞满了你的邮箱，退订，并删除某位发件人的所有邮件、超过一年的邮件或大于 5 MB 的邮件。改主意了？全部都能撤销。'
+'How to clean up': 如何清理
+'The clean-up page: senders by number of messages': 清理页面：按邮件数量排列的发件人
+'Private, and you can check.': 私密，并且可验证。
+'Checked by the mail server, never stored. A copy of our database opens no mailbox.': 只保存密码的指纹。即使拿到我们数据库的副本，也打不开任何邮箱。
+'By application, mail or SMS, with recovery codes. Mail programs get their own passwords.': 通过应用、邮件或短信验证，另有恢复码。邮件程序使用各自独立的密码。
+Trackers: 跟踪器
+'Remote pictures stay hidden until you ask. Messages are shown in isolation, without scripts.': 远程图片在你允许前保持隐藏。邮件在隔离环境中显示，不运行脚本。
+Impostors: 冒名者
+'A mark when a sender is proved, a warning when they are not.': 发件人通过验证时会有标记，未通过时会有警告。
+Leaving: 说走就走
+'Export every message and contact, or delete your account, whenever you like.': 随时导出所有邮件和联系人，或删除你的账号。
+'On this site': 在本站
+'No advertising, no analytics, no file from another site.': 没有广告，没有统计分析，不加载其他网站的任何文件。
+'Your colours, your layout.': 你的配色，你的布局。
+'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.': 浅色和深色主题、三种密度、可随意摆放的阅读窗格，还有可边调边看效果的主题编辑器，打造你自己的主题。
+'The theme editor with its live preview': 带实时预览的主题编辑器
+'Yours to program.': 由你来编程。
+'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.': 'REST API 搭配权限精细的令牌，为应用提供 OAuth 2.1，并有 MCP 服务器，让 AI 助手在你设定的范围内工作。'
+'Archive last year’s newsletters': 归档去年的新闻邮件
+Questions: 常见问题
+'Can I use my phone or Thunderbird?': '我可以用手机或 Thunderbird 吗？'
+'Yes, any program that speaks IMAP and SMTP. Thunderbird finds the settings by itself; the documentation gives them for the others.': '可以，任何支持 IMAP 和 SMTP 的程序都行。Thunderbird 会自动找到设置；其他程序的设置请见文档。'
+'How do I get an address?': 如何获得地址？
+'Create an account: choose a name and a password. Nothing else is asked.': 创建账号：选择名称和密码即可，无需其他信息。
+'With an invitation link from someone who runs this service.': 通过运营此服务的人发给你的邀请链接。
+'From the people who run this service: they create the accounts.': 向运营此服务的人申请：账号由他们创建。
+'What happens if I lose my phone?': 丢了手机怎么办？
+'Use one of your ten recovery codes, or another verification method. Without any, only an administrator can help, after making sure that it is you.': 使用十个恢复码中的任意一个，或其他验证方式。如果都没有，只能由管理员在确认是你本人后提供帮助。
+'Can AI assistants read my mail?': 'AI 助手可以读取我的邮件吗？'
+'Only those you connect, for what you tick, until you end it. Nothing here reads your mail to train anything or show advertising.': 只有你连接的助手，且仅限你勾选的范围，直到你终止为止。这里不会为训练任何模型或投放广告而读取你的邮件。
+'Base address:': 基础地址：
+'Tokens and limits': 令牌和限制
+Scope: 范围
+Request: 请求
+Response: 响应
+'On this page': 本页内容
+'You need an invitation. This link is wrong, was used, or has expired.': 你需要邀请。此链接有误、已被使用或已过期。
+'Accounts are created by the people who run this service.': 账号由运营此服务的人创建。
+'Your address': 你的地址
+'Name shown to others (optional)': 向他人显示的名称（可选）
+'Password again': 再次输入密码
+'Create my account': 创建我的账号
+'Already have one?': 已有账号？
+'Use 3 to 30 letters, digits, dots or dashes.': '请使用 3 到 30 个字母、数字、点或连字符。'
+'This address is not available.': 此地址不可用。
+'Your password must not contain your address.': 密码不能包含你的地址。
+'The two passwords are different.': 两次输入的密码不一致。
+'Too many accounts were created from your network. Try again tomorrow.': 你的网络创建的账号过多。请明天再试。
+'Your account is ready: sign in.': 账号已就绪：请登录。
+'The mail server is unavailable, try again in a moment.': 邮件服务器不可用，请稍后重试。
+'Set up two-step verification for your own account first.': 请先为你自己的账号设置两步验证。
+Pages: 页面
+'Delete all ({n})': '全部删除（{n}）'
+'Delete the {n} messages of {folder} for good? They cannot be recovered.': '要永久删除{folder}中的 {n} 封邮件吗？此操作无法撤销。'
+'Why {name}': '为什么选择 {name}'
+'Nothing is final': 没有不可挽回的事
+'Take back a message for 30 seconds after sending it. Undo a move, even of thousands of messages.': '发送后 30 秒内可收回邮件。撤销移动操作，哪怕涉及数千封邮件。'
+'You are not the product': 你不是商品
+'No advertising, no profile, no tracker. Nothing here reads your mail to sell you something.': 没有广告，没有用户画像，没有跟踪器。这里不会为了向你推销而读取你的邮件。
+'Everything is at hand': 一切触手可及
+'Read, answer and search without changing page. Common actions have a key.': 无需换页即可阅读、回复和搜索。常用操作都有快捷键。
+'It looks the way you want': 由你定制外观
+'Density, layout, themes: down to the last colour, with a live preview.': 密度、布局、主题：细到每一种颜色，并带实时预览。
+'It speaks to everything': 与万物相通
+'IMAP and SMTP for any program, an API for yours, MCP for AI assistants. You open each door, and you close it.': 'IMAP 和 SMTP 适用于任何程序，API 供你自己的程序使用，MCP 供 AI 助手使用。每扇门都由你打开，也由你关闭。'
+'You can leave': 说走就走
+'Every message and contact in one archive, in formats that all programs read. Or run it on your own server.': 所有邮件和联系人打包成一个归档，采用所有程序都能读取的格式。或者在你自己的服务器上运行。
+'Write without losing your place.': 写信不丢位置。
+'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.': 新邮件在一个窗口中打开，并跟随你在各文件夹间切换。回复在邮件下方展开。草稿会在你输入时自动保存，即使断网，你写的内容也不会丢失。
+'A message being written over the inbox': 收件箱上方正在撰写的邮件
+'Ready when you are.': 随时恭候。
+'Go to Contacts': 前往联系人
+Mailboxes: 邮箱
+'Open your other addresses here, each one apart: its own messages, contacts, labels, signature and theme. Nothing mixes.': 在这里分别打开你的其他地址，每个都相互独立：各自的邮件、联系人、标签、签名和主题。互不混杂。
+'Your mailbox on this service': 你在此服务上的邮箱
+Open: 打开
+'Beyond your plan': 超出套餐
+'Disconnect {name}? Its contacts and settings here are erased; its messages stay at its provider.': '要断开 {name} 吗？它在此处的联系人和设置将被清除，也不再在此接收它的邮件；其服务商处的邮件会保留。'
+'Add a mailbox': 添加邮箱
+'{n} of {max} mailboxes used.': '已使用 {n} 个邮箱，上限 {max} 个。'
+'Any provider with IMAP, or your own server.': '任何支持 IMAP 的服务商，或你自己的服务器。'
+'Your plan includes {n, plural, =0 {no other mailbox} one {# other mailbox} other {# other mailboxes}}.': '你的套餐包含 {n, plural, =0 {0 个其他邮箱} other {# 个其他邮箱}}。'
+'See the plans': 查看套餐
+'Bring everything here instead?': 改为把所有内容都迁到这里？
+'A transfer copies the messages of another mailbox into this one, once or continuously.': 在此邮箱中接收另一个邮箱的邮件，可一次性或持续接收。
+Transfer: 接收另一个邮箱
+'Password of this mailbox': 此邮箱的密码
+'Leave empty to keep it.': 留空则保持不变。
+'Encrypted with a key that only your password opens: it cannot be read from our servers while you are away.': 使用只有你的密码才能打开的密钥加密：你不在时，我们的服务器无法读取。
+'How it looks here': 此处的外观
+'e.g. Work': 例如：工作
+Servers: 服务器
+'User name': 用户名
+'Usually the whole address.': 通常是完整地址。
+'Receiving server (IMAP)': '接收服务器 (IMAP)'
+Port: 端口
+'Sending server (SMTP)': '发送服务器 (SMTP)'
+Connect: 连接
+'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.': '此服务商只接受自己的登录页面，或不支持 IMAP：暂时无法连接。'
+'This provider wants a password made for applications: create one in its security settings, and use it here.': 此服务商要求使用应用专用密码：请在其安全设置中创建，并在此处使用。
+'{name} is connected': '{name} 已连接'
+'{name} is no longer connected. Its messages stay at its provider.': '{name} 已断开连接。它的邮件仍保留在其服务商处。'
+'Enter the password of this mailbox.': 请输入此邮箱的密码。
+'This is your own mailbox.': 这是你自己的邮箱。
+'This mailbox is already connected.': 此邮箱已连接。
+'Mailbox connected': 邮箱已连接
+'The mailbox {address} was connected to your account.': '邮箱 {address} 已连接到你的账号。'
+'The server refused this password. Some providers want a password made for applications.': 服务器拒绝了此密码。部分服务商要求使用应用专用密码。
+'The IMAP server does not answer. Check its name and port.': 'IMAP 服务器无响应。请检查其名称和端口。'
+'This server does not exist.': 此服务器不存在。
+'This server cannot be used.': 无法使用此服务器。
+'Enter the name of a server.': 请输入服务器名称。
+'IMAP uses port 993 or 143.': 'IMAP 使用 993 或 143 端口。'
+'SMTP uses port 465 or 587.': 'SMTP 使用 465 或 587 端口。'
+'This mailbox refused its password. Enter it again.': 此邮箱拒绝了该密码。请重新输入。
+'Your password was reset: enter the password of this mailbox again.': 你的密码已重置：请重新输入此邮箱的密码。
+'The server of this mailbox does not answer. Try again in a moment.': 此邮箱的服务器无响应。请稍后重试。
+'Enter the password': 输入密码
+'Try again': 重试
+'Back to my mailbox': 返回我的邮箱
+'This mailbox has no sending server. Add one in Settings › Mailboxes.': '此邮箱没有发送服务器。请在“设置 › 邮箱”中添加。'
+'Copy another mailbox into this one: folders, dates, read state. Nothing is deleted over there, and nothing is copied twice.': 将另一个邮箱复制到这里：包括文件夹、日期和已读状态。原邮箱中不会删除任何内容，也不会重复复制。
+'Transfers are not available on this service.': 此服务不支持接收另一个邮箱。
+'New transfer': 接收另一个邮箱
+'Address of the other mailbox': 另一个邮箱的地址
+'Finished: {copied} copied, {skipped} already here': '已完成：复制 {copied} 封，已有 {skipped} 封'
+Paused: 已暂停
+'Up to date. New messages arrive every {n} minutes.': '已是最新。新邮件{n, plural, other {每 # 分钟}}到达一次。'
+Starting…: 正在启动…
+'{seen} of {total}': '{seen} / {total}'
+Pause: 暂停
+Stop: 停止
+Resume: 继续
+'What to bring': 要迁入什么
+'All of them': 全部
+'Of the last 3 months': '最近 3 个月的'
+'Of the last year': '最近 1 年的'
+'Of the last 3 years': '最近 3 年的'
+'Label them with their address': 用其地址为邮件添加标签
+'To tell them apart, and find them all again.': 便于区分，也方便日后一并找到。
+'Keep bringing new messages': 持续迁入新邮件
+'Every 5 minutes, until you stop it.': '每 5 分钟一次，直到你停止。'
+'Bringing new messages continuously is part of another plan.': 持续迁入新邮件属于其他套餐。
+'A transfer works while you are away, so its passwords are kept encrypted on the server until it ends, then erased.': 你不在时也会接收邮件，因此密码会加密保存在服务器上，停止后即被清除。
+'Start the transfer': 开始迁移
+'Transfer started': 已开始接收
+'A transfer of {address} into your mailbox was started.': '你的邮箱现在会接收 {address}。'
+'Transfer finished: {address}': '{address}：已全部接收'
+'{copied} messages of {address} were copied here; {skipped} were already here.': '已将 {address} 的 {copied} 封邮件复制到此处；{skipped} 封已存在。'
+'Transfer stopped: {address}': '{address}：已停止接收'
+'The transfer of {address} stopped. Open Settings › Transfer to see why and resume it.': '{address} 的接收已停止。请打开“设置 › 接收另一个邮箱”查看原因并继续。'
+'This mailbox is already being transferred.': 此邮箱已在此处接收。
+'The source mailbox is no longer connected.': 来源邮箱已断开连接。
+'Continuous transfers are not part of your plan any more.': 你的套餐不再包含这种持续接收。
+'One of the mailboxes refused its password.': 其中一个邮箱拒绝了密码。
+'Your mailbox is full. Free some space, then resume.': 你的邮箱已满。请释放一些空间后继续。
+'A server does not answer.': 有服务器无响应。
+'A server does not answer. Trying again soon.': 有服务器无响应。稍后会重试。
+Plan: 套餐
+Plans: 套餐
+'What your account includes.': 你的账号包含的内容。
+'This service has no plans: everything is included.': 此服务没有套餐：所有功能均已包含。
+'Payments are in test mode: no money is taken.': 支付处于测试模式：不会扣款。
+'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.': 谢谢。付款确认后，你的套餐会立即更新，通常在一分钟内。
+'Offered until {date}.': '优惠至 {date}。'
+'Offered by the people who run this service.': 由运营此服务的人赠送。
+'Cancelled: it ends on {date}.': '已取消：将于 {date} 结束。'
+'The last payment was refused. Check your card.': 最近一次付款被拒绝。请检查你的银行卡。
+'Next payment on {date}.': '下次付款日期：{date}。'
+'Card, invoices, change of plan': 银行卡、发票、更换套餐
+'Keep my subscription': 保留我的订阅
+'Cancel the subscription': 取消订阅
+'Withdraw from the contract': 撤回合同
+'Change plan': 更换套餐
+'Payment is not open yet. Ask the people who run this service.': 支付尚未开放。请联系运营此服务的人。
+Payment: 付款
+'per year': 每年
+'per month': 每月
+'I accept the': 我接受
+'terms of sale': 销售条款
+', and ask for the service to start now. I can withdraw within 14 days.': '，并要求立即开始提供服务。我可以在 14 天内撤回。'
+'Subscribe and pay': 订阅并付款
+'Subscribed on': 订阅于
+Effect: 生效时间
+'Today. You are refunded by the same means within 14 days.': '今天。款项将在 14 天内原路退回。'
+'On {date}. You keep your plan until then; nothing more is taken.': '{date}。在此之前你仍可使用当前套餐；不会再扣款。'
+'Your mailbox and messages stay. Other mailboxes beyond the free plan close, without being erased.': 你的邮箱和邮件会保留。免费套餐之外的其他邮箱会关闭，但不会被清除。
+'Confirm the withdrawal': 确认撤回
+'Notify the cancellation': 通知取消
+'Your cancellation is recorded. A confirmation was sent to your mailbox.': 你的取消已记录。确认邮件已发送到你的邮箱。
+'Your withdrawal is recorded. A confirmation was sent to your mailbox.': 你的撤回已记录。确认邮件已发送到你的邮箱。
+'Your subscription goes on.': 你的订阅将继续。
+'Accept the terms of sale to continue.': 请接受销售条款以继续。
+'Payment is not available.': 支付不可用。
+'The payment service does not answer. Try again in a moment.': 支付服务无响应。请稍后重试。
+'This plan cannot be bought.': 无法购买此套餐。
+'No payment yet.': 尚无付款记录。
+'No subscription.': 没有订阅。
+'Payment failed.': 付款失败。
+'The 14 days to withdraw are over. You can cancel instead.': '14 天撤回期已过。你可以改为取消订阅。'
+'Your subscription is cancelled': 你的订阅已取消
+'Your subscription will not be renewed. You keep your plan until {date}. This message confirms that we received your cancellation.': '你的订阅不会续订。你可使用当前套餐至 {date}。这封邮件确认我们已收到你的取消请求。'
+'Your withdrawal was received': 已收到你的撤回
+'You withdrew from your subscription. It is ended, and you will be refunded by the same means within 14 days. This message confirms that we received your request.': '你已撤回订阅。订阅已终止，款项将在 14 天内原路退回。这封邮件确认我们已收到你的请求。'
+'Payment refused': 付款被拒绝
+'The payment of your subscription was refused. Check your card in Settings › Plan; it will be tried again.': '你的订阅付款被拒绝。请在“设置 › 套餐”中检查你的银行卡；系统会再次尝试扣款。'
+'This account pays for its plan: change it in Stripe.': '此账号的套餐费用由其他方支付：请在 Stripe 中更改。'
+'{size} of storage': '{size} 存储空间'
+'{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}': '{n, plural, =0 {无其他邮箱} other {# 个其他邮箱}}'
+'Continuous transfers': 持续迁移
+'One-time transfers': 一次性迁移
+'API and AI assistants': 'API 和 AI 助手'
+'For one mailbox.': 适用于一个邮箱。
+'For several addresses, kept apart.': 适用于多个地址，彼此独立。
+'For those who live in their mail.': 适合生活在邮件里的人。
+'What accounts include, and for how much.': 账号包含的内容及价格。
+'Use plans': 使用套餐
+'Without plans, every account can do everything.': 没有套餐时，所有账号都可使用全部功能。
+Currency: 货币
+'Stripe is connected, in test mode: no money is taken.': 'Stripe 已连接，处于测试模式：不会扣款。'
+'Stripe is connected.': 'Stripe 已连接。'
+'Stripe is not connected (STRIPE_SECRET_KEY): plans can only be given.': 'Stripe 未连接 (STRIPE_SECRET_KEY)：只能赠送套餐。'
+'How to connect it': 如何连接
+Monthly: 按月
+Yearly: 按年
+Hidden: 隐藏
+Default: 默认
+'On sale': 在售
+'No Stripe price': '无 Stripe 价格'
+'No plan yet: turn plans on to get a start.': 还没有套餐：开启套餐功能即可开始。
+'New plan': 新建套餐
+'Give a plan': 赠送套餐
+'None (free)': 无（免费）
+Until: 截止
+Give: 赠送
+given: 已赠送
+cancelled: 已取消
+'Price per month ({currency}, tax included)': '每月价格（{currency}，含税）'
+'Price per year ({currency}, tax included)': '每年价格（{currency}，含税）'
+'Stripe price, monthly': 'Stripe 价格，按月'
+'Stripe price, yearly': 'Stripe 价格，按年'
+'Storage (MB)': '存储空间 (MB)'
+'Other mailboxes': 其他邮箱
+Order: 排序
+Highlighted: 突出显示
+Offered: 已赠送
+'Prices shown here must match those of Stripe, which takes the payment. A price change does not apply to current subscriptions.': '此处显示的价格必须与负责收款的 Stripe 一致。价格变动不适用于现有订阅。'
+'Unknown currency.': 未知货币。
+Legal: 法律
+'Who runs this service. These details complete the legal pages.': 谁在运营此服务。这些信息用于补全法律页面。
+'See them': 查看
+'The texts are a serious start written for a French operator, not legal advice: have them read by a lawyer before opening the service or selling plans.': 这些文本是为法国运营者撰写的认真起草的初稿，并非法律意见：开放服务或销售套餐之前，请交由律师审阅。
+'Name of the person or company': 个人或公司名称
+'Legal form, capital, registration, VAT': 法律形式、注册资本、注册号、增值税号
+'Postal address': 邮寄地址
+'Publication director': 出版负责人
+'Host: name, address, phone': 托管方：名称、地址、电话
+'Consumer mediator: name, website': 消费者调解员：名称、网站
+'Law of the contract': 合同适用法律
+'One of these texts is too long.': 其中一段文字过长。
+'The plan of this account does not include the API.': '此账号的套餐不包含 API。'
+'Your account': 你的账号
+'Running the service': 服务运营
+Help: 帮助
+'Help centre': 帮助中心
+Product: 产品
+Presentation: 介绍
+'Move here': 接收另一个邮箱
+'What is new': 新功能
+'Getting started': 快速入门
+'Solve a problem': 解决问题
+'Mail programs': 邮件程序
+Examples: 示例
+'Host it yourself': 自行托管
+'Legal notice': 法律声明
+'Terms of use': 使用条款
+Privacy: 隐私
+Cookies: Cookie
+'Acceptable use': 可接受使用政策
+'Terms of sale': 销售条款
+'Cancel a contract': 取消合同
+Withdraw: 撤回
+'Search the documentation': 搜索文档
+'Describe your problem, in your own words': 用你自己的话描述问题
+Answers: 解答
+'Guides, answers to common problems, API documentation.': '指南、常见问题解答和 API 文档。'
+'How can we help?': 有什么可以帮你？
+'{n, plural, =0 {No answer} one {# answer} other {# answers}} for “{query}”': '“{query}”{n, plural, =0 {没有结果} other {有 # 条结果}}'
+'Try fewer words, or other ones. You can also browse the subjects below.': 请减少词语或换个说法。你也可以浏览下方的主题。
+'Or write to': 或写信至
+'Common questions': 常见问题
+'I cannot sign in': 我无法登录
+'I lost my phone': 我丢了手机
+'An expected message does not arrive': 预期的邮件没有收到
+'Move my mail here': 把我的邮件迁到这里
+'Connect another mailbox': 连接另一个邮箱
+'Use Thunderbird or a phone': '使用 Thunderbird 或手机'
+'Delete thousands of messages': 删除数千封邮件
+'Someone entered my account': 有人进入了我的账号
+'Other pages': 其他页面
+Previous: 上一页
+Next: 下一页
+'for good': 永久
+'per month, paid yearly ({price})': '每月，按年支付（{price}）'
+'My plan': 我的套餐
+Choose: 选择
+'Create a free account': 创建免费账号
+'Start free, upgrade later': 免费开始，日后再升级
+'A free mailbox, and plans for those who need more: storage, other mailboxes, transfers.': 免费邮箱，以及为需要更多的人准备的套餐：更多存储空间和更多邮箱。
+'Free to use. Paid to do more.': 免费使用，付费解锁更多。
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.': 人人使用相同的邮箱：相同的安全性、相同的隐私，没有广告。套餐只增加空间和邮箱数量。
+'Prices include tax. 14 days to change your mind, fully refunded. Cancelled in two clicks.': '价格含税。14 天内可改变主意，全额退款。两步即可取消。'
+'Payment is not open yet.': 支付尚未开放。
+'In detail': 详情
+'Other mailboxes, each apart': 其他邮箱，彼此独立
+'Transfer from another provider': 从其他服务商迁移
+'Once or continuously': 一次性或持续
+Once: 一次性
+'Messages sent per hour': 每小时发送邮件数
+'Yes': 是
+'No': 否
+'Two-step verification and application passwords': 两步验证和应用专用密码
+'Clean-up, filters, labels, your own themes': 清理、过滤规则、标签、专属主题
+'Any mail program (IMAP, SMTP)': '任何邮件程序 (IMAP, SMTP)'
+'Full export at any time': 随时完整导出
+'No advertising, no trackers': 无广告，无跟踪器
+'What happens when I reach my storage?': 存储空间用完会怎样？
+'You are warned before. Then new messages are refused until you free some room; nothing is erased.': 你会提前收到警告。之后，在你腾出空间之前新邮件会被拒收；不会擦除任何内容。
+'And if I stop paying?': 如果我停止付费会怎样？
+'Your mailbox and messages stay, on the free plan. Other mailboxes beyond it close without being erased.': 你的邮箱和邮件会保留，转为免费套餐。超出免费套餐的其他邮箱会关闭，但不会被清除。
+'Why can the free plan be generous?': 为什么免费套餐可以这么大方？
+'Messages are compressed on disk without any loss, so a mailbox takes less room than what it holds. And paid plans keep the service going, not advertising.': 邮件在磁盘上经过无损压缩，因此邮箱占用的空间比实际内容更小。而维持服务运转的是付费套餐，不是广告。
+'Who sees my card?': 谁能看到我的银行卡？
+'Only Stripe, which takes the payment. Its number never reaches us.': '只有负责收款的 Stripe。卡号不会经过我们。'
+'Withdraw within 14 days.': '14 天内可撤回。'
+'Cancel a subscription.': 取消订阅。
+'Withdraw from a contract': 撤回合同
+'Your request is recorded. A confirmation was sent to you.': 你的请求已记录。确认信息已发送给你。
+'Within 14 days of subscribing, without giving a reason.': '订阅后 14 天内，无需说明理由。'
+'It takes effect at the end of the paid period.': 在已付费周期结束时生效。
+'to do it at once, or send this form.': 立即办理，或发送此表单。
+'Your name': 你的姓名
+'Address of the account': 账号地址
+'Where to confirm': 确认信息发送到
+'Fill in every field.': 请填写所有字段。
+'Write to the people who run this service: their address is in the legal notice.': 请写信给运营此服务的人：其地址见法律声明。
+'The message could not be sent. Try again in a moment.': 邮件未能发送。请稍后重试。
+'Your cancellation was received': 已收到你的取消请求
+'Free, without a card. {size} to start.': '免费，无需银行卡。起步 {size}。'
+'tracker, advertisement or file from another site': 跟踪器、广告或来自其他网站的文件
+'of your mail in one archive, whenever you like': 的邮件可随时打包成一个归档
+'for your programs, API and MCP for the others': '供你的程序使用，API 和 MCP 供其他程序使用'
+'2 steps': '2 步'
+'to open your account, and your keys stay yours': 用于打开你的账号，而密钥始终归你所有
+'Several addresses. Never mixed.': 多个地址，互不混杂。
+'Connect your work, your association, your own server. Each mailbox opens in its own space, with its own colour, contacts, signature and theme. You cannot answer from the wrong address: the space decides.': 连接你的工作邮箱、协会邮箱或自己的服务器。每个邮箱都在各自的空间中打开，拥有各自的颜色、联系人、签名和主题。你不会用错地址回复：由空间决定。
+'How spaces work': 空间如何运作
+'A connected mailbox in its own space, with its colour': 一个连接的邮箱，在属于它的空间中，带有专属颜色
+'Move in without losing anything.': 搬家，不丢任何东西。
+'Give the address of your current mailbox: messages, folders, dates and read state are copied while you do something else. Nothing is deleted over there. Keep it running, and new messages keep arriving.': 填写你当前邮箱的地址：邮件、文件夹、日期和已读状态会在你做其他事时被复制过来。原邮箱中不会删除任何内容。让它保持运行，新邮件也会继续到达。
+'Servers are found by themselves.': 服务器会自动找到。
+'Everything, or the last months.': 全部，或最近几个月。
+'That is all': 就这么简单
+'A message tells you when it is done.': 完成时会有邮件通知你。
+'Compare in detail': 详细对比
+'terms of use': 使用条款
+'and have read the': 并已阅读
+'privacy policy': 隐私政策
+'Accept the terms of use to continue.': 请接受使用条款以继续。
+'{n} messages sent per hour': '{n, plural, other {每小时发送 # 封邮件}}'
+'Messages weigh {stored} and take {disk} on disk, compressed without loss.': '邮件大小 {stored}，经无损压缩后在磁盘上占用 {disk}。'
+'{n} % saved.': '已节省 {n}%。'
+'Free some room': 腾出一些空间
+'More storage': 更多存储空间
+Free: 免费
+'Unlock your messages': 解锁你的邮件
+'Your password was reset by someone else than you. Your messages are encrypted: whoever reset it cannot read them, and only you can open them.': 你的密码被他人重置了，并非你本人操作。你的邮件已加密：重置密码的人无法读取，只有你能打开。
+'Recovery key, or former password': 恢复密钥或旧密码
+Unlock: 解锁
+'I have neither': 两者都没有
+'You can start again with new keys: you will receive and send as before, but the messages of until now will never be readable again, by anyone.': 你可以用新的密钥重新开始：收发邮件一切如常，但此前的邮件将永远无法再被任何人读取。
+'Give up the old messages': 放弃旧邮件
+'Type your address to confirm.': 输入你的地址以确认。
+'This is neither your recovery key nor your former password.': 这既不是你的恢复密钥，也不是你的旧密码。
+'New encryption keys': 新的加密密钥
+'Your account has new encryption keys. Messages received before can no longer be read.': 你的账号有了新的加密密钥。此前收到的邮件已无法读取。
+'Messages unlocked': 邮件已解锁
+'Your messages were unlocked after a change of password.': 修改密码后，你的邮件已解锁。
+'New recovery key': 新的恢复密钥
+'A recovery key of your messages was created. A former one no longer works.': 已为你的邮件创建恢复密钥。旧的恢复密钥已失效。
+'Recovery key of your messages': 邮件恢复密钥
+'Write it down, away from this computer. If your password is ever reset, it is the only way to read your messages again. It will not be shown again.': 请抄写下来，并存放在远离这台电脑的地方。如果密码被重置，这是再次读取邮件的唯一方法。它不会再次显示。
+'Encryption of your messages': 邮件加密
+'Each message is encrypted for you when it arrives. Only your password, your application passwords and your recovery key open them: the people who run this service cannot read them, even if asked to.': 每封邮件在送达时都会为你单独加密。只有你的密码、应用专用密码和恢复密钥才能打开：运营此服务的人无法读取，即使被要求也不行。
+'How it works, and its limits': 工作原理和局限
+'Create your recovery key now. Without it, a forgotten password means losing every message.': 请立即创建恢复密钥。没有它，忘记密码就意味着丢失所有邮件。
+'Create a new recovery key? The former one will stop working.': 要创建新的恢复密钥吗？旧的将失效。
+'Create my recovery key': 创建我的恢复密钥
+'Created on {date}': '创建于 {date}'
+'Keep your recovery key safe, or a forgotten password means losing every message.': 请妥善保管你的恢复密钥，否则忘记密码就意味着丢失所有邮件。
+'Create it': 立即创建
+'Their messages stay locked until they give their recovery key or former password.': 在其提供恢复密钥或旧密码之前，其邮件将保持锁定。
+locked: 你的邮件已锁定：请先解锁。
+'Send later': 定时发送
+'Snooze messages': 延后邮件
+'Misleading links': 误导性链接
+'Write now, and choose the day and time your message leaves.': 现在写好，并选择邮件发出的日期和时间。
+'Put a message aside: it comes back to Inbox, unread, when you chose.': 把邮件先放一边：到你选定的时间，它会作为未读邮件回到收件箱。
+'A warning above messages whose links lead elsewhere than what they show.': 当邮件中的链接实际指向的地址与显示的不同时，在邮件上方显示警告。
+'Choose a moment to come.': 请选择将来的某个时间。
+'At most one year ahead.': 最多提前一年。
+'This evening': 今晚
+'Tomorrow morning': 明天早上
+'Monday morning': 周一早上
+'At most {n} messages can wait.': '最多可有 {n} 封邮件在等待。'
+'A message sent later is limited to {n} MB.': '定时发送的邮件不能超过 {n} MB。'
+'This message cannot be read any more.': 这封邮件已无法读取。
+'A scheduled message was not sent': 一封定时邮件未能发送
+'A message you had scheduled could not be sent. You will find it in Scheduled.': 你设置了定时的一封邮件未能发送。你可以在“已定时”中找到它。
+'Sending later is not available.': 定时发送不可用。
+'Message scheduled': 邮件已定时
+Beta: 测试版
+'Another moment': 其他时间
+Schedule: 定时
+Scheduled: 已定时
+'They leave by themselves, even when you are not here. Until then they are kept sealed on the server, which has to be able to send them.': 它们会自行发出，即使你不在。在此之前，它们会加密保存在服务器上，而服务器必须能够发送它们。
+'Cancel sending': 取消发送
+'Nothing is waiting. Choose “Send later” when you write a message.': 没有等待中的邮件。写邮件时选择“定时发送”。
+'Cancelled: the message is in Drafts.': 已取消：邮件在草稿中。
+'Too late: this message is leaving.': 来不及了：这封邮件正在发出。
+'It may have left: look in Sent before sending it again.': 它可能已经发出：再次发送前，请先查看“已发送”。
+done.snoozed: '{n, plural, other {# 封邮件已延后}}'
+Snooze: 延后
+'Snooze until': 延后至
+folder.Snoozed: 已延后
+'Some links of this message lead elsewhere than what they show:': 这封邮件中的某些链接实际指向的地址与显示的不同：
+'“{shown}” opens {real}': '“{shown}”实际打开 {real}'
+'The changes that matter, day by day.': 重要的更新，逐日记录。
+New: 新增
+Improved: 改进
+Fixed: 修复
+Important: 重要
+Dates: 日期
+'Go to a date': 转到日期
+'Nothing on the day you chose: these are the closest notes.': 你选择的那一天没有内容：以下是最接近的说明。
+'Nothing yet.': 暂无内容。
+'There is something new': 有新内容
+'Release notes': 更新说明
+'Short notes that every user can read, day by day.': 每位用户都能阅读的简短说明，逐日记录。
+'Show the notes of the software': 显示软件的更新说明
+'Those that come with each version, besides yours.': 每个版本附带的说明，不含你自己写的。
+'Your notes': 你的说明
+'not shown yet': 尚未显示
+'Delete this note?': 要删除此说明吗？
+'No note yet.': 暂无说明。
+'New note': 新建说明
+'Change the note': 修改说明
+'A date to come: shown from that day.': 未来的日期：从当天起显示。
+Kind: 类型
+'Title in French': 法语标题
+'Title in English': 英语标题
+'Description in French': 法语描述
+'Description in English': 英语描述
+'Without English, the French text is shown to everyone.': 没有英语内容时，所有人都会看到法语文本。
+Experimental: 实验性
+'Experimental tools': 实验性工具
+'Still being tried out: they may change or go away. Turn on what you like.': 仍在试用中：可能会改变或移除。请开启你喜欢的功能。
+'Your plan does not include these tools.': 你的套餐不包含这些工具。
+'No experimental tool at the moment.': 目前没有实验性工具。
+'Offered to the plans that include them. Each user can turn them on or off.': 提供给包含它们的套餐。每位用户可自行开启或关闭。
+'Off for everyone': 对所有人关闭
+'Available, off by default': 可用，默认关闭
+'Available, on by default': 可用，默认开启
+'With plans, hours, days and months are set in each plan; the limit per minute applies to all.': 使用套餐时，每小时、每天和每月的上限在各套餐中设置；每分钟的上限适用于所有人。
+'Requests per hour': 每小时请求数
+'Requests per month': 每月请求数
+'Requests per day': 每天请求数
+'API requests per hour': '每小时 API 请求数'
+'API requests per day': '每天 API 请求数'
+'API requests per month': '每月 API 请求数'
+'Mailboxes received continuously': 持续接收的邮箱
+'Mailboxes received here continuously': 在此持续接收的邮箱
+'{size} of storage, encrypted': '{size} 存储空间，已加密'
+'{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}': '{n, plural, other {在此持续接收 # 个邮箱}}'
+'API: {hour} requests per hour, {day} per day, {month} per month': 'API：每小时 {hour} 次请求，每天 {day} 次，每月 {month} 次'
+'Copy of another mailbox, once': 复制另一个邮箱（一次）
+Unlimited: 不限
+'Messages encrypted: not even we can read them': 邮件加密存储：连我们也无法读取
+'Back to administration': 返回管理
+'Back to settings': 返回设置
+'Back to contacts': 返回联系人
+'Back to help': 返回帮助
+'Move all to Trash ({n})': '全部移至回收站（{n}）'
+'Move the {n} messages of {folder} to Trash?': '要将{folder}中的 {n} 封邮件移至回收站吗？'
+'Only Trash can be emptied.': 只能清空回收站。
+'Keep receiving its messages here': 继续在此接收其邮件
+'New messages arrive every 2 minutes, until you stop it.': '新邮件每 2 分钟到达一次，直到你停止。'
+'Your plan already receives {n, plural, one {# mailbox} other {# mailboxes}} continuously: this one will be copied once.': '你的套餐已持续接收 {n, plural, other {# 个邮箱}}：此邮箱将只复制一次。'
+'Connect and receive': 连接并接收
+'Receive from another mailbox': 接收另一个邮箱
+'Connect a mailbox': 连接邮箱
+'Connect another mailbox: what it holds is copied here, and its new messages keep arriving. Nothing is deleted over there, and nothing is copied twice.': 连接另一个邮箱：其中的内容会复制到这里，新邮件也会继续到达。原邮箱中不会删除任何内容，也不会重复复制。
+'For one mailbox, and one more.': 一个邮箱，外加一个。
+'No other mailbox': 无其他邮箱
+'At most {n} requests': '最多 {n} 次请求'
+'Sign in with a passkey': 使用通行密钥登录
+'Use a passkey': 使用通行密钥
+Passkeys: 通行密钥
+'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.': 用指纹、面容或设备密码登录，无需输入密码。它还能解锁你的加密邮件。
+'How it works': 工作原理
+'used on {date}': '使用于 {date}'
+'never used': 从未使用
+'Remove this passkey?': 要移除此通行密钥吗？
+'Name of the passkey': 通行密钥名称
+'Name: my phone, my laptop…': 名称：我的手机、我的笔记本电脑……
+'Create a passkey': 创建通行密钥
+'Passkey created': 通行密钥已创建
+'Passkey removed': 通行密钥已移除
+'New passkey': 新的通行密钥
+'A passkey was added to your account. It signs in without your password.': 你的账号已添加通行密钥。它可以免密码登录。
+'A passkey was removed from your account.': 你的账号已移除一个通行密钥。
+'You have too many passkeys: remove one first.': 通行密钥过多：请先移除一个。
+'This passkey was refused.': 此通行密钥被拒绝。
+'This passkey is already known.': 此通行密钥已存在。
+'This passkey is not known here: it may have been removed.': 此处不认识这个通行密钥：它可能已被移除。
+'This passkey cannot open your messages any more: sign in with your password and create it again.': 此通行密钥已无法打开你的邮件：请用密码登录并重新创建。
+'This took too long. Try again.': 耗时过长。请重试。
+'This passkey is of another account.': 此通行密钥属于另一个账号。
+'Passkeys are not available.': 通行密钥不可用。
+'Your messages are locked: unlock them first.': 你的邮件已锁定：请先解锁。
+'This account is closed or suspended.': 此账号已关闭或被暂停。
+Included: 包含
+'Not included': 不包含
+Explanation: 说明
+'Room for your messages and their attachments. They are compressed and encrypted for you alone.': 存放你的邮件及附件的空间。它们经过压缩，并仅为你一人加密。
+'Open your other addresses (Gmail, work…) here, each in its own space with its contacts and settings.': 在这里打开你的其他地址（Gmail、工作邮箱等），每个都在各自的空间中，拥有自己的联系人和设置。
+'The messages of another mailbox are copied into this one, and new ones keep arriving every 2 minutes.': '另一个邮箱的邮件会复制到这里，新邮件每 2 分钟持续到达。'
+'A limit against abuse: ordinary use never reaches it.': 防止滥用的限制：正常使用不会触及。
+'For developers and AI assistants: how many times programs can ask your mailbox for something.': '面向开发者和 AI 助手：程序可以向你的邮箱请求多少次。'
+'The same, over 24 hours. Every answer of the API says what is left.': '同上，按 24 小时计算。API 的每次响应都会告知剩余次数。'
+'The same, over 30 days.': '同上，按 30 天计算。'
+'New tools before everyone else: send later, snooze, warning on misleading links. Each one is turned on or off in the settings.': 抢先体验新工具：定时发送、延后邮件、误导性链接警告。每一项都可在设置中开启或关闭。
+'To move here: folders, dates and read state are kept. As many times as you like.': 用于迁入：文件夹、日期和已读状态都会保留。次数不限。
+'Each message is encrypted when it arrives. Only your password, your passkeys and your recovery key open it.': 每封邮件在送达时加密。只有你的密码、通行密钥和恢复密钥才能打开。
+'Passkeys, two-step verification, application passwords': 通行密钥、两步验证、应用专用密码
+'Sign in without a password, ask for a code besides it, and give each mail program its own password.': 免密码登录，在密码之外再要求验证码，并为每个邮件程序设置独立密码。
+'Sort by itself what arrives, delete thousands of messages at once, and choose or make your colours.': 自动整理收到的邮件，一次删除数千封邮件，并选择或制作你的配色。
+'Thunderbird, Apple Mail, Outlook, K-9…: your mailbox works in all of them.': 'Thunderbird、Apple Mail、Outlook、K-9 等：你的邮箱在所有这些应用中都能使用。'
+'Download your messages, contacts and settings in open formats, whenever you want.': 随时以开放格式下载你的邮件、联系人和设置。
+'Nothing is sold or analysed, and images that spy on you are blocked.': 不出售、不分析任何数据，并会拦截窥探你的图片。
+'Passkeys do not work on an IP address. On this computer, open:': '通行密钥无法在 IP 地址上使用。请在这台电脑上打开：'
+'Your messages': 你的邮件
+'Encrypted for you on arrival. We cannot read or retrieve them, even if asked to.': 送达时为你加密。我们无法读取或找回，即使被要求也不行。
+'Your finger or your face opens your mailbox, and a fake site gets nothing.': 用指纹或面容打开你的邮箱，而假冒网站什么也得不到。
+'Back to home': 返回首页
+'Temporary password of {address}': '{address} 的临时密码'
+'Give it to its owner by a safe way. It will not be shown again.': 请通过安全的方式交给其所有者。它不会再次显示。
+'To read their messages, they will need their recovery key, their former password or a passkey.': 要读取其邮件，需要其恢复密钥、旧密码或通行密钥。
+'Will be deleted on {date}': '将于 {date} 删除'
+'See my plan': 查看我的套餐
+'No account has this address.': 没有账号使用此地址。
+'Accounts have this plan: give them another one first, or hide it.': 有账号正在使用此套餐：请先为它们更换其他套餐，或将其隐藏。
+'This is the plan of accounts without another: it stays.': 这是未选择其他套餐的账号所用的套餐：它会保留。
+'Plan deleted': 套餐已删除
+'Delete the plan {name}?': '要删除套餐 {name} 吗？'
+'Delete this plan': 删除此套餐
+'You can start again with new keys: you will receive and send as before, but the messages of until now leave your mailbox and will never be readable again, by anyone.': 你可以用新的密钥重新开始：收发邮件一切如常，但此前的邮件将从你的邮箱中移除，且将永远无法再被任何人读取。
+'Each message is encrypted for you when it arrives. Only your password, your passkeys, your application passwords and tokens, and your recovery key open them: the people who run this service cannot read them, even if asked to.': 每封邮件在送达时都会为你单独加密。只有你的密码、通行密钥、应用专用密码和令牌，以及恢复密钥才能打开：运营此服务的人无法读取，即使被要求也不行。
+'Write it down, away from this computer. If your password is ever reset, it opens your messages again; otherwise only your former password or a passkey can. It will not be shown again.': 请抄写下来，并存放在远离这台电脑的地方。如果密码被重置，它可以再次打开你的邮件；否则只有旧密码或通行密钥才能做到。它不会再次显示。
+'Each message is encrypted when it arrives. Only you can open it, with your password, a passkey or your recovery key. The help says what this does not cover.': 每封邮件在送达时加密。只有你能用密码、通行密钥或恢复密钥打开它。帮助中说明了哪些情况不在保护范围内。
+'Still to do': 待办事项
+'Complete the legal details: visitors see gaps in the legal pages.': 请完善法律信息：访客会在法律页面上看到空缺。
+'Give a support address: people who are stuck have nobody to write to.': 请提供支持邮箱：遇到困难的用户目前无处求助。
+'Outgoing mail is off: check the DNS records, then allow it.': '发信功能已关闭：请检查 DNS 记录，然后允许发信。'
+'Add to contacts': 添加到联系人
+'Not known, searched as words: {list}': '未知项，按词语搜索：{list}'
+Without: 不含
+Either: 任一
+'You already have a token with this name.': 你已有同名令牌。
+Requests: 请求
+'For the account as a whole, whatever the number of tokens.': 针对整个账号，与令牌数量无关。
+'Limits of my plan': 我的套餐限制
+'This minute': 本分钟
+'This hour': 本小时
+'Over 24 hours': '24 小时内'
+'Over 30 days': '30 天内'
+'Revoke {name}? What uses it stops at once.': '要撤销 {name} 吗？使用它的程序会立即停止工作。'
+'All pages': 所有页面
+done.changed: '{n, plural, other {# 封邮件已更改}}'
+'Draft moved to Trash': 草稿已移至回收站
+'Go to the content': 跳到正文
+'Other messages being written': 其他正在撰写的邮件
+'This message was moved or deleted.': 这封邮件已被移动或删除。
+'You started an answer to this message.': 你已开始回复这封邮件。
+'Go on writing': 继续撰写
+'Your automatic reply is on.': 你的自动回复已开启。
+'back on {date}': '{date}回来'
+'Block {address}? Its messages will go to Junk.': '要屏蔽 {address} 吗？其邮件将进入垃圾邮件。'
+'Create your recovery key: without it, a forgotten password means losing every message.': 请创建你的恢复密钥：没有它，忘记密码就意味着丢失所有邮件。
+Manage: 管理
+'Without the sign /': '不含 / 符号'
+'Close menus, clear the selection': 关闭菜单，取消选择
+'In the list, they act on the lines selected, else on the one pointed at.': 在列表中，它们作用于已选中的行，否则作用于指向的那一行。
+Daylight: 日光
+Paper: 纸张
+Meadow: 草地
+Midnight: 午夜
+Slate: 石板
+Aurora: 极光
+'Unknown device': 未知设备
+name@example.org: name@example.org
+'And its limits': 以及局限
+'What encryption covers, and what it does not': 加密涵盖什么，不涵盖什么
+'Encrypted for you on arrival. We cannot read or retrieve those stored, even if asked to.': 送达时为你加密。我们无法读取或找回已存储的邮件，即使被要求也不行。
+'Put a message aside: it comes back to Inbox, unread, when you chose, while the mailbox is open here.': 把邮件先放一边：到你选定的时间，只要邮箱在此处保持打开，它就会作为未读邮件回到收件箱。
+'Use 3 to 30 letters without accents, digits, dots or dashes.': '请使用 3 到 30 个不带重音的字母、数字、点或连字符。'
+'Letters without accents, digits, dots or dashes.': 不带重音的字母、数字、点或连字符。
+'Create the account first: your plan is offered right after you sign in.': 请先创建账号：登录后会立即向你提供套餐。
+'Nobody can give it back to you: your messages are encrypted with it. You will be offered a recovery key.': 没有人能为你找回它：你的邮件是用它加密的。系统会提供一个恢复密钥。
+'Sign in to open this page.': 请登录后打开此页面。
+'Forgotten password?': 忘记密码？
+'I forgot my password': 我忘记了密码
+'{n} others': '另外 {n} 个'
+recovery-key: recovery-key
+'Save as a file': 另存为文件
+'I have kept it somewhere safe.': 我已妥善保存。
+Done: 完成
+'Delete the recovery key? A forgotten password would then lose every message.': 要删除恢复密钥吗？这样一来，忘记密码就会丢失所有邮件。
+'Delete the recovery key': 删除恢复密钥
+'Recovery key deleted': 恢复密钥已删除
+'The recovery key of your messages was deleted.': 你的邮件恢复密钥已删除。
+'Why this page, and what to do': 为什么会看到此页面，以及该怎么办
+'Offered until {date}. After that, your account has the free plan: nothing is erased.': '优惠至 {date}。之后你的账号将使用免费套餐：不会清除任何内容。'
+'You pay for no subscription: there is nothing to end.': 你没有付费订阅：无需终止任何内容。
+'to be checked: ': 待检查：
+'Create it at {site}': '在 {site} 创建'
+'Welcome: four things to start well': 欢迎：四件事助你顺利开始
+'Bring my old messages here': 把我的旧邮件迁到这里
+'Write my name and signature': 填写我的姓名和签名
+'Read my mail on my phone': 在手机上读我的邮件
+'Put this away': 收起
+'Block this sender? Its messages will go to Junk.': 要屏蔽此发件人吗？其邮件将进入垃圾邮件。
+audit.account.create: 账号已创建
+audit.account.password: 密码已重置
+audit.account.disable: 账号已暂停
+audit.account.enable: 账号已恢复启用
+audit.account.quota: 存储空间已更改
+audit.account.delete: 账号已删除
+audit.account.delete_request: 已申请删除
+audit.account.delete_cancel: 删除已取消
+audit.account.reset_2fa: 两步验证已移除
+audit.account.register: 账号已注册
+audit.access.update: 访问已更改
+audit.invitation.create: 邀请已创建
+audit.invitation.revoke: 邀请已撤销
+audit.blocklist.add: 发件人已屏蔽
+audit.blocklist.remove: 发件人已取消屏蔽
+audit.server.settings: 邮件服务器已更改
+audit.instance.branding: 品牌设置已更改
+audit.legal.update: 法律信息已更改
+audit.plans.settings: 套餐设置已更改
+audit.plan.save: 套餐已更改
+audit.plan.delete: 套餐已删除
+audit.plan.give: 套餐已赠送
+audit.news.save: 说明已保存
+audit.news.delete: 说明已删除
+audit.keys.restart: 新的加密密钥
+audit.billing.cancel: 订阅已取消
+audit.billing.resume: 订阅已恢复
+audit.billing.withdraw: 合同已撤回
+'Used ({n})': '已使用（{n}）'
+'Used by {address}': '{address} 使用'
+Day: 日
+'Download (CSV)': '下载 (CSV)'
+'{name} on {domain}.': '{domain} 上的 {name}。'
+'Take the plan of {address} away?': '要收回 {address} 的套餐吗？'
+'Take away': 收回
+'This person has a recovery key.': 此用户有恢复密钥。
+'This person has no recovery key: warn them first.': 此用户没有恢复密钥：请先提醒对方。
+'Note saved': 说明已保存
+'Delete the note “{title}”?': '要删除说明“{title}”吗？'
+'Plain text: no bold, no links; new lines are kept.': 纯文本：没有粗体和链接；换行会保留。
+'New features before everyone else, while they are being finished. Each one is turned on or off in the settings.': 在新功能完成之前抢先体验。每一项都可在设置中开启或关闭。
+'The messages of another mailbox are copied into this one, and new ones keep arriving. The more often it looks, the sooner they are here.': 另一个邮箱的邮件会复制到这里，新邮件会持续到达。检查得越频繁，邮件到得越快。
+'{n, plural, one {# more address} other {# more addresses}} on this service': '在此服务上还有 {n, plural, other {# 个地址}}'
+'More addresses on this service': 在此服务上的更多地址
+'Addresses of yours besides the main one, for shops, work or lists. All arrive in the same mailbox, and you can write from each.': 除主地址外你自己的其他地址，用于购物、工作或邮件列表。所有邮件都进入同一个邮箱，你也可以用每个地址发信。
+'{n, plural, one {# mailbox received here} other {# mailboxes received here}}, {m, plural, one {every minute} other {every # minutes}}': '{n, plural, other {在此接收 # 个邮箱}}，{m, plural, other {每 # 分钟}}'
+'{n, plural, one {# filter} other {# filters}}': '{n, plural, other {# 条过滤规则}}'
+'Rules that sort by themselves what arrives: folder, label, star, forward.': 自动整理收到邮件的规则：文件夹、标签、星标、转发。
+'They arrive': 到达频率
+'{m, plural, one {every minute} other {every # minutes}}': '{m, plural, other {每 # 分钟}}'
+'How can the free plan be free?': 免费套餐为什么能免费？
+'It is enough for one mailbox, with the same security as the others. Paid plans keep the service going, not advertising.': 对一个邮箱来说足够用，安全性与其他套餐相同。维持服务运转的是付费套餐，不是广告。
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room, addresses and mailboxes.': 人人使用相同的邮箱：相同的安全性、相同的隐私，没有广告。套餐增加空间、地址和邮箱数量。
+'For one mailbox, simply.': 简单地用于一个邮箱。
+'Minutes between two receptions': 两次接收之间的间隔（分钟）
+'Other addresses': 其他地址
+'New messages keep arriving, until you stop it.': 新邮件会持续到达，直到你停止。
+'Your plan has no room for another filter.': 你的套餐无法再添加过滤规则。
+'Your plan has no room for another address.': 你的套餐无法再添加地址。
+'{address} no longer receives': '{address} 不再接收'
+'New address': 新地址
+'The address {address} was added to your account.': '地址 {address} 已添加到你的账号。'
+'{address} is yours': '{address} 属于你'
+Addresses: 地址
+'Other addresses of yours: one for shops, one for work… All arrive in this mailbox, and you can write from each. One that gets too much mail can be given up.': 你自己的其他地址：一个用于购物，一个用于工作……所有邮件都进入此邮箱，你也可以用每个地址发信。收到太多邮件的地址可以放弃。
+'Your main address': 你的主地址
+'Since {date}': '自 {date} 起'
+'Receives only: beyond your plan': 仅接收：超出套餐
+'Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.': '要放弃 {address} 吗？发往该地址的邮件将被拒收，且任何人都无法再次使用它，包括你自己。'
+'Give up': 放弃
+'What for (a note for you)': 用途（仅供你自己备注）
+'Create the address': 创建地址
+'{n} of {max} addresses used.': '已使用 {n} 个地址，上限 {max} 个。'
+'All the addresses of your plan are used.': 你套餐中的地址已全部用完。
+'Your plan has one address.': 你的套餐包含一个地址。
+'Its messages are copied into this mailbox, then new ones keep arriving by themselves: everything in one place.': 其邮件会复制到此邮箱，之后新邮件会自动到达：一切集中在一处。
+'How long before a new message of those mailboxes shows here. The shorter, the sooner you see it.': 这些邮箱中的新邮件多久后会显示在这里。越短，你越早看到。
+'Room for your messages and their attachments. They are compressed without any loss, so more fits.': 存放你的邮件及附件的空间。它们经过无损压缩，因此能存放更多。
+'How often they are checked': 检查频率
+'Clean-up, labels, your own themes': 清理、标签、专属主题
+'Delete thousands of messages at once, group others by subject, and choose or make your colours.': 一次删除数千封邮件，按主题对其他邮件分组，并选择或制作你的配色。
+'What another mailbox holds is copied into this one, then its new messages keep arriving by themselves. The plan says how often it is checked.': 另一个邮箱中的内容会复制到这里，之后其新邮件会自动到达。检查频率由套餐决定。
+'How much can be spread over a day, whatever the hour. Every answer says what is left.': 一天内可分配的数量，与时间段无关。每次响应都会告知剩余次数。
+'The total over 30 days, for regular jobs such as a nightly backup.': '30 天内的总量，适用于夜间备份等定期任务。'
+'Help pages and legal texts are shown in English in this language.': 在此语言下，帮助页面和法律文本以英语显示。
+'This account is suspended. Write to the administrator of this server to know why.': 此账号已被暂停。请联系此服务器的管理员了解原因。
+'This address is not one of ours.': 此地址不属于我们。
+'Always for {address}': '始终显示 {address} 的图片'
+'Senders whose images always load': 始终加载图片的发件人
+'Untick a sender and save to hide their images again.': 取消勾选发件人并保存，即可再次隐藏其图片。
+Templates: 模板
+'Texts you write often: directions, an answer to a common question, a polite no. Put one into a message with the template button of the compose window.': 你常写的文本：路线说明、常见问题的答复、礼貌的拒绝。使用撰写窗口中的模板按钮即可将其插入邮件。
+'Edit the template': 编辑模板
+'New template': 新建模板
+'e.g. How to come to the office': 例如：如何前往办公室
+optional: 可选
+'Used when the message has no subject yet.': 邮件尚无主题时使用。
+'Write the text of the template': 请写出模板的内容
+'Delete this template': 删除此模板
+'Your templates': 你的模板
+'No templates yet.': 暂无模板。
+'Manage templates': 管理模板
+'Template deleted': 模板已删除
+'Template created': 模板已创建
+'Template saved': 模板已保存
+'You have reached the number of templates you can keep.': 你已达到可保留的模板数量上限。
+'Give the template a name.': 请为模板命名。
+'Write the text of the template.': 请写出模板的内容。
+'{n, plural, =0 {No message in Inbox matches this filter.} one {The filter sorted # message of Inbox.} other {The filter sorted # messages of Inbox.}}': '{n, plural, =0 {收件箱中没有邮件符合此过滤规则。} other {过滤规则已整理收件箱中的 # 封邮件。}}'
+'Run on Inbox now': 立即对收件箱运行
+'Also sort the messages already in Inbox': 同时整理收件箱中已有的邮件
+'Forwarding is left out for them, and deleting moves them to Trash.': 这些邮件不会被转发，删除操作则会将其移至回收站。
+'Its inbox arrives in': 其收件箱位于
+'Your inbox': 你的收件箱
+'A folder of its own': 独立文件夹
+'Its other folders keep their names here.': 其他文件夹在此保留原名。
+Logo: 标志
+'Square, PNG, WebP or JPEG, 200 KB at most. It replaces the envelope next to the name and in the browser tab.': '方形，PNG、WebP 或 JPEG，不超过 200 KB。它会替换名称旁和浏览器标签页中的信封图标。'
+'Go back to the envelope': 改回信封图标
+'The logo must be a PNG, WebP or JPEG image of 200 KB at most, and 1024 pixels at most on each side.': '标志必须是 PNG、WebP 或 JPEG 图片，不超过 200 KB，且每边不超过 1024 像素。'
+'to your mailbox at {domain}': '发往你在 {domain} 的邮箱'

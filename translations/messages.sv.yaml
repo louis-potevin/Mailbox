@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Ta bort {name}'
+'Saved {time}': 'Sparades {time}'
+'Too large: {size} of {max} allowed': 'För stor: {size} av högst {max}'
+'Hard to read: {list}': 'Svårläst: {list}'
+'{n} selected': '{n} markerade'
+'1 new message': '1 nytt meddelande'
+'{n} new messages': '{n} nya meddelanden'
+'No answer. Try other words.': 'Inget svar. Prova andra ord.'
+'This browser does not know passkeys.': 'Webbläsaren stöder inte passkeys.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Passkeys kräver ett domännamn och fungerar inte med en IP-adress.'
+'Cancelled, or no passkey was found.': 'Avbröts, eller så hittades ingen passkey.'
+'This device already has a passkey for this account.': 'Den här enheten har redan en passkey för kontot.'
+'One more time, to unlock your messages.': 'En gång till, för att låsa upp dina meddelanden.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Den här enheten kan inte öppna krypterade meddelanden med en passkey. Prova en annan webbläsare eller en mobil.'
+'Reload the page and try again.': 'Ladda om sidan och försök igen.'
+Copy: Kopiera
+Copied: Kopierat
+'Your message speaks of an attachment, but has none. Send it?': 'Ditt meddelande nämner en bilaga, men har ingen. Skicka ändå?'
+'Send without a subject?': 'Skicka utan ämne?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Det gick inte att genomföra. Det du skrev finns kvar: försök igen eller ladda om sidan.'

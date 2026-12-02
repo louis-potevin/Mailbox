@@ -1,0 +1,1762 @@
+# Generated from the English texts; keep placeholders and ICU plurals as they are.
+'(no recipient)': '(ingen mottagare)'
+'(no subject)': '(inget ämne)'
+'(unknown sender)': '(okänd avsändare)'
+'/ unlimited': '/ obegränsat'
+'0 for unlimited.': '0 för obegränsat.'
+'Accept and delete silently': 'Godkänn och ta bort tyst'
+Account: Konto
+'Accounts are not available.': 'Konton är inte tillgängliga.'
+Accounts: Konton
+Action: Åtgärd
+Actions: Åtgärder
+Active: Aktiv
+'Add a condition': 'Lägg till ett villkor'
+'Add an action': 'Lägg till en åtgärd'
+Added: Tillagd
+'Address or domain': 'Adress eller domän'
+Address: Adress
+Administration: Administration
+'All appearance settings': 'Alla utseendeinställningar'
+'Answer messages automatically while you are away. Each sender gets the reply at most once a day.': 'Svara automatiskt på meddelanden medan du är borta. Varje avsändare får svaret högst en gång per dygn.'
+Answered: Besvarad
+Appearance: Utseende
+Archive: Arkiv
+'At least 12 characters. A sentence of several words is easy to remember and hard to guess.': 'Minst 12 tecken. En mening med flera ord är lätt att komma ihåg och svår att gissa.'
+'At the top level': 'Inte i en annan mapp'
+'Attach files': 'Bifoga filer'
+Attachments: Bilagor
+'Audit log': Granskningslogg
+'Automatic reply': 'Automatiskt svar'
+'Back to mail': 'Tillbaka till e-posten'
+'Back to the list (u)': 'Tillbaka till listan (u)'
+'Back to the list': 'Tillbaka till listan'
+Back: Tillbaka
+Bcc: 'Hemlig kopia'
+'Be careful with links and attachments.': 'Var försiktig med länkar och bilagor.'
+'Bigger than': 'Större än'
+'Block a sender': 'Blockera en avsändare'
+'Block for everyone': 'Blockera för alla'
+'Block list': Blockeringslista
+'Block {address}': 'Blockera {address}'
+Block: Blockera
+'Blocked (development)': 'Blockerad (utveckling)'
+'Blocked for everyone': 'Blockerad för alla'
+'Blocked senders': 'Blockerade avsändare'
+Blocked: Blockerad
+Bold: Fetstil
+Branding: Profilering
+Cancel: Avbryt
+Cc: Kopia
+'Change password': 'Byt lösenord'
+'Changes are saved and applied as soon as you make them.': 'Ändringar sparas och tillämpas direkt.'
+'Check again': 'Kontrollera igen'
+'Choose a folder…': 'Välj en mapp…'
+'Clear formatting': 'Ta bort formatering'
+Clear: Rensa
+'Close and keep the draft': 'Stäng och behåll utkastet'
+'Close menus and dialogs': 'Stäng menyer och dialogrutor'
+Close: Stäng
+'Colour mode': Färgläge
+Colour: Färg
+Contact: Kontakt
+Contacts: Kontakter
+Copy: Kopiera
+'Corner radius': Hörnradie
+Corners: Hörn
+'Create one': 'Skapa ett'
+Create: Skapa
+'Current password': 'Nuvarande lösenord'
+'DNS changes can take up to an hour to appear.': 'DNS-ändringar kan ta upp till en timme att slå igenom.'
+'DNS records': DNS-poster
+'Dark theme': 'Mörkt tema'
+Date: Datum
+'Default quota for new accounts (MB)': 'Standardkvot för nya konton (MB)'
+'Default reply': Standardsvar
+'Default themes': Standardteman
+'Delete account and all its mail': 'Ta bort kontot och all dess e-post'
+'Delete every message in {folder} for good?': 'Ta bort alla meddelanden i {folder} permanent?'
+'Delete for good': 'Ta bort permanent'
+'Delete for good? It cannot be recovered.': 'Ta bort permanent? Det går inte att ångra.'
+'Delete the selected messages for good? They cannot be recovered.': 'Ta bort de markerade meddelandena permanent? Det går inte att ångra.'
+'Delete this message for good? It cannot be recovered.': 'Ta bort det här meddelandet permanent? Det går inte att ångra.'
+'Delete without notice': 'Ta bort utan avisering'
+'Delete {name} from your contacts?': 'Ta bort {name} från dina kontakter?'
+'Delete “{name}” and its {n, plural, one {# message} other {# messages}}?': 'Ta bort ”{name}” och {n, plural, one {# meddelande} other {# meddelanden}}?'
+'Delete “{name}”? Messages keep their folders.': 'Ta bort ”{name}”? Meddelandena behåller sina mappar.'
+'Delete “{name}”?': 'Ta bort ”{name}”?'
+Delete: 'Ta bort'
+Deleted: Borttagen
+'Deliver to Junk': 'Leverera till Skräppost'
+'Delivery queue': Leveranskö
+Density: Täthet
+Details: Detaljer
+'Dinner on Saturday?': 'Middag på lördag?'
+'Disable sign-in': 'Inaktivera inloggning'
+Disabled: Inaktiverad
+Discard: Släng
+Dismiss: Avfärda
+'Display name': Visningsnamn
+'Do this': 'Gör så här'
+Download: 'Ladda ner'
+Draft: Utkast
+Drafts: Utkast
+'Edit filter': 'Redigera filter'
+'Edit theme': 'Redigera tema'
+Edit: Redigera
+'Email address': E-postadress
+'Empty {folder}': 'Töm {folder}'
+'Empty: generate one': 'Tomt: generera ett'
+'Enable sign-in': 'Aktivera inloggning'
+Enabled: Aktiverad
+Enlarge: Förstora
+'Every administrative action, newest first. Entries cannot be edited.': 'Varje administrativ åtgärd, de senaste först. Poster kan inte ändras.'
+'Every change shows in the preview. Saving applies the theme.': 'Alla ändringar syns i förhandsgranskningen. Temat tillämpas när du sparar.'
+'Everything is in place.': 'Allt är på plats.'
+'Everything is read': 'Allt är läst'
+'Export as JSON': 'Exportera som JSON'
+Field: Fält
+'Filter accounts': 'Filtrera konton'
+'Filter by person, action or target': 'Filtrera efter person, åtgärd eller mål'
+'Filter contacts': 'Filtrera kontakter'
+'Filter messages like this': 'Filtrera meddelanden som det här'
+Filter: Filter
+Filters: Filter
+'Folder name': Mappnamn
+Folder: Mapp
+'Folders hold messages on the server: every mail app you use sees them too. A message lives in one folder; use labels to put it in several groups.': 'Mappar innehåller meddelanden på servern, så alla e-postappar du använder ser dem. Ett meddelande ligger i en mapp. Använd etiketter för att placera det i flera grupper.'
+Folders: Mappar
+Font: Teckensnitt
+'For people who have not chosen one.': 'För personer som inte har valt något.'
+Formatting: Formatering
+'Forward (f)': 'Vidarebefordra (f)'
+'Forward to': 'Vidarebefordra till'
+Forward: Vidarebefordra
+'Forwarded message': 'Vidarebefordrat meddelande'
+Found: Hittades
+From: Från
+'Go to Drafts': 'Gå till Utkast'
+'Go to Inbox': 'Gå till Inkorgen'
+'Go to Sent': 'Gå till Skickat'
+'Go to Starred': 'Gå till Stjärnmärkta'
+'Has attachments': 'Har bilagor'
+'Hello, I am away until Monday 2 December with limited access to my mail. For anything urgent, write to…': 'Hej, jag är borta till måndag 2 december och har begränsad tillgång till min e-post. Vid brådskande ärenden, skriv till…'
+'Help address': Supportadress
+'Here is the final version, with the figures we discussed on Monday.': 'Här är den slutliga versionen, med siffrorna vi pratade om i måndags.'
+'How messages are listed and opened.': 'Hur meddelanden listas och öppnas.'
+'How this instance presents itself to its users.': 'Hur den här instansen presenterar sig för sina användare.'
+'How you appear to the people you write to, and how you write.': 'Hur du visas för dem du skriver till och hur du skriver.'
+Identity: Identitet
+'Import a theme (.json)': 'Importera ett tema (.json)'
+Inbox: Inkorg
+'Inside {folder}': 'I {folder}'
+Inside: I
+Italic: Kursiv
+'Junk threshold': Skräppostgräns
+Junk: Skräppost
+Keep: Behåll
+'Keyboard shortcuts (?)': 'Kortkommandon (?)'
+'Keyboard shortcuts': Kortkommandon
+Label: Etikett
+'Labels group messages across folders.': 'Etiketter grupperar meddelanden över mappar.'
+'Labels group messages across folders: a message can have several. They are stored on the server as IMAP keywords, so they follow the messages.': 'Etiketter grupperar meddelanden över mappar: ett meddelande kan ha flera och de följer med.'
+Labels: Etiketter
+Language: Språk
+'Largest message (MB)': 'Största meddelande (MB)'
+'Last time: {date}.': 'Senast: {date}.'
+'Leave empty to generate one': 'Lämna tomt för att generera ett'
+'Leave the dates empty to reply until you turn it off.': 'Lämna datumen tomma för att svara tills du stänger av det.'
+'Light theme': 'Ljust tema'
+'Limits the damage of a stolen password.': 'Begränsar skadan om ett lösenord stjäls.'
+Limits: Begränsningar
+'Link (Ctrl+K)': 'Länk (Ctrl+K)'
+Link: Länk
+'Lower is stricter: more messages go to Junk.': 'Lägre är striktare: fler meddelanden hamnar i Skräppost.'
+'Mail server': E-postserver
+'Mail stored': 'Lagrad e-post'
+'Mail works; {n, plural, one {# optional improvement.} other {# optional improvements.}}': 'E-posten fungerar; {n, plural, one {# valfri förbättring.} other {# valfria förbättringar.}}'
+'Mailboxes on {domain}. People sign in to Mailbox and to any mail app with these addresses.': 'Brevlådor på {domain}. Användarna loggar in i Mailbox och i vilken e-postapp som helst med de här adresserna.'
+'Make a theme from any colour, font and corner style, then use it as your light or dark theme.': 'Skapa ett tema av valfri färg, teckensnitt och hörnstil och använd det som ditt ljusa eller mörka tema.'
+'Manage folders': 'Hantera mappar'
+'Manage labels': 'Hantera etiketter'
+'Mark as read': 'Markera som läst'
+'Mark as unread': 'Markera som oläst'
+Match: Matchar
+Me: Jag
+'Message actions': Meddelandeåtgärder
+'Message body': Meddelandetext
+'Message list': Meddelandelista
+Message: Meddelande
+'Messages from these addresses or domains never reach your inbox.': 'Meddelanden från de här adresserna eller domänerna når aldrig din inkorg.'
+'Messages per account per hour': 'Meddelanden per konto och timme'
+'Messages stay here until you delete them.': 'Meddelanden ligger kvar här tills du tar bort dem.'
+Messages: Meddelanden
+Minimise: Minimera
+More: Mer
+'Move to Junk': 'Flytta till Skräppost'
+'Move to Trash': 'Flytta till Papperskorgen'
+'Move to': 'Flytta till'
+'Move up': 'Flytta upp'
+'Move down': 'Flytta ned'
+'Moved to Junk': 'Flyttades till Skräppost'
+Name: Namn
+Navigation: Navigering
+'New account': 'Nytt konto'
+'New contact': 'Ny kontakt'
+'New dark theme': 'Nytt mörkt tema'
+'New filter': 'Nytt filter'
+'New folder': 'Ny mapp'
+'New label': 'Ny etikett'
+'New light theme': 'Nytt ljust tema'
+'New message': 'Nytt meddelande'
+'New messages will appear here.': 'Nya meddelanden visas här.'
+'New name': 'Nytt namn'
+'New password again': 'Nytt lösenord igen'
+'New password for {address}: {password}': 'Nytt lösenord för {address}: {password}'
+'New password': 'Nytt lösenord'
+'New theme': 'Nytt tema'
+Newer: Nyare
+'Next / previous message': 'Nästa/föregående meddelande'
+'No account.': 'Inget konto.'
+'No administrative action yet.': 'Ingen administrativ åtgärd ännu.'
+'No contacts yet': 'Inga kontakter ännu'
+'No entries.': 'Inga poster.'
+'No filters yet': 'Inga filter ännu'
+'No folders yet.': 'Inga mappar ännu.'
+'No labels yet.': 'Inga etiketter ännu.'
+'No labels yet': 'Inga etiketter ännu'
+'No mail server agent is configured: this instance uses an external mail provider, where accounts and server settings are managed. Set {url} and {token} to manage your own Postfix and Dovecot from here.': 'Ingen e-postserveragent är konfigurerad: den här instansen använder en extern e-postleverantör som hanterar konton och serverinställningar. Ange {url} och {token} för att hantera din egen Postfix och Dovecot härifrån.'
+'No message matches your search': 'Inget meddelande matchar din sökning'
+'No message with this label': 'Inget meddelande med den här etiketten'
+'No starred messages': 'Inga stjärnmärkta meddelanden'
+'Nobody is blocked for everyone.': 'Ingen är blockerad för alla.'
+'Nobody is blocked. You can also block a sender from the “More” menu of a message.': 'Ingen är blockerad. Du kan också blockera en avsändare från menyn ”Mer” i ett meddelande.'
+'Nobody matches': 'Inga träffar'
+'Not available.': 'Inte tillgängligt.'
+'Note (optional)': 'Anteckning (valfritt)'
+Note: Anteckning
+Notes: Anteckningar
+'Nothing here': 'Inget här'
+'Nothing unread': 'Inget oläst'
+'Notice on the sign-in page': 'Meddelande på inloggningssidan'
+'Off': Av
+'Offered on the sign-in page to people who cannot sign in.': 'Visas på inloggningssidan för personer som inte kan logga in.'
+Older: Äldre
+'On {date}, {name} wrote:': 'Den {date} skrev {name}:'
+'Open in a new tab': 'Öppna i en ny flik'
+'Open in a window': 'Öppna i ett fönster'
+'Open message': 'Öppna meddelande'
+'Open the menu': 'Öppna menyn'
+'Open the report': 'Öppna rapporten'
+'Opening messages': 'Öppna meddelanden'
+Operator: Operatör
+Organisation: Organisation
+Other: Övrigt
+'Out of office': Frånvaro
+'Outgoing mail': 'Utgående e-post'
+Overview: Översikt
+Password: Lösenord
+'People you write to are added here automatically.': 'Personer du skriver till läggs till här automatiskt.'
+Phone: Telefon
+Phrase: Fras
+Preview: Förhandsgranskning
+'Quarterly report': Kvartalsrapport
+'Quota (MB)': 'Kvot (MB)'
+'Quota (MB, 0 = unlimited)': 'Kvot (MB, 0 = obegränsat)'
+'Quota in MB': 'Kvot i MB'
+Quote: Citat
+'Reading pane': Läsfönster
+Reading: Läsning
+'Received after (or before:)': 'Mottaget efter (eller before:)'
+'Received and sent, attachments included. Most providers accept 25 MB.': 'Mottaget och skickat, inklusive bilagor. De flesta leverantörer godtar 25 MB.'
+'Recent activity': 'Senaste aktivitet'
+Recipient: Mottagare
+'Recipients per message': 'Mottagare per meddelande'
+'Recipients see “{name}”.': 'Mottagarna ser ”{name}”.'
+Refresh: Uppdatera
+'Refuse at reception (sender is told)': 'Avvisa vid mottagning (avsändaren underrättas)'
+Refused: Avvisad
+'Relay host': Reläserver
+'Remote images are hidden to protect your privacy: they can tell the sender you opened this message.': 'Externa bilder är dolda för att skydda din integritet: de kan avslöja för avsändaren att du har öppnat meddelandet.'
+'Remove star': 'Ta bort stjärnmärkning'
+Remove: 'Ta bort'
+Rename: 'Byt namn'
+'Reply (r)': 'Svara (r)'
+'Reply all (a)': 'Svara alla (a)'
+'Reply all': 'Svara alla'
+'Reply to': 'Svara till'
+Reply: Svara
+'Report as junk': 'Rapportera som skräppost'
+'Reset password': 'Återställ lösenord'
+Restore: Återställ
+'Rules applied by the server when a message arrives, in this order, even when Mailbox is closed.': 'Regler som servern tillämpar när ett meddelande kommer in, i den här ordningen, även när Mailbox är stängt.'
+'Safety and speed': 'Säkerhet och hastighet'
+'Same as browser': 'Som webbläsaren'
+'Save and apply': 'Spara och tillämpa'
+'Save filter': 'Spara filter'
+Save: Spara
+'Saved, but not applied: {reason}': 'Sparades men tillämpades inte: {reason}'
+'Search all folders': 'Sök i alla mappar'
+'Search all mail': 'Sök i all e-post'
+'Search in {folder}': 'Sök i {folder}'
+'Search mail': 'Sök i e-posten'
+'Search operators': Sökoperatorer
+Search: Sök
+'Select a message to read it': 'Välj ett meddelande för att läsa det'
+'Select all': 'Markera alla'
+'Select message': 'Markera meddelande'
+'Select someone to see or edit their details.': 'Välj någon för att se eller redigera uppgifterna.'
+Select: Markera
+'Selected messages': 'Markerade meddelanden'
+'Send (Ctrl+Enter)': 'Skicka (Ctrl+Enter)'
+'Send now': 'Skicka nu'
+'Send through another server (needed when your network blocks port 25). Empty: deliver directly.': 'Skicka via en annan server (behövs om nätverket blockerar port 25). Tomt: leverera direkt.'
+Send: Skicka
+Sender: Avsändare
+'Senders blocked for every account of {domain}. Users also have their own list in their settings.': 'Avsändare som är blockerade för alla konton på {domain}. Användarna har också en egen lista i sina inställningar.'
+'Sending in': 'Skickar i'
+Sending: Skickar
+Sent: Skickat
+'Set password': 'Ange lösenord'
+Set: Ange
+'Settings applied to Postfix and Dovecot through the mail server agent.': 'Inställningar som tillämpas på Postfix och Dovecot via e-postserveragenten.'
+'Settings › Reading': 'Inställningar › Läsning'
+Settings: Inställningar
+Shadows: Skuggor
+'Shape and type': 'Form och typografi'
+'Shortcuts can be turned off in': 'Kortkommandon kan stängas av i'
+'Show images': 'Visa bilder'
+'Show original': 'Visa originalet'
+'Show the password': 'Visa lösenordet'
+'Show the quoted message': 'Visa det citerade meddelandet'
+Show: Visa
+'Shown in the sidebar, the tab title and the sign-in page.': 'Visas i sidofältet, i fliktiteln och på inloggningssidan.'
+'Sign in': 'Logga in'
+'Sign out': 'Logga ut'
+Signature: Signatur
+'Sort newsletters, invoices or notifications automatically. Tip: open a message, then “More › Filter messages like this”.': 'Sortera nyhetsbrev, fakturor eller aviseringar automatiskt. Tips: öppna ett meddelande och välj ”Mer › Filtrera meddelanden som det här”.'
+Spam: Skräppost
+'Star important messages to find them here.': 'Stjärnmärk viktiga meddelanden för att hitta dem här.'
+Star: Stjärnmärk
+Starred: Stjärnmärkta
+'Start from': 'Börja från'
+Status: Status
+Storage: Lagring
+Subject: Ämne
+'TLS certificate': TLS-certifikat
+Tagline: Slogan
+Target: Mål
+'Text size': Textstorlek
+'Theme “{name}” saved and applied': 'Temat ”{name}” har sparats och tillämpats'
+Theme: Tema
+'This message is in Trash.': 'Det här meddelandet ligger i Papperskorgen.'
+'This message was filed as junk. Be careful with its links and attachments, and never send a password in reply.': 'Det här meddelandet har klassats som skräppost. Var försiktig med länkar och bilagor och skicka aldrig ett lösenord som svar.'
+'Time during which you can cancel a message after pressing Send.': 'Tid under vilken du kan avbryta ett meddelande efter att du tryckt på Skicka.'
+'To publish': 'Att publicera'
+To: Till
+Trash: Papperskorg
+'Trouble signing in? Write to': 'Problem med att logga in? Skriv till'
+'Turn off': 'Stäng av'
+'Turn on': 'Slå på'
+'Type the address to confirm': 'Skriv adressen för att bekräfta'
+'Type {address}': 'Skriv {address}'
+Unblock: Avblockera
+'Undo send': 'Ångra sändning'
+Undo: Ångra
+'Unread (also read, starred, answered)': 'Oläst (även läst, stjärnmärkt, besvarad)'
+Unread: Oläst
+'Until (included)': 'Till och med'
+Uptime: 'Igång sedan'
+'Used in dark mode.': 'Används i mörkt läge.'
+'Used in light mode.': 'Används i ljust läge.'
+Value: Värde
+'What the world needs to know about {domain} to deliver mail to {host} and trust the mail it sends.': 'Vad världen behöver veta om {domain} för att leverera e-post till {host} och lita på e-posten den skickar.'
+'What to do': 'Vad som ska göras'
+'When a message arrives and': 'När ett meddelande kommer in och'
+When: När
+Who: Vem
+'With a label': 'Med en etikett'
+'With attachments': 'Med bilagor'
+Write: Skriv
+Writing: Skriver
+Yesterday: Igår
+'You have not made a theme yet.': 'Du har inte skapat något tema ännu.'
+'You wrote to them {n, plural, one {once} other {# times}}.': 'Du har skrivit till dem {n, plural, one {en gång} other {# gånger}}.'
+'Your Name': 'Ditt namn'
+'Your e-ticket': 'Din e-biljett'
+'Your folders': 'Dina mappar'
+'Your inbox is empty': 'Din inkorg är tom'
+'Your labels': 'Dina etiketter'
+'Your password is checked by the mail server and never stored.': 'Ditt lösenord kontrolleras av e-postservern, som bara sparar ett fingeravtryck av det.'
+'Your password is managed by your mail provider.': 'Ditt lösenord hanteras av din e-postleverantör.'
+'Your themes': 'Dina teman'
+'all shortcuts': 'alla genvägar'
+all: alla
+any: någon
+'of these are true': 'av dessa stämmer'
+'e.g. Alice Martin': 't.ex. Alice Martin'
+'e.g. Invoices': 't.ex. Fakturor'
+'e.g. Mail for the Martin family': 't.ex. E-post till familjen Martin'
+'e.g. Maintenance on Sunday from 8 to 9 am.': 't.ex. Underhåll på söndag kl. 8–9.'
+'e.g. Newsletters': 't.ex. Nyhetsbrev'
+firstname: förnamn
+me: jag
+'messages waiting': 'meddelanden väntar'
+'move ·': 'flytta ·'
+'nothing waiting': 'inget väntar'
+'open ·': 'öppna ·'
+'senders and domains': 'avsändare och domäner'
+'spammer@example.org or example.org': 'spammer@example.org eller example.org'
+'system folder': 'mapp i brevlådan, finns alltid'
+to: till
+value: värde
+'write ·': 'skriv ·'
+you: du
+and: och
+or: eller
+'{address} blocked for everyone': '{address} blockerad för alla'
+'{address} blocked': '{address} blockerad'
+'{address} created. Temporary password: {password}': '{address} skapades. Tillfälligt lösenord: {password}'
+'{address} created': '{address} skapades'
+'{address} deleted': '{address} togs bort'
+'{address} disabled': '{address} inaktiverades'
+'{address} enabled': '{address} aktiverades'
+'{address} unblocked for everyone': '{address} avblockerad för alla'
+'{address} unblocked': '{address} avblockerad'
+'{from}–{to} of {total}': '{from}–{to} av {total}'
+'{n, plural, one {# message} other {# messages}}': '{n, plural, one {# meddelande} other {# meddelanden}}'
+'{n, plural, one {# record needs fixing.} other {# records need fixing.}}': '{n, plural, one {# post behöver åtgärdas.} other {# poster behöver åtgärdas.}}'
+'{n, plural, one {# unread message} other {# unread messages}}': '{n, plural, one {# oläst meddelande} other {# olästa meddelanden}}'
+'{n} disabled': '{n} inaktiverade'
+'{n} unread': '{n} olästa'
+'{size} free on disk': '{size} ledigt på disken'
+'{what}: saved here, but no mail server agent is configured. They take effect once Mailbox manages its own mail server (see the installation guide).': '{what}: sparas här, men ingen e-postserveragent är konfigurerad. Det börjar gälla när Mailbox hanterar sin egen e-postserver (se installationsguiden).'
+'done.marked read': '{n, plural, one {Meddelandet} other {# meddelanden}} markerades som lästa'
+'done.marked unread': '{n, plural, one {Meddelandet} other {# meddelanden}} markerades som olästa'
+done.starred: '{n, plural, one {Meddelandet} other {# meddelanden}} stjärnmärktes'
+done.unstarred: '{n, plural, one {Meddelandet} other {# meddelanden}} fick stjärnmärkningen borttagen'
+done.archived: '{n, plural, one {Meddelandet} other {# meddelanden}} arkiverades'
+'done.moved to junk': '{n, plural, one {Meddelandet} other {# meddelanden}} flyttades till Skräppost'
+'done.moved to inbox': '{n, plural, one {Meddelandet} other {# meddelanden}} flyttades till Inkorgen'
+'done.moved to trash': '{n, plural, one {Meddelandet} other {# meddelanden}} flyttades till Papperskorgen'
+done.moved: '{n, plural, one {Meddelandet} other {# meddelanden}} flyttades till {folder}'
+done.restored: '{n, plural, one {Meddelandet} other {# meddelanden}} återställdes'
+done.deleted: '{n, plural, =0 {Inget att ta bort} one {Meddelandet togs bort permanent} other {# meddelanden togs bort permanent}}'
+Accent: Accent
+'Add it to replies and forwards': 'Lägg till det i svar och vidarebefordringar'
+All: Alla
+'Always show remote images': 'Visa alltid externa bilder'
+'Ask before deleting for good': 'Fråga innan permanent borttagning'
+'Asks unknown servers to retry later: stops most spam robots, delays first messages by a few minutes.': 'Ber okända servrar att försöka igen senare: stoppar de flesta skräppostrobotar men försenar första meddelanden med några minuter.'
+Auto: Auto
+'Automatic replies': 'Automatiska svar'
+Automation: Automatisering
+'Avoids confirming your address to unknown senders.': 'Undviker att bekräfta din adress för okända avsändare.'
+Background: Bakgrund
+'Behind everything': 'Bakom allt'
+Below: Under
+'Bold (Ctrl+B)': 'Fetstil (Ctrl+B)'
+Border: Kantlinje
+'Bulleted list': Punktlista
+'Buttons and links': 'Knappar och länkar'
+Comfortable: Luftig
+Compact: Kompakt
+Confirmations: Bekräftelser
+Danger: Fara
+Dark: Mörkt
+'Dates, previews, hints': 'Datum, förhandsvisningar, tips'
+'Deliver mail to other domains': 'Leverera e-post till andra domäner'
+'Do not run the following filters on matching messages.': 'Kör inte följande filter på matchande meddelanden.'
+'Errors and deletion': 'Fel och borttagning'
+Favourite: Favorit
+Focus: Fokus
+'Folder list': Mapplista
+Geometric: Geometrisk
+Greylisting: Greylisting
+'Group conversations': 'Gruppera konversationer'
+'Hover backgrounds': 'Bakgrunder vid hovring'
+Humanist: Humanistisk
+'Italic (Ctrl+I)': 'Kursiv (Ctrl+I)'
+'Keyboard focus ring': 'Fokusring för tangentbord'
+'Let users make their own themes': 'Låt användare skapa egna teman'
+Light: Ljust
+'Lines between areas': 'Linjer mellan områden'
+'Main text': Huvudtext
+'Match my device': 'Anpassa efter min enhet'
+'Menus and dialogs': 'Menyer och dialogrutor'
+'Message list and reading pane': 'Meddelandelista och läsfönster'
+Mono: Mono
+None: Ingen
+'Not junk': 'Inte skräppost'
+'Not recommended: images loaded from the internet tell senders when and where you read their messages.': 'Rekommenderas inte: bilder som hämtas från internet visar avsändare när och var du läser deras meddelanden.'
+'Numbered list': 'Numrerad lista'
+'Only reply to my contacts': 'Svara bara till mina kontakter'
+'Only when I ask': 'Bara när jag ber om det'
+Personal: Personligt
+'Press ? anywhere to see them.': 'Tryck på ? var som helst för att se dem.'
+'Raised surface': 'Upphöjd yta'
+'Reply automatically': 'Svara automatiskt'
+Right: Höger
+'Secondary text': 'Sekundär text'
+'Selected row and folder': 'Markerad rad och mapp'
+Selection: Markering
+Serif: Serif
+'Show a preview line': 'Visa en förhandsgranskningsrad'
+'Show the other messages of a conversation when you open one.': 'Visa konversationens övriga meddelanden när du öppnar en.'
+Sidebar: Sidofält
+'Soft accent': 'Mjuk accent'
+Soft: Mjuk
+Spacious: Rymlig
+'Stars and warnings': 'Stjärnor och varningar'
+'Stop here': 'Stanna här'
+Strikethrough: Genomstruken
+Strong: Kraftig
+Success: Lyckades
+'Suggested first when you type an address.': 'Föreslås först när du skriver en adress.'
+Surface: Yta
+Surfaces: Ytor
+System: System
+'Text on accent buttons': 'Text på accentknappar'
+'Text on accent': 'Text på accent'
+Text: Text
+'The first words of each message under its subject.': 'De första orden i varje meddelande under ämnesraden.'
+'Turn off to keep mail inside the domain (tests, or while DNS is not ready).': 'Stäng av för att hålla e-posten inom domänen (tester, eller medan DNS inte är klart).'
+'Turned on': Påslaget
+'Underline (Ctrl+U)': 'Understruken (Ctrl+U)'
+'Unread senders and subjects': 'Olästa avsändare och ämnen'
+Warning: Varning
+'When opened': 'När det öppnas'
+Body: Innehåll
+'Size (KB)': 'Storlek (KB)'
+contains: innehåller
+'does not contain': 'innehåller inte'
+is: är
+'starts with': 'börjar med'
+'ends with': 'slutar med'
+'is larger than': 'är större än'
+'is smaller than': 'är mindre än'
+'Move to folder': 'Flytta till mapp'
+'Apply label': 'Använd etikett'
+B: B
+KB: KB
+MB: MB
+GB: GB
+'Contact saved': 'Kontakten sparades'
+'Contact deleted': 'Kontakten togs bort'
+'Restore this message before answering it.': 'Återställ det här meddelandet innan du svarar på det.'
+'Appearance saved': 'Utseendet sparades'
+'Theme deleted': 'Temat togs bort'
+'This file is not a Mailbox theme.': 'Filen är inte ett Mailbox-tema.'
+'Theme imported': 'Temat importerades'
+'Password changed. Use it next time you sign in.': 'Lösenordet har ändrats. Använd det nästa gång du loggar in.'
+'Password changed': 'Lösenordet har ändrats'
+'Folder created': 'Mappen skapades'
+'Folder renamed': 'Mappen döptes om'
+'Folder deleted': 'Mappen togs bort'
+'Label deleted': 'Etiketten togs bort'
+'A label with this name already exists.': 'Det finns redan en etikett med det här namnet.'
+'Label saved': 'Etiketten sparades'
+'Label created': 'Etiketten skapades'
+'Label applied': 'Etiketten tillämpades'
+'Label removed': 'Etiketten togs bort från meddelandet'
+'Only administrators can reject senders for everyone.': 'Bara administratörer kan avvisa avsändare för alla.'
+'This sender is already blocked.': 'Den här avsändaren är redan blockerad.'
+'You cannot block yourself.': 'Du kan inte blockera dig själv.'
+'You cannot block your own domain.': 'Du kan inte blockera din egen domän.'
+'Filter saved': 'Filtret sparades'
+'Filter deleted': 'Filtret togs bort'
+'Write the message your correspondents will receive.': 'Skriv meddelandet som dina korrespondenter ska få.'
+'Account saved': 'Kontot sparades'
+'Reading settings saved': 'Läsinställningarna sparades'
+'Automatic reply turned on': 'Automatiskt svar slogs på'
+'Automatic reply saved': 'Det automatiska svaret sparades'
+'Enter a valid address.': 'Ange en giltig adress.'
+'Quota updated': 'Kvoten uppdaterades'
+'Server settings saved and applied': 'Serverinställningarna sparades och tillämpades'
+'Branding saved': 'Profileringen sparades'
+'Message sent': 'Meddelandet skickades'
+'Draft saved': 'Utkastet sparades'
+'Draft discarded': 'Utkastet slängdes'
+'You have sent many messages in the last hour. Wait a little before sending more.': 'Du har skickat många meddelanden den senaste timmen. Vänta en stund innan du skickar fler.'
+'Passwords need at least 12 characters.': 'Lösenord måste vara minst 12 tecken.'
+'Accounts must be on the domain of this instance.': 'Konton måste finnas på den här instansens domän.'
+'You cannot disable your own account.': 'Du kan inte inaktivera ditt eget konto.'
+'You cannot delete your own account.': 'Du kan inte ta bort ditt eget konto.'
+'Type the address to confirm the deletion.': 'Skriv adressen för att bekräfta borttagningen.'
+'No message selected.': 'Inget meddelande är markerat.'
+'Unknown folder.': 'Okänd mapp.'
+'This is not possible in this folder.': 'Det går inte i den här mappen.'
+'Unknown label.': 'Okänd etikett.'
+'This message is no longer in Trash.': 'Meddelandet ligger inte längre i Papperskorgen.'
+'Unknown parent folder.': 'Okänd överordnad mapp.'
+'This character separates folders and cannot be used in a name.': 'Tecknet avgränsar mappar och kan inte användas i ett namn.'
+'A folder with this name already exists.': 'Det finns redan en mapp med det här namnet.'
+'The server refused to create this folder.': 'Servern vägrade skapa mappen.'
+'Special folders cannot be renamed.': 'Specialmappar kan inte döpas om.'
+'The server refused to rename this folder.': 'Servern vägrade döpa om mappen.'
+'Special folders cannot be deleted.': 'Specialmappar kan inte tas bort.'
+'The server refused to delete this folder (it may still contain sub-folders).': 'Servern vägrade ta bort mappen (den kan fortfarande innehålla undermappar).'
+'Folder names are 1 to 100 characters, without * or %.': 'Mappnamn är 1 till 100 tecken långa, utan * eller %.'
+'This name is reserved.': 'Namnet är reserverat.'
+'Your current password is not correct.': 'Ditt nuvarande lösenord stämmer inte.'
+'No mail server agent is configured (MAILBOX_AGENT_URL).': 'Ingen e-postserveragent är konfigurerad (MAILBOX_AGENT_URL).'
+'The mail server agent cannot be reached.': 'E-postserveragenten kan inte nås.'
+'Add at least one recipient.': 'Lägg till minst en mottagare.'
+'Check the address: {list}': 'Kontrollera adressen: {list}'
+'At most {n} recipients per field.': 'Högst {n} mottagare per fält.'
+'Attachments are limited to {n} MB per message.': 'Bilagor är begränsade till {n} MB per meddelande.'
+'The mail server refused your credentials. Sign out and in again.': 'E-postservern avvisade dina inloggningsuppgifter. Logga ut och in igen.'
+'The mail server does not let you send from this address.': 'E-postservern tillåter inte att du skickar från den här adressen.'
+'The mail server refused a recipient: {reply}': 'E-postservern avvisade en mottagare: {reply}'
+'The message is too large for the mail server.': 'Meddelandet är för stort för e-postservern.'
+'Cannot reach the mail server to send. Try again in a moment.': 'Det går inte att nå e-postservern för att skicka. Försök igen om en stund.'
+'The message could not be sent: {reply}': 'Meddelandet kunde inte skickas: {reply}'
+'Give the label a name.': 'Ge etiketten ett namn.'
+'Give the filter a name.': 'Ge filtret ett namn.'
+'Give the theme a name.': 'Ge temat ett namn.'
+'Add at least one condition.': 'Lägg till minst ett villkor.'
+'Add at least one action.': 'Lägg till minst en åtgärd.'
+'Forwarding needs a valid address.': 'Vidarebefordran kräver en giltig adress.'
+'Choose the folder to move to.': 'Välj mappen att flytta till.'
+'The end date must come after the start date.': 'Slutdatumet måste ligga efter startdatumet.'
+'Enter an address or a domain.': 'Ange en adress eller en domän.'
+'Enter an address (name@example.org) or a domain (@example.org).': 'Ange en adress (name@example.org) eller en domän (@example.org).'
+'This is not a valid address.': 'Det här är inte en giltig adress.'
+'You already have a contact with this address.': 'Du har redan en kontakt med den här adressen.'
+'Use host, host:port or [host]:port.': 'Använd värd, värd:port eller [värd]:port.'
+'Passwords are managed by your mail provider.': 'Lösenord hanteras av din e-postleverantör.'
+'Use at least 12 characters.': 'Använd minst 12 tecken.'
+'The two new passwords are different.': 'De två nya lösenorden är olika.'
+'Your session has expired, please sign in again.': 'Sessionen har gått ut, logga in igen.'
+'No MX record: nobody can send you mail.': 'Ingen MX-post: ingen kan skicka e-post till dig.'
+'MX points elsewhere: mail goes to another server.': 'MX pekar någon annanstans: e-posten går till en annan server.'
+'Several MX records: check that all of them are yours.': 'Flera MX-poster: kontrollera att alla är dina.'
+'Mail for {domain} is delivered to {host}.': 'E-post till {domain} levereras till {host}.'
+'{host} has no address.': '{host} har ingen adress.'
+'{host} resolves.': '{host} går att slå upp.'
+'No SPF record.': 'Ingen SPF-post.'
+'Several SPF records: receivers ignore all of them.': 'Flera SPF-poster: mottagare ignorerar alla.'
+'SPF does not seem to include this server (mx).': 'SPF verkar inte omfatta den här servern (mx).'
+'"+all" lets anyone send as you.': '"+all" låter vem som helst skicka som du.'
+'SPF allows this server.': 'SPF tillåter den här servern.'
+'No DKIM key published for selector {selector}.': 'Ingen DKIM-nyckel är publicerad för selektorn {selector}.'
+"The published key differs from the server's key.": 'Den publicerade nyckeln skiljer sig från serverns nyckel.'
+'DKIM key published.': 'DKIM-nyckeln är publicerad.'
+'No DMARC policy.': 'Ingen DMARC-policy.'
+'Policy "none": spoofed mail is still delivered.': 'Policyn "none": förfalskad e-post levereras fortfarande.'
+'DMARC policy in place.': 'DMARC-policy finns på plats.'
+'Cannot check without an address.': 'Det går inte att kontrollera utan en adress.'
+'Reverse DNS matches {host}.': 'Omvänd DNS matchar {host}.'
+'Reverse DNS does not return {host}.': 'Omvänd DNS returnerar inte {host}.'
+'Mail apps can find the server.': 'E-postappar kan hitta servern.'
+'Optional: mail apps will ask users for the server.': 'Valfritt: e-postappar frågar användarna efter servern.'
+'Optional, not set up.': 'Valfritt, inte konfigurerat.'
+'MTA-STS announced.': 'MTA-STS är utannonserat.'
+'Tells other servers where to deliver mail for {domain}.': 'Talar om för andra servrar vart e-post för {domain} ska levereras.'
+'The mail server name must resolve to its public address.': 'E-postserverns namn måste kunna slås upp till dess publika adress.'
+'Lists the servers allowed to send mail for {domain}; without it, mail is often marked as spam.': 'Listar de servrar som får skicka e-post för {domain}. Utan den markeras e-posten ofta som skräppost.'
+'Signs outgoing mail so receivers can check it really comes from {domain}.': 'Signerar utgående e-post så att mottagare kan kontrollera att den verkligen kommer från {domain}.'
+'Tells receivers what to do with mail failing SPF and DKIM (protects against spoofing).': 'Talar om för mottagare vad de ska göra med e-post som inte klarar SPF och DKIM (skyddar mot förfalskning).'
+"Receivers check that the server's address resolves back to its name. Set it at your hosting provider.": 'Mottagare kontrollerar att serverns adress slås upp tillbaka till dess namn. Ange det hos din webbhotellsleverantör.'
+'Lets mail apps (Thunderbird, phones) find the server settings by themselves.': 'Låter e-postappar (Thunderbird, mobiler) hitta serverinställningarna själva.'
+'Optional: forces other servers to use TLS when they deliver to you.': 'Valfritt: tvingar andra servrar att använda TLS när de levererar till dig.'
+'PTR (reverse)': 'PTR (omvänd)'
+'Autoconfiguration (SRV)': 'Automatisk konfiguration (SRV)'
+'All main colour pairs are readable.': 'Alla huvudsakliga färgpar är läsbara.'
+'Are you sure?': 'Är du säker?'
+Copied: Kopierat
+'Dates and previews': 'Datum och förhandsvisningar'
+'Discard this message?': 'Slänga det här meddelandet?'
+'Folder names': Mappnamn
+'Hide the password': 'Dölj lösenordet'
+'Link address (https://…)': 'Länkadress (https://…)'
+Links: Länkar
+'Links must start with https://, http:// or mailto:': 'Länkar måste börja med https://, http:// eller mailto:'
+'Not saved: connection lost': 'Inte sparat: anslutningen bröts'
+'Text on buttons': 'Text på knappar'
+'Text on the message list': 'Text i meddelandelistan'
+folder.Inbox: Inkorg
+folder.Drafts: Utkast
+folder.Sent: Skickat
+folder.Archive: Arkiv
+folder.Junk: Skräppost
+folder.Trash: Papperskorg
+'High contrast': 'Hög kontrast'
+'These files could not be attached: {list}': 'De här filerna kunde inte bifogas: {list}'
+'Not sent: your message is still here.': 'Inte skickat: ditt meddelande finns kvar.'
+'A message is still being sent.': 'Ett meddelande skickas fortfarande.'
+Continue: Fortsätt
+Insert: Infoga
+'Link address': Länkadress
+'Write your message': 'Skriv ditt meddelande'
+'Remove the quote': 'Ta bort citatet'
+'Desktop notifications': Skrivbordsaviseringar
+'While Mailbox is open in a tab. The browser asks for your permission.': 'Medan Mailbox är öppet i en flik. Webbläsaren ber om ditt tillstånd.'
+'New messages': 'Nya meddelanden'
+'Mark all as read': 'Markera alla som lästa'
+'{used} of {limit}': '{used} av {limit}'
+'Sender verified': 'Avsändaren är verifierad'
+'Sender verified: this message really comes from {domain}': 'Avsändaren är verifierad: meddelandet kommer verkligen från {domain}'
+'This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.': 'Det här meddelandet kommer kanske inte från {address}: dess ursprung kunde inte bevisas. Lita inte på dess länkar eller förfrågningar.'
+Unsubscribe: 'Avsluta prenumeration'
+Resize: 'Ändra storlek'
+Print: 'Skriv ut'
+'This page does not exist': 'Sidan finns inte'
+'You cannot open this page': 'Du kan inte öppna den här sidan'
+'Too many requests': 'För många förfrågningar'
+'The mail server is unavailable': 'E-postservern är inte tillgänglig'
+'Something went wrong': 'Något gick fel'
+'The message may have been moved or deleted.': 'Meddelandet kan ha flyttats eller tagits bort.'
+'Try again in a moment. Your messages are safe on the mail server.': 'Försök igen om en stund. Dina meddelanden är säkra på e-postservern.'
+'Go back and try again.': 'Gå tillbaka och försök igen.'
+Undone: Ångrat
+Outbox: Utkorg
+'Go to a page or a date': 'Gå till en sida eller ett datum'
+'Page (of {n})': 'Sida (av {n})'
+Go: Gå
+'Newest messages': 'Senaste meddelandena'
+'Oldest messages': 'Äldsta meddelandena'
+'Messages before': 'Meddelanden före'
+'Lines per page': 'Rader per sida'
+'Every line of this page is selected.': 'Alla rader på den här sidan är markerade.'
+'Select everything that matches ({n})': 'Markera allt som matchar ({n})'
+'Select all {n} conversations': 'Markera alla {n} konversationer'
+'Select all {n} messages': 'Markera alla {n} meddelanden'
+'Apply this to all {n}? It may take a moment.': 'Tillämpa det här på alla {n}? Det kan ta en stund.'
+'No message matches any more.': 'Inget meddelande matchar längre.'
+'Clean up': Städa
+'{n, plural, one {# message} other {# messages}} in {folder}, {size}.': '{n, plural, one {# meddelande} other {# meddelanden}} i {folder}, {size}.'
+'Only the most recent ones are listed by sender.': 'Bara de senaste visas per avsändare.'
+'In one click': 'Med ett klick'
+'Newsletters and notifications': 'Nyhetsbrev och aviseringar'
+'Messages with an unsubscribe link.': 'Meddelanden med en avprenumerationslänk.'
+'Newsletters you never opened': 'Nyhetsbrev du aldrig öppnat'
+'With an unsubscribe link, still unread.': 'Med en avprenumerationslänk, fortfarande olästa.'
+'Older than a year': 'Äldre än ett år'
+'Starred messages are kept.': 'Stjärnmärkta meddelanden behålls.'
+'Read, older than 30 days': 'Lästa, äldre än 30 dagar'
+'Larger than 5 MB': 'Större än 5 MB'
+'What takes the most space.': 'Det som tar mest plats.'
+'{n, plural, =0 {No message} one {# message} other {# messages}}': '{n, plural, =0 {Inget meddelande} one {# meddelande} other {# meddelanden}}'
+'{action}: {n, plural, one {# message} other {# messages}}?': '{action}: {n, plural, one {# meddelande} other {# meddelanden}}?'
+'By sender': 'Efter avsändare'
+'This folder is empty.': 'Mappen är tom.'
+Size: Storlek
+Latest: Senaste
+Security: Säkerhet
+'Who can open your mailbox, and how.': 'Vem som kan öppna din brevlåda och hur.'
+'Your recovery codes': 'Dina återställningskoder'
+'Each one works once, if you lose your phone. Keep them somewhere safe: they will not be shown again.': 'Var och en fungerar en gång, om du tappar bort mobilen. Förvara dem säkert: de visas inte igen.'
+'Password for {name}': 'Lösenord för {name}'
+'Type it in the application instead of your own password. It will not be shown again.': 'Skriv det i appen i stället för ditt eget lösenord. Det visas inte igen.'
+User: Användare
+'This service requires two-step verification. Set up a method to open your mailbox.': 'Den här tjänsten kräver tvåstegsverifiering. Ställ in en metod för att öppna din brevlåda.'
+'Two-step verification': Tvåstegsverifiering
+'On': På
+'After your password, a code from something only you have. Set up several methods, in case you lose one.': 'Efter ditt lösenord anger du en kod från något som bara du har. Ställ in flera metoder ifall du förlorar en.'
+'Authenticator application': Autentiseringsapp
+'Recommended: works offline, nothing to intercept.': 'Rekommenderas: fungerar offline, inget att avlyssna.'
+'Code by mail': 'Kod via e-post'
+'Sent to another address of yours.': 'Skickas till en annan adress du har.'
+'Code by SMS': 'Kod via SMS'
+'Better than nothing, but text messages can be hijacked.': 'Bättre än inget, men sms kan kapas.'
+Change: Ändra
+'Set up': 'Ställ in'
+'Your password': 'Ditt lösenord'
+'Asked first': 'Efterfrågas först'
+'Recovery codes': Återställningskoder
+'{n, plural, =0 {None left: create new ones now.} one {# code left.} other {# codes left.}}': '{n, plural, =0 {Inga kvar: skapa nya nu.} one {# kod kvar.} other {# koder kvar.}}'
+'Create new codes? The old ones will stop working.': 'Skapa nya koder? De gamla slutar fungera.'
+'New codes': 'Nya koder'
+'Trusted browsers': 'Betrodda webbläsare'
+'They do not ask for a code for 30 days.': 'De ber inte om någon kod på 30 dagar.'
+'Forget all': 'Glöm alla'
+'Mail applications still accept your password alone.': 'E-postappar godtar fortfarande enbart ditt lösenord.'
+'They cannot ask for a code. Close this door: they will then need an application password, and those signed in with your password will stop working.': 'De kan inte be om en kod. Stäng den dörren: då behöver de ett applösenord, och de som är inloggade med ditt lösenord slutar fungera.'
+'Protect mail applications': 'Skydda e-postappar'
+'Application passwords': Applösenord
+'For Thunderbird, a phone, a printer… One per application: removing it disconnects only that one.': 'För Thunderbird, en mobil, en skrivare … Ett per app: när du tar bort det kopplas bara den appen bort.'
+'Receive and send': 'Ta emot och skicka'
+'Receive only': 'Bara ta emot'
+'Send only': 'Bara skicka'
+'Disconnect {name}?': 'Koppla bort {name}?'
+Application: App
+'e.g. Phone': 't.ex. Mobil'
+Allowed: Tillåtet
+'Create a password': 'Skapa ett lösenord'
+'Signed-in browsers': 'Inloggade webbläsare'
+'This one': 'Den här'
+'Sign out every other device?': 'Logga ut alla andra enheter?'
+'Sign out everywhere else': 'Logga ut överallt annars'
+'QR code to scan with the application': 'QR-kod att skanna med appen'
+'Open your authenticator application (Aegis, Ente Auth, Google Authenticator, a password manager…).': 'Öppna din autentiseringsapp (Aegis, Ente Auth, Google Authenticator, en lösenordshanterare …).'
+'Scan this code, or': 'Skanna den här koden, eller'
+'open it on this device': 'öppna den på den här enheten'
+'You can also type this key:': 'Du kan också skriva den här nyckeln:'
+'Code shown by the application': 'Kod som visas i appen'
+'Another address of yours': 'En annan adress du har'
+'Protect that mailbox well: whoever reads it can read the codes.': 'Skydda den brevlådan väl: den som kan läsa den kan läsa koderna.'
+'Phone number, with its country code': 'Telefonnummer, med landskod'
+'It is used for these codes only.': 'Det används bara för de här koderna.'
+'Send another code': 'Skicka en ny kod'
+'Send a code': 'Skicka en kod'
+'Code sent to {destination}': 'Koden skickades till {destination}'
+Verification: Verifiering
+'This code is not correct, or too old.': 'Koden är felaktig eller för gammal.'
+'Type one of the recovery codes you kept.': 'Skriv en av de återställningskoder du sparat.'
+'Type the code shown by your authenticator application.': 'Skriv koden som visas i din autentiseringsapp.'
+'A code was sent to {destination}.': 'En kod skickades till {destination}.'
+'Recovery code': Återställningskod
+Code: Kod
+'Do not ask again on this browser for 30 days': 'Fråga inte igen i den här webbläsaren på 30 dagar'
+Verify: Verifiera
+'Use the authenticator application': 'Använd autentiseringsappen'
+'Get a code by mail': 'Få en kod via e-post'
+'Get a code by SMS': 'Få en kod via SMS'
+'Use a recovery code': 'Använd en återställningskod'
+'Confirm it is you': 'Bekräfta att det är du'
+'This page changes the security of your account: type your password again.': 'Den här sidan ändrar kontots säkerhet: skriv ditt lösenord igen.'
+'Your password is not correct.': 'Ditt lösenord stämmer inte.'
+'Too many tries. Wait 15 minutes.': 'För många försök. Vänta 15 minuter.'
+'A new code was sent.': 'En ny kod skickades.'
+'Verification method added': 'Verifieringsmetod tillagd'
+'Verification method removed': 'Verifieringsmetod borttagen'
+'Two-step verification is off': 'Tvåstegsverifiering är av'
+'Mail applications now need their own password': 'E-postappar behöver nu ett eget lösenord'
+'Every browser will ask for a code again': 'Alla webbläsare frågar efter en kod igen'
+'Name the application.': 'Ge appen ett namn.'
+'Remove application passwords you no longer use first.': 'Ta först bort applösenord du inte längre använder.'
+'{name} can no longer connect': '{name} kan inte längre ansluta'
+'Your other devices were signed out': 'Dina andra enheter loggades ut'
+'{device} signed out': '{device} loggades ut'
+'Password changed. Your other devices were signed out.': 'Lösenordet har ändrats. Dina andra enheter loggades ut.'
+'Use another address than this account’s: you could not read the code before signing in.': 'Använd en annan adress än kontots egen: du skulle inte kunna läsa koden innan du loggat in.'
+'Enter the number with its country code, such as +33 6 12 34 56 78.': 'Ange numret med landskod, till exempel +33 6 12 34 56 78.'
+'Two-step verification is required here: add another method first.': 'Tvåstegsverifiering krävs här: lägg först till en annan metod.'
+'Turn on two-step verification first.': 'Slå först på tvåstegsverifiering.'
+'Too many codes were sent. Try again later.': 'För många koder skickades. Försök igen senare.'
+'The code could not be sent. Try another method.': 'Koden kunde inte skickas. Prova en annan metod.'
+'Too many wrong codes. Try again in 15 minutes.': 'För många felaktiga koder. Försök igen om 15 minuter.'
+'You were signed out from another device.': 'Din session avslutades: från en annan enhet, eller efter ett lösenordsbyte.'
+'{code} is your {name} code. Never share it.': '{code} är din {name}-kod. Dela den aldrig.'
+'{code} is your {name} code': '{code} är din {name}-kod'
+"Your verification code for {address}:\n\n{code}\n\nIt works for 10 minutes. Never share it: nobody from {name} will ask for it.\nIf you did not try to sign in, someone knows your password: change it now.": |-
+    Din verifieringskod för {address}:
+
+    {code}
+
+    Den fungerar i 10 minuter. Dela den aldrig: ingen på {name} kommer att fråga efter den.
+    Om du inte försökte logga in är det någon som känner till ditt lösenord: byt det nu.
+"When: {date}\nFrom: {ip}, {browser}": |-
+    När: {date}
+    Från: {ip}, {browser}
+'If it was not you, change your password in Settings › Security and sign out the other devices.': 'Om det inte var du, byt lösenord i Inställningar › Säkerhet och logga ut de andra enheterna.'
+'Two-step verification changed': 'Tvåstegsverifieringen ändrades'
+'A verification method was added to your account: {method}.': 'En verifieringsmetod lades till på ditt konto: {method}.'
+'A verification method was removed from your account: {method}.': 'En verifieringsmetod togs bort från ditt konto: {method}.'
+'New recovery codes': 'Nya återställningskoder'
+'New recovery codes were created for your account. The old ones no longer work.': 'Nya återställningskoder skapades för ditt konto. De gamla fungerar inte längre.'
+'An administrator turned off two-step verification for your account. Turn it on again in Settings › Security.': 'En administratör stängde av tvåstegsverifieringen för ditt konto. Slå på den igen i Inställningar › Säkerhet.'
+'New application password': 'Nytt applösenord'
+'An application password was created: {name}.': 'Ett applösenord skapades: {name}.'
+'New sign-in to your account': 'Ny inloggning på ditt konto'
+'Your account was opened from a new device: {device}.': 'Ditt konto öppnades från en ny enhet: {device}.'
+'Wrong verification codes': 'Felaktiga verifieringskoder'
+'Someone knows your password and typed several wrong verification codes. If it was not you, change your password now.': 'Någon känner till ditt lösenord och angav flera felaktiga verifieringskoder. Om det inte var du, byt lösenord nu.'
+'Your password was changed': 'Ditt lösenord har ändrats'
+'The password of your account was changed.': 'Lösenordet för ditt konto har ändrats.'
+'This code was already used: wait for the next one.': 'Koden har redan använts: vänta på nästa.'
+Access: Åtkomst
+'Who can join, how accounts are protected, and what programs may do.': 'Vem som kan gå med, hur konton skyddas och vad program får göra.'
+'Invitation link': Inbjudningslänk
+'It creates one account, within 14 days. It will not be shown again.': 'Den skapar ett konto inom 14 dagar. Den visas inte igen.'
+'New accounts': 'Nya konton'
+'Administrators only': 'Endast administratörer'
+'With an invitation': 'Med inbjudan'
+Everyone: Alla
+'Open registration attracts people who send spam: your server’s reputation is shared by all its users.': 'Öppen registrering lockar personer som skickar skräppost: din servers rykte delas av alla dess användare.'
+Optional: Valfritt
+'Required for administrators': 'Krävs för administratörer'
+'Required for everyone': 'Krävs för alla'
+'Public pages': 'Publika sidor'
+'Home page': Startsida
+'Presents the service to visitors. Otherwise they get the sign-in page.': 'Presenterar tjänsten för besökare. Annars får de inloggningssidan.'
+'Let search engines list it': 'Låt sökmotorer lista den'
+'The home page and the documentation only, never mailboxes.': 'Bara startsidan och dokumentationen, aldrig brevlådor.'
+'API and MCP': 'API och MCP'
+'Let users connect programs': 'Låt användare ansluta program'
+'With tokens they create and can revoke, limited to what they allow.': 'Med token de själva skapar och kan återkalla, begränsade till det du tillåter.'
+'Requests per minute and account': 'Förfrågningar per minut och konto'
+'Requests per day and account': 'Förfrågningar per dygn och konto'
+Invitations: Inbjudningar
+'Links work once invitations are allowed above.': 'Länkar fungerar när inbjudningar tillåts ovan.'
+Invitation: Inbjudan
+'Until {date}': 'Till {date}'
+Revoke: Återkalla
+'For whom': 'För vem'
+'For whom (a note for you)': 'För vem (en anteckning till dig)'
+'Create a link': 'Skapa en länk'
+'Your data': 'Dina data'
+'Take everything with you, or leave.': 'Ta med dig allt, eller lämna.'
+Export: Exportera
+'A ZIP archive with every message (.eml, readable by all mail programs), your contacts, labels and filters.': 'Ett ZIP-arkiv med alla meddelanden (.eml, läsbara i alla e-postprogram), dina kontakter, etiketter och filter.'
+'Download everything': 'Ladda ner allt'
+'Contacts only': 'Bara kontakter'
+'Free up space': 'Frigör utrymme'
+'Delete thousands of messages at once: by sender, by age, by size.': 'Ta bort tusentals meddelanden på en gång: efter avsändare, ålder eller storlek.'
+'Delete my account': 'Ta bort mitt konto'
+'Your account is managed by your mail provider.': 'Ditt konto hanteras av din e-postleverantör.'
+'Every message, contact and setting is erased and cannot be recovered.': 'Alla meddelanden, kontakter och inställningar raderas och kan inte återställas.'
+'Your address stops working, and nobody can ever register it again.': 'Din adress slutar fungera och ingen kan någonsin registrera den igen.'
+'Application passwords and API tokens stop at once.': 'Applösenord och API-token slutar fungera direkt.'
+'You have {n, plural, one {# day} other {# days}} to change your mind: just sign in.': 'Du har {n, plural, one {# dag} other {# dagar}} på dig att ångra dig: logga in och välj att behålla ditt konto.'
+'Account deletion': 'Borttagning av konto'
+'This account will be deleted': 'Det här kontot kommer att tas bort'
+'Everything will be erased on {date}.': 'Allt raderas den {date}.'
+'Keep my account': 'Behåll mitt konto'
+'Your account is kept': 'Ditt konto behålls'
+'The deletion of your account was cancelled.': 'Borttagningen av ditt konto avbröts.'
+'Your account will be deleted': 'Ditt konto kommer att tas bort'
+'You asked to delete your account. Everything will be erased on {date}. To keep it, sign in before that day.': 'Du har begärt att ta bort ditt konto. Allt raderas den {date}. Logga in före den dagen för att behålla det.'
+'Type your address to confirm the deletion.': 'Skriv din adress för att bekräfta borttagningen.'
+'This account administers the service. Remove it from the administrators first.': 'Det här kontot administrerar tjänsten. Ta först bort det från administratörerna.'
+'You can export your data three times a day.': 'Du kan exportera dina data tre gånger per dygn.'
+'Choose a vCard file (.vcf) of 5 MB at most.': 'Välj en vCard-fil (.vcf) på högst 5 MB.'
+'{n, plural, =0 {No new contact in this file} one {# contact imported} other {# contacts imported}}': '{n, plural, =0 {Inga nya kontakter i filen} one {# kontakt importerades} other {# kontakter importerades}}'
+'Import or export': 'Importera eller exportera'
+'Export all (vCard)': 'Exportera allt (vCard)'
+'Import a vCard file': 'Importera en vCard-fil'
+Import: Importera
+'Turn off two-step verification for {address}? Make sure it is really its owner asking.': 'Stänga av tvåstegsverifiering för {address}? Kontrollera att det verkligen är ägaren som ber om det.'
+'Turn off two-step verification': 'Stäng av tvåstegsverifiering'
+'Two-step verification is off for {address}': 'Tvåstegsverifiering är avstängd för {address}'
+'Cancel the deletion': 'Avbryt borttagningen'
+'Deleted on {date}': 'Borttaget den {date}'
+'{address} is kept': '{address} behålls'
+Developers: Utvecklare
+'Connect programs and AI assistants to your mailbox.': 'Anslut program och AI-assistenter till din brevlåda.'
+Documentation: Dokumentation
+'The API is turned off on this service.': 'API:et är avstängt på den här tjänsten.'
+'Token “{name}”': 'Token ”{name}”'
+'Copy it now: it will not be shown again. Whoever has it can do what you allowed.': 'Kopiera den nu: den visas inte igen. Den som har den kan göra det du har tillåtit.'
+'API tokens': API-token
+'New token': 'Ny token'
+'e.g. Backup script': 't.ex. Säkerhetskopieringsskript'
+'It may': 'Den får'
+Expires: 'Går ut'
+'in {n} days': 'om {n} dagar'
+never: aldrig
+'Create the token': 'Skapa token'
+'Connected applications': 'Anslutna appar'
+'No application is connected.': 'Ingen app är ansluten.'
+'AI assistants (MCP)': 'AI-assistenter (MCP)'
+'Give this address to an assistant that supports MCP (Claude, ChatGPT, Cursor…). It will ask for your permission here.': 'Ge den här adressen till en assistent som stöder MCP (Claude, ChatGPT, Cursor …). Den ber om ditt tillstånd här.'
+'Prefer reading and drafts: a malicious message could try to make an assistant act. Allow sending only to assistants that ask you each time.': 'Föredra läsning och utkast: ett skadligt meddelande kan försöka få en assistent att agera. Tillåt bara sändning för assistenter som frågar dig varje gång.'
+'Last used {date} from {ip}': 'Senast använd {date} från {ip}'
+'Never used': 'Aldrig använd'
+Expired: Utgången
+'Expires on {date}': 'Går ut den {date}'
+'Never expires': 'Går aldrig ut'
+'Read messages and folders': 'Läsa meddelanden och mappar'
+'Organise: read state, labels, folders, Trash': 'Organisera: lässtatus, etiketter, mappar, Papperskorg'
+'Send messages in your name': 'Skicka meddelanden i ditt namn'
+'Delete messages for good': 'Ta bort meddelanden permanent'
+'Read contacts': 'Läsa kontakter'
+'Change contacts': 'Ändra kontakter'
+'Give the token a name, and choose what it may do.': 'Ge token ett namn och välj vad den får göra.'
+'Remove tokens you no longer use first.': 'Ta först bort token du inte längre använder.'
+'Connect an application': 'Anslut en app'
+'{name} wants to access your mailbox': '{name} vill komma åt din brevlåda'
+'The access goes to a program on this computer ({host}).': 'Åtkomsten går till ett program på den här datorn ({host}).'
+'The access goes to {host}. The name above is what the application says of itself: continue only if you started this.': 'Åtkomsten går till {host}. Namnet ovan är vad appen säger om sig själv: fortsätt bara om du startade det här.'
+'It will be able to': 'Den kommer att kunna'
+Sensitive: Känsligt
+'You can end this access at any time in Settings › Developers.': 'Du kan avsluta åtkomsten när som helst i Inställningar › Utvecklare.'
+Refuse: Avvisa
+Allow: Tillåt
+'This application cannot be connected': 'Den här appen kan inte anslutas'
+'It did not identify itself correctly, or asked to be answered at an address it did not declare. Nothing was shared.': 'Den identifierade sig inte korrekt eller bad om svar på en adress den inte angett. Inget delades.'
+'New API token': 'Ny API-token'
+'An API token was created for your account: {name} ({scopes}).': 'En API-token skapades för ditt konto: {name} ({scopes}).'
+'Application connected': 'App ansluten'
+'An application was connected to your account: {name} ({scopes}).': 'En app anslöts till ditt konto: {name} ({scopes}).'
+'Application disconnected': 'App frånkopplad'
+'The access of {name} was used twice in a suspicious way. It was ended; connect the application again if you use it.': 'Åtkomsten för {name} användes två gånger på ett misstänkt sätt. Den avslutades: anslut appen igen om du använder den.'
+'Using it': 'Använda den'
+'For developers': 'För utvecklare'
+'API reference': API-referens
+'Every operation of the API, with examples.': 'Alla API:ets operationer, med exempel.'
+Site: Webbplats
+API: API
+'Open my mailbox': 'Öppna min brevlåda'
+'Create an account': 'Skapa ett konto'
+'Mail that stays yours': 'E-post som förblir din'
+'Mail that stays yours.': 'E-post som förblir din.'
+'A fast, private mailbox: search, clean-up of thousands of messages, two-step verification, your own themes, an API and an MCP server.': 'En snabb, privat brevlåda: sökning, städning av tusentals meddelanden, tvåstegsverifiering, egna teman, ett API och en MCP-server.'
+'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.': 'En brevlåda på {domain} som öppnas direkt, döljer inget för dig och berättar inget om dig.'
+'The inbox: folders, messages, and an open conversation': 'Inkorgen: mappar, meddelanden och en öppen konversation'
+'Eight thousand messages, one click.': 'Åttatusen meddelanden, ett klick.'
+'See who fills your mailbox, unsubscribe, and delete everything from one sender, older than a year or larger than 5 MB. Changed your mind? Undo it, all of it.': 'Se vilka som fyller din brevlåda, avprenumerera och ta bort allt från en avsändare, äldre än ett år eller större än 5 MB. Ångrat dig? Ångra det, allt.'
+'How to clean up': 'Så städar du'
+'The clean-up page: senders by number of messages': 'Städsidan: avsändare efter antal meddelanden'
+'Private, and you can check.': 'Privat, och du kan kontrollera det.'
+'Checked by the mail server, never stored. A copy of our database opens no mailbox.': 'Bara ett fingeravtryck sparas. En kopia av vår databas öppnar ingen brevlåda.'
+'By application, mail or SMS, with recovery codes. Mail programs get their own passwords.': 'Via app, e-post eller SMS, med återställningskoder. E-postprogram får egna lösenord.'
+Trackers: Spårare
+'Remote pictures stay hidden until you ask. Messages are shown in isolation, without scripts.': 'Externa bilder förblir dolda tills du ber om dem. Meddelanden visas isolerade, utan skript.'
+Impostors: Bedragare
+'A mark when a sender is proved, a warning when they are not.': 'Ett märke när en avsändare är bekräftad, en varning när den inte är det.'
+Leaving: Lämna
+'Export every message and contact, or delete your account, whenever you like.': 'Exportera alla meddelanden och kontakter, eller ta bort ditt konto, när du vill.'
+'On this site': 'På den här webbplatsen'
+'No advertising, no analytics, no file from another site.': 'Ingen reklam, ingen analys, inga filer från andra webbplatser.'
+'Your colours, your layout.': 'Dina färger, din layout.'
+'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.': 'Ljusa och mörka teman, tre täthetsnivåer, läsfönstret där du vill ha det och en redigerare för att skapa ditt eget tema medan du ser det förändras.'
+'The theme editor with its live preview': 'Temaredigeraren med live-förhandsgranskning'
+'Yours to program.': 'Att programmera själv.'
+'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.': 'Ett REST-API med snäva token, OAuth 2.1 för appar och en MCP-server så att AI-assistenter håller sig inom de gränser du sätter.'
+'Archive last year’s newsletters': 'Arkivera förra årets nyhetsbrev'
+Questions: Frågor
+'Can I use my phone or Thunderbird?': 'Kan jag använda min mobil eller Thunderbird?'
+'Yes, any program that speaks IMAP and SMTP. Thunderbird finds the settings by itself; the documentation gives them for the others.': 'Ja, alla program som talar IMAP och SMTP. Thunderbird hittar inställningarna själv, och dokumentationen anger dem för de andra.'
+'How do I get an address?': 'Hur får jag en adress?'
+'Create an account: choose a name and a password. Nothing else is asked.': 'Skapa ett konto: välj ett namn och ett lösenord. Inget mer efterfrågas.'
+'With an invitation link from someone who runs this service.': 'Med en inbjudningslänk från någon som driver den här tjänsten.'
+'From the people who run this service: they create the accounts.': 'Från dem som driver den här tjänsten: de skapar kontona.'
+'What happens if I lose my phone?': 'Vad händer om jag tappar bort min mobil?'
+'Use one of your ten recovery codes, or another verification method. Without any, only an administrator can help, after making sure that it is you.': 'Använd en av dina tio återställningskoder eller en annan verifieringsmetod. Utan någon av dem kan bara en administratör hjälpa till, efter att ha försäkrat sig om att det är du.'
+'Can AI assistants read my mail?': 'Kan AI-assistenter läsa min e-post?'
+'Only those you connect, for what you tick, until you end it. Nothing here reads your mail to train anything or show advertising.': 'Bara de du ansluter, för det du kryssar i, tills du avslutar det. Inget här läser din e-post för att träna något eller visa reklam.'
+'Base address:': 'Basadress:'
+'Tokens and limits': 'Token och begränsningar'
+Scope: Behörighet
+Request: Förfrågan
+Response: Svar
+'On this page': 'På den här sidan'
+'You need an invitation. This link is wrong, was used, or has expired.': 'Du behöver en inbjudan. Länken är fel, har redan använts eller har gått ut.'
+'Accounts are created by the people who run this service.': 'Konton skapas av dem som driver den här tjänsten.'
+'Your address': 'Din adress'
+'Name shown to others (optional)': 'Namn som visas för andra (valfritt)'
+'Password again': 'Lösenord igen'
+'Create my account': 'Skapa mitt konto'
+'Already have one?': 'Har du redan ett?'
+'Use 3 to 30 letters, digits, dots or dashes.': 'Använd 3 till 30 bokstäver, siffror, punkter eller bindestreck.'
+'This address is not available.': 'Den här adressen är inte tillgänglig.'
+'Your password must not contain your address.': 'Ditt lösenord får inte innehålla din adress.'
+'The two passwords are different.': 'De två lösenorden är olika.'
+'Too many accounts were created from your network. Try again tomorrow.': 'För många konton skapades från ditt nätverk. Försök igen i morgon.'
+'Your account is ready: sign in.': 'Ditt konto är klart: logga in.'
+'The mail server is unavailable, try again in a moment.': 'E-postservern är inte tillgänglig, försök igen om en stund.'
+'Set up two-step verification for your own account first.': 'Ställ först in tvåstegsverifiering för ditt eget konto.'
+Pages: Sidor
+'Delete all ({n})': 'Ta bort alla ({n})'
+'Delete the {n} messages of {folder} for good? They cannot be recovered.': 'Ta bort de {n} meddelandena i {folder} permanent? Det går inte att ångra.'
+'Why {name}': 'Varför {name}'
+'Nothing is final': 'Inget är slutgiltigt'
+'Take back a message for 30 seconds after sending it. Undo a move, even of thousands of messages.': 'Ta tillbaka ett meddelande i 30 sekunder efter att du skickat det. Ångra en flytt, även av tusentals meddelanden.'
+'You are not the product': 'Du är inte produkten'
+'No advertising, no profile, no tracker. Nothing here reads your mail to sell you something.': 'Ingen reklam, ingen profil, ingen spårare. Inget här läser din e-post för att sälja något till dig.'
+'Everything is at hand': 'Allt finns nära till hands'
+'Read, answer and search without changing page. Common actions have a key.': 'Läs, svara och sök utan att byta sida. Vanliga åtgärder har en tangent.'
+'It looks the way you want': 'Det ser ut som du vill'
+'Density, layout, themes: down to the last colour, with a live preview.': 'Täthet, layout, teman: ända ned till sista färgen, med live-förhandsgranskning.'
+'It speaks to everything': 'Det talar med allt'
+'IMAP and SMTP for any program, an API for yours, MCP for AI assistants. You open each door, and you close it.': 'IMAP och SMTP för alla program, ett API för dina egna, MCP för AI-assistenter. Du öppnar varje dörr och du stänger den.'
+'You can leave': 'Du kan lämna'
+'Every message and contact in one archive, in formats that all programs read. Or run it on your own server.': 'Alla meddelanden och kontakter i ett arkiv, i format som alla program läser. Eller kör det på din egen server.'
+'Write without losing your place.': 'Skriv utan att tappa ställningen.'
+'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.': 'Ett nytt meddelande öppnas i ett fönster som följer med dig från mapp till mapp. Svar öppnas under meddelandet. Utkast sparas medan du skriver, och om anslutningen bryts går inget du skrivit förlorat.'
+'A message being written over the inbox': 'Ett meddelande som skrivs över inkorgen'
+'Ready when you are.': 'Redo när du är det.'
+'Go to Contacts': 'Gå till Kontakter'
+Mailboxes: Brevlådor
+'Open your other addresses here, each one apart: its own messages, contacts, labels, signature and theme. Nothing mixes.': 'Öppna dina andra adresser här, var och en för sig: egna meddelanden, kontakter, etiketter, signatur och tema. Inget blandas.'
+'Your mailbox on this service': 'Din brevlåda på den här tjänsten'
+Open: Öppna
+'Beyond your plan': 'Utöver ditt abonnemang'
+'Disconnect {name}? Its contacts and settings here are erased; its messages stay at its provider.': 'Koppla bort {name}? Dess kontakter och inställningar här raderas och dess meddelanden tas inte längre emot här. De hos leverantören finns kvar.'
+'Add a mailbox': 'Lägg till en brevlåda'
+'{n} of {max} mailboxes used.': '{n} av {max} brevlådor används.'
+'Any provider with IMAP, or your own server.': 'Valfri leverantör med IMAP, eller din egen server.'
+'Your plan includes {n, plural, =0 {no other mailbox} one {# other mailbox} other {# other mailboxes}}.': 'Ditt abonnemang omfattar {n, plural, =0 {ingen annan brevlåda} one {# annan brevlåda} other {# andra brevlådor}}.'
+'See the plans': 'Se abonnemangen'
+'Bring everything here instead?': 'Ta med allt hit i stället?'
+'A transfer copies the messages of another mailbox into this one, once or continuously.': 'Ta emot meddelandena från en annan brevlåda i den här, en gång eller löpande.'
+Transfer: 'Ta emot en annan brevlåda'
+'Password of this mailbox': 'Lösenord för den här brevlådan'
+'Leave empty to keep it.': 'Lämna tomt för att behålla det.'
+'Encrypted with a key that only your password opens: it cannot be read from our servers while you are away.': 'Krypterat med en nyckel som bara ditt lösenord öppnar: det kan inte läsas från våra servrar medan du är borta.'
+'How it looks here': 'Så här ser den ut här'
+'e.g. Work': 't.ex. Jobbet'
+Servers: Servrar
+'User name': Användarnamn
+'Usually the whole address.': 'Oftast hela adressen.'
+'Receiving server (IMAP)': 'Inkommande server (IMAP)'
+Port: Port
+'Sending server (SMTP)': 'Utgående server (SMTP)'
+Connect: Anslut
+'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.': 'Den här leverantören godtar bara sin egen inloggningssida, eller saknar IMAP: den kan inte anslutas just nu.'
+'This provider wants a password made for applications: create one in its security settings, and use it here.': 'Den här leverantören vill ha ett lösenord som skapats för appar: skapa ett i dess säkerhetsinställningar och använd det här.'
+'{name} is connected': '{name} är ansluten'
+'{name} is no longer connected. Its messages stay at its provider.': '{name} är inte längre ansluten. Dess meddelanden finns kvar hos leverantören.'
+'Enter the password of this mailbox.': 'Ange lösenordet för den här brevlådan.'
+'This is your own mailbox.': 'Det här är din egen brevlåda.'
+'This mailbox is already connected.': 'Den här brevlådan är redan ansluten.'
+'Mailbox connected': 'Brevlåda ansluten'
+'The mailbox {address} was connected to your account.': 'Brevlådan {address} anslöts till ditt konto.'
+'The server refused this password. Some providers want a password made for applications.': 'Servern avvisade lösenordet. Vissa leverantörer vill ha ett lösenord som skapats för appar.'
+'The IMAP server does not answer. Check its name and port.': 'IMAP-servern svarar inte. Kontrollera namn och port.'
+'This server does not exist.': 'Servern finns inte.'
+'This server cannot be used.': 'Servern kan inte användas.'
+'Enter the name of a server.': 'Ange namnet på en server.'
+'IMAP uses port 993 or 143.': 'IMAP använder port 993 eller 143.'
+'SMTP uses port 465 or 587.': 'SMTP använder port 465 eller 587.'
+'This mailbox refused its password. Enter it again.': 'Brevlådan avvisade sitt lösenord. Ange det igen.'
+'Your password was reset: enter the password of this mailbox again.': 'Ditt lösenord återställdes: ange lösenordet för den här brevlådan igen.'
+'The server of this mailbox does not answer. Try again in a moment.': 'Brevlådans server svarar inte. Försök igen om en stund.'
+'Enter the password': 'Ange lösenordet'
+'Try again': 'Försök igen'
+'Back to my mailbox': 'Tillbaka till min brevlåda'
+'This mailbox has no sending server. Add one in Settings › Mailboxes.': 'Den här brevlådan har ingen utgående server. Lägg till en i Inställningar › Brevlådor.'
+'Copy another mailbox into this one: folders, dates, read state. Nothing is deleted over there, and nothing is copied twice.': 'Kopiera en annan brevlåda till den här: mappar, datum, lässtatus. Inget tas bort därborta och inget kopieras två gånger.'
+'Transfers are not available on this service.': 'Att ta emot en annan brevlåda är inte tillgängligt på den här tjänsten.'
+'New transfer': 'Ta emot en annan brevlåda'
+'Address of the other mailbox': 'Den andra brevlådans adress'
+'Finished: {copied} copied, {skipped} already here': 'Klart: {copied} kopierade, {skipped} fanns redan'
+Paused: Pausad
+'Up to date. New messages arrive every {n} minutes.': 'Uppdaterad. Nya meddelanden kommer {n, plural, one {varje minut} other {var # minut}}.'
+Starting…: 'Startar …'
+'{seen} of {total}': '{seen} av {total}'
+Pause: Pausa
+Stop: Stoppa
+Resume: Återuppta
+'What to bring': 'Vad som ska tas med'
+'All of them': Alla
+'Of the last 3 months': 'Från de senaste 3 månaderna'
+'Of the last year': 'Från det senaste året'
+'Of the last 3 years': 'Från de senaste 3 åren'
+'Label them with their address': 'Etikettera dem med deras adress'
+'To tell them apart, and find them all again.': 'För att skilja dem åt och hitta dem igen.'
+'Keep bringing new messages': 'Fortsätt hämta nya meddelanden'
+'Every 5 minutes, until you stop it.': 'Var 5:e minut tills du stoppar det.'
+'Bringing new messages continuously is part of another plan.': 'Att löpande hämta nya meddelanden ingår i ett annat abonnemang.'
+'A transfer works while you are away, so its passwords are kept encrypted on the server until it ends, then erased.': 'Meddelanden tas emot medan du är borta, så lösenordet förvaras förseglat på servern tills du stoppar det och raderas sedan.'
+'Start the transfer': 'Starta överföringen'
+'Transfer started': 'Mottagningen har startat'
+'A transfer of {address} into your mailbox was started.': 'Din brevlåda tar nu emot {address}.'
+'Transfer finished: {address}': '{address}: allt har tagits emot'
+'{copied} messages of {address} were copied here; {skipped} were already here.': '{copied} meddelanden från {address} kopierades hit. {skipped} fanns redan.'
+'Transfer stopped: {address}': '{address}: mottagningen stoppades'
+'The transfer of {address} stopped. Open Settings › Transfer to see why and resume it.': 'Mottagningen av {address} stoppades. Öppna Inställningar › Ta emot en annan brevlåda för att se varför och återuppta den.'
+'This mailbox is already being transferred.': 'Den här brevlådan tas redan emot här.'
+'The source mailbox is no longer connected.': 'Källbrevlådan är inte längre ansluten.'
+'Continuous transfers are not part of your plan any more.': 'Ditt abonnemang omfattar inte längre den här löpande mottagningen.'
+'One of the mailboxes refused its password.': 'En av brevlådorna avvisade sitt lösenord.'
+'Your mailbox is full. Free some space, then resume.': 'Din brevlåda är full. Frigör utrymme och återuppta sedan.'
+'A server does not answer.': 'En server svarar inte.'
+'A server does not answer. Trying again soon.': 'En server svarar inte. Försöker igen snart.'
+Plan: Abonnemang
+Plans: Abonnemang
+'What your account includes.': 'Vad ditt konto omfattar.'
+'This service has no plans: everything is included.': 'Den här tjänsten har inga abonnemang: allt ingår.'
+'Payments are in test mode: no money is taken.': 'Betalningar är i testläge: inga pengar dras.'
+'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.': 'Tack. Ditt abonnemang uppdateras så snart betalningen är bekräftad, oftast inom en minut.'
+'Offered until {date}.': 'Gratis till {date}.'
+'Offered by the people who run this service.': 'Erbjuds av dem som driver den här tjänsten.'
+'Cancelled: it ends on {date}.': 'Avslutat: det upphör den {date}.'
+'The last payment was refused. Check your card.': 'Den senaste betalningen avvisades. Kontrollera ditt kort.'
+'Next payment on {date}.': 'Nästa betalning den {date}.'
+'Card, invoices, change of plan': 'Kort, fakturor, byte av abonnemang'
+'Keep my subscription': 'Behåll min prenumeration'
+'Cancel the subscription': 'Avsluta prenumerationen'
+'Withdraw from the contract': 'Frånträd avtalet'
+'Change plan': 'Byt abonnemang'
+'Payment is not open yet. Ask the people who run this service.': 'Betalning är inte öppen ännu. Fråga dem som driver den här tjänsten.'
+Payment: Betalning
+'per year': 'per år'
+'per month': 'per månad'
+'I accept the': 'Jag godkänner'
+'terms of sale': försäljningsvillkoren
+', and ask for the service to start now. I can withdraw within 14 days.': 'och ber om att tjänsten startar nu. Jag kan frånträda avtalet inom 14 dagar.'
+'Subscribe and pay': 'Prenumerera och betala'
+'Subscribed on': 'Prenumererade den'
+Effect: Effekt
+'Today. You are refunded by the same means within 14 days.': 'Idag. Du får pengarna tillbaka på samma sätt inom 14 dagar.'
+'On {date}. You keep your plan until then; nothing more is taken.': 'Den {date}. Du behåller ditt abonnemang till dess och inget mer dras.'
+'Your mailbox and messages stay. Other mailboxes beyond the free plan close, without being erased.': 'Din brevlåda och dina meddelanden finns kvar. Andra brevlådor utöver gratisabonnemanget stängs utan att raderas.'
+'Confirm the withdrawal': 'Bekräfta frånträdet'
+'Notify the cancellation': 'Meddela uppsägningen'
+'Your cancellation is recorded. A confirmation was sent to your mailbox.': 'Din uppsägning är registrerad. En bekräftelse skickades till din brevlåda.'
+'Your withdrawal is recorded. A confirmation was sent to your mailbox.': 'Ditt frånträdande är registrerat. En bekräftelse skickades till din brevlåda.'
+'Your subscription goes on.': 'Din prenumeration fortsätter.'
+'Accept the terms of sale to continue.': 'Godkänn försäljningsvillkoren för att fortsätta.'
+'Payment is not available.': 'Betalning är inte tillgänglig.'
+'The payment service does not answer. Try again in a moment.': 'Betaltjänsten svarar inte. Försök igen om en stund.'
+'This plan cannot be bought.': 'Det här abonnemanget kan inte köpas.'
+'No payment yet.': 'Ingen betalning ännu.'
+'No subscription.': 'Ingen prenumeration.'
+'Payment failed.': 'Betalningen misslyckades.'
+'The 14 days to withdraw are over. You can cancel instead.': 'De 14 dagarna för frånträde har gått. Du kan säga upp i stället.'
+'Your subscription is cancelled': 'Din prenumeration är avslutad'
+'Your subscription will not be renewed. You keep your plan until {date}. This message confirms that we received your cancellation.': 'Din prenumeration förnyas inte. Du behåller ditt abonnemang till {date}. Det här meddelandet bekräftar att vi har tagit emot din uppsägning.'
+'Your withdrawal was received': 'Ditt frånträdande har tagits emot'
+'You withdrew from your subscription. It is ended, and you will be refunded by the same means within 14 days. This message confirms that we received your request.': 'Du har frånträtt din prenumeration. Den är avslutad och du får pengarna tillbaka på samma sätt inom 14 dagar. Det här meddelandet bekräftar att vi har tagit emot din begäran.'
+'Payment refused': 'Betalning avvisad'
+'The payment of your subscription was refused. Check your card in Settings › Plan; it will be tried again.': 'Betalningen för din prenumeration avvisades. Kontrollera ditt kort i Inställningar › Abonnemang. Ett nytt försök görs.'
+'This account pays for its plan: change it in Stripe.': 'Det här kontot betalar för sitt abonnemang: ändra det i Stripe.'
+'{size} of storage': '{size} lagringsutrymme'
+'{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}': '{n, plural, =0 {Ingen annan brevlåda} one {# annan brevlåda} other {# andra brevlådor}}'
+'Continuous transfers': 'Löpande överföringar'
+'One-time transfers': Engångsöverföringar
+'API and AI assistants': 'API och AI-assistenter'
+'For one mailbox.': 'För en brevlåda.'
+'For several addresses, kept apart.': 'För flera adresser, hållna isär.'
+'For those who live in their mail.': 'För dig som lever i sin e-post.'
+'What accounts include, and for how much.': 'Vad konton omfattar och till vilket pris.'
+'Use plans': 'Använd abonnemang'
+'Without plans, every account can do everything.': 'Utan abonnemang kan alla konton göra allt.'
+Currency: Valuta
+'Stripe is connected, in test mode: no money is taken.': 'Stripe är anslutet, i testläge: inga pengar dras.'
+'Stripe is connected.': 'Stripe är anslutet.'
+'Stripe is not connected (STRIPE_SECRET_KEY): plans can only be given.': 'Stripe är inte anslutet (STRIPE_SECRET_KEY): abonnemang kan bara ges bort.'
+'How to connect it': 'Så ansluter du det'
+Monthly: Månadsvis
+Yearly: Årsvis
+Hidden: Dold
+Default: Standard
+'On sale': 'Till salu'
+'No Stripe price': 'Inget Stripe-pris'
+'No plan yet: turn plans on to get a start.': 'Inget abonnemang ännu: slå på abonnemang för att komma igång.'
+'New plan': 'Nytt abonnemang'
+'Give a plan': 'Ge ett abonnemang'
+'None (free)': 'Inget (gratis)'
+Until: Till
+Give: Ge
+given: given
+cancelled: avslutad
+'Price per month ({currency}, tax included)': 'Pris per månad ({currency}, inklusive moms)'
+'Price per year ({currency}, tax included)': 'Pris per år ({currency}, inklusive moms)'
+'Stripe price, monthly': 'Stripe-pris, månadsvis'
+'Stripe price, yearly': 'Stripe-pris, årsvis'
+'Storage (MB)': 'Lagring (MB)'
+'Other mailboxes': 'Andra brevlådor'
+Order: Ordning
+Highlighted: Framhävd
+Offered: Erbjuds
+'Prices shown here must match those of Stripe, which takes the payment. A price change does not apply to current subscriptions.': 'Priserna som visas här måste stämma med dem i Stripe, som tar emot betalningen. En prisändring gäller inte pågående prenumerationer.'
+'Unknown currency.': 'Okänd valuta.'
+Legal: Juridik
+'Who runs this service. These details complete the legal pages.': 'Vem som driver den här tjänsten. Uppgifterna kompletterar de juridiska sidorna.'
+'See them': 'Visa dem'
+'The texts are a serious start written for a French operator, not legal advice: have them read by a lawyer before opening the service or selling plans.': 'Texterna är en seriös början skriven för en fransk operatör, inte juridisk rådgivning: låt en jurist läsa dem innan du öppnar tjänsten eller säljer abonnemang.'
+'Name of the person or company': 'Namn på personen eller företaget'
+'Legal form, capital, registration, VAT': 'Bolagsform, kapital, registrering, moms'
+'Postal address': Postadress
+'Publication director': 'Ansvarig utgivare'
+'Host: name, address, phone': 'Webbhotell: namn, adress, telefon'
+'Consumer mediator: name, website': 'Konsumenttvistnämnd: namn, webbplats'
+'Law of the contract': 'Avtalets lag'
+'One of these texts is too long.': 'En av texterna är för lång.'
+'The plan of this account does not include the API.': 'Det här kontots abonnemang omfattar inte API:et.'
+'Your account': 'Ditt konto'
+'Running the service': 'Driften av tjänsten'
+Help: Hjälp
+'Help centre': Hjälpcenter
+Product: Produkt
+Presentation: Presentation
+'Move here': 'Ta emot en annan brevlåda'
+'What is new': Nyheter
+'Getting started': 'Kom igång'
+'Solve a problem': 'Lös ett problem'
+'Mail programs': E-postprogram
+Examples: Exempel
+'Host it yourself': 'Drifta själv'
+'Legal notice': 'Juridisk information'
+'Terms of use': Användarvillkor
+Privacy: Integritet
+Cookies: Cookies
+'Acceptable use': 'Acceptabel användning'
+'Terms of sale': Försäljningsvillkor
+'Cancel a contract': 'Säga upp ett avtal'
+Withdraw: Frånträda
+'Search the documentation': 'Sök i dokumentationen'
+'Describe your problem, in your own words': 'Beskriv ditt problem med egna ord'
+Answers: Svar
+'Guides, answers to common problems, API documentation.': 'Guider, svar på vanliga problem, API-dokumentation.'
+'How can we help?': 'Hur kan vi hjälpa dig?'
+'{n, plural, =0 {No answer} one {# answer} other {# answers}} for “{query}”': '{n, plural, =0 {Inget svar} one {# svar} other {# svar}} för ”{query}”'
+'Try fewer words, or other ones. You can also browse the subjects below.': 'Prova färre ord eller andra. Du kan också bläddra bland ämnena nedan.'
+'Or write to': 'Eller skriv till'
+'Common questions': 'Vanliga frågor'
+'I cannot sign in': 'Jag kan inte logga in'
+'I lost my phone': 'Jag har tappat bort min mobil'
+'An expected message does not arrive': 'Ett väntat meddelande kommer inte fram'
+'Move my mail here': 'Flytta min e-post hit'
+'Connect another mailbox': 'Anslut en annan brevlåda'
+'Use Thunderbird or a phone': 'Använda Thunderbird eller en mobil'
+'Delete thousands of messages': 'Ta bort tusentals meddelanden'
+'Someone entered my account': 'Någon har tagit sig in på mitt konto'
+'Other pages': 'Övriga sidor'
+Previous: Föregående
+Next: Nästa
+'for good': 'för alltid'
+'per month, paid yearly ({price})': 'per månad, betalas årsvis ({price})'
+'My plan': 'Mitt abonnemang'
+Choose: Välj
+'Create a free account': 'Skapa ett gratiskonto'
+'Start free, upgrade later': 'Börja gratis, uppgradera senare'
+'A free mailbox, and plans for those who need more: storage, other mailboxes, transfers.': 'En gratis brevlåda och abonnemang för dem som behöver mer: lagring och fler brevlådor.'
+'Free to use. Paid to do more.': 'Gratis att använda. Betala för att göra mer.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.': 'Samma brevlåda för alla: samma säkerhet, samma integritet, ingen reklam. Abonnemangen ger mer utrymme och fler brevlådor.'
+'Prices include tax. 14 days to change your mind, fully refunded. Cancelled in two clicks.': 'Priserna inkluderar moms. 14 dagars ångerrätt med full återbetalning. Avsluta med två klick.'
+'Payment is not open yet.': 'Betalning är inte öppen ännu.'
+'In detail': 'I detalj'
+'Other mailboxes, each apart': 'Andra brevlådor, var för sig'
+'Transfer from another provider': 'Överföring från en annan leverantör'
+'Once or continuously': 'En gång eller löpande'
+Once: 'En gång'
+'Messages sent per hour': 'Skickade meddelanden per timme'
+'Yes': Ja
+'No': Nej
+'Two-step verification and application passwords': 'Tvåstegsverifiering och applösenord'
+'Clean-up, filters, labels, your own themes': 'Städning, filter, etiketter, egna teman'
+'Any mail program (IMAP, SMTP)': 'Alla e-postprogram (IMAP, SMTP)'
+'Full export at any time': 'Fullständig export när som helst'
+'No advertising, no trackers': 'Ingen reklam, inga spårare'
+'What happens when I reach my storage?': 'Vad händer när lagringsutrymmet tar slut?'
+'You are warned before. Then new messages are refused until you free some room; nothing is erased.': 'Du varnas i förväg. Sedan avvisas nya meddelanden tills du frigör utrymme, men inget raderas.'
+'And if I stop paying?': 'Och om jag slutar betala?'
+'Your mailbox and messages stay, on the free plan. Other mailboxes beyond it close without being erased.': 'Din brevlåda och dina meddelanden finns kvar, med gratisabonnemanget. Andra brevlådor utöver det stängs utan att raderas.'
+'Why can the free plan be generous?': 'Varför kan gratisabonnemanget vara generöst?'
+'Messages are compressed on disk without any loss, so a mailbox takes less room than what it holds. And paid plans keep the service going, not advertising.': 'Meddelanden komprimeras på disken utan förlust, så en brevlåda tar mindre plats än vad den innehåller. Och betalda abonnemang driver tjänsten, inte reklam.'
+'Who sees my card?': 'Vem ser mitt kort?'
+'Only Stripe, which takes the payment. Its number never reaches us.': 'Bara Stripe, som tar emot betalningen. Kortnumret når aldrig oss.'
+'Withdraw within 14 days.': 'Frånträd inom 14 dagar.'
+'Cancel a subscription.': 'Säg upp en prenumeration.'
+'Withdraw from a contract': 'Frånträda ett avtal'
+'Your request is recorded. A confirmation was sent to you.': 'Din begäran är registrerad. En bekräftelse skickades till dig.'
+'Within 14 days of subscribing, without giving a reason.': 'Inom 14 dagar efter att du börjat prenumerera, utan att ange skäl.'
+'It takes effect at the end of the paid period.': 'Det gäller vid slutet av den betalda perioden.'
+'to do it at once, or send this form.': 'för att göra det direkt, eller skicka det här formuläret.'
+'Your name': 'Ditt namn'
+'Address of the account': 'Kontots adress'
+'Where to confirm': 'Var bekräftelsen ska skickas'
+'Fill in every field.': 'Fyll i alla fält.'
+'Write to the people who run this service: their address is in the legal notice.': 'Skriv till dem som driver den här tjänsten: deras adress finns i den juridiska informationen.'
+'The message could not be sent. Try again in a moment.': 'Meddelandet kunde inte skickas. Försök igen om en stund.'
+'Your cancellation was received': 'Din uppsägning har tagits emot'
+'Free, without a card. {size} to start.': 'Gratis, utan kort. {size} att börja med.'
+'tracker, advertisement or file from another site': 'spårare, annons eller fil från en annan webbplats'
+'of your mail in one archive, whenever you like': 'av din e-post i ett arkiv, när du vill'
+'for your programs, API and MCP for the others': 'för dina program, API och MCP för de andra'
+'2 steps': '2 steg'
+'to open your account, and your keys stay yours': 'för att öppna ditt konto, och dina nycklar förblir dina'
+'Several addresses. Never mixed.': 'Flera adresser. Aldrig blandade.'
+'Connect your work, your association, your own server. Each mailbox opens in its own space, with its own colour, contacts, signature and theme. You cannot answer from the wrong address: the space decides.': 'Anslut jobbet, föreningen, din egen server. Varje brevlåda öppnas i sitt eget utrymme, med egen färg, egna kontakter, signatur och tema. Du kan inte svara från fel adress: utrymmet bestämmer.'
+'How spaces work': 'Så fungerar utrymmen'
+'A connected mailbox in its own space, with its colour': 'En ansluten brevlåda i sitt eget utrymme, med sin färg'
+'Move in without losing anything.': 'Flytta in utan att förlora något.'
+'Give the address of your current mailbox: messages, folders, dates and read state are copied while you do something else. Nothing is deleted over there. Keep it running, and new messages keep arriving.': 'Ange adressen till din nuvarande brevlåda: meddelanden, mappar, datum och lässtatus kopieras medan du gör något annat. Inget raderas därborta. Låt det vara igång så fortsätter nya meddelanden att komma.'
+'Servers are found by themselves.': 'Servrar hittas automatiskt.'
+'Everything, or the last months.': 'Allt, eller de senaste månaderna.'
+'That is all': 'Det var allt'
+'A message tells you when it is done.': 'Ett meddelande talar om när det är klart.'
+'Compare in detail': 'Jämför i detalj'
+'terms of use': användarvillkoren
+'and have read the': 'och har läst'
+'privacy policy': integritetspolicyn
+'Accept the terms of use to continue.': 'Godkänn användarvillkoren för att fortsätta.'
+'{n} messages sent per hour': '{n, plural, one {# skickat meddelande per timme} other {# skickade meddelanden per timme}}'
+'Messages weigh {stored} and take {disk} on disk, compressed without loss.': 'Meddelandena väger {stored} och tar {disk} på disken, komprimerade utan förlust.'
+'{n} % saved.': '{n} % sparat.'
+'Free some room': 'Frigör utrymme'
+'More storage': 'Mer lagringsutrymme'
+Free: Gratis
+'Unlock your messages': 'Lås upp dina meddelanden'
+'Your password was reset by someone else than you. Your messages are encrypted: whoever reset it cannot read them, and only you can open them.': 'Ditt lösenord återställdes av någon annan än du. Dina meddelanden är krypterade: den som återställde det kan inte läsa dem, och bara du kan öppna dem.'
+'Recovery key, or former password': 'Återställningsnyckel eller tidigare lösenord'
+Unlock: 'Lås upp'
+'I have neither': 'Jag har ingetdera'
+'You can start again with new keys: you will receive and send as before, but the messages of until now will never be readable again, by anyone.': 'Du kan börja om med nya nycklar: du tar emot och skickar som förut, men meddelandena fram till nu blir aldrig läsbara igen, för någon.'
+'Give up the old messages': 'Ge upp de gamla meddelandena'
+'Type your address to confirm.': 'Skriv din adress för att bekräfta.'
+'This is neither your recovery key nor your former password.': 'Det här är varken din återställningsnyckel eller ditt tidigare lösenord.'
+'New encryption keys': 'Nya krypteringsnycklar'
+'Your account has new encryption keys. Messages received before can no longer be read.': 'Ditt konto har nya krypteringsnycklar. Meddelanden som mottagits tidigare kan inte längre läsas.'
+'Messages unlocked': 'Meddelanden upplåsta'
+'Your messages were unlocked after a change of password.': 'Dina meddelanden låstes upp efter ett lösenordsbyte.'
+'New recovery key': 'Ny återställningsnyckel'
+'A recovery key of your messages was created. A former one no longer works.': 'En återställningsnyckel för dina meddelanden skapades. En tidigare fungerar inte längre.'
+'Recovery key of your messages': 'Återställningsnyckel för dina meddelanden'
+'Write it down, away from this computer. If your password is ever reset, it is the only way to read your messages again. It will not be shown again.': 'Skriv ned den, på avstånd från den här datorn. Om ditt lösenord någonsin återställs är det enda sättet att läsa dina meddelanden igen. Den visas inte igen.'
+'Encryption of your messages': 'Kryptering av dina meddelanden'
+'Each message is encrypted for you when it arrives. Only your password, your application passwords and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Varje meddelande krypteras för dig när det kommer in. Bara ditt lösenord, dina applösenord och din återställningsnyckel öppnar dem: de som driver den här tjänsten kan inte läsa dem, inte ens om de blir ombedda.'
+'How it works, and its limits': 'Så fungerar det och dess begränsningar'
+'Create your recovery key now. Without it, a forgotten password means losing every message.': 'Skapa din återställningsnyckel nu. Utan den innebär ett glömt lösenord att alla meddelanden går förlorade.'
+'Create a new recovery key? The former one will stop working.': 'Skapa en ny återställningsnyckel? Den tidigare slutar fungera.'
+'Create my recovery key': 'Skapa min återställningsnyckel'
+'Created on {date}': 'Skapades den {date}'
+'Keep your recovery key safe, or a forgotten password means losing every message.': 'Förvara din återställningsnyckel säkert, annars innebär ett glömt lösenord att alla meddelanden går förlorade.'
+'Create it': 'Skapa den'
+'Their messages stay locked until they give their recovery key or former password.': 'Deras meddelanden förblir låsta tills de anger sin återställningsnyckel eller sitt tidigare lösenord.'
+locked: 'Dina meddelanden är låsta: lås upp dem först.'
+'Send later': 'Skicka senare'
+'Snooze messages': 'Snooza meddelanden'
+'Misleading links': 'Vilseledande länkar'
+'Write now, and choose the day and time your message leaves.': 'Skriv nu och välj dag och tid då meddelandet skickas.'
+'Put a message aside: it comes back to Inbox, unread, when you chose.': 'Lägg ett meddelande åt sidan: det återkommer i Inkorgen, oläst, när du har valt.'
+'A warning above messages whose links lead elsewhere than what they show.': 'En varning ovanför meddelanden vars länkar leder någon annanstans än vad de visar.'
+'Choose a moment to come.': 'Välj en tidpunkt i framtiden.'
+'At most one year ahead.': 'Högst ett år framåt.'
+'This evening': 'I kväll'
+'Tomorrow morning': 'I morgon bitti'
+'Monday morning': 'På måndag morgon'
+'At most {n} messages can wait.': 'Högst {n} meddelanden kan vänta.'
+'A message sent later is limited to {n} MB.': 'Ett meddelande som skickas senare är begränsat till {n} MB.'
+'This message cannot be read any more.': 'Det här meddelandet kan inte läsas längre.'
+'A scheduled message was not sent': 'Ett schemalagt meddelande skickades inte'
+'A message you had scheduled could not be sent. You will find it in Scheduled.': 'Ett meddelande du hade schemalagt kunde inte skickas. Du hittar det i Schemalagda.'
+'Sending later is not available.': 'Att skicka senare är inte tillgängligt.'
+'Message scheduled': 'Meddelandet är schemalagt'
+Beta: Beta
+'Another moment': 'En annan tidpunkt'
+Schedule: Schemalägg
+Scheduled: Schemalagda
+'They leave by themselves, even when you are not here. Until then they are kept sealed on the server, which has to be able to send them.': 'De skickas av sig själva, även när du inte är här. Tills dess förvaras de förseglade på servern, som måste kunna skicka dem.'
+'Cancel sending': 'Avbryt sändningen'
+'Nothing is waiting. Choose “Send later” when you write a message.': 'Inget väntar. Välj ”Skicka senare” när du skriver ett meddelande.'
+'Cancelled: the message is in Drafts.': 'Avbrutet: meddelandet ligger i Utkast.'
+'Too late: this message is leaving.': 'För sent: meddelandet skickas nu.'
+'It may have left: look in Sent before sending it again.': 'Det kan ha gått iväg: titta i Skickat innan du skickar det igen.'
+done.snoozed: '{n, plural, one {# meddelande snoozat} other {# meddelanden snoozade}}'
+Snooze: Snooza
+'Snooze until': 'Snooza till'
+folder.Snoozed: Snoozade
+'Some links of this message lead elsewhere than what they show:': 'Några länkar i det här meddelandet leder någon annanstans än vad de visar:'
+'“{shown}” opens {real}': '”{shown}” öppnar {real}'
+'The changes that matter, day by day.': 'De ändringar som betyder något, dag för dag.'
+New: Nytt
+Improved: Förbättrat
+Fixed: Åtgärdat
+Important: Viktigt
+Dates: Datum
+'Go to a date': 'Gå till ett datum'
+'Nothing on the day you chose: these are the closest notes.': 'Inget på den dag du valde: det här är de närmaste anteckningarna.'
+'Nothing yet.': 'Inget ännu.'
+'There is something new': 'Det finns något nytt'
+'Release notes': Versionsanteckningar
+'Short notes that every user can read, day by day.': 'Korta anteckningar som alla användare kan läsa, dag för dag.'
+'Show the notes of the software': 'Visa programvarans anteckningar'
+'Those that come with each version, besides yours.': 'De som följer med varje version, utöver dina.'
+'Your notes': 'Dina anteckningar'
+'not shown yet': 'visas inte ännu'
+'Delete this note?': 'Ta bort den här anteckningen?'
+'No note yet.': 'Ingen anteckning ännu.'
+'New note': 'Ny anteckning'
+'Change the note': 'Ändra anteckningen'
+'A date to come: shown from that day.': 'Ett framtida datum: visas från den dagen.'
+Kind: Typ
+'Title in French': 'Titel på franska'
+'Title in English': 'Titel på engelska'
+'Description in French': 'Beskrivning på franska'
+'Description in English': 'Beskrivning på engelska'
+'Without English, the French text is shown to everyone.': 'Utan engelska visas den franska texten för alla.'
+Experimental: Experimentell
+'Experimental tools': 'Experimentella verktyg'
+'Still being tried out: they may change or go away. Turn on what you like.': 'Prövas fortfarande: de kan ändras eller försvinna. Slå på det du gillar.'
+'Your plan does not include these tools.': 'Ditt abonnemang omfattar inte de här verktygen.'
+'No experimental tool at the moment.': 'Inget experimentellt verktyg just nu.'
+'Offered to the plans that include them. Each user can turn them on or off.': 'Erbjuds till abonnemang som omfattar dem. Varje användare kan slå på eller av dem.'
+'Off for everyone': 'Av för alla'
+'Available, off by default': 'Tillgängligt, av som standard'
+'Available, on by default': 'Tillgängligt, på som standard'
+'With plans, hours, days and months are set in each plan; the limit per minute applies to all.': 'Med abonnemang anges timmar, dagar och månader i varje abonnemang. Gränsen per minut gäller för alla.'
+'Requests per hour': 'Förfrågningar per timme'
+'Requests per month': 'Förfrågningar per månad'
+'Requests per day': 'Förfrågningar per dygn'
+'API requests per hour': 'API-förfrågningar per timme'
+'API requests per day': 'API-förfrågningar per dygn'
+'API requests per month': 'API-förfrågningar per månad'
+'Mailboxes received continuously': 'Löpande mottagna brevlådor'
+'Mailboxes received here continuously': 'Brevlådor som tas emot här löpande'
+'{size} of storage, encrypted': '{size} lagringsutrymme, krypterat'
+'{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}': '{n, plural, one {# brevlåda tas emot här löpande} other {# brevlådor tas emot här löpande}}'
+'API: {hour} requests per hour, {day} per day, {month} per month': 'API: {hour} förfrågningar per timme, {day} per dygn, {month} per månad'
+'Copy of another mailbox, once': 'Kopia av en annan brevlåda, en gång'
+Unlimited: Obegränsat
+'Messages encrypted: not even we can read them': 'Lagrade meddelanden är krypterade: inte ens vi kan läsa dem'
+'Back to administration': 'Tillbaka till administration'
+'Back to settings': 'Tillbaka till inställningar'
+'Back to contacts': 'Tillbaka till kontakter'
+'Back to help': 'Tillbaka till hjälpen'
+'Move all to Trash ({n})': 'Flytta alla till Papperskorgen ({n})'
+'Move the {n} messages of {folder} to Trash?': 'Flytta de {n} meddelandena i {folder} till Papperskorgen?'
+'Only Trash can be emptied.': 'Bara Papperskorgen kan tömmas.'
+'Keep receiving its messages here': 'Fortsätt ta emot dess meddelanden här'
+'New messages arrive every 2 minutes, until you stop it.': 'Nya meddelanden kommer var 2:a minut tills du stoppar det.'
+'Your plan already receives {n, plural, one {# mailbox} other {# mailboxes}} continuously: this one will be copied once.': 'Ditt abonnemang tar redan emot {n, plural, one {# brevlåda} other {# brevlådor}} löpande: den här kopieras en gång.'
+'Connect and receive': 'Anslut och ta emot'
+'Receive from another mailbox': 'Ta emot en annan brevlåda'
+'Connect a mailbox': 'Anslut en brevlåda'
+'Connect another mailbox: what it holds is copied here, and its new messages keep arriving. Nothing is deleted over there, and nothing is copied twice.': 'Anslut en annan brevlåda: det den innehåller kopieras hit och nya meddelanden fortsätter att komma. Inget raderas därborta och inget kopieras två gånger.'
+'For one mailbox, and one more.': 'För en brevlåda och ytterligare en.'
+'No other mailbox': 'Ingen annan brevlåda'
+'At most {n} requests': 'Högst {n} förfrågningar'
+'Sign in with a passkey': 'Logga in med en passkey'
+'Use a passkey': 'Använd en passkey'
+Passkeys: Passkeys
+'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.': 'Logga in med fingret, ansiktet eller enhetens kod, utan lösenord. Den låser också upp dina krypterade meddelanden.'
+'How it works': 'Så fungerar det'
+'used on {date}': 'användes {date}'
+'never used': 'aldrig använd'
+'Remove this passkey?': 'Ta bort den här passkeyn?'
+'Name of the passkey': 'Passkeyns namn'
+'Name: my phone, my laptop…': 'Namn: min mobil, min bärbara …'
+'Create a passkey': 'Skapa en passkey'
+'Passkey created': 'Passkey skapad'
+'Passkey removed': 'Passkey borttagen'
+'New passkey': 'Ny passkey'
+'A passkey was added to your account. It signs in without your password.': 'En passkey lades till på ditt konto. Den loggar in utan ditt lösenord.'
+'A passkey was removed from your account.': 'En passkey togs bort från ditt konto.'
+'You have too many passkeys: remove one first.': 'Du har för många passkeys: ta först bort en.'
+'This passkey was refused.': 'Passkeyn avvisades.'
+'This passkey is already known.': 'Passkeyn är redan känd.'
+'This passkey is not known here: it may have been removed.': 'Passkeyn är okänd här: den kan ha tagits bort.'
+'This passkey cannot open your messages any more: sign in with your password and create it again.': 'Passkeyn kan inte längre öppna dina meddelanden: logga in med ditt lösenord och skapa den igen.'
+'This took too long. Try again.': 'Det tog för lång tid. Försök igen.'
+'This passkey is of another account.': 'Passkeyn tillhör ett annat konto.'
+'Passkeys are not available.': 'Passkeys är inte tillgängliga.'
+'Your messages are locked: unlock them first.': 'Dina meddelanden är låsta: lås upp dem först.'
+'This account is closed or suspended.': 'Kontot är stängt eller avstängt.'
+Included: Ingår
+'Not included': 'Ingår inte'
+Explanation: Förklaring
+'Room for your messages and their attachments. They are compressed and encrypted for you alone.': 'Utrymme för dina meddelanden och deras bilagor. De komprimeras och krypteras bara för dig.'
+'Open your other addresses (Gmail, work…) here, each in its own space with its contacts and settings.': 'Öppna dina andra adresser (Gmail, jobbet …) här, var och en i sitt eget utrymme med egna kontakter och inställningar.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving every 2 minutes.': 'Meddelandena från en annan brevlåda kopieras till den här och nya fortsätter att komma var 2:a minut.'
+'A limit against abuse: ordinary use never reaches it.': 'En gräns mot missbruk: vanlig användning når den aldrig.'
+'For developers and AI assistants: how many times programs can ask your mailbox for something.': 'För utvecklare och AI-assistenter: hur många gånger program kan be din brevlåda om något.'
+'The same, over 24 hours. Every answer of the API says what is left.': 'Detsamma, över 24 timmar. Varje svar från API:et anger hur mycket som återstår.'
+'The same, over 30 days.': 'Detsamma, över 30 dagar.'
+'New tools before everyone else: send later, snooze, warning on misleading links. Each one is turned on or off in the settings.': 'Nya verktyg före alla andra: skicka senare, snooza, varning för vilseledande länkar. Varje verktyg slås på eller av i inställningarna.'
+'To move here: folders, dates and read state are kept. As many times as you like.': 'För att flytta hit: mappar, datum och lässtatus bevaras. Så många gånger du vill.'
+'Each message is encrypted when it arrives. Only your password, your passkeys and your recovery key open it.': 'Varje meddelande krypteras när det kommer in. Bara ditt lösenord, dina passkeys och din återställningsnyckel öppnar det.'
+'Passkeys, two-step verification, application passwords': 'Passkeys, tvåstegsverifiering, applösenord'
+'Sign in without a password, ask for a code besides it, and give each mail program its own password.': 'Logga in utan lösenord, be om en kod utöver det och ge varje e-postprogram ett eget lösenord.'
+'Sort by itself what arrives, delete thousands of messages at once, and choose or make your colours.': 'Sortera det som kommer in automatiskt, ta bort tusentals meddelanden på en gång och välj eller skapa dina färger.'
+'Thunderbird, Apple Mail, Outlook, K-9…: your mailbox works in all of them.': 'Thunderbird, Apple Mail, Outlook, K-9 …: din brevlåda fungerar i alla.'
+'Download your messages, contacts and settings in open formats, whenever you want.': 'Ladda ner dina meddelanden, kontakter och inställningar i öppna format, när du vill.'
+'Nothing is sold or analysed, and images that spy on you are blocked.': 'Inget säljs eller analyseras, och bilder som spionerar på dig blockeras.'
+'Passkeys do not work on an IP address. On this computer, open:': 'Passkeys fungerar inte på en IP-adress. På den här datorn, öppna:'
+'Your messages': 'Dina meddelanden'
+'Encrypted for you on arrival. We cannot read or retrieve them, even if asked to.': 'Krypterade för dig när de kommer in. Vi kan inte läsa eller hämta dem, inte ens om vi blir ombedda.'
+'Your finger or your face opens your mailbox, and a fake site gets nothing.': 'Ditt finger eller ditt ansikte öppnar din brevlåda, och en falsk webbplats får ingenting.'
+'Back to home': 'Tillbaka till startsidan'
+'Temporary password of {address}': 'Tillfälligt lösenord för {address}'
+'Give it to its owner by a safe way. It will not be shown again.': 'Ge det till ägaren på ett säkert sätt. Det visas inte igen.'
+'To read their messages, they will need their recovery key, their former password or a passkey.': 'För att läsa sina meddelanden behöver de sin återställningsnyckel, sitt tidigare lösenord eller en passkey.'
+'Will be deleted on {date}': 'Tas bort den {date}'
+'See my plan': 'Se mitt abonnemang'
+'No account has this address.': 'Inget konto har den här adressen.'
+'Accounts have this plan: give them another one first, or hide it.': 'Konton har det här abonnemanget: ge dem ett annat först, eller dölj det.'
+'This is the plan of accounts without another: it stays.': 'Det här är abonnemanget för konton utan något annat: det finns kvar.'
+'Plan deleted': 'Abonnemanget togs bort'
+'Delete the plan {name}?': 'Ta bort abonnemanget {name}?'
+'Delete this plan': 'Ta bort det här abonnemanget'
+'You can start again with new keys: you will receive and send as before, but the messages of until now leave your mailbox and will never be readable again, by anyone.': 'Du kan börja om med nya nycklar: du tar emot och skickar som förut, men meddelandena fram till nu lämnar din brevlåda och blir aldrig läsbara igen, för någon.'
+'Each message is encrypted for you when it arrives. Only your password, your passkeys, your application passwords and tokens, and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Varje meddelande krypteras för dig när det kommer in. Bara ditt lösenord, dina passkeys, dina applösenord och token och din återställningsnyckel öppnar dem: de som driver den här tjänsten kan inte läsa dem, inte ens om de blir ombedda.'
+'Write it down, away from this computer. If your password is ever reset, it opens your messages again; otherwise only your former password or a passkey can. It will not be shown again.': 'Skriv ned den, på avstånd från den här datorn. Om ditt lösenord någonsin återställs öppnar den dina meddelanden igen. Annars kan bara ditt tidigare lösenord eller en passkey göra det. Den visas inte igen.'
+'Each message is encrypted when it arrives. Only you can open it, with your password, a passkey or your recovery key. The help says what this does not cover.': 'Varje meddelande krypteras när det kommer in. Bara du kan öppna det, med ditt lösenord, en passkey eller din återställningsnyckel. Hjälpen förklarar vad detta inte omfattar.'
+'Still to do': 'Återstår att göra'
+'Complete the legal details: visitors see gaps in the legal pages.': 'Fyll i de juridiska uppgifterna: besökare ser luckor på de juridiska sidorna.'
+'Give a support address: people who are stuck have nobody to write to.': 'Ange en supportadress: den som kört fast har ingen att skriva till.'
+'Outgoing mail is off: check the DNS records, then allow it.': 'Utgående e-post är av: kontrollera DNS-posterna och tillåt den sedan.'
+'Add to contacts': 'Lägg till i kontakter'
+'Not known, searched as words: {list}': 'Okänt, söks som ord: {list}'
+Without: Utan
+Either: Antingen
+'You already have a token with this name.': 'Du har redan en token med det här namnet.'
+Requests: Förfrågningar
+'For the account as a whole, whatever the number of tokens.': 'För kontot som helhet, oavsett antal token.'
+'Limits of my plan': 'Gränser i mitt abonnemang'
+'This minute': 'Den här minuten'
+'This hour': 'Den här timmen'
+'Over 24 hours': 'Över 24 timmar'
+'Over 30 days': 'Över 30 dagar'
+'Revoke {name}? What uses it stops at once.': 'Återkalla {name}? Det som använder den slutar fungera direkt.'
+'All pages': 'Alla sidor'
+done.changed: '{n, plural, one {# meddelande ändrades} other {# meddelanden ändrades}}'
+'Draft moved to Trash': 'Utkastet flyttades till Papperskorgen'
+'Go to the content': 'Gå till innehållet'
+'Other messages being written': 'Andra meddelanden som skrivs'
+'This message was moved or deleted.': 'Meddelandet flyttades eller togs bort.'
+'You started an answer to this message.': 'Du påbörjade ett svar på det här meddelandet.'
+'Go on writing': 'Fortsätt skriva'
+'Your automatic reply is on.': 'Ditt automatiska svar är på.'
+'back on {date}': 'tillbaka den {date}'
+'Block {address}? Its messages will go to Junk.': 'Blockera {address}? Dess meddelanden hamnar i Skräppost.'
+'Create your recovery key: without it, a forgotten password means losing every message.': 'Skapa din återställningsnyckel: utan den innebär ett glömt lösenord att alla meddelanden går förlorade.'
+Manage: Hantera
+'Without the sign /': 'Utan tecknet /'
+'Close menus, clear the selection': 'Stäng menyer, rensa markeringen'
+'In the list, they act on the lines selected, else on the one pointed at.': 'I listan verkar de på de markerade raderna, annars på den du pekar på.'
+Daylight: Dagsljus
+Paper: Papper
+Meadow: Äng
+Midnight: Midnatt
+Slate: Skiffer
+Aurora: Norrsken
+'Unknown device': 'Okänd enhet'
+name@example.org: name@example.org
+'And its limits': 'Och dess begränsningar'
+'What encryption covers, and what it does not': 'Vad kryptering omfattar och vad den inte omfattar'
+'Encrypted for you on arrival. We cannot read or retrieve those stored, even if asked to.': 'Krypterade för dig när de kommer in. Vi kan inte läsa eller hämta de lagrade, inte ens om vi blir ombedda.'
+'Put a message aside: it comes back to Inbox, unread, when you chose, while the mailbox is open here.': 'Lägg ett meddelande åt sidan: det återkommer i Inkorgen, oläst, när du har valt, så länge brevlådan är öppen här.'
+'Use 3 to 30 letters without accents, digits, dots or dashes.': 'Använd 3 till 30 bokstäver utan accenter, siffror, punkter eller bindestreck.'
+'Letters without accents, digits, dots or dashes.': 'Bokstäver utan accenter, siffror, punkter eller bindestreck.'
+'Create the account first: your plan is offered right after you sign in.': 'Skapa först kontot: ditt abonnemang erbjuds direkt efter att du loggat in.'
+'Nobody can give it back to you: your messages are encrypted with it. You will be offered a recovery key.': 'Ingen kan ge det tillbaka till dig: dina meddelanden är krypterade med det. Du får erbjudande om en återställningsnyckel.'
+'Sign in to open this page.': 'Logga in för att öppna den här sidan.'
+'Forgotten password?': 'Glömt lösenordet?'
+'I forgot my password': 'Jag har glömt mitt lösenord'
+'{n} others': '{n} andra'
+recovery-key: återställningsnyckel
+'Save as a file': 'Spara som fil'
+'I have kept it somewhere safe.': 'Jag har förvarat den säkert.'
+Done: Klart
+'Delete the recovery key? A forgotten password would then lose every message.': 'Ta bort återställningsnyckeln? Ett glömt lösenord skulle då göra att alla meddelanden går förlorade.'
+'Delete the recovery key': 'Ta bort återställningsnyckeln'
+'Recovery key deleted': 'Återställningsnyckeln togs bort'
+'The recovery key of your messages was deleted.': 'Återställningsnyckeln för dina meddelanden togs bort.'
+'Why this page, and what to do': 'Varför den här sidan och vad du ska göra'
+'Offered until {date}. After that, your account has the free plan: nothing is erased.': 'Gratis till {date}. Därefter har ditt konto gratisabonnemanget: inget raderas.'
+'You pay for no subscription: there is nothing to end.': 'Du betalar för ingen prenumeration: det finns inget att avsluta.'
+'to be checked: ': 'att kontrollera: '
+'Create it at {site}': 'Skapa den på {site}'
+'Welcome: four things to start well': 'Välkommen: fyra saker för en bra start'
+'Bring my old messages here': 'Ta med mina gamla meddelanden hit'
+'Write my name and signature': 'Skriv mitt namn och min signatur'
+'Read my mail on my phone': 'Läs min e-post på mobilen'
+'Put this away': 'Lägg undan det här'
+'Block this sender? Its messages will go to Junk.': 'Blockera den här avsändaren? Dess meddelanden hamnar i Skräppost.'
+audit.account.create: 'Konto skapat'
+audit.account.password: 'Lösenord återställt'
+audit.account.disable: 'Konto avstängt'
+audit.account.enable: 'Kontot är aktivt igen'
+audit.account.quota: 'Lagring ändrad'
+audit.account.delete: 'Konto borttaget'
+audit.account.delete_request: 'Borttagning begärd'
+audit.account.delete_cancel: 'Borttagning avbruten'
+audit.account.reset_2fa: 'Tvåstegsverifiering borttagen'
+audit.account.register: 'Konto registrerat'
+audit.access.update: 'Åtkomst ändrad'
+audit.invitation.create: 'Inbjudan skapad'
+audit.invitation.revoke: 'Inbjudan återkallad'
+audit.blocklist.add: 'Avsändare blockerad'
+audit.blocklist.remove: 'Avsändare avblockerad'
+audit.server.settings: 'E-postserver ändrad'
+audit.instance.branding: 'Profilering ändrad'
+audit.legal.update: 'Juridiska uppgifter ändrade'
+audit.plans.settings: 'Abonnemangsinställningar ändrade'
+audit.plan.save: 'Abonnemang ändrat'
+audit.plan.delete: 'Abonnemang borttaget'
+audit.plan.give: 'Abonnemang givet'
+audit.news.save: 'Anteckning sparad'
+audit.news.delete: 'Anteckning borttagen'
+audit.keys.restart: 'Nya krypteringsnycklar'
+audit.billing.cancel: 'Prenumeration avslutad'
+audit.billing.resume: 'Prenumeration återupptagen'
+audit.billing.withdraw: 'Avtal frånträtt'
+'Used ({n})': 'Använt ({n})'
+'Used by {address}': 'Används av {address}'
+Day: Dag
+'Download (CSV)': 'Ladda ner (CSV)'
+'{name} on {domain}.': '{name} på {domain}.'
+'Take the plan of {address} away?': 'Ta bort abonnemanget för {address}?'
+'Take away': 'Ta bort'
+'This person has a recovery key.': 'Personen har en återställningsnyckel.'
+'This person has no recovery key: warn them first.': 'Personen har ingen återställningsnyckel: varna dem först.'
+'Note saved': 'Anteckning sparad'
+'Delete the note “{title}”?': 'Ta bort anteckningen ”{title}”?'
+'Plain text: no bold, no links; new lines are kept.': 'Ren text: ingen fetstil, inga länkar. Radbrytningar bevaras.'
+'New features before everyone else, while they are being finished. Each one is turned on or off in the settings.': 'Nya funktioner före alla andra, medan de färdigställs. Varje funktion slås på eller av i inställningarna.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving. The more often it looks, the sooner they are here.': 'Meddelandena från en annan brevlåda kopieras till den här och nya fortsätter att komma. Ju oftare den tittar, desto förr är de här.'
+'{n, plural, one {# more address} other {# more addresses}} on this service': '{n, plural, one {# adress till} other {# adresser till}} på den här tjänsten'
+'More addresses on this service': 'Fler adresser på den här tjänsten'
+'Addresses of yours besides the main one, for shops, work or lists. All arrive in the same mailbox, and you can write from each.': 'Andra adresser du har utöver huvudadressen, för butiker, jobbet eller listor. Alla kommer till samma brevlåda och du kan skriva från var och en.'
+'{n, plural, one {# mailbox received here} other {# mailboxes received here}}, {m, plural, one {every minute} other {every # minutes}}': '{n, plural, one {# brevlåda tas emot här} other {# brevlådor tas emot här}}, {m, plural, one {varje minut} other {var # minut}}'
+'{n, plural, one {# filter} other {# filters}}': '{n, plural, one {# filter} other {# filter}}'
+'Rules that sort by themselves what arrives: folder, label, star, forward.': 'Regler som automatiskt sorterar det som kommer in: mapp, etikett, stjärna, vidarebefordran.'
+'They arrive': 'De kommer'
+'{m, plural, one {every minute} other {every # minutes}}': '{m, plural, one {varje minut} other {var # minut}}'
+'How can the free plan be free?': 'Hur kan gratisabonnemanget vara gratis?'
+'It is enough for one mailbox, with the same security as the others. Paid plans keep the service going, not advertising.': 'Det räcker för en brevlåda, med samma säkerhet som de andra. Betalda abonnemang driver tjänsten, inte reklam.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room, addresses and mailboxes.': 'Samma brevlåda för alla: samma säkerhet, samma integritet, ingen reklam. Abonnemangen ger mer utrymme, fler adresser och brevlådor.'
+'For one mailbox, simply.': 'För en brevlåda, helt enkelt.'
+'Minutes between two receptions': 'Minuter mellan två hämtningar'
+'Other addresses': 'Andra adresser'
+'New messages keep arriving, until you stop it.': 'Nya meddelanden fortsätter att komma tills du stoppar det.'
+'Your plan has no room for another filter.': 'Ditt abonnemang har inte plats för ytterligare ett filter.'
+'Your plan has no room for another address.': 'Ditt abonnemang har inte plats för ytterligare en adress.'
+'{address} no longer receives': '{address} tar inte längre emot'
+'New address': 'Ny adress'
+'The address {address} was added to your account.': 'Adressen {address} lades till på ditt konto.'
+'{address} is yours': '{address} är din'
+Addresses: Adresser
+'Other addresses of yours: one for shops, one for work… All arrive in this mailbox, and you can write from each. One that gets too much mail can be given up.': 'Andra adresser du har: en för butiker, en för jobbet … Alla kommer till den här brevlådan och du kan skriva från var och en. En som får för mycket e-post kan avstås från.'
+'Your main address': 'Din huvudadress'
+'Since {date}': 'Sedan {date}'
+'Receives only: beyond your plan': 'Tar bara emot: utöver ditt abonnemang'
+'Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.': 'Avstå från {address}? E-post som skickas dit avvisas och ingen kan någonsin ta den igen, inte ens du.'
+'Give up': Avstå
+'What for (a note for you)': 'Vad den är till för (en anteckning till dig)'
+'Create the address': 'Skapa adressen'
+'{n} of {max} addresses used.': '{n} av {max} adresser används.'
+'All the addresses of your plan are used.': 'Alla adresser i ditt abonnemang används.'
+'Your plan has one address.': 'Ditt abonnemang har en adress.'
+'Its messages are copied into this mailbox, then new ones keep arriving by themselves: everything in one place.': 'Dess meddelanden kopieras till den här brevlådan och nya fortsätter att komma av sig själva: allt på ett ställe.'
+'How long before a new message of those mailboxes shows here. The shorter, the sooner you see it.': 'Hur lång tid innan ett nytt meddelande från de brevlådorna visas här. Ju kortare, desto förr ser du det.'
+'Room for your messages and their attachments. They are compressed without any loss, so more fits.': 'Utrymme för dina meddelanden och deras bilagor. De komprimeras utan förlust, så mer ryms.'
+'How often they are checked': 'Hur ofta de kontrolleras'
+'Clean-up, labels, your own themes': 'Städning, etiketter, egna teman'
+'Delete thousands of messages at once, group others by subject, and choose or make your colours.': 'Ta bort tusentals meddelanden på en gång, gruppera andra efter ämne och välj eller skapa dina färger.'
+'What another mailbox holds is copied into this one, then its new messages keep arriving by themselves. The plan says how often it is checked.': 'Det en annan brevlåda innehåller kopieras till den här och sedan fortsätter dess nya meddelanden att komma av sig själva. Abonnemanget anger hur ofta den kontrolleras.'
+'How much can be spread over a day, whatever the hour. Every answer says what is left.': 'Hur mycket som kan spridas över ett dygn, oavsett timme. Varje svar anger hur mycket som återstår.'
+'The total over 30 days, for regular jobs such as a nightly backup.': 'Totalen över 30 dagar, för regelbundna jobb som en nattlig säkerhetskopiering.'
+'Help pages and legal texts are shown in English in this language.': 'Hjälpsidor och juridiska texter visas på engelska på det här språket.'
+'This account is suspended. Write to the administrator of this server to know why.': 'Det här kontot är avstängt. Skriv till den här serverns administratör för att veta varför.'
+'This address is not one of ours.': 'Den här adressen är inte en av våra.'
+'Always for {address}': 'Alltid för {address}'
+'Senders whose images always load': 'Avsändare vars bilder alltid läses in'
+'Untick a sender and save to hide their images again.': 'Avmarkera en avsändare och spara för att dölja deras bilder igen.'
+Templates: Mallar
+'Texts you write often: directions, an answer to a common question, a polite no. Put one into a message with the template button of the compose window.': 'Texter du skriver ofta: vägbeskrivningar, ett svar på en vanlig fråga, ett artigt nej. Lägg in en i ett meddelande med mallknappen i skrivfönstret.'
+'Edit the template': 'Redigera mallen'
+'New template': 'Ny mall'
+'e.g. How to come to the office': 't.ex. Så tar du dig till kontoret'
+optional: valfritt
+'Used when the message has no subject yet.': 'Används när meddelandet ännu inte har något ämne.'
+'Write the text of the template': 'Skriv mallens text'
+'Delete this template': 'Ta bort den här mallen'
+'Your templates': 'Dina mallar'
+'No templates yet.': 'Inga mallar ännu.'
+'Manage templates': 'Hantera mallar'
+'Template deleted': 'Mallen togs bort'
+'Template created': 'Mallen skapades'
+'Template saved': 'Mallen sparades'
+'You have reached the number of templates you can keep.': 'Du har nått det antal mallar du kan ha.'
+'Give the template a name.': 'Ge mallen ett namn.'
+'Write the text of the template.': 'Skriv mallens text.'
+'{n, plural, =0 {No message in Inbox matches this filter.} one {The filter sorted # message of Inbox.} other {The filter sorted # messages of Inbox.}}': '{n, plural, =0 {Inget meddelande i Inkorgen matchar det här filtret.} one {Filtret sorterade # meddelande i Inkorgen.} other {Filtret sorterade # meddelanden i Inkorgen.}}'
+'Run on Inbox now': 'Kör på Inkorgen nu'
+'Also sort the messages already in Inbox': 'Sortera även meddelanden som redan finns i Inkorgen'
+'Forwarding is left out for them, and deleting moves them to Trash.': 'Vidarebefordran utelämnas för dem, och borttagning flyttar dem till Papperskorgen.'
+'Its inbox arrives in': 'Dess inkorg kommer till'
+'Your inbox': 'Din inkorg'
+'A folder of its own': 'En egen mapp'
+'Its other folders keep their names here.': 'Dess andra mappar behåller sina namn här.'
+Logo: Logotyp
+'Square, PNG, WebP or JPEG, 200 KB at most. It replaces the envelope next to the name and in the browser tab.': 'Kvadratisk, PNG, WebP eller JPEG, högst 200 KB. Den ersätter kuvertet bredvid namnet och i webbläsarfliken.'
+'Go back to the envelope': 'Gå tillbaka till kuvertet'
+'The logo must be a PNG, WebP or JPEG image of 200 KB at most, and 1024 pixels at most on each side.': 'Logotypen måste vara en PNG-, WebP- eller JPEG-bild på högst 200 KB och högst 1024 pixlar på varje sida.'
+'to your mailbox at {domain}': 'till din brevlåda på {domain}'

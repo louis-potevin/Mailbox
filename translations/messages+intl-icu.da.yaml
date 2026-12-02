@@ -1,0 +1,1762 @@
+# Generated from the English texts; keep placeholders and ICU plurals as they are.
+'(no recipient)': '(ingen modtager)'
+'(no subject)': '(intet emne)'
+'(unknown sender)': '(ukendt afsender)'
+'/ unlimited': '/ ubegrænset'
+'0 for unlimited.': '0 for ubegrænset.'
+'Accept and delete silently': 'Acceptér og slet uden besked'
+Account: Konto
+'Accounts are not available.': 'Konti er ikke tilgængelige.'
+Accounts: Konti
+Action: Handling
+Actions: Handlinger
+Active: Aktiv
+'Add a condition': 'Tilføj en betingelse'
+'Add an action': 'Tilføj en handling'
+Added: Tilføjet
+'Address or domain': 'Adresse eller domæne'
+Address: Adresse
+Administration: Administration
+'All appearance settings': 'Alle udseendeindstillinger'
+'Answer messages automatically while you are away. Each sender gets the reply at most once a day.': 'Besvar beskeder automatisk, mens du er væk. Hver afsender får svaret højst én gang om dagen.'
+Answered: Besvaret
+Appearance: Udseende
+Archive: Arkivér
+'At least 12 characters. A sentence of several words is easy to remember and hard to guess.': 'Mindst 12 tegn. En sætning med flere ord er nem at huske og svær at gætte.'
+'At the top level': 'Ikke i en anden mappe'
+'Attach files': 'Vedhæft filer'
+Attachments: 'Vedhæftede filer'
+'Audit log': Revisionslog
+'Automatic reply': 'Automatisk svar'
+'Back to mail': 'Tilbage til post'
+'Back to the list (u)': 'Tilbage til listen (u)'
+'Back to the list': 'Tilbage til listen'
+Back: Tilbage
+Bcc: Bcc
+'Be careful with links and attachments.': 'Vær forsigtig med links og vedhæftede filer.'
+'Bigger than': 'Større end'
+'Block a sender': 'Blokér en afsender'
+'Block for everyone': 'Blokér for alle'
+'Block list': Blokeringsliste
+'Block {address}': 'Blokér {address}'
+Block: Blokér
+'Blocked (development)': 'Blokeret (udvikling)'
+'Blocked for everyone': 'Blokeret for alle'
+'Blocked senders': 'Blokerede afsendere'
+Blocked: Blokeret
+Bold: Fed
+Branding: Branding
+Cancel: Annullér
+Cc: Cc
+'Change password': 'Skift adgangskode'
+'Changes are saved and applied as soon as you make them.': 'Ændringer gemmes og træder i kraft med det samme.'
+'Check again': 'Tjek igen'
+'Choose a folder…': 'Vælg en mappe…'
+'Clear formatting': 'Ryd formatering'
+Clear: Ryd
+'Close and keep the draft': 'Luk og behold kladden'
+'Close menus and dialogs': 'Luk menuer og dialogbokse'
+Close: Luk
+'Colour mode': Farvetilstand
+Colour: Farve
+Contact: Kontakt
+Contacts: Kontakter
+Copy: Kopiér
+'Corner radius': Hjørneradius
+Corners: Hjørner
+'Create one': 'Opret en'
+Create: Opret
+'Current password': 'Nuværende adgangskode'
+'DNS changes can take up to an hour to appear.': 'DNS-ændringer kan tage op til en time om at vise sig.'
+'DNS records': DNS-records
+'Dark theme': 'Mørkt tema'
+Date: Dato
+'Default quota for new accounts (MB)': 'Standardkvote for nye konti (MB)'
+'Default reply': Standardsvar
+'Default themes': Standardtemaer
+'Delete account and all its mail': 'Slet konto og al dens post'
+'Delete every message in {folder} for good?': 'Slet alle beskeder i {folder} permanent?'
+'Delete for good': 'Slet permanent'
+'Delete for good? It cannot be recovered.': 'Slet permanent? Det kan ikke fortrydes.'
+'Delete the selected messages for good? They cannot be recovered.': 'Slet de valgte beskeder permanent? De kan ikke gendannes.'
+'Delete this message for good? It cannot be recovered.': 'Slet denne besked permanent? Den kan ikke gendannes.'
+'Delete without notice': 'Slet uden advarsel'
+'Delete {name} from your contacts?': 'Slet {name} fra dine kontakter?'
+'Delete “{name}” and its {n, plural, one {# message} other {# messages}}?': 'Slet “{name}” og {n, plural, one {# besked} other {# beskeder}}?'
+'Delete “{name}”? Messages keep their folders.': 'Slet “{name}”? Beskederne beholder deres mapper.'
+'Delete “{name}”?': 'Slet “{name}”?'
+Delete: Slet
+Deleted: Slettet
+'Deliver to Junk': 'Aflevér i Uønsket post'
+'Delivery queue': Leveringskø
+Density: Tæthed
+Details: Detaljer
+'Dinner on Saturday?': 'Middag lørdag?'
+'Disable sign-in': 'Deaktivér login'
+Disabled: Deaktiveret
+Discard: Kassér
+Dismiss: Afvis
+'Display name': Visningsnavn
+'Do this': 'Gør dette'
+Download: Download
+Draft: Kladde
+Drafts: Kladder
+'Edit filter': 'Rediger filter'
+'Edit theme': 'Rediger tema'
+Edit: Rediger
+'Email address': E-mailadresse
+'Empty {folder}': 'Tøm {folder}'
+'Empty: generate one': 'Tom: generér en'
+'Enable sign-in': 'Aktivér login'
+Enabled: Aktiveret
+Enlarge: Forstør
+'Every administrative action, newest first. Entries cannot be edited.': 'Alle administrative handlinger, nyeste først. Poster kan ikke redigeres.'
+'Every change shows in the preview. Saving applies the theme.': 'Alle ændringer vises i forhåndsvisningen. Temaet anvendes, når du gemmer.'
+'Everything is in place.': 'Alt er på plads.'
+'Everything is read': 'Alt er læst'
+'Export as JSON': 'Eksportér som JSON'
+Field: Felt
+'Filter accounts': 'Filtrér konti'
+'Filter by person, action or target': 'Filtrér efter person, handling eller mål'
+'Filter contacts': 'Filtrér kontakter'
+'Filter messages like this': 'Filtrér beskeder som denne'
+Filter: Filtrér
+Filters: Filtre
+'Folder name': Mappenavn
+Folder: Mappe
+'Folders hold messages on the server: every mail app you use sees them too. A message lives in one folder; use labels to put it in several groups.': 'Mapper opbevarer beskeder på serveren, så alle de mailapps, du bruger, kan se dem. En besked ligger i én mappe; brug etiketter til at placere den i flere grupper.'
+Folders: Mapper
+Font: Skrifttype
+'For people who have not chosen one.': 'Til dem, der ikke har valgt et.'
+Formatting: Formatering
+'Forward (f)': 'Videresend (f)'
+'Forward to': 'Videresend til'
+Forward: Videresend
+'Forwarded message': 'Videresendt besked'
+Found: Fundet
+From: Fra
+'Go to Drafts': 'Gå til Kladder'
+'Go to Inbox': 'Gå til Indbakke'
+'Go to Sent': 'Gå til Sendt'
+'Go to Starred': 'Gå til Stjernemarkerede'
+'Has attachments': 'Har vedhæftede filer'
+'Hello, I am away until Monday 2 December with limited access to my mail. For anything urgent, write to…': 'Hej, jeg er væk til mandag den 2. december og har begrænset adgang til min post. Skriv til … ved hastesager.'
+'Help address': Hjælpeadresse
+'Here is the final version, with the figures we discussed on Monday.': 'Her er den endelige version med de tal, vi talte om mandag.'
+'How messages are listed and opened.': 'Hvordan beskeder vises og åbnes.'
+'How this instance presents itself to its users.': 'Hvordan denne instans præsenterer sig for sine brugere.'
+'How you appear to the people you write to, and how you write.': 'Hvordan du fremstår over for dem, du skriver til, og hvordan du skriver.'
+Identity: Identitet
+'Import a theme (.json)': 'Importér et tema (.json)'
+Inbox: Indbakke
+'Inside {folder}': 'I {folder}'
+Inside: I
+Italic: Kursiv
+'Junk threshold': Spamtærskel
+Junk: 'Uønsket post'
+Keep: Behold
+'Keyboard shortcuts (?)': 'Tastaturgenveje (?)'
+'Keyboard shortcuts': Tastaturgenveje
+Label: Etiket
+'Labels group messages across folders.': 'Etiketter grupperer beskeder på tværs af mapper.'
+'Labels group messages across folders: a message can have several. They are stored on the server as IMAP keywords, so they follow the messages.': 'Etiketter grupperer beskeder på tværs af mapper: en besked kan have flere, og de følger med den.'
+Labels: Etiketter
+Language: Sprog
+'Largest message (MB)': 'Største besked (MB)'
+'Last time: {date}.': 'Sidste gang: {date}.'
+'Leave empty to generate one': 'Lad feltet stå tomt for at generere en'
+'Leave the dates empty to reply until you turn it off.': 'Lad datoerne stå tomme for at svare, indtil du slår det fra.'
+'Light theme': 'Lyst tema'
+'Limits the damage of a stolen password.': 'Begrænser skaden ved en stjålet adgangskode.'
+Limits: Grænser
+'Link (Ctrl+K)': 'Link (Ctrl+K)'
+Link: Link
+'Lower is stricter: more messages go to Junk.': 'Lavere er strengere: flere beskeder havner i Uønsket post.'
+'Mail server': Mailserver
+'Mail stored': 'Lagret post'
+'Mail works; {n, plural, one {# optional improvement.} other {# optional improvements.}}': 'Mailen virker; {n, plural, one {# valgfri forbedring.} other {# valgfrie forbedringer.}}'
+'Mailboxes on {domain}. People sign in to Mailbox and to any mail app with these addresses.': 'Postkasser på {domain}. Folk logger ind på Mailbox og på alle mailapps med disse adresser.'
+'Make a theme from any colour, font and corner style, then use it as your light or dark theme.': 'Lav et tema ud fra en vilkårlig farve, skrifttype og hjørnestil, og brug det som dit lyse eller mørke tema.'
+'Manage folders': 'Administrér mapper'
+'Manage labels': 'Administrér etiketter'
+'Mark as read': 'Markér som læst'
+'Mark as unread': 'Markér som ulæst'
+Match: Matcher
+Me: Mig
+'Message actions': Beskedhandlinger
+'Message body': Beskedtekst
+'Message list': Beskedliste
+Message: Besked
+'Messages from these addresses or domains never reach your inbox.': 'Beskeder fra disse adresser eller domæner når aldrig din indbakke.'
+'Messages per account per hour': 'Beskeder pr. konto pr. time'
+'Messages stay here until you delete them.': 'Beskeder bliver her, indtil du sletter dem.'
+Messages: Beskeder
+Minimise: Minimér
+More: Mere
+'Move to Junk': 'Flyt til Uønsket post'
+'Move to Trash': 'Flyt til Papirkurv'
+'Move to': 'Flyt til'
+'Move up': 'Flyt op'
+'Move down': 'Flyt ned'
+'Moved to Junk': 'Flyttet til Uønsket post'
+Name: Navn
+Navigation: Navigation
+'New account': 'Ny konto'
+'New contact': 'Ny kontakt'
+'New dark theme': 'Nyt mørkt tema'
+'New filter': 'Nyt filter'
+'New folder': 'Ny mappe'
+'New label': 'Ny etiket'
+'New light theme': 'Nyt lyst tema'
+'New message': 'Ny besked'
+'New messages will appear here.': 'Nye beskeder vises her.'
+'New name': 'Nyt navn'
+'New password again': 'Gentag den nye adgangskode'
+'New password for {address}: {password}': 'Ny adgangskode til {address}: {password}'
+'New password': 'Ny adgangskode'
+'New theme': 'Nyt tema'
+Newer: Nyere
+'Next / previous message': 'Næste / forrige besked'
+'No account.': 'Ingen konto.'
+'No administrative action yet.': 'Ingen administrative handlinger endnu.'
+'No contacts yet': 'Ingen kontakter endnu'
+'No entries.': 'Ingen poster.'
+'No filters yet': 'Ingen filtre endnu'
+'No folders yet.': 'Ingen mapper endnu.'
+'No labels yet.': 'Ingen etiketter endnu.'
+'No labels yet': 'Ingen etiketter endnu'
+'No mail server agent is configured: this instance uses an external mail provider, where accounts and server settings are managed. Set {url} and {token} to manage your own Postfix and Dovecot from here.': 'Der er ikke konfigureret nogen mailserver-agent: denne instans bruger en ekstern mailudbyder, hvor konti og serverindstillinger administreres. Angiv {url} og {token} for at administrere din egen Postfix og Dovecot herfra.'
+'No message matches your search': 'Ingen beskeder matcher din søgning'
+'No message with this label': 'Ingen beskeder med denne etiket'
+'No starred messages': 'Ingen stjernemarkerede beskeder'
+'Nobody is blocked for everyone.': 'Ingen er blokeret for alle.'
+'Nobody is blocked. You can also block a sender from the “More” menu of a message.': 'Ingen er blokeret. Du kan også blokere en afsender fra menuen “Mere” på en besked.'
+'Nobody matches': 'Ingen matcher'
+'Not available.': 'Ikke tilgængelig.'
+'Note (optional)': 'Note (valgfri)'
+Note: Note
+Notes: Noter
+'Nothing here': 'Intet her'
+'Nothing unread': 'Intet ulæst'
+'Notice on the sign-in page': 'Meddelelse på loginsiden'
+'Off': Fra
+'Offered on the sign-in page to people who cannot sign in.': 'Vises på loginsiden for folk, der ikke kan logge ind.'
+Older: Ældre
+'On {date}, {name} wrote:': 'Den {date} skrev {name}:'
+'Open in a new tab': 'Åbn i en ny fane'
+'Open in a window': 'Åbn i et vindue'
+'Open message': 'Åbn besked'
+'Open the menu': 'Åbn menuen'
+'Open the report': 'Åbn rapporten'
+'Opening messages': 'Åbning af beskeder'
+Operator: Operator
+Organisation: Organisation
+Other: Andet
+'Out of office': 'Ude af kontoret'
+'Outgoing mail': 'Udgående post'
+Overview: Overblik
+Password: Adgangskode
+'People you write to are added here automatically.': 'Dem, du skriver til, tilføjes automatisk her.'
+Phone: Telefon
+Phrase: Sætning
+Preview: Forhåndsvisning
+'Quarterly report': Kvartalsrapport
+'Quota (MB)': 'Kvote (MB)'
+'Quota (MB, 0 = unlimited)': 'Kvote (MB, 0 = ubegrænset)'
+'Quota in MB': 'Kvote i MB'
+Quote: Citat
+'Reading pane': Læserude
+Reading: Læsning
+'Received after (or before:)': 'Modtaget efter (eller before:)'
+'Received and sent, attachments included. Most providers accept 25 MB.': 'Modtaget og sendt, inklusive vedhæftede filer. De fleste udbydere accepterer 25 MB.'
+'Recent activity': 'Seneste aktivitet'
+Recipient: Modtager
+'Recipients per message': 'Modtagere pr. besked'
+'Recipients see “{name}”.': 'Modtagerne ser “{name}”.'
+Refresh: Opdatér
+'Refuse at reception (sender is told)': 'Afvis ved modtagelse (afsenderen får besked)'
+Refused: Afvist
+'Relay host': Relay-vært
+'Remote images are hidden to protect your privacy: they can tell the sender you opened this message.': 'Eksterne billeder er skjult for at beskytte dit privatliv: de kan fortælle afsenderen, at du har åbnet denne besked.'
+'Remove star': 'Fjern stjerne'
+Remove: Fjern
+Rename: Omdøb
+'Reply (r)': 'Svar (r)'
+'Reply all (a)': 'Svar alle (a)'
+'Reply all': 'Svar alle'
+'Reply to': 'Svar til'
+Reply: Svar
+'Report as junk': 'Anmeld som uønsket'
+'Reset password': 'Nulstil adgangskode'
+Restore: Gendan
+'Rules applied by the server when a message arrives, in this order, even when Mailbox is closed.': 'Regler, som serveren anvender, når en besked ankommer, i denne rækkefølge, også når Mailbox er lukket.'
+'Safety and speed': 'Sikkerhed og hastighed'
+'Same as browser': 'Samme som browser'
+'Save and apply': 'Gem og anvend'
+'Save filter': 'Gem filter'
+Save: Gem
+'Saved, but not applied: {reason}': 'Gemt, men ikke anvendt: {reason}'
+'Search all folders': 'Søg i alle mapper'
+'Search all mail': 'Søg i al post'
+'Search in {folder}': 'Søg i {folder}'
+'Search mail': 'Søg i post'
+'Search operators': Søgeoperatorer
+Search: Søg
+'Select a message to read it': 'Vælg en besked for at læse den'
+'Select all': 'Markér alle'
+'Select message': 'Markér besked'
+'Select someone to see or edit their details.': 'Vælg en person for at se eller redigere vedkommendes oplysninger.'
+Select: Vælg
+'Selected messages': 'Valgte beskeder'
+'Send (Ctrl+Enter)': 'Send (Ctrl+Enter)'
+'Send now': 'Send nu'
+'Send through another server (needed when your network blocks port 25). Empty: deliver directly.': 'Send via en anden server (nødvendigt, hvis dit netværk blokerer port 25). Tom: send direkte.'
+Send: Send
+Sender: Afsender
+'Senders blocked for every account of {domain}. Users also have their own list in their settings.': 'Afsendere blokeret for alle konti på {domain}. Brugerne har også deres egen liste i deres indstillinger.'
+'Sending in': 'Sender i'
+Sending: Sender
+Sent: Sendt
+'Set password': 'Angiv adgangskode'
+Set: Angiv
+'Settings applied to Postfix and Dovecot through the mail server agent.': 'Indstillinger, der anvendes på Postfix og Dovecot via mailserver-agenten.'
+'Settings › Reading': 'Indstillinger › Læsning'
+Settings: Indstillinger
+Shadows: Skygger
+'Shape and type': 'Form og skrift'
+'Shortcuts can be turned off in': 'Genveje kan slås fra under'
+'Show images': 'Vis billeder'
+'Show original': 'Vis original'
+'Show the password': 'Vis adgangskoden'
+'Show the quoted message': 'Vis den citerede besked'
+Show: Vis
+'Shown in the sidebar, the tab title and the sign-in page.': 'Vises i sidepanelet, fanens titel og på loginsiden.'
+'Sign in': 'Log ind'
+'Sign out': 'Log ud'
+Signature: Signatur
+'Sort newsletters, invoices or notifications automatically. Tip: open a message, then “More › Filter messages like this”.': 'Sortér automatisk nyhedsbreve, fakturaer eller notifikationer. Tip: åbn en besked, og vælg “Mere › Filtrér beskeder som denne”.'
+Spam: Spam
+'Star important messages to find them here.': 'Stjernemarkér vigtige beskeder for at finde dem her.'
+Star: Stjernemarkér
+Starred: Stjernemarkeret
+'Start from': 'Start fra'
+Status: Status
+Storage: Lager
+Subject: Emne
+'TLS certificate': TLS-certifikat
+Tagline: Slogan
+Target: Mål
+'Text size': Tekststørrelse
+'Theme “{name}” saved and applied': 'Tema “{name}” gemt og anvendt'
+Theme: Tema
+'This message is in Trash.': 'Denne besked ligger i Papirkurv.'
+'This message was filed as junk. Be careful with its links and attachments, and never send a password in reply.': 'Denne besked blev lagt i Uønsket post. Vær forsigtig med links og vedhæftede filer, og send aldrig en adgangskode som svar.'
+'Time during which you can cancel a message after pressing Send.': 'Tid, hvor du kan fortryde en besked, efter du har trykket på Send.'
+'To publish': 'Til offentliggørelse'
+To: Til
+Trash: Papirkurv
+'Trouble signing in? Write to': 'Problemer med at logge ind? Skriv til'
+'Turn off': 'Slå fra'
+'Turn on': 'Slå til'
+'Type the address to confirm': 'Skriv adressen for at bekræfte'
+'Type {address}': 'Skriv {address}'
+Unblock: 'Fjern blokering'
+'Undo send': 'Fortryd afsendelse'
+Undo: Fortryd
+'Unread (also read, starred, answered)': 'Ulæst (også læst, stjernemarkeret, besvaret)'
+Unread: Ulæst
+'Until (included)': 'Til og med'
+Uptime: 'Kører siden'
+'Used in dark mode.': 'Bruges i mørk tilstand.'
+'Used in light mode.': 'Bruges i lys tilstand.'
+Value: Værdi
+'What the world needs to know about {domain} to deliver mail to {host} and trust the mail it sends.': 'Det, resten af verden skal vide om {domain} for at levere post til {host} og stole på den post, domænet sender.'
+'What to do': 'Hvad der skal ske'
+'When a message arrives and': 'Når en besked ankommer og'
+When: Hvornår
+Who: Hvem
+'With a label': 'Med en etiket'
+'With attachments': 'Med vedhæftede filer'
+Write: Skriv
+Writing: Skrivning
+Yesterday: 'I går'
+'You have not made a theme yet.': 'Du har ikke lavet noget tema endnu.'
+'You wrote to them {n, plural, one {once} other {# times}}.': 'Du har skrevet til dem {n, plural, one {én gang} other {# gange}}.'
+'Your Name': 'Dit navn'
+'Your e-ticket': 'Din e-billet'
+'Your folders': 'Dine mapper'
+'Your inbox is empty': 'Din indbakke er tom'
+'Your labels': 'Dine etiketter'
+'Your password is checked by the mail server and never stored.': 'Din adgangskode kontrolleres af mailserveren, som kun gemmer et fingeraftryk af den.'
+'Your password is managed by your mail provider.': 'Din adgangskode administreres af din mailudbyder.'
+'Your themes': 'Dine temaer'
+'all shortcuts': 'alle genveje'
+all: alle
+any: nogen
+'of these are true': 'af disse er sande'
+'e.g. Alice Martin': 'fx Alice Martin'
+'e.g. Invoices': 'fx Fakturaer'
+'e.g. Mail for the Martin family': 'fx Post til familien Martin'
+'e.g. Maintenance on Sunday from 8 to 9 am.': 'fx Vedligeholdelse søndag kl. 8-9.'
+'e.g. Newsletters': 'fx Nyhedsbreve'
+firstname: fornavn
+me: mig
+'messages waiting': 'beskeder venter'
+'move ·': 'flyt ·'
+'nothing waiting': 'intet venter'
+'open ·': 'åbn ·'
+'senders and domains': 'afsendere og domæner'
+'spammer@example.org or example.org': 'spammer@example.org eller example.org'
+'system folder': 'postkassens mappe, altid til stede'
+to: til
+value: værdi
+'write ·': 'skriv ·'
+you: dig
+and: og
+or: eller
+'{address} blocked for everyone': '{address} blokeret for alle'
+'{address} blocked': '{address} blokeret'
+'{address} created. Temporary password: {password}': '{address} oprettet. Midlertidig adgangskode: {password}'
+'{address} created': '{address} oprettet'
+'{address} deleted': '{address} slettet'
+'{address} disabled': '{address} deaktiveret'
+'{address} enabled': '{address} aktiveret'
+'{address} unblocked for everyone': 'Blokering af {address} fjernet for alle'
+'{address} unblocked': 'Blokering af {address} fjernet'
+'{from}–{to} of {total}': '{from}–{to} af {total}'
+'{n, plural, one {# message} other {# messages}}': '{n, plural, one {# besked} other {# beskeder}}'
+'{n, plural, one {# record needs fixing.} other {# records need fixing.}}': '{n, plural, one {# record skal rettes.} other {# records skal rettes.}}'
+'{n, plural, one {# unread message} other {# unread messages}}': '{n, plural, one {# ulæst besked} other {# ulæste beskeder}}'
+'{n} disabled': '{n} deaktiveret'
+'{n} unread': '{n} ulæste'
+'{size} free on disk': '{size} ledigt på disken'
+'{what}: saved here, but no mail server agent is configured. They take effect once Mailbox manages its own mail server (see the installation guide).': '{what}: gemt her, men der er ikke konfigureret nogen mailserver-agent. Det træder i kraft, når Mailbox administrerer sin egen mailserver (se installationsvejledningen).'
+'done.marked read': '{n, plural, one {Besked} other {# beskeder}} markeret som læst'
+'done.marked unread': '{n, plural, one {Besked} other {# beskeder}} markeret som ulæst'
+done.starred: '{n, plural, one {Besked} other {# beskeder}} stjernemarkeret'
+done.unstarred: '{n, plural, one {Besked} other {# beskeder}} uden stjerne'
+done.archived: '{n, plural, one {Besked} other {# beskeder}} arkiveret'
+'done.moved to junk': '{n, plural, one {Besked} other {# beskeder}} flyttet til Uønsket post'
+'done.moved to inbox': '{n, plural, one {Besked} other {# beskeder}} flyttet til Indbakke'
+'done.moved to trash': '{n, plural, one {Besked} other {# beskeder}} flyttet til Papirkurv'
+done.moved: '{n, plural, one {Besked} other {# beskeder}} flyttet til {folder}'
+done.restored: '{n, plural, one {Besked} other {# beskeder}} gendannet'
+done.deleted: '{n, plural, =0 {Intet at slette} one {Besked slettet permanent} other {# beskeder slettet permanent}}'
+Accent: Accent
+'Add it to replies and forwards': 'Føj den til svar og videresendelser'
+All: Alle
+'Always show remote images': 'Vis altid eksterne billeder'
+'Ask before deleting for good': 'Spørg, før noget slettes permanent'
+'Asks unknown servers to retry later: stops most spam robots, delays first messages by a few minutes.': 'Beder ukendte servere om at prøve igen senere: stopper de fleste spamrobotter, men forsinker første beskeder med nogle minutter.'
+Auto: Auto
+'Automatic replies': 'Automatiske svar'
+Automation: Automatisering
+'Avoids confirming your address to unknown senders.': 'Undgår at bekræfte din adresse over for ukendte afsendere.'
+Background: Baggrund
+'Behind everything': 'Bag alt'
+Below: Under
+'Bold (Ctrl+B)': 'Fed (Ctrl+B)'
+Border: Kant
+'Bulleted list': Punktliste
+'Buttons and links': 'Knapper og links'
+Comfortable: Komfortabel
+Compact: Kompakt
+Confirmations: Bekræftelser
+Danger: Fare
+Dark: Mørk
+'Dates, previews, hints': 'Datoer, forhåndsvisninger, hints'
+'Deliver mail to other domains': 'Lever post til andre domæner'
+'Do not run the following filters on matching messages.': 'Kør ikke følgende filtre på matchende beskeder.'
+'Errors and deletion': 'Fejl og sletning'
+Favourite: Favorit
+Focus: Fokus
+'Folder list': Mappeliste
+Geometric: Geometrisk
+Greylisting: Gråliste
+'Group conversations': 'Gruppér samtaler'
+'Hover backgrounds': 'Baggrunde ved hover'
+Humanist: Humanistisk
+'Italic (Ctrl+I)': 'Kursiv (Ctrl+I)'
+'Keyboard focus ring': 'Fokusramme til tastatur'
+'Let users make their own themes': 'Lad brugerne lave deres egne temaer'
+Light: Lys
+'Lines between areas': 'Linjer mellem områder'
+'Main text': Hovedtekst
+'Match my device': 'Følg min enhed'
+'Menus and dialogs': 'Menuer og dialogbokse'
+'Message list and reading pane': 'Beskedliste og læserude'
+Mono: Monospace
+None: Ingen
+'Not junk': 'Ikke uønsket'
+'Not recommended: images loaded from the internet tell senders when and where you read their messages.': 'Anbefales ikke: billeder, der hentes fra internettet, fortæller afsendere, hvornår og hvor du læser deres beskeder.'
+'Numbered list': 'Nummereret liste'
+'Only reply to my contacts': 'Svar kun til mine kontakter'
+'Only when I ask': 'Kun når jeg beder om det'
+Personal: Personlig
+'Press ? anywhere to see them.': 'Tryk på ? et vilkårligt sted for at se dem.'
+'Raised surface': 'Hævet flade'
+'Reply automatically': 'Svar automatisk'
+Right: Højre
+'Secondary text': 'Sekundær tekst'
+'Selected row and folder': 'Valgt række og mappe'
+Selection: Markering
+Serif: Serif
+'Show a preview line': 'Vis en forhåndsvisningslinje'
+'Show the other messages of a conversation when you open one.': 'Vis samtalens andre beskeder, når du åbner en.'
+Sidebar: Sidepanel
+'Soft accent': 'Blød accent'
+Soft: Blød
+Spacious: Rummelig
+'Stars and warnings': 'Stjerner og advarsler'
+'Stop here': 'Stop her'
+Strikethrough: Gennemstreget
+Strong: Kraftig
+Success: Succes
+'Suggested first when you type an address.': 'Foreslås først, når du skriver en adresse.'
+Surface: Flade
+Surfaces: Flader
+System: System
+'Text on accent buttons': 'Tekst på accentknapper'
+'Text on accent': 'Tekst på accent'
+Text: Tekst
+'The first words of each message under its subject.': 'De første ord i hver besked under dens emne.'
+'Turn off to keep mail inside the domain (tests, or while DNS is not ready).': 'Slå fra for at holde post inden for domænet (tests, eller mens DNS ikke er klar).'
+'Turned on': 'Slået til'
+'Underline (Ctrl+U)': 'Understreget (Ctrl+U)'
+'Unread senders and subjects': 'Ulæste afsendere og emner'
+Warning: Advarsel
+'When opened': 'Når åbnet'
+Body: Brødtekst
+'Size (KB)': 'Størrelse (KB)'
+contains: indeholder
+'does not contain': 'indeholder ikke'
+is: er
+'starts with': 'starter med'
+'ends with': 'slutter med'
+'is larger than': 'er større end'
+'is smaller than': 'er mindre end'
+'Move to folder': 'Flyt til mappe'
+'Apply label': 'Tilføj etiket'
+B: B
+KB: KB
+MB: MB
+GB: GB
+'Contact saved': 'Kontakt gemt'
+'Contact deleted': 'Kontakt slettet'
+'Restore this message before answering it.': 'Gendan denne besked, før du svarer på den.'
+'Appearance saved': 'Udseende gemt'
+'Theme deleted': 'Tema slettet'
+'This file is not a Mailbox theme.': 'Denne fil er ikke et Mailbox-tema.'
+'Theme imported': 'Tema importeret'
+'Password changed. Use it next time you sign in.': 'Adgangskoden er ændret. Brug den, næste gang du logger ind.'
+'Password changed': 'Adgangskode ændret'
+'Folder created': 'Mappe oprettet'
+'Folder renamed': 'Mappe omdøbt'
+'Folder deleted': 'Mappe slettet'
+'Label deleted': 'Etiket slettet'
+'A label with this name already exists.': 'Der findes allerede en etiket med dette navn.'
+'Label saved': 'Etiket gemt'
+'Label created': 'Etiket oprettet'
+'Label applied': 'Etiket tilføjet'
+'Label removed': 'Etiket fjernet'
+'Only administrators can reject senders for everyone.': 'Kun administratorer kan afvise afsendere for alle.'
+'This sender is already blocked.': 'Denne afsender er allerede blokeret.'
+'You cannot block yourself.': 'Du kan ikke blokere dig selv.'
+'You cannot block your own domain.': 'Du kan ikke blokere dit eget domæne.'
+'Filter saved': 'Filter gemt'
+'Filter deleted': 'Filter slettet'
+'Write the message your correspondents will receive.': 'Skriv den besked, dine korrespondenter skal modtage.'
+'Account saved': 'Konto gemt'
+'Reading settings saved': 'Læseindstillinger gemt'
+'Automatic reply turned on': 'Automatisk svar slået til'
+'Automatic reply saved': 'Automatisk svar gemt'
+'Enter a valid address.': 'Angiv en gyldig adresse.'
+'Quota updated': 'Kvote opdateret'
+'Server settings saved and applied': 'Serverindstillinger gemt og anvendt'
+'Branding saved': 'Branding gemt'
+'Message sent': 'Besked sendt'
+'Draft saved': 'Kladde gemt'
+'Draft discarded': 'Kladde kasseret'
+'You have sent many messages in the last hour. Wait a little before sending more.': 'Du har sendt mange beskeder den seneste time. Vent lidt, før du sender flere.'
+'Passwords need at least 12 characters.': 'Adgangskoder skal være på mindst 12 tegn.'
+'Accounts must be on the domain of this instance.': 'Konti skal ligge på denne instans’ domæne.'
+'You cannot disable your own account.': 'Du kan ikke deaktivere din egen konto.'
+'You cannot delete your own account.': 'Du kan ikke slette din egen konto.'
+'Type the address to confirm the deletion.': 'Skriv adressen for at bekræfte sletningen.'
+'No message selected.': 'Ingen besked valgt.'
+'Unknown folder.': 'Ukendt mappe.'
+'This is not possible in this folder.': 'Det er ikke muligt i denne mappe.'
+'Unknown label.': 'Ukendt etiket.'
+'This message is no longer in Trash.': 'Denne besked ligger ikke længere i Papirkurv.'
+'Unknown parent folder.': 'Ukendt overordnet mappe.'
+'This character separates folders and cannot be used in a name.': 'Dette tegn adskiller mapper og kan ikke bruges i et navn.'
+'A folder with this name already exists.': 'Der findes allerede en mappe med dette navn.'
+'The server refused to create this folder.': 'Serveren afviste at oprette denne mappe.'
+'Special folders cannot be renamed.': 'Specialmapper kan ikke omdøbes.'
+'The server refused to rename this folder.': 'Serveren afviste at omdøbe denne mappe.'
+'Special folders cannot be deleted.': 'Specialmapper kan ikke slettes.'
+'The server refused to delete this folder (it may still contain sub-folders).': 'Serveren afviste at slette denne mappe (den indeholder måske stadig undermapper).'
+'Folder names are 1 to 100 characters, without * or %.': 'Mappenavne er på 1 til 100 tegn, uden * eller %.'
+'This name is reserved.': 'Dette navn er reserveret.'
+'Your current password is not correct.': 'Din nuværende adgangskode er ikke korrekt.'
+'No mail server agent is configured (MAILBOX_AGENT_URL).': 'Der er ikke konfigureret nogen mailserver-agent (MAILBOX_AGENT_URL).'
+'The mail server agent cannot be reached.': 'Mailserver-agenten kan ikke nås.'
+'Add at least one recipient.': 'Tilføj mindst én modtager.'
+'Check the address: {list}': 'Tjek adressen: {list}'
+'At most {n} recipients per field.': 'Højst {n} modtagere pr. felt.'
+'Attachments are limited to {n} MB per message.': 'Vedhæftede filer er begrænset til {n} MB pr. besked.'
+'The mail server refused your credentials. Sign out and in again.': 'Mailserveren afviste dine loginoplysninger. Log ud og ind igen.'
+'The mail server does not let you send from this address.': 'Mailserveren tillader ikke, at du sender fra denne adresse.'
+'The mail server refused a recipient: {reply}': 'Mailserveren afviste en modtager: {reply}'
+'The message is too large for the mail server.': 'Beskeden er for stor til mailserveren.'
+'Cannot reach the mail server to send. Try again in a moment.': 'Mailserveren kan ikke nås for at sende. Prøv igen om lidt.'
+'The message could not be sent: {reply}': 'Beskeden kunne ikke sendes: {reply}'
+'Give the label a name.': 'Giv etiketten et navn.'
+'Give the filter a name.': 'Giv filteret et navn.'
+'Give the theme a name.': 'Giv temaet et navn.'
+'Add at least one condition.': 'Tilføj mindst én betingelse.'
+'Add at least one action.': 'Tilføj mindst én handling.'
+'Forwarding needs a valid address.': 'Videresendelse kræver en gyldig adresse.'
+'Choose the folder to move to.': 'Vælg den mappe, der skal flyttes til.'
+'The end date must come after the start date.': 'Slutdatoen skal ligge efter startdatoen.'
+'Enter an address or a domain.': 'Angiv en adresse eller et domæne.'
+'Enter an address (name@example.org) or a domain (@example.org).': 'Angiv en adresse (name@example.org) eller et domæne (@example.org).'
+'This is not a valid address.': 'Dette er ikke en gyldig adresse.'
+'You already have a contact with this address.': 'Du har allerede en kontakt med denne adresse.'
+'Use host, host:port or [host]:port.': 'Brug host, host:port eller [host]:port.'
+'Passwords are managed by your mail provider.': 'Adgangskoder administreres af din mailudbyder.'
+'Use at least 12 characters.': 'Brug mindst 12 tegn.'
+'The two new passwords are different.': 'De to nye adgangskoder er forskellige.'
+'Your session has expired, please sign in again.': 'Din session er udløbet. Log ind igen.'
+'No MX record: nobody can send you mail.': 'Ingen MX-record: ingen kan sende dig post.'
+'MX points elsewhere: mail goes to another server.': 'MX peger andetsteds hen: post går til en anden server.'
+'Several MX records: check that all of them are yours.': 'Flere MX-records: kontrollér, at de alle er dine.'
+'Mail for {domain} is delivered to {host}.': 'Post til {domain} leveres til {host}.'
+'{host} has no address.': '{host} har ingen adresse.'
+'{host} resolves.': '{host} kan slås op.'
+'No SPF record.': 'Ingen SPF-record.'
+'Several SPF records: receivers ignore all of them.': 'Flere SPF-records: modtagere ignorerer dem alle.'
+'SPF does not seem to include this server (mx).': 'SPF ser ikke ud til at omfatte denne server (mx).'
+'"+all" lets anyone send as you.': '"+all" lader alle sende i dit navn.'
+'SPF allows this server.': 'SPF tillader denne server.'
+'No DKIM key published for selector {selector}.': 'Ingen DKIM-nøgle offentliggjort for selector {selector}.'
+"The published key differs from the server's key.": 'Den offentliggjorte nøgle afviger fra serverens nøgle.'
+'DKIM key published.': 'DKIM-nøgle offentliggjort.'
+'No DMARC policy.': 'Ingen DMARC-politik.'
+'Policy "none": spoofed mail is still delivered.': 'Politik "none": forfalsket post leveres stadig.'
+'DMARC policy in place.': 'DMARC-politik på plads.'
+'Cannot check without an address.': 'Kan ikke kontrolleres uden en adresse.'
+'Reverse DNS matches {host}.': 'Reverse DNS matcher {host}.'
+'Reverse DNS does not return {host}.': 'Reverse DNS returnerer ikke {host}.'
+'Mail apps can find the server.': 'Mailapps kan finde serveren.'
+'Optional: mail apps will ask users for the server.': 'Valgfrit: mailapps vil spørge brugerne om serveren.'
+'Optional, not set up.': 'Valgfrit, ikke sat op.'
+'MTA-STS announced.': 'MTA-STS annonceret.'
+'Tells other servers where to deliver mail for {domain}.': 'Fortæller andre servere, hvor post til {domain} skal leveres.'
+'The mail server name must resolve to its public address.': 'Mailserverens navn skal kunne slås op til dens offentlige adresse.'
+'Lists the servers allowed to send mail for {domain}; without it, mail is often marked as spam.': 'Angiver de servere, der må sende post for {domain}; uden den bliver post ofte markeret som spam.'
+'Signs outgoing mail so receivers can check it really comes from {domain}.': 'Signerer udgående post, så modtagere kan kontrollere, at den virkelig kommer fra {domain}.'
+'Tells receivers what to do with mail failing SPF and DKIM (protects against spoofing).': 'Fortæller modtagere, hvad de skal gøre med post, der fejler SPF og DKIM (beskytter mod forfalskning).'
+"Receivers check that the server's address resolves back to its name. Set it at your hosting provider.": 'Modtagere kontrollerer, at serverens adresse peger tilbage på dens navn. Angiv det hos din hostingudbyder.'
+'Lets mail apps (Thunderbird, phones) find the server settings by themselves.': 'Lader mailapps (Thunderbird, telefoner) finde serverindstillingerne af sig selv.'
+'Optional: forces other servers to use TLS when they deliver to you.': 'Valgfrit: tvinger andre servere til at bruge TLS, når de leverer til dig.'
+'PTR (reverse)': 'PTR (reverse)'
+'Autoconfiguration (SRV)': 'Autokonfiguration (SRV)'
+'All main colour pairs are readable.': 'Alle vigtige farvepar er læselige.'
+'Are you sure?': 'Er du sikker?'
+Copied: Kopieret
+'Dates and previews': 'Datoer og forhåndsvisninger'
+'Discard this message?': 'Kassér denne besked?'
+'Folder names': Mappenavne
+'Hide the password': 'Skjul adgangskoden'
+'Link address (https://…)': 'Linkadresse (https://…)'
+Links: Links
+'Links must start with https://, http:// or mailto:': 'Links skal starte med https://, http:// eller mailto:'
+'Not saved: connection lost': 'Ikke gemt: forbindelsen blev afbrudt'
+'Text on buttons': 'Tekst på knapper'
+'Text on the message list': 'Tekst i beskedlisten'
+folder.Inbox: Indbakke
+folder.Drafts: Kladder
+folder.Sent: Sendt
+folder.Archive: Arkiv
+folder.Junk: 'Uønsket post'
+folder.Trash: Papirkurv
+'High contrast': 'Høj kontrast'
+'These files could not be attached: {list}': 'Disse filer kunne ikke vedhæftes: {list}'
+'Not sent: your message is still here.': 'Ikke sendt: din besked er der stadig.'
+'A message is still being sent.': 'En besked er stadig ved at blive sendt.'
+Continue: Fortsæt
+Insert: Indsæt
+'Link address': Linkadresse
+'Write your message': 'Skriv din besked'
+'Remove the quote': 'Fjern citatet'
+'Desktop notifications': Skrivebordsnotifikationer
+'While Mailbox is open in a tab. The browser asks for your permission.': 'Mens Mailbox er åbent i en fane. Browseren beder om din tilladelse.'
+'New messages': 'Nye beskeder'
+'Mark all as read': 'Markér alle som læst'
+'{used} of {limit}': '{used} af {limit}'
+'Sender verified': 'Afsender bekræftet'
+'Sender verified: this message really comes from {domain}': 'Afsender bekræftet: denne besked kommer virkelig fra {domain}'
+'This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.': 'Denne besked kommer muligvis ikke fra {address}: dens oprindelse kunne ikke bevises. Stol ikke på dens links eller anmodninger.'
+Unsubscribe: Afmeld
+Resize: 'Tilpas størrelse'
+Print: Udskriv
+'This page does not exist': 'Denne side findes ikke'
+'You cannot open this page': 'Du kan ikke åbne denne side'
+'Too many requests': 'For mange anmodninger'
+'The mail server is unavailable': 'Mailserveren er utilgængelig'
+'Something went wrong': 'Noget gik galt'
+'The message may have been moved or deleted.': 'Beskeden er måske flyttet eller slettet.'
+'Try again in a moment. Your messages are safe on the mail server.': 'Prøv igen om lidt. Dine beskeder er i sikkerhed på mailserveren.'
+'Go back and try again.': 'Gå tilbage, og prøv igen.'
+Undone: Fortrudt
+Outbox: Udbakke
+'Go to a page or a date': 'Gå til en side eller en dato'
+'Page (of {n})': 'Side (af {n})'
+Go: Gå
+'Newest messages': 'Nyeste beskeder'
+'Oldest messages': 'Ældste beskeder'
+'Messages before': 'Beskeder før'
+'Lines per page': 'Linjer pr. side'
+'Every line of this page is selected.': 'Alle linjer på denne side er markeret.'
+'Select everything that matches ({n})': 'Markér alt, der matcher ({n})'
+'Select all {n} conversations': 'Markér alle {n} samtaler'
+'Select all {n} messages': 'Markér alle {n} beskeder'
+'Apply this to all {n}? It may take a moment.': 'Anvend dette på alle {n}? Det kan tage et øjeblik.'
+'No message matches any more.': 'Ingen beskeder matcher længere.'
+'Clean up': 'Ryd op'
+'{n, plural, one {# message} other {# messages}} in {folder}, {size}.': '{n, plural, one {# besked} other {# beskeder}} i {folder}, {size}.'
+'Only the most recent ones are listed by sender.': 'Kun de nyeste er opført efter afsender.'
+'In one click': 'Med ét klik'
+'Newsletters and notifications': 'Nyhedsbreve og notifikationer'
+'Messages with an unsubscribe link.': 'Beskeder med et afmeldingslink.'
+'Newsletters you never opened': 'Nyhedsbreve, du aldrig har åbnet'
+'With an unsubscribe link, still unread.': 'Med et afmeldingslink, stadig ulæst.'
+'Older than a year': 'Ældre end et år'
+'Starred messages are kept.': 'Stjernemarkerede beskeder beholdes.'
+'Read, older than 30 days': 'Læst, ældre end 30 dage'
+'Larger than 5 MB': 'Større end 5 MB'
+'What takes the most space.': 'Det, der fylder mest.'
+'{n, plural, =0 {No message} one {# message} other {# messages}}': '{n, plural, =0 {Ingen beskeder} one {# besked} other {# beskeder}}'
+'{action}: {n, plural, one {# message} other {# messages}}?': '{action}: {n, plural, one {# besked} other {# beskeder}}?'
+'By sender': 'Efter afsender'
+'This folder is empty.': 'Denne mappe er tom.'
+Size: Størrelse
+Latest: Seneste
+Security: Sikkerhed
+'Who can open your mailbox, and how.': 'Hvem der kan åbne din postkasse, og hvordan.'
+'Your recovery codes': 'Dine gendannelseskoder'
+'Each one works once, if you lose your phone. Keep them somewhere safe: they will not be shown again.': 'Hver kan bruges én gang, hvis du mister din telefon. Opbevar dem et sikkert sted: de vises ikke igen.'
+'Password for {name}': 'Adgangskode til {name}'
+'Type it in the application instead of your own password. It will not be shown again.': 'Skriv den i programmet i stedet for din egen adgangskode. Den vises ikke igen.'
+User: Bruger
+'This service requires two-step verification. Set up a method to open your mailbox.': 'Denne tjeneste kræver totrinsbekræftelse. Opsæt en metode for at åbne din postkasse.'
+'Two-step verification': Totrinsbekræftelse
+'On': Til
+'After your password, a code from something only you have. Set up several methods, in case you lose one.': 'Efter din adgangskode en kode fra noget, som kun du har. Opsæt flere metoder, hvis du skulle miste én.'
+'Authenticator application': Autentificeringsapp
+'Recommended: works offline, nothing to intercept.': 'Anbefalet: virker offline, og der er intet at opsnappe.'
+'Code by mail': 'Kode via mail'
+'Sent to another address of yours.': 'Sendes til en anden af dine adresser.'
+'Code by SMS': 'Kode via SMS'
+'Better than nothing, but text messages can be hijacked.': 'Bedre end ingenting, men sms’er kan opsnappes.'
+Change: Skift
+'Set up': Opsæt
+'Your password': 'Din adgangskode'
+'Asked first': 'Spørges først'
+'Recovery codes': Gendannelseskoder
+'{n, plural, =0 {None left: create new ones now.} one {# code left.} other {# codes left.}}': '{n, plural, =0 {Ingen tilbage: opret nye nu.} one {# kode tilbage.} other {# koder tilbage.}}'
+'Create new codes? The old ones will stop working.': 'Opret nye koder? De gamle holder op med at virke.'
+'New codes': 'Nye koder'
+'Trusted browsers': 'Betroede browsere'
+'They do not ask for a code for 30 days.': 'De beder ikke om en kode i 30 dage.'
+'Forget all': 'Glem alle'
+'Mail applications still accept your password alone.': 'Mailapps accepterer stadig din adgangskode alene.'
+'They cannot ask for a code. Close this door: they will then need an application password, and those signed in with your password will stop working.': 'De kan ikke bede om en kode. Luk denne dør: så skal de bruge en app-adgangskode, og de, der er logget ind med din adgangskode, holder op med at virke.'
+'Protect mail applications': 'Beskyt mailapps'
+'Application passwords': App-adgangskoder
+'For Thunderbird, a phone, a printer… One per application: removing it disconnects only that one.': 'Til Thunderbird, en telefon, en printer … Én pr. app: fjerner du den, afbrydes kun den ene.'
+'Receive and send': 'Modtag og send'
+'Receive only': 'Kun modtagelse'
+'Send only': 'Kun afsendelse'
+'Disconnect {name}?': 'Afbryd {name}?'
+Application: App
+'e.g. Phone': 'fx Telefon'
+Allowed: Tilladt
+'Create a password': 'Opret en adgangskode'
+'Signed-in browsers': 'Browsere, der er logget ind'
+'This one': Denne
+'Sign out every other device?': 'Log ud overalt andre steder?'
+'Sign out everywhere else': 'Log ud overalt andre steder'
+'QR code to scan with the application': 'QR-kode, der skal scannes med appen'
+'Open your authenticator application (Aegis, Ente Auth, Google Authenticator, a password manager…).': 'Åbn din autentificeringsapp (Aegis, Ente Auth, Google Authenticator, en adgangskodemanager …).'
+'Scan this code, or': 'Scan denne kode, eller'
+'open it on this device': 'åbn den på denne enhed'
+'You can also type this key:': 'Du kan også skrive denne nøgle:'
+'Code shown by the application': 'Kode vist af appen'
+'Another address of yours': 'En anden af dine adresser'
+'Protect that mailbox well: whoever reads it can read the codes.': 'Beskyt den postkasse godt: den, der kan læse den, kan læse koderne.'
+'Phone number, with its country code': 'Telefonnummer med landekode'
+'It is used for these codes only.': 'Det bruges kun til disse koder.'
+'Send another code': 'Send en ny kode'
+'Send a code': 'Send en kode'
+'Code sent to {destination}': 'Kode sendt til {destination}'
+Verification: Bekræftelse
+'This code is not correct, or too old.': 'Denne kode er forkert eller for gammel.'
+'Type one of the recovery codes you kept.': 'Skriv en af de gendannelseskoder, du har gemt.'
+'Type the code shown by your authenticator application.': 'Skriv den kode, som din autentificeringsapp viser.'
+'A code was sent to {destination}.': 'En kode er sendt til {destination}.'
+'Recovery code': Gendannelseskode
+Code: Kode
+'Do not ask again on this browser for 30 days': 'Spørg ikke igen i denne browser i 30 dage'
+Verify: Bekræft
+'Use the authenticator application': 'Brug autentificeringsappen'
+'Get a code by mail': 'Få en kode via mail'
+'Get a code by SMS': 'Få en kode via SMS'
+'Use a recovery code': 'Brug en gendannelseskode'
+'Confirm it is you': 'Bekræft, at det er dig'
+'This page changes the security of your account: type your password again.': 'Denne side ændrer sikkerheden på din konto: skriv din adgangskode igen.'
+'Your password is not correct.': 'Din adgangskode er ikke korrekt.'
+'Too many tries. Wait 15 minutes.': 'For mange forsøg. Vent 15 minutter.'
+'A new code was sent.': 'En ny kode er sendt.'
+'Verification method added': 'Bekræftelsesmetode tilføjet'
+'Verification method removed': 'Bekræftelsesmetode fjernet'
+'Two-step verification is off': 'Totrinsbekræftelse er slået fra'
+'Mail applications now need their own password': 'Mailapps har nu brug for deres egen adgangskode'
+'Every browser will ask for a code again': 'Alle browsere beder om en kode igen'
+'Name the application.': 'Giv appen et navn.'
+'Remove application passwords you no longer use first.': 'Fjern først de app-adgangskoder, du ikke længere bruger.'
+'{name} can no longer connect': '{name} kan ikke længere oprette forbindelse'
+'Your other devices were signed out': 'Dine andre enheder blev logget ud'
+'{device} signed out': '{device} logget ud'
+'Password changed. Your other devices were signed out.': 'Adgangskoden er ændret. Dine andre enheder blev logget ud.'
+'Use another address than this account’s: you could not read the code before signing in.': 'Brug en anden adresse end denne kontos: du ville ikke kunne læse koden, før du er logget ind.'
+'Enter the number with its country code, such as +33 6 12 34 56 78.': 'Angiv nummeret med landekode, fx +33 6 12 34 56 78.'
+'Two-step verification is required here: add another method first.': 'Totrinsbekræftelse er påkrævet her: tilføj først en anden metode.'
+'Turn on two-step verification first.': 'Slå først totrinsbekræftelse til.'
+'Too many codes were sent. Try again later.': 'Der blev sendt for mange koder. Prøv igen senere.'
+'The code could not be sent. Try another method.': 'Koden kunne ikke sendes. Prøv en anden metode.'
+'Too many wrong codes. Try again in 15 minutes.': 'For mange forkerte koder. Prøv igen om 15 minutter.'
+'You were signed out from another device.': 'Din session blev afsluttet: fra en anden enhed eller efter en ændring af adgangskoden.'
+'{code} is your {name} code. Never share it.': '{code} er din {name}-kode. Del den aldrig.'
+'{code} is your {name} code': '{code} er din {name}-kode'
+"Your verification code for {address}:\n\n{code}\n\nIt works for 10 minutes. Never share it: nobody from {name} will ask for it.\nIf you did not try to sign in, someone knows your password: change it now.": |-
+    Din bekræftelseskode til {address}:
+
+    {code}
+
+    Den virker i 10 minutter. Del den aldrig: ingen fra {name} vil bede om den.
+    Hvis du ikke forsøgte at logge ind, kender nogen din adgangskode: skift den nu.
+"When: {date}\nFrom: {ip}, {browser}": |-
+    Hvornår: {date}
+    Fra: {ip}, {browser}
+'If it was not you, change your password in Settings › Security and sign out the other devices.': 'Hvis det ikke var dig, skift din adgangskode under Indstillinger › Sikkerhed, og log de andre enheder ud.'
+'Two-step verification changed': 'Totrinsbekræftelse ændret'
+'A verification method was added to your account: {method}.': 'En bekræftelsesmetode blev føjet til din konto: {method}.'
+'A verification method was removed from your account: {method}.': 'En bekræftelsesmetode blev fjernet fra din konto: {method}.'
+'New recovery codes': 'Nye gendannelseskoder'
+'New recovery codes were created for your account. The old ones no longer work.': 'Der blev oprettet nye gendannelseskoder til din konto. De gamle virker ikke længere.'
+'An administrator turned off two-step verification for your account. Turn it on again in Settings › Security.': 'En administrator har slået totrinsbekræftelse fra for din konto. Slå den til igen under Indstillinger › Sikkerhed.'
+'New application password': 'Ny app-adgangskode'
+'An application password was created: {name}.': 'Der blev oprettet en app-adgangskode: {name}.'
+'New sign-in to your account': 'Nyt login på din konto'
+'Your account was opened from a new device: {device}.': 'Din konto blev åbnet fra en ny enhed: {device}.'
+'Wrong verification codes': 'Forkerte bekræftelseskoder'
+'Someone knows your password and typed several wrong verification codes. If it was not you, change your password now.': 'Nogen kender din adgangskode og har skrevet flere forkerte bekræftelseskoder. Hvis det ikke var dig, skift din adgangskode nu.'
+'Your password was changed': 'Din adgangskode blev ændret'
+'The password of your account was changed.': 'Adgangskoden til din konto blev ændret.'
+'This code was already used: wait for the next one.': 'Denne kode er allerede brugt: vent på den næste.'
+Access: Adgang
+'Who can join, how accounts are protected, and what programs may do.': 'Hvem der kan tilmelde sig, hvordan konti beskyttes, og hvad programmer må gøre.'
+'Invitation link': Invitationslink
+'It creates one account, within 14 days. It will not be shown again.': 'Det opretter én konto inden for 14 dage. Det vises ikke igen.'
+'New accounts': 'Nye konti'
+'Administrators only': 'Kun administratorer'
+'With an invitation': 'Med en invitation'
+Everyone: Alle
+'Open registration attracts people who send spam: your server’s reputation is shared by all its users.': 'Åben tilmelding tiltrækker folk, der sender spam: din servers omdømme deles af alle dens brugere.'
+Optional: Valgfri
+'Required for administrators': 'Påkrævet for administratorer'
+'Required for everyone': 'Påkrævet for alle'
+'Public pages': 'Offentlige sider'
+'Home page': Startside
+'Presents the service to visitors. Otherwise they get the sign-in page.': 'Præsenterer tjenesten for besøgende. Ellers får de loginsiden.'
+'Let search engines list it': 'Lad søgemaskiner opføre den'
+'The home page and the documentation only, never mailboxes.': 'Kun startsiden og dokumentationen, aldrig postkasser.'
+'API and MCP': 'API og MCP'
+'Let users connect programs': 'Lad brugere forbinde programmer'
+'With tokens they create and can revoke, limited to what they allow.': 'Med tokens, de selv opretter og kan tilbagekalde, begrænset til det, de tillader.'
+'Requests per minute and account': 'Anmodninger pr. minut og konto'
+'Requests per day and account': 'Anmodninger pr. dag og konto'
+Invitations: Invitationer
+'Links work once invitations are allowed above.': 'Links virker, når invitationer er tilladt ovenfor.'
+Invitation: Invitation
+'Until {date}': 'Til {date}'
+Revoke: Tilbagekald
+'For whom': 'Til hvem'
+'For whom (a note for you)': 'Til hvem (en note til dig selv)'
+'Create a link': 'Opret et link'
+'Your data': 'Dine data'
+'Take everything with you, or leave.': 'Tag alt med dig, eller gå.'
+Export: Eksport
+'A ZIP archive with every message (.eml, readable by all mail programs), your contacts, labels and filters.': 'Et ZIP-arkiv med alle beskeder (.eml, kan læses af alle mailprogrammer), dine kontakter, etiketter og filtre.'
+'Download everything': 'Download alt'
+'Contacts only': 'Kun kontakter'
+'Free up space': 'Frigør plads'
+'Delete thousands of messages at once: by sender, by age, by size.': 'Slet tusindvis af beskeder på én gang: efter afsender, alder eller størrelse.'
+'Delete my account': 'Slet min konto'
+'Your account is managed by your mail provider.': 'Din konto administreres af din mailudbyder.'
+'Every message, contact and setting is erased and cannot be recovered.': 'Alle beskeder, kontakter og indstillinger slettes og kan ikke gendannes.'
+'Your address stops working, and nobody can ever register it again.': 'Din adresse holder op med at virke, og ingen kan nogensinde registrere den igen.'
+'Application passwords and API tokens stop at once.': 'App-adgangskoder og API-tokens stopper med det samme.'
+'You have {n, plural, one {# day} other {# days}} to change your mind: just sign in.': 'Du har {n, plural, one {# dag} other {# dage}} til at ombestemme dig: log ind, og vælg at beholde din konto.'
+'Account deletion': 'Sletning af konto'
+'This account will be deleted': 'Denne konto bliver slettet'
+'Everything will be erased on {date}.': 'Alt slettes den {date}.'
+'Keep my account': 'Behold min konto'
+'Your account is kept': 'Din konto beholdes'
+'The deletion of your account was cancelled.': 'Sletningen af din konto blev annulleret.'
+'Your account will be deleted': 'Din konto bliver slettet'
+'You asked to delete your account. Everything will be erased on {date}. To keep it, sign in before that day.': 'Du har bedt om at slette din konto. Alt slettes den {date}. Log ind inden da for at beholde den.'
+'Type your address to confirm the deletion.': 'Skriv din adresse for at bekræfte sletningen.'
+'This account administers the service. Remove it from the administrators first.': 'Denne konto administrerer tjenesten. Fjern den først fra administratorerne.'
+'You can export your data three times a day.': 'Du kan eksportere dine data tre gange om dagen.'
+'Choose a vCard file (.vcf) of 5 MB at most.': 'Vælg en vCard-fil (.vcf) på højst 5 MB.'
+'{n, plural, =0 {No new contact in this file} one {# contact imported} other {# contacts imported}}': '{n, plural, =0 {Ingen nye kontakter i denne fil} one {# kontakt importeret} other {# kontakter importeret}}'
+'Import or export': 'Importér eller eksportér'
+'Export all (vCard)': 'Eksportér alle (vCard)'
+'Import a vCard file': 'Importér en vCard-fil'
+Import: Importér
+'Turn off two-step verification for {address}? Make sure it is really its owner asking.': 'Slå totrinsbekræftelse fra for {address}? Sørg for, at det virkelig er ejeren, der beder om det.'
+'Turn off two-step verification': 'Slå totrinsbekræftelse fra'
+'Two-step verification is off for {address}': 'Totrinsbekræftelse er slået fra for {address}'
+'Cancel the deletion': 'Annullér sletningen'
+'Deleted on {date}': 'Slettet den {date}'
+'{address} is kept': '{address} beholdes'
+Developers: Udviklere
+'Connect programs and AI assistants to your mailbox.': 'Forbind programmer og AI-assistenter med din postkasse.'
+Documentation: Dokumentation
+'The API is turned off on this service.': 'API’et er slået fra på denne tjeneste.'
+'Token “{name}”': 'Token “{name}”'
+'Copy it now: it will not be shown again. Whoever has it can do what you allowed.': 'Kopiér det nu: det vises ikke igen. Den, der har det, kan gøre det, du har tilladt.'
+'API tokens': API-tokens
+'New token': 'Nyt token'
+'e.g. Backup script': 'fx Backupscript'
+'It may': 'Det må'
+Expires: Udløber
+'in {n} days': 'om {n} dage'
+never: aldrig
+'Create the token': 'Opret tokenet'
+'Connected applications': 'Tilsluttede apps'
+'No application is connected.': 'Ingen app er tilsluttet.'
+'AI assistants (MCP)': 'AI-assistenter (MCP)'
+'Give this address to an assistant that supports MCP (Claude, ChatGPT, Cursor…). It will ask for your permission here.': 'Giv denne adresse til en assistent, der understøtter MCP (Claude, ChatGPT, Cursor …). Den beder om din tilladelse her.'
+'Prefer reading and drafts: a malicious message could try to make an assistant act. Allow sending only to assistants that ask you each time.': 'Foretræk læsning og kladder: en ondsindet besked kan forsøge at få en assistent til at handle. Tillad kun afsendelse til assistenter, der spørger dig hver gang.'
+'Last used {date} from {ip}': 'Sidst brugt {date} fra {ip}'
+'Never used': 'Aldrig brugt'
+Expired: Udløbet
+'Expires on {date}': 'Udløber den {date}'
+'Never expires': 'Udløber aldrig'
+'Read messages and folders': 'Læse beskeder og mapper'
+'Organise: read state, labels, folders, Trash': 'Organisere: læsestatus, etiketter, mapper, Papirkurv'
+'Send messages in your name': 'Sende beskeder i dit navn'
+'Delete messages for good': 'Slette beskeder permanent'
+'Read contacts': 'Læse kontakter'
+'Change contacts': 'Ændre kontakter'
+'Give the token a name, and choose what it may do.': 'Giv tokenet et navn, og vælg, hvad det må.'
+'Remove tokens you no longer use first.': 'Fjern først de tokens, du ikke længere bruger.'
+'Connect an application': 'Tilslut en app'
+'{name} wants to access your mailbox': '{name} vil have adgang til din postkasse'
+'The access goes to a program on this computer ({host}).': 'Adgangen går til et program på denne computer ({host}).'
+'The access goes to {host}. The name above is what the application says of itself: continue only if you started this.': 'Adgangen går til {host}. Navnet ovenfor er det, appen selv oplyser: fortsæt kun, hvis det var dig, der startede dette.'
+'It will be able to': 'Den vil kunne'
+Sensitive: Følsomt
+'You can end this access at any time in Settings › Developers.': 'Du kan til enhver tid afslutte denne adgang under Indstillinger › Udviklere.'
+Refuse: Afvis
+Allow: Tillad
+'This application cannot be connected': 'Denne app kan ikke tilsluttes'
+'It did not identify itself correctly, or asked to be answered at an address it did not declare. Nothing was shared.': 'Den identificerede sig ikke korrekt eller bad om at få svar på en adresse, den ikke havde oplyst. Intet blev delt.'
+'New API token': 'Nyt API-token'
+'An API token was created for your account: {name} ({scopes}).': 'Der blev oprettet et API-token til din konto: {name} ({scopes}).'
+'Application connected': 'App tilsluttet'
+'An application was connected to your account: {name} ({scopes}).': 'En app blev tilsluttet din konto: {name} ({scopes}).'
+'Application disconnected': 'App afbrudt'
+'The access of {name} was used twice in a suspicious way. It was ended; connect the application again if you use it.': '{name}s adgang blev brugt to gange på mistænkelig vis. Den blev afsluttet; tilslut appen igen, hvis du bruger den.'
+'Using it': Brug
+'For developers': 'Til udviklere'
+'API reference': API-reference
+'Every operation of the API, with examples.': 'Alle API’ets operationer med eksempler.'
+Site: Websted
+API: API
+'Open my mailbox': 'Åbn min postkasse'
+'Create an account': 'Opret en konto'
+'Mail that stays yours': 'Post, der forbliver din'
+'Mail that stays yours.': 'Post, der forbliver din.'
+'A fast, private mailbox: search, clean-up of thousands of messages, two-step verification, your own themes, an API and an MCP server.': 'En hurtig, privat postkasse: søgning, oprydning af tusindvis af beskeder, totrinsbekræftelse, dine egne temaer, et API og en MCP-server.'
+'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.': 'En postkasse på {domain}, der åbner med det samme, ikke skjuler noget for dig og ikke fortæller noget om dig.'
+'The inbox: folders, messages, and an open conversation': 'Indbakken: mapper, beskeder og en åben samtale'
+'Eight thousand messages, one click.': 'Otte tusind beskeder, ét klik.'
+'See who fills your mailbox, unsubscribe, and delete everything from one sender, older than a year or larger than 5 MB. Changed your mind? Undo it, all of it.': 'Se, hvem der fylder din postkasse, afmeld, og slet alt fra én afsender, ældre end et år eller større end 5 MB. Fortrudt? Fortryd det hele.'
+'How to clean up': 'Sådan rydder du op'
+'The clean-up page: senders by number of messages': 'Oprydningssiden: afsendere efter antal beskeder'
+'Private, and you can check.': 'Privat, og du kan kontrollere det.'
+'Checked by the mail server, never stored. A copy of our database opens no mailbox.': 'Kun et fingeraftryk af den gemmes. En kopi af vores database åbner ingen postkasse.'
+'By application, mail or SMS, with recovery codes. Mail programs get their own passwords.': 'Via app, mail eller SMS, med gendannelseskoder. Mailprogrammer får deres egne adgangskoder.'
+Trackers: Sporere
+'Remote pictures stay hidden until you ask. Messages are shown in isolation, without scripts.': 'Eksterne billeder forbliver skjult, indtil du beder om dem. Beskeder vises isoleret, uden scripts.'
+Impostors: Bedragere
+'A mark when a sender is proved, a warning when they are not.': 'Et mærke, når en afsender er bekræftet, en advarsel, når de ikke er.'
+Leaving: Afsked
+'Export every message and contact, or delete your account, whenever you like.': 'Eksportér alle beskeder og kontakter, eller slet din konto, når du vil.'
+'On this site': 'På dette websted'
+'No advertising, no analytics, no file from another site.': 'Ingen reklamer, ingen analyse, ingen fil fra et andet websted.'
+'Your colours, your layout.': 'Dine farver, dit layout.'
+'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.': 'Lyse og mørke temaer, tre tætheder, læseruden hvor du vil have den, og en editor, så du kan lave dit eget tema, mens du ser det ændre sig.'
+'The theme editor with its live preview': 'Temaeditoren med live-forhåndsvisning'
+'Yours to program.': 'Op til dig at programmere.'
+'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.': 'Et REST API med smalle tokens, OAuth 2.1 til apps og en MCP-server, så AI-assistenter holder sig inden for de grænser, du sætter.'
+'Archive last year’s newsletters': 'Arkivér sidste års nyhedsbreve'
+Questions: Spørgsmål
+'Can I use my phone or Thunderbird?': 'Kan jeg bruge min telefon eller Thunderbird?'
+'Yes, any program that speaks IMAP and SMTP. Thunderbird finds the settings by itself; the documentation gives them for the others.': 'Ja, ethvert program, der taler IMAP og SMTP. Thunderbird finder indstillingerne selv; dokumentationen angiver dem til de andre.'
+'How do I get an address?': 'Hvordan får jeg en adresse?'
+'Create an account: choose a name and a password. Nothing else is asked.': 'Opret en konto: vælg et navn og en adgangskode. Der spørges ikke om mere.'
+'With an invitation link from someone who runs this service.': 'Med et invitationslink fra en, der driver denne tjeneste.'
+'From the people who run this service: they create the accounts.': 'Hos dem, der driver denne tjeneste: de opretter kontoerne.'
+'What happens if I lose my phone?': 'Hvad sker der, hvis jeg mister min telefon?'
+'Use one of your ten recovery codes, or another verification method. Without any, only an administrator can help, after making sure that it is you.': 'Brug en af dine ti gendannelseskoder eller en anden bekræftelsesmetode. Uden nogen af dem kan kun en administrator hjælpe, efter at have sikret sig, at det er dig.'
+'Can AI assistants read my mail?': 'Kan AI-assistenter læse min post?'
+'Only those you connect, for what you tick, until you end it. Nothing here reads your mail to train anything or show advertising.': 'Kun dem, du tilslutter, og kun det, du afkrydser, indtil du afslutter det. Intet her læser din post for at træne noget eller vise reklamer.'
+'Base address:': 'Basisadresse:'
+'Tokens and limits': 'Tokens og grænser'
+Scope: Omfang
+Request: Anmodning
+Response: Svar
+'On this page': 'På denne side'
+'You need an invitation. This link is wrong, was used, or has expired.': 'Du skal have en invitation. Dette link er forkert, er brugt eller er udløbet.'
+'Accounts are created by the people who run this service.': 'Konti oprettes af dem, der driver denne tjeneste.'
+'Your address': 'Din adresse'
+'Name shown to others (optional)': 'Navn vist for andre (valgfrit)'
+'Password again': 'Adgangskode igen'
+'Create my account': 'Opret min konto'
+'Already have one?': 'Har du allerede en?'
+'Use 3 to 30 letters, digits, dots or dashes.': 'Brug 3 til 30 bogstaver, cifre, punktummer eller bindestreger.'
+'This address is not available.': 'Denne adresse er ikke tilgængelig.'
+'Your password must not contain your address.': 'Din adgangskode må ikke indeholde din adresse.'
+'The two passwords are different.': 'De to adgangskoder er forskellige.'
+'Too many accounts were created from your network. Try again tomorrow.': 'Der blev oprettet for mange konti fra dit netværk. Prøv igen i morgen.'
+'Your account is ready: sign in.': 'Din konto er klar: log ind.'
+'The mail server is unavailable, try again in a moment.': 'Mailserveren er utilgængelig. Prøv igen om lidt.'
+'Set up two-step verification for your own account first.': 'Opsæt først totrinsbekræftelse for din egen konto.'
+Pages: Sider
+'Delete all ({n})': 'Slet alle ({n})'
+'Delete the {n} messages of {folder} for good? They cannot be recovered.': 'Slet de {n} beskeder i {folder} permanent? De kan ikke gendannes.'
+'Why {name}': 'Hvorfor {name}'
+'Nothing is final': 'Intet er endeligt'
+'Take back a message for 30 seconds after sending it. Undo a move, even of thousands of messages.': 'Tag en besked tilbage i 30 sekunder, efter du har sendt den. Fortryd en flytning, også af tusindvis af beskeder.'
+'You are not the product': 'Du er ikke produktet'
+'No advertising, no profile, no tracker. Nothing here reads your mail to sell you something.': 'Ingen reklamer, ingen profil, ingen sporere. Intet her læser din post for at sælge dig noget.'
+'Everything is at hand': 'Alt er ved hånden'
+'Read, answer and search without changing page. Common actions have a key.': 'Læs, svar og søg uden at skifte side. Almindelige handlinger har en tast.'
+'It looks the way you want': 'Det ser ud, som du vil have det'
+'Density, layout, themes: down to the last colour, with a live preview.': 'Tæthed, layout, temaer: ned til den sidste farve, med live-forhåndsvisning.'
+'It speaks to everything': 'Den taler med alt'
+'IMAP and SMTP for any program, an API for yours, MCP for AI assistants. You open each door, and you close it.': 'IMAP og SMTP til ethvert program, et API til dit eget, MCP til AI-assistenter. Du åbner hver dør, og du lukker den.'
+'You can leave': 'Du kan forlade os'
+'Every message and contact in one archive, in formats that all programs read. Or run it on your own server.': 'Alle beskeder og kontakter i ét arkiv, i formater som alle programmer kan læse. Eller kør det på din egen server.'
+'Write without losing your place.': 'Skriv uden at miste overblikket.'
+'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.': 'En ny besked åbner i et vindue, der følger dig fra mappe til mappe. Svar åbnes under beskeden. Kladder gemmer sig selv, mens du skriver, og hvis forbindelsen falder ud, mister du intet af det, du skrev.'
+'A message being written over the inbox': 'En besked, der skrives oven på indbakken'
+'Ready when you are.': 'Klar, når du er.'
+'Go to Contacts': 'Gå til Kontakter'
+Mailboxes: Postkasser
+'Open your other addresses here, each one apart: its own messages, contacts, labels, signature and theme. Nothing mixes.': 'Åbn dine andre adresser her, hver for sig: egne beskeder, kontakter, etiketter, signatur og tema. Intet blandes.'
+'Your mailbox on this service': 'Din postkasse på denne tjeneste'
+Open: Åbn
+'Beyond your plan': 'Ud over dit abonnement'
+'Disconnect {name}? Its contacts and settings here are erased; its messages stay at its provider.': 'Afbryd {name}? Dens kontakter og indstillinger her slettes, og dens beskeder modtages ikke længere her; dem hos udbyderen bliver.'
+'Add a mailbox': 'Tilføj en postkasse'
+'{n} of {max} mailboxes used.': '{n} af {max} postkasser brugt.'
+'Any provider with IMAP, or your own server.': 'Enhver udbyder med IMAP eller din egen server.'
+'Your plan includes {n, plural, =0 {no other mailbox} one {# other mailbox} other {# other mailboxes}}.': 'Dit abonnement omfatter {n, plural, =0 {ingen andre postkasser} one {# anden postkasse} other {# andre postkasser}}.'
+'See the plans': 'Se abonnementerne'
+'Bring everything here instead?': 'Vil du hellere flytte alt hertil?'
+'A transfer copies the messages of another mailbox into this one, once or continuously.': 'Modtag beskederne fra en anden postkasse i denne, én gang eller løbende.'
+Transfer: 'Modtag en anden postkasse'
+'Password of this mailbox': 'Adgangskode til denne postkasse'
+'Leave empty to keep it.': 'Lad feltet stå tomt for at beholde den.'
+'Encrypted with a key that only your password opens: it cannot be read from our servers while you are away.': 'Krypteret med en nøgle, som kun din adgangskode åbner: den kan ikke læses fra vores servere, mens du er væk.'
+'How it looks here': 'Sådan ser den ud her'
+'e.g. Work': 'fx Arbejde'
+Servers: Servere
+'User name': Brugernavn
+'Usually the whole address.': 'Normalt hele adressen.'
+'Receiving server (IMAP)': 'Indgående server (IMAP)'
+Port: Port
+'Sending server (SMTP)': 'Udgående server (SMTP)'
+Connect: Tilslut
+'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.': 'Denne udbyder accepterer kun sin egen loginside eller har ikke IMAP: den kan ikke tilsluttes for nu.'
+'This provider wants a password made for applications: create one in its security settings, and use it here.': 'Denne udbyder vil have en adgangskode lavet til apps: opret en i dens sikkerhedsindstillinger, og brug den her.'
+'{name} is connected': '{name} er tilsluttet'
+'{name} is no longer connected. Its messages stay at its provider.': '{name} er ikke længere tilsluttet. Dens beskeder bliver hos udbyderen.'
+'Enter the password of this mailbox.': 'Angiv adgangskoden til denne postkasse.'
+'This is your own mailbox.': 'Det er din egen postkasse.'
+'This mailbox is already connected.': 'Denne postkasse er allerede tilsluttet.'
+'Mailbox connected': 'Postkasse tilsluttet'
+'The mailbox {address} was connected to your account.': 'Postkassen {address} blev tilsluttet din konto.'
+'The server refused this password. Some providers want a password made for applications.': 'Serveren afviste denne adgangskode. Nogle udbydere vil have en adgangskode lavet til apps.'
+'The IMAP server does not answer. Check its name and port.': 'IMAP-serveren svarer ikke. Tjek dens navn og port.'
+'This server does not exist.': 'Denne server findes ikke.'
+'This server cannot be used.': 'Denne server kan ikke bruges.'
+'Enter the name of a server.': 'Angiv navnet på en server.'
+'IMAP uses port 993 or 143.': 'IMAP bruger port 993 eller 143.'
+'SMTP uses port 465 or 587.': 'SMTP bruger port 465 eller 587.'
+'This mailbox refused its password. Enter it again.': 'Denne postkasse afviste sin adgangskode. Angiv den igen.'
+'Your password was reset: enter the password of this mailbox again.': 'Din adgangskode blev nulstillet: angiv adgangskoden til denne postkasse igen.'
+'The server of this mailbox does not answer. Try again in a moment.': 'Denne postkasses server svarer ikke. Prøv igen om lidt.'
+'Enter the password': 'Angiv adgangskoden'
+'Try again': 'Prøv igen'
+'Back to my mailbox': 'Tilbage til min postkasse'
+'This mailbox has no sending server. Add one in Settings › Mailboxes.': 'Denne postkasse har ingen udgående server. Tilføj en under Indstillinger › Postkasser.'
+'Copy another mailbox into this one: folders, dates, read state. Nothing is deleted over there, and nothing is copied twice.': 'Kopiér en anden postkasse over i denne: mapper, datoer, læsestatus. Intet slettes derovre, og intet kopieres to gange.'
+'Transfers are not available on this service.': 'Modtagelse af en anden postkasse er ikke tilgængelig på denne tjeneste.'
+'New transfer': 'Modtag en anden postkasse'
+'Address of the other mailbox': 'Adressen på den anden postkasse'
+'Finished: {copied} copied, {skipped} already here': 'Færdig: {copied} kopieret, {skipped} var her allerede'
+Paused: 'Sat på pause'
+'Up to date. New messages arrive every {n} minutes.': 'Ajour. Nye beskeder ankommer {n, plural, one {hvert minut} other {hvert # minut}}.'
+Starting…: 'Starter …'
+'{seen} of {total}': '{seen} af {total}'
+Pause: Pause
+Stop: Stop
+Resume: Genoptag
+'What to bring': 'Hvad der skal med'
+'All of them': Alle
+'Of the last 3 months': 'Fra de seneste 3 måneder'
+'Of the last year': 'Fra det seneste år'
+'Of the last 3 years': 'Fra de seneste 3 år'
+'Label them with their address': 'Giv dem etiket med deres adresse'
+'To tell them apart, and find them all again.': 'For at kunne skelne dem og finde dem alle igen.'
+'Keep bringing new messages': 'Bliv ved med at hente nye beskeder'
+'Every 5 minutes, until you stop it.': 'Hvert 5. minut, indtil du stopper det.'
+'Bringing new messages continuously is part of another plan.': 'Løbende hentning af nye beskeder hører til et andet abonnement.'
+'A transfer works while you are away, so its passwords are kept encrypted on the server until it ends, then erased.': 'Beskeder modtages, mens du er væk, så adgangskoden opbevares forseglet på serveren, indtil du stopper, og slettes derefter.'
+'Start the transfer': 'Start overførslen'
+'Transfer started': 'Modtagelse startet'
+'A transfer of {address} into your mailbox was started.': 'Din postkasse modtager nu {address}.'
+'Transfer finished: {address}': '{address}: alt er modtaget'
+'{copied} messages of {address} were copied here; {skipped} were already here.': '{copied} beskeder fra {address} blev kopieret hertil; {skipped} var her allerede.'
+'Transfer stopped: {address}': '{address}: modtagelsen er stoppet'
+'The transfer of {address} stopped. Open Settings › Transfer to see why and resume it.': 'Modtagelsen af {address} er stoppet. Åbn Indstillinger › Modtag en anden postkasse for at se hvorfor og genoptage den.'
+'This mailbox is already being transferred.': 'Denne postkasse modtages allerede her.'
+'The source mailbox is no longer connected.': 'Kildepostkassen er ikke længere tilsluttet.'
+'Continuous transfers are not part of your plan any more.': 'Dit abonnement omfatter ikke længere denne løbende modtagelse.'
+'One of the mailboxes refused its password.': 'En af postkasserne afviste sin adgangskode.'
+'Your mailbox is full. Free some space, then resume.': 'Din postkasse er fuld. Frigør noget plads, og genoptag derefter.'
+'A server does not answer.': 'En server svarer ikke.'
+'A server does not answer. Trying again soon.': 'En server svarer ikke. Prøver igen snart.'
+Plan: Abonnement
+Plans: Abonnementer
+'What your account includes.': 'Hvad din konto omfatter.'
+'This service has no plans: everything is included.': 'Denne tjeneste har ingen abonnementer: alt er inkluderet.'
+'Payments are in test mode: no money is taken.': 'Betalinger er i testtilstand: der trækkes ingen penge.'
+'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.': 'Tak. Dit abonnement opdateres, så snart betalingen er bekræftet, normalt inden for et minut.'
+'Offered until {date}.': 'Gratis til {date}.'
+'Offered by the people who run this service.': 'Gives af dem, der driver denne tjeneste.'
+'Cancelled: it ends on {date}.': 'Annulleret: det slutter den {date}.'
+'The last payment was refused. Check your card.': 'Den seneste betaling blev afvist. Tjek dit kort.'
+'Next payment on {date}.': 'Næste betaling den {date}.'
+'Card, invoices, change of plan': 'Kort, fakturaer, skift af abonnement'
+'Keep my subscription': 'Behold mit abonnement'
+'Cancel the subscription': 'Opsig abonnementet'
+'Withdraw from the contract': 'Fortryd aftalen'
+'Change plan': 'Skift abonnement'
+'Payment is not open yet. Ask the people who run this service.': 'Betaling er endnu ikke åben. Spørg dem, der driver denne tjeneste.'
+Payment: Betaling
+'per year': 'pr. år'
+'per month': 'pr. måned'
+'I accept the': 'Jeg accepterer'
+'terms of sale': salgsbetingelserne
+', and ask for the service to start now. I can withdraw within 14 days.': ', og beder om, at tjenesten starter nu. Jeg kan fortryde inden for 14 dage.'
+'Subscribe and pay': 'Abonnér og betal'
+'Subscribed on': 'Abonnent siden'
+Effect: Virkning
+'Today. You are refunded by the same means within 14 days.': 'I dag. Du får pengene tilbage på samme måde inden for 14 dage.'
+'On {date}. You keep your plan until then; nothing more is taken.': 'Den {date}. Du beholder dit abonnement indtil da; der trækkes ikke mere.'
+'Your mailbox and messages stay. Other mailboxes beyond the free plan close, without being erased.': 'Din postkasse og dine beskeder bliver. Andre postkasser ud over det gratis abonnement lukkes, uden at blive slettet.'
+'Confirm the withdrawal': 'Bekræft fortrydelsen'
+'Notify the cancellation': 'Meddel opsigelsen'
+'Your cancellation is recorded. A confirmation was sent to your mailbox.': 'Din opsigelse er registreret. En bekræftelse er sendt til din postkasse.'
+'Your withdrawal is recorded. A confirmation was sent to your mailbox.': 'Din fortrydelse er registreret. En bekræftelse er sendt til din postkasse.'
+'Your subscription goes on.': 'Dit abonnement fortsætter.'
+'Accept the terms of sale to continue.': 'Accepter salgsbetingelserne for at fortsætte.'
+'Payment is not available.': 'Betaling er ikke tilgængelig.'
+'The payment service does not answer. Try again in a moment.': 'Betalingstjenesten svarer ikke. Prøv igen om lidt.'
+'This plan cannot be bought.': 'Dette abonnement kan ikke købes.'
+'No payment yet.': 'Ingen betaling endnu.'
+'No subscription.': 'Intet abonnement.'
+'Payment failed.': 'Betalingen mislykkedes.'
+'The 14 days to withdraw are over. You can cancel instead.': 'Fortrydelsesfristen på 14 dage er udløbet. Du kan i stedet opsige.'
+'Your subscription is cancelled': 'Dit abonnement er opsagt'
+'Your subscription will not be renewed. You keep your plan until {date}. This message confirms that we received your cancellation.': 'Dit abonnement fornys ikke. Du beholder dit abonnement indtil {date}. Denne besked bekræfter, at vi har modtaget din opsigelse.'
+'Your withdrawal was received': 'Din fortrydelse er modtaget'
+'You withdrew from your subscription. It is ended, and you will be refunded by the same means within 14 days. This message confirms that we received your request.': 'Du har fortrudt dit abonnement. Det er afsluttet, og du får pengene tilbage på samme måde inden for 14 dage. Denne besked bekræfter, at vi har modtaget din anmodning.'
+'Payment refused': 'Betaling afvist'
+'The payment of your subscription was refused. Check your card in Settings › Plan; it will be tried again.': 'Betalingen for dit abonnement blev afvist. Tjek dit kort under Indstillinger › Abonnement; den prøves igen.'
+'This account pays for its plan: change it in Stripe.': 'Denne konto betaler for sit abonnement: ændr det i Stripe.'
+'{size} of storage': '{size} lager'
+'{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}': '{n, plural, =0 {Ingen andre postkasser} one {# anden postkasse} other {# andre postkasser}}'
+'Continuous transfers': 'Løbende overførsler'
+'One-time transfers': Engangsoverførsler
+'API and AI assistants': 'API og AI-assistenter'
+'For one mailbox.': 'Til én postkasse.'
+'For several addresses, kept apart.': 'Til flere adresser, holdt adskilt.'
+'For those who live in their mail.': 'Til dem, der lever i deres post.'
+'What accounts include, and for how much.': 'Hvad konti omfatter, og til hvilken pris.'
+'Use plans': 'Brug abonnementer'
+'Without plans, every account can do everything.': 'Uden abonnementer kan alle konti alt.'
+Currency: Valuta
+'Stripe is connected, in test mode: no money is taken.': 'Stripe er tilsluttet i testtilstand: der trækkes ingen penge.'
+'Stripe is connected.': 'Stripe er tilsluttet.'
+'Stripe is not connected (STRIPE_SECRET_KEY): plans can only be given.': 'Stripe er ikke tilsluttet (STRIPE_SECRET_KEY): abonnementer kan kun gives.'
+'How to connect it': 'Sådan tilslutter du det'
+Monthly: Månedlig
+Yearly: Årlig
+Hidden: Skjult
+Default: Standard
+'On sale': 'Til salg'
+'No Stripe price': 'Ingen Stripe-pris'
+'No plan yet: turn plans on to get a start.': 'Intet abonnement endnu: slå abonnementer til for at få en start.'
+'New plan': 'Nyt abonnement'
+'Give a plan': 'Giv et abonnement'
+'None (free)': 'Ingen (gratis)'
+Until: Til
+Give: Giv
+given: givet
+cancelled: annulleret
+'Price per month ({currency}, tax included)': 'Pris pr. måned ({currency}, inkl. moms)'
+'Price per year ({currency}, tax included)': 'Pris pr. år ({currency}, inkl. moms)'
+'Stripe price, monthly': 'Stripe-pris, månedlig'
+'Stripe price, yearly': 'Stripe-pris, årlig'
+'Storage (MB)': 'Lager (MB)'
+'Other mailboxes': 'Andre postkasser'
+Order: Rækkefølge
+Highlighted: Fremhævet
+Offered: Tilbudt
+'Prices shown here must match those of Stripe, which takes the payment. A price change does not apply to current subscriptions.': 'De priser, der vises her, skal svare til dem hos Stripe, som tager imod betalingen. En prisændring gælder ikke for igangværende abonnementer.'
+'Unknown currency.': 'Ukendt valuta.'
+Legal: Juridisk
+'Who runs this service. These details complete the legal pages.': 'Hvem der driver denne tjeneste. Disse oplysninger supplerer de juridiske sider.'
+'See them': 'Se dem'
+'The texts are a serious start written for a French operator, not legal advice: have them read by a lawyer before opening the service or selling plans.': 'Teksterne er et seriøst udgangspunkt skrevet til en fransk operatør, ikke juridisk rådgivning: få en jurist til at læse dem, før du åbner tjenesten eller sælger abonnementer.'
+'Name of the person or company': 'Navn på personen eller virksomheden'
+'Legal form, capital, registration, VAT': 'Selskabsform, kapital, registrering, moms'
+'Postal address': Postadresse
+'Publication director': 'Ansvarlig udgiver'
+'Host: name, address, phone': 'Hosting: navn, adresse, telefon'
+'Consumer mediator: name, website': 'Forbrugermægler: navn, websted'
+'Law of the contract': 'Aftalens lovvalg'
+'One of these texts is too long.': 'En af disse tekster er for lang.'
+'The plan of this account does not include the API.': 'Denne kontos abonnement omfatter ikke API’et.'
+'Your account': 'Din konto'
+'Running the service': 'Drift af tjenesten'
+Help: Hjælp
+'Help centre': Hjælpecenter
+Product: Produkt
+Presentation: Præsentation
+'Move here': 'Modtag en anden postkasse'
+'What is new': Nyheder
+'Getting started': 'Kom i gang'
+'Solve a problem': 'Løs et problem'
+'Mail programs': Mailprogrammer
+Examples: Eksempler
+'Host it yourself': 'Host det selv'
+'Legal notice': 'Juridisk meddelelse'
+'Terms of use': Brugsvilkår
+Privacy: Privatliv
+Cookies: Cookies
+'Acceptable use': 'Acceptabel brug'
+'Terms of sale': Salgsbetingelser
+'Cancel a contract': 'Opsig en aftale'
+Withdraw: Fortryd
+'Search the documentation': 'Søg i dokumentationen'
+'Describe your problem, in your own words': 'Beskriv dit problem med dine egne ord'
+Answers: Svar
+'Guides, answers to common problems, API documentation.': 'Vejledninger, svar på almindelige problemer, API-dokumentation.'
+'How can we help?': 'Hvordan kan vi hjælpe?'
+'{n, plural, =0 {No answer} one {# answer} other {# answers}} for “{query}”': '{n, plural, =0 {Intet svar} one {# svar} other {# svar}} på “{query}”'
+'Try fewer words, or other ones. You can also browse the subjects below.': 'Prøv færre ord eller andre. Du kan også gennemse emnerne nedenfor.'
+'Or write to': 'Eller skriv til'
+'Common questions': 'Almindelige spørgsmål'
+'I cannot sign in': 'Jeg kan ikke logge ind'
+'I lost my phone': 'Jeg har mistet min telefon'
+'An expected message does not arrive': 'En forventet besked ankommer ikke'
+'Move my mail here': 'Flyt min post hertil'
+'Connect another mailbox': 'Tilslut en anden postkasse'
+'Use Thunderbird or a phone': 'Brug Thunderbird eller en telefon'
+'Delete thousands of messages': 'Slet tusindvis af beskeder'
+'Someone entered my account': 'Nogen er kommet ind på min konto'
+'Other pages': 'Andre sider'
+Previous: Forrige
+Next: Næste
+'for good': 'for evigt'
+'per month, paid yearly ({price})': 'pr. måned, betalt årligt ({price})'
+'My plan': 'Mit abonnement'
+Choose: Vælg
+'Create a free account': 'Opret en gratis konto'
+'Start free, upgrade later': 'Start gratis, opgradér senere'
+'A free mailbox, and plans for those who need more: storage, other mailboxes, transfers.': 'En gratis postkasse og abonnementer til dem, der har brug for mere: lager og andre postkasser.'
+'Free to use. Paid to do more.': 'Gratis at bruge. Betalt for at kunne mere.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.': 'Samme postkasse til alle: samme sikkerhed, samme privatliv, ingen reklamer. Abonnementer giver plads og postkasser.'
+'Prices include tax. 14 days to change your mind, fully refunded. Cancelled in two clicks.': 'Priserne er inkl. moms. 14 dage til at ombestemme dig, med fuld refusion. Opsiges med to klik.'
+'Payment is not open yet.': 'Betaling er endnu ikke åben.'
+'In detail': 'I detaljer'
+'Other mailboxes, each apart': 'Andre postkasser, hver for sig'
+'Transfer from another provider': 'Overførsel fra en anden udbyder'
+'Once or continuously': 'Én gang eller løbende'
+Once: 'Én gang'
+'Messages sent per hour': 'Beskeder sendt pr. time'
+'Yes': Ja
+'No': Nej
+'Two-step verification and application passwords': 'Totrinsbekræftelse og app-adgangskoder'
+'Clean-up, filters, labels, your own themes': 'Oprydning, filtre, etiketter, dine egne temaer'
+'Any mail program (IMAP, SMTP)': 'Ethvert mailprogram (IMAP, SMTP)'
+'Full export at any time': 'Fuld eksport når som helst'
+'No advertising, no trackers': 'Ingen reklamer, ingen sporere'
+'What happens when I reach my storage?': 'Hvad sker der, når jeg når min lagergrænse?'
+'You are warned before. Then new messages are refused until you free some room; nothing is erased.': 'Du får en advarsel først. Derefter afvises nye beskeder, indtil du frigør plads; intet slettes.'
+'And if I stop paying?': 'Og hvis jeg holder op med at betale?'
+'Your mailbox and messages stay, on the free plan. Other mailboxes beyond it close without being erased.': 'Din postkasse og dine beskeder bliver på det gratis abonnement. Andre postkasser ud over det lukkes, uden at blive slettet.'
+'Why can the free plan be generous?': 'Hvorfor kan det gratis abonnement være generøst?'
+'Messages are compressed on disk without any loss, so a mailbox takes less room than what it holds. And paid plans keep the service going, not advertising.': 'Beskeder komprimeres på disken uden tab, så en postkasse fylder mindre, end den rummer. Og betalte abonnementer holder tjenesten i gang, ikke reklamer.'
+'Who sees my card?': 'Hvem ser mit kort?'
+'Only Stripe, which takes the payment. Its number never reaches us.': 'Kun Stripe, som tager imod betalingen. Nummeret når aldrig til os.'
+'Withdraw within 14 days.': 'Fortryd inden for 14 dage.'
+'Cancel a subscription.': 'Opsig et abonnement.'
+'Withdraw from a contract': 'Fortryd en aftale'
+'Your request is recorded. A confirmation was sent to you.': 'Din anmodning er registreret. En bekræftelse er sendt til dig.'
+'Within 14 days of subscribing, without giving a reason.': 'Inden for 14 dage efter tilmelding, uden at angive en grund.'
+'It takes effect at the end of the paid period.': 'Det træder i kraft ved udgangen af den betalte periode.'
+'to do it at once, or send this form.': 'for at gøre det med det samme, eller send denne formular.'
+'Your name': 'Dit navn'
+'Address of the account': 'Kontoens adresse'
+'Where to confirm': 'Hvor skal det bekræftes'
+'Fill in every field.': 'Udfyld alle felter.'
+'Write to the people who run this service: their address is in the legal notice.': 'Skriv til dem, der driver denne tjeneste: deres adresse står i den juridiske meddelelse.'
+'The message could not be sent. Try again in a moment.': 'Beskeden kunne ikke sendes. Prøv igen om lidt.'
+'Your cancellation was received': 'Din opsigelse er modtaget'
+'Free, without a card. {size} to start.': 'Gratis, uden kort. {size} til at starte med.'
+'tracker, advertisement or file from another site': 'sporer, reklame eller fil fra et andet websted'
+'of your mail in one archive, whenever you like': 'af din post i ét arkiv, når du vil'
+'for your programs, API and MCP for the others': 'til dine programmer, API og MCP til de andre'
+'2 steps': '2 trin'
+'to open your account, and your keys stay yours': 'for at åbne din konto, og dine nøgler forbliver dine'
+'Several addresses. Never mixed.': 'Flere adresser. Aldrig blandet.'
+'Connect your work, your association, your own server. Each mailbox opens in its own space, with its own colour, contacts, signature and theme. You cannot answer from the wrong address: the space decides.': 'Forbind dit arbejde, din forening, din egen server. Hver postkasse åbner i sit eget område med sin egen farve, kontakter, signatur og tema. Du kan ikke svare fra den forkerte adresse: området afgør det.'
+'How spaces work': 'Sådan fungerer områder'
+'A connected mailbox in its own space, with its colour': 'En tilsluttet postkasse i sit eget område med sin farve'
+'Move in without losing anything.': 'Flyt ind uden at miste noget.'
+'Give the address of your current mailbox: messages, folders, dates and read state are copied while you do something else. Nothing is deleted over there. Keep it running, and new messages keep arriving.': 'Angiv adressen på din nuværende postkasse: beskeder, mapper, datoer og læsestatus kopieres, mens du laver noget andet. Intet slettes derovre. Lad den køre, så bliver nye beskeder ved med at komme.'
+'Servers are found by themselves.': 'Servere findes automatisk.'
+'Everything, or the last months.': 'Alt, eller de seneste måneder.'
+'That is all': 'Det var det hele'
+'A message tells you when it is done.': 'En besked fortæller dig, når den er færdig.'
+'Compare in detail': 'Sammenlign i detaljer'
+'terms of use': brugsvilkårene
+'and have read the': 'og har læst'
+'privacy policy': privatlivspolitikken
+'Accept the terms of use to continue.': 'Accepter brugsvilkårene for at fortsætte.'
+'{n} messages sent per hour': '{n, plural, one {# besked sendt pr. time} other {# beskeder sendt pr. time}}'
+'Messages weigh {stored} and take {disk} on disk, compressed without loss.': 'Beskeder vejer {stored} og fylder {disk} på disken, komprimeret uden tab.'
+'{n} % saved.': '{n} % sparet.'
+'Free some room': 'Frigør noget plads'
+'More storage': 'Mere lager'
+Free: Gratis
+'Unlock your messages': 'Lås dine beskeder op'
+'Your password was reset by someone else than you. Your messages are encrypted: whoever reset it cannot read them, and only you can open them.': 'Din adgangskode blev nulstillet af en anden end dig. Dine beskeder er krypteret: den, der nulstillede den, kan ikke læse dem, og kun du kan åbne dem.'
+'Recovery key, or former password': 'Gendannelsesnøgle eller tidligere adgangskode'
+Unlock: 'Lås op'
+'I have neither': 'Jeg har ingen af dem'
+'You can start again with new keys: you will receive and send as before, but the messages of until now will never be readable again, by anyone.': 'Du kan starte forfra med nye nøgler: du modtager og sender som før, men de hidtidige beskeder bliver aldrig læselige igen, af nogen.'
+'Give up the old messages': 'Opgiv de gamle beskeder'
+'Type your address to confirm.': 'Skriv din adresse for at bekræfte.'
+'This is neither your recovery key nor your former password.': 'Det er hverken din gendannelsesnøgle eller din tidligere adgangskode.'
+'New encryption keys': 'Nye krypteringsnøgler'
+'Your account has new encryption keys. Messages received before can no longer be read.': 'Din konto har fået nye krypteringsnøgler. Beskeder modtaget tidligere kan ikke længere læses.'
+'Messages unlocked': 'Beskeder låst op'
+'Your messages were unlocked after a change of password.': 'Dine beskeder blev låst op efter en ændring af adgangskoden.'
+'New recovery key': 'Ny gendannelsesnøgle'
+'A recovery key of your messages was created. A former one no longer works.': 'Der blev oprettet en gendannelsesnøgle til dine beskeder. En tidligere virker ikke længere.'
+'Recovery key of your messages': 'Gendannelsesnøgle til dine beskeder'
+'Write it down, away from this computer. If your password is ever reset, it is the only way to read your messages again. It will not be shown again.': 'Skriv den ned, væk fra denne computer. Hvis din adgangskode nogensinde nulstilles, er det den eneste måde at læse dine beskeder igen. Den vises ikke igen.'
+'Encryption of your messages': 'Kryptering af dine beskeder'
+'Each message is encrypted for you when it arrives. Only your password, your application passwords and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Hver besked krypteres til dig, når den ankommer. Kun din adgangskode, dine app-adgangskoder og din gendannelsesnøgle åbner dem: dem, der driver denne tjeneste, kan ikke læse dem, selv hvis de bliver bedt om det.'
+'How it works, and its limits': 'Sådan virker det, og dets grænser'
+'Create your recovery key now. Without it, a forgotten password means losing every message.': 'Opret din gendannelsesnøgle nu. Uden den betyder en glemt adgangskode, at du mister alle beskeder.'
+'Create a new recovery key? The former one will stop working.': 'Oprette en ny gendannelsesnøgle? Den tidligere holder op med at virke.'
+'Create my recovery key': 'Opret min gendannelsesnøgle'
+'Created on {date}': 'Oprettet den {date}'
+'Keep your recovery key safe, or a forgotten password means losing every message.': 'Opbevar din gendannelsesnøgle sikkert, ellers betyder en glemt adgangskode, at du mister alle beskeder.'
+'Create it': 'Opret den'
+'Their messages stay locked until they give their recovery key or former password.': 'Deres beskeder forbliver låst, indtil de angiver deres gendannelsesnøgle eller tidligere adgangskode.'
+locked: 'Dine beskeder er låst: lås dem op først.'
+'Send later': 'Send senere'
+'Snooze messages': 'Udsæt beskeder'
+'Misleading links': 'Vildledende links'
+'Write now, and choose the day and time your message leaves.': 'Skriv nu, og vælg dag og tidspunkt for afsendelsen.'
+'Put a message aside: it comes back to Inbox, unread, when you chose.': 'Læg en besked til side: den vender tilbage til Indbakke, ulæst, når du har valgt.'
+'A warning above messages whose links lead elsewhere than what they show.': 'En advarsel over beskeder, hvis links fører andre steder hen, end de viser.'
+'Choose a moment to come.': 'Vælg et tidspunkt i fremtiden.'
+'At most one year ahead.': 'Højst ét år frem.'
+'This evening': 'I aften'
+'Tomorrow morning': 'I morgen tidlig'
+'Monday morning': 'Mandag morgen'
+'At most {n} messages can wait.': 'Højst {n} beskeder kan vente.'
+'A message sent later is limited to {n} MB.': 'En besked, der sendes senere, er begrænset til {n} MB.'
+'This message cannot be read any more.': 'Denne besked kan ikke længere læses.'
+'A scheduled message was not sent': 'En planlagt besked blev ikke sendt'
+'A message you had scheduled could not be sent. You will find it in Scheduled.': 'En besked, du havde planlagt, kunne ikke sendes. Du finder den under Planlagt.'
+'Sending later is not available.': 'Send senere er ikke tilgængelig.'
+'Message scheduled': 'Besked planlagt'
+Beta: Beta
+'Another moment': 'Et andet tidspunkt'
+Schedule: Planlæg
+Scheduled: Planlagt
+'They leave by themselves, even when you are not here. Until then they are kept sealed on the server, which has to be able to send them.': 'De afsendes af sig selv, også når du ikke er her. Indtil da opbevares de forseglet på serveren, som skal kunne sende dem.'
+'Cancel sending': 'Annullér afsendelse'
+'Nothing is waiting. Choose “Send later” when you write a message.': 'Intet venter. Vælg “Send senere”, når du skriver en besked.'
+'Cancelled: the message is in Drafts.': 'Annulleret: beskeden ligger i Kladder.'
+'Too late: this message is leaving.': 'For sent: denne besked er ved at blive sendt.'
+'It may have left: look in Sent before sending it again.': 'Den er måske sendt: kig i Sendt, før du sender den igen.'
+done.snoozed: '{n, plural, one {# besked udsat} other {# beskeder udsat}}'
+Snooze: Udsæt
+'Snooze until': 'Udsæt til'
+folder.Snoozed: Udsat
+'Some links of this message lead elsewhere than what they show:': 'Nogle links i denne besked fører andre steder hen, end de viser:'
+'“{shown}” opens {real}': '“{shown}” åbner {real}'
+'The changes that matter, day by day.': 'De ændringer, der betyder noget, dag for dag.'
+New: Nyt
+Improved: Forbedret
+Fixed: Rettet
+Important: Vigtigt
+Dates: Datoer
+'Go to a date': 'Gå til en dato'
+'Nothing on the day you chose: these are the closest notes.': 'Intet på den dag, du valgte: her er de nærmeste noter.'
+'Nothing yet.': 'Intet endnu.'
+'There is something new': 'Der er noget nyt'
+'Release notes': Udgivelsesnoter
+'Short notes that every user can read, day by day.': 'Korte noter, som alle brugere kan læse, dag for dag.'
+'Show the notes of the software': 'Vis softwarens noter'
+'Those that come with each version, besides yours.': 'Dem, der følger med hver version, ud over dine.'
+'Your notes': 'Dine noter'
+'not shown yet': 'ikke vist endnu'
+'Delete this note?': 'Slet denne note?'
+'No note yet.': 'Ingen note endnu.'
+'New note': 'Ny note'
+'Change the note': 'Ret noten'
+'A date to come: shown from that day.': 'En kommende dato: vises fra den dag.'
+Kind: Art
+'Title in French': 'Titel på fransk'
+'Title in English': 'Titel på engelsk'
+'Description in French': 'Beskrivelse på fransk'
+'Description in English': 'Beskrivelse på engelsk'
+'Without English, the French text is shown to everyone.': 'Uden engelsk vises den franske tekst for alle.'
+Experimental: Eksperimentel
+'Experimental tools': 'Eksperimentelle værktøjer'
+'Still being tried out: they may change or go away. Turn on what you like.': 'De afprøves stadig: de kan ændre sig eller forsvinde. Slå til, hvad du kan lide.'
+'Your plan does not include these tools.': 'Dit abonnement omfatter ikke disse værktøjer.'
+'No experimental tool at the moment.': 'Intet eksperimentelt værktøj lige nu.'
+'Offered to the plans that include them. Each user can turn them on or off.': 'Tilbydes de abonnementer, der omfatter dem. Hver bruger kan slå dem til eller fra.'
+'Off for everyone': 'Slået fra for alle'
+'Available, off by default': 'Tilgængelig, slået fra som standard'
+'Available, on by default': 'Tilgængelig, slået til som standard'
+'With plans, hours, days and months are set in each plan; the limit per minute applies to all.': 'Med abonnementer fastsættes timer, dage og måneder i hvert abonnement; grænsen pr. minut gælder for alle.'
+'Requests per hour': 'Anmodninger pr. time'
+'Requests per month': 'Anmodninger pr. måned'
+'Requests per day': 'Anmodninger pr. dag'
+'API requests per hour': 'API-anmodninger pr. time'
+'API requests per day': 'API-anmodninger pr. dag'
+'API requests per month': 'API-anmodninger pr. måned'
+'Mailboxes received continuously': 'Løbende modtagne postkasser'
+'Mailboxes received here continuously': 'Postkasser, der modtages her løbende'
+'{size} of storage, encrypted': '{size} lager, krypteret'
+'{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}': '{n, plural, one {# postkasse modtages her løbende} other {# postkasser modtages her løbende}}'
+'API: {hour} requests per hour, {day} per day, {month} per month': 'API: {hour} anmodninger pr. time, {day} pr. dag, {month} pr. måned'
+'Copy of another mailbox, once': 'Kopi af en anden postkasse, én gang'
+Unlimited: Ubegrænset
+'Messages encrypted: not even we can read them': 'Gemte beskeder er krypteret: ikke engang vi kan læse dem'
+'Back to administration': 'Tilbage til administration'
+'Back to settings': 'Tilbage til indstillinger'
+'Back to contacts': 'Tilbage til kontakter'
+'Back to help': 'Tilbage til hjælp'
+'Move all to Trash ({n})': 'Flyt alle til Papirkurv ({n})'
+'Move the {n} messages of {folder} to Trash?': 'Flyt de {n} beskeder i {folder} til Papirkurv?'
+'Only Trash can be emptied.': 'Kun Papirkurv kan tømmes.'
+'Keep receiving its messages here': 'Bliv ved med at modtage dens beskeder her'
+'New messages arrive every 2 minutes, until you stop it.': 'Nye beskeder ankommer hvert 2. minut, indtil du stopper det.'
+'Your plan already receives {n, plural, one {# mailbox} other {# mailboxes}} continuously: this one will be copied once.': 'Dit abonnement modtager allerede {n, plural, one {# postkasse} other {# postkasser}} løbende: denne kopieres én gang.'
+'Connect and receive': 'Tilslut og modtag'
+'Receive from another mailbox': 'Modtag en anden postkasse'
+'Connect a mailbox': 'Tilslut en postkasse'
+'Connect another mailbox: what it holds is copied here, and its new messages keep arriving. Nothing is deleted over there, and nothing is copied twice.': 'Tilslut en anden postkasse: det, den indeholder, kopieres hertil, og nye beskeder bliver ved med at komme. Intet slettes derovre, og intet kopieres to gange.'
+'For one mailbox, and one more.': 'Til én postkasse og én til.'
+'No other mailbox': 'Ingen anden postkasse'
+'At most {n} requests': 'Højst {n} anmodninger'
+'Sign in with a passkey': 'Log ind med en adgangsnøgle'
+'Use a passkey': 'Brug en adgangsnøgle'
+Passkeys: Adgangsnøgler
+'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.': 'Log ind med dit fingeraftryk, dit ansigt eller din enheds kode, uden adgangskode. Den låser også dine krypterede beskeder op.'
+'How it works': 'Sådan virker det'
+'used on {date}': 'brugt den {date}'
+'never used': 'aldrig brugt'
+'Remove this passkey?': 'Fjerne denne adgangsnøgle?'
+'Name of the passkey': 'Adgangsnøglens navn'
+'Name: my phone, my laptop…': 'Navn: min telefon, min bærbare …'
+'Create a passkey': 'Opret en adgangsnøgle'
+'Passkey created': 'Adgangsnøgle oprettet'
+'Passkey removed': 'Adgangsnøgle fjernet'
+'New passkey': 'Ny adgangsnøgle'
+'A passkey was added to your account. It signs in without your password.': 'En adgangsnøgle blev føjet til din konto. Den logger ind uden din adgangskode.'
+'A passkey was removed from your account.': 'En adgangsnøgle blev fjernet fra din konto.'
+'You have too many passkeys: remove one first.': 'Du har for mange adgangsnøgler: fjern en først.'
+'This passkey was refused.': 'Denne adgangsnøgle blev afvist.'
+'This passkey is already known.': 'Denne adgangsnøgle er allerede kendt.'
+'This passkey is not known here: it may have been removed.': 'Denne adgangsnøgle er ikke kendt her: den kan være fjernet.'
+'This passkey cannot open your messages any more: sign in with your password and create it again.': 'Denne adgangsnøgle kan ikke længere åbne dine beskeder: log ind med din adgangskode, og opret den igen.'
+'This took too long. Try again.': 'Det tog for lang tid. Prøv igen.'
+'This passkey is of another account.': 'Denne adgangsnøgle hører til en anden konto.'
+'Passkeys are not available.': 'Adgangsnøgler er ikke tilgængelige.'
+'Your messages are locked: unlock them first.': 'Dine beskeder er låst: lås dem op først.'
+'This account is closed or suspended.': 'Denne konto er lukket eller suspenderet.'
+Included: Inkluderet
+'Not included': 'Ikke inkluderet'
+Explanation: Forklaring
+'Room for your messages and their attachments. They are compressed and encrypted for you alone.': 'Plads til dine beskeder og deres vedhæftede filer. De komprimeres og krypteres kun til dig.'
+'Open your other addresses (Gmail, work…) here, each in its own space with its contacts and settings.': 'Åbn dine andre adresser (Gmail, arbejde …) her, hver i sit eget område med sine kontakter og indstillinger.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving every 2 minutes.': 'Beskederne fra en anden postkasse kopieres over i denne, og nye bliver ved med at komme hvert 2. minut.'
+'A limit against abuse: ordinary use never reaches it.': 'En grænse mod misbrug: almindelig brug når den aldrig.'
+'For developers and AI assistants: how many times programs can ask your mailbox for something.': 'Til udviklere og AI-assistenter: hvor mange gange programmer kan bede din postkasse om noget.'
+'The same, over 24 hours. Every answer of the API says what is left.': 'Det samme over 24 timer. Hvert svar fra API’et angiver, hvad der er tilbage.'
+'The same, over 30 days.': 'Det samme over 30 dage.'
+'New tools before everyone else: send later, snooze, warning on misleading links. Each one is turned on or off in the settings.': 'Nye værktøjer før alle andre: send senere, udsæt, advarsel om vildledende links. Hvert enkelt slås til eller fra i indstillingerne.'
+'To move here: folders, dates and read state are kept. As many times as you like.': 'Til at flytte hertil: mapper, datoer og læsestatus bevares. Så mange gange du vil.'
+'Each message is encrypted when it arrives. Only your password, your passkeys and your recovery key open it.': 'Hver besked krypteres, når den ankommer. Kun din adgangskode, dine adgangsnøgler og din gendannelsesnøgle åbner den.'
+'Passkeys, two-step verification, application passwords': 'Adgangsnøgler, totrinsbekræftelse, app-adgangskoder'
+'Sign in without a password, ask for a code besides it, and give each mail program its own password.': 'Log ind uden adgangskode, bed om en kode ved siden af den, og giv hvert mailprogram sin egen adgangskode.'
+'Sort by itself what arrives, delete thousands of messages at once, and choose or make your colours.': 'Sortér automatisk det, der ankommer, slet tusindvis af beskeder på én gang, og vælg eller lav dine farver.'
+'Thunderbird, Apple Mail, Outlook, K-9…: your mailbox works in all of them.': 'Thunderbird, Apple Mail, Outlook, K-9 …: din postkasse virker i dem alle.'
+'Download your messages, contacts and settings in open formats, whenever you want.': 'Download dine beskeder, kontakter og indstillinger i åbne formater, når du vil.'
+'Nothing is sold or analysed, and images that spy on you are blocked.': 'Intet sælges eller analyseres, og billeder, der udspionerer dig, blokeres.'
+'Passkeys do not work on an IP address. On this computer, open:': 'Adgangsnøgler virker ikke på en IP-adresse. På denne computer, åbn:'
+'Your messages': 'Dine beskeder'
+'Encrypted for you on arrival. We cannot read or retrieve them, even if asked to.': 'Krypteret til dig ved ankomsten. Vi kan ikke læse eller hente dem, selv hvis vi bliver bedt om det.'
+'Your finger or your face opens your mailbox, and a fake site gets nothing.': 'Dit fingeraftryk eller dit ansigt åbner din postkasse, og et falsk websted får intet.'
+'Back to home': 'Tilbage til startsiden'
+'Temporary password of {address}': 'Midlertidig adgangskode til {address}'
+'Give it to its owner by a safe way. It will not be shown again.': 'Giv den til ejeren på en sikker måde. Den vises ikke igen.'
+'To read their messages, they will need their recovery key, their former password or a passkey.': 'For at læse deres beskeder skal de bruge deres gendannelsesnøgle, deres tidligere adgangskode eller en adgangsnøgle.'
+'Will be deleted on {date}': 'Slettes den {date}'
+'See my plan': 'Se mit abonnement'
+'No account has this address.': 'Ingen konto har denne adresse.'
+'Accounts have this plan: give them another one first, or hide it.': 'Konti har dette abonnement: giv dem et andet først, eller skjul det.'
+'This is the plan of accounts without another: it stays.': 'Dette er abonnementet for konti uden et andet: det bliver.'
+'Plan deleted': 'Abonnement slettet'
+'Delete the plan {name}?': 'Slette abonnementet {name}?'
+'Delete this plan': 'Slet dette abonnement'
+'You can start again with new keys: you will receive and send as before, but the messages of until now leave your mailbox and will never be readable again, by anyone.': 'Du kan starte forfra med nye nøgler: du modtager og sender som før, men de hidtidige beskeder forlader din postkasse og bliver aldrig læselige igen, af nogen.'
+'Each message is encrypted for you when it arrives. Only your password, your passkeys, your application passwords and tokens, and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Hver besked krypteres til dig, når den ankommer. Kun din adgangskode, dine adgangsnøgler, dine app-adgangskoder og tokens og din gendannelsesnøgle åbner dem: dem, der driver denne tjeneste, kan ikke læse dem, selv hvis de bliver bedt om det.'
+'Write it down, away from this computer. If your password is ever reset, it opens your messages again; otherwise only your former password or a passkey can. It will not be shown again.': 'Skriv den ned, væk fra denne computer. Hvis din adgangskode nogensinde nulstilles, åbner den dine beskeder igen; ellers kan kun din tidligere adgangskode eller en adgangsnøgle det. Den vises ikke igen.'
+'Each message is encrypted when it arrives. Only you can open it, with your password, a passkey or your recovery key. The help says what this does not cover.': 'Hver besked krypteres, når den ankommer. Kun du kan åbne den, med din adgangskode, en adgangsnøgle eller din gendannelsesnøgle. Hjælpen forklarer, hvad dette ikke dækker.'
+'Still to do': 'Mangler stadig'
+'Complete the legal details: visitors see gaps in the legal pages.': 'Udfyld de juridiske oplysninger: besøgende ser huller på de juridiske sider.'
+'Give a support address: people who are stuck have nobody to write to.': 'Angiv en supportadresse: folk, der sidder fast, har ingen at skrive til.'
+'Outgoing mail is off: check the DNS records, then allow it.': 'Udgående post er slået fra: tjek DNS-records, og tillad den derefter.'
+'Add to contacts': 'Føj til kontakter'
+'Not known, searched as words: {list}': 'Ikke kendt, søgt som ord: {list}'
+Without: Uden
+Either: Enten
+'You already have a token with this name.': 'Du har allerede et token med dette navn.'
+Requests: Anmodninger
+'For the account as a whole, whatever the number of tokens.': 'For kontoen som helhed, uanset antallet af tokens.'
+'Limits of my plan': 'Mit abonnements grænser'
+'This minute': 'Dette minut'
+'This hour': 'Denne time'
+'Over 24 hours': 'Over 24 timer'
+'Over 30 days': 'Over 30 dage'
+'Revoke {name}? What uses it stops at once.': 'Tilbagekalde {name}? Det, der bruger det, stopper med det samme.'
+'All pages': 'Alle sider'
+done.changed: '{n, plural, one {# besked ændret} other {# beskeder ændret}}'
+'Draft moved to Trash': 'Kladde flyttet til Papirkurv'
+'Go to the content': 'Gå til indholdet'
+'Other messages being written': 'Andre beskeder under skrivning'
+'This message was moved or deleted.': 'Denne besked blev flyttet eller slettet.'
+'You started an answer to this message.': 'Du er begyndt på et svar til denne besked.'
+'Go on writing': 'Skriv videre'
+'Your automatic reply is on.': 'Dit automatiske svar er slået til.'
+'back on {date}': 'tilbage den {date}'
+'Block {address}? Its messages will go to Junk.': 'Blokere {address}? Dens beskeder havner i Uønsket post.'
+'Create your recovery key: without it, a forgotten password means losing every message.': 'Opret din gendannelsesnøgle: uden den betyder en glemt adgangskode, at du mister alle beskeder.'
+Manage: Administrér
+'Without the sign /': 'Uden tegnet /'
+'Close menus, clear the selection': 'Luk menuer, ryd markeringen'
+'In the list, they act on the lines selected, else on the one pointed at.': 'I listen virker de på de markerede linjer, ellers på den, der peges på.'
+Daylight: Dagslys
+Paper: Papir
+Meadow: Eng
+Midnight: Midnat
+Slate: Skifer
+Aurora: Nordlys
+'Unknown device': 'Ukendt enhed'
+name@example.org: name@example.org
+'And its limits': 'Og dens grænser'
+'What encryption covers, and what it does not': 'Hvad kryptering dækker, og hvad den ikke dækker'
+'Encrypted for you on arrival. We cannot read or retrieve those stored, even if asked to.': 'Krypteret til dig ved ankomsten. Vi kan ikke læse eller hente dem, der er gemt, selv hvis vi bliver bedt om det.'
+'Put a message aside: it comes back to Inbox, unread, when you chose, while the mailbox is open here.': 'Læg en besked til side: den vender tilbage til Indbakke, ulæst, når du har valgt, mens postkassen er åben her.'
+'Use 3 to 30 letters without accents, digits, dots or dashes.': 'Brug 3 til 30 bogstaver uden accenter, cifre, punktummer eller bindestreger.'
+'Letters without accents, digits, dots or dashes.': 'Bogstaver uden accenter, cifre, punktummer eller bindestreger.'
+'Create the account first: your plan is offered right after you sign in.': 'Opret først kontoen: dit abonnement tilbydes lige efter, du har logget ind.'
+'Nobody can give it back to you: your messages are encrypted with it. You will be offered a recovery key.': 'Ingen kan give den tilbage til dig: dine beskeder er krypteret med den. Du får tilbudt en gendannelsesnøgle.'
+'Sign in to open this page.': 'Log ind for at åbne denne side.'
+'Forgotten password?': 'Glemt adgangskode?'
+'I forgot my password': 'Jeg har glemt min adgangskode'
+'{n} others': '{n} andre'
+recovery-key: recovery-key
+'Save as a file': 'Gem som fil'
+'I have kept it somewhere safe.': 'Jeg har gemt den et sikkert sted.'
+Done: Færdig
+'Delete the recovery key? A forgotten password would then lose every message.': 'Slette gendannelsesnøglen? En glemt adgangskode vil så betyde, at du mister alle beskeder.'
+'Delete the recovery key': 'Slet gendannelsesnøglen'
+'Recovery key deleted': 'Gendannelsesnøgle slettet'
+'The recovery key of your messages was deleted.': 'Gendannelsesnøglen til dine beskeder blev slettet.'
+'Why this page, and what to do': 'Hvorfor denne side, og hvad du skal gøre'
+'Offered until {date}. After that, your account has the free plan: nothing is erased.': 'Gratis til {date}. Derefter har din konto det gratis abonnement: intet slettes.'
+'You pay for no subscription: there is nothing to end.': 'Du betaler ikke for noget abonnement: der er intet at afslutte.'
+'to be checked: ': 'skal kontrolleres: '
+'Create it at {site}': 'Opret den på {site}'
+'Welcome: four things to start well': 'Velkommen: fire ting, så du kommer godt i gang'
+'Bring my old messages here': 'Flyt mine gamle beskeder hertil'
+'Write my name and signature': 'Skriv mit navn og min signatur'
+'Read my mail on my phone': 'Læs min post på min telefon'
+'Put this away': 'Læg dette væk'
+'Block this sender? Its messages will go to Junk.': 'Blokere denne afsender? Dens beskeder havner i Uønsket post.'
+audit.account.create: 'Konto oprettet'
+audit.account.password: 'Adgangskode nulstillet'
+audit.account.disable: 'Konto suspenderet'
+audit.account.enable: 'Konto aktiv igen'
+audit.account.quota: 'Lager ændret'
+audit.account.delete: 'Konto slettet'
+audit.account.delete_request: 'Sletning anmodet'
+audit.account.delete_cancel: 'Sletning annulleret'
+audit.account.reset_2fa: 'Totrinsbekræftelse fjernet'
+audit.account.register: 'Konto registreret'
+audit.access.update: 'Adgang ændret'
+audit.invitation.create: 'Invitation oprettet'
+audit.invitation.revoke: 'Invitation tilbagekaldt'
+audit.blocklist.add: 'Afsender blokeret'
+audit.blocklist.remove: 'Blokering af afsender fjernet'
+audit.server.settings: 'Mailserver ændret'
+audit.instance.branding: 'Branding ændret'
+audit.legal.update: 'Juridiske oplysninger ændret'
+audit.plans.settings: 'Abonnementsindstillinger ændret'
+audit.plan.save: 'Abonnement ændret'
+audit.plan.delete: 'Abonnement slettet'
+audit.plan.give: 'Abonnement givet'
+audit.news.save: 'Note gemt'
+audit.news.delete: 'Note slettet'
+audit.keys.restart: 'Nye krypteringsnøgler'
+audit.billing.cancel: 'Abonnement opsagt'
+audit.billing.resume: 'Abonnement genoptaget'
+audit.billing.withdraw: 'Aftale fortrudt'
+'Used ({n})': 'Brugt ({n})'
+'Used by {address}': 'Brugt af {address}'
+Day: Dag
+'Download (CSV)': 'Download (CSV)'
+'{name} on {domain}.': '{name} på {domain}.'
+'Take the plan of {address} away?': 'Fjerne abonnementet fra {address}?'
+'Take away': Fjern
+'This person has a recovery key.': 'Denne person har en gendannelsesnøgle.'
+'This person has no recovery key: warn them first.': 'Denne person har ingen gendannelsesnøgle: advar dem først.'
+'Note saved': 'Note gemt'
+'Delete the note “{title}”?': 'Slette noten “{title}”?'
+'Plain text: no bold, no links; new lines are kept.': 'Ren tekst: ingen fed skrift, ingen links; linjeskift bevares.'
+'New features before everyone else, while they are being finished. Each one is turned on or off in the settings.': 'Nye funktioner før alle andre, mens de gøres færdige. Hver enkelt slås til eller fra i indstillingerne.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving. The more often it looks, the sooner they are here.': 'Beskederne fra en anden postkasse kopieres over i denne, og nye bliver ved med at komme. Jo oftere den kigger, jo før er de her.'
+'{n, plural, one {# more address} other {# more addresses}} on this service': '{n, plural, one {# adresse mere} other {# adresser mere}} på denne tjeneste'
+'More addresses on this service': 'Flere adresser på denne tjeneste'
+'Addresses of yours besides the main one, for shops, work or lists. All arrive in the same mailbox, and you can write from each.': 'Adresser, du har ud over hovedadressen, til butikker, arbejde eller lister. Alle ankommer i den samme postkasse, og du kan skrive fra hver af dem.'
+'{n, plural, one {# mailbox received here} other {# mailboxes received here}}, {m, plural, one {every minute} other {every # minutes}}': '{n, plural, one {# postkasse modtages her} other {# postkasser modtages her}}, {m, plural, one {hvert minut} other {hvert # minut}}'
+'{n, plural, one {# filter} other {# filters}}': '{n, plural, one {# filter} other {# filtre}}'
+'Rules that sort by themselves what arrives: folder, label, star, forward.': 'Regler, der selv sorterer det, der ankommer: mappe, etiket, stjerne, videresendelse.'
+'They arrive': 'De ankommer'
+'{m, plural, one {every minute} other {every # minutes}}': '{m, plural, one {hvert minut} other {hvert # minut}}'
+'How can the free plan be free?': 'Hvordan kan det gratis abonnement være gratis?'
+'It is enough for one mailbox, with the same security as the others. Paid plans keep the service going, not advertising.': 'Det er nok til én postkasse med samme sikkerhed som de andre. Betalte abonnementer holder tjenesten i gang, ikke reklamer.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room, addresses and mailboxes.': 'Samme postkasse til alle: samme sikkerhed, samme privatliv, ingen reklamer. Abonnementer giver plads, adresser og postkasser.'
+'For one mailbox, simply.': 'Til én postkasse, helt enkelt.'
+'Minutes between two receptions': 'Minutter mellem to hentninger'
+'Other addresses': 'Andre adresser'
+'New messages keep arriving, until you stop it.': 'Nye beskeder bliver ved med at komme, indtil du stopper det.'
+'Your plan has no room for another filter.': 'Dit abonnement har ikke plads til endnu et filter.'
+'Your plan has no room for another address.': 'Dit abonnement har ikke plads til endnu en adresse.'
+'{address} no longer receives': '{address} modtager ikke længere'
+'New address': 'Ny adresse'
+'The address {address} was added to your account.': 'Adressen {address} blev føjet til din konto.'
+'{address} is yours': '{address} er din'
+Addresses: Adresser
+'Other addresses of yours: one for shops, one for work… All arrive in this mailbox, and you can write from each. One that gets too much mail can be given up.': 'Andre adresser, du har: én til butikker, én til arbejde … Alle ankommer i denne postkasse, og du kan skrive fra hver af dem. En, der får for meget post, kan opgives.'
+'Your main address': 'Din hovedadresse'
+'Since {date}': 'Siden {date}'
+'Receives only: beyond your plan': 'Modtager kun: ud over dit abonnement'
+'Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.': 'Opgive {address}? Post sendt til den afvises, og ingen kan nogensinde tage den igen, ikke engang dig.'
+'Give up': Opgiv
+'What for (a note for you)': 'Hvad den skal bruges til (en note til dig selv)'
+'Create the address': 'Opret adressen'
+'{n} of {max} addresses used.': '{n} af {max} adresser brugt.'
+'All the addresses of your plan are used.': 'Alle adresserne i dit abonnement er brugt.'
+'Your plan has one address.': 'Dit abonnement har én adresse.'
+'Its messages are copied into this mailbox, then new ones keep arriving by themselves: everything in one place.': 'Dens beskeder kopieres til denne postkasse, og derefter bliver nye ved med at komme af sig selv: alt samlet ét sted.'
+'How long before a new message of those mailboxes shows here. The shorter, the sooner you see it.': 'Hvor lang tid der går, før en ny besked fra de postkasser vises her. Jo kortere, jo før ser du den.'
+'Room for your messages and their attachments. They are compressed without any loss, so more fits.': 'Plads til dine beskeder og deres vedhæftede filer. De komprimeres uden tab, så der er plads til mere.'
+'How often they are checked': 'Hvor ofte de tjekkes'
+'Clean-up, labels, your own themes': 'Oprydning, etiketter, dine egne temaer'
+'Delete thousands of messages at once, group others by subject, and choose or make your colours.': 'Slet tusindvis af beskeder på én gang, gruppér andre efter emne, og vælg eller lav dine farver.'
+'What another mailbox holds is copied into this one, then its new messages keep arriving by themselves. The plan says how often it is checked.': 'Det, en anden postkasse indeholder, kopieres over i denne, og derefter bliver nye beskeder ved med at komme af sig selv. Abonnementet angiver, hvor ofte den tjekkes.'
+'How much can be spread over a day, whatever the hour. Every answer says what is left.': 'Hvor meget der kan fordeles over et døgn, uanset tidspunkt. Hvert svar angiver, hvad der er tilbage.'
+'The total over 30 days, for regular jobs such as a nightly backup.': 'Det samlede antal over 30 dage til regelmæssige opgaver som en natlig backup.'
+'Help pages and legal texts are shown in English in this language.': 'Hjælpesider og juridiske tekster vises på engelsk på dette sprog.'
+'This account is suspended. Write to the administrator of this server to know why.': 'Denne konto er suspenderet. Skriv til administratoren af denne server for at få at vide hvorfor.'
+'This address is not one of ours.': 'Denne adresse er ikke en af vores.'
+'Always for {address}': 'Altid for {address}'
+'Senders whose images always load': 'Afsendere, hvis billeder altid indlæses'
+'Untick a sender and save to hide their images again.': 'Fjern markeringen ved en afsender, og gem for at skjule deres billeder igen.'
+Templates: Skabeloner
+'Texts you write often: directions, an answer to a common question, a polite no. Put one into a message with the template button of the compose window.': 'Tekster, du ofte skriver: vejbeskrivelser, et svar på et almindeligt spørgsmål, et høfligt nej. Indsæt en i en besked med skabelonknappen i skrivevinduet.'
+'Edit the template': 'Rediger skabelonen'
+'New template': 'Ny skabelon'
+'e.g. How to come to the office': 'fx Sådan kommer du til kontoret'
+optional: valgfri
+'Used when the message has no subject yet.': 'Bruges, når beskeden endnu ikke har noget emne.'
+'Write the text of the template': 'Skriv skabelonens tekst'
+'Delete this template': 'Slet denne skabelon'
+'Your templates': 'Dine skabeloner'
+'No templates yet.': 'Ingen skabeloner endnu.'
+'Manage templates': 'Administrér skabeloner'
+'Template deleted': 'Skabelon slettet'
+'Template created': 'Skabelon oprettet'
+'Template saved': 'Skabelon gemt'
+'You have reached the number of templates you can keep.': 'Du har nået det antal skabeloner, du kan beholde.'
+'Give the template a name.': 'Giv skabelonen et navn.'
+'Write the text of the template.': 'Skriv skabelonens tekst.'
+'{n, plural, =0 {No message in Inbox matches this filter.} one {The filter sorted # message of Inbox.} other {The filter sorted # messages of Inbox.}}': '{n, plural, =0 {Ingen beskeder i Indbakke matcher dette filter.} one {Filteret sorterede # besked i Indbakke.} other {Filteret sorterede # beskeder i Indbakke.}}'
+'Run on Inbox now': 'Kør på Indbakke nu'
+'Also sort the messages already in Inbox': 'Sortér også de beskeder, der allerede ligger i Indbakke'
+'Forwarding is left out for them, and deleting moves them to Trash.': 'Videresendelse udelades for dem, og sletning flytter dem til Papirkurv.'
+'Its inbox arrives in': 'Dens indbakke ankommer i'
+'Your inbox': 'Din indbakke'
+'A folder of its own': 'En mappe for sig'
+'Its other folders keep their names here.': 'Dens andre mapper beholder deres navne her.'
+Logo: Logo
+'Square, PNG, WebP or JPEG, 200 KB at most. It replaces the envelope next to the name and in the browser tab.': 'Kvadratisk, PNG, WebP eller JPEG, højst 200 KB. Det erstatter konvolutten ved siden af navnet og i browserfanen.'
+'Go back to the envelope': 'Gå tilbage til konvolutten'
+'The logo must be a PNG, WebP or JPEG image of 200 KB at most, and 1024 pixels at most on each side.': 'Logoet skal være et PNG-, WebP- eller JPEG-billede på højst 200 KB og højst 1024 pixel på hver led.'
+'to your mailbox at {domain}': 'til din postkasse på {domain}'

@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': '{name} 삭제'
+'Saved {time}': '{time}에 저장됨'
+'Too large: {size} of {max} allowed': '용량 초과: 허용된 {max} 중 {size}'
+'Hard to read: {list}': '읽기 어려움: {list}'
+'{n} selected': '{n}개 선택됨'
+'1 new message': '새 메시지 1개'
+'{n} new messages': '새 메시지 {n}개'
+'No answer. Try other words.': '답변이 없습니다. 다른 단어로 시도해 보세요.'
+'This browser does not know passkeys.': '이 브라우저는 패스키를 지원하지 않습니다.'
+'Passkeys need a domain name: they do not work on an IP address.': '패스키는 도메인 이름이 필요하며 IP 주소에서는 작동하지 않습니다.'
+'Cancelled, or no passkey was found.': '취소되었거나 패스키를 찾을 수 없습니다.'
+'This device already has a passkey for this account.': '이 기기에는 이 계정의 패스키가 이미 있습니다.'
+'One more time, to unlock your messages.': '메시지 잠금을 해제하려면 한 번 더 확인해 주세요.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': '이 기기에서는 패스키로 암호화된 메시지를 열 수 없습니다. 다른 브라우저나 휴대전화를 사용해 보세요.'
+'Reload the page and try again.': '페이지를 새로고침한 후 다시 시도해 주세요.'
+Copy: 복사
+Copied: 복사됨
+'Your message speaks of an attachment, but has none. Send it?': '메시지에 첨부파일이 언급되어 있지만 첨부된 파일이 없습니다. 보내시겠어요?'
+'Send without a subject?': '제목 없이 보내시겠어요?'
+'This could not be done. What you typed is still here: try again, or reload the page.': '작업을 완료하지 못했습니다. 입력한 내용은 그대로 있으니 다시 시도하거나 페이지를 새로고침해 주세요.'

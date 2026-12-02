@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': '{name} öğesini kaldır'
+'Saved {time}': '{time} kaydedildi'
+'Too large: {size} of {max} allowed': 'Çok büyük: izin verilen {max} yerine {size}'
+'Hard to read: {list}': 'Okunması zor: {list}'
+'{n} selected': '{n} seçili'
+'1 new message': '1 yeni ileti'
+'{n} new messages': '{n} yeni ileti'
+'No answer. Try other words.': 'Yanıt yok. Başka sözcükler deneyin.'
+'This browser does not know passkeys.': 'Bu tarayıcı geçiş anahtarlarını tanımıyor.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Geçiş anahtarları bir alan adı gerektirir: IP adresiyle çalışmaz.'
+'Cancelled, or no passkey was found.': 'İptal edildi veya geçiş anahtarı bulunamadı.'
+'This device already has a passkey for this account.': 'Bu cihazda bu hesap için zaten bir geçiş anahtarı var.'
+'One more time, to unlock your messages.': 'İletilerinizin kilidini açmak için bir kez daha.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Bu cihaz şifreli iletileri geçiş anahtarıyla açamıyor. Başka bir tarayıcı veya telefon deneyin.'
+'Reload the page and try again.': 'Sayfayı yenileyip tekrar deneyin.'
+Copy: Kopyala
+Copied: Kopyalandı
+'Your message speaks of an attachment, but has none. Send it?': 'İletiniz bir ek olduğundan söz ediyor ama ek yok. Yine de gönderilsin mi?'
+'Send without a subject?': 'Konu olmadan gönderilsin mi?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Bu işlem yapılamadı. Yazdıklarınız burada duruyor: tekrar deneyin veya sayfayı yenileyin.'

@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': '移除 {name}'
+'Saved {time}': '{time}已保存'
+'Too large: {size} of {max} allowed': '文件过大：{size}，上限 {max}'
+'Hard to read: {list}': '不易辨认：{list}'
+'{n} selected': '已选择 {n} 项'
+'1 new message': '1 封新邮件'
+'{n} new messages': '{n} 封新邮件'
+'No answer. Try other words.': 没有结果。换个关键词试试。
+'This browser does not know passkeys.': 此浏览器不支持通行密钥。
+'Passkeys need a domain name: they do not work on an IP address.': '通行密钥需要域名，无法在 IP 地址上使用。'
+'Cancelled, or no passkey was found.': 已取消，或未找到通行密钥。
+'This device already has a passkey for this account.': 此设备已为该账号创建了通行密钥。
+'One more time, to unlock your messages.': 请再验证一次，以解锁你的邮件。
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 此设备无法使用通行密钥打开加密邮件。请换用其他浏览器或手机。
+'Reload the page and try again.': 请刷新页面后重试。
+Copy: 复制
+Copied: 已复制
+'Your message speaks of an attachment, but has none. Send it?': 你的邮件提到了附件，但并未添加附件。仍要发送吗？
+'Send without a subject?': 不写主题就发送吗？
+'This could not be done. What you typed is still here: try again, or reload the page.': 操作未能完成。你输入的内容仍然保留，请重试或刷新页面。

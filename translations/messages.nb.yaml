@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Fjern {name}'
+'Saved {time}': 'Lagret {time}'
+'Too large: {size} of {max} allowed': 'For stor: {size} av {max} tillatt'
+'Hard to read: {list}': 'Vanskelig å lese: {list}'
+'{n} selected': '{n} valgt'
+'1 new message': '1 ny melding'
+'{n} new messages': '{n} nye meldinger'
+'No answer. Try other words.': 'Ingen svar. Prøv andre ord.'
+'This browser does not know passkeys.': 'Denne nettleseren støtter ikke tilgangsnøkler.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Tilgangsnøkler krever et domenenavn: de fungerer ikke på en IP-adresse.'
+'Cancelled, or no passkey was found.': 'Avbrutt, eller ingen tilgangsnøkkel ble funnet.'
+'This device already has a passkey for this account.': 'Denne enheten har allerede en tilgangsnøkkel for denne kontoen.'
+'One more time, to unlock your messages.': 'Én gang til, for å låse opp meldingene dine.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Denne enheten kan ikke åpne krypterte meldinger med en tilgangsnøkkel. Prøv en annen nettleser, eller en telefon.'
+'Reload the page and try again.': 'Last inn siden på nytt og prøv igjen.'
+Copy: Kopier
+Copied: Kopiert
+'Your message speaks of an attachment, but has none. Send it?': 'Meldingen din nevner et vedlegg, men har ikke noe. Sende den likevel?'
+'Send without a subject?': 'Sende uten emne?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Dette kunne ikke gjøres. Det du skrev, er fortsatt her: prøv igjen, eller last inn siden på nytt.'

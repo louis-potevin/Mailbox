@@ -1,0 +1,1762 @@
+# Generated from the English texts; keep placeholders and ICU plurals as they are.
+'(no recipient)': '(ei vastaanottajaa)'
+'(no subject)': '(ei aihetta)'
+'(unknown sender)': '(tuntematon lähettäjä)'
+'/ unlimited': '/ rajoittamaton'
+'0 for unlimited.': '0 = rajoittamaton.'
+'Accept and delete silently': 'Hyväksy ja poista hiljaa'
+Account: Tili
+'Accounts are not available.': 'Tilit eivät ole käytettävissä.'
+Accounts: Tilit
+Action: Toiminto
+Actions: Toiminnot
+Active: Aktiivinen
+'Add a condition': 'Lisää ehto'
+'Add an action': 'Lisää toiminto'
+Added: Lisätty
+'Address or domain': 'Osoite tai verkkotunnus'
+Address: Osoite
+Administration: Hallinta
+'All appearance settings': 'Kaikki ulkoasuasetukset'
+'Answer messages automatically while you are away. Each sender gets the reply at most once a day.': 'Vastaa viesteihin automaattisesti ollessasi poissa. Kukin lähettäjä saa vastauksen enintään kerran päivässä.'
+Answered: Vastattu
+Appearance: Ulkoasu
+Archive: Arkisto
+'At least 12 characters. A sentence of several words is easy to remember and hard to guess.': 'Vähintään 12 merkkiä. Usean sanan lause on helppo muistaa ja vaikea arvata.'
+'At the top level': 'Ei toisen kansion sisällä'
+'Attach files': 'Liitä tiedostoja'
+Attachments: Liitteet
+'Audit log': Tapahtumaloki
+'Automatic reply': Automaattivastaus
+'Back to mail': 'Takaisin postiin'
+'Back to the list (u)': 'Takaisin luetteloon (u)'
+'Back to the list': 'Takaisin luetteloon'
+Back: Takaisin
+Bcc: Piilokopio
+'Be careful with links and attachments.': 'Ole varovainen linkkien ja liitteiden kanssa.'
+'Bigger than': 'Suurempi kuin'
+'Block a sender': 'Estä lähettäjä'
+'Block for everyone': 'Estä kaikilta'
+'Block list': Estolista
+'Block {address}': 'Estä {address}'
+Block: Estä
+'Blocked (development)': 'Estetty (kehitys)'
+'Blocked for everyone': 'Estetty kaikilta'
+'Blocked senders': 'Estetyt lähettäjät'
+Blocked: Estetty
+Bold: Lihavoitu
+Branding: Brändäys
+Cancel: Peruuta
+Cc: Kopio
+'Change password': 'Vaihda salasana'
+'Changes are saved and applied as soon as you make them.': 'Muutokset tallentuvat ja otetaan käyttöön heti.'
+'Check again': 'Tarkista uudelleen'
+'Choose a folder…': 'Valitse kansio…'
+'Clear formatting': 'Poista muotoilu'
+Clear: Tyhjennä
+'Close and keep the draft': 'Sulje ja säilytä luonnos'
+'Close menus and dialogs': 'Sulje valikot ja ikkunat'
+Close: Sulje
+'Colour mode': Väritila
+Colour: Väri
+Contact: Yhteystieto
+Contacts: Yhteystiedot
+Copy: Kopioi
+'Corner radius': 'Kulmien pyöristys'
+Corners: Kulmat
+'Create one': Luo
+Create: Luo
+'Current password': 'Nykyinen salasana'
+'DNS changes can take up to an hour to appear.': 'DNS-muutosten näkyminen voi kestää jopa tunnin.'
+'DNS records': DNS-tietueet
+'Dark theme': 'Tumma teema'
+Date: Päivämäärä
+'Default quota for new accounts (MB)': 'Uusien tilien oletuskiintiö (Mt)'
+'Default reply': Oletusvastaus
+'Default themes': Oletusteemat
+'Delete account and all its mail': 'Poista tili ja kaikki sen viestit'
+'Delete every message in {folder} for good?': 'Poistetaanko kaikki kansion {folder} viestit pysyvästi?'
+'Delete for good': 'Poista pysyvästi'
+'Delete for good? It cannot be recovered.': 'Poistetaanko pysyvästi? Tätä ei voi perua.'
+'Delete the selected messages for good? They cannot be recovered.': 'Poistetaanko valitut viestit pysyvästi? Niitä ei voi palauttaa.'
+'Delete this message for good? It cannot be recovered.': 'Poistetaanko tämä viesti pysyvästi? Sitä ei voi palauttaa.'
+'Delete without notice': 'Poista ilmoittamatta'
+'Delete {name} from your contacts?': 'Poistetaanko {name} yhteystiedoistasi?'
+'Delete “{name}” and its {n, plural, one {# message} other {# messages}}?': 'Poistetaanko ”{name}” ja {n, plural, one {# viesti} other {# viestiä}}?'
+'Delete “{name}”? Messages keep their folders.': 'Poistetaanko ”{name}”? Viestit säilyvät kansioissaan.'
+'Delete “{name}”?': 'Poistetaanko ”{name}”?'
+Delete: Poista
+Deleted: Poistettu
+'Deliver to Junk': 'Toimita roskapostiin'
+'Delivery queue': Lähetysjono
+Density: Tiheys
+Details: Tiedot
+'Dinner on Saturday?': 'Illallinen lauantaina?'
+'Disable sign-in': 'Poista kirjautuminen käytöstä'
+Disabled: 'Pois käytöstä'
+Discard: Hylkää
+Dismiss: Sulje
+'Display name': Näyttönimi
+'Do this': 'Tee tämä'
+Download: Lataa
+Draft: Luonnos
+Drafts: Luonnokset
+'Edit filter': 'Muokkaa suodatinta'
+'Edit theme': 'Muokkaa teemaa'
+Edit: Muokkaa
+'Email address': Sähköpostiosoite
+'Empty {folder}': 'Tyhjennä {folder}'
+'Empty: generate one': 'Tyhjä: luo uusi'
+'Enable sign-in': 'Ota kirjautuminen käyttöön'
+Enabled: Käytössä
+Enlarge: Suurenna
+'Every administrative action, newest first. Entries cannot be edited.': 'Jokainen hallintatoimi, uusin ensin. Merkintöjä ei voi muokata.'
+'Every change shows in the preview. Saving applies the theme.': 'Jokainen muutos näkyy esikatselussa. Tallennus ottaa teeman käyttöön.'
+'Everything is in place.': 'Kaikki on kunnossa.'
+'Everything is read': 'Kaikki on luettu'
+'Export as JSON': 'Vie JSON-muodossa'
+Field: Kenttä
+'Filter accounts': 'Suodata tilejä'
+'Filter by person, action or target': 'Suodata henkilön, toiminnon tai kohteen mukaan'
+'Filter contacts': 'Suodata yhteystietoja'
+'Filter messages like this': 'Suodata tällaiset viestit'
+Filter: Suodata
+Filters: Suodattimet
+'Folder name': 'Kansion nimi'
+Folder: Kansio
+'Folders hold messages on the server: every mail app you use sees them too. A message lives in one folder; use labels to put it in several groups.': 'Kansiot tallennetaan palvelimelle, joten kaikki käyttämäsi sähköpostisovellukset näkevät ne. Viesti on yhdessä kansiossa; käytä tunnisteita, jos haluat lisätä sen useampaan ryhmään.'
+Folders: Kansiot
+Font: Fontti
+'For people who have not chosen one.': 'Niille, jotka eivät ole valinneet mitään.'
+Formatting: Muotoilu
+'Forward (f)': 'Välitä (f)'
+'Forward to': 'Välitä osoitteeseen'
+Forward: Välitä
+'Forwarded message': 'Edelleen välitetty viesti'
+Found: Löytyi
+From: Lähettäjä
+'Go to Drafts': 'Siirry luonnoksiin'
+'Go to Inbox': 'Siirry saapuneisiin'
+'Go to Sent': 'Siirry lähetettyihin'
+'Go to Starred': 'Siirry tähdellä merkittyihin'
+'Has attachments': 'Sisältää liitteitä'
+'Hello, I am away until Monday 2 December with limited access to my mail. For anything urgent, write to…': 'Hei, olen poissa maanantaihin 2. joulukuuta asti, ja sähköpostini lukeminen on rajoitettua. Kiireellisissä asioissa kirjoita osoitteeseen…'
+'Help address': Ohjeosoite
+'Here is the final version, with the figures we discussed on Monday.': 'Tässä on lopullinen versio maanantaina käsiteltyine lukuineen.'
+'How messages are listed and opened.': 'Miten viestit listataan ja avataan.'
+'How this instance presents itself to its users.': 'Miten tämä palvelin esittäytyy käyttäjilleen.'
+'How you appear to the people you write to, and how you write.': 'Miltä näytät kirjoittamiesi ihmisten silmissä ja miten kirjoitat.'
+Identity: Henkilöllisyys
+'Import a theme (.json)': 'Tuo teema (.json)'
+Inbox: Saapuneet
+'Inside {folder}': 'Kansiossa {folder}'
+Inside: Sisällä
+Italic: Kursivoitu
+'Junk threshold': 'Roskapostin raja'
+Junk: Roskaposti
+Keep: Säilytä
+'Keyboard shortcuts (?)': 'Pikanäppäimet (?)'
+'Keyboard shortcuts': Pikanäppäimet
+Label: Tunniste
+'Labels group messages across folders.': 'Tunnisteilla ryhmitellään viestejä kansioiden yli.'
+'Labels group messages across folders: a message can have several. They are stored on the server as IMAP keywords, so they follow the messages.': 'Tunnisteilla ryhmitellään viestejä kansioiden yli: viestillä voi olla useita tunnisteita, ja ne seuraavat viestiä.'
+Labels: Tunnisteet
+Language: Kieli
+'Largest message (MB)': 'Suurin viesti (Mt)'
+'Last time: {date}.': 'Viime kerralla: {date}.'
+'Leave empty to generate one': 'Jätä tyhjäksi, niin luodaan uusi'
+'Leave the dates empty to reply until you turn it off.': 'Jätä päivämäärät tyhjiksi, jos haluat vastata, kunnes poistat vastauksen käytöstä.'
+'Light theme': 'Vaalea teema'
+'Limits the damage of a stolen password.': 'Rajoittaa varastetun salasanan aiheuttamaa vahinkoa.'
+Limits: Rajoitukset
+'Link (Ctrl+K)': 'Linkki (Ctrl+K)'
+Link: Linkki
+'Lower is stricter: more messages go to Junk.': 'Pienempi on tiukempi: useampi viesti päätyy roskapostiin.'
+'Mail server': Postipalvelin
+'Mail stored': 'Tallennettu posti'
+'Mail works; {n, plural, one {# optional improvement.} other {# optional improvements.}}': 'Posti toimii; {n, plural, one {# valinnainen parannus.} other {# valinnaista parannusta.}}'
+'Mailboxes on {domain}. People sign in to Mailbox and to any mail app with these addresses.': 'Postilaatikot verkkotunnuksessa {domain}. Käyttäjät kirjautuvat Mailboxiin ja mihin tahansa sähköpostisovellukseen näillä osoitteilla.'
+'Make a theme from any colour, font and corner style, then use it as your light or dark theme.': 'Luo teema mistä tahansa väristä, fontista ja kulmatyylistä ja ota se käyttöön vaaleana tai tummana teemana.'
+'Manage folders': 'Hallitse kansioita'
+'Manage labels': 'Hallitse tunnisteita'
+'Mark as read': 'Merkitse luetuksi'
+'Mark as unread': 'Merkitse lukemattomaksi'
+Match: Täsmää
+Me: Minä
+'Message actions': Viestitoiminnot
+'Message body': 'Viestin sisältö'
+'Message list': Viestiluettelo
+Message: Viesti
+'Messages from these addresses or domains never reach your inbox.': 'Näiden osoitteiden tai verkkotunnusten viestit eivät koskaan pääse saapuneisiin.'
+'Messages per account per hour': 'Viestejä tiliä kohti tunnissa'
+'Messages stay here until you delete them.': 'Viestit pysyvät täällä, kunnes poistat ne.'
+Messages: Viestit
+Minimise: Pienennä
+More: Lisää
+'Move to Junk': 'Siirrä roskapostiin'
+'Move to Trash': 'Siirrä roskakoriin'
+'Move to': 'Siirrä kohteeseen'
+'Move up': 'Siirrä ylös'
+'Move down': 'Siirrä alas'
+'Moved to Junk': 'Siirretty roskapostiin'
+Name: Nimi
+Navigation: Navigointi
+'New account': 'Uusi tili'
+'New contact': 'Uusi yhteystieto'
+'New dark theme': 'Uusi tumma teema'
+'New filter': 'Uusi suodatin'
+'New folder': 'Uusi kansio'
+'New label': 'Uusi tunniste'
+'New light theme': 'Uusi vaalea teema'
+'New message': 'Uusi viesti'
+'New messages will appear here.': 'Uudet viestit näkyvät täällä.'
+'New name': 'Uusi nimi'
+'New password again': 'Uusi salasana uudelleen'
+'New password for {address}: {password}': 'Uusi salasana osoitteelle {address}: {password}'
+'New password': 'Uusi salasana'
+'New theme': 'Uusi teema'
+Newer: Uudempi
+'Next / previous message': 'Seuraava / edellinen viesti'
+'No account.': 'Ei tiliä.'
+'No administrative action yet.': 'Ei vielä hallintatoimia.'
+'No contacts yet': 'Ei vielä yhteystietoja'
+'No entries.': 'Ei merkintöjä.'
+'No filters yet': 'Ei vielä suodattimia'
+'No folders yet.': 'Ei vielä kansioita.'
+'No labels yet.': 'Ei vielä tunnisteita.'
+'No labels yet': 'Ei vielä tunnisteita'
+'No mail server agent is configured: this instance uses an external mail provider, where accounts and server settings are managed. Set {url} and {token} to manage your own Postfix and Dovecot from here.': 'Postipalvelinagenttia ei ole määritetty: tämä palvelin käyttää ulkoista sähköpostipalvelua, jossa tilejä ja palvelinasetuksia hallitaan. Määritä {url} ja {token}, jos haluat hallita omaa Postfixiasi ja Dovecotiasi täältä.'
+'No message matches your search': 'Mikään viesti ei vastaa hakua'
+'No message with this label': 'Ei viestejä tällä tunnisteella'
+'No starred messages': 'Ei tähdellä merkittyjä viestejä'
+'Nobody is blocked for everyone.': 'Ketään ei ole estetty kaikilta.'
+'Nobody is blocked. You can also block a sender from the “More” menu of a message.': 'Ketään ei ole estetty. Voit myös estää lähettäjän viestin ”Lisää”-valikosta.'
+'Nobody matches': 'Ei osumia'
+'Not available.': 'Ei saatavilla.'
+'Note (optional)': 'Muistiinpano (valinnainen)'
+Note: Muistiinpano
+Notes: Muistiinpanot
+'Nothing here': 'Täällä ei ole mitään'
+'Nothing unread': 'Ei lukemattomia'
+'Notice on the sign-in page': 'Kirjautumissivun ilmoitus'
+'Off': Pois
+'Offered on the sign-in page to people who cannot sign in.': 'Näytetään kirjautumissivulla niille, jotka eivät voi kirjautua sisään.'
+Older: Vanhempi
+'On {date}, {name} wrote:': '{date} {name} kirjoitti:'
+'Open in a new tab': 'Avaa uudessa välilehdessä'
+'Open in a window': 'Avaa ikkunassa'
+'Open message': 'Avaa viesti'
+'Open the menu': 'Avaa valikko'
+'Open the report': 'Avaa raportti'
+'Opening messages': 'Viestien avaaminen'
+Operator: Operaattori
+Organisation: Organisaatio
+Other: Muu
+'Out of office': 'Poissa toimistolta'
+'Outgoing mail': 'Lähtevä posti'
+Overview: Yleiskatsaus
+Password: Salasana
+'People you write to are added here automatically.': 'Ihmiset, joille kirjoitat, lisätään tänne automaattisesti.'
+Phone: Puhelin
+Phrase: Lause
+Preview: Esikatselu
+'Quarterly report': Neljännesvuosiraportti
+'Quota (MB)': 'Kiintiö (Mt)'
+'Quota (MB, 0 = unlimited)': 'Kiintiö (Mt, 0 = rajoittamaton)'
+'Quota in MB': 'Kiintiö megatavuina'
+Quote: Lainaus
+'Reading pane': Lukuruutu
+Reading: Lukeminen
+'Received after (or before:)': 'Vastaanotettu jälkeen (tai before:)'
+'Received and sent, attachments included. Most providers accept 25 MB.': 'Vastaanotetut ja lähetetyt, liitteet mukaan lukien. Useimmat palveluntarjoajat hyväksyvät 25 Mt.'
+'Recent activity': 'Viimeaikainen toiminta'
+Recipient: Vastaanottaja
+'Recipients per message': 'Vastaanottajia viestiä kohti'
+'Recipients see “{name}”.': 'Vastaanottajat näkevät ”{name}”.'
+Refresh: Päivitä
+'Refuse at reception (sender is told)': 'Hylkää vastaanotettaessa (lähettäjälle ilmoitetaan)'
+Refused: Hylätty
+'Relay host': Välityspalvelin
+'Remote images are hidden to protect your privacy: they can tell the sender you opened this message.': 'Etäkuvat on piilotettu yksityisyytesi suojaamiseksi: ne voivat kertoa lähettäjälle, että avasit viestin.'
+'Remove star': 'Poista tähti'
+Remove: Poista
+Rename: 'Nimeä uudelleen'
+'Reply (r)': 'Vastaa (r)'
+'Reply all (a)': 'Vastaa kaikille (a)'
+'Reply all': 'Vastaa kaikille'
+'Reply to': Vastausosoite
+Reply: Vastaa
+'Report as junk': 'Ilmoita roskapostiksi'
+'Reset password': 'Nollaa salasana'
+Restore: Palauta
+'Rules applied by the server when a message arrives, in this order, even when Mailbox is closed.': 'Palvelimen soveltamat säännöt, kun viesti saapuu, tässä järjestyksessä, vaikka Mailbox olisi suljettu.'
+'Safety and speed': 'Turvallisuus ja nopeus'
+'Same as browser': 'Sama kuin selain'
+'Save and apply': 'Tallenna ja ota käyttöön'
+'Save filter': 'Tallenna suodatin'
+Save: Tallenna
+'Saved, but not applied: {reason}': 'Tallennettu, mutta ei otettu käyttöön: {reason}'
+'Search all folders': 'Hae kaikista kansioista'
+'Search all mail': 'Hae kaikesta postista'
+'Search in {folder}': 'Hae kansiosta {folder}'
+'Search mail': 'Hae postista'
+'Search operators': Hakuoperaattorit
+Search: Hae
+'Select a message to read it': 'Valitse viesti luettavaksi'
+'Select all': 'Valitse kaikki'
+'Select message': 'Valitse viesti'
+'Select someone to see or edit their details.': 'Valitse henkilö nähdäksesi tai muokataksesi hänen tietojaan.'
+Select: Valitse
+'Selected messages': 'Valitut viestit'
+'Send (Ctrl+Enter)': 'Lähetä (Ctrl+Enter)'
+'Send now': 'Lähetä nyt'
+'Send through another server (needed when your network blocks port 25). Empty: deliver directly.': 'Lähetä toisen palvelimen kautta (tarpeen, jos verkkosi estää portin 25). Tyhjä: toimitetaan suoraan.'
+Send: Lähetä
+Sender: Lähettäjä
+'Senders blocked for every account of {domain}. Users also have their own list in their settings.': 'Verkkotunnuksen {domain} kaikilta tileiltä estetyt lähettäjät. Käyttäjillä on myös oma listansa asetuksissaan.'
+'Sending in': 'Lähetetään sisään'
+Sending: Lähetetään
+Sent: Lähetetyt
+'Set password': 'Aseta salasana'
+Set: Aseta
+'Settings applied to Postfix and Dovecot through the mail server agent.': 'Postipalvelinagentin kautta Postfixiin ja Dovecotiin sovellettavat asetukset.'
+'Settings › Reading': 'Asetukset › Lukeminen'
+Settings: Asetukset
+Shadows: Varjot
+'Shape and type': 'Muoto ja kirjasin'
+'Shortcuts can be turned off in': 'Pikanäppäimet voi poistaa käytöstä kohdassa'
+'Show images': 'Näytä kuvat'
+'Show original': 'Näytä alkuperäinen'
+'Show the password': 'Näytä salasana'
+'Show the quoted message': 'Näytä lainattu viesti'
+Show: Näytä
+'Shown in the sidebar, the tab title and the sign-in page.': 'Näkyy sivupalkissa, välilehden otsikossa ja kirjautumissivulla.'
+'Sign in': 'Kirjaudu sisään'
+'Sign out': 'Kirjaudu ulos'
+Signature: Allekirjoitus
+'Sort newsletters, invoices or notifications automatically. Tip: open a message, then “More › Filter messages like this”.': 'Lajittele uutiskirjeet, laskut tai ilmoitukset automaattisesti. Vinkki: avaa viesti ja valitse ”Lisää › Suodata tällaiset viestit”.'
+Spam: Roskaposti
+'Star important messages to find them here.': 'Merkitse tärkeät viestit tähdellä, niin löydät ne täältä.'
+Star: Tähti
+Starred: 'Tähdellä merkityt'
+'Start from': Lähtökohta
+Status: Tila
+Storage: Tallennustila
+Subject: Aihe
+'TLS certificate': TLS-varmenne
+Tagline: Slogan
+Target: Kohde
+'Text size': 'Tekstin koko'
+'Theme “{name}” saved and applied': 'Teema ”{name}” tallennettu ja otettu käyttöön'
+Theme: Teema
+'This message is in Trash.': 'Tämä viesti on roskakorissa.'
+'This message was filed as junk. Be careful with its links and attachments, and never send a password in reply.': 'Tämä viesti on merkitty roskapostiksi. Ole varovainen sen linkkien ja liitteiden kanssa äläkä koskaan lähetä salasanaa vastauksena.'
+'Time during which you can cancel a message after pressing Send.': 'Aika, jonka sisällä voit perua viestin Lähetä-painikkeen painamisen jälkeen.'
+'To publish': Julkaistavaksi
+To: Vastaanottaja
+Trash: Roskakori
+'Trouble signing in? Write to': 'Ongelmia kirjautumisessa? Kirjoita osoitteeseen'
+'Turn off': 'Poista käytöstä'
+'Turn on': 'Ota käyttöön'
+'Type the address to confirm': 'Vahvista kirjoittamalla osoite'
+'Type {address}': 'Kirjoita {address}'
+Unblock: 'Poista esto'
+'Undo send': 'Kumoa lähetys'
+Undo: Kumoa
+'Unread (also read, starred, answered)': 'Lukematon (myös luettu, tähdellä merkitty, vastattu)'
+Unread: Lukematon
+'Until (included)': 'Asti (mukaan lukien)'
+Uptime: 'Käynnissä alkaen'
+'Used in dark mode.': 'Käytetään tummassa tilassa.'
+'Used in light mode.': 'Käytetään vaaleassa tilassa.'
+Value: Arvo
+'What the world needs to know about {domain} to deliver mail to {host} and trust the mail it sends.': 'Mitä maailman on tiedettävä verkkotunnuksesta {domain}, jotta se voi toimittaa postia palvelimelle {host} ja luottaa sen lähettämään postiin.'
+'What to do': 'Mitä tehdään'
+'When a message arrives and': 'Kun viesti saapuu ja'
+When: Kun
+Who: Kuka
+'With a label': Tunnisteella
+'With attachments': Liitteillä
+Write: Kirjoita
+Writing: Kirjoittaminen
+Yesterday: Eilen
+'You have not made a theme yet.': 'Et ole vielä tehnyt teemaa.'
+'You wrote to them {n, plural, one {once} other {# times}}.': 'Kirjoitit heille {n, plural, one {kerran} other {# kertaa}}.'
+'Your Name': Nimesi
+'Your e-ticket': E-lippusi
+'Your folders': Kansiosi
+'Your inbox is empty': 'Saapuneet on tyhjä'
+'Your labels': Tunnisteesi
+'Your password is checked by the mail server and never stored.': 'Salasanasi tarkistetaan postipalvelimella, joka säilyttää siitä vain tiivisteen.'
+'Your password is managed by your mail provider.': 'Salasanaasi hallinnoi sähköpostipalveluntarjoajasi.'
+'Your themes': Teemasi
+'all shortcuts': 'kaikki pikanäppäimet'
+all: kaikki
+any: 'mikä tahansa'
+'of these are true': 'näistä pitää paikkansa'
+'e.g. Alice Martin': 'esim. Alisa Marttila'
+'e.g. Invoices': 'esim. Laskut'
+'e.g. Mail for the Martin family': 'esim. Posti Marttilan perheelle'
+'e.g. Maintenance on Sunday from 8 to 9 am.': 'esim. Huolto sunnuntaina klo 8–9.'
+'e.g. Newsletters': 'esim. Uutiskirjeet'
+firstname: etunimi
+me: minä
+'messages waiting': 'viestiä odottaa'
+'move ·': 'ei mitään odottamassa'
+'nothing waiting': 'siirrä ·'
+'open ·': 'avaa ·'
+'senders and domains': 'lähettäjät ja verkkotunnukset'
+'spammer@example.org or example.org': 'spammer@example.org tai example.org'
+'system folder': 'postilaatikon kansio, aina olemassa'
+to: vastaanottaja
+value: arvo
+'write ·': 'kirjoita ·'
+you: sinä
+and: ja
+or: tai
+'{address} blocked for everyone': '{address} estetty kaikilta'
+'{address} blocked': '{address} estetty'
+'{address} created. Temporary password: {password}': '{address} luotu. Väliaikainen salasana: {password}'
+'{address} created': '{address} luotu'
+'{address} deleted': '{address} poistettu'
+'{address} disabled': '{address} poistettu käytöstä'
+'{address} enabled': '{address} otettu käyttöön'
+'{address} unblocked for everyone': '{address} esto poistettu kaikilta'
+'{address} unblocked': '{address} esto poistettu'
+'{from}–{to} of {total}': '{from}–{to} / {total}'
+'{n, plural, one {# message} other {# messages}}': '{n, plural, one {# viesti} other {# viestiä}}'
+'{n, plural, one {# record needs fixing.} other {# records need fixing.}}': '{n, plural, one {# tietue vaatii korjausta.} other {# tietuetta vaatii korjausta.}}'
+'{n, plural, one {# unread message} other {# unread messages}}': '{n, plural, one {# lukematon viesti} other {# lukematonta viestiä}}'
+'{n} disabled': '{n} poissa käytöstä'
+'{n} unread': '{n} lukematonta'
+'{size} free on disk': '{size} vapaana levyllä'
+'{what}: saved here, but no mail server agent is configured. They take effect once Mailbox manages its own mail server (see the installation guide).': '{what}: tallennettu tänne, mutta postipalvelinagenttia ei ole määritetty. Muutokset tulevat voimaan, kun Mailbox hallitsee omaa postipalvelinta (katso asennusopas).'
+'done.marked read': '{n, plural, one {Viesti} other {# viestiä}} merkitty luetuksi'
+'done.marked unread': '{n, plural, one {Viesti} other {# viestiä}} merkitty lukemattomaksi'
+done.starred: '{n, plural, one {Viesti} other {# viestiä}} merkitty tähdellä'
+done.unstarred: '{n, plural, one {Viesti} other {# viestiä}} tähti poistettu'
+done.archived: '{n, plural, one {Viesti} other {# viestiä}} arkistoitu'
+'done.moved to junk': '{n, plural, one {Viesti} other {# viestiä}} siirretty roskapostiin'
+'done.moved to inbox': '{n, plural, one {Viesti} other {# viestiä}} siirretty saapuneisiin'
+'done.moved to trash': '{n, plural, one {Viesti} other {# viestiä}} siirretty roskakoriin'
+done.moved: '{n, plural, one {Viesti} other {# viestiä}} siirretty kansioon {folder}'
+done.restored: '{n, plural, one {Viesti} other {# viestiä}} palautettu'
+done.deleted: '{n, plural, =0 {Ei poistettavaa} one {Viesti poistettu pysyvästi} other {# viestiä poistettu pysyvästi}}'
+Accent: Korostusväri
+'Add it to replies and forwards': 'Lisää se vastauksiin ja edelleenlähetyksiin'
+All: Kaikki
+'Always show remote images': 'Näytä etäkuvat aina'
+'Ask before deleting for good': 'Kysy ennen pysyvää poistamista'
+'Asks unknown servers to retry later: stops most spam robots, delays first messages by a few minutes.': 'Pyytää tuntemattomia palvelimia yrittämään myöhemmin uudelleen: pysäyttää useimmat roskapostirobotit, mutta viivästyttää ensimmäisiä viestejä muutamalla minuutilla.'
+Auto: Automaattinen
+'Automatic replies': Automaattivastaukset
+Automation: Automaatio
+'Avoids confirming your address to unknown senders.': 'Välttää osoitteesi vahvistamisen tuntemattomille lähettäjille.'
+Background: Tausta
+'Behind everything': 'Kaiken takana'
+Below: Alla
+'Bold (Ctrl+B)': 'Lihavoi (Ctrl+B)'
+Border: Reunus
+'Bulleted list': 'Luettelo luettelomerkeillä'
+'Buttons and links': 'Painikkeet ja linkit'
+Comfortable: Väljä
+Compact: Tiivis
+Confirmations: Vahvistukset
+Danger: Vaara
+Dark: Tumma
+'Dates, previews, hints': 'Päivämäärät, esikatselut, vihjeet'
+'Deliver mail to other domains': 'Toimita postia muihin verkkotunnuksiin'
+'Do not run the following filters on matching messages.': 'Älä suorita seuraavia suodattimia täsmääville viesteille.'
+'Errors and deletion': 'Virheet ja poistaminen'
+Favourite: Suosikki
+Focus: Kohdistus
+'Folder list': Kansioluettelo
+Geometric: Geometrinen
+Greylisting: Harmaalistaus
+'Group conversations': 'Ryhmittele keskustelut'
+'Hover backgrounds': 'Osoitettavan kohteen taustat'
+Humanist: Humanistinen
+'Italic (Ctrl+I)': 'Kursivoi (Ctrl+I)'
+'Keyboard focus ring': 'Näppäimistökohdistuksen kehys'
+'Let users make their own themes': 'Anna käyttäjien tehdä omia teemoja'
+Light: Vaalea
+'Lines between areas': 'Alueiden väliset viivat'
+'Main text': Pääteksti
+'Match my device': 'Sovita laitteeseeni'
+'Menus and dialogs': 'Valikot ja ikkunat'
+'Message list and reading pane': 'Viestiluettelo ja lukuruutu'
+Mono: Tasalevyinen
+None: 'Ei mitään'
+'Not junk': 'Ei roskapostia'
+'Not recommended: images loaded from the internet tell senders when and where you read their messages.': 'Ei suositeltu: internetistä ladatut kuvat kertovat lähettäjille, milloin ja missä luet heidän viestinsä.'
+'Numbered list': 'Numeroitu luettelo'
+'Only reply to my contacts': 'Vastaa vain yhteystiedoilleni'
+'Only when I ask': 'Vain pyydettäessä'
+Personal: Henkilökohtainen
+'Press ? anywhere to see them.': 'Paina ? missä tahansa nähdäksesi ne.'
+'Raised surface': 'Korotettu pinta'
+'Reply automatically': 'Vastaa automaattisesti'
+Right: Oikealla
+'Secondary text': 'Toissijainen teksti'
+'Selected row and folder': 'Valittu rivi ja kansio'
+Selection: Valinta
+Serif: Serif
+'Show a preview line': 'Näytä esikatselurivi'
+'Show the other messages of a conversation when you open one.': 'Näytä keskustelun muut viestit, kun avaat sen.'
+Sidebar: Sivupalkki
+'Soft accent': 'Pehmeä korostus'
+Soft: Pehmeä
+Spacious: Tilava
+'Stars and warnings': 'Tähdet ja varoitukset'
+'Stop here': 'Pysäytä tähän'
+Strikethrough: Yliviivaus
+Strong: Vahva
+Success: Onnistuminen
+'Suggested first when you type an address.': 'Ehdotetaan ensin, kun kirjoitat osoitetta.'
+Surface: Pinta
+Surfaces: Pinnat
+System: Järjestelmä
+'Text on accent buttons': 'Korostuspainikkeiden teksti'
+'Text on accent': 'Teksti korostusvärin päällä'
+Text: Teksti
+'The first words of each message under its subject.': 'Kunkin viestin ensimmäiset sanat aiheen alla.'
+'Turn off to keep mail inside the domain (tests, or while DNS is not ready).': 'Poista käytöstä, jos haluat pitää postin verkkotunnuksen sisällä (testit tai kun DNS ei ole vielä valmis).'
+'Turned on': Käytössä
+'Underline (Ctrl+U)': 'Alleviivaa (Ctrl+U)'
+'Unread senders and subjects': 'Lukemattomien viestien lähettäjät ja aiheet'
+Warning: Varoitus
+'When opened': Avattaessa
+Body: Sisältö
+'Size (KB)': 'Koko (kt)'
+contains: sisältää
+'does not contain': 'ei sisällä'
+is: 'on'
+'starts with': alkaa
+'ends with': päättyy
+'is larger than': 'on suurempi kuin'
+'is smaller than': 'on pienempi kuin'
+'Move to folder': 'Siirrä kansioon'
+'Apply label': 'Lisää tunniste'
+B: B
+KB: kt
+MB: Mt
+GB: Gt
+'Contact saved': 'Yhteystieto tallennettu'
+'Contact deleted': 'Yhteystieto poistettu'
+'Restore this message before answering it.': 'Palauta tämä viesti ennen kuin vastaat siihen.'
+'Appearance saved': 'Ulkoasu tallennettu'
+'Theme deleted': 'Teema poistettu'
+'This file is not a Mailbox theme.': 'Tämä tiedosto ei ole Mailbox-teema.'
+'Theme imported': 'Teema tuotu'
+'Password changed. Use it next time you sign in.': 'Salasana vaihdettu. Käytä sitä seuraavalla kirjautumiskerralla.'
+'Password changed': 'Salasana vaihdettu'
+'Folder created': 'Kansio luotu'
+'Folder renamed': 'Kansio nimetty uudelleen'
+'Folder deleted': 'Kansio poistettu'
+'Label deleted': 'Tunniste poistettu'
+'A label with this name already exists.': 'Tämänniminen tunniste on jo olemassa.'
+'Label saved': 'Tunniste tallennettu'
+'Label created': 'Tunniste luotu'
+'Label applied': 'Tunniste lisätty'
+'Label removed': 'Tunniste poistettu viestistä'
+'Only administrators can reject senders for everyone.': 'Vain ylläpitäjät voivat hylätä lähettäjiä kaikilta.'
+'This sender is already blocked.': 'Tämä lähettäjä on jo estetty.'
+'You cannot block yourself.': 'Et voi estää itseäsi.'
+'You cannot block your own domain.': 'Et voi estää omaa verkkotunnustasi.'
+'Filter saved': 'Suodatin tallennettu'
+'Filter deleted': 'Suodatin poistettu'
+'Write the message your correspondents will receive.': 'Kirjoita viesti, jonka kirjeenvaihtokumppanisi saavat.'
+'Account saved': 'Tili tallennettu'
+'Reading settings saved': 'Lukuasetukset tallennettu'
+'Automatic reply turned on': 'Automaattivastaus otettu käyttöön'
+'Automatic reply saved': 'Automaattivastaus tallennettu'
+'Enter a valid address.': 'Anna kelvollinen osoite.'
+'Quota updated': 'Kiintiö päivitetty'
+'Server settings saved and applied': 'Palvelinasetukset tallennettu ja otettu käyttöön'
+'Branding saved': 'Brändäys tallennettu'
+'Message sent': 'Viesti lähetetty'
+'Draft saved': 'Luonnos tallennettu'
+'Draft discarded': 'Luonnos hylätty'
+'You have sent many messages in the last hour. Wait a little before sending more.': 'Olet lähettänyt paljon viestejä viimeisen tunnin aikana. Odota hetki ennen kuin lähetät lisää.'
+'Passwords need at least 12 characters.': 'Salasanassa on oltava vähintään 12 merkkiä.'
+'Accounts must be on the domain of this instance.': 'Tilien on kuuluttava tämän palvelimen verkkotunnukseen.'
+'You cannot disable your own account.': 'Et voi poistaa omaa tiliäsi käytöstä.'
+'You cannot delete your own account.': 'Et voi poistaa omaa tiliäsi.'
+'Type the address to confirm the deletion.': 'Vahvista poisto kirjoittamalla osoite.'
+'No message selected.': 'Viestiä ei ole valittu.'
+'Unknown folder.': 'Tuntematon kansio.'
+'This is not possible in this folder.': 'Tämä ei ole mahdollista tässä kansiossa.'
+'Unknown label.': 'Tuntematon tunniste.'
+'This message is no longer in Trash.': 'Tämä viesti ei ole enää roskakorissa.'
+'Unknown parent folder.': 'Tuntematon ylätason kansio.'
+'This character separates folders and cannot be used in a name.': 'Tämä merkki erottaa kansiot toisistaan, eikä sitä voi käyttää nimessä.'
+'A folder with this name already exists.': 'Tämännimisen kansio on jo olemassa.'
+'The server refused to create this folder.': 'Palvelin kieltäytyi luomasta tätä kansiota.'
+'Special folders cannot be renamed.': 'Erityiskansioita ei voi nimetä uudelleen.'
+'The server refused to rename this folder.': 'Palvelin kieltäytyi nimeämästä tätä kansiota uudelleen.'
+'Special folders cannot be deleted.': 'Erityiskansioita ei voi poistaa.'
+'The server refused to delete this folder (it may still contain sub-folders).': 'Palvelin kieltäytyi poistamasta tätä kansiota (siinä voi vielä olla alikansioita).'
+'Folder names are 1 to 100 characters, without * or %.': 'Kansion nimessä on 1–100 merkkiä, ilman merkkejä * tai %.'
+'This name is reserved.': 'Tämä nimi on varattu.'
+'Your current password is not correct.': 'Nykyinen salasanasi ei ole oikein.'
+'No mail server agent is configured (MAILBOX_AGENT_URL).': 'Postipalvelinagenttia ei ole määritetty (MAILBOX_AGENT_URL).'
+'The mail server agent cannot be reached.': 'Postipalvelinagenttiin ei saada yhteyttä.'
+'Add at least one recipient.': 'Lisää vähintään yksi vastaanottaja.'
+'Check the address: {list}': 'Tarkista osoite: {list}'
+'At most {n} recipients per field.': 'Enintään {n} vastaanottajaa kenttää kohti.'
+'Attachments are limited to {n} MB per message.': 'Liitteet saavat olla enintään {n} Mt viestiä kohti.'
+'The mail server refused your credentials. Sign out and in again.': 'Postipalvelin hylkäsi tunnuksesi. Kirjaudu ulos ja uudelleen sisään.'
+'The mail server does not let you send from this address.': 'Postipalvelin ei salli lähettämistä tästä osoitteesta.'
+'The mail server refused a recipient: {reply}': 'Postipalvelin hylkäsi vastaanottajan: {reply}'
+'The message is too large for the mail server.': 'Viesti on liian suuri postipalvelimelle.'
+'Cannot reach the mail server to send. Try again in a moment.': 'Postipalvelimeen ei saada yhteyttä lähettämistä varten. Yritä hetken kuluttua uudelleen.'
+'The message could not be sent: {reply}': 'Viestiä ei voitu lähettää: {reply}'
+'Give the label a name.': 'Anna tunnisteelle nimi.'
+'Give the filter a name.': 'Anna suodattimelle nimi.'
+'Give the theme a name.': 'Anna teemalle nimi.'
+'Add at least one condition.': 'Lisää vähintään yksi ehto.'
+'Add at least one action.': 'Lisää vähintään yksi toiminto.'
+'Forwarding needs a valid address.': 'Välitys edellyttää kelvollista osoitetta.'
+'Choose the folder to move to.': 'Valitse kansio, johon siirretään.'
+'The end date must come after the start date.': 'Päättymispäivän on oltava alkamispäivän jälkeen.'
+'Enter an address or a domain.': 'Anna osoite tai verkkotunnus.'
+'Enter an address (name@example.org) or a domain (@example.org).': 'Anna osoite (nimi@example.org) tai verkkotunnus (@example.org).'
+'This is not a valid address.': 'Tämä ei ole kelvollinen osoite.'
+'You already have a contact with this address.': 'Sinulla on jo yhteystieto tällä osoitteella.'
+'Use host, host:port or [host]:port.': 'Käytä muotoa host, host:port tai [host]:port.'
+'Passwords are managed by your mail provider.': 'Salasanoja hallinnoi sähköpostipalveluntarjoajasi.'
+'Use at least 12 characters.': 'Käytä vähintään 12 merkkiä.'
+'The two new passwords are different.': 'Kaksi uutta salasanaa eivät täsmää.'
+'Your session has expired, please sign in again.': 'Istuntosi on vanhentunut, kirjaudu sisään uudelleen.'
+'No MX record: nobody can send you mail.': 'Ei MX-tietuetta: kukaan ei voi lähettää sinulle postia.'
+'MX points elsewhere: mail goes to another server.': 'MX osoittaa muualle: posti menee toiselle palvelimelle.'
+'Several MX records: check that all of them are yours.': 'Useita MX-tietueita: tarkista, että ne kaikki ovat sinun.'
+'Mail for {domain} is delivered to {host}.': 'Verkkotunnuksen {domain} posti toimitetaan palvelimelle {host}.'
+'{host} has no address.': 'Palvelimella {host} ei ole osoitetta.'
+'{host} resolves.': '{host} ratkeaa.'
+'No SPF record.': 'Ei SPF-tietuetta.'
+'Several SPF records: receivers ignore all of them.': 'Useita SPF-tietueita: vastaanottajat ohittavat ne kaikki.'
+'SPF does not seem to include this server (mx).': 'SPF ei näytä sisältävän tätä palvelinta (mx).'
+'"+all" lets anyone send as you.': '"+all" sallii kenen tahansa lähettää nimissäsi.'
+'SPF allows this server.': 'SPF sallii tämän palvelimen.'
+'No DKIM key published for selector {selector}.': 'Valitsimelle {selector} ei ole julkaistu DKIM-avainta.'
+"The published key differs from the server's key.": 'Julkaistu avain eroaa palvelimen avaimesta.'
+'DKIM key published.': 'DKIM-avain julkaistu.'
+'No DMARC policy.': 'Ei DMARC-käytäntöä.'
+'Policy "none": spoofed mail is still delivered.': 'Käytäntö "none": väärennetty posti toimitetaan silti.'
+'DMARC policy in place.': 'DMARC-käytäntö käytössä.'
+'Cannot check without an address.': 'Tarkistus ei onnistu ilman osoitetta.'
+'Reverse DNS matches {host}.': 'Käänteinen DNS täsmää palvelimeen {host}.'
+'Reverse DNS does not return {host}.': 'Käänteinen DNS ei palauta arvoa {host}.'
+'Mail apps can find the server.': 'Sähköpostisovellukset löytävät palvelimen.'
+'Optional: mail apps will ask users for the server.': 'Valinnainen: sähköpostisovellukset kysyvät käyttäjiltä palvelinta.'
+'Optional, not set up.': 'Valinnainen, ei määritetty.'
+'MTA-STS announced.': 'MTA-STS julkistettu.'
+'Tells other servers where to deliver mail for {domain}.': 'Kertoo muille palvelimille, minne verkkotunnuksen {domain} posti toimitetaan.'
+'The mail server name must resolve to its public address.': 'Postipalvelimen nimen on ratkettava sen julkiseen osoitteeseen.'
+'Lists the servers allowed to send mail for {domain}; without it, mail is often marked as spam.': 'Luettelee palvelimet, joilla on lupa lähettää postia verkkotunnuksen {domain} nimissä; ilman sitä posti merkitään usein roskapostiksi.'
+'Signs outgoing mail so receivers can check it really comes from {domain}.': 'Allekirjoittaa lähtevän postin, jotta vastaanottajat voivat tarkistaa sen todella tulevan verkkotunnuksesta {domain}.'
+'Tells receivers what to do with mail failing SPF and DKIM (protects against spoofing).': 'Kertoo vastaanottajille, mitä tehdä SPF- ja DKIM-tarkistuksen läpäisemättömälle postille (suojaa väärentämiseltä).'
+"Receivers check that the server's address resolves back to its name. Set it at your hosting provider.": 'Vastaanottajat tarkistavat, että palvelimen osoite ratkeaa takaisin sen nimeksi. Määritä se hosting-palveluntarjoajallasi.'
+'Lets mail apps (Thunderbird, phones) find the server settings by themselves.': 'Antaa sähköpostisovellusten (Thunderbird, puhelimet) löytää palvelinasetukset itse.'
+'Optional: forces other servers to use TLS when they deliver to you.': 'Valinnainen: pakottaa muut palvelimet käyttämään TLS:ää toimittaessaan postia sinulle.'
+'PTR (reverse)': 'PTR (käänteinen)'
+'Autoconfiguration (SRV)': 'Automaattinen määritys (SRV)'
+'All main colour pairs are readable.': 'Kaikki pääväriparit ovat luettavia.'
+'Are you sure?': 'Oletko varma?'
+Copied: Kopioitu
+'Dates and previews': 'Päivämäärät ja esikatselut'
+'Discard this message?': 'Hylätäänkö tämä viesti?'
+'Folder names': 'Kansioiden nimet'
+'Hide the password': 'Piilota salasana'
+'Link address (https://…)': 'Linkin osoite (https://…)'
+Links: Linkit
+'Links must start with https://, http:// or mailto:': 'Linkkien on alettava merkeillä https://, http:// tai mailto:'
+'Not saved: connection lost': 'Ei tallennettu: yhteys katkesi'
+'Text on buttons': 'Painikkeiden teksti'
+'Text on the message list': 'Viestiluettelon teksti'
+folder.Inbox: Saapuneet
+folder.Drafts: Luonnokset
+folder.Sent: Lähetetyt
+folder.Archive: Arkisto
+folder.Junk: Roskaposti
+folder.Trash: Roskakori
+'High contrast': 'Korkea kontrasti'
+'These files could not be attached: {list}': 'Näitä tiedostoja ei voitu liittää: {list}'
+'Not sent: your message is still here.': 'Ei lähetetty: viestisi on edelleen tallessa.'
+'A message is still being sent.': 'Viestiä lähetetään vielä.'
+Continue: Jatka
+Insert: Lisää
+'Link address': 'Linkin osoite'
+'Write your message': 'Kirjoita viestisi'
+'Remove the quote': 'Poista lainaus'
+'Desktop notifications': Työpöytäilmoitukset
+'While Mailbox is open in a tab. The browser asks for your permission.': 'Kun Mailbox on auki välilehdessä. Selain pyytää lupaasi.'
+'New messages': 'Uudet viestit'
+'Mark all as read': 'Merkitse kaikki luetuiksi'
+'{used} of {limit}': '{used} / {limit}'
+'Sender verified': 'Lähettäjä vahvistettu'
+'Sender verified: this message really comes from {domain}': 'Lähettäjä vahvistettu: tämä viesti tulee todella verkkotunnuksesta {domain}'
+'This message may not come from {address}: its origin could not be proved. Do not trust its links or requests.': 'Tämä viesti ei välttämättä ole osoitteesta {address}: sen alkuperää ei voitu todistaa. Älä luota sen linkkeihin tai pyyntöihin.'
+Unsubscribe: 'Peruuta tilaus'
+Resize: 'Muuta kokoa'
+Print: Tulosta
+'This page does not exist': 'Tätä sivua ei ole'
+'You cannot open this page': 'Et voi avata tätä sivua'
+'Too many requests': 'Liian monta pyyntöä'
+'The mail server is unavailable': 'Postipalvelin ei ole käytettävissä'
+'Something went wrong': 'Jokin meni pieleen'
+'The message may have been moved or deleted.': 'Viesti on ehkä siirretty tai poistettu.'
+'Try again in a moment. Your messages are safe on the mail server.': 'Yritä hetken kuluttua uudelleen. Viestisi ovat turvassa postipalvelimella.'
+'Go back and try again.': 'Palaa takaisin ja yritä uudelleen.'
+Undone: Kumottu
+Outbox: Lähtevät
+'Go to a page or a date': 'Siirry sivulle tai päivämäärään'
+'Page (of {n})': 'Sivu ({n})'
+Go: Siirry
+'Newest messages': 'Uusimmat viestit'
+'Oldest messages': 'Vanhimmat viestit'
+'Messages before': 'Viestit ennen'
+'Lines per page': 'Rivejä sivulla'
+'Every line of this page is selected.': 'Kaikki tämän sivun rivit on valittu.'
+'Select everything that matches ({n})': 'Valitse kaikki täsmäävät ({n})'
+'Select all {n} conversations': 'Valitse kaikki {n} keskustelua'
+'Select all {n} messages': 'Valitse kaikki {n} viestiä'
+'Apply this to all {n}? It may take a moment.': 'Käytetäänkö tätä kaikkiin {n}? Se voi kestää hetken.'
+'No message matches any more.': 'Mikään viesti ei enää täsmää.'
+'Clean up': Siivoa
+'{n, plural, one {# message} other {# messages}} in {folder}, {size}.': '{n, plural, one {# viesti} other {# viestiä}} kansiossa {folder}, {size}.'
+'Only the most recent ones are listed by sender.': 'Vain uusimmat luetellaan lähettäjittäin.'
+'In one click': 'Yhdellä napsautuksella'
+'Newsletters and notifications': 'Uutiskirjeet ja ilmoitukset'
+'Messages with an unsubscribe link.': 'Viestit, joissa on tilauksen peruutuslinkki.'
+'Newsletters you never opened': 'Uutiskirjeet, joita et koskaan avannut'
+'With an unsubscribe link, still unread.': 'Tilauksen peruutuslinkillä, yhä lukematta.'
+'Older than a year': 'Yli vuoden vanhat'
+'Starred messages are kept.': 'Tähdellä merkityt viestit säilytetään.'
+'Read, older than 30 days': 'Luetut, yli 30 päivää vanhat'
+'Larger than 5 MB': 'Yli 5 Mt'
+'What takes the most space.': 'Mikä vie eniten tilaa.'
+'{n, plural, =0 {No message} one {# message} other {# messages}}': '{n, plural, =0 {Ei viestejä} one {# viesti} other {# viestiä}}'
+'{action}: {n, plural, one {# message} other {# messages}}?': '{action}: {n, plural, one {# viesti} other {# viestiä}}?'
+'By sender': 'Lähettäjän mukaan'
+'This folder is empty.': 'Tämä kansio on tyhjä.'
+Size: Koko
+Latest: Uusimmat
+Security: Turvallisuus
+'Who can open your mailbox, and how.': 'Kuka voi avata postilaatikkosi ja miten.'
+'Your recovery codes': Palautuskoodisi
+'Each one works once, if you lose your phone. Keep them somewhere safe: they will not be shown again.': 'Kukin toimii vain kerran, jos menetät puhelimesi. Säilytä ne turvallisessa paikassa: niitä ei näytetä uudelleen.'
+'Password for {name}': 'Salasana: {name}'
+'Type it in the application instead of your own password. It will not be shown again.': 'Kirjoita se sovellukseen oman salasanasi sijaan. Sitä ei näytetä uudelleen.'
+User: Käyttäjä
+'This service requires two-step verification. Set up a method to open your mailbox.': 'Tämä palvelu edellyttää kaksivaiheista todennusta. Ota käyttöön jokin tapa avata postilaatikkosi.'
+'Two-step verification': 'Kaksivaiheinen todennus'
+'On': Käytössä
+'After your password, a code from something only you have. Set up several methods, in case you lose one.': 'Salasanan jälkeen koodi jostakin, mikä on vain sinulla. Ota käyttöön useita tapoja, jos menetät jonkin.'
+'Authenticator application': Todennussovellus
+'Recommended: works offline, nothing to intercept.': 'Suositeltu: toimii ilman verkkoyhteyttä, eikä mitään voi siepata.'
+'Code by mail': 'Koodi sähköpostitse'
+'Sent to another address of yours.': 'Lähetetään toiseen osoitteeseesi.'
+'Code by SMS': 'Koodi tekstiviestillä'
+'Better than nothing, but text messages can be hijacked.': 'Parempi kuin ei mitään, mutta tekstiviestit voidaan kaapata.'
+Change: Muuta
+'Set up': 'Ota käyttöön'
+'Your password': Salasanasi
+'Asked first': 'Kysytään ensin'
+'Recovery codes': Palautuskoodit
+'{n, plural, =0 {None left: create new ones now.} one {# code left.} other {# codes left.}}': '{n, plural, =0 {Ei yhtään jäljellä: luo uudet nyt.} one {# koodi jäljellä.} other {# koodia jäljellä.}}'
+'Create new codes? The old ones will stop working.': 'Luodaanko uudet koodit? Vanhat lakkaavat toimimasta.'
+'New codes': 'Uudet koodit'
+'Trusted browsers': 'Luotetut selaimet'
+'They do not ask for a code for 30 days.': 'Ne eivät kysy koodia 30 päivään.'
+'Forget all': 'Unohda kaikki'
+'Mail applications still accept your password alone.': 'Sähköpostisovellukset hyväksyvät yhä pelkän salasanasi.'
+'They cannot ask for a code. Close this door: they will then need an application password, and those signed in with your password will stop working.': 'Ne eivät voi kysyä koodia. Sulje tämä ovi: ne tarvitsevat silloin sovellussalasanan, ja salasanallasi kirjautuneet sovellukset lakkaavat toimimasta.'
+'Protect mail applications': 'Suojaa sähköpostisovellukset'
+'Application passwords': Sovellussalasanat
+'For Thunderbird, a phone, a printer… One per application: removing it disconnects only that one.': 'Thunderbirdille, puhelimelle, tulostimelle… Yksi per sovellus: sen poistaminen katkaisee yhteyden vain siihen.'
+'Receive and send': 'Vastaanotto ja lähetys'
+'Receive only': 'Vain vastaanotto'
+'Send only': 'Vain lähetys'
+'Disconnect {name}?': 'Katkaistaanko yhteys: {name}?'
+Application: Sovellus
+'e.g. Phone': 'esim. Puhelin'
+Allowed: Sallittu
+'Create a password': 'Luo salasana'
+'Signed-in browsers': 'Kirjautuneet selaimet'
+'This one': Tämä
+'Sign out every other device?': 'Kirjataanko kaikki muut laitteet ulos?'
+'Sign out everywhere else': 'Kirjaa ulos kaikkialta muualta'
+'QR code to scan with the application': 'QR-koodi, jonka voit skannata sovelluksella'
+'Open your authenticator application (Aegis, Ente Auth, Google Authenticator, a password manager…).': 'Avaa todennussovelluksesi (Aegis, Ente Auth, Google Authenticator, salasanahallinta…).'
+'Scan this code, or': 'Skannaa tämä koodi tai'
+'open it on this device': 'avaa se tällä laitteella'
+'You can also type this key:': 'Voit myös kirjoittaa tämän avaimen:'
+'Code shown by the application': 'Sovelluksen näyttämä koodi'
+'Another address of yours': 'Toinen osoitteesi'
+'Protect that mailbox well: whoever reads it can read the codes.': 'Suojaa kyseinen postilaatikko hyvin: kuka tahansa sen lukija voi lukea koodit.'
+'Phone number, with its country code': 'Puhelinnumero maatunnuksineen'
+'It is used for these codes only.': 'Sitä käytetään vain näihin koodeihin.'
+'Send another code': 'Lähetä uusi koodi'
+'Send a code': 'Lähetä koodi'
+'Code sent to {destination}': 'Koodi lähetetty: {destination}'
+Verification: Vahvistus
+'This code is not correct, or too old.': 'Tämä koodi ei ole oikein tai on liian vanha.'
+'Type one of the recovery codes you kept.': 'Kirjoita jokin säilyttämistäsi palautuskoodeista.'
+'Type the code shown by your authenticator application.': 'Kirjoita todennussovelluksesi näyttämä koodi.'
+'A code was sent to {destination}.': 'Koodi lähetettiin: {destination}.'
+'Recovery code': Palautuskoodi
+Code: Koodi
+'Do not ask again on this browser for 30 days': 'Älä kysy uudelleen tässä selaimessa 30 päivään'
+Verify: Vahvista
+'Use the authenticator application': 'Käytä todennussovellusta'
+'Get a code by mail': 'Hae koodi sähköpostitse'
+'Get a code by SMS': 'Hae koodi tekstiviestillä'
+'Use a recovery code': 'Käytä palautuskoodia'
+'Confirm it is you': 'Vahvista, että olet se sinä'
+'This page changes the security of your account: type your password again.': 'Tämä sivu muuttaa tilisi turvallisuutta: kirjoita salasanasi uudelleen.'
+'Your password is not correct.': 'Salasanasi ei ole oikein.'
+'Too many tries. Wait 15 minutes.': 'Liian monta yritystä. Odota 15 minuuttia.'
+'A new code was sent.': 'Uusi koodi lähetettiin.'
+'Verification method added': 'Vahvistustapa lisätty'
+'Verification method removed': 'Vahvistustapa poistettu'
+'Two-step verification is off': 'Kaksivaiheinen todennus on pois käytöstä'
+'Mail applications now need their own password': 'Sähköpostisovellukset tarvitsevat nyt oman salasanansa'
+'Every browser will ask for a code again': 'Jokainen selain kysyy koodia uudelleen'
+'Name the application.': 'Anna sovellukselle nimi.'
+'Remove application passwords you no longer use first.': 'Poista ensin sovellussalasanat, joita et enää käytä.'
+'{name} can no longer connect': '{name} ei voi enää yhdistää'
+'Your other devices were signed out': 'Muut laitteesi kirjattiin ulos'
+'{device} signed out': '{device} kirjattu ulos'
+'Password changed. Your other devices were signed out.': 'Salasana vaihdettu. Muut laitteesi kirjattiin ulos.'
+'Use another address than this account’s: you could not read the code before signing in.': 'Käytä jotakin muuta osoitetta kuin tämän tilin osoitetta: et voisi lukea koodia ennen sisäänkirjautumista.'
+'Enter the number with its country code, such as +33 6 12 34 56 78.': 'Kirjoita numero maatunnuksineen, esimerkiksi +33 6 12 34 56 78.'
+'Two-step verification is required here: add another method first.': 'Kaksivaiheinen todennus vaaditaan täällä: lisää ensin toinen tapa.'
+'Turn on two-step verification first.': 'Ota ensin käyttöön kaksivaiheinen todennus.'
+'Too many codes were sent. Try again later.': 'Liian monta koodia lähetettiin. Yritä myöhemmin uudelleen.'
+'The code could not be sent. Try another method.': 'Koodia ei voitu lähettää. Kokeile toista tapaa.'
+'Too many wrong codes. Try again in 15 minutes.': 'Liian monta väärää koodia. Yritä uudelleen 15 minuutin kuluttua.'
+'You were signed out from another device.': 'Istuntosi päätettiin: toiselta laitteelta tai salasanan vaihdon jälkeen.'
+'{code} is your {name} code. Never share it.': '{code} on {name}-koodisi. Älä koskaan jaa sitä.'
+'{code} is your {name} code': '{code} on {name}-koodisi'
+"Your verification code for {address}:\n\n{code}\n\nIt works for 10 minutes. Never share it: nobody from {name} will ask for it.\nIf you did not try to sign in, someone knows your password: change it now.": |-
+    Vahvistuskoodisi osoitteelle {address}:
+
+    {code}
+
+    Se on voimassa 10 minuuttia. Älä koskaan jaa sitä: kukaan {name}-palvelusta ei pyydä sitä.
+    Jos et yrittänyt kirjautua sisään, joku tietää salasanasi: vaihda se heti.
+"When: {date}\nFrom: {ip}, {browser}": |-
+    Milloin: {date}
+    Mistä: {ip}, {browser}
+'If it was not you, change your password in Settings › Security and sign out the other devices.': 'Jos se et ollut sinä, vaihda salasanasi kohdassa Asetukset › Turvallisuus ja kirjaa muut laitteet ulos.'
+'Two-step verification changed': 'Kaksivaiheinen todennus muuttui'
+'A verification method was added to your account: {method}.': 'Tilillesi lisättiin vahvistustapa: {method}.'
+'A verification method was removed from your account: {method}.': 'Tililtäsi poistettiin vahvistustapa: {method}.'
+'New recovery codes': 'Uudet palautuskoodit'
+'New recovery codes were created for your account. The old ones no longer work.': 'Tilillesi luotiin uudet palautuskoodit. Vanhat eivät enää toimi.'
+'An administrator turned off two-step verification for your account. Turn it on again in Settings › Security.': 'Ylläpitäjä poisti kaksivaiheisen todennuksen käytöstä tililtäsi. Ota se uudelleen käyttöön kohdassa Asetukset › Turvallisuus.'
+'New application password': 'Uusi sovellussalasana'
+'An application password was created: {name}.': 'Sovellussalasana luotiin: {name}.'
+'New sign-in to your account': 'Uusi sisäänkirjautuminen tilillesi'
+'Your account was opened from a new device: {device}.': 'Tilisi avattiin uudelta laitteelta: {device}.'
+'Wrong verification codes': 'Vääriä vahvistuskoodeja'
+'Someone knows your password and typed several wrong verification codes. If it was not you, change your password now.': 'Joku tietää salasanasi ja kirjoitti useita vääriä vahvistuskoodeja. Jos se et ollut sinä, vaihda salasanasi heti.'
+'Your password was changed': 'Salasanasi vaihdettiin'
+'The password of your account was changed.': 'Tilisi salasana vaihdettiin.'
+'This code was already used: wait for the next one.': 'Tämä koodi on jo käytetty: odota seuraavaa.'
+Access: Käyttöoikeudet
+'Who can join, how accounts are protected, and what programs may do.': 'Kuka voi liittyä, miten tilit suojataan ja mitä ohjelmat saavat tehdä.'
+'Invitation link': Kutsulinkki
+'It creates one account, within 14 days. It will not be shown again.': 'Se luo yhden tilin 14 päivän kuluessa. Sitä ei näytetä uudelleen.'
+'New accounts': 'Uudet tilit'
+'Administrators only': 'Vain ylläpitäjät'
+'With an invitation': Kutsulla
+Everyone: Kaikki
+'Open registration attracts people who send spam: your server’s reputation is shared by all its users.': 'Avoin rekisteröityminen houkuttelee roskapostittajia: palvelimesi maine on kaikkien sen käyttäjien yhteinen.'
+Optional: Valinnainen
+'Required for administrators': 'Pakollinen ylläpitäjille'
+'Required for everyone': 'Pakollinen kaikille'
+'Public pages': 'Julkiset sivut'
+'Home page': Etusivu
+'Presents the service to visitors. Otherwise they get the sign-in page.': 'Esittelee palvelun vierailijoille. Muuten he näkevät kirjautumissivun.'
+'Let search engines list it': 'Salli hakukoneiden listata se'
+'The home page and the documentation only, never mailboxes.': 'Vain etusivu ja ohjeet, ei koskaan postilaatikoita.'
+'API and MCP': 'API ja MCP'
+'Let users connect programs': 'Anna käyttäjien yhdistää ohjelmia'
+'With tokens they create and can revoke, limited to what they allow.': 'Tunnisteilla, jotka he luovat ja voivat perua ja jotka rajoittuvat siihen, minkä sallit.'
+'Requests per minute and account': 'Pyyntöjä minuutissa ja tiliä kohti'
+'Requests per day and account': 'Pyyntöjä päivässä ja tiliä kohti'
+Invitations: Kutsut
+'Links work once invitations are allowed above.': 'Linkit toimivat kerran, kun kutsut on sallittu yllä.'
+Invitation: Kutsu
+'Until {date}': '{date} asti'
+Revoke: Peru
+'For whom': Kenelle
+'For whom (a note for you)': 'Kenelle (muistiinpano itsellesi)'
+'Create a link': 'Luo linkki'
+'Your data': Tietosi
+'Take everything with you, or leave.': 'Ota kaikki mukaasi tai lähde.'
+Export: Vie
+'A ZIP archive with every message (.eml, readable by all mail programs), your contacts, labels and filters.': 'ZIP-arkisto, jossa on kaikki viestit (.eml, kaikkien sähköpostiohjelmien luettavissa), yhteystiedot, tunnisteet ja suodattimet.'
+'Download everything': 'Lataa kaikki'
+'Contacts only': 'Vain yhteystiedot'
+'Free up space': 'Vapauta tilaa'
+'Delete thousands of messages at once: by sender, by age, by size.': 'Poista tuhansia viestejä kerralla: lähettäjän, iän tai koon mukaan.'
+'Delete my account': 'Poista tilini'
+'Your account is managed by your mail provider.': 'Tiliäsi hallinnoi sähköpostipalveluntarjoajasi.'
+'Every message, contact and setting is erased and cannot be recovered.': 'Kaikki viestit, yhteystiedot ja asetukset poistetaan, eikä niitä voi palauttaa.'
+'Your address stops working, and nobody can ever register it again.': 'Osoitteesi lakkaa toimimasta, eikä kukaan voi koskaan rekisteröidä sitä uudelleen.'
+'Application passwords and API tokens stop at once.': 'Sovellussalasanat ja API-tunnisteet lakkaavat toimimasta heti.'
+'You have {n, plural, one {# day} other {# days}} to change your mind: just sign in.': 'Sinulla on {n, plural, one {# päivä} other {# päivää}} aikaa muuttaa mielesi: kirjaudu sisään ja valitse tilin säilyttäminen.'
+'Account deletion': 'Tilin poistaminen'
+'This account will be deleted': 'Tämä tili poistetaan'
+'Everything will be erased on {date}.': 'Kaikki poistetaan {date}.'
+'Keep my account': 'Säilytä tilini'
+'Your account is kept': 'Tilisi säilytetään'
+'The deletion of your account was cancelled.': 'Tilisi poistaminen peruttiin.'
+'Your account will be deleted': 'Tilisi poistetaan'
+'You asked to delete your account. Everything will be erased on {date}. To keep it, sign in before that day.': 'Pyysit tilisi poistamista. Kaikki poistetaan {date}. Jos haluat säilyttää sen, kirjaudu sisään ennen sitä päivää.'
+'Type your address to confirm the deletion.': 'Vahvista poisto kirjoittamalla osoitteesi.'
+'This account administers the service. Remove it from the administrators first.': 'Tämä tili ylläpitää palvelua. Poista se ensin ylläpitäjistä.'
+'You can export your data three times a day.': 'Voit viedä tietosi kolme kertaa päivässä.'
+'Choose a vCard file (.vcf) of 5 MB at most.': 'Valitse vCard-tiedosto (.vcf), enintään 5 Mt.'
+'{n, plural, =0 {No new contact in this file} one {# contact imported} other {# contacts imported}}': '{n, plural, =0 {Ei uusia yhteystietoja tässä tiedostossa} one {# yhteystieto tuotu} other {# yhteystietoa tuotu}}'
+'Import or export': 'Tuo tai vie'
+'Export all (vCard)': 'Vie kaikki (vCard)'
+'Import a vCard file': 'Tuo vCard-tiedosto'
+Import: Tuo
+'Turn off two-step verification for {address}? Make sure it is really its owner asking.': 'Poistetaanko kaksivaiheinen todennus käytöstä osoitteelta {address}? Varmista, että pyytäjä on varmasti sen omistaja.'
+'Turn off two-step verification': 'Poista kaksivaiheinen todennus käytöstä'
+'Two-step verification is off for {address}': 'Kaksivaiheinen todennus on poistettu käytöstä osoitteelta {address}'
+'Cancel the deletion': 'Peru poisto'
+'Deleted on {date}': 'Poistettu {date}'
+'{address} is kept': '{address} säilytetään'
+Developers: Kehittäjät
+'Connect programs and AI assistants to your mailbox.': 'Yhdistä ohjelmia ja tekoälyavustajia postilaatikkoosi.'
+Documentation: Ohjeet
+'The API is turned off on this service.': 'API on poistettu käytöstä tässä palvelussa.'
+'Token “{name}”': 'Tunniste ”{name}”'
+'Copy it now: it will not be shown again. Whoever has it can do what you allowed.': 'Kopioi se nyt: sitä ei näytetä uudelleen. Sen haltija voi tehdä kaiken, minkä sallit.'
+'API tokens': API-tunnisteet
+'New token': 'Uusi tunniste'
+'e.g. Backup script': 'esim. Varmuuskopiointiskripti'
+'It may': 'Se saa'
+Expires: Vanhenee
+'in {n} days': '{n} päivän kuluttua'
+never: 'ei koskaan'
+'Create the token': 'Luo tunniste'
+'Connected applications': 'Yhdistetyt sovellukset'
+'No application is connected.': 'Mitään sovellusta ei ole yhdistetty.'
+'AI assistants (MCP)': 'Tekoälyavustajat (MCP)'
+'Give this address to an assistant that supports MCP (Claude, ChatGPT, Cursor…). It will ask for your permission here.': 'Anna tämä osoite MCP:tä tukevalle avustajalle (Claude, ChatGPT, Cursor…). Se pyytää lupaasi täällä.'
+'Prefer reading and drafts: a malicious message could try to make an assistant act. Allow sending only to assistants that ask you each time.': 'Suosi lukemista ja luonnoksia: haitallinen viesti voi yrittää saada avustajan toimimaan. Salli lähettäminen vain avustajille, jotka kysyvät joka kerta.'
+'Last used {date} from {ip}': 'Viimeksi käytetty {date}, {ip}'
+'Never used': 'Ei koskaan käytetty'
+Expired: Vanhentunut
+'Expires on {date}': 'Vanhenee {date}'
+'Never expires': 'Ei vanhene koskaan'
+'Read messages and folders': 'Lue viestejä ja kansioita'
+'Organise: read state, labels, folders, Trash': 'Järjestele: lukutila, tunnisteet, kansiot, roskakori'
+'Send messages in your name': 'Lähetä viestejä nimissäsi'
+'Delete messages for good': 'Poista viestejä pysyvästi'
+'Read contacts': 'Lue yhteystietoja'
+'Change contacts': 'Muuta yhteystietoja'
+'Give the token a name, and choose what it may do.': 'Anna tunnisteelle nimi ja valitse, mitä se saa tehdä.'
+'Remove tokens you no longer use first.': 'Poista ensin tunnisteet, joita et enää käytä.'
+'Connect an application': 'Yhdistä sovellus'
+'{name} wants to access your mailbox': '{name} haluaa käyttää postilaatikkoasi'
+'The access goes to a program on this computer ({host}).': 'Käyttöoikeus annetaan tämän tietokoneen ohjelmalle ({host}).'
+'The access goes to {host}. The name above is what the application says of itself: continue only if you started this.': 'Käyttöoikeus annetaan palvelimelle {host}. Yllä oleva nimi on sovelluksen itsestään kertoma: jatka vain, jos aloitit tämän itse.'
+'It will be able to': 'Se pystyy'
+Sensitive: Arkaluonteinen
+'You can end this access at any time in Settings › Developers.': 'Voit lopettaa tämän käyttöoikeuden milloin tahansa kohdassa Asetukset › Kehittäjät.'
+Refuse: Kieltäydy
+Allow: Salli
+'This application cannot be connected': 'Tätä sovellusta ei voi yhdistää'
+'It did not identify itself correctly, or asked to be answered at an address it did not declare. Nothing was shared.': 'Se ei tunnistautunut oikein tai pyysi vastausta osoitteeseen, jota se ei ollut ilmoittanut. Mitään ei jaettu.'
+'New API token': 'Uusi API-tunniste'
+'An API token was created for your account: {name} ({scopes}).': 'Tilillesi luotiin API-tunniste: {name} ({scopes}).'
+'Application connected': 'Sovellus yhdistetty'
+'An application was connected to your account: {name} ({scopes}).': 'Tiliisi yhdistettiin sovellus: {name} ({scopes}).'
+'Application disconnected': 'Sovellus irrotettu'
+'The access of {name} was used twice in a suspicious way. It was ended; connect the application again if you use it.': 'Sovelluksen {name} käyttöoikeutta käytettiin kahdesti epäilyttävällä tavalla. Se päätettiin; yhdistä sovellus uudelleen, jos käytät sitä.'
+'Using it': Käyttö
+'For developers': Kehittäjille
+'API reference': API-viite
+'Every operation of the API, with examples.': 'Jokainen API:n toiminto esimerkkeineen.'
+Site: Sivusto
+API: API
+'Open my mailbox': 'Avaa postilaatikkoni'
+'Create an account': 'Luo tili'
+'Mail that stays yours': 'Posti, joka pysyy sinun'
+'Mail that stays yours.': 'Posti, joka pysyy sinun.'
+'A fast, private mailbox: search, clean-up of thousands of messages, two-step verification, your own themes, an API and an MCP server.': 'Nopea, yksityinen postilaatikko: haku, tuhansien viestien siivous, kaksivaiheinen todennus, omat teemat, API ja MCP-palvelin.'
+'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.': 'Postilaatikko verkkotunnuksessa {domain}, joka aukeaa heti, ei salaa sinulta mitään eikä kerro sinusta mitään.'
+'The inbox: folders, messages, and an open conversation': 'Saapuneet: kansiot, viestit ja avoin keskustelu'
+'Eight thousand messages, one click.': 'Kahdeksantuhatta viestiä, yksi napsautus.'
+'See who fills your mailbox, unsubscribe, and delete everything from one sender, older than a year or larger than 5 MB. Changed your mind? Undo it, all of it.': 'Näe, kuka täyttää postilaatikkosi, peruuta tilauksia ja poista kaikki yhdeltä lähettäjältä, yli vuoden vanhat tai yli 5 Mt:n viestit. Muutitko mielesi? Kumoa kaikki.'
+'How to clean up': 'Näin siivoat'
+'The clean-up page: senders by number of messages': 'Siivoussivu: lähettäjät viestimäärän mukaan'
+'Private, and you can check.': 'Yksityinen, ja voit tarkistaa sen.'
+'Checked by the mail server, never stored. A copy of our database opens no mailbox.': 'Siitä säilytetään vain tiiviste. Tietokantamme kopio ei avaa yhtään postilaatikkoa.'
+'By application, mail or SMS, with recovery codes. Mail programs get their own passwords.': 'Sovelluksella, sähköpostilla tai tekstiviestillä sekä palautuskoodeilla. Sähköpostiohjelmat saavat omat salasanansa.'
+Trackers: Seurantapikselit
+'Remote pictures stay hidden until you ask. Messages are shown in isolation, without scripts.': 'Etäkuvat pysyvät piilossa, kunnes pyydät. Viestit näytetään eristettyinä, ilman skriptejä.'
+Impostors: Huijarit
+'A mark when a sender is proved, a warning when they are not.': 'Merkki, kun lähettäjä on todennettu, varoitus, kun ei ole.'
+Leaving: Lähteminen
+'Export every message and contact, or delete your account, whenever you like.': 'Vie kaikki viestit ja yhteystiedot tai poista tilisi milloin haluat.'
+'On this site': 'Tällä sivustolla'
+'No advertising, no analytics, no file from another site.': 'Ei mainoksia, ei analytiikkaa, ei tiedostoja muilta sivustoilta.'
+'Your colours, your layout.': 'Sinun värisi, sinun asettelusi.'
+'Light and dark themes, three densities, the reading pane where you want it, and an editor to make your own theme while you watch it change.': 'Vaaleat ja tummat teemat, kolme tiheyttä, lukuruutu minne haluat ja editori, jolla teet oman teemasi katsoen sen muuttuvan.'
+'The theme editor with its live preview': 'Teemaeditori reaaliaikaisine esikatseluineen'
+'Yours to program.': 'Ohjelmoitavissa sinulle sopivaksi.'
+'A REST API with narrow tokens, OAuth 2.1 for applications, and an MCP server so that AI assistants work within the limits you set.': 'REST-API kapeilla tunnisteilla, OAuth 2.1 sovelluksille ja MCP-palvelin, jotta tekoälyavustajat toimivat asettamiesi rajojen sisällä.'
+'Archive last year’s newsletters': 'Arkistoi viime vuoden uutiskirjeet'
+Questions: Kysymyksiä
+'Can I use my phone or Thunderbird?': 'Voinko käyttää puhelintani tai Thunderbirdiä?'
+'Yes, any program that speaks IMAP and SMTP. Thunderbird finds the settings by itself; the documentation gives them for the others.': 'Kyllä, mitä tahansa ohjelmaa, joka osaa IMAPia ja SMTP:tä. Thunderbird löytää asetukset itse; dokumentaatiossa ne on annettu muille.'
+'How do I get an address?': 'Miten saan osoitteen?'
+'Create an account: choose a name and a password. Nothing else is asked.': 'Luo tili: valitse nimi ja salasana. Muuta ei kysytä.'
+'With an invitation link from someone who runs this service.': 'Kutsulinkillä tämän palvelun ylläpitäjältä.'
+'From the people who run this service: they create the accounts.': 'Tämän palvelun ylläpitäjiltä: he luovat tilit.'
+'What happens if I lose my phone?': 'Mitä jos menetän puhelimeni?'
+'Use one of your ten recovery codes, or another verification method. Without any, only an administrator can help, after making sure that it is you.': 'Käytä yhtä kymmenestä palautuskoodistasi tai toista vahvistustapaa. Jos sinulla ei ole mitään, vain ylläpitäjä voi auttaa, kun on varmistanut, että se olet sinä.'
+'Can AI assistants read my mail?': 'Voivatko tekoälyavustajat lukea postiani?'
+'Only those you connect, for what you tick, until you end it. Nothing here reads your mail to train anything or show advertising.': 'Vain ne, jotka yhdistät, siihen mitä valitset, kunnes lopetat sen. Täällä mikään ei lue postiasi opettaakseen mitään tai näyttääkseen mainoksia.'
+'Base address:': 'Perusosoite:'
+'Tokens and limits': 'Tunnisteet ja rajat'
+Scope: Laajuus
+Request: Pyyntö
+Response: Vastaus
+'On this page': 'Tällä sivulla'
+'You need an invitation. This link is wrong, was used, or has expired.': 'Tarvitset kutsun. Tämä linkki on virheellinen, käytetty tai vanhentunut.'
+'Accounts are created by the people who run this service.': 'Tilit luovat tämän palvelun ylläpitäjät.'
+'Your address': Osoitteesi
+'Name shown to others (optional)': 'Muille näytettävä nimi (valinnainen)'
+'Password again': 'Salasana uudelleen'
+'Create my account': 'Luo tilini'
+'Already have one?': 'Onko sinulla jo tili?'
+'Use 3 to 30 letters, digits, dots or dashes.': 'Käytä 3–30 kirjainta, numeroa, pistettä tai viivaa.'
+'This address is not available.': 'Tämä osoite ei ole käytettävissä.'
+'Your password must not contain your address.': 'Salasana ei saa sisältää osoitettasi.'
+'The two passwords are different.': 'Salasanat eivät täsmää.'
+'Too many accounts were created from your network. Try again tomorrow.': 'Verkostasi luotiin liian monta tiliä. Yritä huomenna uudelleen.'
+'Your account is ready: sign in.': 'Tilisi on valmis: kirjaudu sisään.'
+'The mail server is unavailable, try again in a moment.': 'Postipalvelin ei ole käytettävissä, yritä hetken kuluttua uudelleen.'
+'Set up two-step verification for your own account first.': 'Ota ensin käyttöön kaksivaiheinen todennus omalle tilillesi.'
+Pages: Sivut
+'Delete all ({n})': 'Poista kaikki ({n})'
+'Delete the {n} messages of {folder} for good? They cannot be recovered.': 'Poistetaanko kansion {folder} {n} viestiä pysyvästi? Niitä ei voi palauttaa.'
+'Why {name}': 'Miksi {name}'
+'Nothing is final': 'Mikään ei ole lopullista'
+'Take back a message for 30 seconds after sending it. Undo a move, even of thousands of messages.': 'Ota viesti takaisin 30 sekunnin ajan lähettämisen jälkeen. Kumoa siirto, vaikka tuhansien viestien.'
+'You are not the product': 'Et ole tuote'
+'No advertising, no profile, no tracker. Nothing here reads your mail to sell you something.': 'Ei mainoksia, ei profilointia, ei seurantaa. Täällä mikään ei lue postiasi myydäkseen sinulle jotakin.'
+'Everything is at hand': 'Kaikki on käden ulottuvilla'
+'Read, answer and search without changing page. Common actions have a key.': 'Lue, vastaa ja hae vaihtamatta sivua. Yleisillä toiminnoilla on pikanäppäin.'
+'It looks the way you want': 'Se näyttää siltä kuin haluat'
+'Density, layout, themes: down to the last colour, with a live preview.': 'Tiheys, asettelu, teemat: viimeistä väriä myöten, reaaliaikaisella esikatselulla.'
+'It speaks to everything': 'Se puhuu kaikelle'
+'IMAP and SMTP for any program, an API for yours, MCP for AI assistants. You open each door, and you close it.': 'IMAP ja SMTP mille tahansa ohjelmalle, API omillesi, MCP tekoälyavustajille. Avaat jokaisen oven itse ja suljet sen itse.'
+'You can leave': 'Voit lähteä'
+'Every message and contact in one archive, in formats that all programs read. Or run it on your own server.': 'Kaikki viestit ja yhteystiedot yhdessä arkistossa, formaateissa, jotka kaikki ohjelmat lukevat. Tai aja sitä omalla palvelimellasi.'
+'Write without losing your place.': 'Kirjoita menettämättä paikkaasi.'
+'A new message opens in a window that follows you from folder to folder. Answers open under the message. Drafts save themselves as you type, and if the connection drops, nothing you wrote is lost.': 'Uusi viesti avautuu ikkunaan, joka seuraa sinua kansiosta toiseen. Vastaukset avautuvat viestin alle. Luonnokset tallentuvat itsestään kirjoittaessasi, eikä mikään kirjoittamasi katoa, vaikka yhteys katkeaisi.'
+'A message being written over the inbox': 'Viesti kirjoitettavana saapuneiden päällä'
+'Ready when you are.': 'Valmiina, kun olet.'
+'Go to Contacts': 'Siirry yhteystietoihin'
+Mailboxes: Postilaatikot
+'Open your other addresses here, each one apart: its own messages, contacts, labels, signature and theme. Nothing mixes.': 'Avaa muut osoitteesi täällä, kukin erikseen: omat viestit, yhteystiedot, tunnisteet, allekirjoitus ja teema. Mikään ei sekoitu.'
+'Your mailbox on this service': 'Postilaatikkosi tässä palvelussa'
+Open: Avaa
+'Beyond your plan': 'Pakettisi ulkopuolella'
+'Disconnect {name}? Its contacts and settings here are erased; its messages stay at its provider.': 'Katkaistaanko yhteys: {name}? Sen yhteystiedot ja asetukset täällä poistetaan, eikä sen viestejä enää vastaanoteta täällä; palveluntarjoajalla olevat viestit säilyvät.'
+'Add a mailbox': 'Lisää postilaatikko'
+'{n} of {max} mailboxes used.': '{n} / {max} postilaatikkoa käytössä.'
+'Any provider with IMAP, or your own server.': 'Mikä tahansa IMAP-palveluntarjoaja tai oma palvelimesi.'
+'Your plan includes {n, plural, =0 {no other mailbox} one {# other mailbox} other {# other mailboxes}}.': 'Pakettiisi kuuluu {n, plural, =0 {ei muita postilaatikoita} one {# muu postilaatikko} other {# muuta postilaatikkoa}}.'
+'See the plans': 'Katso paketit'
+'Bring everything here instead?': 'Tuodaanko kaikki tänne?'
+'A transfer copies the messages of another mailbox into this one, once or continuously.': 'Vastaanota toisen postilaatikon viestit tähän kerran tai jatkuvasti.'
+Transfer: 'Vastaanota toinen postilaatikko'
+'Password of this mailbox': 'Tämän postilaatikon salasana'
+'Leave empty to keep it.': 'Jätä tyhjäksi, jos haluat säilyttää sen.'
+'Encrypted with a key that only your password opens: it cannot be read from our servers while you are away.': 'Salattu avaimella, jonka vain salasanasi avaa: sitä ei voi lukea palvelimiltamme, kun olet poissa.'
+'How it looks here': 'Miltä se näyttää täällä'
+'e.g. Work': 'esim. Työ'
+Servers: Palvelimet
+'User name': Käyttäjänimi
+'Usually the whole address.': 'Yleensä koko osoite.'
+'Receiving server (IMAP)': 'Vastaanottopalvelin (IMAP)'
+Port: Portti
+'Sending server (SMTP)': 'Lähetyspalvelin (SMTP)'
+Connect: Yhdistä
+'This provider only accepts its own sign-in page, or has no IMAP: it cannot be connected for now.': 'Tämä palveluntarjoaja hyväksyy vain oman kirjautumissivunsa tai siinä ei ole IMAPia: sitä ei voi toistaiseksi yhdistää.'
+'This provider wants a password made for applications: create one in its security settings, and use it here.': 'Tämä palveluntarjoaja haluaa sovelluksille tehdyn salasanan: luo sellainen sen turvallisuusasetuksissa ja käytä sitä täällä.'
+'{name} is connected': '{name} on yhdistetty'
+'{name} is no longer connected. Its messages stay at its provider.': '{name} ei ole enää yhdistetty. Sen viestit säilyvät palveluntarjoajalla.'
+'Enter the password of this mailbox.': 'Anna tämän postilaatikon salasana.'
+'This is your own mailbox.': 'Tämä on oma postilaatikkosi.'
+'This mailbox is already connected.': 'Tämä postilaatikko on jo yhdistetty.'
+'Mailbox connected': 'Postilaatikko yhdistetty'
+'The mailbox {address} was connected to your account.': 'Postilaatikko {address} yhdistettiin tiliisi.'
+'The server refused this password. Some providers want a password made for applications.': 'Palvelin hylkäsi tämän salasanan. Jotkin palveluntarjoajat haluavat sovelluksille tehdyn salasanan.'
+'The IMAP server does not answer. Check its name and port.': 'IMAP-palvelin ei vastaa. Tarkista sen nimi ja portti.'
+'This server does not exist.': 'Tätä palvelinta ei ole olemassa.'
+'This server cannot be used.': 'Tätä palvelinta ei voi käyttää.'
+'Enter the name of a server.': 'Anna palvelimen nimi.'
+'IMAP uses port 993 or 143.': 'IMAP käyttää porttia 993 tai 143.'
+'SMTP uses port 465 or 587.': 'SMTP käyttää porttia 465 tai 587.'
+'This mailbox refused its password. Enter it again.': 'Tämä postilaatikko hylkäsi salasanansa. Anna se uudelleen.'
+'Your password was reset: enter the password of this mailbox again.': 'Salasanasi nollattiin: anna tämän postilaatikon salasana uudelleen.'
+'The server of this mailbox does not answer. Try again in a moment.': 'Tämän postilaatikon palvelin ei vastaa. Yritä hetken kuluttua uudelleen.'
+'Enter the password': 'Anna salasana'
+'Try again': 'Yritä uudelleen'
+'Back to my mailbox': 'Takaisin postilaatikkooni'
+'This mailbox has no sending server. Add one in Settings › Mailboxes.': 'Tällä postilaatikolla ei ole lähetyspalvelinta. Lisää sellainen kohdassa Asetukset › Postilaatikot.'
+'Copy another mailbox into this one: folders, dates, read state. Nothing is deleted over there, and nothing is copied twice.': 'Kopioi toinen postilaatikko tähän: kansiot, päivämäärät, lukutila. Mitään ei poisteta sieltä, eikä mitään kopioida kahdesti.'
+'Transfers are not available on this service.': 'Toisen postilaatikon vastaanotto ei ole käytettävissä tässä palvelussa.'
+'New transfer': 'Vastaanota toinen postilaatikko'
+'Address of the other mailbox': 'Toisen postilaatikon osoite'
+'Finished: {copied} copied, {skipped} already here': 'Valmis: {copied} kopioitu, {skipped} jo täällä'
+Paused: Tauolla
+'Up to date. New messages arrive every {n} minutes.': 'Ajan tasalla. Uusia viestejä saapuu {n, plural, one {minuutin välein} other {# minuutin välein}}.'
+Starting…: Käynnistetään…
+'{seen} of {total}': '{seen} / {total}'
+Pause: Tauko
+Stop: Pysäytä
+Resume: Jatka
+'What to bring': 'Mitä tuodaan'
+'All of them': Kaikki
+'Of the last 3 months': 'Viimeisten 3 kuukauden'
+'Of the last year': 'Viimeisen vuoden'
+'Of the last 3 years': 'Viimeisten 3 vuoden'
+'Label them with their address': 'Lisää niihin tunniste osoitteen mukaan'
+'To tell them apart, and find them all again.': 'Jotta ne voi erottaa toisistaan ja löytää kaikki uudelleen.'
+'Keep bringing new messages': 'Tuo uudet viestit jatkuvasti'
+'Every 5 minutes, until you stop it.': 'Viiden minuutin välein, kunnes lopetat.'
+'Bringing new messages continuously is part of another plan.': 'Uusien viestien jatkuva tuonti kuuluu toiseen pakettiin.'
+'A transfer works while you are away, so its passwords are kept encrypted on the server until it ends, then erased.': 'Viestejä vastaanotetaan, kun olet poissa, joten salasana säilytetään sinetöitynä palvelimella, kunnes lopetat, ja sitten se poistetaan.'
+'Start the transfer': 'Aloita siirto'
+'Transfer started': 'Vastaanotto alkoi'
+'A transfer of {address} into your mailbox was started.': 'Postilaatikkosi vastaanottaa nyt osoitteen {address} viestit.'
+'Transfer finished: {address}': '{address}: kaikki vastaanotettu'
+'{copied} messages of {address} were copied here; {skipped} were already here.': '{copied} osoitteen {address} viestiä kopioitiin tänne; {skipped} oli jo täällä.'
+'Transfer stopped: {address}': '{address}: vastaanotto pysähtyi'
+'The transfer of {address} stopped. Open Settings › Transfer to see why and resume it.': 'Osoitteen {address} vastaanotto pysähtyi. Avaa Asetukset › Vastaanota toinen postilaatikko nähdäksesi syyn ja jatkaaksesi sitä.'
+'This mailbox is already being transferred.': 'Tämä postilaatikko vastaanotetaan jo täällä.'
+'The source mailbox is no longer connected.': 'Lähdepostilaatikko ei ole enää yhdistetty.'
+'Continuous transfers are not part of your plan any more.': 'Pakettiisi ei enää kuulu tämä jatkuva vastaanotto.'
+'One of the mailboxes refused its password.': 'Yksi postilaatikoista hylkäsi salasanansa.'
+'Your mailbox is full. Free some space, then resume.': 'Postilaatikkosi on täynnä. Vapauta tilaa ja jatka sitten.'
+'A server does not answer.': 'Palvelin ei vastaa.'
+'A server does not answer. Trying again soon.': 'Palvelin ei vastaa. Yritetään pian uudelleen.'
+Plan: Paketti
+Plans: Paketit
+'What your account includes.': 'Mitä tiliisi kuuluu.'
+'This service has no plans: everything is included.': 'Tällä palvelulla ei ole paketteja: kaikki on mukana.'
+'Payments are in test mode: no money is taken.': 'Maksut ovat testitilassa: rahaa ei veloiteta.'
+'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.': 'Kiitos. Pakettisi päivittyy heti, kun maksu on vahvistettu, yleensä minuutin kuluessa.'
+'Offered until {date}.': 'Tarjolla {date} asti.'
+'Offered by the people who run this service.': 'Tämän palvelun ylläpitäjien tarjoama.'
+'Cancelled: it ends on {date}.': 'Peruttu: päättyy {date}.'
+'The last payment was refused. Check your card.': 'Viimeinen maksu hylättiin. Tarkista korttisi.'
+'Next payment on {date}.': 'Seuraava maksu {date}.'
+'Card, invoices, change of plan': 'Kortti, laskut, paketin vaihto'
+'Keep my subscription': 'Säilytä tilaukseni'
+'Cancel the subscription': 'Peruuta tilaus'
+'Withdraw from the contract': 'Peruuta sopimus'
+'Change plan': 'Vaihda pakettia'
+'Payment is not open yet. Ask the people who run this service.': 'Maksaminen ei ole vielä avattu. Kysy tämän palvelun ylläpitäjiltä.'
+Payment: Maksu
+'per year': vuodessa
+'per month': kuukaudessa
+'I accept the': Hyväksyn
+'terms of sale': myyntiehdot
+', and ask for the service to start now. I can withdraw within 14 days.': ', ja pyydän palvelun aloittamista heti. Voin peruuttaa sopimuksen 14 päivän kuluessa.'
+'Subscribe and pay': 'Tilaa ja maksa'
+'Subscribed on': Tilattu
+Effect: Vaikutus
+'Today. You are refunded by the same means within 14 days.': 'Tänään. Saat hyvityksen samalla maksutavalla 14 päivän kuluessa.'
+'On {date}. You keep your plan until then; nothing more is taken.': '{date}. Pakettisi pysyy voimassa siihen asti; mitään muuta ei veloiteta.'
+'Your mailbox and messages stay. Other mailboxes beyond the free plan close, without being erased.': 'Postilaatikkosi ja viestisi säilyvät. Ilmaispaketin ulkopuoliset muut postilaatikot suljetaan, mutta niitä ei poisteta.'
+'Confirm the withdrawal': 'Vahvista peruutus'
+'Notify the cancellation': 'Ilmoita peruutus'
+'Your cancellation is recorded. A confirmation was sent to your mailbox.': 'Peruutuksesi on kirjattu. Vahvistus lähetettiin postilaatikkoosi.'
+'Your withdrawal is recorded. A confirmation was sent to your mailbox.': 'Sopimuksen peruuttamisesi on kirjattu. Vahvistus lähetettiin postilaatikkoosi.'
+'Your subscription goes on.': 'Tilauksesi jatkuu.'
+'Accept the terms of sale to continue.': 'Hyväksy käyttöehdot jatkaaksesi.'
+'Payment is not available.': 'Maksaminen ei ole käytettävissä.'
+'The payment service does not answer. Try again in a moment.': 'Maksupalvelu ei vastaa. Yritä hetken kuluttua uudelleen.'
+'This plan cannot be bought.': 'Tätä pakettia ei voi ostaa.'
+'No payment yet.': 'Ei vielä maksua.'
+'No subscription.': 'Ei tilausta.'
+'Payment failed.': 'Maksu epäonnistui.'
+'The 14 days to withdraw are over. You can cancel instead.': '14 päivän peruuttamisaika on ohi. Voit sen sijaan irtisanoa tilauksen.'
+'Your subscription is cancelled': 'Tilauksesi on peruttu'
+'Your subscription will not be renewed. You keep your plan until {date}. This message confirms that we received your cancellation.': 'Tilaustasi ei uusita. Pakettisi pysyy voimassa {date} asti. Tämä viesti vahvistaa, että saimme peruutuksesi.'
+'Your withdrawal was received': 'Peruuttamisesi vastaanotettiin'
+'You withdrew from your subscription. It is ended, and you will be refunded by the same means within 14 days. This message confirms that we received your request.': 'Peruit tilauksesi. Se on päättynyt, ja saat hyvityksen samalla maksutavalla 14 päivän kuluessa. Tämä viesti vahvistaa, että saimme pyyntösi.'
+'Payment refused': 'Maksu hylätty'
+'The payment of your subscription was refused. Check your card in Settings › Plan; it will be tried again.': 'Tilauksesi maksu hylättiin. Tarkista korttisi kohdassa Asetukset › Paketti; maksua yritetään uudelleen.'
+'This account pays for its plan: change it in Stripe.': 'Tämä tili maksaa pakettinsa: muuta sitä Stripessä.'
+'{size} of storage': '{size} tallennustilaa'
+'{n, plural, =0 {No other mailbox} one {# other mailbox} other {# other mailboxes}}': '{n, plural, =0 {Ei muita postilaatikoita} one {# muu postilaatikko} other {# muuta postilaatikkoa}}'
+'Continuous transfers': 'Jatkuvat siirrot'
+'One-time transfers': Kertasiirrot
+'API and AI assistants': 'API ja tekoälyavustajat'
+'For one mailbox.': 'Yhdelle postilaatikolle.'
+'For several addresses, kept apart.': 'Useille osoitteille, erillään toisistaan.'
+'For those who live in their mail.': 'Niille, jotka elävät postissaan.'
+'What accounts include, and for how much.': 'Mitä tileihin kuuluu ja millä hinnalla.'
+'Use plans': 'Käytä paketteja'
+'Without plans, every account can do everything.': 'Ilman paketteja jokainen tili voi tehdä kaiken.'
+Currency: Valuutta
+'Stripe is connected, in test mode: no money is taken.': 'Stripe on yhdistetty testitilassa: rahaa ei veloiteta.'
+'Stripe is connected.': 'Stripe on yhdistetty.'
+'Stripe is not connected (STRIPE_SECRET_KEY): plans can only be given.': 'Stripeä ei ole yhdistetty (STRIPE_SECRET_KEY): paketteja voi vain antaa.'
+'How to connect it': 'Näin yhdistät sen'
+Monthly: Kuukausittain
+Yearly: Vuosittain
+Hidden: Piilotettu
+Default: Oletus
+'On sale': Myynnissä
+'No Stripe price': 'Ei Stripe-hintaa'
+'No plan yet: turn plans on to get a start.': 'Ei vielä pakettia: ota paketit käyttöön päästäksesi alkuun.'
+'New plan': 'Uusi paketti'
+'Give a plan': 'Anna paketti'
+'None (free)': 'Ei mitään (ilmainen)'
+Until: Asti
+Give: Anna
+given: annettu
+cancelled: peruttu
+'Price per month ({currency}, tax included)': 'Hinta kuukaudessa ({currency}, sis. vero)'
+'Price per year ({currency}, tax included)': 'Hinta vuodessa ({currency}, sis. vero)'
+'Stripe price, monthly': 'Stripe-hinta, kuukausittain'
+'Stripe price, yearly': 'Stripe-hinta, vuosittain'
+'Storage (MB)': 'Tallennustila (Mt)'
+'Other mailboxes': 'Muut postilaatikot'
+Order: Järjestys
+Highlighted: Korostettu
+Offered: Tarjolla
+'Prices shown here must match those of Stripe, which takes the payment. A price change does not apply to current subscriptions.': 'Tässä näkyvien hintojen on vastattava Stripen hintoja, joka ottaa maksun vastaan. Hinnanmuutos ei koske voimassa olevia tilauksia.'
+'Unknown currency.': 'Tuntematon valuutta.'
+Legal: 'Oikeudelliset tiedot'
+'Who runs this service. These details complete the legal pages.': 'Kuka palvelua ylläpitää. Nämä tiedot täydentävät oikeudellisia sivuja.'
+'See them': 'Katso ne'
+'The texts are a serious start written for a French operator, not legal advice: have them read by a lawyer before opening the service or selling plans.': 'Tekstit ovat vakava lähtökohta ranskalaiselle toiminnanharjoittajalle laadittuna, eivät oikeudellista neuvontaa: anna lakimiehen lukea ne ennen palvelun avaamista tai pakettien myyntiä.'
+'Name of the person or company': 'Henkilön tai yrityksen nimi'
+'Legal form, capital, registration, VAT': 'Oikeudellinen muoto, osakepääoma, rekisteröinti, ALV'
+'Postal address': Postiosoite
+'Publication director': 'Julkaisusta vastaava'
+'Host: name, address, phone': 'Isännöinti: nimi, osoite, puhelin'
+'Consumer mediator: name, website': 'Kuluttaja-asiamies: nimi, verkkosivusto'
+'Law of the contract': 'Sopimukseen sovellettava laki'
+'One of these texts is too long.': 'Yksi näistä teksteistä on liian pitkä.'
+'The plan of this account does not include the API.': 'Tämän tilin paketti ei sisällä API:a.'
+'Your account': Tilisi
+'Running the service': 'Palvelun ylläpito'
+Help: Ohje
+'Help centre': Ohjekeskus
+Product: Tuote
+Presentation: Esittely
+'Move here': 'Vastaanota toinen postilaatikko'
+'What is new': Uutta
+'Getting started': Aloitus
+'Solve a problem': 'Ratkaise ongelma'
+'Mail programs': Sähköpostiohjelmat
+Examples: Esimerkkejä
+'Host it yourself': 'Isännöi itse'
+'Legal notice': 'Oikeudellinen huomautus'
+'Terms of use': Käyttöehdot
+Privacy: Tietosuoja
+Cookies: Evästeet
+'Acceptable use': 'Hyväksyttävä käyttö'
+'Terms of sale': Myyntiehdot
+'Cancel a contract': 'Peruuta sopimus'
+Withdraw: Peruuta
+'Search the documentation': 'Hae ohjeista'
+'Describe your problem, in your own words': 'Kuvaile ongelmaasi omin sanoin'
+Answers: Vastaukset
+'Guides, answers to common problems, API documentation.': 'Oppaat, vastaukset yleisiin ongelmiin, API-dokumentaatio.'
+'How can we help?': 'Miten voimme auttaa?'
+'{n, plural, =0 {No answer} one {# answer} other {# answers}} for “{query}”': '{n, plural, =0 {Ei vastauksia} one {# vastaus} other {# vastausta}} haulle ”{query}”'
+'Try fewer words, or other ones. You can also browse the subjects below.': 'Kokeile vähemmän sanoja tai muita sanoja. Voit myös selata alla olevia aiheita.'
+'Or write to': 'Tai kirjoita osoitteeseen'
+'Common questions': 'Yleisiä kysymyksiä'
+'I cannot sign in': 'En voi kirjautua sisään'
+'I lost my phone': 'Menetin puhelimeni'
+'An expected message does not arrive': 'Odottamani viesti ei saavu'
+'Move my mail here': 'Siirrä postini tänne'
+'Connect another mailbox': 'Yhdistä toinen postilaatikko'
+'Use Thunderbird or a phone': 'Käytä Thunderbirdiä tai puhelinta'
+'Delete thousands of messages': 'Poista tuhansia viestejä'
+'Someone entered my account': 'Joku pääsi tililleni'
+'Other pages': 'Muut sivut'
+Previous: Edellinen
+Next: Seuraava
+'for good': pysyvästi
+'per month, paid yearly ({price})': 'kuukaudessa, maksetaan vuosittain ({price})'
+'My plan': Pakettini
+Choose: Valitse
+'Create a free account': 'Luo ilmainen tili'
+'Start free, upgrade later': 'Aloita ilmaiseksi, päivitä myöhemmin'
+'A free mailbox, and plans for those who need more: storage, other mailboxes, transfers.': 'Ilmainen postilaatikko ja paketit niille, jotka tarvitsevat enemmän: tallennustilaa ja muita postilaatikoita.'
+'Free to use. Paid to do more.': 'Ilmainen käyttää. Maksullinen tekemään enemmän.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room and mailboxes.': 'Sama postilaatikko kaikille: sama turvallisuus, sama yksityisyys, ei mainoksia. Paketit lisäävät tilaa ja postilaatikoita.'
+'Prices include tax. 14 days to change your mind, fully refunded. Cancelled in two clicks.': 'Hinnat sisältävät veron. 14 päivää aikaa muuttaa mielesi, täysi hyvitys. Peruutus kahdella napsautuksella.'
+'Payment is not open yet.': 'Maksaminen ei ole vielä avattu.'
+'In detail': Tarkemmin
+'Other mailboxes, each apart': 'Muut postilaatikot, kukin erikseen'
+'Transfer from another provider': 'Siirto toiselta palveluntarjoajalta'
+'Once or continuously': 'Kerran tai jatkuvasti'
+Once: Kerran
+'Messages sent per hour': 'Tunnissa lähetettyjä viestejä'
+'Yes': Kyllä
+'No': Ei
+'Two-step verification and application passwords': 'Kaksivaiheinen todennus ja sovellussalasanat'
+'Clean-up, filters, labels, your own themes': 'Siivous, suodattimet, tunnisteet, omat teemat'
+'Any mail program (IMAP, SMTP)': 'Mikä tahansa sähköpostiohjelma (IMAP, SMTP)'
+'Full export at any time': 'Täysi vienti milloin tahansa'
+'No advertising, no trackers': 'Ei mainoksia, ei seurantaa'
+'What happens when I reach my storage?': 'Mitä tapahtuu, kun tallennustilani täyttyy?'
+'You are warned before. Then new messages are refused until you free some room; nothing is erased.': 'Saat varoituksen etukäteen. Sen jälkeen uudet viestit hylätään, kunnes vapautat tilaa; mitään ei poisteta.'
+'And if I stop paying?': 'Entä jos lopetan maksamisen?'
+'Your mailbox and messages stay, on the free plan. Other mailboxes beyond it close without being erased.': 'Postilaatikkosi ja viestisi säilyvät ilmaispaketissa. Muut sen ulkopuoliset postilaatikot suljetaan, mutta niitä ei poisteta.'
+'Why can the free plan be generous?': 'Miksi ilmaispaketti voi olla runsas?'
+'Messages are compressed on disk without any loss, so a mailbox takes less room than what it holds. And paid plans keep the service going, not advertising.': 'Viestit pakataan levylle ilman häviötä, joten postilaatikko vie vähemmän tilaa kuin sen sisältö. Ja maksulliset paketit pitävät palvelun käynnissä, ei mainonta.'
+'Who sees my card?': 'Kuka näkee korttini?'
+'Only Stripe, which takes the payment. Its number never reaches us.': 'Vain Stripe, joka ottaa maksun vastaan. Sen numero ei koskaan tavoita meitä.'
+'Withdraw within 14 days.': 'Peruuta sopimus 14 päivän kuluessa.'
+'Cancel a subscription.': 'Irtisano tilaus.'
+'Withdraw from a contract': 'Peruuta sopimus'
+'Your request is recorded. A confirmation was sent to you.': 'Pyyntösi on kirjattu. Vahvistus lähetettiin sinulle.'
+'Within 14 days of subscribing, without giving a reason.': '14 päivän kuluessa tilaamisesta ilman perusteluja.'
+'It takes effect at the end of the paid period.': 'Se tulee voimaan maksetun jakson päättyessä.'
+'to do it at once, or send this form.': 'tehdäksesi sen heti tai lähetä tämä lomake.'
+'Your name': Nimesi
+'Address of the account': 'Tilin osoite'
+'Where to confirm': 'Minne vahvistus lähetetään'
+'Fill in every field.': 'Täytä kaikki kentät.'
+'Write to the people who run this service: their address is in the legal notice.': 'Kirjoita tämän palvelun ylläpitäjille: heidän osoitteensa on oikeudellisessa huomautuksessa.'
+'The message could not be sent. Try again in a moment.': 'Viestiä ei voitu lähettää. Yritä hetken kuluttua uudelleen.'
+'Your cancellation was received': 'Peruutuksesi vastaanotettiin'
+'Free, without a card. {size} to start.': 'Ilmainen, ilman korttia. {size} alkuun.'
+'tracker, advertisement or file from another site': 'seurantapikseliä, mainosta tai tiedostoa toiselta sivustolta'
+'of your mail in one archive, whenever you like': 'postistasi yhdessä arkistossa, milloin haluat'
+'for your programs, API and MCP for the others': 'omille ohjelmillesi, API ja MCP muille'
+'2 steps': '2 vaihetta'
+'to open your account, and your keys stay yours': 'tilisi avaamiseen, ja avaimesi pysyvät sinun'
+'Several addresses. Never mixed.': 'Useita osoitteita. Ei koskaan sekaisin.'
+'Connect your work, your association, your own server. Each mailbox opens in its own space, with its own colour, contacts, signature and theme. You cannot answer from the wrong address: the space decides.': 'Yhdistä työsi, yhdistyksesi, oma palvelimesi. Jokainen postilaatikko avautuu omaan työtilaansa, jolla on oma värinsä, yhteystietonsa, allekirjoituksensa ja teemansa. Et voi vastata väärästä osoitteesta: työtila ratkaisee.'
+'How spaces work': 'Näin työtilat toimivat'
+'A connected mailbox in its own space, with its colour': 'Yhdistetty postilaatikko omassa työtilassaan värillään'
+'Move in without losing anything.': 'Muuta tänne menettämättä mitään.'
+'Give the address of your current mailbox: messages, folders, dates and read state are copied while you do something else. Nothing is deleted over there. Keep it running, and new messages keep arriving.': 'Anna nykyisen postilaatikkosi osoite: viestit, kansiot, päivämäärät ja lukutila kopioidaan, kun teet jotain muuta. Mitään ei poisteta sieltä. Pidä se käynnissä, niin uudet viestit saapuvat edelleen.'
+'Servers are found by themselves.': 'Palvelimet löytyvät itsestään.'
+'Everything, or the last months.': 'Kaikki tai viimeiset kuukaudet.'
+'That is all': 'Siinä kaikki'
+'A message tells you when it is done.': 'Viesti kertoo, kun se on valmis.'
+'Compare in detail': 'Vertaile tarkemmin'
+'terms of use': käyttöehdot
+'and have read the': 'ja olen lukenut'
+'privacy policy': tietosuojaselosteen
+'Accept the terms of use to continue.': 'Hyväksy käyttöehdot jatkaaksesi.'
+'{n} messages sent per hour': '{n, plural, one {# viesti lähetetty tunnissa} other {# viestiä lähetetty tunnissa}}'
+'Messages weigh {stored} and take {disk} on disk, compressed without loss.': 'Viestit painavat {stored} ja vievät levyltä {disk}, pakattuina ilman häviötä.'
+'{n} % saved.': '{n} % säästetty.'
+'Free some room': 'Vapauta tilaa'
+'More storage': 'Lisää tallennustilaa'
+Free: Ilmainen
+'Unlock your messages': 'Avaa viestisi'
+'Your password was reset by someone else than you. Your messages are encrypted: whoever reset it cannot read them, and only you can open them.': 'Joku muu kuin sinä nollasi salasanasi. Viestisi on salattu: sen nollannut ei voi lukea niitä, ja vain sinä voit avata ne.'
+'Recovery key, or former password': 'Palautusavain tai entinen salasana'
+Unlock: Avaa
+'I have neither': 'Minulla ei ole kumpaakaan'
+'You can start again with new keys: you will receive and send as before, but the messages of until now will never be readable again, by anyone.': 'Voit aloittaa alusta uusilla avaimilla: vastaanotat ja lähetät kuten ennenkin, mutta tähänastisia viestejä ei voi enää koskaan lukea, kukaan.'
+'Give up the old messages': 'Luovu vanhoista viesteistä'
+'Type your address to confirm.': 'Vahvista kirjoittamalla osoitteesi.'
+'This is neither your recovery key nor your former password.': 'Tämä ei ole palautusavaimesi eikä entinen salasanasi.'
+'New encryption keys': 'Uudet salausavaimet'
+'Your account has new encryption keys. Messages received before can no longer be read.': 'Tilillesi on luotu uudet salausavaimet. Aiemmin vastaanotettuja viestejä ei voi enää lukea.'
+'Messages unlocked': 'Viestit avattu'
+'Your messages were unlocked after a change of password.': 'Viestisi avattiin salasanan vaihdon jälkeen.'
+'New recovery key': 'Uusi palautusavain'
+'A recovery key of your messages was created. A former one no longer works.': 'Viestiesi palautusavain luotiin. Entinen ei enää toimi.'
+'Recovery key of your messages': 'Viestiesi palautusavain'
+'Write it down, away from this computer. If your password is ever reset, it is the only way to read your messages again. It will not be shown again.': 'Kirjoita se muistiin kauas tästä tietokoneesta. Jos salasanasi joskus nollataan, se on ainoa tapa lukea viestisi uudelleen. Sitä ei näytetä uudelleen.'
+'Encryption of your messages': 'Viestiesi salaus'
+'Each message is encrypted for you when it arrives. Only your password, your application passwords and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Jokainen viesti salataan sinulle sen saapuessa. Vain salasanasi, sovellussalasanasi ja palautusavaimesi avaavat ne: tämän palvelun ylläpitäjät eivät voi lukea niitä, vaikka sitä pyydettäisiin.'
+'How it works, and its limits': 'Miten se toimii ja sen rajat'
+'Create your recovery key now. Without it, a forgotten password means losing every message.': 'Luo palautusavaimesi nyt. Ilman sitä unohtunut salasana tarkoittaa kaikkien viestien menettämistä.'
+'Create a new recovery key? The former one will stop working.': 'Luodaanko uusi palautusavain? Entinen lakkaa toimimasta.'
+'Create my recovery key': 'Luo palautusavaimeni'
+'Created on {date}': 'Luotu {date}'
+'Keep your recovery key safe, or a forgotten password means losing every message.': 'Säilytä palautusavaimesi turvassa, sillä muuten unohtunut salasana tarkoittaa kaikkien viestien menettämistä.'
+'Create it': 'Luo se'
+'Their messages stay locked until they give their recovery key or former password.': 'Heidän viestinsä pysyvät lukittuina, kunnes he antavat palautusavaimensa tai entisen salasanansa.'
+locked: 'Viestisi on lukittu: avaa ne ensin.'
+'Send later': 'Lähetä myöhemmin'
+'Snooze messages': 'Torkuta viestejä'
+'Misleading links': 'Harhaanjohtavat linkit'
+'Write now, and choose the day and time your message leaves.': 'Kirjoita nyt ja valitse päivä ja kellonaika, jolloin viestisi lähtee.'
+'Put a message aside: it comes back to Inbox, unread, when you chose.': 'Aseta viesti sivuun: se palaa saapuneisiin lukemattomana valitsemanasi ajankohtana.'
+'A warning above messages whose links lead elsewhere than what they show.': 'Varoitus niiden viestien yläpuolella, joiden linkit johtavat muualle kuin näyttävät.'
+'Choose a moment to come.': 'Valitse tuleva ajankohta.'
+'At most one year ahead.': 'Enintään vuoden päähän.'
+'This evening': 'Tänä iltana'
+'Tomorrow morning': 'Huomenna aamulla'
+'Monday morning': Maanantaiaamuna
+'At most {n} messages can wait.': 'Enintään {n} viestiä voi odottaa.'
+'A message sent later is limited to {n} MB.': 'Myöhemmin lähetettävä viesti saa olla enintään {n} Mt.'
+'This message cannot be read any more.': 'Tätä viestiä ei voi enää lukea.'
+'A scheduled message was not sent': 'Ajastettua viestiä ei lähetetty'
+'A message you had scheduled could not be sent. You will find it in Scheduled.': 'Ajastamaasi viestiä ei voitu lähettää. Löydät sen Ajastetuista.'
+'Sending later is not available.': 'Myöhemmin lähettäminen ei ole käytettävissä.'
+'Message scheduled': 'Viesti ajastettu'
+Beta: Beta
+'Another moment': 'Toinen ajankohta'
+Schedule: Ajasta
+Scheduled: Ajastetut
+'They leave by themselves, even when you are not here. Until then they are kept sealed on the server, which has to be able to send them.': 'Ne lähtevät itsestään, vaikka et olisi paikalla. Siihen asti ne säilytetään sinetöitynä palvelimella, jonka on voitava lähettää ne.'
+'Cancel sending': 'Peruuta lähetys'
+'Nothing is waiting. Choose “Send later” when you write a message.': 'Mikään ei odota. Valitse ”Lähetä myöhemmin” kirjoittaessasi viestiä.'
+'Cancelled: the message is in Drafts.': 'Peruttu: viesti on luonnoksissa.'
+'Too late: this message is leaving.': 'Liian myöhään: tämä viesti on lähdössä.'
+'It may have left: look in Sent before sending it again.': 'Se on voinut jo lähteä: tarkista Lähetetyt ennen kuin lähetät sen uudelleen.'
+done.snoozed: '{n, plural, one {# viesti torkutettu} other {# viestiä torkutettu}}'
+Snooze: Torkuta
+'Snooze until': 'Torkuta asti'
+folder.Snoozed: Torkutetut
+'Some links of this message lead elsewhere than what they show:': 'Joidenkin tämän viestin linkkien määränpää on eri kuin niiden näyttämä teksti:'
+'“{shown}” opens {real}': '”{shown}” avaa osoitteen {real}'
+'The changes that matter, day by day.': 'Tärkeät muutokset päivä päivältä.'
+New: Uutta
+Improved: Parannettu
+Fixed: Korjattu
+Important: Tärkeää
+Dates: Päivämäärät
+'Go to a date': 'Siirry päivämäärään'
+'Nothing on the day you chose: these are the closest notes.': 'Valitsemanasi päivänä ei ole mitään: nämä ovat lähimmät merkinnät.'
+'Nothing yet.': 'Ei vielä mitään.'
+'There is something new': 'Jotain uutta'
+'Release notes': Julkaisutiedot
+'Short notes that every user can read, day by day.': 'Lyhyitä merkintöjä, jotka jokainen käyttäjä voi lukea, päivä päivältä.'
+'Show the notes of the software': 'Näytä ohjelmiston merkinnät'
+'Those that come with each version, besides yours.': 'Ne, jotka tulevat kunkin version mukana omiesi lisäksi.'
+'Your notes': 'Omat merkintäsi'
+'not shown yet': 'ei vielä näytetty'
+'Delete this note?': 'Poistetaanko tämä merkintä?'
+'No note yet.': 'Ei vielä merkintöjä.'
+'New note': 'Uusi merkintä'
+'Change the note': 'Muokkaa merkintää'
+'A date to come: shown from that day.': 'Tuleva päivämäärä: näytetään siitä päivästä alkaen.'
+Kind: Laji
+'Title in French': 'Otsikko ranskaksi'
+'Title in English': 'Otsikko englanniksi'
+'Description in French': 'Kuvaus ranskaksi'
+'Description in English': 'Kuvaus englanniksi'
+'Without English, the French text is shown to everyone.': 'Ilman englantia ranskankielinen teksti näytetään kaikille.'
+Experimental: Kokeellinen
+'Experimental tools': 'Kokeelliset työkalut'
+'Still being tried out: they may change or go away. Turn on what you like.': 'Ne ovat vielä kokeilussa: ne voivat muuttua tai poistua. Ota käyttöön, mistä pidät.'
+'Your plan does not include these tools.': 'Pakettisi ei sisällä näitä työkaluja.'
+'No experimental tool at the moment.': 'Ei kokeellisia työkaluja tällä hetkellä.'
+'Offered to the plans that include them. Each user can turn them on or off.': 'Tarjolla niihin kuuluville paketeille. Jokainen käyttäjä voi ottaa ne käyttöön tai poistaa käytöstä.'
+'Off for everyone': 'Pois käytöstä kaikilta'
+'Available, off by default': 'Saatavilla, oletuksena pois'
+'Available, on by default': 'Saatavilla, oletuksena käytössä'
+'With plans, hours, days and months are set in each plan; the limit per minute applies to all.': 'Paketeissa tunti-, päivä- ja kuukausirajat asetetaan kussakin paketissa; minuuttikohtainen raja koskee kaikkia.'
+'Requests per hour': 'Pyyntöjä tunnissa'
+'Requests per month': 'Pyyntöjä kuukaudessa'
+'Requests per day': 'Pyyntöjä päivässä'
+'API requests per hour': 'API-pyyntöjä tunnissa'
+'API requests per day': 'API-pyyntöjä päivässä'
+'API requests per month': 'API-pyyntöjä kuukaudessa'
+'Mailboxes received continuously': 'Jatkuvasti vastaanotettavat postilaatikot'
+'Mailboxes received here continuously': 'Täällä jatkuvasti vastaanotettavat postilaatikot'
+'{size} of storage, encrypted': '{size} tallennustilaa, salattu'
+'{n, plural, one {# mailbox received here continuously} other {# mailboxes received here continuously}}': '{n, plural, one {# täällä jatkuvasti vastaanotettava postilaatikko} other {# täällä jatkuvasti vastaanotettavaa postilaatikkoa}}'
+'API: {hour} requests per hour, {day} per day, {month} per month': 'API: {hour} pyyntöä tunnissa, {day} päivässä, {month} kuukaudessa'
+'Copy of another mailbox, once': 'Toisen postilaatikon kopio kerran'
+Unlimited: Rajoittamaton
+'Messages encrypted: not even we can read them': 'Tallennetut viestit salattu: edes me emme voi lukea niitä'
+'Back to administration': 'Takaisin hallintaan'
+'Back to settings': 'Takaisin asetuksiin'
+'Back to contacts': 'Takaisin yhteystietoihin'
+'Back to help': 'Takaisin ohjeisiin'
+'Move all to Trash ({n})': 'Siirrä kaikki roskakoriin ({n})'
+'Move the {n} messages of {folder} to Trash?': 'Siirretäänkö kansion {folder} {n} viestiä roskakoriin?'
+'Only Trash can be emptied.': 'Vain roskakorin voi tyhjentää.'
+'Keep receiving its messages here': 'Jatka sen viestien vastaanottamista täällä'
+'New messages arrive every 2 minutes, until you stop it.': 'Uusia viestejä saapuu 2 minuutin välein, kunnes lopetat.'
+'Your plan already receives {n, plural, one {# mailbox} other {# mailboxes}} continuously: this one will be copied once.': 'Pakettisi vastaanottaa jo jatkuvasti {n, plural, one {# postilaatikon} other {# postilaatikkoa}}: tämä kopioidaan kerran.'
+'Connect and receive': 'Yhdistä ja vastaanota'
+'Receive from another mailbox': 'Vastaanota toinen postilaatikko'
+'Connect a mailbox': 'Yhdistä postilaatikko'
+'Connect another mailbox: what it holds is copied here, and its new messages keep arriving. Nothing is deleted over there, and nothing is copied twice.': 'Yhdistä toinen postilaatikko: sen sisältö kopioidaan tänne, ja sen uudet viestit saapuvat edelleen. Mitään ei poisteta sieltä, eikä mitään kopioida kahdesti.'
+'For one mailbox, and one more.': 'Yhdelle postilaatikolle ja yhdelle lisää.'
+'No other mailbox': 'Ei muita postilaatikoita'
+'At most {n} requests': 'Enintään {n} pyyntöä'
+'Sign in with a passkey': 'Kirjaudu pääsyavaimella'
+'Use a passkey': 'Käytä pääsyavainta'
+Passkeys: Pääsyavaimet
+'Sign in with your finger, your face or the code of your device, without a password. It also unlocks your encrypted messages.': 'Kirjaudu sormella, kasvoilla tai laitteesi koodilla ilman salasanaa. Se avaa myös salatut viestisi.'
+'How it works': 'Miten se toimii'
+'used on {date}': 'käytetty {date}'
+'never used': 'ei koskaan käytetty'
+'Remove this passkey?': 'Poistetaanko tämä pääsyavain?'
+'Name of the passkey': 'Pääsyavaimen nimi'
+'Name: my phone, my laptop…': 'Nimi: puhelimeni, kannettavani…'
+'Create a passkey': 'Luo pääsyavain'
+'Passkey created': 'Pääsyavain luotu'
+'Passkey removed': 'Pääsyavain poistettu'
+'New passkey': 'Uusi pääsyavain'
+'A passkey was added to your account. It signs in without your password.': 'Tilillesi lisättiin pääsyavain. Sillä kirjaudutaan ilman salasanaa.'
+'A passkey was removed from your account.': 'Tililtäsi poistettiin pääsyavain.'
+'You have too many passkeys: remove one first.': 'Sinulla on liian monta pääsyavainta: poista ensin yksi.'
+'This passkey was refused.': 'Tämä pääsyavain hylättiin.'
+'This passkey is already known.': 'Tämä pääsyavain on jo tunnettu.'
+'This passkey is not known here: it may have been removed.': 'Tätä pääsyavainta ei tunneta täällä: se on ehkä poistettu.'
+'This passkey cannot open your messages any more: sign in with your password and create it again.': 'Tämä pääsyavain ei voi enää avata viestejäsi: kirjaudu salasanalla ja luo se uudelleen.'
+'This took too long. Try again.': 'Tämä kesti liian kauan. Yritä uudelleen.'
+'This passkey is of another account.': 'Tämä pääsyavain kuuluu toiselle tilille.'
+'Passkeys are not available.': 'Pääsyavaimet eivät ole käytettävissä.'
+'Your messages are locked: unlock them first.': 'Viestisi on lukittu: avaa ne ensin.'
+'This account is closed or suspended.': 'Tämä tili on suljettu tai jäädytetty.'
+Included: Sisältyy
+'Not included': 'Ei sisälly'
+Explanation: Selitys
+'Room for your messages and their attachments. They are compressed and encrypted for you alone.': 'Tilaa viesteillesi ja niiden liitteille. Ne pakataan ja salataan vain sinulle.'
+'Open your other addresses (Gmail, work…) here, each in its own space with its contacts and settings.': 'Avaa muut osoitteesi (Gmail, työ…) täällä, kukin omassa työtilassaan omine yhteystietoineen ja asetuksineen.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving every 2 minutes.': 'Toisen postilaatikon viestit kopioidaan tähän, ja uusia saapuu edelleen 2 minuutin välein.'
+'A limit against abuse: ordinary use never reaches it.': 'Väärinkäytöksiltä suojaava raja: tavallinen käyttö ei koskaan saavuta sitä.'
+'For developers and AI assistants: how many times programs can ask your mailbox for something.': 'Kehittäjille ja tekoälyavustajille: kuinka monta kertaa ohjelmat voivat pyytää postilaatikoltasi jotakin.'
+'The same, over 24 hours. Every answer of the API says what is left.': 'Sama 24 tunnin ajalta. Jokainen API:n vastaus kertoo, mitä on jäljellä.'
+'The same, over 30 days.': 'Sama 30 päivän ajalta.'
+'New tools before everyone else: send later, snooze, warning on misleading links. Each one is turned on or off in the settings.': 'Uudet työkalut ennen muita: lähetä myöhemmin, torkutus, varoitus harhaanjohtavista linkeistä. Jokainen otetaan käyttöön tai poistetaan käytöstä asetuksissa.'
+'To move here: folders, dates and read state are kept. As many times as you like.': 'Tänne siirtymiseen: kansiot, päivämäärät ja lukutila säilyvät. Niin monta kertaa kuin haluat.'
+'Each message is encrypted when it arrives. Only your password, your passkeys and your recovery key open it.': 'Jokainen viesti salataan sen saapuessa. Vain salasanasi, pääsyavaimesi ja palautusavaimesi avaavat sen.'
+'Passkeys, two-step verification, application passwords': 'Pääsyavaimet, kaksivaiheinen todennus, sovellussalasanat'
+'Sign in without a password, ask for a code besides it, and give each mail program its own password.': 'Kirjaudu ilman salasanaa, pyydä sen lisäksi koodi ja anna jokaiselle sähköpostiohjelmalle oma salasana.'
+'Sort by itself what arrives, delete thousands of messages at once, and choose or make your colours.': 'Lajittele saapuva posti itsestään, poista tuhansia viestejä kerralla ja valitse tai tee omat värisi.'
+'Thunderbird, Apple Mail, Outlook, K-9…: your mailbox works in all of them.': 'Thunderbird, Apple Mail, Outlook, K-9…: postilaatikkosi toimii kaikissa.'
+'Download your messages, contacts and settings in open formats, whenever you want.': 'Lataa viestisi, yhteystietosi ja asetuksesi avoimissa formaateissa milloin haluat.'
+'Nothing is sold or analysed, and images that spy on you are blocked.': 'Mitään ei myydä tai analysoida, ja sinua vakoilevat kuvat estetään.'
+'Passkeys do not work on an IP address. On this computer, open:': 'Pääsyavaimet eivät toimi IP-osoitteella. Avaa tällä tietokoneella:'
+'Your messages': Viestisi
+'Encrypted for you on arrival. We cannot read or retrieve them, even if asked to.': 'Salattu sinulle saapuessaan. Emme voi lukea tai hakea niitä, vaikka sitä pyydettäisiin.'
+'Your finger or your face opens your mailbox, and a fake site gets nothing.': 'Sormesi tai kasvosi avaa postilaatikkosi, eikä väärennetty sivusto saa mitään.'
+'Back to home': 'Takaisin etusivulle'
+'Temporary password of {address}': 'Osoitteen {address} väliaikainen salasana'
+'Give it to its owner by a safe way. It will not be shown again.': 'Anna se omistajalleen turvallisella tavalla. Sitä ei näytetä uudelleen.'
+'To read their messages, they will need their recovery key, their former password or a passkey.': 'Viestiensä lukemiseen he tarvitsevat palautusavaimensa, entisen salasanansa tai pääsyavaimen.'
+'Will be deleted on {date}': 'Poistetaan {date}'
+'See my plan': 'Katso pakettini'
+'No account has this address.': 'Millään tilillä ei ole tätä osoitetta.'
+'Accounts have this plan: give them another one first, or hide it.': 'Tileillä on tämä paketti: anna niille ensin toinen tai piilota se.'
+'This is the plan of accounts without another: it stays.': 'Tämä on niiden tilien paketti, joilla ei ole toista: se säilyy.'
+'Plan deleted': 'Paketti poistettu'
+'Delete the plan {name}?': 'Poistetaanko paketti {name}?'
+'Delete this plan': 'Poista tämä paketti'
+'You can start again with new keys: you will receive and send as before, but the messages of until now leave your mailbox and will never be readable again, by anyone.': 'Voit aloittaa alusta uusilla avaimilla: vastaanotat ja lähetät kuten ennenkin, mutta tähänastiset viestit poistuvat postilaatikostasi, eikä niitä voi enää koskaan lukea, kukaan.'
+'Each message is encrypted for you when it arrives. Only your password, your passkeys, your application passwords and tokens, and your recovery key open them: the people who run this service cannot read them, even if asked to.': 'Jokainen viesti salataan sinulle sen saapuessa. Vain salasanasi, pääsyavaimesi, sovellussalasanasi ja tunnisteesi sekä palautusavaimesi avaavat ne: tämän palvelun ylläpitäjät eivät voi lukea niitä, vaikka sitä pyydettäisiin.'
+'Write it down, away from this computer. If your password is ever reset, it opens your messages again; otherwise only your former password or a passkey can. It will not be shown again.': 'Kirjoita se muistiin kauas tästä tietokoneesta. Jos salasanasi joskus nollataan, se avaa viestisi uudelleen; muuten vain entinen salasanasi tai pääsyavain voi. Sitä ei näytetä uudelleen.'
+'Each message is encrypted when it arrives. Only you can open it, with your password, a passkey or your recovery key. The help says what this does not cover.': 'Jokainen viesti salataan sen saapuessa. Vain sinä voit avata sen salasanallasi, pääsyavaimella tai palautusavaimellasi. Ohje kertoo, mitä tämä ei kata.'
+'Still to do': 'Vielä tehtävää'
+'Complete the legal details: visitors see gaps in the legal pages.': 'Täydennä oikeudelliset tiedot: vierailijat näkevät aukkoja oikeudellisilla sivuilla.'
+'Give a support address: people who are stuck have nobody to write to.': 'Anna tukiosoite: jumiin jääneillä ei ole kenelle kirjoittaa.'
+'Outgoing mail is off: check the DNS records, then allow it.': 'Lähtevä posti on pois käytöstä: tarkista DNS-tietueet ja salli se sitten.'
+'Add to contacts': 'Lisää yhteystietoihin'
+'Not known, searched as words: {list}': 'Ei tunnettu, haettu sanoina: {list}'
+Without: Ilman
+Either: 'Kumpi tahansa'
+'You already have a token with this name.': 'Sinulla on jo tämänniminen tunniste.'
+Requests: Pyynnöt
+'For the account as a whole, whatever the number of tokens.': 'Koko tilille, tunnisteiden määrästä riippumatta.'
+'Limits of my plan': 'Pakettini rajat'
+'This minute': 'Tällä minuutilla'
+'This hour': 'Tällä tunnilla'
+'Over 24 hours': '24 tunnin aikana'
+'Over 30 days': '30 päivän aikana'
+'Revoke {name}? What uses it stops at once.': 'Perutaanko {name}? Sitä käyttävä lakkaa toimimasta heti.'
+'All pages': 'Kaikki sivut'
+done.changed: '{n, plural, one {# viesti muuttui} other {# viestiä muuttui}}'
+'Draft moved to Trash': 'Luonnos siirretty roskakoriin'
+'Go to the content': 'Siirry sisältöön'
+'Other messages being written': 'Muut kirjoitettavat viestit'
+'This message was moved or deleted.': 'Tämä viesti siirrettiin tai poistettiin.'
+'You started an answer to this message.': 'Aloitit vastauksen tähän viestiin.'
+'Go on writing': 'Jatka kirjoittamista'
+'Your automatic reply is on.': 'Automaattivastauksesi on käytössä.'
+'back on {date}': 'takaisin {date}'
+'Block {address}? Its messages will go to Junk.': 'Estetäänkö {address}? Sen viestit menevät roskapostiin.'
+'Create your recovery key: without it, a forgotten password means losing every message.': 'Luo palautusavaimesi: ilman sitä unohtunut salasana tarkoittaa kaikkien viestien menettämistä.'
+Manage: Hallitse
+'Without the sign /': 'Ilman merkkiä /'
+'Close menus, clear the selection': 'Sulje valikot, tyhjennä valinta'
+'In the list, they act on the lines selected, else on the one pointed at.': 'Luettelossa ne toimivat valituille riveille, muuten osoitetulle riville.'
+Daylight: Päivänvalo
+Paper: Paperi
+Meadow: Niitty
+Midnight: Keskiyö
+Slate: Liuskekivi
+Aurora: Revontulet
+'Unknown device': 'Tuntematon laite'
+name@example.org: name@example.org
+'And its limits': 'Ja sen rajat'
+'What encryption covers, and what it does not': 'Mitä salaus kattaa ja mitä ei'
+'Encrypted for you on arrival. We cannot read or retrieve those stored, even if asked to.': 'Salattu sinulle saapuessaan. Emme voi lukea tai hakea tallennettuja, vaikka sitä pyydettäisiin.'
+'Put a message aside: it comes back to Inbox, unread, when you chose, while the mailbox is open here.': 'Aseta viesti sivuun: se palaa saapuneisiin lukemattomana valitsemanasi ajankohtana, kun postilaatikko on täällä auki.'
+'Use 3 to 30 letters without accents, digits, dots or dashes.': 'Käytä 3–30 kirjainta ilman ääkkösiä, numeroa, pistettä tai viivaa.'
+'Letters without accents, digits, dots or dashes.': 'Kirjaimia ilman ääkkösiä, numeroita, pisteitä tai viivoja.'
+'Create the account first: your plan is offered right after you sign in.': 'Luo ensin tili: pakettisi tarjotaan heti sisäänkirjautumisen jälkeen.'
+'Nobody can give it back to you: your messages are encrypted with it. You will be offered a recovery key.': 'Kukaan ei voi antaa sitä sinulle takaisin: viestisi on salattu sillä. Sinulle tarjotaan palautusavainta.'
+'Sign in to open this page.': 'Kirjaudu sisään avataksesi tämän sivun.'
+'Forgotten password?': 'Unohditko salasanasi?'
+'I forgot my password': 'Unohdin salasanani'
+'{n} others': '{n} muuta'
+recovery-key: recovery-key
+'Save as a file': 'Tallenna tiedostona'
+'I have kept it somewhere safe.': 'Olen säilyttänyt sen turvallisessa paikassa.'
+Done: Valmis
+'Delete the recovery key? A forgotten password would then lose every message.': 'Poistetaanko palautusavain? Unohtunut salasana tarkoittaisi silloin kaikkien viestien menettämistä.'
+'Delete the recovery key': 'Poista palautusavain'
+'Recovery key deleted': 'Palautusavain poistettu'
+'The recovery key of your messages was deleted.': 'Viestiesi palautusavain poistettiin.'
+'Why this page, and what to do': 'Miksi tämä sivu ja mitä tehdä'
+'Offered until {date}. After that, your account has the free plan: nothing is erased.': 'Tarjolla {date} asti. Sen jälkeen tililläsi on ilmaispaketti: mitään ei poisteta.'
+'You pay for no subscription: there is nothing to end.': 'Et maksa mistään tilauksesta: mitään ei tarvitse lopettaa.'
+'to be checked: ': 'tarkistettava: '
+'Create it at {site}': 'Luo se osoitteessa {site}'
+'Welcome: four things to start well': 'Tervetuloa: neljä asiaa hyvään alkuun'
+'Bring my old messages here': 'Tuo vanhat viestini tänne'
+'Write my name and signature': 'Kirjoita nimeni ja allekirjoitukseni'
+'Read my mail on my phone': 'Lue postini puhelimellani'
+'Put this away': 'Laita tämä pois'
+'Block this sender? Its messages will go to Junk.': 'Estetäänkö tämä lähettäjä? Sen viestit menevät roskapostiin.'
+audit.account.create: 'Tili luotu'
+audit.account.password: 'Salasana nollattu'
+audit.account.disable: 'Tili jäädytetty'
+audit.account.enable: 'Tili jälleen aktiivinen'
+audit.account.quota: 'Tallennustila muutettu'
+audit.account.delete: 'Tili poistettu'
+audit.account.delete_request: 'Poistoa pyydetty'
+audit.account.delete_cancel: 'Poisto peruttu'
+audit.account.reset_2fa: 'Kaksivaiheinen todennus poistettu'
+audit.account.register: 'Tili rekisteröity'
+audit.access.update: 'Käyttöoikeus muutettu'
+audit.invitation.create: 'Kutsu luotu'
+audit.invitation.revoke: 'Kutsu peruttu'
+audit.blocklist.add: 'Lähettäjä estetty'
+audit.blocklist.remove: 'Lähettäjän esto poistettu'
+audit.server.settings: 'Postipalvelin muutettu'
+audit.instance.branding: 'Brändäys muutettu'
+audit.legal.update: 'Oikeudelliset tiedot muutettu'
+audit.plans.settings: 'Pakettiasetukset muutettu'
+audit.plan.save: 'Paketti muutettu'
+audit.plan.delete: 'Paketti poistettu'
+audit.plan.give: 'Paketti annettu'
+audit.news.save: 'Merkintä tallennettu'
+audit.news.delete: 'Merkintä poistettu'
+audit.keys.restart: 'Uudet salausavaimet'
+audit.billing.cancel: 'Tilaus peruttu'
+audit.billing.resume: 'Tilaus jatkettu'
+audit.billing.withdraw: 'Sopimus peruttu'
+'Used ({n})': 'Käytetty ({n})'
+'Used by {address}': 'Käyttäjä {address}'
+Day: Päivä
+'Download (CSV)': 'Lataa (CSV)'
+'{name} on {domain}.': '{name} verkkotunnuksessa {domain}.'
+'Take the plan of {address} away?': 'Poistetaanko osoitteen {address} paketti?'
+'Take away': Poista
+'This person has a recovery key.': 'Tällä henkilöllä on palautusavain.'
+'This person has no recovery key: warn them first.': 'Tällä henkilöllä ei ole palautusavainta: varoita häntä ensin.'
+'Note saved': 'Merkintä tallennettu'
+'Delete the note “{title}”?': 'Poistetaanko merkintä ”{title}”?'
+'Plain text: no bold, no links; new lines are kept.': 'Pelkkä teksti: ei lihavointia, ei linkkejä; rivinvaihdot säilyvät.'
+'New features before everyone else, while they are being finished. Each one is turned on or off in the settings.': 'Uudet ominaisuudet ennen muita, kun niitä vielä viimeistellään. Jokainen otetaan käyttöön tai poistetaan käytöstä asetuksissa.'
+'The messages of another mailbox are copied into this one, and new ones keep arriving. The more often it looks, the sooner they are here.': 'Toisen postilaatikon viestit kopioidaan tähän, ja uusia saapuu edelleen. Mitä useammin se tarkistetaan, sitä pikemmin ne ovat täällä.'
+'{n, plural, one {# more address} other {# more addresses}} on this service': '{n, plural, one {# lisäosoite} other {# lisäosoitetta}} tässä palvelussa'
+'More addresses on this service': 'Lisäosoitteet tässä palvelussa'
+'Addresses of yours besides the main one, for shops, work or lists. All arrive in the same mailbox, and you can write from each.': 'Muut osoitteesi pääosoitteen lisäksi kauppoja, työtä tai postituslistoja varten. Kaikki saapuvat samaan postilaatikkoon, ja voit kirjoittaa jokaisesta.'
+'{n, plural, one {# mailbox received here} other {# mailboxes received here}}, {m, plural, one {every minute} other {every # minutes}}': '{n, plural, one {# täällä vastaanotettu postilaatikko} other {# täällä vastaanotettua postilaatikkoa}}, {m, plural, one {minuutin välein} other {# minuutin välein}}'
+'{n, plural, one {# filter} other {# filters}}': '{n, plural, one {# suodatin} other {# suodatinta}}'
+'Rules that sort by themselves what arrives: folder, label, star, forward.': 'Säännöt, jotka lajittelevat saapuvan postin itsestään: kansio, tunniste, tähti, välitys.'
+'They arrive': 'Ne saapuvat'
+'{m, plural, one {every minute} other {every # minutes}}': '{m, plural, one {minuutin välein} other {# minuutin välein}}'
+'How can the free plan be free?': 'Miten ilmaispaketti voi olla ilmainen?'
+'It is enough for one mailbox, with the same security as the others. Paid plans keep the service going, not advertising.': 'Se riittää yhdelle postilaatikolle samalla turvallisuudella kuin muillakin. Maksulliset paketit pitävät palvelun käynnissä, ei mainonta.'
+'The same mailbox for everyone: the same security, the same privacy, no advertising. Plans add room, addresses and mailboxes.': 'Sama postilaatikko kaikille: sama turvallisuus, sama yksityisyys, ei mainoksia. Paketit lisäävät tilaa, osoitteita ja postilaatikoita.'
+'For one mailbox, simply.': 'Yhdelle postilaatikolle, yksinkertaisesti.'
+'Minutes between two receptions': 'Minuutteja kahden vastaanoton välillä'
+'Other addresses': 'Muut osoitteet'
+'New messages keep arriving, until you stop it.': 'Uusia viestejä saapuu edelleen, kunnes lopetat.'
+'Your plan has no room for another filter.': 'Pakettisi ei salli enempää suodattimia.'
+'Your plan has no room for another address.': 'Pakettisi ei salli enempää osoitteita.'
+'{address} no longer receives': '{address} ei enää vastaanota'
+'New address': 'Uusi osoite'
+'The address {address} was added to your account.': 'Osoite {address} lisättiin tiliisi.'
+'{address} is yours': '{address} on sinun'
+Addresses: Osoitteet
+'Other addresses of yours: one for shops, one for work… All arrive in this mailbox, and you can write from each. One that gets too much mail can be given up.': 'Muut osoitteesi: yksi kauppoja varten, yksi työtä varten… Kaikki saapuvat tähän postilaatikkoon, ja voit kirjoittaa jokaisesta. Liikaa postia saavasta voi luopua.'
+'Your main address': Pääosoitteesi
+'Since {date}': 'Alkaen {date}'
+'Receives only: beyond your plan': 'Vain vastaanotto: pakettisi ulkopuolella'
+'Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.': 'Luovutaanko osoitteesta {address}? Sen postit hylätään, eikä kukaan voi koskaan ottaa sitä uudelleen, et edes sinä.'
+'Give up': Luovu
+'What for (a note for you)': 'Mitä varten (muistiinpano itsellesi)'
+'Create the address': 'Luo osoite'
+'{n} of {max} addresses used.': '{n} / {max} osoitetta käytössä.'
+'All the addresses of your plan are used.': 'Kaikki pakettisi osoitteet on käytetty.'
+'Your plan has one address.': 'Pakettisi sisältää yhden osoitteen.'
+'Its messages are copied into this mailbox, then new ones keep arriving by themselves: everything in one place.': 'Sen viestit kopioidaan tähän postilaatikkoon, ja uudet saapuvat sen jälkeen itsestään: kaikki yhdessä paikassa.'
+'How long before a new message of those mailboxes shows here. The shorter, the sooner you see it.': 'Kuinka kauan kestää, ennen kuin näiden postilaatikkojen uusi viesti näkyy täällä. Mitä lyhyempi, sitä pikemmin näet sen.'
+'Room for your messages and their attachments. They are compressed without any loss, so more fits.': 'Tilaa viesteillesi ja niiden liitteille. Ne pakataan ilman häviötä, joten mahtuu enemmän.'
+'How often they are checked': 'Kuinka usein ne tarkistetaan'
+'Clean-up, labels, your own themes': 'Siivous, tunnisteet, omat teemat'
+'Delete thousands of messages at once, group others by subject, and choose or make your colours.': 'Poista tuhansia viestejä kerralla, ryhmittele toiset aiheen mukaan ja valitse tai tee omat värisi.'
+'What another mailbox holds is copied into this one, then its new messages keep arriving by themselves. The plan says how often it is checked.': 'Toisen postilaatikon sisältö kopioidaan tähän, ja sen uudet viestit saapuvat sen jälkeen itsestään. Paketti kertoo, kuinka usein se tarkistetaan.'
+'How much can be spread over a day, whatever the hour. Every answer says what is left.': 'Kuinka paljon voidaan jakaa päivän yli kellonajasta riippumatta. Jokainen vastaus kertoo, mitä on jäljellä.'
+'The total over 30 days, for regular jobs such as a nightly backup.': 'Kokonaismäärä 30 päivässä säännöllisiä töitä, kuten yöllistä varmuuskopiointia, varten.'
+'Help pages and legal texts are shown in English in this language.': 'Ohjesivut ja oikeudelliset tekstit näytetään tällä kielellä englanniksi.'
+'This account is suspended. Write to the administrator of this server to know why.': 'Tämä tili on jäädytetty. Kirjoita tämän palvelimen ylläpitäjälle saadaksesi tietää syyn.'
+'This address is not one of ours.': 'Tämä osoite ei ole meidän.'
+'Always for {address}': 'Aina osoitteelle {address}'
+'Senders whose images always load': 'Lähettäjät, joiden kuvat ladataan aina'
+'Untick a sender and save to hide their images again.': 'Poista lähettäjän valinta ja tallenna, niin hänen kuvansa piilotetaan taas.'
+Templates: Pohjat
+'Texts you write often: directions, an answer to a common question, a polite no. Put one into a message with the template button of the compose window.': 'Teksti, jonka kirjoitat usein: ajo-ohje, vastaus yleiseen kysymykseen, kohtelias kieltäytyminen. Lisää pohja viestiin kirjoitusikkunan pohjapainikkeella.'
+'Edit the template': 'Muokkaa pohjaa'
+'New template': 'Uusi pohja'
+'e.g. How to come to the office': 'esim. Näin tulet toimistolle'
+optional: valinnainen
+'Used when the message has no subject yet.': 'Käytetään, kun viestillä ei vielä ole aihetta.'
+'Write the text of the template': 'Kirjoita pohjan teksti'
+'Delete this template': 'Poista tämä pohja'
+'Your templates': Pohjasi
+'No templates yet.': 'Ei vielä pohjia.'
+'Manage templates': 'Hallitse pohjia'
+'Template deleted': 'Pohja poistettu'
+'Template created': 'Pohja luotu'
+'Template saved': 'Pohja tallennettu'
+'You have reached the number of templates you can keep.': 'Olet saavuttanut säilytettävien pohjien enimmäismäärän.'
+'Give the template a name.': 'Anna pohjalle nimi.'
+'Write the text of the template.': 'Kirjoita pohjan teksti.'
+'{n, plural, =0 {No message in Inbox matches this filter.} one {The filter sorted # message of Inbox.} other {The filter sorted # messages of Inbox.}}': '{n, plural, =0 {Yksikään saapuneiden viesti ei täsmää tähän suodattimeen.} one {Suodatin lajitteli # saapuneiden viestin.} other {Suodatin lajitteli # saapuneiden viestiä.}}'
+'Run on Inbox now': 'Suorita saapuneille nyt'
+'Also sort the messages already in Inbox': 'Lajittele myös saapuneissa jo olevat viestit'
+'Forwarding is left out for them, and deleting moves them to Trash.': 'Välitys jätetään niiltä pois, ja poistaminen siirtää ne roskakoriin.'
+'Its inbox arrives in': 'Sen saapuneet tulevat kansioon'
+'Your inbox': Saapuneesi
+'A folder of its own': 'Oma kansio'
+'Its other folders keep their names here.': 'Sen muut kansiot säilyttävät nimensä täällä.'
+Logo: Logo
+'Square, PNG, WebP or JPEG, 200 KB at most. It replaces the envelope next to the name and in the browser tab.': 'Neliö, PNG, WebP tai JPEG, enintään 200 kt. Se korvaa kirjekuoren nimen vierellä ja selaimen välilehdellä.'
+'Go back to the envelope': 'Palaa kirjekuoreen'
+'The logo must be a PNG, WebP or JPEG image of 200 KB at most, and 1024 pixels at most on each side.': 'Logon on oltava PNG-, WebP- tai JPEG-kuva, enintään 200 kt ja enintään 1024 pikseliä kummallakin sivulla.'
+'to your mailbox at {domain}': 'postilaatikkoosi verkkotunnuksessa {domain}'

@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Poista {name}'
+'Saved {time}': 'Tallennettu {time}'
+'Too large: {size} of {max} allowed': 'Liian suuri: {size}, sallittu enintään {max}'
+'Hard to read: {list}': 'Vaikealukuinen: {list}'
+'{n} selected': '{n} valittu'
+'1 new message': '1 uusi viesti'
+'{n} new messages': '{n} uutta viestiä'
+'No answer. Try other words.': 'Ei vastausta. Kokeile muita sanoja.'
+'This browser does not know passkeys.': 'Tämä selain ei tunne pääsyavaimia.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Pääsyavaimet tarvitsevat verkkotunnuksen: ne eivät toimi IP-osoitteella.'
+'Cancelled, or no passkey was found.': 'Peruttu tai pääsyavainta ei löytynyt.'
+'This device already has a passkey for this account.': 'Tällä laitteella on jo pääsyavain tälle tilille.'
+'One more time, to unlock your messages.': 'Vielä kerran viestiesi avaamiseksi.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Tämä laite ei voi avata salattuja viestejä pääsyavaimella. Kokeile toista selainta tai puhelinta.'
+'Reload the page and try again.': 'Lataa sivu uudelleen ja yritä uudelleen.'
+Copy: Kopioi
+Copied: Kopioitu
+'Your message speaks of an attachment, but has none. Send it?': 'Viestissäsi puhutaan liitteestä, mutta liitettä ei ole. Lähetetäänkö se?'
+'Send without a subject?': 'Lähetetäänkö ilman aihetta?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Tätä ei voitu tehdä. Kirjoittamasi on yhä tallessa: yritä uudelleen tai lataa sivu uudelleen.'

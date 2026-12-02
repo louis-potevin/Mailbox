@@ -32,7 +32,7 @@
 {% set pop = 'pop-' ~ random(100000, 99999999) %}
 <span class="menu-button">
     <button type="button" popovertarget="{{ pop }}" class="icon-button language-button" title="{{ 'Language'|trans }}">{{ app.request.locale|upper }}</button>
-    <form popover id="{{ pop }}" class="popover popover--right menu" method="post" action="{{ path('app_preference_language') }}" data-turbo="false">
+    <form popover id="{{ pop }}" class="popover popover--right menu menu--languages" method="post" action="{{ path('app_preference_language') }}" data-turbo="false">
         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
         <input type="hidden" name="back" value="{{ app.request.requestUri }}">
         {% for code, name in {auto: 'Same as browser'|trans}|merge(locales()) %}

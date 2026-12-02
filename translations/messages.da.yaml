@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Fjern {name}'
+'Saved {time}': 'Gemt {time}'
+'Too large: {size} of {max} allowed': 'For stor: {size} af maks. {max}'
+'Hard to read: {list}': 'Svær at læse: {list}'
+'{n} selected': '{n} valgt'
+'1 new message': '1 ny besked'
+'{n} new messages': '{n} nye beskeder'
+'No answer. Try other words.': 'Intet svar. Prøv andre ord.'
+'This browser does not know passkeys.': 'Denne browser kender ikke adgangsnøgler.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Adgangsnøgler kræver et domænenavn: de virker ikke på en IP-adresse.'
+'Cancelled, or no passkey was found.': 'Annulleret, eller der blev ikke fundet nogen adgangsnøgle.'
+'This device already has a passkey for this account.': 'Denne enhed har allerede en adgangsnøgle til denne konto.'
+'One more time, to unlock your messages.': 'Én gang til, for at låse dine beskeder op.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Denne enhed kan ikke åbne krypterede beskeder med en adgangsnøgle. Prøv en anden browser eller en telefon.'
+'Reload the page and try again.': 'Genindlæs siden, og prøv igen.'
+Copy: Kopiér
+Copied: Kopieret
+'Your message speaks of an attachment, but has none. Send it?': 'Din besked nævner en vedhæftet fil, men har ingen. Send alligevel?'
+'Send without a subject?': 'Send uden emne?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Det kunne ikke lade sig gøre. Det, du skrev, er der stadig: prøv igen, eller genindlæs siden.'

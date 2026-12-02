@@ -1,0 +1,21 @@
+# Texts filled in by scripts (assets/i18n.js): placeholders are kept as they are.
+'Remove {name}': 'Odebrat {name}'
+'Saved {time}': 'Uloženo {time}'
+'Too large: {size} of {max} allowed': 'Příliš velké: {size} z povolených {max}'
+'Hard to read: {list}': 'Špatně čitelné: {list}'
+'{n} selected': 'Vybráno: {n}'
+'1 new message': '1 nová zpráva'
+'{n} new messages': '{n} nových zpráv'
+'No answer. Try other words.': 'Žádná odpověď. Zkuste jiná slova.'
+'This browser does not know passkeys.': 'Tento prohlížeč přístupové klíče nezná.'
+'Passkeys need a domain name: they do not work on an IP address.': 'Přístupové klíče vyžadují název domény: s IP adresou nefungují.'
+'Cancelled, or no passkey was found.': 'Zrušeno, nebo nebyl nalezen žádný přístupový klíč.'
+'This device already has a passkey for this account.': 'Toto zařízení už má pro tento účet přístupový klíč.'
+'One more time, to unlock your messages.': 'Ještě jednou, abyste odemkli své zprávy.'
+'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.': 'Toto zařízení nemůže přístupovým klíčem otevřít šifrované zprávy. Zkuste jiný prohlížeč nebo telefon.'
+'Reload the page and try again.': 'Načtěte stránku znovu a zkuste to ještě jednou.'
+Copy: Kopírovat
+Copied: Zkopírováno
+'Your message speaks of an attachment, but has none. Send it?': 'Ve zprávě se píše o příloze, ale žádnou nemá. Odeslat?'
+'Send without a subject?': 'Odeslat bez předmětu?'
+'This could not be done. What you typed is still here: try again, or reload the page.': 'Nepodařilo se to dokončit. To, co jste napsali, tu stále je: zkuste to znovu, nebo načtěte stránku znovu.'
