@@ -9,6 +9,7 @@ use App\Beta\Features;
 use App\Calendar\InvitationReply;
 use App\Compose\ComposeException;
 use App\Compose\Composer;
+use App\Compose\ReadReceipt;
 use App\Entity\Contact;
 use App\Entity\Label;
 use App\Entity\UserSettings;
@@ -48,6 +49,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
@@ -452,6 +454,48 @@ final class MailboxController extends AbstractController
         } catch (ComposeException $e) {
             $this->addFlash('error', t($e->getMessage(), $e->parameters));
         }
+
+        return $this->redirectToRoute('app_message_part', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
+    }
+
+    /**
+     * A read receipt, sent or declined: either way the question is not asked
+     * again ($MDNSent, RFC 3503).
+     */
+    #[Route('/receipt/{uid}/{path}', name: 'app_message_receipt', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['POST'])]
+    public function receipt(int $uid, string $path, Request $request, Composer $composer, TranslatorInterface $translator): Response
+    {
+        if (!$this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token'))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
+        }
+        try {
+            $message = $this->reader->message($path, $uid, false, false);
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+        if (null === $message->receiptTo || \in_array('$MDNSent', $message->keywords, true)) {
+            return $this->redirectToRoute('app_message_part', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
+        }
+        if ('send' === $request->getPayload()->getString('do')) {
+            $settings = $this->settings->forAddress($this->owner());
+            $now = new \DateTimeImmutable();
+            try {
+                $composer->sendPrepared(ReadReceipt::build(
+                    $message->receiptTo,
+                    $this->user()->mailAddress(),
+                    $translator->trans('Read: {subject}', ['subject' => $message->subject]),
+                    $message->messageId,
+                    $translator->trans('Your message “{subject}” was opened on {date}.', ['subject' => $message->subject, 'date' => $now]),
+                    $now,
+                ), $settings);
+                $this->addFlash('done', t('Receipt sent'));
+            } catch (ComposeException $e) {
+                $this->addFlash('error', t($e->getMessage(), $e->parameters));
+
+                return $this->redirectToRoute('app_message_part', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
+            }
+        }
+        $this->writer->setKeywords($path, $uid, ['$MDNSent'], true);
 
         return $this->redirectToRoute('app_message_part', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
     }

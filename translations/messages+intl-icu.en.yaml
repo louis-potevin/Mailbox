@@ -272,3 +272,5 @@
 "{address} signs like your main address": "{address} signs like your main address"
 "Signature of {address} saved": "Signature of {address} saved"
 "Export {group} (vCard)": "Export {group} (vCard)"
+"Read: {subject}": "Read: {subject}"
+"Your message “{subject}” was opened on {date}.": "Your message “{subject}” was opened on {date, date, long} at {date, time, short}."

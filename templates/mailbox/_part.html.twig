@@ -57,6 +57,14 @@
             {% if elsewhere %}
                 <p class="notice">{{ ux_icon('lucide:corner-up-right', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ 'Answers to this message go to {address}, not to the sender.'|trans({address: elsewhere}) }}</span></p>
             {% endif %}
+            {% if message.receiptTo and '$MDNSent' not in message.keywords and message.authentication != 'fail' %}
+                <form class="notice notice--form" method="post" action="{{ path('app_message_receipt', {uid: message.uid, path: message.folderPath}) }}">
+                    {{ ux_icon('lucide:mail-check', {class: 'icon', 'aria-hidden': 'true'}) }}
+                    <span>{{ 'The sender asks to know that you read this message.'|trans }}</span>
+                    <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">
+                    <span class="notice__actions"><button class="button button--small" name="do" value="send">{{ 'Send a receipt'|trans }}</button> <button class="link-button" name="do" value="ignore">{{ 'Do not send'|trans }}</button></span>
+                </form>
+            {% endif %}
             {% set misleading = message.html is not null and beta('links') ? misleading_links(message.html) : [] %}
             {% if misleading is not empty %}
                 <div class="notice notice--warning">{{ ux_icon('lucide:unlink', {class: 'icon', 'aria-hidden': 'true'}) }}

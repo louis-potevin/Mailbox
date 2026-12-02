@@ -25,6 +25,9 @@
     - kind: new
       fr: ['Taille du texte', 'Quatre tailles, de petite à très grande, appliquées aussi au contenu des messages : Réglages › Apparence.']
       en: ['Text size', 'Four sizes, from small to larger, applied to the messages themselves too: Settings › Appearance.']
+    - kind: new
+      fr: ['Accusés de lecture, à votre choix', 'Quand l’expéditeur demande un accusé de lecture, Mailbox vous le dit et ne l’envoie que si vous le décidez.']
+      en: ['Read receipts, your choice', 'When the sender asks for a read receipt, Mailbox tells you and sends it only if you decide to.']
     - kind: improved
       fr: ['Contacts depuis Gmail ou Outlook', 'L’import de contacts lit aussi les fichiers CSV exportés par Google Contacts et Outlook, libellés compris.']
       en: ['Contacts from Gmail or Outlook', 'Importing contacts also reads the CSV files exported by Google Contacts and Outlook, labels included.']

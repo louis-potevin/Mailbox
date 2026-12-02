@@ -1270,3 +1270,5 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
 /* Settings have long names in some languages: two lines rather than cut. */
 .nav--settings .nav__item { height: auto; min-height: 30px; padding-block: 5px; line-height: 1.25; }
 .nav--settings .nav__label { white-space: normal; overflow-wrap: anywhere; }
+.notice--form { align-items: center; flex-wrap: wrap; }
+.notice__actions { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }

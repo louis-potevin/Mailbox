@@ -6,6 +6,7 @@ namespace App\Mail;
 
 use App\Calendar\IcsParser;
 use App\Calendar\Invitation;
+use App\Compose\ReadReceipt;
 use App\Imap\BodyPart;
 use App\Imap\Exception\CommandFailed;
 use App\Imap\ImapClient;
@@ -270,6 +271,7 @@ final class MailboxReader
             invitation: $this->invitation($message, $parts),
             oneClickUnsubscribe: 1 === preg_match('/^\s*List-Unsubscribe\s*=\s*One-Click\s*$/i', (string) $message->getHeaderValue('List-Unsubscribe-Post'))
                 && str_starts_with(strtolower((string) self::unsubscribe((string) $message->getHeader('List-Unsubscribe')?->getRawValue())), 'https://'),
+            receiptTo: ReadReceipt::asked((string) $message->getHeader('Disposition-Notification-To')?->getRawValue(), array_map(static fn (Address $a): string => $a->address, self::addresses($message, 'From'))),
         );
     }
 

@@ -47,6 +47,8 @@ final readonly class MessageView
         public ?Invitation $invitation = null,
         /** The sender takes an unsubscription without a visit (RFC 8058). */
         public bool $oneClickUnsubscribe = false,
+        /** The sender asks for a read receipt, sent only if the reader wants. */
+        public ?string $receiptTo = null,
     ) {
     }
 
