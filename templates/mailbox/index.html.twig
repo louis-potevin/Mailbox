@@ -1,6 +1,6 @@
 {% extends 'layout/app.html.twig' %}
 
-{% block title %}{{ message ? (message.subject ?: '(no subject)'|trans) : title|trans }} · {{ space() ? space().title : instance().name }}{% endblock %}
+{% block title %}{{ message ? (message.subject ?: '(no subject)'|trans) : (query ?? false ? '“' ~ query ~ '” · ' : '') ~ title|trans }} · {{ space() ? space().title : instance().name }}{% endblock %}
 
 {% block sidebar %}{{ include('mailbox/_sidebar.html.twig') }}{% endblock %}
 

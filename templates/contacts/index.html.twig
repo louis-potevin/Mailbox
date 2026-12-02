@@ -1,7 +1,7 @@
 {% extends 'layout/app.html.twig' %}
 {% import '_forms.html.twig' as forms %}
 
-{% block title %}{{ 'Contacts'|trans }} · {{ instance().name }}{% endblock %}
+{% block title %}{{ selected and selected.id ? selected.label ~ ' · ' }}{{ group ? group ~ ' · ' }}{{ 'Contacts'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block sidebar %}
     {% if came_from() == 'settings' %}{{ include('settings/_nav.html.twig', {section: 'contacts'}) }}
