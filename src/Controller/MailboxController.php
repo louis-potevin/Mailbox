@@ -274,19 +274,31 @@ final class MailboxController extends AbstractController
         } catch (\InvalidArgumentException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
-        // Only images and PDFs may open in the browser, under a policy that
-        // forbids scripts; anything else is a download, never rendered on
-        // this origin.
-        $previewable = \in_array($file['mimeType'], ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'application/pdf'], true);
+        // Only images, PDFs and plain text may open in the browser, under a
+        // policy that forbids scripts; anything else is a download, never
+        // rendered on this origin.
+        $text = self::isText($file['mimeType'], $file['filename']);
+        $previewable = $text || \in_array($file['mimeType'], ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'application/pdf'], true);
         $inline = $previewable && $request->query->getBoolean('view');
+        $content = $file['content'];
+        if ($inline && $text && !mb_check_encoding($content, 'UTF-8')) {
+            $content = mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
+        }
 
-        return new Response($file['content'], 200, [
-            'Content-Type' => $previewable ? $file['mimeType'] : 'application/octet-stream',
+        return new Response($content, 200, [
+            'Content-Type' => !$previewable ? 'application/octet-stream' : ($text ? ($inline ? 'text/plain; charset=utf-8' : 'text/plain') : $file['mimeType']),
             'Content-Disposition' => HeaderUtils::makeDisposition($inline ? HeaderUtils::DISPOSITION_INLINE : HeaderUtils::DISPOSITION_ATTACHMENT, $file['filename'], self::asciiName($file['filename'])),
             'Content-Security-Policy' => "default-src 'none'; img-src 'self' data:; object-src 'self'; style-src 'unsafe-inline'; sandbox",
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, max-age=3600',
         ]);
+    }
+
+    /** A text file read as such: never HTML, SVG or anything a browser would run. */
+    public static function isText(string $mimeType, string $filename): bool
+    {
+        return \in_array(strtolower($mimeType), ['text/plain', 'text/csv', 'text/x-log', 'text/markdown'], true)
+            || ('application/octet-stream' === $mimeType && 1 === preg_match('/\\.(txt|log|csv|md)$/i', $filename));
     }
 
     /** Every attachment of a message in one .zip file. */
