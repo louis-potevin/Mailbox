@@ -74,6 +74,14 @@
 
             {% if message.invitation and message.invitation.method != 'REPLY' %}{{ include('mailbox/_invitation.html.twig', {event: message.invitation}) }}{% endif %}
             {% if message.attachments is not empty %}
+                {% set pictures = message.attachments|filter(f => f.isImage and f.size <= 8000000) %}
+                {% if pictures is not empty %}
+                    <ul class="pictures" aria-label="{{ 'Pictures'|trans }}">
+                        {% for file in pictures|slice(0, 12) %}
+                            <li><a href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index, view: 1}) }}" target="_blank" rel="noopener" data-turbo="false" title="{{ file.filename }}"><img src="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index, view: 1}) }}" alt="{{ file.filename }}" loading="lazy" decoding="async"></a></li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
                 <ul class="attachments" aria-label="{{ 'Attachments'|trans }}">
                     {% for file in message.attachments %}
                         <li class="attachment">
