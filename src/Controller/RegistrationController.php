@@ -11,6 +11,7 @@ use App\Http\Input;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\InvitationRepository;
 use App\Repository\UserSettingsRepository;
+use App\Security\PasswordPolicy;
 use App\Server\AccountCloser;
 use App\Server\AccountData;
 use App\Server\AddressName;
@@ -79,8 +80,7 @@ final class RegistrationController extends AbstractController
             $error = match (true) {
                 null !== ($refused = AddressName::refusal($name)) => $refused,
                 $this->closer->wasUsed($address) => 'This address is not available.',
-                mb_strlen($password) < 12 => 'Use at least 12 characters.',
-                str_contains(mb_strtolower($password), $name) => 'Your password must not contain your address.',
+                null !== ($weak = PasswordPolicy::problem($password, $address)) => $weak,
                 !$p->getBoolean('terms') => 'Accept the terms of use to continue.',
                 $password !== $p->getString('confirm') => 'The two passwords are different.',
                 !$this->limiter->create((string) $request->getClientIp())->consume()->isAccepted() => 'Too many accounts were created from your network. Try again tomorrow.',

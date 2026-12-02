@@ -17,6 +17,7 @@ use App\Repository\InstanceSettingsRepository;
 use App\Repository\InvitationRepository;
 use App\Repository\TwoFactorRepository;
 use App\Repository\UserSettingsRepository;
+use App\Security\PasswordPolicy;
 use App\Security\SessionEnder;
 use App\Security\TwoFactor\TwoFactorManager;
 use App\Server\AccountCloser;
@@ -140,8 +141,8 @@ final class AdminController extends AbstractController
                     $generated = '' === $password;
                     if ($generated) {
                         $password = self::generatePassword();
-                    } elseif (mb_strlen($password) < 12) {
-                        throw new \InvalidArgumentException('Passwords need at least 12 characters.');
+                    } elseif (null !== ($weak = PasswordPolicy::problem($password, $address))) {
+                        throw new \InvalidArgumentException($weak);
                     }
                     if (!str_ends_with($address, '@'.$this->domain)) {
                         throw new \InvalidArgumentException('Accounts must be on the domain of this instance.');
@@ -160,8 +161,8 @@ final class AdminController extends AbstractController
                     break;
                 case 'password':
                     $password = $p->getString('password') ?: self::generatePassword();
-                    if (mb_strlen($password) < 12) {
-                        throw new \InvalidArgumentException('Passwords need at least 12 characters.');
+                    if (null !== ($weak = PasswordPolicy::problem($password, $address))) {
+                        throw new \InvalidArgumentException($weak);
                     }
                     $this->agent->setPassword($address, $password);
                     // Whoever was signed in with the former one is signed out.

@@ -16,6 +16,7 @@ use App\Security\MailPassword;
 use App\Security\MailUser;
 use App\Security\Passkey\Passkeys;
 use App\Security\PasswordCheck;
+use App\Security\PasswordPolicy;
 use App\Security\RequiresSudo;
 use App\Security\SessionEnder;
 use App\Security\TwoFactor\CodeSender;
@@ -99,7 +100,7 @@ final class SecuritySettingsController extends AbstractController
         $response = $this->back();
         $error = match (true) {
             !$this->agent->isConfigured() => 'Passwords are managed by your mail provider.',
-            mb_strlen($new) < 12 => 'Use at least 12 characters.',
+            null !== ($weak = PasswordPolicy::problem($new, $user->getAddress())) => $weak,
             $new !== $p->getString('confirm_password') => 'The two new passwords are different.',
             default => null,
         };

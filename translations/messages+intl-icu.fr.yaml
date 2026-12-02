@@ -1835,3 +1835,5 @@
 "Search kept in the side bar": "Recherche gardée dans la barre latérale"
 "Search taken out of the side bar": "Recherche retirée de la barre latérale"
 "Latest messages": "Derniers messages"
+"This password repeats too few characters: anyone could guess it.": "Ce mot de passe répète trop peu de caractères : n’importe qui pourrait le deviner."
+"This password is among the first ones tried by attackers. Add words of your own.": "Ce mot de passe fait partie des premiers essayés par les pirates. Ajoutez des mots à vous."
