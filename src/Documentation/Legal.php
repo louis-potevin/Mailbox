@@ -37,6 +37,11 @@ final readonly class Legal
         return $menu;
     }
 
+    public function translated(string $locale, string $name): bool
+    {
+        return $this->markdown->translated('legal', $locale, $name);
+    }
+
     public function page(string $locale, string $name): ?Page
     {
         return \in_array($name, self::PAGES, true) ? $this->markdown->page('legal', $locale, $name) : null;

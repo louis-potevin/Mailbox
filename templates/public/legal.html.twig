@@ -21,7 +21,7 @@
         <ul>{% for name, title in menu %}<li><a href="{{ path('app_legal_locale', {_locale: app.request.locale, page: name}) }}" {% if name == page %}aria-current="page"{% endif %}>{{ title }}</a></li>{% endfor %}</ul>
         </div></details>
     </nav>{% endif %}
-    <{{ inside() ? 'div' : 'main' }} class="docs__page"><article class="prose">{{ content.html|raw }}</article></{{ inside() ? 'div' : 'main' }}>
+    <{{ inside() ? 'div' : 'main' }} class="docs__page">{% if in_english ?? false %}<p class="notice">{{ ux_icon('lucide:languages', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ 'This page is not translated yet: here it is in English.'|trans }}</span></p>{% endif %}<article class="prose"{% if in_english ?? false %} lang="en"{% endif %}>{{ content.html|raw }}</article></{{ inside() ? 'div' : 'main' }}>
     <aside class="docs__toc" data-controller="toc">{% if content.sections|length > 1 %}<nav aria-label="{{ 'On this page'|trans }}"><p>{{ 'On this page'|trans }}</p><ul>{% for s in content.sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>{% endif %}</aside>
 </div>
 {% endblock %}

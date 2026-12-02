@@ -112,7 +112,7 @@ final class PublicController extends AbstractController
     {
         $content = $legal->page($request->getLocale(), $page) ?? throw new NotFoundHttpException();
 
-        return $this->render('public/legal.html.twig', ['page' => $page, 'content' => $content, 'menu' => $legal->menu($request->getLocale())]);
+        return $this->render('public/legal.html.twig', ['page' => $page, 'content' => $content, 'menu' => $legal->menu($request->getLocale()), 'in_english' => !$legal->translated($request->getLocale(), $page)]);
     }
 
     /** Addresses given by the API in its errors. */
