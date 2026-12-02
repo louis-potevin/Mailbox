@@ -1427,3 +1427,6 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
 @container (max-width: 520px) { .advent-doors { padding: 10px; gap: 6px; grid-auto-rows: minmax(92px, auto); } .advent-door { padding: 8px; } .advent-door__day { font-size: 1.5rem; } .advent-door--big .advent-door__day { font-size: 2.6rem; } }
 @media (prefers-reduced-motion: no-preference) { .advent-door--today { animation: advent-glow 2.4s ease-in-out infinite alternate; } }
 @keyframes advent-glow { to { box-shadow: 0 0 0 6px color-mix(in srgb, var(--adv-gold) 30%, transparent), inset 0 -3px 0 var(--adv-door-edge); } }
+.bell__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bell__head .popover__title { margin: 0; }
+.notification__read { flex: none; align-self: flex-start; margin: -4px -6px 0 0; }

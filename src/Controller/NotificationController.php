@@ -45,11 +45,53 @@ final class NotificationController extends AbstractController
 
     #[Route('/notifications/read', name: 'app_notifications_read', methods: ['POST'])]
     #[IsCsrfTokenValid('notifications')]
-    public function readAll(#[CurrentUser] MailUser $user): RedirectResponse
+    public function readAll(Request $request, #[CurrentUser] MailUser $user): RedirectResponse
     {
         $this->notifications->readAll($user->getAddress());
 
-        return $this->redirectToRoute('app_notifications', status: Response::HTTP_SEE_OTHER);
+        return $this->back($request);
+    }
+
+    /** Read without opening it. */
+    #[Route('/notifications/{id}/read', name: 'app_notification_read', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsCsrfTokenValid('notifications')]
+    public function read(int $id, Request $request, #[CurrentUser] MailUser $user): RedirectResponse
+    {
+        $this->seen($this->notifications->own($user->getAddress(), $id) ?? throw $this->createNotFoundException());
+
+        return $this->back($request);
+    }
+
+    /**
+     * Opened: read, then where it leads. Only the link stored with the
+     * account's own notification, checked again: nothing sent can choose it.
+     */
+    #[Route('/notifications/{id}/open', name: 'app_notification_open', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsCsrfTokenValid('notifications')]
+    public function open(int $id, Request $request, #[CurrentUser] MailUser $user): RedirectResponse
+    {
+        $notification = $this->notifications->own($user->getAddress(), $id) ?? throw $this->createNotFoundException();
+        $this->seen($notification);
+        $link = Notification::PLAN === $notification->kind ? $this->generateUrl('app_plan_update') : Notification::safeLink($notification->link);
+
+        return '' === $link ? $this->back($request) : $this->redirect($link, Response::HTTP_SEE_OTHER);
+    }
+
+    private function seen(Notification $notification): void
+    {
+        if ($notification->isUnread()) {
+            $notification->readAt = new \DateTimeImmutable();
+            $this->notifications->save($notification);
+        }
+    }
+
+    /** Back to the page the button was on, when it is a page of this site. */
+    private function back(Request $request): RedirectResponse
+    {
+        $back = $request->getPayload()->getString('back');
+        $safe = str_starts_with($back, '/') && !str_starts_with($back, '//') && 1 !== preg_match('/[\s\\\\]/', $back) && mb_strlen($back) <= 2000;
+
+        return $safe ? $this->redirect($back, Response::HTTP_SEE_OTHER) : $this->redirectToRoute('app_notifications', status: Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/settings/plan/keep', name: 'app_plan_keep', methods: ['POST'])]

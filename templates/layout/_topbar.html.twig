@@ -43,7 +43,8 @@
         <span class="bell">
             <button type="button" popovertarget="{{ pop_n }}" class="icon-button" title="{{ 'Notifications'|trans }}" aria-label="{{ unread_notices ? '{n, plural, one {# unread notification} other {# unread notifications}}'|trans({n: unread_notices}) : 'Notifications'|trans }}">{{ ux_icon(unread_notices ? 'lucide:bell-ring' : 'lucide:bell', {class: 'icon'}) }}{% if unread_notices %}<span class="bell__count" aria-hidden="true">{{ unread_notices > 9 ? '9+' : unread_notices }}</span>{% endif %}</button>
             <div popover id="{{ pop_n }}" class="popover popover--right bell__menu">
-                <p class="popover__title">{{ 'Notifications'|trans }}</p>
+                <div class="bell__head"><p class="popover__title">{{ 'Notifications'|trans }}</p>
+                    {% if unread_notices %}<form method="post" action="{{ path('app_notifications_read') }}"><input type="hidden" name="_token" value="{{ csrf_token('notifications') }}"><input type="hidden" name="back" value="{{ app.request.requestUri }}"><button class="button button--small button--ghost">{{ ux_icon('lucide:check-check', {class: 'icon'}) }} {{ 'Mark all as read'|trans }}</button></form>{% endif %}</div>
                 {% for n in latest_notifications(4) %}
                     {{ include('notifications/_item.html.twig', {n: n}) }}
                 {% else %}

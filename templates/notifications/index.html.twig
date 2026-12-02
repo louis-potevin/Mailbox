@@ -7,7 +7,7 @@
         <h1>{{ 'Notifications'|trans }}</h1>
         <p class="page__intro">{{ 'What the people who run this service tell you: changes, maintenance, your plan.'|trans }}</p>
     </header>
-    {% if unread|filter(u => u)|length > 1 %}
+    {% if notifications|filter(n => n.isUnread)|length > 0 %}
         <form method="post" action="{{ path('app_notifications_read') }}"><input type="hidden" name="_token" value="{{ csrf_token('notifications') }}"><button class="button button--small button--ghost">{{ ux_icon('lucide:check-check', {class: 'icon'}) }} {{ 'Mark all as read'|trans }}</button></form>
     {% endif %}
     <div class="notifications">
