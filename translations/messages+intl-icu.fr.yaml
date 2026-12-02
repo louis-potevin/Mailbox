@@ -1823,3 +1823,5 @@
 "Write to everyone in {group}": "Écrire à tout le groupe {group}"
 "Write to the group": "Écrire au groupe"
 "Separated by commas, like “Family, Team”. Type a group’s name in an address field to write to everyone in it.": "Séparés par des virgules, comme « Famille, Équipe ». Tapez le nom d’un groupe dans un champ d’adresse pour écrire à tous ses membres."
+"Written from a place at UTC{offset}": "Écrit depuis un lieu à UTC{offset}"
+"{time} for them": "{time} chez eux"

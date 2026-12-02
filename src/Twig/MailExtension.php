@@ -11,6 +11,7 @@ use App\Mail\Address;
 use App\Mail\FolderView;
 use App\Mail\MessageView;
 use App\Mail\SenderCheck;
+use App\Mail\TheirTime;
 use App\Repository\ContactRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\LabelRepository;
@@ -82,8 +83,17 @@ final class MailExtension extends AbstractExtension
             new TwigFunction('user_labels', $this->userLabels(...)),
             new TwigFunction('labels_of', $this->labelsOf(...)),
             new TwigFunction('instance', $this->instance(...)),
+            new TwigFunction('their_time', $this->theirTime(...)),
             new TwigFunction('locales', static fn (): array => \App\Locale\Locales::NAMES),
         ];
+    }
+
+    /** The time it is now for the sender, when it differs from ours (see TheirTime). */
+    public function theirTime(MessageView $message): ?string
+    {
+        $theirs = TheirTime::now($message->date, new \DateTimeImmutable(), $this->timezone);
+
+        return null === $theirs ? null : (string) new \IntlDateFormatter($this->translator->getLocale(), \IntlDateFormatter::NONE, \IntlDateFormatter::SHORT, $theirs->getTimezone())->format($theirs);
     }
 
     /** Identifier of an element, safe whatever the folder is called. */

@@ -1194,3 +1194,6 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
 .contact-groups .is-active { background: var(--mb-accent-soft); border-color: var(--mb-accent); font-weight: 600; }
 .contact-groups .chip--action { color: var(--mb-accent); }
 .contact-groups .chip--action .icon { width: 14px; height: 14px; }
+/* Where the sender is, it is another hour. */
+.message__their-time { display: inline-flex; align-items: center; gap: 4px; align-self: start; padding-top: 2px; color: var(--mb-text-muted); font-size: 0.8em; white-space: nowrap; }
+.message__their-time .icon { width: 12px; height: 12px; }

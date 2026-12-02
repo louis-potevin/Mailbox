@@ -40,6 +40,8 @@
                     </div>
                     {% if message.date %}
                         <time class="message__date" datetime="{{ message.date|date('c') }}" title="{{ message.date|format_datetime('full', 'short') }}">{{ message.date|mail_date }}{% if message.date|date('Y-m-d') != 'now'|date('Y-m-d') %}, {{ message.date|mail_time }}{% endif %}</time>
+                        {% set their_time = sender and sender.address|lower != app.user.mailAddress|lower ? their_time(message) : null %}
+                        {% if their_time %}<span class="message__their-time" title="{{ 'Written from a place at UTC{offset}'|trans({offset: message.date|date('P', false)}) }}">{{ ux_icon('lucide:clock', {class: 'icon', 'aria-hidden': 'true'}) }} {{ '{time} for them'|trans({time: their_time}) }}</span>{% endif %}
                     {% endif %}
                 </div>
             {% if message.authentication == 'fail' %}
