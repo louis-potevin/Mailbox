@@ -30,7 +30,7 @@ Quand un message récent a été écrit dans un autre fuseau horaire, l’heure 
 
 ## Pièces jointes
 
-Les images apparaissent en miniatures au-dessus de la liste. Les images et les PDF s’ouvrent dans le navigateur, isolés. Les autres fichiers se téléchargent. N’ouvrez jamais un fichier inattendu, même d’un proche : son compte a pu être volé.
+Les images apparaissent en miniatures au-dessus de la liste. Les images, les PDF et les fichiers texte s’ouvrent dans le navigateur, isolés. Les autres fichiers se téléchargent. N’ouvrez jamais un fichier inattendu, même d’un proche : son compte a pu être volé.
 
 Avec plusieurs pièces jointes, **Tout télécharger (.zip)** les récupère en un seul fichier.
 
