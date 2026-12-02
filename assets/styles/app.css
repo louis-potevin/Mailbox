@@ -1047,7 +1047,7 @@ button.list__pages:hover { background: var(--mb-hover); }
 .message__toolbar { flex-wrap: wrap; height: auto; min-height: var(--mb-bar, 48px); }
 .fab { display: none; }
 @media (max-width: 56rem) {
-  .fab { position: fixed; z-index: 20; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--mb-accent); color: var(--mb-on-accent, #fff); box-shadow: 0 4px 16px rgb(0 0 0 / 25%); }
+  .fab { position: fixed; z-index: 20; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--mb-accent); color: var(--mb-accent-text); box-shadow: 0 4px 16px rgb(0 0 0 / 25%); }
   .fab .icon { width: 24px; height: 24px; }
   .app:has(.has-message) .fab, body:has(#compose-dock .compose) .fab { display: none; }
 }
@@ -1110,7 +1110,7 @@ body:not(:has(#compose-dock .compose)) #compose-others { right: 24px; }
 /* An invitation: the day as on a paper calendar, then the facts. */
 .event { display: flex; align-items: flex-start; gap: 16px; margin: 0 0 12px; padding: 14px 0; border-bottom: 1px solid var(--mb-border); }
 .event__day { flex: none; width: 52px; display: grid; justify-items: center; align-content: start; border: 1px solid var(--mb-border); border-radius: var(--mb-radius); overflow: hidden; }
-.event__day span { width: 100%; text-align: center; background: var(--mb-accent); color: var(--mb-on-accent, #fff); font-size: 0.72em; font-weight: 600; text-transform: uppercase; padding: 2px 0; }
+.event__day span { width: 100%; text-align: center; background: var(--mb-accent); color: var(--mb-accent-text); font-size: 0.72em; font-weight: 600; text-transform: uppercase; padding: 2px 0; }
 .event__day strong { font-size: 1.35em; line-height: 1.6; }
 .event__main { display: grid; gap: 4px; min-width: 0; }
 .event__kind { margin: 0; color: var(--mb-text-muted); font-size: 0.82em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -1122,7 +1122,7 @@ body:not(:has(#compose-dock .compose)) #compose-others { right: 24px; }
 .event--cancelled .event__day span { background: var(--mb-danger); }
 .event__answer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; }
 .event__answer > span { margin-right: 4px; font-weight: 500; }
-.event__answer .is-chosen { background: var(--mb-accent); border-color: var(--mb-accent); color: var(--mb-on-accent, #fff); }
+.event__answer .is-chosen { background: var(--mb-accent); border-color: var(--mb-accent); color: var(--mb-accent-text); }
 .event__actions { margin: 4px 0 0; }
 /* Eighteen languages: two columns, no scrolling. */
 .menu--languages { display: grid; grid-template-columns: repeat(2, minmax(9rem, 1fr)); max-height: none; }
