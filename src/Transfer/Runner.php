@@ -108,7 +108,7 @@ final readonly class Runner
                 continue;
             }
             $known ??= $this->identifiers($to, $targets);
-            $path = $this->target($to, $targets, $folder);
+            $path = $this->target($to, $targets, $folder, $job->inbox);
             $job->folder = mb_substr(mb_convert_encoding($folder->path, 'UTF-8', 'UTF7-IMAP'), 0, 200);
             $sizes = [];
             foreach (array_chunk($uids, 500) as $chunk) {
@@ -242,7 +242,7 @@ final readonly class Runner
     /**
      * @param list<Mailbox> $targets
      */
-    private function target(ImapClient $to, array &$targets, Mailbox $folder): string
+    private function target(ImapClient $to, array &$targets, Mailbox $folder, string $inbox = 'INBOX'): string
     {
         $role = match (true) {
             0 === strcasecmp('INBOX', $folder->path) => 'INBOX',
@@ -251,8 +251,16 @@ final readonly class Runner
             $folder->hasFlag('\\Archive'), $folder->hasFlag('\\All') => '\\Archive',
             default => null,
         };
-        if ('INBOX' === $role) {
+        if ('INBOX' === $role && 'INBOX' === $inbox) {
             return 'INBOX';
+        }
+        if ('INBOX' === $role) {
+            if (!\in_array($inbox, array_map(static fn (Mailbox $m): string => $m->path, $targets), true)) {
+                $to->createMailbox($inbox);
+                $targets[] = new Mailbox($inbox, '/', [], 0, 0, 0);
+            }
+
+            return $inbox;
         }
         foreach ($targets as $target) {
             if (null !== $role && $target->hasFlag($role)) {

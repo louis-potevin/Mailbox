@@ -35,6 +35,14 @@
             <div class="field form--narrow"><label for="months">{{ 'Messages'|trans }}</label>
                 <select class="input" id="months" name="months"><option value="0">{{ 'All of them'|trans }}</option><option value="3">{{ 'Of the last 3 months'|trans }}</option><option value="12">{{ 'Of the last year'|trans }}</option><option value="36">{{ 'Of the last 3 years'|trans }}</option></select>
             </div>
+            <div class="field form--narrow"><label for="inbox">{{ 'Its inbox arrives in'|trans }}</label>
+                <select class="input" id="inbox" name="inbox">
+                    <option value="INBOX">{{ 'Your inbox'|trans }}</option>
+                    <option value="@address">{{ 'A folder of its own'|trans }}</option>
+                    {% for f in folders|filter(f => f.specialUse is null and not f.isInbox() and f.path != 'Snoozed') %}<option value="{{ f.path }}">{{ f.fullName() }}</option>{% endfor %}
+                </select>
+                <p class="field__help">{{ 'Its other folders keep their names here.'|trans }}</p>
+            </div>
             {{ forms.toggle('label', 'Label them with their address', true, 'To tell them apart, and find them all again.') }}
             {% if continuous %}{{ forms.toggle('continuous', 'Keep receiving its messages here', true, 'New messages keep arriving, until you stop it.') }}
             {% else %}<p class="field__help">{{ 'Your plan already receives {n, plural, one {# mailbox} other {# mailboxes}} continuously: this one will be copied once.'|trans({n: allowed}) }} {% if plans_enabled() %}<a href="{{ path('app_settings_plan') }}">{{ 'See the plans'|trans }}</a>{% endif %}</p>{% endif %}

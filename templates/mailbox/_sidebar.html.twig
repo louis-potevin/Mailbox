@@ -35,11 +35,20 @@
                         <span class="nav__label">{{ 'Starred'|trans }}</span>
                     </a>
                 </li>
+                {% for folder in folders|filter(f => f.path == 'Snoozed') %}
+                    <li>
+                        <a class="nav__item" href="{{ path('app_folder', {path: folder.path}) }}" data-folder="{{ folder.path }}" {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %}>
+                            {{ ux_icon('lucide:alarm-clock', {class: 'icon', 'aria-hidden': 'true'}) }}
+                            <span class="nav__label">{{ folder_name(folder) }}</span>
+                            {{ include('mailbox/_count.html.twig') }}
+                        </a>
+                    </li>
+                {% endfor %}
             {% endif %}
         {% endfor %}
     </ul>
 
-    {% set own = folders|filter(f => not f.isSpecial) %}
+    {% set own = folders|filter(f => not f.isSpecial and f.path != 'Snoozed') %}
     <div class="nav__section">
         <span>{{ 'Folders'|trans }}</span>
         {% set pop = 'pop-' ~ random(100000, 99999999) %}<span class="menu-button"><button type="button" class="icon-button icon-button--small" popovertarget="{{ pop }}" title="{{ 'New folder'|trans }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }}</button><form popover id="{{ pop }}" class="popover popover--right popover--form" method="post" action="{{ path('app_settings_folders') }}" data-turbo-frame="_top"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="do" value="create"><input type="hidden" name="back" value="{{ app.request.requestUri }}"><label for="{{ pop }}-n">{{ 'New folder'|trans }}</label><input class="input" id="{{ pop }}-n" name="name" maxlength="40" pattern="[^\/]+" title="{{ 'Without the sign /'|trans }}" required placeholder="{{ 'Name'|trans }}"><div class="inline-form"><button class="button button--primary button--small">{{ 'Create'|trans }}</button> <a class="button button--small button--ghost" href="{{ path('app_settings_folders') }}">{{ 'Manage'|trans }}</a></div></form></span>
@@ -51,7 +60,7 @@
             {% for folder in own %}
                 <li>
                     <a class="nav__item nav__item--depth-{{ min(folder.depth, 3) }}" href="{{ path('app_folder', {path: folder.path}) }}" {% if not folder.is('\\Drafts') and not folder.is('\\Sent') %}data-folder="{{ folder.path }}"{% endif %} {% if active_path == folder.path and view == 'folder' %}aria-current="page"{% endif %} title="{{ folder.fullName }}">
-                        {{ ux_icon(folder.path == 'Snoozed' ? 'lucide:alarm-clock' : 'lucide:folder', {class: 'icon', 'aria-hidden': 'true'}) }}
+                        {{ ux_icon('lucide:folder', {class: 'icon', 'aria-hidden': 'true'}) }}
                         <span class="nav__label">{{ folder_name(folder) }}</span>
                         {{ include('mailbox/_count.html.twig') }}
                     </a>

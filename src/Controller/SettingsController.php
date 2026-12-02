@@ -12,6 +12,7 @@ use App\Entity\MailFilter;
 use App\Entity\UserSettings;
 use App\Http\Input;
 use App\Http\LocalUrl;
+use App\Mail\FilterRunner;
 use App\Mail\MailboxReader;
 use App\Mail\MailboxWriter;
 use App\Repository\BlockedSenderRepository;
@@ -418,7 +419,7 @@ final class SettingsController extends AbstractController
     }
 
     #[Route('/filters/save', name: 'app_settings_filters_save', methods: ['POST'])]
-    public function saveFilter(Request $request): Response
+    public function saveFilter(Request $request, FilterRunner $runner): Response
     {
         $this->checkToken($request);
         $p = $request->getPayload();
@@ -453,16 +454,24 @@ final class SettingsController extends AbstractController
         $this->filters->save($filter);
         $this->agent->syncUserRules($address);
         $this->addFlash('saved', 'Filter saved');
+        if ($p->getBoolean('run_now')) {
+            $this->runNow($runner, $filter);
+        }
 
         return $this->redirectToRoute('app_settings_filters', status: Response::HTTP_SEE_OTHER);
     }
 
-    #[Route('/filters/{id}/{do}', name: 'app_settings_filters_do', requirements: ['id' => '\d+', 'do' => 'delete|toggle|up|down'], methods: ['POST'])]
-    public function filterAction(int $id, string $do, Request $request): RedirectResponse
+    #[Route('/filters/{id}/{do}', name: 'app_settings_filters_do', requirements: ['id' => '\d+', 'do' => 'delete|toggle|up|down|run'], methods: ['POST'])]
+    public function filterAction(int $id, string $do, Request $request, FilterRunner $runner): RedirectResponse
     {
         $this->checkToken($request);
         $address = $this->owner();
         $filter = $this->ownFilter($id);
+        if ('run' === $do) {
+            $this->runNow($runner, $filter);
+
+            return $this->redirectToRoute('app_settings_filters', status: Response::HTTP_SEE_OTHER);
+        }
         if ('delete' === $do) {
             $this->filters->remove($filter);
             $this->addFlash('done', 'Filter deleted');
@@ -485,6 +494,17 @@ final class SettingsController extends AbstractController
         $this->agent->syncUserRules($address);
 
         return $this->redirectToRoute('app_settings_filters', status: Response::HTTP_SEE_OTHER);
+    }
+
+    /** The filter on the messages already in Inbox. */
+    private function runNow(FilterRunner $runner, MailFilter $filter): void
+    {
+        try {
+            $n = $runner->run($filter);
+            $this->addFlash('done', t('{n, plural, =0 {No message in Inbox matches this filter.} one {The filter sorted # message of Inbox.} other {The filter sorted # messages of Inbox.}}', ['n' => $n]));
+        } catch (\InvalidArgumentException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
     }
 
     // ---- Vacation ------------------------------------------------------------------

@@ -50,6 +50,10 @@ class TransferJob
     #[ORM\Column(length: 12)]
     public string $status = self::WAITING;
 
+    /** Where the messages of the other inbox arrive here: Inbox, or a folder. */
+    #[ORM\Column(length: 200, options: ['default' => 'INBOX'])]
+    public string $inbox = 'INBOX';
+
     #[ORM\Column]
     public int $total = 0;
 

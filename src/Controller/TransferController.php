@@ -9,6 +9,8 @@ use App\Entity\ConnectedAccount;
 use App\Entity\TransferJob;
 use App\Http\Input;
 use App\Mail\ImapConnector;
+use App\Mail\MailboxReader;
+use App\Mail\Snoozer;
 use App\Repository\ConnectedAccountRepository;
 use App\Repository\TransferJobRepository;
 use App\Security\AccountKeys;
@@ -40,6 +42,7 @@ final class TransferController extends AbstractController
         private readonly ConnectedAccountRepository $accounts,
         private readonly Transfers $transfers,
         private readonly Plans $plans,
+        private readonly MailboxReader $reader,
     ) {
     }
 
@@ -108,7 +111,7 @@ final class TransferController extends AbstractController
                     $source->smtpHost = '';
                     $this->accounts->save($source);
                 }
-                $this->transfers->start($owner, $source, $password, $continuous, $since, $p->getBoolean('label'));
+                $this->transfers->start($owner, $source, $password, $continuous, $since, $p->getBoolean('label'), $this->inbox($p->getString('inbox'), $source->address));
                 $notifier->alert($owner, 'Transfer started', 'A transfer of {address} into your mailbox was started.', ['address' => $source->address]);
 
                 return $this->redirectToRoute('app_settings_transfer', status: Response::HTTP_SEE_OTHER);
@@ -117,7 +120,7 @@ final class TransferController extends AbstractController
             }
         }
 
-        return $this->render('settings/transfer_form.html.twig', ['section' => 'transfer', 'account' => $source, 'known' => $known, 'error' => $error, 'note' => $note, 'continuous' => $this->transfers->canAdd($owner), 'allowed' => $this->plans->transfers($owner)], new Response(status: null === $error ? 200 : 422));
+        return $this->render('settings/transfer_form.html.twig', ['section' => 'transfer', 'account' => $source, 'known' => $known, 'error' => $error, 'note' => $note, 'continuous' => $this->transfers->canAdd($owner), 'allowed' => $this->plans->transfers($owner), 'folders' => $this->reader->folders()], new Response(status: null === $error ? 200 : 422));
     }
 
     #[Route('/{id}/{do}', name: 'app_transfer_do', requirements: ['id' => '[0-9a-f]{24}', 'do' => 'pause|resume|stop|remove'], methods: ['POST'])]
@@ -136,6 +139,24 @@ final class TransferController extends AbstractController
         };
 
         return $this->redirectToRoute('app_settings_transfer', status: Response::HTTP_SEE_OTHER);
+    }
+
+    /** Where the other inbox arrives: Inbox, a folder named after the address, or one of the user's folders. */
+    private function inbox(string $choice, string $address): string
+    {
+        if ('@address' === $choice) {
+            // The server keeps dots for itself: "anna@mail.example" becomes "anna@mail·example".
+            $name = trim(str_replace(['/', '*', '%', "\0", '.'], ['-', '-', '-', '', '·'], $address));
+
+            return '' === $name ? 'INBOX' : mb_convert_encoding($name, 'UTF7-IMAP', 'UTF-8');
+        }
+        foreach ($this->reader->folders() as $folder) {
+            if ($folder->path === $choice && null === $folder->specialUse && !$folder->isInbox() && Snoozer::FOLDER !== $folder->path) {
+                return $folder->path;
+            }
+        }
+
+        return 'INBOX';
     }
 
     /**

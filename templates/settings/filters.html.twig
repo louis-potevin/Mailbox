@@ -34,6 +34,10 @@
                             <button class="icon-button icon-button--small" title="{{ ('Move ' ~ move)|trans }}" {% if (move == 'up' and loop.parent.loop.first) or (move == 'down' and loop.parent.loop.last) %}disabled{% endif %}>{{ ux_icon(move == 'up' ? 'lucide:arrow-up' : 'lucide:arrow-down', {class: 'icon'}) }}</button>
                         </form>
                     {% endfor %}
+                    <form method="post" action="{{ path('app_settings_filters_do', {id: f.id, do: 'run'}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+                        <button class="icon-button icon-button--small" title="{{ 'Run on Inbox now'|trans }}">{{ ux_icon('lucide:play', {class: 'icon'}) }}</button>
+                    </form>
                     <form method="post" action="{{ path('app_settings_filters_do', {id: f.id, do: 'toggle'}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                         <button class="switch-button" role="switch" aria-checked="{{ f.enabled ? 'true' : 'false' }}" title="{{ f.enabled ? 'Turn off'|trans : 'Turn on'|trans }}"><span></span></button>

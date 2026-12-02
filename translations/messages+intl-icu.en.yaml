@@ -245,3 +245,5 @@
 "Since {date}": "Since {date}"
 "Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you.": "Give up {address}? Mail sent to it will be refused, and nobody can ever take it again, not even you."
 "{n} of {max} addresses used.": "{n} of {max} addresses used."
+"{n, plural, =0 {No message in Inbox matches this filter.} one {The filter sorted # message of Inbox.} other {The filter sorted # messages of Inbox.}}": "{n, plural, =0 {No message in Inbox matches this filter.} one {The filter sorted # message of Inbox.} other {The filter sorted # messages of Inbox.}}"
+"Always for {address}": "Always for {address}"

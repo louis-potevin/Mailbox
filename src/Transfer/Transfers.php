@@ -35,7 +35,7 @@ final readonly class Transfers
         return $this->agent->isConfigured();
     }
 
-    public function start(string $owner, ConnectedAccount $source, #[\SensitiveParameter] string $password, bool $continuous, ?\DateTimeImmutable $since, bool $label): TransferJob
+    public function start(string $owner, ConnectedAccount $source, #[\SensitiveParameter] string $password, bool $continuous, ?\DateTimeImmutable $since, bool $label, string $inbox = 'INBOX'): TransferJob
     {
         foreach ($this->jobs->forOwner($owner) as $other) {
             if ($other->address === $source->address && ($other->isActive() || TransferJob::PAUSED === $other->status)) {
@@ -45,6 +45,7 @@ final readonly class Transfers
         $job = new TransferJob($owner, $source);
         $job->continuous = $continuous;
         $job->since = $since;
+        $job->inbox = $inbox;
         if ($label) {
             $own = $this->labels->findByName($owner, mb_substr($source->address, 0, 40));
             if (null === $own) {
