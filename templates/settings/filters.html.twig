@@ -50,4 +50,5 @@
             {% endfor %}
         </ol>
     {% endif %}
+    <p class="muted settings__foot"><a href="{{ path('app_settings_filters_sieve') }}" data-turbo="false">{{ ux_icon('lucide:file-code', {class: 'icon', 'aria-hidden': 'true'}) }} {{ 'Download the Sieve script'|trans }}</a> · {{ 'The rules as the server runs them, blocked senders and vacation reply included.'|trans }}</p>
 {% endblock %}

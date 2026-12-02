@@ -419,6 +419,18 @@ final class SettingsController extends AbstractController
         return $this->section('filters', ['filters' => $this->filters->forOwner($this->owner()), 'agent' => $this->agent->isConfigured()]);
     }
 
+    /** For those who know Sieve: the script the server runs, to read or take elsewhere. */
+    #[Route('/filters/sieve', name: 'app_settings_filters_sieve', methods: ['GET'])]
+    public function sieveScript(): Response
+    {
+        return new Response($this->agent->script($this->owner()), 200, [
+            'Content-Type' => 'text/plain; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="mailbox.sieve"',
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, no-store',
+        ]);
+    }
+
     #[Route('/filters/new', name: 'app_settings_filters_new', methods: ['GET'])]
     #[Route('/filters/{id}', name: 'app_settings_filters_edit', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function filter(Request $request, ?int $id = null): Response

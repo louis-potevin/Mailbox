@@ -1264,3 +1264,6 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
   .dot, .meter__bar, .avatar { forced-color-adjust: none; }
   :focus-visible { outline: 2px solid Highlight !important; }
 }
+.settings__foot { margin-top: 28px; font-size: 0.9em; }
+.settings__foot a { display: inline-flex; align-items: center; gap: 4px; }
+.settings__foot .icon { width: 14px; height: 14px; }

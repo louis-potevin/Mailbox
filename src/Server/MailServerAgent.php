@@ -247,6 +247,19 @@ final readonly class MailServerAgent
         ]);
     }
 
+    /** The user's rules as the Sieve script the mail server runs. */
+    public function script(string $address): string
+    {
+        return $this->sieve->compile(
+            $address,
+            $this->blocked->forOwner($address),
+            $this->filters->forOwner($address),
+            $this->settings->forAddress($address),
+            $this->contacts->forOwner($address),
+            static fn (string $path): string => mb_convert_encoding($path, 'UTF-8', 'UTF7-IMAP'),
+        );
+    }
+
     /**
      * Compiles the user's blocked senders, filters and vacation responder to
      * Sieve and installs the script. Without an agent, the rules are kept
@@ -259,14 +272,7 @@ final readonly class MailServerAgent
         if (!$this->isConfigured()) {
             return false;
         }
-        $script = $this->sieve->compile(
-            $address,
-            $this->blocked->forOwner($address),
-            $this->filters->forOwner($address),
-            $this->settings->forAddress($address),
-            $this->contacts->forOwner($address),
-            static fn (string $path): string => mb_convert_encoding($path, 'UTF-8', 'UTF7-IMAP'),
-        );
+        $script = $this->script($address);
         try {
             $this->call('PUT', '/sieve', ['address' => $address, 'script' => $script]);
 
