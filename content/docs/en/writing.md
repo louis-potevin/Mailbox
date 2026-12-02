@@ -16,6 +16,8 @@ An address circled in red is not valid: the message will not leave.
 
 Type the name of a contact group, like *Team*, to add everyone in it at once; each person becomes their own chip, so you can take someone out.
 
+Writing to more than ten people of different places in **To** and **Cc**? Before sending, Mailbox offers to put them in **Bcc**, so nobody receives everyone else's address; your own address takes their place in **To**.
+
 ## Reply and forward
 
 `r` replies, `a` replies to all, `f` forwards. The reply is written under the message. The quoted text is folded; it goes out with the reply.

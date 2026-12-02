@@ -16,6 +16,8 @@ Une adresse entourée de rouge n’est pas valide : le message ne partira pas.
 
 Tapez le nom d’un groupe de contacts, comme *Équipe*, pour ajouter tous ses membres d’un coup ; chacun devient une pastille à part, que vous pouvez retirer.
 
+Vous écrivez à plus de dix personnes d’horizons différents dans **À** et **Cc** ? Avant l’envoi, Mailbox propose de les mettre en **Cci**, pour que personne ne reçoive l’adresse de tous les autres ; votre propre adresse prend leur place dans **À**.
+
 ## Répondre et transférer
 
 `r` répond, `a` répond à tous, `f` transfère. La réponse s’écrit sous le message. Le texte cité est replié ; il part avec la réponse.
