@@ -35,7 +35,9 @@ final readonly class MarkdownPages
 
     public function directory(string $kind, string $locale): string
     {
-        return $this->root.'/'.$kind.'/'.\App\Locale\Locales::written($locale);
+        $directory = $this->root.'/'.$kind.'/'.$locale;
+
+        return \in_array($locale, \App\Locale\Locales::CODES, true) && is_dir($directory) ? $directory : $this->root.'/'.$kind.'/en';
     }
 
     public function page(string $kind, string $locale, string $name): ?Page
@@ -92,7 +94,9 @@ final readonly class MarkdownPages
 
     private function source(string $kind, string $locale, string $name): ?string
     {
-        $source = 1 === preg_match('/^[a-z]+$/', $name) ? @file_get_contents($this->directory($kind, $locale).'/'.$name.'.md') : false;
+        // A page not written in this language yet is shown in English.
+        $file = $this->directory($kind, $locale).'/'.$name.'.md';
+        $source = 1 === preg_match('/^[a-z]+$/', $name) ? @file_get_contents(is_file($file) ? $file : $this->root.'/'.$kind.'/en/'.$name.'.md') : false;
         if (false === $source) {
             return null;
         }
