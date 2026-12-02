@@ -18,6 +18,8 @@ Tapez le nom d’un groupe de contacts, comme *Équipe*, pour ajouter tous ses m
 
 Vous écrivez à plus de dix personnes d’horizons différents dans **À** et **Cc** ? Avant l’envoi, Mailbox propose de les mettre en **Cci**, pour que personne ne reçoive l’adresse de tous les autres ; votre propre adresse prend leur place dans **À**.
 
+Une adresse en **gmial.com** ou **hotmial.fr** ? Sa puce devient orange et propose le domaine probable : un clic la corrige.
+
 ## Répondre et transférer
 
 `r` répond, `a` répond à tous, `f` transfère. La réponse s’écrit sous le message. Le texte cité est replié ; il part avec la réponse.

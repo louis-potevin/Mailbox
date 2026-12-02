@@ -7,6 +7,36 @@ import { t } from '../i18n.js';
  */
 const EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
 
+/* Domains most people write to: a near miss of one is likely a typo. */
+const COMMON = ['gmail.com', 'googlemail.com', 'outlook.com', 'outlook.fr', 'hotmail.com', 'hotmail.fr', 'live.com', 'live.fr', 'msn.com',
+    'yahoo.com', 'yahoo.fr', 'yahoo.co.uk', 'icloud.com', 'me.com', 'proton.me', 'protonmail.com', 'aol.com', 'orange.fr', 'wanadoo.fr',
+    'free.fr', 'sfr.fr', 'laposte.net', 'bbox.fr', 'gmx.de', 'gmx.net', 'web.de', 't-online.de', 'libero.it', 'mail.ru', 'yandex.ru',
+    'qq.com', '163.com', 'naver.com', 'seznam.cz', 'wp.pl', 'o2.pl', 'interia.pl', 'skynet.be', 'bluewin.ch', 'telenet.be'];
+
+/* Edits between two words: insert, delete, replace, swap two neighbours. */
+function distance(a, b) {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+            d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+    }
+    return d[a.length][b.length];
+}
+
+export function likelyDomain(address) {
+    const domain = address.split('@').pop().toLowerCase();
+    if (COMMON.includes(domain)) return null;
+    let best = null;
+    for (const known of COMMON) {
+        const n = distance(domain, known);
+        if (n > 0 && n <= (known.length > 9 ? 2 : 1) && (!best || n < best.n)) best = { known, n };
+    }
+    return best?.known ?? null;
+}
+
 export default class extends Controller {
     static targets = ['value', 'chips', 'input', 'list'];
     static values = { url: String };
@@ -72,7 +102,24 @@ export default class extends Controller {
             remove.setAttribute('aria-label', t('Remove {name}', { name: entry.address }));
             remove.textContent = '×';
             remove.addEventListener('click', () => this.remove(index));
-            li.append(label, remove);
+            li.append(label);
+            const likely = EMAIL.test(entry.address) ? likelyDomain(entry.address) : null;
+            if (likely) {
+                const fixed = `${entry.address.slice(0, entry.address.lastIndexOf('@'))}@${likely}`;
+                li.classList.add('is-suspect');
+                const fix = document.createElement('button');
+                fix.type = 'button';
+                fix.className = 'recipient__fix';
+                fix.textContent = `→ ${likely}`;
+                fix.title = fix.ariaLabel = t('Did you mean {address}?', { address: fixed });
+                fix.addEventListener('click', () => {
+                    this.addresses[index] = { ...entry, address: fixed };
+                    this.render();
+                    this.inputTarget.focus();
+                });
+                li.append(fix);
+            }
+            li.append(remove);
             return li;
         }));
         if (changed) this.element.dispatchEvent(new Event('input', { bubbles: true }));

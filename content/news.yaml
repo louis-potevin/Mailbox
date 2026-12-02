@@ -25,6 +25,9 @@
     - kind: new
       fr: ['Taille du texte', 'Quatre tailles, de petite à très grande, appliquées aussi au contenu des messages : Réglages › Apparence.']
       en: ['Text size', 'Four sizes, from small to larger, applied to the messages themselves too: Settings › Appearance.']
+    - kind: new
+      fr: ['Fautes de frappe dans les adresses', 'Une adresse en « gmial.com » est signalée, avec la correction probable à un clic.']
+      en: ['Typos in addresses', 'An address at “gmial.com” is flagged, with the likely fix one click away.']
     - kind: improved
       fr: ['Toutes les pièces jointes', 'Téléchargez toutes les pièces jointes d’un message en un seul fichier .zip.']
       en: ['All attachments at once', 'Download all the attachments of a message as one .zip file.']

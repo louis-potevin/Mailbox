@@ -18,6 +18,8 @@ Type the name of a contact group, like *Team*, to add everyone in it at once; ea
 
 Writing to more than ten people of different places in **To** and **Cc**? Before sending, Mailbox offers to put them in **Bcc**, so nobody receives everyone else's address; your own address takes their place in **To**.
 
+An address at **gmial.com** or **hotmial.fr**? Its chip turns orange and offers the likely domain: one click fixes it.
+
 ## Reply and forward
 
 `r` replies, `a` replies to all, `f` forwards. The reply is written under the message. The quoted text is folded; it goes out with the reply.

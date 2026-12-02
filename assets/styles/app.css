@@ -541,6 +541,9 @@ a.attachment__name:hover { color: var(--mb-accent); text-decoration: underline; 
 .recipients__chips { display: contents; list-style: none; }
 .recipients__input { flex: 1; min-width: 4rem; border: 0; background: none; padding: 2px 0; outline: none; }
 .recipient { display: inline-flex; align-items: center; gap: 2px; height: 24px; padding: 0 2px 0 8px; border-radius: var(--mb-radius); background: var(--mb-accent-soft); font-size: 0.93em; }
+.recipient.is-suspect { background: color-mix(in srgb, var(--mb-warning, #b7791f) 16%, transparent); }
+.recipient__fix { margin-left: 4px; padding: 0 5px; border: 0; border-radius: var(--mb-radius); background: var(--mb-surface, #fff); color: inherit; font: inherit; font-size: 0.9em; cursor: pointer; }
+.recipient__fix:hover { text-decoration: underline; }
 .recipient.is-invalid { background: color-mix(in srgb, var(--mb-danger) 14%, transparent); color: var(--mb-danger); }
 .recipient__remove { display: grid; place-items: center; width: 20px; height: 20px; border: 0; background: none; color: var(--mb-text-muted); line-height: 1; }
 .recipient__remove:hover { color: var(--mb-text); }
