@@ -41,6 +41,18 @@
                     <p class="field__help">{{ 'Untick a sender and save to hide their images again.'|trans }}</p>
                 </fieldset>
             {% endif %}
+            {% if settings.mutedThreads is not empty and not space() %}
+                <fieldset class="field">
+                    <legend class="field__label">{{ 'Muted conversations'|trans }}</legend>
+                    <input type="hidden" name="muted_shown" value="1">
+                    <ul class="check-list">
+                        {% for thread in settings.mutedThreads|reverse %}
+                            <li><label><input type="checkbox" name="muted[]" value="{{ thread.id }}" checked> <span>{{ thread.subject ?: '(no subject)'|trans }}</span></label></li>
+                        {% endfor %}
+                    </ul>
+                    <p class="field__help">{{ 'Their new messages go to Archive. Untick one and save to see them in Inbox again.'|trans }}</p>
+                </fieldset>
+            {% endif %}
         </section>
 
         <section class="setting" data-controller="notification-permission" data-action="change->notification-permission#ask">

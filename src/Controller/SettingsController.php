@@ -272,11 +272,25 @@ final class SettingsController extends AbstractController
             if ($p->has('image_senders_shown')) {
                 $settings->imageSenders = array_values(array_intersect($settings->imageSenders, array_map('strval', $p->all('image_senders'))));
             }
+            $resync = false;
+            if ($p->has('muted_shown')) {
+                $kept = array_map('strval', $p->all('muted'));
+                $muted = array_values(array_filter($settings->mutedThreads, static fn (array $t): bool => \in_array($t['id'], $kept, true)));
+                if (\count($muted) !== \count($settings->mutedThreads)) {
+                    $settings->mutedThreads = $muted;
+                    $resync = true;
+                }
+            }
             $settings->confirmDelete = $p->getBoolean('confirm_delete');
             $settings->desktopNotifications = $p->getBoolean('desktop_notifications');
             $settings->keyboardShortcuts = $p->getBoolean('keyboard_shortcuts');
 
-            return $this->saveSettings($settings, 'reading', 'Reading settings saved');
+            $response = $this->saveSettings($settings, 'reading', 'Reading settings saved');
+            if ($resync) {
+                $this->agent->syncUserRules($this->owner());
+            }
+
+            return $response;
         }
 
         return $this->section('reading', ['settings' => $settings, 'errors' => []]);
