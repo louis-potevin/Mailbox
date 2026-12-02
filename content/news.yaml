@@ -16,6 +16,12 @@
     - kind: new
       fr: ['Dix-huit langues', 'Suédois, danois, norvégien, finnois, tchèque, turc, chinois et coréen rejoignent les dix langues déjà là.']
       en: ['Eighteen languages', 'Swedish, Danish, Norwegian, Finnish, Czech, Turkish, Chinese and Korean join the ten languages already there.']
+    - kind: new
+      fr: ['Importer des fichiers', 'Messages .eml, .mbox de Thunderbird ou Google Takeout, ou l’archive d’un export : Réglages › Vos données.']
+      en: ['Import files', '.eml messages, .mbox from Thunderbird or Google Takeout, or an export’s archive: Settings › Your data.']
+    - kind: new
+      fr: ['Aller partout au clavier', 'Ctrl+K ouvre une palette : tapez quelques lettres d’un dossier, d’un libellé ou d’un réglage.']
+      en: ['Go anywhere from the keyboard', 'Ctrl+K opens a palette: type a few letters of a folder, a label or a setting.']
     - kind: improved
       fr: ['Désabonnement en un clic', 'Quand l’expéditeur le permet, le désabonnement se fait sans ouvrir son site.']
       en: ['One-click unsubscribe', 'When the sender allows it, unsubscribing happens without opening their site.']

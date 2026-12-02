@@ -10,6 +10,10 @@ Réglages › Vos données › **Tout télécharger** : une archive ZIP avec cha
 
 Pour les lire ailleurs : Thunderbird ouvre les `.eml` (glissez-les dans un dossier), et tous les carnets d’adresses lisent le `.vcf`.
 
+## Importer des messages
+
+Réglages › Vos données › Importer accepte des messages enregistrés en fichiers : `.eml`, `.mbox` (Thunderbird, Apple Mail, Google Takeout) ou le `.zip` d’un export d’ici. Ils vont dans le dossier choisi, gardent leur date, et un message déjà présent n’est pas ajouté deux fois. Pour une boîte entière encore en ligne, [recevez-la](/docs/transfer) plutôt : il n’y a pas de limite de taille.
+
 ## Espace utilisé
 
 En bas de la barre latérale, si votre compte a une limite. La [page Nettoyage](cleanup) montre ce qui prend de la place.

@@ -10,6 +10,10 @@ Settings › Your data › **Download everything**: a ZIP archive with every mes
 
 To read them elsewhere: Thunderbird opens the `.eml` files (drag them into a folder), and every address book reads the `.vcf`.
 
+## Import messages
+
+Settings › Your data › Import takes messages saved as files: `.eml`, `.mbox` (Thunderbird, Apple Mail, Google Takeout) or the `.zip` of an export from here. They go into the folder you choose, keep their date, and a message already there is not added twice. For a whole mailbox still online, [receive it](/docs/transfer) instead: there is no size limit.
+
 ## Space used
 
 At the bottom of the sidebar, if your account has a limit. The [Clean up page](cleanup) shows what takes up space.
