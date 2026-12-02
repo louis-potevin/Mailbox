@@ -22,3 +22,5 @@ Copied: Kopioitu
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Kaikki näkevät Vastaanottaja- ja Kopio-kenttien {n} osoitetta. Siirretäänkö ne Piilokopio-kenttään?"
 "Send as it is": "Lähetä sellaisenaan"
 "Put them in Bcc": "Siirrä Piilokopio-kenttään"
+"Did you mean {address}?": "Tarkoititko {address}?"
+"{address} looks like a typo. Send anyway?": "{address} näyttää kirjoitusvirheeltä. Lähetetäänkö silti?"

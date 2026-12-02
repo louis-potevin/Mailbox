@@ -22,3 +22,5 @@ Copied: Скопировано
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Все получатели увидят адреса из полей «Кому» и «Копия» ({n}). Перенести их в скрытую копию?"
 "Send as it is": "Отправить как есть"
 "Put them in Bcc": "Перенести в скрытую копию"
+"Did you mean {address}?": "Вы имели в виду {address}?"
+"{address} looks like a typo. Send anyway?": "Адрес {address} похож на опечатку. Всё равно отправить?"

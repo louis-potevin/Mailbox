@@ -22,3 +22,5 @@ Copied: Kopyalandı
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Kime ve Cc alanlarındaki {n} adresi herkes görecek. Bunun yerine Bcc'ye taşınsın mı?"
 "Send as it is": "Olduğu gibi gönder"
 "Put them in Bcc": "Bcc'ye taşı"
+"Did you mean {address}?": "Şunu mu demek istediniz: {address}?"
+"{address} looks like a typo. Send anyway?": "{address} bir yazım hatası gibi görünüyor. Yine de gönderilsin mi?"

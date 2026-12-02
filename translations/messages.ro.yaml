@@ -22,3 +22,5 @@ Copied: Copiat
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Toți vor vedea cele {n} adrese din Către și Cc. Le muți în Cci?"
 "Send as it is": "Trimite așa"
 "Put them in Bcc": "Mută-le în Cci"
+"Did you mean {address}?": "Te-ai referit la {address}?"
+"{address} looks like a typo. Send anyway?": "{address} pare o greșeală de tastare. Trimiți oricum?"

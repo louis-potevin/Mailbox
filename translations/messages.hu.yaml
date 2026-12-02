@@ -22,3 +22,5 @@ Copied: Másolva
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "A Címzett és Másolat mezők {n} címét mindenki látni fogja. Áthelyezi őket a Titkos másolatba?"
 "Send as it is": "Küldés így"
 "Put them in Bcc": "Áthelyezés a Titkos másolatba"
+"Did you mean {address}?": "Erre gondolt: {address}?"
+"{address} looks like a typo. Send anyway?": "A(z) {address} elírásnak tűnik. Mégis elküldi?"

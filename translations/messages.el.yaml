@@ -22,3 +22,5 @@ Copied: Αντιγράφηκε
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Όλοι θα βλέπουν τις {n} διευθύνσεις των πεδίων Προς και Κοιν. Να μεταφερθούν στην Κρυφή κοιν.;"
 "Send as it is": "Αποστολή ως έχει"
 "Put them in Bcc": "Μεταφορά στην Κρυφή κοιν."
+"Did you mean {address}?": "Μήπως εννοούσατε {address};"
+"{address} looks like a typo. Send anyway?": "Το {address} μοιάζει με τυπογραφικό λάθος. Αποστολή παρ’ όλα αυτά;"

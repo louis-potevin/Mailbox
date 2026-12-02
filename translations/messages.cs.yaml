@@ -22,3 +22,5 @@ Copied: Zkopírováno
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Všichni uvidí adresy v polích Komu a Kopie ({n}). Přesunout je raději do Skryté kopie?"
 "Send as it is": "Odeslat tak, jak je"
 "Put them in Bcc": "Přesunout do Skryté kopie"
+"Did you mean {address}?": "Myslíte {address}?"
+"{address} looks like a typo. Send anyway?": "{address} vypadá jako překlep. Přesto odeslat?"

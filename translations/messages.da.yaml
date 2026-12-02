@@ -22,3 +22,5 @@ Copied: Kopieret
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Alle vil kunne se de {n} adresser i Til og Cc. Vil du flytte dem til Bcc i stedet?"
 "Send as it is": "Send som den er"
 "Put them in Bcc": "Flyt dem til Bcc"
+"Did you mean {address}?": "Mente du {address}?"
+"{address} looks like a typo. Send anyway?": "{address} ligner en tastefejl. Send alligevel?"

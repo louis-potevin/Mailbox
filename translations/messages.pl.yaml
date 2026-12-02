@@ -22,3 +22,5 @@ Copied: Skopiowano
 "Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Wszyscy zobaczą adresy z pól Do i DW ({n}). Przenieść je do UDW?"
 "Send as it is": "Wyślij bez zmian"
 "Put them in Bcc": "Przenieś do UDW"
+"Did you mean {address}?": "Czy chodziło o {address}?"
+"{address} looks like a typo. Send anyway?": "{address} wygląda na literówkę. Wysłać mimo to?"
