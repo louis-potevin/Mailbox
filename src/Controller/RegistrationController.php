@@ -11,7 +11,6 @@ use App\Http\Input;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\InvitationRepository;
 use App\Repository\UserSettingsRepository;
-use App\Security\PasswordPolicy;
 use App\Server\AccountCloser;
 use App\Server\AccountData;
 use App\Server\AddressName;
@@ -36,6 +35,7 @@ final class RegistrationController extends AbstractController
 {
     public function __construct(
         private readonly InstanceSettingsRepository $instance,
+        private readonly \App\Security\PasswordChecker $passwords,
         private readonly InvitationRepository $invitations,
         private readonly MailServerAgent $agent,
         private readonly AccountCloser $closer,
@@ -80,7 +80,7 @@ final class RegistrationController extends AbstractController
             $error = match (true) {
                 null !== ($refused = AddressName::refusal($name)) => $refused,
                 $this->closer->wasUsed($address) => 'This address is not available.',
-                null !== ($weak = PasswordPolicy::problem($password, $address)) => $weak,
+                null !== ($weak = $this->passwords->problem($password, $address)) => $weak,
                 !$p->getBoolean('terms') => 'Accept the terms of use to continue.',
                 $password !== $p->getString('confirm') => 'The two passwords are different.',
                 !$this->limiter->create((string) $request->getClientIp())->consume()->isAccepted() => 'Too many accounts were created from your network. Try again tomorrow.',

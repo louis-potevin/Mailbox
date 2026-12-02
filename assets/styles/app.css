@@ -1310,3 +1310,32 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
   .viewer__pages { padding: 8px; gap: 8px; }
   .viewer__image { max-height: calc(100dvh - 52px); }
 }
+
+/* An address as a name, "@" and a domain picked from a list. */
+.address-input { display: flex; align-items: center; gap: 6px; }
+.address-input__local { flex: 1 1 8rem; min-width: 0; }
+.address-input__at { color: var(--mb-text-muted); }
+.address-input__domain { flex: 0 1 auto; width: auto; max-width: 55%; }
+.address-input__other { display: grid; gap: 4px; margin-top: 8px; }
+.address-input__other[hidden] { display: none; }
+.tag[data-hue] { background: hsl(var(--hue) 55% 50% / 0.16); color: color-mix(in srgb, hsl(var(--hue) 60% 35%) 70%, var(--mb-text)); font-weight: 500; vertical-align: 1px; }
+
+/* A new password: rules ticked while it is typed, and a strength meter. */
+.rules { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 4px 16px; font-size: 0.88em; color: var(--mb-text-muted); }
+.rules li { display: flex; align-items: center; gap: 6px; }
+.rules .icon { width: 14px; height: 14px; flex: none; }
+.rules__yes { display: none; color: var(--mb-success); }
+.rules li.is-met { color: var(--mb-text); }
+.rules li.is-met .rules__yes { display: inline; }
+.rules li.is-met .rules__no { display: none; }
+.rules__note { grid-column: 1 / -1; }
+.strength { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.88em; }
+.strength[hidden] { display: none; }
+.strength__bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; flex: 1; max-width: 14rem; }
+.strength__bar i { height: 4px; border-radius: 2px; background: var(--mb-border); }
+.strength[data-score="0"] i:nth-child(-n+1), .strength[data-score="1"] i:nth-child(-n+2) { background: var(--mb-danger); }
+.strength[data-score="2"] i:nth-child(-n+3) { background: var(--mb-warning); }
+.strength[data-score="3"] i:nth-child(-n+4), .strength[data-score="4"] i { background: var(--mb-success); }
+.strength__label { font-weight: 600; min-width: 6rem; }
+.strength[data-score="0"] .strength__label, .strength[data-score="1"] .strength__label { color: var(--mb-danger); }
+.strength[data-score="3"] .strength__label, .strength[data-score="4"] .strength__label { color: color-mix(in srgb, var(--mb-success) 75%, var(--mb-text)); }

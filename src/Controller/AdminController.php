@@ -17,7 +17,6 @@ use App\Repository\InstanceSettingsRepository;
 use App\Repository\InvitationRepository;
 use App\Repository\TwoFactorRepository;
 use App\Repository\UserSettingsRepository;
-use App\Security\PasswordPolicy;
 use App\Security\SessionEnder;
 use App\Security\TwoFactor\TwoFactorManager;
 use App\Server\AccountCloser;
@@ -54,6 +53,7 @@ final class AdminController extends AbstractController
 {
     public function __construct(
         private readonly MailServerAgent $agent,
+        private readonly \App\Security\PasswordChecker $passwords,
         private readonly SessionEnder $sessionEnder,
         private readonly Changes $changes,
         private readonly UserSettingsRepository $userSettings,
@@ -141,7 +141,7 @@ final class AdminController extends AbstractController
                     $generated = '' === $password;
                     if ($generated) {
                         $password = self::generatePassword();
-                    } elseif (null !== ($weak = PasswordPolicy::problem($password, $address))) {
+                    } elseif (null !== ($weak = $this->passwords->problem($password, $address))) {
                         throw new \InvalidArgumentException($weak);
                     }
                     if (!str_ends_with($address, '@'.$this->domain)) {
@@ -161,7 +161,7 @@ final class AdminController extends AbstractController
                     break;
                 case 'password':
                     $password = $p->getString('password') ?: self::generatePassword();
-                    if (null !== ($weak = PasswordPolicy::problem($password, $address))) {
+                    if (null !== ($weak = $this->passwords->problem($password, $address))) {
                         throw new \InvalidArgumentException($weak);
                     }
                     $this->agent->setPassword($address, $password);
@@ -523,12 +523,15 @@ final class AdminController extends AbstractController
     private static function generatePassword(): string
     {
         $alphabet = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
-        $password = '';
-        for ($i = 0; $i < 20; ++$i) {
-            $password .= $alphabet[random_int(0, \strlen($alphabet) - 1)];
-        }
+        do {
+            $password = '';
+            for ($i = 0; $i < 20; ++$i) {
+                $password .= $alphabet[random_int(0, \strlen($alphabet) - 1)];
+            }
+            $password = implode('-', str_split($password, 5));
+        } while ([] !== \App\Security\PasswordPolicy::missing($password));
 
-        return implode('-', str_split($password, 5));
+        return $password;
     }
 
     private function checkToken(Request $request): void

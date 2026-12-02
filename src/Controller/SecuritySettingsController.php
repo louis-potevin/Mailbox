@@ -16,7 +16,6 @@ use App\Security\MailPassword;
 use App\Security\MailUser;
 use App\Security\Passkey\Passkeys;
 use App\Security\PasswordCheck;
-use App\Security\PasswordPolicy;
 use App\Security\RequiresSudo;
 use App\Security\SessionEnder;
 use App\Security\TwoFactor\CodeSender;
@@ -54,6 +53,7 @@ final class SecuritySettingsController extends AbstractController
 
     public function __construct(
         private readonly TwoFactorRepository $twoFactor,
+        private readonly \App\Security\PasswordChecker $passwords,
         private readonly TwoFactorManager $manager,
         private readonly AppPasswordRepository $appPasswords,
         private readonly PasskeyRepository $passkeys,
@@ -100,7 +100,7 @@ final class SecuritySettingsController extends AbstractController
         $response = $this->back();
         $error = match (true) {
             !$this->agent->isConfigured() => 'Passwords are managed by your mail provider.',
-            null !== ($weak = PasswordPolicy::problem($new, $user->getAddress())) => $weak,
+            null !== ($weak = $this->passwords->problem($new, $user->getAddress())) => $weak,
             $new !== $p->getString('confirm_password') => 'The two new passwords are different.',
             default => null,
         };
