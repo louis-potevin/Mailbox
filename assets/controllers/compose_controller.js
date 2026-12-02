@@ -236,6 +236,8 @@ export default class extends Controller {
         const files = this.element.querySelector('input[type=file]')?.files.length || this.element.querySelector('[name="keep[]"]:checked');
         if (!files && ATTACHMENT.test(text) && !await confirmDialog(t('Your message speaks of an attachment, but has none. Send it?'), null, button)) return false;
         if (!await this.private()) return false;
+        const suspect = this.element.querySelector('.recipient.is-suspect');
+        if (suspect && !await confirmDialog(t('{address} looks like a typo. Send anyway?', { address: suspect.title }), null, button)) return false;
         return this.subjectTarget.value.trim() !== '' || confirmDialog(t('Send without a subject?'), null, button);
     }
 
