@@ -1,5 +1,33 @@
 # Release notes of the software. Short: a title, a sentence or two.
 # kind: new, improved, fixed, important
+'2026-12-02':
+    - kind: new
+      fr: ['Invitations', 'Une invitation s’affiche comme un évènement : jour, heure, lieu. Répondez oui, peut-être ou non, et ajoutez-la à votre agenda.']
+      en: ['Invitations', 'An invitation shows as an event: day, time, place. Answer yes, maybe or no, and add it to your calendar.']
+    - kind: new
+      fr: ['Relances', 'En écrivant, demandez à revoir le message si personne n’a répondu après un, trois ou sept jours.']
+      en: ['Reminders', 'When writing, ask to see the message again if nobody answered after one, three or seven days.']
+    - kind: new
+      fr: ['Ignorer une conversation', 'Ses nouveaux messages vont directement dans Archives, déjà lus. Menu ⋮ du message, ou la touche m.']
+      en: ['Mute a conversation', 'Its new messages go straight to Archive, already read. From the message’s ⋮ menu, or the m key.']
+    - kind: new
+      fr: ['Modèles', 'Gardez les textes que vous écrivez souvent et insérez-les depuis la fenêtre de rédaction : Réglages › Modèles.']
+      en: ['Templates', 'Keep the texts you write often and insert them from the compose window: Settings › Templates.']
+    - kind: new
+      fr: ['Dix-huit langues', 'Suédois, danois, norvégien, finnois, tchèque, turc, chinois et coréen rejoignent les dix langues déjà là.']
+      en: ['Eighteen languages', 'Swedish, Danish, Norwegian, Finnish, Czech, Turkish, Chinese and Korean join the ten languages already there.']
+    - kind: improved
+      fr: ['Désabonnement en un clic', 'Quand l’expéditeur le permet, le désabonnement se fait sans ouvrir son site.']
+      en: ['One-click unsubscribe', 'When the sender allows it, unsubscribing happens without opening their site.']
+    - kind: improved
+      fr: ['Imposteurs mieux repérés', 'Un avertissement quand le nom de l’expéditeur affiche une autre adresse que la vraie, ou quand les réponses partent ailleurs.']
+      en: ['Impostors spotted', 'A warning when a sender’s name shows another address than the real one, or when answers go elsewhere.']
+    - kind: improved
+      fr: ['Filtres sur les messages reçus', 'Un nouveau filtre peut aussi trier ce qui est déjà dans la boîte de réception.']
+      en: ['Filters on mail already received', 'A new filter can also sort what is already in Inbox.']
+    - kind: improved
+      fr: ['Images de confiance', 'Affichez toujours les images d’un expéditeur choisi, et retirez-le quand vous voulez dans Réglages › Lecture.']
+      en: ['Trusted images', 'Always show the images of a chosen sender, and remove them whenever you like in Settings › Reading.']
 '2026-11-30':
     - kind: important
       fr: ['Vos messages sont chiffrés', 'Chaque message est chiffré pour vous à son arrivée : les administrateurs ne peuvent pas le lire. Créez votre clé de récupération dans Réglages › Sécurité.']
