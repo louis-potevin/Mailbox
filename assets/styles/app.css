@@ -1195,7 +1195,8 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
 .contact-groups .chip--action { color: var(--mb-accent); }
 .contact-groups .chip--action .icon { width: 14px; height: 14px; }
 /* Where the sender is, it is another hour. */
-.message__their-time { display: inline-flex; align-items: center; gap: 4px; align-self: start; padding-top: 2px; color: var(--mb-text-muted); font-size: 0.8em; white-space: nowrap; }
+.message__when { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; align-self: start; }
+.message__their-time { display: inline-flex; align-items: center; gap: 4px; color: var(--mb-text-muted); font-size: 0.8em; white-space: nowrap; }
 .message__their-time .icon { width: 12px; height: 12px; }
 /* A setting folded under its line, opened on demand (signature of an address). */
 .item:has(> .item__more) { flex-wrap: wrap; }
@@ -1204,3 +1205,7 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
 .item__more > summary::-webkit-details-marker { display: none; }
 .item__more[open] > summary { margin-bottom: 8px; }
 .item__more > form { margin: 0 0 10px 30px; max-width: 32rem; }
+/* The message's tools fit on one line of a phone. */
+@media (max-width: 400px) {
+  .message__toolbar { padding: 0 4px; gap: 0; }
+}
