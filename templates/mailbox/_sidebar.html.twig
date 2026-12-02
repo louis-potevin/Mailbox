@@ -93,7 +93,7 @@
         <div class="nav__section"><span>{{ 'Searches'|trans }}</span></div>
         <ul class="nav__list">
             {% for q in searches %}
-                <li><a class="nav__item" href="{{ path('app_search', {q: q}) }}" {% if (view ?? '') == 'search' and (query ?? '') == q %}aria-current="page"{% endif %}>{{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ q }}</span></a></li>
+                <li><a class="nav__item" href="{{ path('app_search', {q: q}) }}" title="{{ q }}" {% if (view ?? '') == 'search' and (query ?? '') == q %}aria-current="page"{% endif %}>{{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ q }}</span></a></li>
             {% endfor %}
         </ul>
     {% endif %}
