@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Entity\UserSettings;
 use App\Http\LocalUrl;
 use App\Locale\LocaleListener;
+use App\Locale\Locales;
 use App\Repository\UserSettingsRepository;
 use App\Security\MailUser;
 use App\Theme\Scheme;
@@ -74,7 +75,8 @@ final class PreferenceController extends AbstractController
         $this->settings->save($settings);
         $response = $this->back($request);
         // Help and news have an address per language: the one without follows the choice.
-        $response->setTargetUrl((string) preg_replace('#^/(en|fr)(?=/)#', '', $response->getTargetUrl()));
+        $target = (string) preg_replace('#^/('.Locales::PATTERN.')(?=/)#', '', $response->getTargetUrl());
+        $response->setTargetUrl(LocalUrl::check($target) ?? $this->generateUrl('app_root'));
         // The sign-in page speaks the same language.
         'auto' === $language ? $response->headers->clearCookie(LocaleListener::COOKIE) : $response->headers->setCookie(self::cookie($language, $request));
 
@@ -82,12 +84,12 @@ final class PreferenceController extends AbstractController
     }
 
     /** Language of a visitor, kept in a cookie; back to the same page. */
-    #[Route('/locale/{locale}', name: 'app_locale', requirements: ['locale' => 'en|fr'], methods: ['GET'])]
+    #[Route('/locale/{locale}', name: 'app_locale', requirements: ['locale' => Locales::PATTERN], methods: ['GET'])]
     public function locale(string $locale, Request $request): RedirectResponse
     {
         $back = LocalUrl::check($request->query->getString('back')) ?? $this->generateUrl('app_login');
         // Public pages have an address per language.
-        $response = $this->redirect((string) preg_replace('#^/(en|fr)(?=/|$|\?)#', '/'.$locale, $back));
+        $response = $this->redirect((string) preg_replace('#^/('.Locales::PATTERN.')(?=/|$|\?)#', '/'.$locale, $back));
         $response->headers->setCookie(self::cookie($locale, $request));
 
         return $response;

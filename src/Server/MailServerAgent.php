@@ -80,6 +80,19 @@ final readonly class MailServerAgent
         $this->call('POST', '/accounts/enabled', ['address' => $address, 'enabled' => $enabled]);
     }
 
+    /** Whether a refused sign-in with the right password comes from a disabled account. */
+    public function isSuspended(string $address, #[\SensitiveParameter] string $password): bool
+    {
+        if (!$this->isConfigured()) {
+            return false;
+        }
+        try {
+            return true === ($this->call('POST', '/accounts/suspended', ['address' => $address, 'password' => $this->passwords->effective($address, $password)])['suspended'] ?? false);
+        } catch (AgentException) {
+            return false;
+        }
+    }
+
     public function setQuota(string $address, int $quotaMb): void
     {
         $this->call('POST', '/accounts/quota', ['address' => $address, 'quota_mb' => $quotaMb]);

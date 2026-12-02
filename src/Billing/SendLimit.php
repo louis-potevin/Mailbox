@@ -20,13 +20,16 @@ final readonly class SendLimit
     ) {
     }
 
-    /** Counts one; false beyond the limit. Other mailboxes of an account count together. */
-    public function allows(string $owner): bool
+    /**
+     * Counts one message, and one more for every 25 recipients beyond the
+     * first; false beyond the limit. Other mailboxes of an account count together.
+     */
+    public function allows(string $owner, int $recipients = 1): bool
     {
         $owner = mb_strtolower(strtok($owner, '#') ?: $owner);
         $limit = $this->plans->sendPerHour($owner);
         $factory = new RateLimiterFactory(['id' => 'send_'.$limit, 'policy' => 'sliding_window', 'limit' => $limit, 'interval' => '1 hour'], new CacheStorage($this->cache), $this->locks);
 
-        return $factory->create($owner)->consume()->isAccepted();
+        return $factory->create($owner)->consume(min($limit, 1 + intdiv(max(1, $recipients) - 1, 25)))->isAccepted();
     }
 }

@@ -61,6 +61,9 @@ final class ImapAuthenticator extends AbstractLoginFormAuthenticator
                 try {
                     $this->accepted = $this->check($user->getUserIdentifier(), (string) $password);
                 } catch (InvalidCredentials) {
+                    if ($this->agent->isSuspended($user->getUserIdentifier(), (string) $password)) {
+                        throw new CustomUserMessageAuthenticationException('This account is suspended. Write to the administrator of this server to know why.');
+                    }
                     throw new BadCredentialsException();
                 } catch (MailServerUnavailable) {
                     throw new CustomUserMessageAuthenticationException('The mail server is unavailable, try again in a moment.');

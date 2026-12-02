@@ -26,6 +26,7 @@ COPY dovecot/credentials.lua /etc/dovecot/credentials.lua
 COPY sieve/ /etc/dovecot/sieve/
 COPY postfix/main.cf postfix/master.cf /etc/postfix/
 COPY rspamd/ /etc/rspamd/local.d/
+COPY rspamd-lua/ /etc/rspamd/lua.local.d/
 COPY mailbox-user entrypoint.sh /usr/local/bin/
 RUN sievec /etc/dovecot/sieve/before.sieve
 

@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Beta\Feature;
 use App\Beta\Features;
 use App\Billing\SendLimit;
+use App\Compose\AddressList;
 use App\Compose\BodySanitizer;
 use App\Compose\ComposeException;
 use App\Compose\Composer;
@@ -86,7 +87,7 @@ final class ComposeController extends AbstractController
         try {
             switch ($action) {
                 case 'send':
-                    if (!$sendLimit->allows($this->owner())) {
+                    if (!$sendLimit->allows($this->owner(), \count(AddressList::parse($draft->to.','.$draft->cc.','.$draft->bcc)[0]))) {
                         throw new ComposeException('You have sent many messages in the last hour. Wait a little before sending more.');
                     }
                     $this->composer->send($draft, $settings);
@@ -98,7 +99,7 @@ final class ComposeController extends AbstractController
                         throw new ComposeException('Sending later is not available.');
                     }
                     $at = $this->scheduler->at('' !== $later ? $later : $request->getPayload()->getString('schedule_at'));
-                    if (!$sendLimit->allows($this->owner())) {
+                    if (!$sendLimit->allows($this->owner(), \count(AddressList::parse($draft->to.','.$draft->cc.','.$draft->bcc)[0]))) {
                         throw new ComposeException('You have sent many messages in the last hour. Wait a little before sending more.');
                     }
                     $this->scheduler->schedule($draft, $settings, $this->owner(), $at);

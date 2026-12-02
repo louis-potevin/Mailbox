@@ -9,6 +9,7 @@ use App\Billing\Plans;
 use App\Billing\Stripe;
 use App\Billing\StripeException;
 use App\Http\Input;
+use App\Locale\Locales;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\PlanRepository;
 use App\Security\ContentSecurityPolicy;
@@ -17,6 +18,7 @@ use App\Server\AgentException;
 use App\Server\ServiceMailer;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -36,6 +38,7 @@ final class PlanController extends AbstractController
         private readonly Plans $plans,
         private readonly PlanRepository $offers,
         private readonly Stripe $stripe,
+        #[Autowire(param: 'mailbox.domain')] private readonly string $domain,
     ) {
     }
 
@@ -125,7 +128,7 @@ final class PlanController extends AbstractController
     // ---- For visitors
 
     #[Route('/pricing', name: 'app_pricing', methods: ['GET'])]
-    #[Route('/{_locale}/pricing', name: 'app_pricing_locale', requirements: ['_locale' => 'en|fr'], methods: ['GET'])]
+    #[Route('/{_locale}/pricing', name: 'app_pricing_locale', requirements: ['_locale' => Locales::PATTERN], methods: ['GET'])]
     public function pricing(): Response
     {
         if (!$this->plans->enabled()) {
@@ -155,7 +158,8 @@ final class PlanController extends AbstractController
             }
             $error = match (true) {
                 false === filter_var($address, \FILTER_VALIDATE_EMAIL) || false === filter_var($contact, \FILTER_VALIDATE_EMAIL) || '' === $name => 'Fill in every field.',
-                !$limiter->create((string) $request->getClientIp())->consume()->isAccepted() => 'Too many requests',
+                !str_ends_with($address, '@'.$this->domain) => 'This address is not one of ours.',
+                !$limiter->create((string) $request->getClientIp())->consume()->isAccepted(), !$limiter->create('contact:'.$contact)->consume()->isAccepted() => 'Too many requests',
                 '' === $support => 'Write to the people who run this service: their address is in the legal notice.',
                 default => null,
             };
@@ -163,7 +167,7 @@ final class PlanController extends AbstractController
                 try {
                     $date = new \DateTimeImmutable()->format('Y-m-d H:i T');
                     $mailer->send($support, 'withdraw' === $do ? 'Withdrawal: '.$address : 'Cancellation: '.$address, "{$name} asks to ".('withdraw' === $do ? 'withdraw from' : 'cancel')." the contract of {$address}, on {$date}.\nAnswer to: {$contact}\n\nMake sure that it is the owner before acting.");
-                    $mailer->send($contact, 'withdraw' === $do ? 'Your withdrawal was received' : 'Your cancellation was received', "Address: {$address}\nName: {$name}\nDate: {$date}");
+                    $mailer->send($contact, 'withdraw' === $do ? 'Your withdrawal was received' : 'Your cancellation was received', "Address: {$address}\nDate: {$date}\n\nIf you did not ask for this, ignore this message: nothing changes without the owner.");
                     $sent = true;
                 } catch (AgentException $e) {
                     $logger->error('End of contract not sent: {error}', ['error' => $e->getMessage()]);
