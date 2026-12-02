@@ -1,7 +1,7 @@
 {# When a message should come back. #}
 {% set pop = 'pop-' ~ random(100000, 99999999) %}
 <span class="menu-button">
-    <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'Snooze'|trans }}">{{ ux_icon('lucide:alarm-clock', {class: 'icon'}) }}</button>
+    <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'Snooze (b)'|trans }}" data-shortcut="b">{{ ux_icon('lucide:alarm-clock', {class: 'icon'}) }}</button>
     <div popover id="{{ pop }}" class="popover menu">
         <p class="popover__title">{{ 'Snooze until'|trans }} <span class="tag">{{ 'Beta'|trans }}</span></p>
         {% for name, moment in moments %}<button form="{{ form }}" name="snooze" value="{{ moment|date('Y-m-d\\TH:i', false) }}">{{ name|trans }} <span class="menu__hint">{{ moment|format_datetime('short', 'short', timezone: false) }}</span></button>{% endfor %}

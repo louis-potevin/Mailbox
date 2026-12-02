@@ -61,7 +61,7 @@
                         <a href="{{ path('app_message', {uid: message.uid, path: message.folderPath}) }}" target="_blank" rel="noopener" data-turbo="false">{{ ux_icon('lucide:external-link', {class: 'icon'}) }} {{ 'Open in a new tab'|trans }}</a>
                         {% if not space() and (message.references|first or message.messageId) %}
                             {% set muted = user_settings().isMuted(message.references|first ?: message.messageId) %}
-                            <form method="post" action="{{ path('app_message_mute', {uid: message.uid, path: message.folderPath}) }}" data-turbo-frame="_top"><input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}"><button>{{ ux_icon(muted ? 'lucide:bell' : 'lucide:bell-off', {class: 'icon'}) }} {{ (muted ? 'Unmute this conversation' : 'Mute this conversation')|trans }}</button></form>
+                            <form method="post" action="{{ path('app_message_mute', {uid: message.uid, path: message.folderPath}) }}" data-turbo-frame="_top"><input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}"><button data-shortcut="m">{{ ux_icon(muted ? 'lucide:bell' : 'lucide:bell-off', {class: 'icon'}) }} {{ (muted ? 'Unmute this conversation' : 'Mute this conversation')|trans }}</button></form>
                         {% endif %}
                         {% set sender = message.sender %}
                         {% if sender %}
