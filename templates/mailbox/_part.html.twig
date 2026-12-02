@@ -95,6 +95,13 @@
                             <a class="icon-button icon-button--small" href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index}) }}" data-turbo="false" title="{{ 'Download'|trans }}">{{ ux_icon('lucide:download', {class: 'icon'}) }}</a>
                         </li>
                     {% endfor %}
+                    {% if message.attachments|length > 1 %}
+                        <li class="attachment attachment--all">
+                            {{ ux_icon('lucide:file-archive', {class: 'icon attachment__icon', 'aria-hidden': 'true'}) }}
+                            <a class="attachment__name" href="{{ path('app_attachments_zip', {uid: message.uid, path: message.folderPath}) }}" data-turbo="false" download>{{ 'Download all (.zip)'|trans }}</a>
+                            <span class="attachment__size">{{ message.attachments|reduce((sum, f) => sum + f.size, 0)|file_size }}</span>
+                        </li>
+                    {% endif %}
                 </ul>
             {% endif %}
 

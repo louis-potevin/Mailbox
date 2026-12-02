@@ -34,6 +34,7 @@ use App\Twig\MailExtension;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpClient\NoPrivateNetworkHttpClient;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -282,6 +283,43 @@ final class MailboxController extends AbstractController
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, max-age=3600',
         ]);
+    }
+
+    /** Every attachment of a message in one .zip file. */
+    #[Route('/attachments/{uid}/{path}', name: 'app_attachments_zip', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
+    public function attachmentsZip(int $uid, string $path): Response
+    {
+        try {
+            $message = $this->reader->message($path, $uid, false, false);
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+        $file = tempnam(sys_get_temp_dir(), 'attachments');
+        $zip = new \ZipArchive();
+        if (false === $file || [] === $message->attachments || true !== $zip->open($file, \ZipArchive::OVERWRITE)) {
+            throw new NotFoundHttpException('No attachments.');
+        }
+        $names = [];
+        foreach ($message->attachments as $attachment) {
+            $content = $this->reader->attachment($path, $uid, $attachment->index);
+            // One name each, and never a path: "../x" or "a/b" stay in the archive's root.
+            $name = trim((string) preg_replace('~[\x00-\x1f\x7f/\\\\:]+~u', '_', $content['filename']), ' .') ?: 'attachment';
+            $base = pathinfo($name, \PATHINFO_FILENAME);
+            $extension = pathinfo($name, \PATHINFO_EXTENSION);
+            for ($n = 2; isset($names[mb_strtolower($name)]); ++$n) {
+                $name = $base.' ('.$n.')'.('' === $extension ? '' : '.'.$extension);
+            }
+            $names[mb_strtolower($name)] = true;
+            $zip->addFromString($name, $content['content']);
+        }
+        $zip->close();
+        $title = trim((string) preg_replace('/[^\p{L}\p{N}]+/u', '-', mb_substr($message->subject, 0, 60)), '-') ?: 'attachments';
+
+        $response = new BinaryFileResponse($file, 200, ['Content-Type' => 'application/zip', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+        $response->setContentDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $title.'.zip', 'attachments.zip');
+        $response->deleteFileAfterSend();
+
+        return $response;
     }
 
     /**
