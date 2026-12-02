@@ -776,7 +776,10 @@ final class MailboxController extends AbstractController
                 ->with(SearchCriteria::all()->header('Precedence', 'bulk'), true)
                 ->with(SearchCriteria::all()->header('Auto-Submitted', 'auto-'), true)
                 ->with(SearchCriteria::all()->text('FROM', 'noreply'), true)
-                ->with(SearchCriteria::all()->text('FROM', 'no-reply'), true),
+                ->with(SearchCriteria::all()->text('FROM', 'no-reply'), true)
+                ->with(SearchCriteria::all()->text('FROM', 'newsletter'), true)
+                ->with(SearchCriteria::all()->text('FROM', 'notification'), true)
+                ->with(SearchCriteria::all()->text('FROM', 'mailer-daemon'), true),
             default => $criteria,
         };
     }
