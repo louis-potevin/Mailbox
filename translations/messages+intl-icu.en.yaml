@@ -256,3 +256,5 @@
 "{name} may come.": "{name} may come."
 "{name} declined.": "{name} declined."
 "Your answer was sent to {name}": "Your answer was sent to {name}"
+"Unsubscribed from {name}": "Unsubscribed from {name}"
+"{name} did not take the unsubscription. Use the link of their page instead.": "{name} did not take the unsubscription. Use the link of their page instead."

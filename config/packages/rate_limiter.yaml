@@ -1,5 +1,10 @@
 framework:
     rate_limiter:
+        # One-click unsubscriptions, posted by the server, per account.
+        unsubscribe:
+            policy: sliding_window
+            limit: 30
+            interval: '1 hour'
         # Verification codes typed, per account.
         two_factor_attempt:
             policy: sliding_window

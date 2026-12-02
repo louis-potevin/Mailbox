@@ -45,6 +45,8 @@ final readonly class MessageView
         public ?string $unsubscribe = null,
         /** An event carried by the message, when there is one. */
         public ?Invitation $invitation = null,
+        /** The sender takes an unsubscription without a visit (RFC 8058). */
+        public bool $oneClickUnsubscribe = false,
     ) {
     }
 

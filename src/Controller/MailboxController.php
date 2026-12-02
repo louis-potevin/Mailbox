@@ -31,6 +31,8 @@ use App\Security\MailUser;
 use App\Server\MailServerAgent;
 use App\Twig\MailExtension;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpClient\NoPrivateNetworkHttpClient;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -38,8 +40,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 use function Symfony\Component\Translation\t;
 
@@ -415,6 +419,55 @@ final class MailboxController extends AbstractController
         $this->addFlash('done', $done);
 
         return $this->redirectToRoute('app_message', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
+    }
+
+    /**
+     * One-click unsubscription (RFC 8058): we post the sender's form
+     * ourselves, so the reader never visits their site. Only for senders
+     * whose domain is proved, never towards a private network.
+     */
+    #[Route('/unsubscribe/{uid}/{path}', name: 'app_message_unsubscribe', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['POST'])]
+    public function unsubscribe(int $uid, string $path, Request $request, HttpClientInterface $http, #[Autowire(env: 'bool:MAILBOX_ALLOW_PRIVATE_SERVERS')] bool $allowPrivate, RateLimiterFactoryInterface $unsubscribeLimiter): Response
+    {
+        if (!$this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token'))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
+        }
+        try {
+            $message = $this->reader->message($path, $uid, false, false);
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+        if (!$message->oneClickUnsubscribe || 'pass' !== $message->authentication || null === $message->unsubscribe) {
+            throw new NotFoundHttpException();
+        }
+        $back = $this->redirectToRoute('app_message_part', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
+        if (!$unsubscribeLimiter->create($this->owner())->consume()->isAccepted()) {
+            $this->addFlash('error', t('Too many attempts. Try again in a moment.'));
+
+            return $back;
+        }
+        $client = $allowPrivate ? $http : new NoPrivateNetworkHttpClient($http);
+        $sender = $message->sender()?->name ?: $message->sender()->address ?? '';
+        try {
+            $status = $client->request('POST', $message->unsubscribe, [
+                'body' => 'List-Unsubscribe=One-Click',
+                'headers' => ['Content-Type' => 'application/x-www-form-urlencoded'],
+                'max_redirects' => 0,
+                'timeout' => 10,
+                'max_duration' => 15,
+            ])->getStatusCode();
+        } catch (\Throwable) {
+            $status = 0;
+        }
+        if ($status >= 200 && $status < 300) {
+            $this->writer->setKeywords($path, $uid, ['$unsubscribed'], true);
+            $this->addFlash('done', t('Unsubscribed from {name}', ['name' => $sender]));
+        } else {
+            $this->writer->setKeywords($path, $uid, ['$unsubscribe_failed'], true);
+            $this->addFlash('error', t('{name} did not take the unsubscription. Use the link of their page instead.', ['name' => $sender]));
+        }
+
+        return $back;
     }
 
     #[Route('/source/{uid}/{path}', name: 'app_message_source', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]

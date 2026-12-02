@@ -244,6 +244,8 @@ final class MailboxReader
             authentication: $this->authentication($message),
             unsubscribe: self::unsubscribe((string) $message->getHeader('List-Unsubscribe')?->getRawValue()),
             invitation: $this->invitation($message, $parts),
+            oneClickUnsubscribe: 1 === preg_match('/^\s*List-Unsubscribe\s*=\s*One-Click\s*$/i', (string) $message->getHeaderValue('List-Unsubscribe-Post'))
+                && str_starts_with(strtolower((string) self::unsubscribe((string) $message->getHeader('List-Unsubscribe')?->getRawValue())), 'https://'),
         );
     }
 

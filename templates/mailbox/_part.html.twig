@@ -25,7 +25,13 @@
                             </dl>
                         </details>
                         {% if message.unsubscribe %}
-                            {% if message.unsubscribe starts with 'mailto:' %}
+                            {% if message.oneClickUnsubscribe and message.authentication == 'pass' and '$unsubscribe_failed' not in message.keywords %}
+                                {% if '$unsubscribed' in message.keywords %}
+                                    <span class="who__unsubscribe">{{ 'Unsubscribed'|trans }}</span>
+                                {% else %}
+                                    <form class="who__unsubscribe" method="post" action="{{ path('app_message_unsubscribe', {uid: message.uid, path: message.folderPath}) }}" data-turbo-confirm="{{ 'Stop receiving these messages?'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}"><button class="link-button">{{ 'Unsubscribe'|trans }}</button></form>
+                                {% endif %}
+                            {% elseif message.unsubscribe starts with 'mailto:' %}
                                 <a class="who__unsubscribe" href="{{ path('app_compose', {to: message.unsubscribe|replace({'mailto:': ''})|split('?')|first, subject: 'unsubscribe'}) }}" data-turbo-frame="compose-dock">{{ 'Unsubscribe'|trans }}</a>
                             {% else %}
                                 <a class="who__unsubscribe" href="{{ message.unsubscribe }}" target="_blank" rel="noopener noreferrer">{{ 'Unsubscribe'|trans }}</a>

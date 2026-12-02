@@ -1770,3 +1770,7 @@
 "Unmute this conversation": "Ne plus ignorer cette conversation"
 "Conversation unmuted": "La conversation n’est plus ignorée"
 "Conversation muted: its new messages go to Archive": "Conversation ignorée : ses nouveaux messages vont dans Archives"
+"Unsubscribed": "Désabonné"
+"Stop receiving these messages?": "Ne plus recevoir ces messages ?"
+"Unsubscribed from {name}": "Désabonné de {name}"
+"{name} did not take the unsubscription. Use the link of their page instead.": "{name} n’a pas pris en compte le désabonnement. Utilisez plutôt le lien de sa page."

@@ -1129,3 +1129,5 @@ body:not(:has(#compose-dock .compose)) #compose-others { right: 24px; }
 .menu--languages > input { display: none; }
 .menu--languages button[value="auto"] { grid-column: 1 / -1; }
 @media (max-width: 420px) { .menu--languages { grid-template-columns: 1fr 1fr; } }
+form.who__unsubscribe { display: inline; }
+form.who__unsubscribe .link-button { padding: 0; font: inherit; color: var(--mb-accent); text-decoration: underline; }
