@@ -57,6 +57,17 @@ final class SieveCompilerTest extends TestCase
         self::assertStringContainsString('if address :domain :is "from" "spam.example"', $script);
     }
 
+    public function testMutedConversationsAreArchivedAndTheirIdentifiersStayStrings(): void
+    {
+        $settings = new UserSettings('a@mail.test');
+        $settings->mutedThreads = [['id' => 'abc@x.example', 'subject' => 'S'], ['id' => 'evil"];discard;#@x.example', 'subject' => 'T']];
+        $script = $this->compile([], $settings);
+
+        self::assertStringContainsString('header :contains "references" ["<abc@x.example>", "<evil\\"];discard;#@x.example>"]', $script);
+        self::assertStringContainsString("fileinto \"Archive\";\n  stop;", $script);
+        self::assertStringNotContainsString("\ndiscard;", $script);
+    }
+
     /**
      * @param list<MailFilter> $filters
      */
