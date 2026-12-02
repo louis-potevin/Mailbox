@@ -1,5 +1,7 @@
 {% extends 'admin/_layout.html.twig' %}
 
+{% block title %}{{ 'Overview'|trans }} · {{ parent() }}{% endblock %}
+
 {% block admin %}
     <header class="page__head">
         <h1>{{ 'Overview'|trans }}</h1>
