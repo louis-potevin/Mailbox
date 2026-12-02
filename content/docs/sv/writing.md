@@ -26,7 +26,7 @@ En adress på **gmial.com** eller **hotmial.fr**? Brickan blir orange och föres
 
 ## Formatering
 
-Fetstil, kursiv, listor, citat, länkar och bilder som klistras in i texten. `Ctrl+K` lägger till en länk. Ett meddelande utan formatering skickas också som ren text.
+Fetstil, kursiv, listor, citat, länkar och bilder som klistras in i texten. `Ctrl+K` lägger till en länk. Ett meddelande utan formatering skickas också som ren text. Varje stycke följer riktningen hos sina egna ord: en rad på arabiska eller hebreiska läses från höger, även i ett meddelande skrivet på svenska, och förblir så för mottagaren.
 
 ## Bilagor
 

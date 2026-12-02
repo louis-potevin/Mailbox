@@ -30,7 +30,7 @@ Jika pesan terbaru ditulis di zona waktu lain, jam saat ini di tempat pengirim t
 
 ## Lampiran
 
-Gambar tampil sebagai thumbnail di atas daftar. Gambar dan PDF terbuka di browser, secara terisolasi. File lain diunduh. Jangan pernah membuka file yang tidak Anda harapkan, bahkan dari orang dekat: akunnya mungkin telah dicuri.
+Gambar tampil sebagai thumbnail di atas daftar. Gambar, PDF, dan file teks terbuka di browser, secara terisolasi. File lain diunduh. Jangan pernah membuka file yang tidak Anda harapkan, bahkan dari orang dekat: akunnya mungkin telah dicuri.
 
 Jika ada beberapa lampiran, **Unduh semua (.zip)** mengambil semuanya dalam satu file.
 

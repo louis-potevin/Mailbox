@@ -26,7 +26,7 @@ En adresse på **gmial.com** eller **hotmial.fr**? Boblen bliver orange og fores
 
 ## Formatering
 
-Fed, kursiv, lister, citater, links og billeder indsat i teksten. `Ctrl+K` tilføjer et link. En besked uden formatering sendes også som almindelig tekst.
+Fed, kursiv, lister, citater, links og billeder indsat i teksten. `Ctrl+K` tilføjer et link. En besked uden formatering sendes også som almindelig tekst. Hvert afsnit følger retningen af sine egne ord: en linje på arabisk eller hebraisk læses fra højre, selv i en besked skrevet på dansk, og sådan ser modtageren den også.
 
 ## Vedhæftede filer
 

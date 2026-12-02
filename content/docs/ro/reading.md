@@ -30,7 +30,7 @@ Când un mesaj recent a fost scris în alt fus orar, ora de acum de la expeditor
 
 ## Atașamente
 
-Pozele apar ca miniaturi deasupra listei. Imaginile și fișierele PDF se deschid în browser, izolat. Celelalte fișiere se descarcă. Nu deschide niciodată un fișier neașteptat, chiar dacă vine de la cineva apropiat: contul acelei persoane poate fi furat.
+Pozele apar ca miniaturi deasupra listei. Imaginile, fișierele PDF și fișierele text se deschid în browser, izolat. Celelalte fișiere se descarcă. Nu deschide niciodată un fișier neașteptat, chiar dacă vine de la cineva apropiat: contul acelei persoane poate fi furat.
 
 Când sunt mai multe atașamente, **Descarcă tot (.zip)** le aduce într-un singur fișier.
 

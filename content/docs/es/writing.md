@@ -26,7 +26,7 @@ Escribe el nombre de un grupo de contactos, como *Equipo*, para añadir a todos 
 
 ## Formato
 
-Negrita, cursiva, listas, citas, enlaces e imágenes pegadas en el texto. `Ctrl+K` añade un enlace. Un mensaje sin formato también se envía como texto sin formato.
+Negrita, cursiva, listas, citas, enlaces e imágenes pegadas en el texto. `Ctrl+K` añade un enlace. Un mensaje sin formato también se envía como texto sin formato. Cada párrafo sigue la dirección de sus propias palabras: una línea en árabe o en hebreo se lee desde la derecha, incluso en un mensaje escrito en español, y así le llega también al destinatario.
 
 ## Archivos adjuntos
 

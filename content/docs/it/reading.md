@@ -30,7 +30,7 @@ Quando un messaggio recente è stato scritto in un altro fuso orario, l'ora attu
 
 ## Allegati
 
-Le foto compaiono come miniature sopra l'elenco. Immagini e PDF si aprono nel browser, isolati. Gli altri file vengono scaricati. Non aprire mai un file inatteso, anche se arriva da una persona vicina: il suo account potrebbe essere stato rubato.
+Le foto compaiono come miniature sopra l'elenco. Immagini, PDF e file di testo si aprono nel browser, isolati. Gli altri file vengono scaricati. Non aprire mai un file inatteso, anche se arriva da una persona vicina: il suo account potrebbe essere stato rubato.
 
 Con più allegati, **Scarica tutto (.zip)** li raccoglie in un unico file.
 

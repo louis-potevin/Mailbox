@@ -30,7 +30,7 @@ När ett nyligen skickat meddelande skrevs i en annan tidszon visas vad klockan 
 
 ## Bilagor
 
-Bilder visas som miniatyrer ovanför listan. Bilder och PDF-filer öppnas i webbläsaren, isolerade. Andra filer laddas ned. Öppna aldrig en oväntad fil, inte ens från någon som står dig nära: personens konto kan ha blivit stulet.
+Bilder visas som miniatyrer ovanför listan. Bilder, PDF-filer och textfiler öppnas i webbläsaren, isolerade. Andra filer laddas ned. Öppna aldrig en oväntad fil, inte ens från någon som står dig nära: personens konto kan ha blivit stulet.
 
 Om det finns flera bilagor hämtar **Ladda ner alla (.zip)** dem i en enda fil.
 

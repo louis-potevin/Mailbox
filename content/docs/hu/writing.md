@@ -26,7 +26,7 @@ Az `r` válaszol, az `a` mindenkinek válaszol, az `f` továbbít. A választ az
 
 ## Formázás
 
-Félkövér, dőlt, listák, idézetek, hivatkozások és a szövegbe beillesztett képek. A `Ctrl+K` hivatkozást szúr be. A formázás nélküli üzenet egyszerű szövegként is elmegy.
+Félkövér, dőlt, listák, idézetek, hivatkozások és a szövegbe beillesztett képek. A `Ctrl+K` hivatkozást szúr be. A formázás nélküli üzenet egyszerű szövegként is elmegy. Minden bekezdés a saját szavai irányát követi: egy arab vagy héber nyelvű sor jobbról olvasható, még egy magyarul írt üzenetben is, és a címzettnél is így marad.
 
 ## Mellékletek
 

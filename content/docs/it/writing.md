@@ -26,7 +26,7 @@ Un indirizzo su **gmial.com** o **hotmial.fr**? La sua etichetta diventa arancio
 
 ## Formattazione
 
-Grassetto, corsivo, elenchi, citazioni, link e immagini incollate nel testo. `Ctrl+K` aggiunge un link. Un messaggio senza formattazione viene inviato anche come testo semplice.
+Grassetto, corsivo, elenchi, citazioni, link e immagini incollate nel testo. `Ctrl+K` aggiunge un link. Un messaggio senza formattazione viene inviato anche come testo semplice. Ogni paragrafo segue la direzione delle proprie parole: una riga in arabo o in ebraico si legge da destra, anche in un messaggio scritto in italiano, e resta così anche per il destinatario.
 
 ## Allegati
 

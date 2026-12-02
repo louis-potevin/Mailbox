@@ -26,7 +26,7 @@ Adres w domenie **gmial.com** lub **hotmial.fr**? Jego element zmienia kolor na 
 
 ## Formatowanie
 
-Pogrubienie, kursywa, listy, cytaty, linki i obrazy wklejone w tekst. `Ctrl+K` dodaje link. Wiadomość bez formatowania jest wysyłana także jako zwykły tekst.
+Pogrubienie, kursywa, listy, cytaty, linki i obrazy wklejone w tekst. `Ctrl+K` dodaje link. Wiadomość bez formatowania jest wysyłana także jako zwykły tekst. Każdy akapit podąża za kierunkiem własnych słów: wiersz po arabsku lub hebrajsku czyta się od prawej, nawet w wiadomości napisanej po polsku, i tak samo widzi go odbiorca.
 
 ## Załączniki
 

@@ -26,7 +26,7 @@ Một địa chỉ ở **gmial.com** hoặc **hotmial.fr**? Thẻ địa chỉ c
 
 ## Định dạng
 
-In đậm, in nghiêng, danh sách, trích dẫn, liên kết và ảnh dán vào nội dung. `Ctrl+K` thêm liên kết. Thư không có định dạng cũng được gửi dưới dạng văn bản thuần.
+In đậm, in nghiêng, danh sách, trích dẫn, liên kết và ảnh dán vào nội dung. `Ctrl+K` thêm liên kết. Thư không có định dạng cũng được gửi dưới dạng văn bản thuần. Mỗi đoạn văn theo hướng của chính các từ trong đó: một dòng bằng tiếng Ả Rập hoặc tiếng Do Thái được đọc từ bên phải, kể cả trong thư viết bằng tiếng Việt, và vẫn giữ như vậy với người nhận.
 
 ## Tệp đính kèm
 

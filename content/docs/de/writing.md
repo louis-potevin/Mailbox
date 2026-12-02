@@ -26,7 +26,7 @@ Eine Adresse bei **gmial.com** oder **hotmial.fr**? Ihr Feld wird orange und sch
 
 ## Formatierung
 
-Fett, kursiv, Listen, Zitate, Links und in den Text eingefügte Bilder. `Strg+K` fügt einen Link ein. Eine Nachricht ohne Formatierung wird auch als reiner Text gesendet.
+Fett, kursiv, Listen, Zitate, Links und in den Text eingefügte Bilder. `Strg+K` fügt einen Link ein. Eine Nachricht ohne Formatierung wird auch als reiner Text gesendet. Jeder Absatz folgt der Richtung seiner eigenen Wörter: Eine Zeile auf Arabisch oder Hebräisch wird von rechts gelesen, auch in einer auf Deutsch geschriebenen Nachricht, und bleibt so auch beim Empfänger.
 
 ## Anhänge
 

@@ -26,7 +26,7 @@ Osoite, jossa on **gmial.com** tai **hotmial.fr**? Sen osoitelappu muuttuu orans
 
 ## Muotoilu
 
-Lihavointi, kursiivi, luettelot, lainaukset, linkit ja tekstiin liitetyt kuvat. `Ctrl+K` lisää linkin. Muotoilematon viesti lähetetään myös pelkkänä tekstinä.
+Lihavointi, kursiivi, luettelot, lainaukset, linkit ja tekstiin liitetyt kuvat. `Ctrl+K` lisää linkin. Muotoilematon viesti lähetetään myös pelkkänä tekstinä. Jokainen kappale noudattaa omien sanojensa suuntaa: arabian- tai hepreankielinen rivi luetaan oikealta, myös suomeksi kirjoitetussa viestissä, ja pysyy sellaisena myös vastaanottajalla.
 
 ## Liitteet
 

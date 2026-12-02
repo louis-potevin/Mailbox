@@ -30,7 +30,7 @@ Wurde eine neue Nachricht in einer anderen Zeitzone geschrieben, erscheint neben
 
 ## Anhänge
 
-Bilder erscheinen als Vorschaubilder über der Liste. Bilder und PDFs öffnen sich abgeschottet im Browser. Andere Dateien werden heruntergeladen. Öffnen Sie nie eine unerwartete Datei, auch nicht von einer Ihnen nahestehenden Person: Ihr Konto könnte gestohlen worden sein.
+Bilder erscheinen als Vorschaubilder über der Liste. Bilder, PDFs und Textdateien öffnen sich abgeschottet im Browser. Andere Dateien werden heruntergeladen. Öffnen Sie nie eine unerwartete Datei, auch nicht von einer Ihnen nahestehenden Person: Ihr Konto könnte gestohlen worden sein.
 
 Bei mehreren Anhängen holt **Alle herunterladen (.zip)** sie in einer einzigen Datei.
 

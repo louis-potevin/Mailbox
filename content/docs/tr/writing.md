@@ -26,7 +26,7 @@ Herkesi tek seferde eklemek için *Ekip* gibi bir kişi grubunun adını yazın;
 
 ## Biçimlendirme
 
-Kalın, italik, listeler, alıntılar, bağlantılar ve metne yapıştırılan resimler. `Ctrl+K` bir bağlantı ekler. Biçimlendirmesi olmayan bir ileti düz metin olarak da gönderilir.
+Kalın, italik, listeler, alıntılar, bağlantılar ve metne yapıştırılan resimler. `Ctrl+K` bir bağlantı ekler. Biçimlendirmesi olmayan bir ileti düz metin olarak da gönderilir. Her paragraf kendi sözcüklerinin yönünü izler: Arapça veya İbranice bir satır, Türkçe yazılmış bir iletide bile sağdan okunur ve alıcı için de öyle kalır.
 
 ## Ekler
 

@@ -30,7 +30,7 @@ Cuando un mensaje reciente se escribió en otra zona horaria, la hora que es aho
 
 ## Archivos adjuntos
 
-Las imágenes se muestran en miniatura encima de la lista. Las imágenes y los PDF se abren en el navegador, aislados. Los demás archivos se descargan. No abras nunca un archivo inesperado, aunque venga de alguien cercano: pueden haberle robado la cuenta.
+Las imágenes se muestran en miniatura encima de la lista. Las imágenes, los PDF y los archivos de texto se abren en el navegador, aislados. Los demás archivos se descargan. No abras nunca un archivo inesperado, aunque venga de alguien cercano: pueden haberle robado la cuenta.
 
 Si hay varios adjuntos, **Descargar todo (.zip)** los reúne en un solo archivo.
 

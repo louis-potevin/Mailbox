@@ -26,7 +26,7 @@ Een adres op **gmial.com** of **hotmial.fr**? Het blokje wordt oranje en stelt h
 
 ## Opmaak
 
-Vet, cursief, lijsten, citaten, links en in de tekst geplakte afbeeldingen. `Ctrl+K` voegt een link toe. Een bericht zonder opmaak wordt ook als platte tekst verzonden.
+Vet, cursief, lijsten, citaten, links en in de tekst geplakte afbeeldingen. `Ctrl+K` voegt een link toe. Een bericht zonder opmaak wordt ook als platte tekst verzonden. Elke alinea volgt de richting van haar eigen woorden: een regel in het Arabisch of Hebreeuws leest van rechts, ook in een bericht dat in het Nederlands is geschreven, en blijft zo voor de ontvanger.
 
 ## Bijlagen
 

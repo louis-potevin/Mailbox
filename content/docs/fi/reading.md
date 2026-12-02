@@ -30,7 +30,7 @@ Kun tuore viesti on kirjoitettu toisella aikavyöhykkeellä, lähettäjän sen h
 
 ## Liitteet
 
-Kuvat näkyvät pikkukuvina luettelon yläpuolella. Kuvat ja PDF-tiedostot avautuvat selaimessa eristettyinä. Muut tiedostot ladataan. Älä koskaan avaa odottamatonta tiedostoa, vaikka se tulisi läheiseltäsi: hänen tilinsä on voitu varastaa.
+Kuvat näkyvät pikkukuvina luettelon yläpuolella. Kuvat, PDF-tiedostot ja tekstitiedostot avautuvat selaimessa eristettyinä. Muut tiedostot ladataan. Älä koskaan avaa odottamatonta tiedostoa, vaikka se tulisi läheiseltäsi: hänen tilinsä on voitu varastaa.
 
 Kun liitteitä on useita, **Lataa kaikki (.zip)** hakee ne yhtenä tiedostona.
 

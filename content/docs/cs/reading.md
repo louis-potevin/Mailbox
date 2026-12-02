@@ -30,7 +30,7 @@ Když byla nedávná zpráva napsána v jiném časovém pásmu, vedle data se s
 
 ## Přílohy
 
-Obrázky se zobrazují jako náhledy nad seznamem. Obrázky a PDF se otevírají v prohlížeči, odděleně od zbytku. Ostatní soubory se stáhnou. Nikdy neotevírejte nečekaný soubor, ani od někoho blízkého: jeho účet mohl být ukraden.
+Obrázky se zobrazují jako náhledy nad seznamem. Obrázky, PDF a textové soubory se otevírají v prohlížeči, odděleně od zbytku. Ostatní soubory se stáhnou. Nikdy neotevírejte nečekaný soubor, ani od někoho blízkého: jeho účet mohl být ukraden.
 
 Pokud je příloh víc, **Stáhnout vše (.zip)** je stáhne v jednom souboru.
 

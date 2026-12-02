@@ -26,7 +26,7 @@ En adresse på **gmial.com** eller **hotmial.fr**? Brikken blir oransje og fores
 
 ## Formatering
 
-Fet, kursiv, lister, sitater, lenker og bilder limt inn i teksten. `Ctrl+K` legger til en lenke. En melding uten formatering sendes også som ren tekst.
+Fet, kursiv, lister, sitater, lenker og bilder limt inn i teksten. `Ctrl+K` legger til en lenke. En melding uten formatering sendes også som ren tekst. Hvert avsnitt følger retningen til sine egne ord: en linje på arabisk eller hebraisk leses fra høyre, selv i en melding skrevet på norsk, og slik ser mottakeren den også.
 
 ## Vedlegg
 

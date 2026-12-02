@@ -26,7 +26,7 @@ O adresă la **gmial.com** sau **hotmial.fr**? Eticheta ei devine portocalie și
 
 ## Formatare
 
-Aldin, cursiv, liste, citate, linkuri și imagini lipite în text. `Ctrl+K` adaugă un link. Un mesaj fără formatare este trimis și ca text simplu.
+Aldin, cursiv, liste, citate, linkuri și imagini lipite în text. `Ctrl+K` adaugă un link. Un mesaj fără formatare este trimis și ca text simplu. Fiecare paragraf urmează direcția propriilor cuvinte: un rând în arabă sau ebraică se citește de la dreapta, chiar și într-un mesaj scris în română, și rămâne așa și pentru destinatar.
 
 ## Atașamente
 

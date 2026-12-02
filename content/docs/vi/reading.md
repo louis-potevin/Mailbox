@@ -30,7 +30,7 @@ Khi một thư gần đây được viết ở múi giờ khác, giờ hiện t�
 
 ## Tệp đính kèm
 
-Ảnh hiện dưới dạng hình thu nhỏ phía trên danh sách. Ảnh và PDF mở trong trình duyệt, ở chế độ cách ly. Các tệp khác được tải xuống. Đừng bao giờ mở một tệp bạn không chờ đợi, kể cả từ người thân: tài khoản của họ có thể đã bị đánh cắp.
+Ảnh hiện dưới dạng hình thu nhỏ phía trên danh sách. Ảnh, PDF và tệp văn bản mở trong trình duyệt, ở chế độ cách ly. Các tệp khác được tải xuống. Đừng bao giờ mở một tệp bạn không chờ đợi, kể cả từ người thân: tài khoản của họ có thể đã bị đánh cắp.
 
 Khi có nhiều tệp đính kèm, **Tải xuống tất cả (.zip)** tải tất cả về trong một tệp.
 

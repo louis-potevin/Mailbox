@@ -30,7 +30,7 @@ Quando uma mensagem recente foi escrita noutro fuso horário, a hora que é agor
 
 ## Anexos
 
-As fotografias aparecem como miniaturas acima da lista. As imagens e os PDF abrem no navegador, isolados. Os outros ficheiros são transferidos. Nunca abra um ficheiro inesperado, mesmo de alguém próximo: a conta dessa pessoa pode ter sido roubada.
+As fotografias aparecem como miniaturas acima da lista. As imagens, os PDF e os ficheiros de texto abrem no navegador, isolados. Os outros ficheiros são transferidos. Nunca abra um ficheiro inesperado, mesmo de alguém próximo: a conta dessa pessoa pode ter sido roubada.
 
 Com vários anexos, **Transferir tudo (.zip)** junta-os num só ficheiro.
 

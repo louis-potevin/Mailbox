@@ -30,7 +30,7 @@ Als een recent bericht in een andere tijdzone is geschreven, staat naast de datu
 
 ## Bijlagen
 
-Afbeeldingen verschijnen als miniaturen boven de lijst. Afbeeldingen en pdf's openen afgeschermd in de browser. Andere bestanden worden gedownload. Open nooit een onverwacht bestand, ook niet van iemand die je goed kent: diens account kan gestolen zijn.
+Afbeeldingen verschijnen als miniaturen boven de lijst. Afbeeldingen, pdf's en tekstbestanden openen afgeschermd in de browser. Andere bestanden worden gedownload. Open nooit een onverwacht bestand, ook niet van iemand die je goed kent: diens account kan gestolen zijn.
 
 Bij meerdere bijlagen haalt **Alles downloaden (.zip)** ze in één bestand op.
 

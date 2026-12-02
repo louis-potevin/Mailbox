@@ -26,7 +26,7 @@ Um endereço em **gmial.com** ou **hotmial.fr**? A etiqueta fica laranja e prop�
 
 ## Formatação
 
-Negrito, itálico, listas, citações, ligações e imagens coladas no texto. `Ctrl+K` adiciona uma ligação. Uma mensagem sem formatação também é enviada como texto simples.
+Negrito, itálico, listas, citações, ligações e imagens coladas no texto. `Ctrl+K` adiciona uma ligação. Uma mensagem sem formatação também é enviada como texto simples. Cada parágrafo segue a direção das suas próprias palavras: uma linha em árabe ou hebraico lê-se da direita, mesmo numa mensagem escrita em português, e assim chega também ao destinatário.
 
 ## Anexos
 

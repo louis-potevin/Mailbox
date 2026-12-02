@@ -26,7 +26,7 @@ Alamat di **gmial.com** atau **hotmial.fr**? Chip-nya berubah oranye dan menawar
 
 ## Format
 
-Tebal, miring, daftar, kutipan, tautan, dan gambar yang ditempel ke dalam teks. `Ctrl+K` menambahkan tautan. Pesan tanpa format juga dikirim sebagai teks biasa.
+Tebal, miring, daftar, kutipan, tautan, dan gambar yang ditempel ke dalam teks. `Ctrl+K` menambahkan tautan. Pesan tanpa format juga dikirim sebagai teks biasa. Setiap paragraf mengikuti arah kata-katanya sendiri: baris dalam bahasa Arab atau Ibrani dibaca dari kanan, bahkan dalam pesan yang ditulis dalam bahasa Indonesia, dan tetap begitu bagi penerima.
 
 ## Lampiran
 

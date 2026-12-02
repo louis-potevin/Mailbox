@@ -30,7 +30,7 @@ Gdy niedawna wiadomość została napisana w innej strefie czasowej, obok daty p
 
 ## Załączniki
 
-Zdjęcia pojawiają się jako miniatury nad listą. Obrazy i pliki PDF otwierają się w przeglądarce, w odizolowanym oknie. Pozostałe pliki są pobierane. Nigdy nie otwieraj nieoczekiwanego pliku, nawet od bliskiej osoby: jej konto mogło zostać przejęte.
+Zdjęcia pojawiają się jako miniatury nad listą. Obrazy, pliki PDF i pliki tekstowe otwierają się w przeglądarce, w odizolowanym oknie. Pozostałe pliki są pobierane. Nigdy nie otwieraj nieoczekiwanego pliku, nawet od bliskiej osoby: jej konto mogło zostać przejęte.
 
 Przy kilku załącznikach **Pobierz wszystko (.zip)** pobiera je w jednym pliku.
 

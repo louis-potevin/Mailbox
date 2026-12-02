@@ -30,7 +30,7 @@ Når en ny melding er skrevet i en annen tidssone, vises klokken hos avsenderen 
 
 ## Vedlegg
 
-Bilder vises som miniatyrer over listen. Bilder og PDF-er åpnes i nettleseren, isolert. Andre filer lastes ned. Åpne aldri en fil du ikke venter, heller ikke fra noen du kjenner godt: kontoen deres kan være stjålet.
+Bilder vises som miniatyrer over listen. Bilder, PDF-er og tekstfiler åpnes i nettleseren, isolert. Andre filer lastes ned. Åpne aldri en fil du ikke venter, heller ikke fra noen du kjenner godt: kontoen deres kan være stjålet.
 
 Med flere vedlegg henter **Last ned alle (.zip)** dem i én fil.
 

@@ -30,7 +30,7 @@ Yakın tarihli bir ileti başka bir saat diliminde yazıldıysa, gönderende şu
 
 ## Ekler
 
-Resimler listenin üstünde küçük resim olarak görünür. Resimler ve PDF'ler tarayıcıda, yalıtılmış olarak açılır. Diğer dosyalar indirilir. Beklemediğiniz bir dosyayı, yakın birinden gelse bile asla açmayın: hesabı çalınmış olabilir.
+Resimler listenin üstünde küçük resim olarak görünür. Resimler, PDF'ler ve metin dosyaları tarayıcıda, yalıtılmış olarak açılır. Diğer dosyalar indirilir. Beklemediğiniz bir dosyayı, yakın birinden gelse bile asla açmayın: hesabı çalınmış olabilir.
 
 Birden fazla ek varsa **Tümünü indir (.zip)** hepsini tek bir dosyada alır.
 

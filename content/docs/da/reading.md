@@ -30,7 +30,7 @@ Når en ny besked er skrevet i en anden tidszone, vises klokken hos afsenderen l
 
 ## Vedhæftede filer
 
-Billeder vises som miniaturer over listen. Billeder og PDF'er åbner i browseren, isoleret. Andre filer downloades. Åbn aldrig en fil, du ikke venter, heller ikke fra en, du kender godt: vedkommendes konto kan være stjålet.
+Billeder vises som miniaturer over listen. Billeder, PDF'er og tekstfiler åbner i browseren, isoleret. Andre filer downloades. Åbn aldrig en fil, du ikke venter, heller ikke fra en, du kender godt: vedkommendes konto kan være stjålet.
 
 Med flere vedhæftede filer henter **Download alle (.zip)** dem i én fil.
 

@@ -30,7 +30,7 @@ Ha egy friss üzenetet más időzónában írtak, a dátum mellett egy órával 
 
 ## Mellékletek
 
-A képek bélyegképként jelennek meg a lista fölött. A képek és a PDF-ek elkülönítve nyílnak meg a böngészőben. A többi fájl letöltődik. Soha ne nyisson meg váratlan fájlt, még ismerőstől sem: lehet, hogy ellopták a fiókját.
+A képek bélyegképként jelennek meg a lista fölött. A képek, a PDF-ek és a szövegfájlok elkülönítve nyílnak meg a böngészőben. A többi fájl letöltődik. Soha ne nyisson meg váratlan fájlt, még ismerőstől sem: lehet, hogy ellopták a fiókját.
 
 Több melléklet esetén az **Összes letöltése (.zip)** egyetlen fájlban tölti le őket.
 

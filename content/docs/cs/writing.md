@@ -26,7 +26,7 @@ Adresa na **gmial.com** nebo **hotmial.fr**? Její štítek zoranžoví a nabíd
 
 ## Formátování
 
-Tučné písmo, kurzíva, seznamy, citace, odkazy a obrázky vložené do textu. `Ctrl+K` přidá odkaz. Zpráva bez formátování se posílá i jako prostý text.
+Tučné písmo, kurzíva, seznamy, citace, odkazy a obrázky vložené do textu. `Ctrl+K` přidá odkaz. Zpráva bez formátování se posílá i jako prostý text. Každý odstavec se řídí směrem svých vlastních slov: řádek v arabštině nebo hebrejštině se čte zprava, i ve zprávě psané česky, a tak ho uvidí i příjemce.
 
 ## Přílohy
 
