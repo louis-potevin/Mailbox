@@ -40,7 +40,7 @@ security:
                 interval: '15 minutes'
 
     access_control:
-        - { path: '^/(en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi)?$', roles: PUBLIC_ACCESS }
+        - { path: '^/(en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi)?/?$', roles: PUBLIC_ACCESS }
         - { path: '^/((en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi)/)?(docs|legal)(/|$)', roles: PUBLIC_ACCESS }
         - { path: '^/((en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi)/)?pricing$', roles: PUBLIC_ACCESS }
         - { path: '^/(cancel|withdraw|webhooks/stripe)$', roles: PUBLIC_ACCESS }

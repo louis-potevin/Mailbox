@@ -9,6 +9,7 @@ use App\Api\PublicUrl;
 use App\Billing\Billing;
 use App\Documentation\Documentation;
 use App\Documentation\Legal;
+use App\Locale\LocaleListener;
 use App\Locale\Locales;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\PlanRepository;
@@ -51,11 +52,20 @@ final class PublicController extends AbstractController
 
     #[Route('/', name: 'app_root', methods: ['GET'])]
     #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => Locales::PATTERN], methods: ['GET'])]
-    public function home(MailServerAgent $agent, PlanRepository $plans, Billing $billing): Response
+    public function home(MailServerAgent $agent, PlanRepository $plans, Billing $billing, Request $request): Response
     {
         $settings = $this->instance->current();
         if (!$settings->homePage) {
-            return $this->redirectToRoute($this->isGranted('ROLE_USER') ? 'app_mailbox' : 'app_login');
+            if ($this->isGranted('ROLE_USER')) {
+                return $this->redirectToRoute('app_mailbox');
+            }
+            $response = $this->redirectToRoute('app_login');
+            // Came by /de: the sign-in page speaks German too.
+            if ($request->attributes->has('_locale') && $request->cookies->get(LocaleListener::COOKIE) !== $request->getLocale()) {
+                $response->headers->setCookie(PreferenceController::cookie($request->getLocale(), $request));
+            }
+
+            return $response;
         }
 
         return $this->render('public/home.html.twig', ['domain' => $this->domain, 'agent' => $agent->isConfigured(), 'settings' => $settings, 'offers' => $settings->plansEnabled ? $plans->offered() : [], 'payable' => $billing->isAvailable(), 'mcp' => $this->url->mcp(), 'api' => $this->url->api()]);

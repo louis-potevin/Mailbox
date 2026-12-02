@@ -105,7 +105,7 @@ final class PreferenceController extends AbstractController
         return $response;
     }
 
-    private static function cookie(string $locale, Request $request): Cookie
+    public static function cookie(string $locale, Request $request): Cookie
     {
         return Cookie::create(LocaleListener::COOKIE, $locale, new \DateTimeImmutable('+1 year'), '/', null, $request->isSecure(), true, false, Cookie::SAMESITE_LAX);
     }
