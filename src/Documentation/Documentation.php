@@ -73,6 +73,11 @@ final readonly class Documentation
         return $this->markdown->page('docs', $locale, $name);
     }
 
+    public function translated(string $locale, string $name): bool
+    {
+        return 'reference' === $name || $this->markdown->translated('docs', $locale, $name);
+    }
+
     public function icon(string $group): string
     {
         return self::ICONS[$group] ?? 'lucide:file';

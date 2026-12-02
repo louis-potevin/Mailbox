@@ -102,7 +102,7 @@ final class PublicController extends AbstractController
 
         return $this->render('public/docs.html.twig', [
             'page' => $page, 'content' => $content, 'menu' => $this->documentation->menu($request->getLocale()), 'groups' => 'reference' === $page ? OpenApi::groups() : [], 'api' => $this->url->api(),
-            'previous' => $pages[$at - 1] ?? null, 'next' => $pages[$at + 1] ?? null,
+            'previous' => $pages[$at - 1] ?? null, 'next' => $pages[$at + 1] ?? null, 'in_english' => !$this->documentation->translated($request->getLocale(), $page),
         ]);
     }
 

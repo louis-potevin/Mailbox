@@ -40,6 +40,12 @@ final readonly class MarkdownPages
         return \in_array($locale, \App\Locale\Locales::CODES, true) && is_dir($directory) ? $directory : $this->root.'/'.$kind.'/en';
     }
 
+    /** Whether the page exists in this language, rather than shown in English. */
+    public function translated(string $kind, string $locale, string $name): bool
+    {
+        return 'en' === $locale || (1 === preg_match('/^[a-z]+$/', $name) && \in_array($locale, \App\Locale\Locales::CODES, true) && is_file($this->root.'/'.$kind.'/'.$locale.'/'.$name.'.md'));
+    }
+
     public function page(string $kind, string $locale, string $name): ?Page
     {
         $source = $this->source($kind, $locale, $name);
