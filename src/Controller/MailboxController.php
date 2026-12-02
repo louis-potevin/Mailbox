@@ -300,7 +300,30 @@ final class MailboxController extends AbstractController
             throw new NotFoundHttpException('No attachments.');
         }
         $names = [];
-        foreach ($message->attachments as $attachment) {
+        try {
+            $this->zipAttachments($zip, $path, $uid, $message->attachments, $names);
+        } catch (\Throwable $e) {
+            $zip->close();
+            @unlink($file);
+            throw $e instanceof \InvalidArgumentException ? new NotFoundHttpException($e->getMessage(), $e) : $e;
+        }
+        $zip->close();
+        $title = trim((string) preg_replace('/[^\p{L}\p{N}]+/u', '-', mb_substr($message->subject, 0, 60)), '-') ?: 'attachments';
+
+        $response = new BinaryFileResponse($file, 200, ['Content-Type' => 'application/zip', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+        $response->setContentDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $title.'.zip', 'attachments.zip');
+        $response->deleteFileAfterSend();
+
+        return $response;
+    }
+
+    /**
+     * @param list<\App\Imap\BodyPart> $attachments
+     * @param array<string, true>       $names
+     */
+    private function zipAttachments(\ZipArchive $zip, string $path, int $uid, array $attachments, array &$names): void
+    {
+        foreach ($attachments as $attachment) {
             $content = $this->reader->attachment($path, $uid, $attachment->index);
             // One name each, and never a path: "../x" or "a/b" stay in the archive's root.
             $name = trim((string) preg_replace('~[\x00-\x1f\x7f/\\\\:]+~u', '_', $content['filename']), ' .') ?: 'attachment';
@@ -312,14 +335,6 @@ final class MailboxController extends AbstractController
             $names[mb_strtolower($name)] = true;
             $zip->addFromString($name, $content['content']);
         }
-        $zip->close();
-        $title = trim((string) preg_replace('/[^\p{L}\p{N}]+/u', '-', mb_substr($message->subject, 0, 60)), '-') ?: 'attachments';
-
-        $response = new BinaryFileResponse($file, 200, ['Content-Type' => 'application/zip', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
-        $response->setContentDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $title.'.zip', 'attachments.zip');
-        $response->deleteFileAfterSend();
-
-        return $response;
     }
 
     /**
