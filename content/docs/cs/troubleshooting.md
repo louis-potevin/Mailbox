@@ -10,11 +10,11 @@ Svůj problém vyhledejte polem nahoře na stránce, nebo projděte tento seznam
 
 Zkontrolujte celou adresu (`you@{domain}`) a potom heslo pomocí ikony oka. Po pěti pokusech počkejte 15 minut. Pokud jste zapnuli **Chránit poštovní aplikace**, vaše heslo funguje jen na tomto webu, ne v programu.
 
-## Zapomněl jsem heslo
+## Zapomenuté heslo
 
 Nikde se neukládá: nikdo ho nemůže obnovit. Pokud máte přístupový klíč, přihlaste se jím. Jinak vám správce může nastavit nové heslo, jakmile ověří, že jste to vy; vaše zprávy si pak vyžádají [klíč pro obnovení](encryption).
 
-## Ztratil jsem telefon (ověřovací kód)
+## Ztracený telefon (ověřovací kód)
 
 Na obrazovce s kódem zvolte **Použít záložní kód**, nebo jinou metodu, pokud jste si ji nastavili. Pokud nemáte nic z toho, obraťte se na správce.
 
@@ -50,7 +50,7 @@ Každý [tarif](plans) má svůj hodinový limit. Chvíli počkejte.
 
 Vysypte Koš a Spam a pak zvolte **Vyčistit › Větší než 5 MB**.
 
-## Omylem jsem smazal zprávu
+## Zpráva smazaná omylem
 
 Hned potom **Zpět**, nebo Koš › Obnovit. Zpráva smazaná z Koše je ztracená.
 

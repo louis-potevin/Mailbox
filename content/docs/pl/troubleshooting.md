@@ -14,7 +14,7 @@ Sprawdź pełny adres (`you@{domain}`), a potem hasło, klikając ikonę oka. Po
 
 Nie jest nigdzie przechowywane: nikt nie może go odzyskać. Jeśli masz klucz dostępu, zaloguj się nim. W przeciwnym razie administrator może ustawić nowe hasło, gdy upewni się, że to Ty; Twoje wiadomości poproszą wtedy o [klucz odzyskiwania](encryption).
 
-## Zgubiłem telefon (kod weryfikacyjny)
+## Zgubiony telefon (kod weryfikacyjny)
 
 Na ekranie kodu wybierz **Użyj kodu odzyskiwania** albo inną metodę, jeśli ją skonfigurowałeś. Jeśli nie masz żadnej, skontaktuj się z administratorem.
 
@@ -50,7 +50,7 @@ Każdy [plan](plans) ma swój limit na godzinę. Poczekaj chwilę.
 
 Opróżnij Kosz i Spam, a potem użyj **Porządkowanie › Większe niż 5 MB**.
 
-## Usunąłem wiadomość przez pomyłkę
+## Wiadomość usunięta przez pomyłkę
 
 **Cofnij** od razu albo Kosz › Przywróć. Wiadomość usunięta z Kosza przepada.
 
@@ -82,7 +82,7 @@ Zobacz [Odbieraj inną skrzynkę](transfer). Niektórzy dostawcy ograniczają il
 
 Ustawienia › Bezpieczeństwo: **Wyloguj wszędzie indziej**, zmień hasło, unieważnij nieznane hasła aplikacji i tokeny, włącz weryfikację dwuetapową.
 
-## Dostałem wiadomość, która wygląda, jakby była ode mnie
+## Wiadomość wygląda, jakby była ode mnie
 
 Każdy może wpisać Twój adres w wiadomości. Jeśli widać czerwony pasek, to fałszywka. Mimo to sprawdź swoje zalogowane przeglądarki.
 
