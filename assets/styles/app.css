@@ -1183,3 +1183,8 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
   .table--senders td:first-child { overflow-wrap: anywhere; }
   .table--senders .table__actions { white-space: nowrap; }
 }
+/* Other wide tables (administration, audit): they scroll sideways instead of being cut. */
+@media (max-width: 40rem) {
+  .table:not(.table--senders) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table:not(.table--senders) td, .table:not(.table--senders) th { white-space: nowrap; }
+}
