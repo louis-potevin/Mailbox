@@ -6,26 +6,26 @@ namespace App\Contacts;
 
 /**
  * Contacts from a spreadsheet: the CSV files Google Contacts, Outlook and
- * most address books export. Columns are found by their names, in English
- * or French; a line without a valid address is left out.
+ * most address books export. Columns are found by their names, in English,
+ * French, German, Spanish, Italian, Portuguese or Dutch; a line without a valid address is left out.
  */
 final class ContactCsv
 {
-    private const array ADDRESS = ['e-mail 1 - value', 'email 1 - value', 'e-mail address', 'email address', 'e-mail', 'email', 'primary email', 'adresse e-mail', 'adresse de messagerie', 'courriel', 'mail'];
-    private const array NAME = ['name', 'display name', 'full name', 'nom complet', 'nom affiché'];
-    private const array FIRST = ['first name', 'given name', 'prénom'];
-    private const array LAST = ['last name', 'family name', 'surname', 'nom de famille', 'nom'];
-    private const array ORGANIZATION = ['organization 1 - name', 'organization name', 'organization', 'company', 'société', 'entreprise', 'organisation'];
-    private const array PHONE = ['phone 1 - value', 'mobile phone', 'primary phone', 'business phone', 'home phone', 'phone', 'téléphone mobile', 'téléphone'];
-    private const array NOTES = ['notes', 'note'];
-    private const array GROUPS = ['group membership', 'labels', 'categories', 'catégories'];
+    private const array ADDRESS = ['e-mail 1 - value', 'email 1 - value', 'e-mail address', 'email address', 'e-mail', 'email', 'primary email', 'adresse e-mail', 'adresse de messagerie', 'courriel', 'mail', 'e-mail-adresse', 'dirección de correo electrónico', 'correo electrónico', 'indirizzo posta elettronica', 'indirizzo e-mail', 'endereço de email', 'endereço de e-mail', 'e-mailadres'];
+    private const array NAME = ['name', 'display name', 'full name', 'nom complet', 'nom affiché', 'anzeigename', 'nombre completo', 'nome completo', 'volledige naam'];
+    private const array FIRST = ['first name', 'given name', 'prénom', 'vorname', 'nombre', 'nome', 'voornaam'];
+    private const array LAST = ['last name', 'family name', 'surname', 'nom de famille', 'nom', 'nachname', 'apellidos', 'cognome', 'sobrenome', 'apelido', 'achternaam'];
+    private const array ORGANIZATION = ['organization 1 - name', 'organization name', 'organization', 'company', 'société', 'entreprise', 'organisation', 'firma', 'compañía', 'empresa', 'società', 'bedrijf'];
+    private const array PHONE = ['phone 1 - value', 'mobile phone', 'primary phone', 'business phone', 'home phone', 'phone', 'téléphone mobile', 'téléphone', 'mobiltelefon', 'telefon', 'teléfono móvil', 'teléfono', 'cellulare', 'telefono', 'telemóvel', 'telefone', 'mobiele telefoon', 'telefoon'];
+    private const array NOTES = ['notes', 'note', 'notizen', 'notas', 'notizie', 'notities'];
+    private const array GROUPS = ['group membership', 'labels', 'categories', 'catégories', 'kategorien', 'categorías', 'categorie', 'categorias', 'categorieën'];
 
     /** Whether the text looks like a CSV file of contacts rather than a vCard. */
     public static function looksLikeCsv(string $text): bool
     {
         $first = strtolower(strtok(ltrim($text, "\u{FEFF}\r\n"), "\n") ?: '');
 
-        return !str_contains($first, 'begin:vcard') && 1 === preg_match('/e-?mail|courriel/', $first) && 1 === preg_match('/[,;\t]/', $first);
+        return !str_contains($first, 'begin:vcard') && 1 === preg_match('/e-?mail|courriel|correo|posta elettronica/', $first) && 1 === preg_match('/[,;\t]/', $first);
     }
 
     /**

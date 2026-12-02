@@ -42,4 +42,17 @@ final class ContactCsvTest extends TestCase
         self::assertFalse(ContactCsv::looksLikeCsv("BEGIN:VCARD\nVERSION:3.0\nEMAIL:a@b.example\nEND:VCARD\n"));
         self::assertSame([], ContactCsv::read("Name,Phone\nAnne,0102\n"));
     }
+
+    public function testGermanAndItalianOutlookExports(): void
+    {
+        $de = ContactCsv::read("Vorname;Nachname;Firma;E-Mail-Adresse;Mobiltelefon\nJürgen;Weiß;Bäckerei GmbH;juergen@example.de;0170 123\n");
+        self::assertSame('juergen@example.de', $de[0]['address']);
+        self::assertSame('Jürgen Weiß', $de[0]['name']);
+        self::assertSame('Bäckerei GmbH', $de[0]['organization']);
+        self::assertSame('0170 123', $de[0]['phone']);
+
+        $text = "Nome,Cognome,Indirizzo posta elettronica\nGiulia,Rossi,giulia@example.it\n";
+        self::assertTrue(ContactCsv::looksLikeCsv($text));
+        self::assertSame('Giulia Rossi', ContactCsv::read($text)[0]['name']);
+    }
 }
