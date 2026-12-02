@@ -19,3 +19,6 @@ Copied: 已复制
 'Your message speaks of an attachment, but has none. Send it?': 你的邮件提到了附件，但并未添加附件。仍要发送吗？
 'Send without a subject?': 不写主题就发送吗？
 'This could not be done. What you typed is still here: try again, or reload the page.': 操作未能完成。你输入的内容仍然保留，请重试或刷新页面。
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "所有人都会看到“收件人”和“抄送”中的 {n} 个地址。改为密送吗？"
+"Send as it is": "按原样发送"
+"Put them in Bcc": "改为密送"

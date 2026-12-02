@@ -19,3 +19,6 @@ Copied: Kopieret
 'Your message speaks of an attachment, but has none. Send it?': 'Din besked nævner en vedhæftet fil, men har ingen. Send alligevel?'
 'Send without a subject?': 'Send uden emne?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Det kunne ikke lade sig gøre. Det, du skrev, er der stadig: prøv igen, eller genindlæs siden.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Alle vil kunne se de {n} adresser i Til og Cc. Vil du flytte dem til Bcc i stedet?"
+"Send as it is": "Send som den er"
+"Put them in Bcc": "Flyt dem til Bcc"

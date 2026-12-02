@@ -19,3 +19,6 @@ Copied: コピーしました
 'Your message speaks of an attachment, but has none. Send it?': 'メッセージに添付ファイルについての記載がありますが、添付されていません。送信しますか?'
 'Send without a subject?': '件名なしで送信しますか?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 操作を完了できませんでした。入力した内容はそのまま残っています。もう一度お試しいただくか、ページを再読み込みしてください。
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "宛先と Cc の {n} 件のアドレスが全員に表示されます。代わりに Bcc に移しますか？"
+"Send as it is": "このまま送信"
+"Put them in Bcc": "Bcc に移す"

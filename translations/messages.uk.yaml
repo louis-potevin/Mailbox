@@ -19,3 +19,6 @@ Copied: Скопійовано
 'Your message speaks of an attachment, but has none. Send it?': 'У повідомленні йдеться про вкладення, але його немає. Надіслати?'
 'Send without a subject?': 'Надіслати без теми?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Не вдалося це зробити. Введене вами все ще тут: спробуйте ще раз або перезавантажте сторінку.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Усі побачать адреси з полів «Кому» і «Копія» ({n}). Перенести їх у приховану копію?"
+"Send as it is": "Надіслати як є"
+"Put them in Bcc": "Перенести в приховану копію"

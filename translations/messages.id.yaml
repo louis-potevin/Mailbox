@@ -19,3 +19,6 @@ Copied: Disalin
 'Your message speaks of an attachment, but has none. Send it?': 'Pesan Anda menyebut lampiran, tetapi tidak ada lampirannya. Kirim?'
 'Send without a subject?': 'Kirim tanpa subjek?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Tindakan ini tidak dapat dilakukan. Yang Anda ketik masih ada di sini: coba lagi, atau muat ulang halaman.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Semua orang akan melihat {n} alamat di Kepada dan Cc. Pindahkan ke Bcc saja?"
+"Send as it is": "Kirim apa adanya"
+"Put them in Bcc": "Pindahkan ke Bcc"

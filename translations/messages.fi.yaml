@@ -19,3 +19,6 @@ Copied: Kopioitu
 'Your message speaks of an attachment, but has none. Send it?': 'Viestissäsi puhutaan liitteestä, mutta liitettä ei ole. Lähetetäänkö se?'
 'Send without a subject?': 'Lähetetäänkö ilman aihetta?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Tätä ei voitu tehdä. Kirjoittamasi on yhä tallessa: yritä uudelleen tai lataa sivu uudelleen.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Kaikki näkevät Vastaanottaja- ja Kopio-kenttien {n} osoitetta. Siirretäänkö ne Piilokopio-kenttään?"
+"Send as it is": "Lähetä sellaisenaan"
+"Put them in Bcc": "Siirrä Piilokopio-kenttään"

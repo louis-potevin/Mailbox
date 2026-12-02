@@ -19,3 +19,6 @@ Copied: Скопировано
 'Your message speaks of an attachment, but has none. Send it?': 'В сообщении упоминается вложение, но его нет. Отправить?'
 'Send without a subject?': 'Отправить без темы?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Не удалось выполнить действие. Введённый текст сохранён: повторите попытку или перезагрузите страницу.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Все получатели увидят адреса из полей «Кому» и «Копия» ({n}). Перенести их в скрытую копию?"
+"Send as it is": "Отправить как есть"
+"Put them in Bcc": "Перенести в скрытую копию"

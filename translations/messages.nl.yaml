@@ -19,3 +19,6 @@ Copied: Gekopieerd
 'Your message speaks of an attachment, but has none. Send it?': 'Je bericht noemt een bijlage, maar er is geen. Toch verzenden?'
 'Send without a subject?': 'Zonder onderwerp verzenden?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Dit is niet gelukt. Wat je typte staat er nog: probeer het opnieuw of laad de pagina opnieuw.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Iedereen ziet de {n} adressen in Aan en Cc. In plaats daarvan in Bcc zetten?"
+"Send as it is": "Zo verzenden"
+"Put them in Bcc": "In Bcc zetten"

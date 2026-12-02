@@ -19,3 +19,6 @@ Copied: Copiat
 'Your message speaks of an attachment, but has none. Send it?': 'Mesajul tău vorbește despre un atașament, dar nu are niciunul. Îl trimiți?'
 'Send without a subject?': 'Trimiți fără subiect?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Acest lucru nu a putut fi făcut. Ce ai scris este încă aici: încearcă din nou sau reîncarcă pagina.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Toți vor vedea cele {n} adrese din Către și Cc. Le muți în Cci?"
+"Send as it is": "Trimite așa"
+"Put them in Bcc": "Mută-le în Cci"

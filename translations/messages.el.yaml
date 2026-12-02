@@ -19,3 +19,6 @@ Copied: Αντιγράφηκε
 'Your message speaks of an attachment, but has none. Send it?': 'Το μήνυμά σας αναφέρει συνημμένο, αλλά δεν έχει κανένα. Να σταλεί;'
 'Send without a subject?': 'Αποστολή χωρίς θέμα;'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Δεν ήταν δυνατή η ενέργεια. Όσα πληκτρολογήσατε είναι ακόμη εδώ: δοκιμάστε πάλι ή φορτώστε ξανά τη σελίδα.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Όλοι θα βλέπουν τις {n} διευθύνσεις των πεδίων Προς και Κοιν. Να μεταφερθούν στην Κρυφή κοιν.;"
+"Send as it is": "Αποστολή ως έχει"
+"Put them in Bcc": "Μεταφορά στην Κρυφή κοιν."

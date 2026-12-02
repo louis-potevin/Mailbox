@@ -19,3 +19,6 @@ Copied: Kopiert
 'Your message speaks of an attachment, but has none. Send it?': 'Ihre Nachricht erwähnt einen Anhang, hat aber keinen. Trotzdem senden?'
 'Send without a subject?': 'Ohne Betreff senden?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Das war nicht möglich. Ihre Eingabe ist noch da: Versuchen Sie es erneut oder laden Sie die Seite neu.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Alle sehen die {n} Adressen in An und Cc. Stattdessen in Bcc setzen?"
+"Send as it is": "So senden"
+"Put them in Bcc": "In Bcc setzen"

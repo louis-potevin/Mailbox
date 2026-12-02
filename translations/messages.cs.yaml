@@ -19,3 +19,6 @@ Copied: Zkopírováno
 'Your message speaks of an attachment, but has none. Send it?': 'Ve zprávě se píše o příloze, ale žádnou nemá. Odeslat?'
 'Send without a subject?': 'Odeslat bez předmětu?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Nepodařilo se to dokončit. To, co jste napsali, tu stále je: zkuste to znovu, nebo načtěte stránku znovu.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Všichni uvidí adresy v polích Komu a Kopie ({n}). Přesunout je raději do Skryté kopie?"
+"Send as it is": "Odeslat tak, jak je"
+"Put them in Bcc": "Přesunout do Skryté kopie"

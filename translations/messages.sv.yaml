@@ -19,3 +19,6 @@ Copied: Kopierat
 'Your message speaks of an attachment, but has none. Send it?': 'Ditt meddelande nämner en bilaga, men har ingen. Skicka ändå?'
 'Send without a subject?': 'Skicka utan ämne?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Det gick inte att genomföra. Det du skrev finns kvar: försök igen eller ladda om sidan.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Alla kommer att se de {n} adresserna i Till och Kopia. Vill du lägga dem i Hemlig kopia i stället?"
+"Send as it is": "Skicka som det är"
+"Put them in Bcc": "Lägg dem i Hemlig kopia"

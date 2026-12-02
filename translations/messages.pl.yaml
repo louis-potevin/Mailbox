@@ -19,3 +19,6 @@ Copied: Skopiowano
 'Your message speaks of an attachment, but has none. Send it?': 'W wiadomości wspominasz o załączniku, ale go nie ma. Wysłać?'
 'Send without a subject?': 'Wysłać bez tematu?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Nie udało się tego wykonać. To, co wpisano, nadal tu jest: spróbuj ponownie lub odśwież stronę.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Wszyscy zobaczą adresy z pól Do i DW ({n}). Przenieść je do UDW?"
+"Send as it is": "Wyślij bez zmian"
+"Put them in Bcc": "Przenieś do UDW"

@@ -19,3 +19,6 @@ Copied: 복사됨
 'Your message speaks of an attachment, but has none. Send it?': '메시지에 첨부파일이 언급되어 있지만 첨부된 파일이 없습니다. 보내시겠어요?'
 'Send without a subject?': '제목 없이 보내시겠어요?'
 'This could not be done. What you typed is still here: try again, or reload the page.': '작업을 완료하지 못했습니다. 입력한 내용은 그대로 있으니 다시 시도하거나 페이지를 새로고침해 주세요.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "받는 사람과 참조의 주소 {n}개가 모든 수신자에게 표시됩니다. 대신 숨은참조로 옮길까요?"
+"Send as it is": "그대로 보내기"
+"Put them in Bcc": "숨은참조로 옮기기"

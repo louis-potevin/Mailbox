@@ -19,3 +19,6 @@ Copied: Copiado
 'Your message speaks of an attachment, but has none. Send it?': 'A sua mensagem fala de um anexo, mas não tem nenhum. Enviar?'
 'Send without a subject?': 'Enviar sem assunto?'
 'This could not be done. What you typed is still here: try again, or reload the page.': 'Não foi possível concluir. O que escreveu continua aqui: tente novamente ou recarregue a página.'
+"Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?": "Todos vão ver os {n} endereços de Para e Cc. Passá-los para Bcc?"
+"Send as it is": "Enviar assim"
+"Put them in Bcc": "Passar para Bcc"
