@@ -116,13 +116,13 @@
 /* ---------- Footer, help, plans */
 
 .site__foot { display: block; padding-block: 48px; }
-.site__columns { display: grid; grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: 32px; }
+.site__columns { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 32px; }
 .site__columns p { margin: 0 0 8px; color: var(--mb-text); font-weight: 600; }
 .site__columns ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .site__columns nav { display: block; }
 .site__columns a { color: var(--mb-text-muted); text-decoration: none; }
 .site__columns a:hover { color: var(--mb-text); text-decoration: underline; }
-.site__languages { display: flex !important; gap: 12px; margin-top: 12px; }
+.site__languages { display: flex !important; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; }
 .hero__note { margin-top: 12px; color: var(--mb-text-muted); font-size: 14px; }
 .hero__text > p.hero__note { font-size: 14px; }
 .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 0; padding-block: 28px !important; border-bottom: 1px solid var(--mb-border); list-style: none; color: var(--mb-text-muted); font-size: 14px; }
@@ -248,3 +248,5 @@
 .docs__fold > summary { display: none; }
 @media (min-width: 48.01rem) { .docs__fold::details-content { display: contents; content-visibility: visible; } }
 @media (max-width: 48rem) { .docs__fold { display: block; } .docs__fold > summary { display: block; padding: 8px 0; font-weight: 500; cursor: pointer; } }
+/* Eighteen languages wrap under the name, as words, never letter by letter. */
+.site__languages a { white-space: nowrap; }
