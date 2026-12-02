@@ -13,7 +13,7 @@ namespace App\Locale;
 final class Locales
 {
     /** Route requirement for the addresses per language (/de/docs). Keep in step with NAMES and config/packages/security.yaml. */
-    public const string PATTERN = 'en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi';
+    public const string PATTERN = 'en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi|ar';
 
     public const array NAMES = [
         'en' => 'English',
@@ -40,12 +40,13 @@ final class Locales
         'el' => 'Ελληνικά',
         'id' => 'Bahasa Indonesia',
         'vi' => 'Tiếng Việt',
+        'ar' => 'العربية',
     ];
 
-    public const array CODES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'pl', 'uk', 'ja', 'sv', 'da', 'nb', 'fi', 'cs', 'tr', 'zh', 'ko', 'ru', 'ro', 'hu', 'el', 'id', 'vi'];
+    public const array CODES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'pl', 'uk', 'ja', 'sv', 'da', 'nb', 'fi', 'cs', 'tr', 'zh', 'ko', 'ru', 'ro', 'hu', 'el', 'id', 'vi', 'ar'];
 
     /** Locale used for the Open Graph tags. */
-    public const array REGIONS = ['en' => 'en_US', 'fr' => 'fr_FR', 'de' => 'de_DE', 'es' => 'es_ES', 'it' => 'it_IT', 'pt' => 'pt_PT', 'nl' => 'nl_NL', 'pl' => 'pl_PL', 'uk' => 'uk_UA', 'ja' => 'ja_JP', 'sv' => 'sv_SE', 'da' => 'da_DK', 'nb' => 'nb_NO', 'fi' => 'fi_FI', 'cs' => 'cs_CZ', 'tr' => 'tr_TR', 'zh' => 'zh_CN', 'ko' => 'ko_KR', 'ru' => 'ru_RU', 'ro' => 'ro_RO', 'hu' => 'hu_HU', 'el' => 'el_GR', 'id' => 'id_ID', 'vi' => 'vi_VN'];
+    public const array REGIONS = ['en' => 'en_US', 'fr' => 'fr_FR', 'de' => 'de_DE', 'es' => 'es_ES', 'it' => 'it_IT', 'pt' => 'pt_PT', 'nl' => 'nl_NL', 'pl' => 'pl_PL', 'uk' => 'uk_UA', 'ja' => 'ja_JP', 'sv' => 'sv_SE', 'da' => 'da_DK', 'nb' => 'nb_NO', 'fi' => 'fi_FI', 'cs' => 'cs_CZ', 'tr' => 'tr_TR', 'zh' => 'zh_CN', 'ko' => 'ko_KR', 'ru' => 'ru_RU', 'ro' => 'ro_RO', 'hu' => 'hu_HU', 'el' => 'el_GR', 'id' => 'id_ID', 'vi' => 'vi_VN', 'ar' => 'ar_EG'];
 
     /** Languages whose written pages (help, legal) exist; the others read English. */
     public const array WRITTEN = ['en', 'fr'];

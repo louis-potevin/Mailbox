@@ -22,7 +22,7 @@ Petite, normale, grande ou très grande, dans Réglages › Apparence. Les messa
 
 ## Langue
 
-Le bouton de langue (**FR**) dans la barre du haut, ou Réglages › Compte. Vingt-quatre langues sont proposées.
+Le bouton de langue (**FR**) dans la barre du haut, ou Réglages › Compte. Vingt-cinq langues sont proposées, dont l’arabe, écrit de droite à gauche.
 
 ## Installer comme une application
 

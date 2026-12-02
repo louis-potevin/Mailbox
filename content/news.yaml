@@ -14,8 +14,8 @@
       fr: ['Modèles', 'Gardez les textes que vous écrivez souvent et insérez-les depuis la fenêtre de rédaction : Réglages › Modèles.']
       en: ['Templates', 'Keep the texts you write often and insert them from the compose window: Settings › Templates.']
     - kind: new
-      fr: ['Vingt-quatre langues', 'Suédois, danois, norvégien, finnois, tchèque, turc, chinois, coréen, russe, roumain, hongrois, grec, indonésien et vietnamien rejoignent les dix langues déjà là.']
-      en: ['Twenty-four languages', 'Swedish, Danish, Norwegian, Finnish, Czech, Turkish, Chinese, Korean, Russian, Romanian, Hungarian, Greek, Indonesian and Vietnamese join the ten languages already there.']
+      fr: ['Vingt-cinq langues', 'Suédois, danois, norvégien, finnois, tchèque, turc, chinois, coréen, russe, roumain, hongrois, grec, indonésien, vietnamien et arabe, écrit de droite à gauche, rejoignent les dix langues déjà là. L’aide est traduite dans toutes.']
+      en: ['Twenty-five languages', 'Swedish, Danish, Norwegian, Finnish, Czech, Turkish, Chinese, Korean, Russian, Romanian, Hungarian, Greek, Indonesian, Vietnamese and Arabic, written from right to left, join the ten languages already there. The help is translated into all of them.']
     - kind: new
       fr: ['Groupes de contacts', 'Rangez vos contacts en groupes, puis tapez le nom d’un groupe dans un champ d’adresse pour écrire à tous ses membres.']
       en: ['Contact groups', 'Put contacts in groups, then type a group’s name in an address field to write to everyone in it.']
