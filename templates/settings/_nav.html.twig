@@ -25,7 +25,7 @@
         ['developers', 'app_settings_developers', 'lucide:code-xml', 'Developers'],
     ],
 } %}
-<nav class="nav" aria-label="{{ 'Settings'|trans }}">
+<nav class="nav nav--settings" aria-label="{{ 'Settings'|trans }}">
     {% for group, items in groups|filter((items, group) => not space() or group != 'Automation') %}
         <div class="nav__section"><span>{{ group|trans }}</span></div>
         <ul class="nav__list">

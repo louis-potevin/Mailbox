@@ -1267,3 +1267,6 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
 .settings__foot { margin-top: 28px; font-size: 0.9em; }
 .settings__foot a { display: inline-flex; align-items: center; gap: 4px; }
 .settings__foot .icon { width: 14px; height: 14px; }
+/* Settings have long names in some languages: two lines rather than cut. */
+.nav--settings .nav__item { height: auto; min-height: 30px; padding-block: 5px; line-height: 1.25; }
+.nav--settings .nav__label { white-space: normal; overflow-wrap: anywhere; }
