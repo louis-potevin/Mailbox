@@ -22,6 +22,36 @@ final readonly class Attachment
     ) {
     }
 
+    /**
+     * The type a file really has. Many mail programs (Outlook, phones) send
+     * PDFs and pictures as "application/octet-stream" or under an old alias:
+     * those are recognised from their first bytes, so they still open in the
+     * page. Only pictures and PDF are ever recognised this way; nothing is
+     * ever turned into HTML, SVG or script.
+     */
+    public static function typeOf(string $declared, string $bytes): string
+    {
+        $declared = strtolower(trim($declared));
+        $declared = match ($declared) {
+            'application/x-pdf', 'application/acrobat', 'applications/vnd.pdf', 'text/pdf', 'text/x-pdf' => 'application/pdf',
+            'image/jpg', 'image/pjpeg' => 'image/jpeg',
+            'image/x-png' => 'image/png',
+            default => $declared,
+        };
+        if (!\in_array($declared, ['', 'application/octet-stream', 'binary/octet-stream', 'application/binary', 'application/download', 'application/x-download', 'application/force-download', 'application/unknown', 'application/x-unknown'], true)) {
+            return $declared;
+        }
+
+        return match (true) {
+            str_starts_with($bytes, '%PDF-') => 'application/pdf',
+            str_starts_with($bytes, "\x89PNG\r\n\x1a\n") => 'image/png',
+            str_starts_with($bytes, "\xFF\xD8\xFF") => 'image/jpeg',
+            str_starts_with($bytes, 'GIF87a'), str_starts_with($bytes, 'GIF89a') => 'image/gif',
+            str_starts_with($bytes, 'RIFF') && 'WEBP' === substr($bytes, 8, 4) => 'image/webp',
+            default => 'application/octet-stream',
+        };
+    }
+
     public function isImage(): bool
     {
         return \in_array($this->mimeType, ['image/png', 'image/jpeg', 'image/gif', 'image/webp'], true);

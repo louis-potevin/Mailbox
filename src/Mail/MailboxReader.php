@@ -384,11 +384,13 @@ final class MailboxReader
             throw new \InvalidArgumentException('No such attachment.');
         }
 
+        // The file's own bytes: getContent() would re-encode a text file to UTF-8 from a guessed charset.
+        $bytes = self::bytes($part);
+
         return [
             'filename' => self::filename($part, $index),
-            'mimeType' => strtolower((string) $part->getContentType('application/octet-stream')),
-            // The file's own bytes: getContent() would re-encode a text file to UTF-8 from a guessed charset.
-            'content' => self::bytes($part),
+            'mimeType' => Attachment::typeOf((string) $part->getContentType('application/octet-stream'), $bytes),
+            'content' => $bytes,
         ];
     }
 
@@ -573,7 +575,7 @@ final class MailboxReader
         return new Attachment(
             index: $index,
             filename: self::filename($part, $index),
-            mimeType: strtolower((string) $part->getContentType('application/octet-stream')),
+            mimeType: Attachment::typeOf((string) $part->getContentType('application/octet-stream'), $bytes),
             size: \strlen($bytes),
             virus: $virus,
             checked: $checked,

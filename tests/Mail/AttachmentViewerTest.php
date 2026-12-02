@@ -23,6 +23,19 @@ final class AttachmentViewerTest extends TestCase
         self::assertNull(new Attachment(0, 'a.pdf', 'application/pdf', 10, virus: 'Eicar-Test-Signature')->viewer());
     }
 
+    public function testAFileSentWithAGenericTypeIsRecognisedFromItsBytes(): void
+    {
+        self::assertSame('application/pdf', Attachment::typeOf('application/octet-stream', "%PDF-1.7\n..."));
+        self::assertSame('application/pdf', Attachment::typeOf('Application/X-PDF', 'anything'));
+        self::assertSame('image/png', Attachment::typeOf('', "\x89PNG\r\n\x1a\n...."));
+        self::assertSame('image/jpeg', Attachment::typeOf('image/pjpeg', '....'));
+        self::assertSame('image/webp', Attachment::typeOf('application/octet-stream', 'RIFF....WEBPVP8 '));
+        // Never HTML, SVG or script from guessing, whatever the bytes say.
+        self::assertSame('application/octet-stream', Attachment::typeOf('application/octet-stream', '<html><script>'));
+        self::assertSame('application/octet-stream', Attachment::typeOf('application/octet-stream', '<svg xmlns='));
+        self::assertSame('application/zip', Attachment::typeOf('application/zip', '%PDF-1.4'));
+    }
+
     public function testATextFileKeepsItsOwnBytes(): void
     {
         $raw = "From: a@b.example\r\nSubject: x\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=b\r\n\r\n--b\r\nContent-Type: text/plain\r\n\r\nbody\r\n--b\r\nContent-Type: text/plain\r\nContent-Disposition: attachment; filename=a.txt\r\nContent-Transfer-Encoding: base64\r\n\r\n".base64_encode("ligne — fin\n")."\r\n--b--\r\n";
