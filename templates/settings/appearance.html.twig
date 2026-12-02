@@ -69,6 +69,18 @@
         </section>
 
         <section class="setting">
+            <h2>{{ 'Text size'|trans }}</h2>
+            <div class="segmented" role="radiogroup" aria-label="{{ 'Text size'|trans }}">
+                {% for value, label in {small: 'Small', normal: 'Normal', large: 'Large', larger: 'Larger'} %}
+                    <label>
+                        <input type="radio" name="text_size" value="{{ value }}" {{ settings.textSize == value ? 'checked' }}>
+                        <span class="text-size-sample text-size-sample--{{ value }}">{{ label|trans }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="setting">
             <h2>{{ 'Reading pane'|trans }}</h2>
             <div class="segmented" role="radiogroup" aria-label="{{ 'Reading pane'|trans }}">
                 {% for value, label in {right: 'Right', bottom: 'Below', off: 'Off'} %}

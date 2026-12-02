@@ -20,6 +20,7 @@ class UserSettings
     public const COLOR_MODES = ['system', 'light', 'dark'];
     public const DENSITIES = ['compact', 'comfortable', 'spacious'];
     public const READING_PANES = ['right', 'bottom', 'off'];
+    public const TEXT_SIZES = ['small', 'normal', 'large', 'larger'];
 
     #[ORM\Id]
     #[ORM\Column(length: 254)]
@@ -40,6 +41,9 @@ class UserSettings
 
     #[ORM\Column(length: 8)]
     private string $readingPane = 'right';
+
+    #[ORM\Column(length: 8, options: ['default' => 'normal'])]
+    private string $textSize = 'normal';
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
@@ -247,6 +251,17 @@ class UserSettings
         $this->touch();
     }
 
+    public function getTextSize(): string
+    {
+        return $this->textSize;
+    }
+
+    public function setTextSize(string $size): void
+    {
+        $this->textSize = \in_array($size, self::TEXT_SIZES, true) ? $size : 'normal';
+        $this->touch();
+    }
+
     public function getReadingPane(): string
     {
         return $this->readingPane;
@@ -279,7 +294,7 @@ class UserSettings
     /** For a new space: how things look and work, not who one is. */
     public function inheritFrom(self $other): void
     {
-        foreach (['language', 'colorMode', 'lightTheme', 'darkTheme', 'density', 'readingPane', 'conversationView', 'showPreview', 'markAsRead', 'alwaysShowImages', 'confirmDelete', 'keyboardShortcuts', 'pageSize', 'undoSendSeconds', 'defaultReply'] as $property) {
+        foreach (['language', 'colorMode', 'lightTheme', 'darkTheme', 'density', 'textSize', 'readingPane', 'conversationView', 'showPreview', 'markAsRead', 'alwaysShowImages', 'confirmDelete', 'keyboardShortcuts', 'pageSize', 'undoSendSeconds', 'defaultReply'] as $property) {
             if (property_exists($this, $property)) {
                 $this->{$property} = $other->{$property};
             }

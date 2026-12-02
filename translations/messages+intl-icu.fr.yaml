@@ -1837,3 +1837,7 @@
 "Latest messages": "Derniers messages"
 "This password repeats too few characters: anyone could guess it.": "Ce mot de passe répète trop peu de caractères : n’importe qui pourrait le deviner."
 "This password is among the first ones tried by attackers. Add words of your own.": "Ce mot de passe fait partie des premiers essayés par les pirates. Ajoutez des mots à vous."
+"Small": "Petite"
+"Normal": "Normale"
+"Large": "Grande"
+"Larger": "Très grande"

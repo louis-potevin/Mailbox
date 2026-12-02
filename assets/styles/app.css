@@ -1220,3 +1220,10 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
 .contact__latest-subject { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
 .contact__latest-subject .icon { flex: none; width: 14px; height: 14px; color: var(--mb-text-muted); }
 .contact__latest-date { flex: none; color: var(--mb-text-muted); font-size: 0.86em; }
+/* Text size, for eyes and screens that need it: everything measured in em follows. */
+body[data-text-size="small"] { font-size: calc(var(--mb-font-size) * 0.93); }
+body[data-text-size="large"] { font-size: calc(var(--mb-font-size) * 1.12); }
+body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
+.text-size-sample--small { font-size: 0.93em; }
+.text-size-sample--large { font-size: 1.12em; }
+.text-size-sample--larger { font-size: 1.25em; }

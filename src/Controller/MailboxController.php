@@ -293,12 +293,14 @@ final class MailboxController extends AbstractController
     #[Route('/body/{uid}/{path}', name: 'app_message_body', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function body(int $uid, string $path, Request $request): Response
     {
+        $settings = $this->settings->forAddress($this->owner());
         try {
-            [$message, $images] = $this->open($path, $uid, $request, $this->settings->forAddress($this->owner()), false);
+            [$message, $images] = $this->open($path, $uid, $request, $settings, false);
         } catch (\InvalidArgumentException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
-        $response = $this->render('mailbox/_mail_document.html.twig', ['body' => $message->html ?? '', 'remote_images' => $images]);
+        $zoom = ['small' => '0.93', 'large' => '1.12', 'larger' => '1.25'][$settings->getTextSize()] ?? null;
+        $response = $this->render('mailbox/_mail_document.html.twig', ['body' => $message->html ?? '', 'remote_images' => $images, 'zoom' => $zoom]);
         $response->headers->add([
             'Content-Security-Policy' => \sprintf("default-src 'none'; style-src 'unsafe-inline'; img-src data:%s; form-action 'none'; base-uri 'none'; frame-ancestors 'self'; sandbox allow-same-origin allow-popups allow-popups-to-escape-sandbox", $images ? ' https: http:' : ''),
             'X-Content-Type-Options' => 'nosniff',

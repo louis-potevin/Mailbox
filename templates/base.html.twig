@@ -22,7 +22,7 @@
         {% block stylesheets %}{% endblock %}
         {% block javascripts %}{{ importmap('app', {nonce: csp_nonce()}) }}{% endblock %}
     </head>
-    <body {% if space() %}data-space="{{ space().id }}"{% endif %} data-density="{{ prefs.density }}" data-reading-pane="{{ prefs.readingPane }}" data-confirm="{{ prefs.confirmDelete ? 'on' : 'off' }}">
+    <body {% if space() %}data-space="{{ space().id }}"{% endif %} data-density="{{ prefs.density }}" data-text-size="{{ prefs.textSize }}" data-reading-pane="{{ prefs.readingPane }}" data-confirm="{{ prefs.confirmDelete ? 'on' : 'off' }}">
         {% block body %}{% endblock %}
     </body>
 </html>
