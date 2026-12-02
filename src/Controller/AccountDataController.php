@@ -26,6 +26,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -164,11 +165,19 @@ final class AccountDataController extends AbstractController
     // ---- Contacts ------------------------------------------------------------------
 
     #[Route('/contacts/export', name: 'app_contacts_export', methods: ['GET'])]
-    public function exportContacts(#[CurrentUser] MailUser $user, ContactRepository $contacts): Response
+    public function exportContacts(Request $request, #[CurrentUser] MailUser $user, ContactRepository $contacts): Response
     {
-        return new Response(VCard::write($contacts->forOwner($user->getAddress())), 200, [
+        $all = $contacts->forOwner($user->getAddress());
+        // One group only, when asked: to hand the list to someone, or another program.
+        $group = $request->query->getString('group');
+        if ('' !== $group) {
+            $all = array_values(array_filter($all, static fn (Contact $c): bool => \in_array($group, $c->groups, true)));
+        }
+        $name = '' === $group ? 'contacts' : (trim((string) preg_replace('/[^\p{L}\p{N}]+/u', '-', $group), '-') ?: 'group');
+
+        return new Response(VCard::write($all), 200, [
             'Content-Type' => 'text/vcard; charset=utf-8',
-            'Content-Disposition' => 'attachment; filename="contacts.vcf"',
+            'Content-Disposition' => HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $name.'.vcf', 'contacts.vcf'),
         ]);
     }
 

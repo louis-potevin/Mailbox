@@ -24,6 +24,7 @@
                 <button type="button" class="icon-button icon-button--small" popovertarget="{{ pop }}" title="{{ 'Import or export'|trans }}">{{ ux_icon('lucide:arrow-left-right', {class: 'icon'}) }}</button>
                 <div popover id="{{ pop }}" class="popover popover--right menu popover--form">
                     <a href="{{ path('app_contacts_export') }}" data-turbo="false">{{ ux_icon('lucide:download', {class: 'icon'}) }} {{ 'Export all (vCard)'|trans }}</a>
+                    {% if group %}<a href="{{ path('app_contacts_export', {group: group}) }}" data-turbo="false">{{ ux_icon('lucide:download', {class: 'icon'}) }} {{ 'Export {group} (vCard)'|trans({group: group}) }}</a>{% endif %}
                     <form class="stack-form" method="post" action="{{ path('app_contacts_import') }}" enctype="multipart/form-data">
                         <input type="hidden" name="_token" value="{{ csrf_token('contacts') }}">
                         <label class="popover__title" for="{{ pop }}-f">{{ 'Import a vCard file'|trans }}</label>
