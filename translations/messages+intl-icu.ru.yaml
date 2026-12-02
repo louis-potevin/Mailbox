@@ -1981,3 +1981,8 @@ Importing…: Импорт…
 "The payment of the difference failed. Check your card in Settings › Plan.": "Не удалось оплатить разницу. Проверьте карту в разделе Настройки › Тариф."
 "No plan to update.": "Нет тарифа для обновления."
 "Notifications": "Уведомления"
+"Nothing to pay today.": "Сегодня платить ничего не нужно."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Разница за оставшиеся дни до {date}, {amount}, слишком мала для отдельного списания: она добавится к следующему платежу."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Разница за оставшиеся дни до {date}, около {amount}, слишком мала для отдельного списания: она добавится к следующему платежу."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Я принимаю, что {amount} добавится к моему следующему платежу {date}, а затем я буду платить {after} {per} вместо {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Я принимаю, что около {amount} добавится к моему следующему платежу {date}, а затем я буду платить {after} {per} вместо {before}."

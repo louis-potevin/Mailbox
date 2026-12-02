@@ -29,6 +29,8 @@ final class PlanVersionsTest extends KernelTestCase
     /** @var list<array{string, string, array<string, mixed>}> */
     private array $stripe = [];
     private Plan $plan;
+    /** What Stripe says the change costs now, in cents. */
+    private int $due = 150;
 
     protected function setUp(): void
     {
@@ -41,7 +43,7 @@ final class PlanVersionsTest extends KernelTestCase
             $this->stripe[] = [$method, $path, $body];
 
             return new MockResponse((string) json_encode(match (true) {
-                str_ends_with($path, '/invoices/create_preview') => ['amount_due' => 150],
+                str_ends_with($path, '/invoices/create_preview') => ['amount_due' => $this->due],
                 'GET' === $method => ['id' => 'sub_1', 'items' => ['data' => [['id' => 'si_1', 'price' => ['id' => 'price_old_m', 'recurring' => ['interval' => 'month']]]]], 'customer' => 'cus_1', 'status' => 'active'],
                 default => ['id' => 'sub_1', 'status' => 'active', 'customer' => 'cus_1', 'pending_update' => null, 'items' => ['data' => [['id' => 'si_1', 'price' => ['id' => (string) ($body['items'][0]['price'] ?? ''), 'recurring' => ['interval' => 'month']], 'current_period_end' => time() + 15 * 86400]]]],
             }));
@@ -153,6 +155,46 @@ final class PlanVersionsTest extends KernelTestCase
         $paid = $this->subscription('paid@mail.test');
         self::assertFalse($paid->plan?->isEarlierVersion());
         self::assertSame(500, $paid->plan?->monthly);
+    }
+
+    public function testLessThanOneEuroIsAddedToTheNextPaymentInstead(): void
+    {
+        $this->due = 99;
+        $this->change(static function (Plan $p): void {
+            [$p->monthly, $p->stripeMonthly] = [500, 'price_new_m'];
+        });
+        $offer = $this->versions->offer('paid@mail.test') ?? throw new \LogicException();
+        self::assertTrue($offer['later']);
+        self::assertSame(['seen', 'later'], PlanVersions::required($offer));
+        try {
+            $this->versions->update('paid@mail.test', $offer['terms'], ['seen', 'pay']);
+            self::fail('Agreeing to pay now is not agreeing to pay later.');
+        } catch (\InvalidArgumentException) {
+        }
+        self::assertNull($this->versions->update('paid@mail.test', $offer['terms'], ['seen', 'later']));
+        $change = array_values(array_filter($this->stripe, static fn (array $c): bool => 'POST' === $c[0] && '/v1/subscriptions/sub_1' === $c[1]))[0][2];
+        self::assertSame(['create_prorations', 'allow_incomplete'], [$change['proration_behavior'], $change['payment_behavior']]);
+        self::assertSame(500, $this->subscription('paid@mail.test')->plan?->monthly);
+    }
+
+    public function testOneEuroOrMoreIsChargedNow(): void
+    {
+        $this->due = 100;
+        $this->change(static function (Plan $p): void {
+            [$p->monthly, $p->stripeMonthly] = [500, 'price_new_m'];
+        });
+        $offer = $this->versions->offer('paid@mail.test') ?? throw new \LogicException();
+        self::assertSame(['seen', 'pay'], PlanVersions::required($offer));
+    }
+
+    public function testOnlyTheRestOfThePeriodIsCharged(): void
+    {
+        $now = new \DateTimeImmutable('2026-12-15 12:00');
+        // Half a month left of 3 € → 5 €: about 1 €, not 2 €.
+        self::assertEqualsWithDelta(100, PlanVersions::estimate(300, 500, 'month', $now->modify('+15 days 5 hours'), $now), 2);
+        self::assertSame(200, PlanVersions::estimate(300, 500, 'month', $now->modify('+31 days'), $now), 'Never more than the whole difference.');
+        self::assertSame(0, PlanVersions::estimate(300, 500, 'month', $now->modify('-1 day'), $now));
+        self::assertEqualsWithDelta(1000, PlanVersions::estimate(3000, 5000, 'year', $now->modify('+6 months'), $now), 15);
     }
 
     public function testALowerPriceIsTheNextPaymentWithNothingChargedNow(): void

@@ -1982,3 +1982,8 @@ People: אנשים
 "The payment of the difference failed. Check your card in Settings › Plan.": "תשלום ההפרש נכשל. בדקו את הכרטיס בהגדרות › תוכנית."
 "No plan to update.": "אין תוכנית לעדכון."
 "Notifications": "התראות"
+"Nothing to pay today.": "אין מה לשלם היום."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "ההפרש עבור הימים שנותרו עד {date}, ‏{amount}, קטן מכדי לחייב אותו בנפרד: הוא יתווסף לתשלום הבא שלך."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "ההפרש עבור הימים שנותרו עד {date}, כ־{amount}, קטן מכדי לחייב אותו בנפרד: הוא יתווסף לתשלום הבא שלך."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "מקובל עליי ש־{amount} יתווסף לתשלום הבא שלי ב־{date}, ושלאחר מכן אשלם {after} {per} במקום {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "מקובל עליי שכ־{amount} יתווסף לתשלום הבא שלי ב־{date}, ושלאחר מכן אשלם {after} {per} במקום {before}."

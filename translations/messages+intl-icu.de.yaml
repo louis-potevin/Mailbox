@@ -1982,3 +1982,8 @@ Addresses: Adressen
 "The payment of the difference failed. Check your card in Settings › Plan.": "Die Zahlung der Differenz ist fehlgeschlagen. Prüfen Sie Ihre Karte unter Einstellungen › Tarif."
 "No plan to update.": "Kein Tarif zu aktualisieren."
 "Notifications": "Benachrichtigungen"
+"Nothing to pay today.": "Heute ist nichts zu zahlen."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Die Differenz für die verbleibenden Tage bis zum {date}, {amount}, ist zu gering für eine eigene Abbuchung: Sie wird Ihrer nächsten Zahlung hinzugefügt."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Die Differenz für die verbleibenden Tage bis zum {date}, etwa {amount}, ist zu gering für eine eigene Abbuchung: Sie wird Ihrer nächsten Zahlung hinzugefügt."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Ich bin einverstanden, dass {amount} meiner nächsten Zahlung am {date} hinzugefügt wird und ich danach {after} {per} statt {before} zahle."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Ich bin einverstanden, dass etwa {amount} meiner nächsten Zahlung am {date} hinzugefügt wird und ich danach {after} {per} statt {before} zahle."

@@ -1982,3 +1982,8 @@ People: الأشخاص
 "The payment of the difference failed. Check your card in Settings › Plan.": "فشل دفع الفرق. تحقّق من بطاقتك في الإعدادات › الخطة."
 "No plan to update.": "لا توجد خطة لتحديثها."
 "Notifications": "الإشعارات"
+"Nothing to pay today.": "لا شيء للدفع اليوم."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "الفرق عن الأيام المتبقية حتى {date}، وهو {amount}، أصغر من أن يُخصم وحده: يُضاف إلى دفعتك التالية."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "الفرق عن الأيام المتبقية حتى {date}، وهو نحو {amount}، أصغر من أن يُخصم وحده: يُضاف إلى دفعتك التالية."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "أوافق على إضافة {amount} إلى دفعتي التالية في {date}، ثم دفع {after} {per} بدلًا من {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "أوافق على إضافة نحو {amount} إلى دفعتي التالية في {date}، ثم دفع {after} {per} بدلًا من {before}."

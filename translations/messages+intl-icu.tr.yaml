@@ -1982,3 +1982,8 @@ Logo: Logo
 "The payment of the difference failed. Check your card in Settings › Plan.": "Farkın ödemesi başarısız oldu. Kartınızı Ayarlar › Plan bölümünden kontrol edin."
 "No plan to update.": "Güncellenecek plan yok."
 "Notifications": "Bildirimler"
+"Nothing to pay today.": "Bugün ödenecek bir şey yok."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "{date} tarihine kadar kalan günlerin farkı olan {amount}, tek başına tahsil edilemeyecek kadar küçük: bir sonraki ödemenize eklenir."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "{date} tarihine kadar kalan günlerin farkı olan yaklaşık {amount}, tek başına tahsil edilemeyecek kadar küçük: bir sonraki ödemenize eklenir."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "{amount} tutarının {date} tarihindeki bir sonraki ödememe eklenmesini ve ardından {before} yerine {after} {per} ödemeyi kabul ediyorum."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Yaklaşık {amount} tutarının {date} tarihindeki bir sonraki ödememe eklenmesini ve ardından {before} yerine {after} {per} ödemeyi kabul ediyorum."

@@ -23,6 +23,13 @@ use Doctrine\ORM\EntityManagerInterface;
 final readonly class PlanVersions
 {
     /** Option => whether more is better (false: fewer minutes between checks is better). */
+    /**
+     * Below this (in cents), the difference is not charged at once: a card
+     * payment of a few cents costs more than it brings, and Stripe refuses
+     * charges under 0.50 €. It is added to the next payment instead.
+     */
+    public const int SMALLEST_CHARGE = 100;
+
     public const array OPTIONS = [
         'quotaMb' => true, 'aliases' => true, 'spaces' => true, 'transfers' => true, 'receiveMinutes' => false, 'filters' => true,
         'sendPerHour' => true, 'api' => true, 'apiPerHour' => true, 'apiPerDay' => true, 'apiPerMonth' => true, 'beta' => true,
@@ -97,7 +104,11 @@ final readonly class PlanVersions
      * What taking the plan as it is now would change for an account, or null
      * when it has the plan as it is (or no plan to update).
      *
-     * @return array{from: Plan, to: Plan, interval: string, paid: bool, options: list<array{field: string, before: int|bool, after: int|bool, better: bool}>, less: bool, before: int, after: int, now: int|null, exact: bool, next: \DateTimeImmutable|null, terms: string}|null
+     * "now" is the difference for the days left in the period (Stripe
+     * prorates to the second); "later" when it is too small to charge alone
+     * and goes with the next payment.
+     *
+     * @return array{from: Plan, to: Plan, interval: string, paid: bool, options: list<array{field: string, before: int|bool, after: int|bool, better: bool}>, less: bool, before: int, after: int, now: int|null, exact: bool, later: bool, next: \DateTimeImmutable|null, terms: string}|null
      */
     public function offer(string $owner): ?array
     {
@@ -127,7 +138,7 @@ final readonly class PlanVersions
         return [
             'from' => $from, 'to' => $to, 'interval' => $interval, 'paid' => $paid,
             'options' => $options, 'less' => array_any($options, static fn (array $o): bool => !$o['better']),
-            'before' => $before, 'after' => $after, 'now' => $now, 'exact' => $exact, 'next' => $subscription->periodEnd,
+            'before' => $before, 'after' => $after, 'now' => $now, 'exact' => $exact, 'later' => null !== $now && $now < self::SMALLEST_CHARGE, 'next' => $subscription->periodEnd,
             'terms' => self::fingerprint($from, $to, $interval),
         ];
     }
@@ -135,7 +146,11 @@ final readonly class PlanVersions
     /**
      * The confirmations the person must give for this change, by name.
      *
-     * @param array{paid: bool, before: int, after: int, less: bool} $offer
+     * A difference charged now and one added to the next payment are not the
+     * same agreement: each has its own box, so a page shown before the
+     * amount crossed the limit cannot be used to agree to the other.
+     *
+     * @param array{paid: bool, before: int, after: int, less: bool, later: bool} $offer
      *
      * @return list<string>
      */
@@ -144,7 +159,8 @@ final readonly class PlanVersions
         return array_keys(array_filter([
             'seen' => true,
             'less' => $offer['less'],
-            'pay' => $offer['paid'] && $offer['after'] > $offer['before'],
+            'pay' => $offer['paid'] && $offer['after'] > $offer['before'] && !$offer['later'],
+            'later' => $offer['paid'] && $offer['after'] > $offer['before'] && $offer['later'],
             'price' => $offer['paid'] && $offer['after'] < $offer['before'],
         ]));
     }
@@ -178,7 +194,7 @@ final readonly class PlanVersions
 
             return null;
         }
-        $page = $this->billing->changePrice($owner, $to, substr($terms, 0, 24).'-'.substr(hash('sha256', $owner), 0, 16));
+        $page = $this->billing->changePrice($owner, $to, substr($terms, 0, 24).'-'.substr(hash('sha256', $owner), 0, 16), $offer['later']);
         if (null === $page) {
             $this->answer($owner, $offer['from'], 'updated');
         }

@@ -1975,3 +1975,8 @@
 "Version {n}": "Version {n}"
 "Earlier version": "Version précédente"
 "{n, plural, =0 {nobody keeps it} one {kept by # account} other {kept by # accounts}}": "{n, plural, =0 {personne ne la garde} one {gardée par # compte} other {gardée par # comptes}}"
+"Nothing to pay today.": "Rien à payer aujourd’hui."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "La différence pour les jours restants jusqu’au {date}, {amount}, est trop faible pour être prélevée seule : elle est ajoutée à votre prochain paiement."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "La différence pour les jours restants jusqu’au {date}, environ {amount}, est trop faible pour être prélevée seule : elle est ajoutée à votre prochain paiement."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "J’accepte que {amount} soit ajouté à mon prochain paiement, le {date}, puis de payer {after} {per} au lieu de {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "J’accepte qu’environ {amount} soit ajouté à mon prochain paiement, le {date}, puis de payer {after} {per} au lieu de {before}."

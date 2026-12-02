@@ -1982,3 +1982,8 @@ Logo: Logotyp
 "The payment of the difference failed. Check your card in Settings › Plan.": "Betalningen av mellanskillnaden misslyckades. Kontrollera ditt kort under Inställningar › Abonnemang."
 "No plan to update.": "Inget abonnemang att uppdatera."
 "Notifications": "Aviseringar"
+"Nothing to pay today.": "Inget att betala i dag."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Skillnaden för de återstående dagarna till {date}, {amount}, är för liten för att dras separat: den läggs till din nästa betalning."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Skillnaden för de återstående dagarna till {date}, cirka {amount}, är för liten för att dras separat: den läggs till din nästa betalning."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Jag godkänner att {amount} läggs till min nästa betalning den {date} och att jag sedan betalar {after} {per} i stället för {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Jag godkänner att cirka {amount} läggs till min nästa betalning den {date} och att jag sedan betalar {after} {per} i stället för {before}."

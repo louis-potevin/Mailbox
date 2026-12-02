@@ -53,6 +53,9 @@
         <h2>{{ 'What you pay'|trans }}</h2>
         {% if not o.paid %}
             <p>{{ 'Your plan is offered by the people who run this service: nothing to pay.'|trans }}</p>
+        {% elseif o.after > o.before and o.later %}
+            <p><strong>{{ 'Nothing to pay today.'|trans }}</strong> {{ (o.exact ? 'The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.' : 'The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.')|trans({date: date, amount: o.now|price}) }}</p>
+            <p>{{ 'Then {after} {per} instead of {before}, from {date}.'|trans({after: o.after|price, before: o.before|price, per: per, date: date}) }}</p>
         {% elseif o.after > o.before %}
             <p><strong>{{ (o.exact ? 'Today: {amount}' : 'Today: about {amount}')|trans({amount: o.now|price}) }}</strong> — {{ 'the difference for the days left until {date}. It is paid before the update: if the payment fails, nothing changes.'|trans({date: date}) }}</p>
             <p>{{ 'Then {after} {per} instead of {before}, from {date}.'|trans({after: o.after|price, before: o.before|price, per: per, date: date}) }}</p>
@@ -72,6 +75,7 @@
                 seen: 'I have read every change to my plan listed above.'|trans,
                 less: 'I understand that some options become lower than in my current plan (marked in red).'|trans,
                 pay: (o.exact ? 'I agree to pay {amount} now, then {after} {per} from {date}.' : 'I agree to pay about {amount} now, then {after} {per} from {date}.')|trans({amount: (o.now ?? 0)|price, after: o.after|price, per: per, date: date}),
+                later: (o.exact ? 'I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.' : 'I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.')|trans({amount: (o.now ?? 0)|price, after: o.after|price, before: o.before|price, per: per, date: date}),
                 price: 'I understand that from {date} I will pay {after} {per} instead of {before}.'|trans({date: date, after: o.after|price, before: o.before|price, per: per}),
             } %}
             {% for key in required %}
@@ -79,7 +83,7 @@
             {% endfor %}
         </fieldset>
         <div class="form__actions">
-            <button class="button button--primary">{{ (o.paid and o.after > o.before ? 'Pay the difference and update' : 'Update my plan')|trans }}</button>
+            <button class="button button--primary">{{ (o.paid and o.after > o.before and not o.later ? 'Pay the difference and update' : 'Update my plan')|trans }}</button>
             <a class="button button--ghost" href="{{ path('app_settings_plan') }}">{{ 'Not now'|trans }}</a>
         </div>
     </form>

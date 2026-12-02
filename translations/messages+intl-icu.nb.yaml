@@ -1982,3 +1982,8 @@ Logo: Logo
 "The payment of the difference failed. Check your card in Settings › Plan.": "Betalingen av differansen mislyktes. Sjekk kortet ditt under Innstillinger › Plan."
 "No plan to update.": "Ingen plan å oppdatere."
 "Notifications": "Varsler"
+"Nothing to pay today.": "Ingenting å betale i dag."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Differansen for de gjenværende dagene til {date}, {amount}, er for liten til å trekkes alene: den legges til neste betaling."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Differansen for de gjenværende dagene til {date}, omtrent {amount}, er for liten til å trekkes alene: den legges til neste betaling."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Jeg godtar at {amount} legges til min neste betaling {date}, og at jeg deretter betaler {after} {per} i stedet for {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Jeg godtar at omtrent {amount} legges til min neste betaling {date}, og at jeg deretter betaler {after} {per} i stedet for {before}."

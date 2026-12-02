@@ -1982,3 +1982,8 @@ Logo: Logo
 "The payment of the difference failed. Check your card in Settings › Plan.": "Erotuksen maksu epäonnistui. Tarkista korttisi kohdassa Asetukset › Paketti."
 "No plan to update.": "Ei päivitettävää pakettia."
 "Notifications": "Ilmoitukset"
+"Nothing to pay today.": "Tänään ei maksettavaa."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Erotus jäljellä olevilta päiviltä {date} asti, {amount}, on liian pieni veloitettavaksi erikseen: se lisätään seuraavaan maksuusi."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Erotus jäljellä olevilta päiviltä {date} asti, noin {amount}, on liian pieni veloitettavaksi erikseen: se lisätään seuraavaan maksuusi."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Hyväksyn, että {amount} lisätään seuraavaan maksuuni {date} ja että maksan sen jälkeen {after} {per} hinnan {before} sijaan."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Hyväksyn, että noin {amount} lisätään seuraavaan maksuuni {date} ja että maksan sen jälkeen {after} {per} hinnan {before} sijaan."

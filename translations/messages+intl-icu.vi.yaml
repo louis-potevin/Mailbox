@@ -1981,3 +1981,8 @@ Importing…: 'Đang nhập…'
 "Version {n}": "Phiên bản {n}"
 "Earlier version": "Phiên bản trước"
 "{n, plural, =0 {nobody keeps it} one {kept by # account} other {kept by # accounts}}": "{n, plural, =0 {không ai giữ} other {# tài khoản đang giữ}}"
+"Nothing to pay today.": "Hôm nay không phải trả gì."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Phần chênh lệch cho những ngày còn lại đến {date}, {amount}, quá nhỏ để thu riêng: khoản này được cộng vào lần thanh toán tiếp theo của bạn."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Phần chênh lệch cho những ngày còn lại đến {date}, khoảng {amount}, quá nhỏ để thu riêng: khoản này được cộng vào lần thanh toán tiếp theo của bạn."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Tôi đồng ý cộng {amount} vào lần thanh toán tiếp theo ngày {date}, sau đó trả {after} {per} thay vì {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Tôi đồng ý cộng khoảng {amount} vào lần thanh toán tiếp theo ngày {date}, sau đó trả {after} {per} thay vì {before}."

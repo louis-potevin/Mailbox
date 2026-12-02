@@ -152,9 +152,11 @@ final readonly class Billing
 
     /**
      * Moves a paid subscription to the price of another plan. A higher price
-     * is charged now for the rest of the period, and the change only happens
-     * once it is paid (Stripe's "pending" updates); a lower one is simply
-     * what the next payment will be.
+     * is charged now for what is left of the period only, and the change
+     * happens once it is paid (Stripe's "pending" updates); when that share
+     * is too small to charge alone ($later), it is added to the next payment
+     * and the change is made at once. A lower price is simply what the next
+     * payment will be.
      *
      * @return string|null a page of Stripe where the difference is paid, when
      *                     the card needs the person (3-D Secure), or null
@@ -162,7 +164,7 @@ final readonly class Billing
      *
      * @throws StripeException
      */
-    public function changePrice(string $owner, Plan $to, string $key): ?string
+    public function changePrice(string $owner, Plan $to, string $key, bool $later = false): ?string
     {
         $subscription = $this->paid($owner);
         $from = $subscription->plan ?? throw new StripeException('No subscription.');
@@ -171,14 +173,15 @@ final readonly class Billing
             throw new StripeException('This plan cannot be bought.');
         }
         $more = $to->price($subscription->interval) > $from->price($subscription->interval);
+        $now = $more && !$later;
         $data = $this->stripe->post('/v1/subscriptions/'.$subscription->subscriptionId, [
             'items' => [['id' => $this->item($subscription), 'price' => $price]],
-            'proration_behavior' => $more ? 'always_invoice' : 'none',
-            'payment_behavior' => $more ? 'pending_if_incomplete' : 'allow_incomplete',
+            'proration_behavior' => $now ? 'always_invoice' : ($more ? 'create_prorations' : 'none'),
+            'payment_behavior' => $now ? 'pending_if_incomplete' : 'allow_incomplete',
             'expand' => ['latest_invoice'],
             'metadata' => ['plan_update' => (string) $to->id],
         ], 'plan-update-'.$key);
-        if ($more && \is_array($data['pending_update'] ?? null)) {
+        if ($now && \is_array($data['pending_update'] ?? null)) {
             $url = $data['latest_invoice']['hosted_invoice_url'] ?? null;
             $this->audit->record('billing.plan_update_pending', $owner, ['plan' => $to->name]);
 

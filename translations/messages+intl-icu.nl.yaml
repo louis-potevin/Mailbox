@@ -1982,3 +1982,8 @@ Addresses: Adressen
 "The payment of the difference failed. Check your card in Settings › Plan.": "De betaling van het verschil is mislukt. Controleer je kaart via Instellingen › Abonnement."
 "No plan to update.": "Geen abonnement om bij te werken."
 "Notifications": "Meldingen"
+"Nothing to pay today.": "Vandaag niets te betalen."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Het verschil voor de resterende dagen tot {date}, {amount}, is te klein om apart af te schrijven: het wordt bij je volgende betaling opgeteld."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Het verschil voor de resterende dagen tot {date}, ongeveer {amount}, is te klein om apart af te schrijven: het wordt bij je volgende betaling opgeteld."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Ik ga ermee akkoord dat {amount} bij mijn volgende betaling op {date} wordt opgeteld en dat ik daarna {after} {per} betaal in plaats van {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Ik ga ermee akkoord dat ongeveer {amount} bij mijn volgende betaling op {date} wordt opgeteld en dat ik daarna {after} {per} betaal in plaats van {before}."

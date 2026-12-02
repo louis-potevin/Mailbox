@@ -1981,3 +1981,8 @@ Importing…: Εισαγωγή…
 "The payment of the difference failed. Check your card in Settings › Plan.": "Η πληρωμή της διαφοράς απέτυχε. Ελέγξτε την κάρτα σας στις Ρυθμίσεις › Πλάνο."
 "No plan to update.": "Κανένα πλάνο για ενημέρωση."
 "Notifications": "Ειδοποιήσεις"
+"Nothing to pay today.": "Τίποτα για πληρωμή σήμερα."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Η διαφορά για τις μέρες που απομένουν έως τις {date}, {amount}, είναι πολύ μικρή για να χρεωθεί χωριστά: προστίθεται στην επόμενη πληρωμή σας."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Η διαφορά για τις μέρες που απομένουν έως τις {date}, περίπου {amount}, είναι πολύ μικρή για να χρεωθεί χωριστά: προστίθεται στην επόμενη πληρωμή σας."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Συμφωνώ να προστεθεί {amount} στην επόμενη πληρωμή μου στις {date} και έπειτα να πληρώνω {after} {per} αντί για {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Συμφωνώ να προστεθεί περίπου {amount} στην επόμενη πληρωμή μου στις {date} και έπειτα να πληρώνω {after} {per} αντί για {before}."

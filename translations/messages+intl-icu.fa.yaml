@@ -1982,3 +1982,8 @@ People: افراد
 "The payment of the difference failed. Check your card in Settings › Plan.": "پرداخت مابه‌التفاوت ناموفق بود. کارتتان را در تنظیمات › طرح بررسی کنید."
 "No plan to update.": "طرحی برای به‌روزرسانی نیست."
 "Notifications": "اعلان‌ها"
+"Nothing to pay today.": "امروز چیزی برای پرداخت نیست."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "تفاوت برای روزهای باقی‌مانده تا {date}، یعنی {amount}، کمتر از آن است که جداگانه دریافت شود: به پرداخت بعدی شما افزوده می‌شود."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "تفاوت برای روزهای باقی‌مانده تا {date}، یعنی حدود {amount}، کمتر از آن است که جداگانه دریافت شود: به پرداخت بعدی شما افزوده می‌شود."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "می‌پذیرم که {amount} به پرداخت بعدی من در {date} افزوده شود و پس از آن به‌جای {before}، {after} {per} بپردازم."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "می‌پذیرم که حدود {amount} به پرداخت بعدی من در {date} افزوده شود و پس از آن به‌جای {before}، {after} {per} بپردازم."

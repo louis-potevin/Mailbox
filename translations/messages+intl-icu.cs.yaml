@@ -1982,3 +1982,8 @@ Logo: Logo
 "The payment of the difference failed. Check your card in Settings › Plan.": "Platba rozdílu se nezdařila. Zkontrolujte svou kartu v Nastavení › Tarif."
 "No plan to update.": "Žádný tarif k aktualizaci."
 "Notifications": "Oznámení"
+"Nothing to pay today.": "Dnes nic neplatíte."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Rozdíl za zbývající dny do {date}, {amount}, je příliš malý na samostatnou platbu: přičte se k vaší příští platbě."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Rozdíl za zbývající dny do {date}, přibližně {amount}, je příliš malý na samostatnou platbu: přičte se k vaší příští platbě."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Souhlasím, že se {amount} přičte k mé příští platbě {date} a že poté budu platit {after} {per} místo {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Souhlasím, že se přibližně {amount} přičte k mé příští platbě {date} a že poté budu platit {after} {per} místo {before}."

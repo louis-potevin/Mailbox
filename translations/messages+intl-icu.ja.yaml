@@ -1982,3 +1982,8 @@ Addresses: アドレス
 "Version {n}": "バージョン {n}"
 "Earlier version": "以前のバージョン"
 "{n, plural, =0 {nobody keeps it} one {kept by # account} other {kept by # accounts}}": "{n, plural, =0 {利用中のアカウントなし} other {# 件のアカウントが利用中}}"
+"Nothing to pay today.": "本日のお支払いはありません。"
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "{date} までの残り日数分の差額 {amount} は単独で請求するには少額のため、次回のお支払いに加算されます。"
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "{date} までの残り日数分の差額 約 {amount} は単独で請求するには少額のため、次回のお支払いに加算されます。"
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "{amount} が {date} の次回のお支払いに加算され、その後は {before} ではなく{per} {after} を支払うことに同意します。"
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "約 {amount} が {date} の次回のお支払いに加算され、その後は {before} ではなく{per} {after} を支払うことに同意します。"

@@ -1981,3 +1981,8 @@ Importing…: Mengimpor…
 "Version {n}": "Versi {n}"
 "Earlier version": "Versi sebelumnya"
 "{n, plural, =0 {nobody keeps it} one {kept by # account} other {kept by # accounts}}": "{n, plural, =0 {tidak ada yang mempertahankan} other {dipertahankan oleh # akun}}"
+"Nothing to pay today.": "Tidak ada yang perlu dibayar hari ini."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Selisih untuk sisa hari hingga {date}, {amount}, terlalu kecil untuk ditagih tersendiri: selisih ini ditambahkan ke pembayaran Anda berikutnya."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Selisih untuk sisa hari hingga {date}, sekitar {amount}, terlalu kecil untuk ditagih tersendiri: selisih ini ditambahkan ke pembayaran Anda berikutnya."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Saya setuju {amount} ditambahkan ke pembayaran saya berikutnya pada {date}, lalu membayar {after} {per} sebagai ganti {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Saya setuju sekitar {amount} ditambahkan ke pembayaran saya berikutnya pada {date}, lalu membayar {after} {per} sebagai ganti {before}."

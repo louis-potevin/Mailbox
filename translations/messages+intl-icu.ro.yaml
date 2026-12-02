@@ -1981,3 +1981,8 @@ Importing…: 'Se importă…'
 "The payment of the difference failed. Check your card in Settings › Plan.": "Plata diferenței nu a reușit. Verifică-ți cardul în Setări › Plan."
 "No plan to update.": "Niciun plan de actualizat."
 "Notifications": "Notificări"
+"Nothing to pay today.": "Nimic de plătit azi."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "Diferența pentru zilele rămase până pe {date}, {amount}, e prea mică pentru a fi încasată separat: se adaugă la următoarea ta plată."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "Diferența pentru zilele rămase până pe {date}, aproximativ {amount}, e prea mică pentru a fi încasată separat: se adaugă la următoarea ta plată."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Sunt de acord ca {amount} să fie adăugat la următoarea mea plată, pe {date}, iar apoi să plătesc {after} {per} în loc de {before}."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "Sunt de acord ca aproximativ {amount} să fie adăugat la următoarea mea plată, pe {date}, iar apoi să plătesc {after} {per} în loc de {before}."

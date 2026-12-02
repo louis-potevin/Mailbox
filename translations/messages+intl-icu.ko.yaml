@@ -1982,3 +1982,8 @@ Logo: 로고
 "Version {n}": "버전 {n}"
 "Earlier version": "이전 버전"
 "{n, plural, =0 {nobody keeps it} one {kept by # account} other {kept by # accounts}}": "{n, plural, =0 {유지 중인 계정 없음} other {# 개 계정이 유지 중}}"
+"Nothing to pay today.": "오늘 결제할 금액이 없습니다."
+"The difference for the days left until {date}, {amount}, is too small to be charged alone: it is added to your next payment.": "{date}까지 남은 기간의 차액 {amount}은(는) 따로 청구하기에는 너무 적어 다음 결제에 합산됩니다."
+"The difference for the days left until {date}, about {amount}, is too small to be charged alone: it is added to your next payment.": "{date}까지 남은 기간의 차액 약 {amount}은(는) 따로 청구하기에는 너무 적어 다음 결제에 합산됩니다."
+"I agree that {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "{amount}이(가) {date} 다음 결제에 합산되고, 이후 {before} 대신 {per} {after}을(를) 내는 데 동의합니다."
+"I agree that about {amount} is added to my next payment on {date}, and that I then pay {after} {per} instead of {before}.": "약 {amount}이(가) {date} 다음 결제에 합산되고, 이후 {before} 대신 {per} {after}을(를) 내는 데 동의합니다."
