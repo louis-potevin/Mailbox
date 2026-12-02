@@ -82,6 +82,9 @@ final class SettingsController extends AbstractController
             $settings->setDensity($payload->getString('density', $settings->getDensity()));
             $settings->setTextSize($payload->getString('text_size', $settings->getTextSize()));
             $settings->setReadingPane($payload->getString('reading_pane', $settings->getReadingPane()));
+            if ($payload->has('seasonal_sent')) {
+                $settings->seasonalDecor = $payload->getBoolean('seasonal_decor');
+            }
             // A theme must exist for this user and match the slot's scheme.
             foreach (['light_theme' => Scheme::Light, 'dark_theme' => Scheme::Dark] as $field => $scheme) {
                 $id = $payload->getString($field);

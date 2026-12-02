@@ -1,0 +1,32 @@
+{% extends 'admin/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
+{% import 'events/_art.html.twig' as art %}
+
+{% block title %}{{ 'Special events'|trans }} · {{ parent() }}{% endblock %}
+
+{% block admin %}
+    <header class="page__head"><p class="breadcrumb"><a href="{{ path('app_admin_events') }}">{{ 'Special events'|trans }}</a></p><h1>{{ constant('App\\Seasonal\\Seasons::NAMES')[event.theme]|trans }}</h1></header>
+    <form class="form" method="post" action="{{ app.request.requestUri }}" data-controller="event-days" data-event-days-usual-value="{{ usual|json_encode }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+        <section class="setting">
+            <div class="field"><label for="theme">{{ 'Decoration'|trans }}</label>
+                <select class="input" id="theme" name="theme" data-action="event-days#usualDays">{% for t in themes %}<option value="{{ t }}" {{ event.theme == t ? 'selected' }}>{{ constant('App\\Seasonal\\Seasons::NAMES')[t]|trans }}</option>{% endfor %}</select></div>
+            <div class="field-grid">
+                <div class="field"><label for="starts">{{ 'First day'|trans }}</label><input class="input" type="date" id="starts" name="starts" value="{{ event.starts|date('Y-m-d') }}" required data-event-days-target="starts"></div>
+                <div class="field"><label for="ends">{{ 'Last day (included)'|trans }}</label><input class="input" type="date" id="ends" name="ends" value="{{ event.ends|date('Y-m-d') }}" required data-event-days-target="ends"></div>
+            </div>
+            {{ forms.error(errors, 'days') }}
+        </section>
+        <section class="setting">
+            <h2>{{ 'Banner'|trans }}</h2>
+            <div class="field"><label for="title">{{ 'Title'|trans }}</label><input class="input" id="title" name="title" value="{{ event.title }}" maxlength="80" placeholder="{{ constant('App\\Seasonal\\Seasons::TITLES')[event.theme]|trans }}">{{ forms.error(errors, 'title') }}<p class="field__help">{{ 'Empty: the usual words, in the language of each reader. What you write is shown as it is, in every language.'|trans }}</p></div>
+            <div class="field"><label for="text">{{ 'Text (optional)'|trans }}</label><textarea class="input" id="text" name="text" rows="2" maxlength="240">{{ event.text }}</textarea>{{ forms.error(errors, 'text') }}</div>
+            <div class="field-grid">
+                <div class="field"><label for="link">{{ 'Link (optional)'|trans }}</label><input class="input" id="link" name="link" value="{{ event.link }}" maxlength="500" placeholder="/pricing · https://…" spellcheck="false">{{ forms.error(errors, 'link') }}</div>
+                <div class="field"><label for="link_label">{{ 'Text of the button'|trans }}</label><input class="input" id="link_label" name="link_label" value="{{ event.linkLabel }}" maxlength="40" placeholder="{{ 'Learn more'|trans }}">{{ forms.error(errors, 'link_label') }}</div>
+            </div>
+            <p class="field__help">{{ 'To go with a discount, set it on the plan (Plans › the plan › Occasional discount) for the same days, and link to /pricing.'|trans }}</p>
+        </section>
+        <div class="form__actions"><button class="button button--primary">{{ 'Save'|trans }}</button><a class="button button--ghost" href="{{ path('app_admin_events') }}">{{ 'Cancel'|trans }}</a></div>
+    </form>
+{% endblock %}

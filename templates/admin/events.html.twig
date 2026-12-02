@@ -1,0 +1,46 @@
+{% extends 'admin/_layout.html.twig' %}
+{% import 'events/_art.html.twig' as art %}
+
+{% block title %}{{ 'Special events'|trans }} · {{ parent() }}{% endblock %}
+
+{% block admin %}
+    <header class="page__head"><h1>{{ 'Special events'|trans }}</h1><p class="page__intro">{{ 'Between its first and its last day, an event dresses up the site and the mailbox: its colours, its drawing and its banner. Everyone can turn decorations off in Settings › Appearance.'|trans }}</p></header>
+
+    <section class="setting">
+        <h2>{{ 'Add an event'|trans }}</h2>
+        <div class="event-themes">
+            {% for theme, days in themes %}
+                <article class="event-theme" data-theme-event="{{ theme }}">
+                    <div class="event-theme__art">{{ art.art(theme, 'event-art event-art--card') }}</div>
+                    <div class="event-theme__main">
+                        <h3>{{ constant('App\\Seasonal\\Seasons::NAMES')[theme]|trans }}</h3>
+                        <p class="item__meta">{{ '{from} – {to}'|trans({from: days[0]|format_date('medium'), to: days[1]|format_date('medium')}) }}</p>
+                        <div class="actions-line">
+                            <a class="button button--small button--primary" href="{{ path('app_admin_event_new', {theme: theme}) }}">{{ 'Plan it'|trans }}</a>
+                            <form method="post" action="{{ path('app_admin_event_preview') }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><input type="hidden" name="theme" value="{{ preview == theme ? '' : theme }}"><button class="button button--small {{ preview == theme ? 'button--ghost' }}" aria-pressed="{{ preview == theme ? 'true' : 'false' }}">{{ ux_icon(preview == theme ? 'lucide:eye-off' : 'lucide:eye', {class: 'icon'}) }} {{ (preview == theme ? 'Stop trying' : 'Try it')|trans }}</button></form>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        <p class="field__help">{{ '“Try it” dresses up the site for you alone, until you stop.'|trans }}</p>
+    </section>
+
+    <section class="setting">
+        <h2>{{ 'Planned'|trans }}</h2>
+        <ul class="item-list">
+            {% for e in events %}
+                {% set over = e.ends|date('Y-m-d') < today|date('Y-m-d') %}
+                <li class="item">{{ art.badge(e.theme) }}
+                    <div class="item__main"><strong>{{ e.title ?: constant('App\\Seasonal\\Seasons::TITLES')[e.theme]|trans }}</strong>
+                        <span class="item__meta">{{ constant('App\\Seasonal\\Seasons::NAMES')[e.theme]|trans }} · {{ '{from} – {to}'|trans({from: e.starts|format_date('medium'), to: e.ends|format_date('medium')}) }}
+                            {% if running and running.id == e.id %} · <span class="tag tag--success">{{ 'Running'|trans }}</span>{% elseif e.isOn(today) %} · <span class="tag">{{ 'Hidden by another event'|trans }}</span>{% elseif over %} · {{ 'Over'|trans }}{% endif %}</span></div>
+                    <a class="button button--small button--ghost" href="{{ path('app_admin_event', {id: e.id}) }}">{{ 'Change'|trans }}</a>
+                    <form method="post" action="{{ path('app_admin_event_delete', {id: e.id}) }}" data-turbo-confirm="{{ 'Delete this event?'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><button class="button button--small button--ghost">{{ 'Delete'|trans }}</button></form>
+                </li>
+            {% else %}
+                <li class="item"><div class="item__main"><span class="item__meta">{{ 'No event planned.'|trans }}</span></div></li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

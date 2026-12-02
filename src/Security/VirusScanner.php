@@ -21,11 +21,15 @@ final class VirusScanner
     /** A verdict on the same bytes is reused for this long. */
     private const int REMEMBER = 3600;
 
+    /** Where clamd listens; empty: no scanner (MAILBOX_CLAMD unset or empty gives null). */
+    private readonly string $address;
+
     public function __construct(
-        #[Autowire(param: 'mailbox.clamd')] private readonly string $address,
+        #[Autowire(param: 'mailbox.clamd')] ?string $address,
         private readonly CacheInterface $cache,
         private readonly LoggerInterface $logger,
     ) {
+        $this->address = $address ?? '';
     }
 
     public function enabled(): bool

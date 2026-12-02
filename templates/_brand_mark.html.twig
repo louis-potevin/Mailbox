@@ -4,3 +4,4 @@
 {%- else -%}
 {{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }}
 {%- endif -%}
+{%- if site_event() -%}{% import 'events/_art.html.twig' as event_art %}{{ event_art.badge(site_event().theme) }}{%- endif -%}

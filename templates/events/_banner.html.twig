@@ -1,0 +1,27 @@
+{# The banner of the special event. "size": "site" (pages for visitors, with
+   the drawing) or "bar" (a line at the top of the mailbox). #}
+{% import 'events/_art.html.twig' as art %}
+{% set ev = site_event() %}
+{% if ev and not ev.closed %}
+    {% set size = size|default('site') %}
+    <aside class="event-{{ size }}" data-theme-event="{{ ev.theme }}" data-controller="event-banner" data-event-banner-key-value="{{ ev.key }}" aria-label="{{ ev.title }}">
+        {% if size == 'site' %}
+            <div class="event-site__inner">
+                <div class="event-site__text">
+                    <p class="event-site__title" dir="auto">{{ ev.title }}</p>
+                    {% if ev.text %}<p class="event-site__body" dir="auto">{{ ev.text }}</p>{% endif %}
+                    {% if ev.link %}<a class="button event-button" href="{{ ev.link }}" {% if ev.link starts with 'https://' %}target="_blank" rel="noopener noreferrer"{% endif %} dir="auto">{{ ev.label }}</a>{% endif %}
+                </div>
+                {{ art.art(ev.theme, 'event-art') }}
+            </div>
+            {% if ev.theme == 'christmas' %}<div class="event-snow" aria-hidden="true">{% for i in 1..14 %}<i></i>{% endfor %}</div>{% endif %}
+            {% if ev.theme in ['newyear', 'blackfriday'] %}<div class="event-twinkle" aria-hidden="true">{% for i in 1..8 %}<i></i>{% endfor %}</div>{% endif %}
+        {% else %}
+            {{ art.badge(ev.theme) }}
+            <p class="event-bar__text" dir="auto"><strong>{{ ev.title }}</strong>{% if ev.text %} <span>{{ ev.text }}</span>{% endif %}</p>
+            {% if ev.link %}<a class="event-bar__link" href="{{ ev.link }}" {% if ev.link starts with 'https://' %}target="_blank" rel="noopener noreferrer"{% endif %} dir="auto">{{ ev.label }}</a>{% endif %}
+        {% endif %}
+        {% if ev.preview %}<span class="event-preview">{{ 'Preview: only you see it'|trans }}</span>
+        {% else %}<button type="button" class="event-close" data-action="event-banner#close" title="{{ 'Close'|trans }}" aria-label="{{ 'Close'|trans }}">{{ ux_icon('lucide:x', {class: 'icon'}) }}</button>{% endif %}
+    </aside>
+{% endif %}

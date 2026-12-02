@@ -1,4 +1,5 @@
 {% extends 'settings/_layout.html.twig' %}
+{% import '_forms.html.twig' as forms %}
 
 {% block title %}{{ 'Appearance'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
 
@@ -90,6 +91,11 @@
                     </label>
                 {% endfor %}
             </div>
+        </section>
+
+        <section class="setting">
+            <input type="hidden" name="seasonal_sent" value="1">
+            {{ forms.toggle('seasonal_decor', 'Decorations of special events', settings.seasonalDecor, 'Christmas, Halloween, Black Friday…: their colours and their banner, while they last.') }}
         </section>
 
         <noscript><button class="button button--primary" type="submit">{{ 'Save'|trans }}</button></noscript>

@@ -308,3 +308,4 @@
 "Your discount “{label}” stays with the new version: the prices shown include it.": "Your discount “{label}” stays with the new version: the prices shown include it."
 "You already paid the higher price until {date}: the days left, {amount}, are taken off your next payment.": "You already paid the higher price until {date}: the days left, {amount}, are taken off your next payment."
 "You already paid the higher price until {date}: the days left, about {amount}, are taken off your next payment.": "You already paid the higher price until {date}: the days left, about {amount}, are taken off your next payment."
+"{from} – {to}": "{from} – {to}"

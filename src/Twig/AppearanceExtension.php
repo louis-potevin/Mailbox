@@ -9,12 +9,13 @@ use App\Repository\UserSettingsRepository;
 use App\Security\ContentSecurityPolicy;
 use App\Security\MailUser;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Contracts\Service\ResetInterface;
 use Twig\Attribute\AsTwigFunction;
 
 /**
  * Gives templates the appearance settings of the current user.
  */
-final class AppearanceExtension
+final class AppearanceExtension implements ResetInterface
 {
     private ?UserSettings $settings = null;
 
@@ -23,6 +24,11 @@ final class AppearanceExtension
         private readonly UserSettingsRepository $repository,
         private readonly ContentSecurityPolicy $csp,
     ) {
+    }
+
+    public function reset(): void
+    {
+        $this->settings = null;
     }
 
     #[AsTwigFunction('csp_nonce')]

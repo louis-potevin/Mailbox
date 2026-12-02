@@ -8,15 +8,21 @@ use App\Entity\Notification;
 use App\Repository\NotificationRepository;
 use App\Security\MailUser;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Contracts\Service\ResetInterface;
 use Twig\Attribute\AsTwigFunction;
 
-final class NotificationExtension
+final class NotificationExtension implements ResetInterface
 {
     /** @var array<string, int> */
     private array $counts = [];
 
     public function __construct(private readonly Security $security, private readonly NotificationRepository $notifications)
     {
+    }
+
+    public function reset(): void
+    {
+        $this->counts = [];
     }
 
     #[AsTwigFunction('unread_notifications')]

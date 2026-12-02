@@ -1372,3 +1372,22 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
 .plan__promo { margin: 0; line-height: 1.5; }
 .plan__promo small { color: var(--mb-text-muted); }
 .plan s.muted, .plan__choice s.muted { font-weight: 400; }
+
+/* Administration › Special events */
+.event-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 12px; }
+.event-theme { display: grid; border: 1px solid var(--mb-border); border-radius: var(--mb-radius); overflow: hidden; background: var(--mb-surface); }
+.event-theme__art { display: grid; place-items: center; padding: 10px; }
+.event-theme__art .event-art--card { width: 100%; max-width: 220px; height: auto; }
+.event-theme__main { padding: 10px 14px 14px; border-top: 1px solid var(--mb-border); }
+.event-theme__main h3 { margin: 0; font-size: 1em; }
+.event-theme__main .actions-line { margin-top: 8px; }
+.event-theme[data-theme-event="christmas"] .event-theme__art { background: linear-gradient(120deg, #0f3d2a, #2a8a59); }
+.event-theme[data-theme-event="newyear"] .event-theme__art { background: linear-gradient(120deg, #10153a, #2a2f6b); }
+.event-theme[data-theme-event="valentine"] .event-theme__art { background: linear-gradient(120deg, #ffe3ec, #ffc2d4); }
+.event-theme[data-theme-event="easter"] .event-theme__art { background: linear-gradient(120deg, #f3f0ff, #e6fcf5); }
+.event-theme[data-theme-event="summer"] .event-theme__art { background: linear-gradient(120deg, #e3fafc, #fff3bf); }
+.event-theme[data-theme-event="halloween"] .event-theme__art { background: linear-gradient(120deg, #1e1330, #4a2a63); }
+.event-theme[data-theme-event="blackfriday"] .event-theme__art { background: linear-gradient(120deg, #050505, #1c1c1c); }
+.item > .event-badge { width: 20px; height: 20px; margin: 0; filter: none; }
+.event-badge { width: 15px; height: 15px; flex: none; }
+.event-art { display: block; height: auto; }

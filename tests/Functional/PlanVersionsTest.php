@@ -36,8 +36,12 @@ final class PlanVersionsTest extends KernelTestCase
     /** @var array<string, string> */
     private array $meta = ['owner' => 'paid@mail.test'];
 
+    /** The key as .env gave it, put back afterwards for the tests that follow. */
+    private mixed $stripeKey = null;
+
     protected function setUp(): void
     {
+        $this->stripeKey = $_ENV['STRIPE_SECRET_KEY'] ?? '';
         $_SERVER['STRIPE_SECRET_KEY'] = $_ENV['STRIPE_SECRET_KEY'] = 'sk_test_fake';
         self::bootKernel();
         $container = self::getContainer();
@@ -85,7 +89,7 @@ final class PlanVersionsTest extends KernelTestCase
 
     protected function tearDown(): void
     {
-        unset($_SERVER['STRIPE_SECRET_KEY'], $_ENV['STRIPE_SECRET_KEY']);
+        $_SERVER['STRIPE_SECRET_KEY'] = $_ENV['STRIPE_SECRET_KEY'] = $this->stripeKey;
         parent::tearDown();
     }
 

@@ -38,6 +38,7 @@
             {% if instance().registration == 'open' %}<a class="button button--primary" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_register')}) }}" data-turbo="false">{{ 'Create an account'|trans }}</a>{% endif %}
         {% endif %}
     </header>
+    {{ include('events/_banner.html.twig', {size: 'site'}) }}
 
     {% block main %}{% endblock %}
 
