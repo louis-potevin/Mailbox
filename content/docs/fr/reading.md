@@ -22,6 +22,10 @@ Une coche verte signifie que le domaine de l’expéditeur est prouvé (SPF, DKI
 
 Deux autres avertissements viennent des en-têtes eux-mêmes : quand le nom de l’expéditeur affiche une adresse qui n’est pas la vraie, et quand les réponses partiraient vers une autre organisation que la sienne. Les deux sont courants dans les arnaques qui demandent de l’argent ou un mot de passe.
 
+## L’heure de l’expéditeur
+
+Quand un message récent a été écrit dans un autre fuseau horaire, l’heure qu’il est chez l’expéditeur s’affiche à côté de la date, avec une horloge. Pratique avant d’appeler, ou pour comprendre pourquoi une réponse tarde. Elle vient de la date du message : un expéditeur dont l’ordinateur est réglé sur UTC n’affiche rien.
+
 ## Pièces jointes
 
 Les images apparaissent en miniatures au-dessus de la liste. Les images et les PDF s’ouvrent dans le navigateur, isolés. Les autres fichiers se téléchargent. N’ouvrez jamais un fichier inattendu, même d’un proche : son compte a pu être volé.

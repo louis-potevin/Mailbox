@@ -14,6 +14,12 @@ Les personnes à qui vous écrivez sont ajoutées. Elles sont proposées quand v
 
 L’icône **+** crée un contact : adresse, nom, organisation, téléphone, notes. L’étoile le fait apparaître en premier dans les suggestions.
 
+## Groupes
+
+Donnez à vos contacts un ou plusieurs groupes, séparés par des virgules : *Famille*, *Équipe*. Les groupes apparaissent au-dessus de la liste pour n’afficher que leurs membres, avec un bouton pour leur écrire à tous. Dans un message, taper le nom d’un groupe propose le groupe entier.
+
+Les groupes suivent les exports et les imports, comme catégories vCard.
+
 ## Importer
 
 L’icône aux deux flèches importe un fichier vCard (`.vcf`), le format que donnent Google Contacts, iCloud, Outlook et les téléphones. Les adresses déjà connues ne sont pas ajoutées deux fois.

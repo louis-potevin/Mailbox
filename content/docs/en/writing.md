@@ -14,6 +14,8 @@ Click in **To**, **Cc** or **Bcc**: the people you write to most appear. As you 
 
 An address circled in red is not valid: the message will not leave.
 
+Type the name of a contact group, like *Team*, to add everyone in it at once; each person becomes their own chip, so you can take someone out.
+
 ## Reply and forward
 
 `r` replies, `a` replies to all, `f` forwards. The reply is written under the message. The quoted text is folded; it goes out with the reply.
@@ -45,6 +47,8 @@ Settings › Templates keeps the texts you write often. The template button of t
 ## Signature and display name
 
 Settings › Account. The signature can be added to replies. Each connected mailbox has its own.
+
+Each of your other addresses can have its own signature, in Settings › Addresses. When you choose another address in **From**, the signature of the message changes with it.
 
 ## Automatic reply
 

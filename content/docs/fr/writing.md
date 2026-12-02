@@ -14,6 +14,8 @@ Cliquez dans **À**, **Cc** ou **Cci** : les personnes à qui vous écrivez le p
 
 Une adresse entourée de rouge n’est pas valide : le message ne partira pas.
 
+Tapez le nom d’un groupe de contacts, comme *Équipe*, pour ajouter tous ses membres d’un coup ; chacun devient une pastille à part, que vous pouvez retirer.
+
 ## Répondre et transférer
 
 `r` répond, `a` répond à tous, `f` transfère. La réponse s’écrit sous le message. Le texte cité est replié ; il part avec la réponse.
@@ -45,6 +47,8 @@ Réglages › Modèles garde les textes que vous écrivez souvent. Le bouton mod
 ## Signature et nom affiché
 
 Réglages › Compte. La signature peut être ajoutée aux réponses. Chaque boîte connectée a les siens.
+
+Chacune de vos autres adresses peut avoir sa propre signature, dans Réglages › Adresses. Quand vous choisissez une autre adresse dans **De**, la signature du message change avec elle.
 
 ## Réponse automatique
 

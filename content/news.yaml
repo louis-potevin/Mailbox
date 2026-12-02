@@ -14,8 +14,17 @@
       fr: ['Modèles', 'Gardez les textes que vous écrivez souvent et insérez-les depuis la fenêtre de rédaction : Réglages › Modèles.']
       en: ['Templates', 'Keep the texts you write often and insert them from the compose window: Settings › Templates.']
     - kind: new
-      fr: ['Dix-huit langues', 'Suédois, danois, norvégien, finnois, tchèque, turc, chinois et coréen rejoignent les dix langues déjà là.']
-      en: ['Eighteen languages', 'Swedish, Danish, Norwegian, Finnish, Czech, Turkish, Chinese and Korean join the ten languages already there.']
+      fr: ['Vingt-quatre langues', 'Suédois, danois, norvégien, finnois, tchèque, turc, chinois, coréen, russe, roumain, hongrois, grec, indonésien et vietnamien rejoignent les dix langues déjà là.']
+      en: ['Twenty-four languages', 'Swedish, Danish, Norwegian, Finnish, Czech, Turkish, Chinese, Korean, Russian, Romanian, Hungarian, Greek, Indonesian and Vietnamese join the ten languages already there.']
+    - kind: new
+      fr: ['Groupes de contacts', 'Rangez vos contacts en groupes, puis tapez le nom d’un groupe dans un champ d’adresse pour écrire à tous ses membres.']
+      en: ['Contact groups', 'Put contacts in groups, then type a group’s name in an address field to write to everyone in it.']
+    - kind: new
+      fr: ['Une signature par adresse', 'Chacune de vos autres adresses peut signer à sa façon ; la signature change avec l’adresse choisie dans De.']
+      en: ['A signature per address', 'Each of your other addresses can sign its own way; the signature changes with the address chosen in From.']
+    - kind: new
+      fr: ['L’heure chez l’expéditeur', 'Pour un message écrit dans un autre fuseau horaire, l’heure qu’il est chez l’expéditeur s’affiche à côté de la date.']
+      en: ['The sender’s time', 'For a message written in another time zone, the time it is for the sender shows next to the date.']
     - kind: new
       fr: ['Importer des fichiers', 'Messages .eml, .mbox de Thunderbird ou Google Takeout, ou l’archive d’un export : Réglages › Vos données.']
       en: ['Import files', '.eml messages, .mbox from Thunderbird or Google Takeout, or an export’s archive: Settings › Your data.']

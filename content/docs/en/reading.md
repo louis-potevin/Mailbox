@@ -22,6 +22,10 @@ A green tick means the sender's domain is proven (SPF, DKIM and DMARC). A red ba
 
 Two more warnings come from the headers themselves: when the sender's name shows an address that is not the real one, and when answers would go to another organisation than the sender's. Both are common in scams asking for money or passwords.
 
+## The sender's time
+
+When a recent message was written in another time zone, the hour it is now for the sender shows next to the date, with a clock. Handy before calling, or to know why an answer takes time. It comes from the message's own date, so a sender whose computer is set to UTC shows nothing.
+
 ## Attachments
 
 Pictures show as thumbnails above the list. Images and PDFs open in the browser, isolated. Other files are downloaded. Never open an unexpected file, even from someone close to you: their account may have been stolen.
