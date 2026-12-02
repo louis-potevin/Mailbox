@@ -35,6 +35,7 @@ final readonly class Billing
         private AuditLog $audit,
         private PublicUrl $url,
         private LoggerInterface $logger,
+        private \App\Repository\NotificationRepository $notifications,
     ) {
     }
 
@@ -122,6 +123,91 @@ final readonly class Billing
         }
     }
 
+    /**
+     * What Stripe would charge now to move a subscription to another price
+     * for the rest of the period, in cents; null when it cannot tell.
+     */
+    public function previewChange(string $owner, Plan $to): ?int
+    {
+        $subscription = $this->subscriptions->forOwner($owner);
+        $price = $to->stripePrice($subscription->interval ?? 'month');
+        if (true !== $subscription?->isPaid() || '' === $price || !$this->stripe->isConfigured()) {
+            return null;
+        }
+        try {
+            $item = $this->item($subscription);
+            $preview = $this->stripe->post('/v1/invoices/create_preview', [
+                'customer' => (string) $subscription->customerId,
+                'subscription' => (string) $subscription->subscriptionId,
+                'subscription_details' => ['items' => [['id' => $item, 'price' => $price]], 'proration_behavior' => 'always_invoice'],
+            ]);
+
+            return \is_int($preview['amount_due'] ?? null) ? $preview['amount_due'] : null;
+        } catch (StripeException $e) {
+            $this->logger->warning('No preview of a plan change: {error}', ['error' => $e->getMessage()]);
+
+            return null;
+        }
+    }
+
+    /**
+     * Moves a paid subscription to the price of another plan. A higher price
+     * is charged now for the rest of the period, and the change only happens
+     * once it is paid (Stripe's "pending" updates); a lower one is simply
+     * what the next payment will be.
+     *
+     * @return string|null a page of Stripe where the difference is paid, when
+     *                     the card needs the person (3-D Secure), or null
+     *                     when the change is made
+     *
+     * @throws StripeException
+     */
+    public function changePrice(string $owner, Plan $to, string $key): ?string
+    {
+        $subscription = $this->paid($owner);
+        $from = $subscription->plan ?? throw new StripeException('No subscription.');
+        $price = $to->stripePrice($subscription->interval);
+        if ('' === $price) {
+            throw new StripeException('This plan cannot be bought.');
+        }
+        $more = $to->price($subscription->interval) > $from->price($subscription->interval);
+        $data = $this->stripe->post('/v1/subscriptions/'.$subscription->subscriptionId, [
+            'items' => [['id' => $this->item($subscription), 'price' => $price]],
+            'proration_behavior' => $more ? 'always_invoice' : 'none',
+            'payment_behavior' => $more ? 'pending_if_incomplete' : 'allow_incomplete',
+            'expand' => ['latest_invoice'],
+            'metadata' => ['plan_update' => (string) $to->id],
+        ], 'plan-update-'.$key);
+        if ($more && \is_array($data['pending_update'] ?? null)) {
+            $url = $data['latest_invoice']['hosted_invoice_url'] ?? null;
+            $this->audit->record('billing.plan_update_pending', $owner, ['plan' => $to->name]);
+
+            return \is_string($url) && str_starts_with($url, 'https://') ? $url : throw new StripeException('The payment of the difference failed. Check your card in Settings › Plan.');
+        }
+        $this->sync($data, $owner);
+        $this->audit->record('billing.plan_update', $owner, ['plan' => $to->name, 'version' => $to->version]);
+
+        return null;
+    }
+
+    /** A plan given, or one whose price does not change: only the options move. */
+    public function moveTo(string $owner, Plan $to): void
+    {
+        $subscription = $this->subscriptions->forOwner($owner) ?? throw new \InvalidArgumentException('No plan to update.');
+        $subscription->plan = $to;
+        $this->subscriptions->save($subscription);
+        $this->apply($owner);
+        $this->audit->record('billing.plan_update', $owner, ['plan' => $to->name, 'version' => $to->version]);
+    }
+
+    private function item(Subscription $subscription): string
+    {
+        $data = $this->stripe->get('/v1/subscriptions/'.rawurlencode((string) $subscription->subscriptionId));
+        $item = $data['items']['data'][0]['id'] ?? null;
+
+        return \is_string($item) ? $item : throw new StripeException('No subscription.');
+    }
+
     /** A plan given by an administrator; null to take it back. */
     public function give(string $owner, ?Plan $plan, ?\DateTimeImmutable $until): void
     {
@@ -186,7 +272,19 @@ final readonly class Billing
         $subscription->subscriptionId = $id;
         $subscription->customerId = \is_string($data['customer'] ?? null) ? $data['customer'] : $subscription->customerId;
         $subscription->status = 'yes' === ($data['metadata']['withdrawn'] ?? '') ? 'canceled' : (string) ($data['status'] ?? '');
-        $subscription->plan = $this->plans->byPrice((string) ($item['price']['id'] ?? '')) ?? $subscription->plan;
+        // An account on an earlier version keeps it while it pays the same price:
+        // that version may share its price with the plan as it is now.
+        $price = (string) ($item['price']['id'] ?? '');
+        $kept = null !== $subscription->plan && '' !== $price && \in_array($price, [$subscription->plan->stripeMonthly, $subscription->plan->stripeYearly], true);
+        $previous = $subscription->plan;
+        $subscription->plan = $kept ? $subscription->plan : $this->plans->byPrice($price) ?? $subscription->plan;
+        // The difference was paid on Stripe's page: the choice is made.
+        if (null !== $previous && null !== $subscription->plan && $previous->successor === $subscription->plan) {
+            foreach ($this->notifications->findBy(['recipient' => $subscription->owner, 'kind' => \App\Entity\Notification::PLAN, 'previous' => $previous, 'answer' => '']) as $notice) {
+                [$notice->answer, $notice->answeredAt] = ['updated', new \DateTimeImmutable()];
+                $notice->readAt ??= new \DateTimeImmutable();
+            }
+        }
         $subscription->interval = 'year' === ($item['price']['recurring']['interval'] ?? '') ? 'year' : 'month';
         $subscription->ending = true === ($data['cancel_at_period_end'] ?? false) || null !== ($data['cancel_at'] ?? null);
         $end = $item['current_period_end'] ?? $data['current_period_end'] ?? null;

@@ -43,16 +43,28 @@ class PlanRepository extends ServiceEntityRepository
      */
     public function ordered(): array
     {
-        return $this->findBy([], ['position' => 'ASC', 'monthly' => 'ASC']);
+        return $this->findBy(['successor' => null], ['position' => 'ASC', 'monthly' => 'ASC']);
+    }
+
+    /**
+     * Earlier versions still kept, newest first.
+     *
+     * @return list<Plan>
+     */
+    public function earlierVersions(Plan $plan): array
+    {
+        return $this->findBy(['successor' => $plan], ['version' => 'DESC']);
     }
 
     public function free(): ?Plan
     {
-        return $this->findOneBy(['monthly' => 0, 'yearly' => 0, 'active' => true], ['position' => 'ASC']);
+        return $this->findOneBy(['monthly' => 0, 'yearly' => 0, 'active' => true, 'successor' => null], ['position' => 'ASC']);
     }
 
     public function byPrice(string $price): ?Plan
     {
-        return '' === $price ? null : $this->findOneBy(['stripeMonthly' => $price]) ?? $this->findOneBy(['stripeYearly' => $price]);
+        // The plan as it is now first: an earlier version may share its price.
+        return '' === $price ? null : $this->findOneBy(['stripeMonthly' => $price, 'successor' => null]) ?? $this->findOneBy(['stripeYearly' => $price, 'successor' => null])
+            ?? $this->findOneBy(['stripeMonthly' => $price]) ?? $this->findOneBy(['stripeYearly' => $price]);
     }
 }

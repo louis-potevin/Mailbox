@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Billing\Billing;
+use App\Billing\PlanVersions;
 use App\Billing\Stripe;
 use App\Entity\Plan;
 use App\Http\Input;
@@ -14,6 +15,7 @@ use App\Repository\SubscriptionRepository;
 use App\Server\AuditLog;
 use App\Server\Changes;
 use App\Server\MailServerAgent;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -24,6 +26,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
+
+use function Symfony\Component\Translation\t;
 
 /** Administration of plans, subscriptions, and of the legal details. */
 #[Route('/admin')]
@@ -49,7 +53,8 @@ final class AdminPlanController extends AbstractController
     public function index(): Response
     {
         return $this->section('plans', ['addresses' => $this->agent->isConfigured() ? array_column($this->agent->accounts('', 0, 500)['accounts'], 'address') : [],
-            'plans' => $this->plans->ordered(),
+            'plans' => $plans = $this->plans->ordered(),
+            'versions' => array_combine(array_map(static fn ($p): int => (int) $p->id, $plans), array_map($this->plans->earlierVersions(...), $plans)),
             'settings' => $this->instance->current(),
             'stripe' => $this->stripe->isConfigured(),
             'test' => $this->stripe->isTest(),
@@ -81,7 +86,7 @@ final class AdminPlanController extends AbstractController
 
     #[Route('/plans/{id}', name: 'app_admin_plan', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     #[Route('/plans/new', name: 'app_admin_plan_new', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Billing $billing, ?int $id = null): Response
+    public function edit(Request $request, Billing $billing, PlanVersions $versions, EntityManagerInterface $em, ?int $id = null): Response
     {
         $plan = null === $id ? new Plan() : $this->plans->find($id) ?? throw new NotFoundHttpException();
         $errors = [];
@@ -90,6 +95,7 @@ final class AdminPlanController extends AbstractController
             if (!$this->isCsrfTokenValid('admin', $p->getString('_token'))) {
                 throw new NotFoundHttpException();
             }
+            $before = null === $plan->id ? [] : $em->getUnitOfWork()->getOriginalEntityData($plan);
             $plan->name = trim($p->getString('name'));
             $plan->tagline = trim($p->getString('tagline'));
             $plan->monthly = self::cents($p->getString('monthly'));
@@ -114,12 +120,20 @@ final class AdminPlanController extends AbstractController
             foreach ($this->validator->validate($plan) as $violation) {
                 $errors[$violation->getPropertyPath()] = (string) $violation->getMessage();
             }
+            // A Stripe price never changes amount: a new amount needs a new price,
+            // or the accounts keeping the earlier version would pay the new one.
+            foreach (['monthly' => 'stripeMonthly', 'yearly' => 'stripeYearly'] as $amount => $stripe) {
+                if (\array_key_exists($amount, $before) && $before[$amount] !== $plan->{$amount} && '' !== $plan->{$stripe} && $before[$stripe] === $plan->{$stripe}) {
+                    $errors[$stripe] = 'The price changed: create a new price in Stripe and enter it here. Accounts that keep the earlier version keep the current one.';
+                }
+            }
             if ([] === $errors) {
                 $changes = $this->changes->of($plan);
+                $kept = $versions->keep($plan, $before, $this->getUser()?->getUserIdentifier() ?? '');
                 $this->plans->save($plan);
                 $billing->applyToAll($plan);
                 $this->audit->record('plan.save', $plan->name, $changes);
-                $this->addFlash('saved', 'Saved');
+                $this->addFlash('saved', 0 === $kept ? 'Saved' : t('Saved. {n, plural, one {# account keeps} other {# accounts keep}} the earlier version until they choose: they were told.', ['n' => $kept]));
 
                 return $this->back('plans');
             }

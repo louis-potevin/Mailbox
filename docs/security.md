@@ -28,6 +28,8 @@
 | Compromised web application | Read-only container, no capabilities, unprivileged user. The agent only offers named, validated operations. |
 | Open relay | Nobody is trusted by address, not even localhost. |
 | Leftovers of a deleted account | Its mail, settings, contacts and rules are erased. |
+| Plan changed behind a subscriber's back | A change of price or options becomes a new version: accounts keep the one they agreed to until they take the new one. The server checks every confirmation box and the exact terms shown; a higher price is paid before anything changes. |
+| Notification used for phishing | Shown as plain text; a link is only a page of this site or an https address, and only administrators can send. |
 
 ## Known limits
 

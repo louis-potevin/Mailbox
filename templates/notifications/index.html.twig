@@ -1,0 +1,20 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}{{ 'Notifications'|trans }} · {{ instance().name }}{% endblock %}
+
+{% block settings %}
+    <header class="page__head">
+        <h1>{{ 'Notifications'|trans }}</h1>
+        <p class="page__intro">{{ 'What the people who run this service tell you: changes, maintenance, your plan.'|trans }}</p>
+    </header>
+    {% if unread|filter(u => u)|length > 1 %}
+        <form method="post" action="{{ path('app_notifications_read') }}"><input type="hidden" name="_token" value="{{ csrf_token('notifications') }}"><button class="button button--small button--ghost">{{ ux_icon('lucide:check-check', {class: 'icon'}) }} {{ 'Mark all as read'|trans }}</button></form>
+    {% endif %}
+    <div class="notifications">
+        {% for n in notifications %}
+            {{ include('notifications/_item.html.twig', {n: n, unread: unread[loop.index0]}) }}
+        {% else %}
+            <p class="empty">{{ ux_icon('lucide:bell', {class: 'icon', 'aria-hidden': 'true'}) }} {{ 'No notification.'|trans }}</p>
+        {% endfor %}
+    </div>
+{% endblock %}

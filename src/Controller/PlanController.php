@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Billing\Billing;
 use App\Billing\Plans;
+use App\Billing\PlanVersions;
 use App\Billing\Stripe;
 use App\Billing\StripeException;
 use App\Http\Input;
@@ -14,6 +15,7 @@ use App\Repository\InstanceSettingsRepository;
 use App\Repository\PlanRepository;
 use App\Security\ContentSecurityPolicy;
 use App\Security\MailUser;
+use App\Security\RequiresSudo;
 use App\Server\AgentException;
 use App\Server\ServiceMailer;
 use Psr\Log\LoggerInterface;
@@ -59,6 +61,45 @@ final class PlanController extends AbstractController
             'wanted' => Input::int($request->query, 'plan'),
             'paid' => $request->query->getBoolean('paid'),
         ]);
+    }
+
+    /**
+     * The plan as it is now, for an account that kept an earlier version:
+     * every change side by side, then boxes to tick. The server checks the
+     * boxes and the terms again (see PlanVersions::update).
+     */
+    #[Route('/settings/plan/update', name: 'app_plan_update', methods: ['GET', 'POST'])]
+    #[RequiresSudo]
+    public function update(Request $request, #[CurrentUser] MailUser $user, PlanVersions $versions): Response
+    {
+        $request->attributes->set(ContentSecurityPolicy::FORM_ACTION, 'https://invoice.stripe.com');
+        $error = null;
+        if ($request->isMethod('POST')) {
+            $p = $request->getPayload();
+            if (!$this->isCsrfTokenValid('settings', $p->getString('_token'))) {
+                throw new BadRequestHttpException('Invalid CSRF token.');
+            }
+            $confirmed = array_values(array_filter($p->all('confirm'), is_string(...)));
+            try {
+                $page = $versions->update($user->getAddress(), $p->getString('terms'), $confirmed);
+                if (null !== $page) {
+                    return new RedirectResponse($page, Response::HTTP_SEE_OTHER);
+                }
+                $this->addFlash('saved', 'Your plan is up to date.');
+
+                return $this->redirectToRoute('app_settings_plan', status: Response::HTTP_SEE_OTHER);
+            } catch (\InvalidArgumentException|StripeException $e) {
+                $error = $e->getMessage();
+            }
+        }
+        $offer = $versions->offer($user->getAddress());
+        if (null === $offer) {
+            $this->addFlash('done', 'Your plan is already up to date.');
+
+            return $this->redirectToRoute('app_settings_plan');
+        }
+
+        return $this->render('settings/plan_update.html.twig', ['section' => 'plan', 'offer' => $offer, 'required' => PlanVersions::required($offer), 'error' => $error, 'test' => $this->stripe->isTest()], new Response(status: null === $error ? 200 : 422));
     }
 
     #[Route('/settings/plan/checkout', name: 'app_plan_checkout', methods: ['POST'])]

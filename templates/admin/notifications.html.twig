@@ -1,0 +1,49 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block title %}{{ 'Notifications'|trans }} · {{ parent() }}{% endblock %}
+
+{% block admin %}
+    <header class="page__head"><h1>{{ 'Notifications'|trans }}</h1><p class="page__intro">{{ 'A word to the people who use this service: it appears under the bell at the top of their mailbox, and by mail if you wish.'|trans }}</p></header>
+    {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
+    <form class="form" method="post" action="{{ path('app_admin_notifications') }}" data-controller="audience">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+        <section class="setting">
+            <h2>{{ 'Who receives it'|trans }}</h2>
+            {% set audience = form.audience ?? 'all' %}
+            <div class="segmented" role="radiogroup" aria-label="{{ 'Who receives it'|trans }}">
+                {% for value, label in {all: 'Every account', plan: 'The accounts of a plan', one: 'One address'} %}
+                    <label><input type="radio" name="audience" value="{{ value }}" {{ audience == value ? 'checked' }} data-action="audience#show"><span>{{ label|trans }}</span></label>
+                {% endfor %}
+            </div>
+            <div class="field" data-audience-for="plan"><label for="plan">{{ 'Plan'|trans }}</label><select class="input" id="plan" name="plan">{% for p in plans %}<option value="{{ p.id }}" {{ (form.plan ?? '') == p.id ~ '' ? 'selected' }}>{{ p.name|trans }}</option>{% endfor %}</select><p class="field__help">{{ 'Earlier versions of the plan included. For the free plan: every account without another plan.'|trans }}</p></div>
+            <div class="field" data-audience-for="one"><label for="address">{{ 'Address'|trans }}</label><input class="input" type="email" id="address" name="address" value="{{ form.address ?? '' }}" placeholder="name@{{ domain }}" autocomplete="off"></div>
+        </section>
+        <section class="setting">
+            <h2>{{ 'Message'|trans }}</h2>
+            <div class="field"><label for="title">{{ 'Title'|trans }}</label><input class="input" id="title" name="title" value="{{ form.title ?? '' }}" maxlength="120" required></div>
+            <div class="field"><label for="body">{{ 'Text'|trans }}</label><textarea class="input" id="body" name="body" rows="6" maxlength="4000">{{ form.body ?? '' }}</textarea><p class="field__help">{{ 'Plain text: what you write is shown as it is.'|trans }}</p></div>
+            <div class="field"><label for="link">{{ 'Link (optional)'|trans }}</label><input class="input" id="link" name="link" value="{{ form.link ?? '' }}" maxlength="500" placeholder="/settings/plan · https://…" autocomplete="off" spellcheck="false"><p class="field__help">{{ 'A page of this site, starting with /, or an https address.'|trans }}</p></div>
+            <div class="field"><span class="field__label">{{ 'Importance'|trans }}</span>
+                <div class="segmented">
+                    <label><input type="radio" name="level" value="info" {{ (form.level ?? 'info') == 'info' ? 'checked' }}><span>{{ 'Information'|trans }}</span></label>
+                    <label><input type="radio" name="level" value="important" {{ (form.level ?? '') == 'important' ? 'checked' }}><span>{{ 'Important'|trans }}</span></label>
+                </div>
+            </div>
+            <label class="checkbox"><input type="checkbox" name="mail" value="1" {{ (form.mail ?? false) ? 'checked' }}> <span>{{ 'Also send it by mail'|trans }}</span></label>
+            <div class="form__actions"><button class="button button--primary" data-turbo-confirm="{{ 'Send this notification now?'|trans }}">{{ ux_icon('lucide:send', {class: 'icon'}) }} {{ 'Send'|trans }}</button></div>
+        </section>
+    </form>
+    <section class="setting">
+        <h2>{{ 'Sent'|trans }}</h2>
+        <ul class="item-list">
+            {% for s in sent %}
+                <li class="item">{{ ux_icon(s.kind == 'plan' ? 'lucide:badge-check' : 'lucide:bell', {class: 'icon item__icon'}) }}
+                    <div class="item__main"><strong>{% if s.level == 'important' %}<span class="tag tag--warning">{{ 'Important'|trans }}</span> {% endif %}{{ s.title }}</strong><span class="item__meta">{{ s.created|format_datetime('medium', 'short') }} · {{ s.sender }} · {{ '{read} read of {n, plural, one {# account} other {# accounts}}'|trans({read: s.read, n: s.total}) }}</span></div>
+                    {% if s.kind == 'message' %}<form method="post" action="{{ path('app_admin_notification_delete', {batch: s.batch}) }}" data-turbo-confirm="{{ 'Take back this notification? It disappears from every account.'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><button class="button button--small button--ghost">{{ 'Take back'|trans }}</button></form>{% endif %}
+                </li>
+            {% else %}
+                <li class="item"><div class="item__main"><span class="item__meta">{{ 'Nothing sent yet.'|trans }}</span></div></li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

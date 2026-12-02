@@ -74,6 +74,7 @@ final readonly class AccountData
             foreach ([Contact::class, Label::class, MailFilter::class, BlockedSender::class, CustomTheme::class, TwoFactor::class, AppPassword::class, WebSession::class, AccountDeletion::class, ApiToken::class, ConnectedAccount::class, AccountKey::class, TransferJob::class, Subscription::class, ScheduledMessage::class, Snooze::class, Passkey::class, Alias::class, ReplyTemplate::class, FollowUp::class] as $entity) {
                 $this->em->createQueryBuilder()->delete($entity, 'e')->where('e.owner = :owner OR SUBSTRING(e.owner, 1, :length) = :spaces')->setParameter('owner', $address)->setParameter('spaces', $address.'#')->setParameter('length', mb_strlen($address) + 1)->getQuery()->execute();
             }
+            $this->em->createQueryBuilder()->delete(\App\Entity\Notification::class, 'e')->where('e.recipient = :owner')->setParameter('owner', $address)->getQuery()->execute();
             $this->em->createQueryBuilder()->delete(UserSettings::class, 'e')->where('e.address = :owner OR SUBSTRING(e.address, 1, :length) = :spaces')->setParameter('owner', $address)->setParameter('spaces', $address.'#')->setParameter('length', mb_strlen($address) + 1)->getQuery()->execute();
         });
     }

@@ -107,9 +107,53 @@ class Plan
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     public \DateTimeImmutable $createdAt;
 
+    /**
+     * Set on an earlier version kept for the accounts that had it when the
+     * plan was changed: the plan as it is now. Such a version is never sold.
+     */
+    #[ORM\ManyToOne, ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    public ?Plan $successor = null;
+
+    #[ORM\Column(options: ['default' => 1])]
+    public int $version = 1;
+
+    /** What an account pays for and gets: changing one of these makes a new version. */
+    public const array TERMS = ['monthly', 'yearly', 'quotaMb', 'spaces', 'transfers', 'apiPerHour', 'apiPerDay', 'apiPerMonth', 'receiveMinutes', 'aliases', 'filters', 'beta', 'sendPerHour', 'api', 'stripeMonthly', 'stripeYearly'];
+
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
+    }
+
+    public function isEarlierVersion(): bool
+    {
+        return null !== $this->successor;
+    }
+
+    /** A copy of the terms as they are, kept for those who have them. */
+    public function keepAsEarlierVersion(): self
+    {
+        $copy = new self();
+        foreach ([...self::TERMS, 'name', 'tagline', 'position', 'version'] as $field) {
+            $copy->{$field} = $this->{$field};
+        }
+        $copy->active = false;
+        $copy->highlighted = false;
+        $copy->successor = $this;
+        $copy->createdAt = $this->createdAt;
+
+        return $copy;
+    }
+
+    /** Price for an interval ("month" or "year"), in cents. */
+    public function price(string $interval): int
+    {
+        return 'year' === $interval ? $this->yearly : $this->monthly;
+    }
+
+    public function stripePrice(string $interval): string
+    {
+        return 'year' === $interval ? $this->stripeYearly : $this->stripeMonthly;
     }
 
     public function isFree(): bool

@@ -1,0 +1,232 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Billing;
+
+use App\Entity\Notification;
+use App\Entity\Plan;
+use App\Entity\Subscription;
+use App\Repository\NotificationRepository;
+use App\Repository\SubscriptionRepository;
+use App\Server\AuditLog;
+use App\Server\SecurityNotifier;
+use Doctrine\ORM\EntityManagerInterface;
+
+/**
+ * When the terms of a plan change, the accounts that have it keep what they
+ * agreed to: the terms as they were become an earlier version, theirs, and
+ * they are told. Each one then keeps it, or takes the plan as it is now:
+ * after seeing every change, and saying so. A higher price is paid for the
+ * rest of the period before the change; a lower one is the next payment.
+ */
+final readonly class PlanVersions
+{
+    /** Option => whether more is better (false: fewer minutes between checks is better). */
+    public const array OPTIONS = [
+        'quotaMb' => true, 'aliases' => true, 'spaces' => true, 'transfers' => true, 'receiveMinutes' => false, 'filters' => true,
+        'sendPerHour' => true, 'api' => true, 'apiPerHour' => true, 'apiPerDay' => true, 'apiPerMonth' => true, 'beta' => true,
+    ];
+
+    public function __construct(
+        private EntityManagerInterface $em,
+        private SubscriptionRepository $subscriptions,
+        private NotificationRepository $notifications,
+        private Billing $billing,
+        private SecurityNotifier $mail,
+        private AuditLog $audit,
+    ) {
+    }
+
+    /**
+     * Whether saving the plan changes what an account pays or gets.
+     *
+     * @param array<string, mixed> $before the plan's values as loaded
+     */
+    public static function termsChanged(Plan $plan, array $before): bool
+    {
+        return array_any(Plan::TERMS, static fn (string $field): bool => \array_key_exists($field, $before) && $before[$field] != $plan->{$field});
+    }
+
+    /**
+     * Called before a changed plan is saved: the accounts having it are moved
+     * to a copy of the terms they agreed to, and told.
+     *
+     * @param array<string, mixed> $before the plan's values as loaded
+     *
+     * @return int how many accounts keep the earlier version
+     */
+    public function keep(Plan $plan, array $before, string $by): int
+    {
+        if (null === $plan->id || !self::termsChanged($plan, $before)) {
+            return 0;
+        }
+        $having = array_values(array_filter($this->subscriptions->findBy(['plan' => $plan]), static fn (Subscription $s): bool => $s->isInForce()));
+        if ([] === $having) {
+            return 0;
+        }
+        $earlier = $plan->keepAsEarlierVersion();
+        foreach ([...Plan::TERMS, 'name', 'tagline'] as $field) {
+            if (\array_key_exists($field, $before)) {
+                $earlier->{$field} = $before[$field];
+            }
+        }
+        ++$plan->version;
+        $this->em->persist($earlier);
+        $batch = bin2hex(random_bytes(8));
+        $notices = [];
+        foreach ($having as $subscription) {
+            $subscription->plan = $earlier;
+            $notice = new Notification($subscription->owner, $batch);
+            [$notice->kind, $notice->level, $notice->previous, $notice->sender, $notice->link] = [Notification::PLAN, 'important', $earlier, mb_strtolower($by), '/settings/plan/update'];
+            // What the administration lists; accounts read it in their own language.
+            $notice->title = mb_substr('Plan '.$plan->name.' changed', 0, Notification::TITLE_MAX);
+            $notices[] = $notice;
+            $this->em->persist($notice);
+        }
+        $this->em->flush();
+        foreach ($having as $subscription) {
+            $this->mail->notice($subscription->owner, 'Your plan {plan} changes: you choose', "The people who run this service changed the plan {plan}. Nothing changes for you unless you want: you keep your current plan, its options and its price.\n\nTo see what changes and choose, open Settings › Plan.", ['{plan}' => $plan->name]);
+        }
+        $this->audit->record('plan.version', $plan->name, ['version' => $plan->version, 'kept_by' => \count($having)]);
+
+        return \count($having);
+    }
+
+    /**
+     * What taking the plan as it is now would change for an account, or null
+     * when it has the plan as it is (or no plan to update).
+     *
+     * @return array{from: Plan, to: Plan, interval: string, paid: bool, options: list<array{field: string, before: int|bool, after: int|bool, better: bool}>, less: bool, before: int, after: int, now: int|null, exact: bool, next: \DateTimeImmutable|null, terms: string}|null
+     */
+    public function offer(string $owner): ?array
+    {
+        $subscription = $this->subscriptions->forOwner($owner);
+        $from = $subscription?->plan;
+        $to = $from?->successor;
+        if (null === $subscription || null === $from || null === $to || !$subscription->isInForce()) {
+            return null;
+        }
+        $options = [];
+        foreach (self::OPTIONS as $field => $more) {
+            if ($from->{$field} != $to->{$field}) {
+                $options[] = ['field' => $field, 'before' => $from->{$field}, 'after' => $to->{$field}, 'better' => $more ? $to->{$field} > $from->{$field} : $to->{$field} < $from->{$field}];
+            }
+        }
+        $interval = $subscription->interval;
+        $paid = $subscription->isPaid();
+        [$before, $after] = [$from->price($interval), $to->price($interval)];
+        $now = null;
+        $exact = false;
+        if ($paid && $after > $before) {
+            $now = $this->billing->previewChange($owner, $to);
+            $exact = null !== $now;
+            $now ??= self::estimate($before, $after, $interval, $subscription->periodEnd);
+        }
+
+        return [
+            'from' => $from, 'to' => $to, 'interval' => $interval, 'paid' => $paid,
+            'options' => $options, 'less' => array_any($options, static fn (array $o): bool => !$o['better']),
+            'before' => $before, 'after' => $after, 'now' => $now, 'exact' => $exact, 'next' => $subscription->periodEnd,
+            'terms' => self::fingerprint($from, $to, $interval),
+        ];
+    }
+
+    /**
+     * The confirmations the person must give for this change, by name.
+     *
+     * @param array{paid: bool, before: int, after: int, less: bool} $offer
+     *
+     * @return list<string>
+     */
+    public static function required(array $offer): array
+    {
+        return array_keys(array_filter([
+            'seen' => true,
+            'less' => $offer['less'],
+            'pay' => $offer['paid'] && $offer['after'] > $offer['before'],
+            'price' => $offer['paid'] && $offer['after'] < $offer['before'],
+        ]));
+    }
+
+    /**
+     * Takes the plan as it is now. Everything is checked again here: the
+     * page may be old, or the request written by hand.
+     *
+     * @param list<string> $confirmed the boxes ticked
+     *
+     * @return string|null a Stripe page to pay the difference, or null when done
+     *
+     * @throws \InvalidArgumentException|StripeException
+     */
+    public function update(string $owner, string $terms, array $confirmed): ?string
+    {
+        $offer = $this->offer($owner) ?? throw new \InvalidArgumentException('Your plan is already up to date.');
+        if (!hash_equals($offer['terms'], $terms)) {
+            throw new \InvalidArgumentException('The plan changed again while you were reading: look at it once more.');
+        }
+        if ([] !== array_diff(self::required($offer), $confirmed)) {
+            throw new \InvalidArgumentException('Tick every box to confirm that you saw what changes.');
+        }
+        $to = $offer['to'];
+        if (!$offer['paid'] || $to->stripePrice($offer['interval']) === $offer['from']->stripePrice($offer['interval'])) {
+            if ($offer['paid'] && $offer['before'] !== $offer['after']) {
+                throw new \InvalidArgumentException('This plan cannot be bought.');
+            }
+            $this->billing->moveTo($owner, $to);
+            $this->answer($owner, $offer['from'], 'updated');
+
+            return null;
+        }
+        $page = $this->billing->changePrice($owner, $to, substr($terms, 0, 24).'-'.substr(hash('sha256', $owner), 0, 16));
+        if (null === $page) {
+            $this->answer($owner, $offer['from'], 'updated');
+        }
+
+        return $page;
+    }
+
+    /** Keeps the version the account has: the notice is answered, the choice stays open in Settings › Plan. */
+    public function keepCurrent(string $owner): void
+    {
+        $from = $this->subscriptions->forOwner($owner)?->plan;
+        if (null === $from?->successor) {
+            throw new \InvalidArgumentException('Your plan is already up to date.');
+        }
+        $this->answer($owner, $from, 'kept');
+        $this->audit->record('plan.kept', $owner, ['plan' => $from->name, 'version' => $from->version]);
+    }
+
+    /** A share of the difference for the days left, when Stripe cannot say. */
+    public static function estimate(int $before, int $after, string $interval, ?\DateTimeImmutable $end, ?\DateTimeImmutable $now = null): int
+    {
+        $now ??= new \DateTimeImmutable();
+        if (null === $end || $end <= $now || $after <= $before) {
+            return 0;
+        }
+        $length = 'year' === $interval ? 365.25 * 86400 : 30.44 * 86400;
+
+        return (int) round(($after - $before) * min(1, ($end->getTimestamp() - $now->getTimestamp()) / $length));
+    }
+
+    /** What the person saw: if it changes before they confirm, they look again. */
+    public static function fingerprint(Plan $from, Plan $to, string $interval): string
+    {
+        $terms = [$from->id, $to->id, $to->version, $interval];
+        foreach (Plan::TERMS as $field) {
+            $terms[] = $to->{$field};
+        }
+
+        return hash('sha256', (string) json_encode($terms));
+    }
+
+    private function answer(string $owner, Plan $from, string $answer): void
+    {
+        foreach ($this->notifications->findBy(['recipient' => mb_strtolower($owner), 'kind' => Notification::PLAN, 'previous' => $from, 'answer' => '']) as $notice) {
+            $notice->answer = $answer;
+            $notice->answeredAt = new \DateTimeImmutable();
+            $notice->readAt ??= new \DateTimeImmutable();
+        }
+        $this->em->flush();
+    }
+}

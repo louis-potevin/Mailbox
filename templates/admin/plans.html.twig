@@ -30,6 +30,11 @@
                     <tr><td><strong>{{ p.name }}</strong></td><td class="table__number">{{ p.monthly|price }}</td><td class="table__number">{{ p.yearly|price }}</td><td class="table__number">{{ (p.quotaMb * 1048576)|file_size }}</td><td class="table__number">{{ p.spaces }}</td>
                         <td>{% if not p.active %}<span class="tag">{{ 'Hidden'|trans }}</span>{% elseif p.isFree %}<span class="tag tag--success">{{ 'Default'|trans }}</span>{% elseif p.stripeMonthly or p.stripeYearly %}<span class="tag tag--success">{{ 'On sale'|trans }}</span>{% else %}<span class="tag tag--warning">{{ 'No Stripe price'|trans }}</span>{% endif %}</td>
                         <td class="table__actions"><a class="button button--small button--ghost" href="{{ path('app_admin_plan', {id: p.id}) }}">{{ 'Change'|trans }}</a></td></tr>
+                    {% for v in versions[p.id] ?? [] %}
+                        {% set on = subscriptions|filter(s => s.plan and s.plan.id == v.id)|length %}
+                        <tr class="table__sub"><td>↳ {{ 'Version {n}'|trans({n: v.version}) }}</td><td class="table__number">{{ v.monthly|price }}</td><td class="table__number">{{ v.yearly|price }}</td><td class="table__number">{{ (v.quotaMb * 1048576)|file_size }}</td><td class="table__number">{{ v.spaces }}</td>
+                            <td colspan="2"><span class="tag">{{ 'Earlier version'|trans }}</span> {{ '{n, plural, =0 {nobody keeps it} one {kept by # account} other {kept by # accounts}}'|trans({n: on}) }}</td></tr>
+                    {% endfor %}
                 {% else %}<tr><td colspan="7" class="table__empty">{{ 'No plan yet: turn plans on to get a start.'|trans }}</td></tr>{% endfor %}
             </tbody>
         </table>

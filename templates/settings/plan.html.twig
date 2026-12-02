@@ -12,8 +12,11 @@
     {% if test and payable %}<p class="notice">{{ ux_icon('lucide:flask-conical', {class: 'icon'}) }} <span>{{ 'Payments are in test mode: no money is taken.'|trans }}</span></p>{% endif %}
     {% if paid %}<p class="notice" role="status">{{ ux_icon('lucide:check', {class: 'icon'}) }} <span>{{ 'Thank you. Your plan is updated as soon as the payment is confirmed, usually within a minute.'|trans }}</span></p>{% endif %}
 
+    {% if plan and plan.isEarlierVersion and plan.successor %}
+        <p class="notice notice--warning">{{ ux_icon('lucide:badge-check', {class: 'icon'}) }} <span>{{ 'The plan {plan} changed. You keep your version, its options and its price, unless you choose the new one.'|trans({plan: plan.successor.name|trans}) }} <a href="{{ path('app_plan_update') }}">{{ 'See what changes'|trans }}</a></span></p>
+    {% endif %}
     <section class="setting">
-        <h2>{{ plan ? plan.name|trans : 'None'|trans }}</h2>
+        <h2>{{ plan ? plan.name|trans : 'None'|trans }}{% if plan and plan.isEarlierVersion %} <span class="tag">{{ 'your version'|trans }}</span>{% endif %}</h2>
         {% if plan %}<ul class="plan__lines">{{ plans.lines(plan) }}</ul>{% endif %}
         {% if subscription and subscription.isInForce %}
             <p class="setting__help">

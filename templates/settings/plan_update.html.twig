@@ -1,0 +1,87 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block title %}{{ 'Update my plan'|trans }} · {{ 'Settings'|trans }} · {{ instance().name }}{% endblock %}
+
+{% macro value(field, v) -%}
+    {%- if field == 'quotaMb' -%}{{ (v * 1048576)|file_size }}
+    {%- elseif field in ['api', 'beta'] -%}{{ (v ? 'Included' : 'Not included')|trans }}
+    {%- elseif field == 'receiveMinutes' -%}{{ '{n, plural, one {every minute} other {every # minutes}}'|trans({n: v}) }}
+    {%- else -%}{{ v|format_number }}{%- endif -%}
+{%- endmacro %}
+
+{% block settings %}
+    {% import _self as m %}
+    {% set o = offer %}
+    {% set per = (o.interval == 'year' ? 'per year' : 'per month')|trans %}
+    {% set date = o.next ? o.next|long_day : '' %}
+    <header class="page__head">
+        <p class="breadcrumb"><a href="{{ path('app_settings_plan') }}">{{ 'Plan'|trans }}</a></p>
+        <h1>{{ 'Update my plan'|trans }}</h1>
+        <p class="page__intro">{{ 'The plan {plan} changed. You keep your current version unless you choose the new one here: read what changes first.'|trans({plan: o.to.name|trans}) }}</p>
+    </header>
+    {% if test and o.paid %}<p class="notice">{{ ux_icon('lucide:flask-conical', {class: 'icon'}) }} <span>{{ 'Payments are in test mode: no money is taken.'|trans }}</span></p>{% endif %}
+    {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
+
+    <section class="setting">
+        <h2>{{ 'What changes'|trans }}</h2>
+        <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col">{{ 'Your plan now'|trans }}</th><th scope="col">{{ 'After the update'|trans }}</th></tr></thead>
+            <tbody>
+                <tr>
+                    <th scope="row">{{ 'Price'|trans }}</th>
+                    {% if o.paid %}
+                        <td>{{ o.before|price }} {{ per }}</td>
+                        <td class="{{ o.after < o.before ? 'is-better' : (o.after > o.before ? 'is-worse') }}">{% if o.after != o.before %}{{ ux_icon(o.after < o.before ? 'lucide:arrow-down' : 'lucide:arrow-up', {class: 'icon', 'aria-hidden': 'true'}) }} {% endif %}{{ o.after|price }} {{ per }}</td>
+                    {% else %}
+                        <td>{{ 'Offered to you'|trans }}</td><td>{{ 'Offered to you'|trans }}</td>
+                    {% endif %}
+                </tr>
+                {% for c in o.options %}
+                    <tr>
+                        <th scope="row">{{ {quotaMb: 'Storage', aliases: 'More addresses on this service', spaces: 'Other mailboxes', transfers: 'Mailboxes received here continuously', receiveMinutes: 'Received mailboxes are checked', filters: 'Filters', sendPerHour: 'Messages sent per hour', api: 'API', apiPerHour: 'API requests per hour', apiPerDay: 'API requests per day', apiPerMonth: 'API requests per month', beta: 'Experimental tools'}[c.field]|trans }}</th>
+                        <td>{{ m.value(c.field, c.before) }}</td>
+                        <td class="{{ c.better ? 'is-better' : 'is-worse' }}">{{ ux_icon(c.better ? 'lucide:arrow-up' : 'lucide:arrow-down', {class: 'icon', 'aria-hidden': 'true'}) }} {{ m.value(c.field, c.after) }} <span class="visually-hidden">({{ (c.better ? 'better' : 'lower')|trans }})</span></td>
+                    </tr>
+                {% else %}
+                    <tr><th scope="row">{{ 'Options'|trans }}</th><td colspan="2">{{ 'No option changes.'|trans }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="setting">
+        <h2>{{ 'What you pay'|trans }}</h2>
+        {% if not o.paid %}
+            <p>{{ 'Your plan is offered by the people who run this service: nothing to pay.'|trans }}</p>
+        {% elseif o.after > o.before %}
+            <p><strong>{{ (o.exact ? 'Today: {amount}' : 'Today: about {amount}')|trans({amount: o.now|price}) }}</strong> — {{ 'the difference for the days left until {date}. It is paid before the update: if the payment fails, nothing changes.'|trans({date: date}) }}</p>
+            <p>{{ 'Then {after} {per} instead of {before}, from {date}.'|trans({after: o.after|price, before: o.before|price, per: per, date: date}) }}</p>
+        {% elseif o.after < o.before %}
+            <p>{{ 'Nothing to pay today. Your next payment, on {date}, will be {after} instead of {before}.'|trans({date: date, after: o.after|price, before: o.before|price}) }}</p>
+        {% else %}
+            <p>{{ 'The price does not change.'|trans }}</p>
+        {% endif %}
+    </section>
+
+    <form class="form" method="post" action="{{ path('app_plan_update') }}" data-turbo="false">
+        <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
+        <input type="hidden" name="terms" value="{{ o.terms }}">
+        <fieldset class="confirmations">
+            <legend>{{ 'Before you update, confirm:'|trans }}</legend>
+            {% set texts = {
+                seen: 'I have read every change to my plan listed above.'|trans,
+                less: 'I understand that some options become lower than in my current plan (marked in red).'|trans,
+                pay: (o.exact ? 'I agree to pay {amount} now, then {after} {per} from {date}.' : 'I agree to pay about {amount} now, then {after} {per} from {date}.')|trans({amount: (o.now ?? 0)|price, after: o.after|price, per: per, date: date}),
+                price: 'I understand that from {date} I will pay {after} {per} instead of {before}.'|trans({date: date, after: o.after|price, before: o.before|price, per: per}),
+            } %}
+            {% for key in required %}
+                <label class="checkbox checkbox--text"><input type="checkbox" name="confirm[]" value="{{ key }}" required> <span>{{ texts[key] }}</span></label>
+            {% endfor %}
+        </fieldset>
+        <div class="form__actions">
+            <button class="button button--primary">{{ (o.paid and o.after > o.before ? 'Pay the difference and update' : 'Update my plan')|trans }}</button>
+            <a class="button button--ghost" href="{{ path('app_settings_plan') }}">{{ 'Not now'|trans }}</a>
+        </div>
+    </form>
+    <form method="post" action="{{ path('app_plan_keep') }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="link-button">{{ 'Keep my current plan, its options and its price'|trans }}</button></form>
+{% endblock %}

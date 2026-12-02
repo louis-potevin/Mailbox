@@ -1,0 +1,35 @@
+{# One notification. Plan changes are written here, in the reader's language;
+   messages are shown as the administrator wrote them (plain text). #}
+{% set new = unread ?? n.isUnread %}
+<article class="notification{{ n.level == 'important' ? ' notification--important' }}{{ new ? ' is-unread' }}">
+    {{ ux_icon(n.kind == 'plan' ? 'lucide:badge-check' : (n.level == 'important' ? 'lucide:bell-ring' : 'lucide:bell'), {class: 'icon notification__icon', 'aria-hidden': 'true'}) }}
+    <div class="notification__main">
+        <header class="notification__head">
+            {% if n.kind == 'plan' %}
+                {% set plan_name = (n.previous.successor.name ?? n.previous.name ?? '')|trans %}
+                <h3>{{ 'Your plan {plan} changed: you choose'|trans({plan: plan_name}) }}</h3>
+            {% else %}
+                <h3 dir="auto">{{ n.title }}</h3>
+            {% endif %}
+            {% if new %}<span class="visually-hidden">{{ 'Unread'|trans }}</span>{% endif %}
+            <time datetime="{{ n.createdAt|date('c') }}">{{ n.createdAt|format_datetime('medium', 'short') }}</time>
+        </header>
+        {% if n.kind == 'plan' %}
+            <p>{{ 'The people who run this service changed the plan {plan}. Nothing changes for you unless you want: you keep your current plan, its options and its price.'|trans({plan: plan_name}) }}</p>
+            {% if n.awaitsChoice %}
+                <div class="actions-line">
+                    <a class="button button--primary button--small" href="{{ path('app_plan_update') }}">{{ 'See what changes'|trans }}</a>
+                    <form method="post" action="{{ path('app_plan_keep') }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><button class="button button--small">{{ 'Keep my current plan'|trans }}</button></form>
+                </div>
+            {% elseif n.answer == 'kept' %}
+                <p class="muted">{{ 'You kept your plan. You can still take the new version in Settings › Plan.'|trans }}</p>
+            {% elseif n.answer == 'updated' %}
+                <p class="muted">{{ 'You took the new version of the plan.'|trans }}</p>
+            {% endif %}
+        {% else %}
+            {% if n.body %}<p class="notification__body" dir="auto">{{ n.body|nl2br }}</p>{% endif %}
+            {% if n.link starts with '/' and not (n.link starts with '//') %}<a class="button button--small" href="{{ n.link }}">{{ 'Open'|trans }}</a>
+            {% elseif n.link starts with 'https://' %}<a class="button button--small" href="{{ n.link }}" target="_blank" rel="noopener noreferrer">{{ ux_icon('lucide:external-link', {class: 'icon'}) }} {{ n.link|split('/')[2] }}</a>{% endif %}
+        {% endif %}
+    </div>
+</article>
