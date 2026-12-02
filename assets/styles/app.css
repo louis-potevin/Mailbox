@@ -411,7 +411,7 @@ input[type="range"] { width: 100%; accent-color: var(--mb-accent); }
 .row__from { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row__count { color: var(--mb-text-muted); font-size: 0.86em; }
 .row__draft { color: var(--mb-danger); font-size: 0.93em; }
-.row__subject { flex: none; max-width: 75%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.93em; }
+.row__subject { flex: 0 1 auto; min-width: 0; max-width: 75%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.93em; }
 .row__preview { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.93em; color: var(--mb-text-muted); }
 .row__meta { display: flex; align-items: center; gap: 6px; flex: none; margin-left: auto; color: var(--mb-text-muted); }
 .row__meta .icon { width: 14px; height: 14px; }
@@ -826,7 +826,7 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
   .topbar { padding: 0 8px; gap: 4px; }
   .topbar__menu { display: inline-grid; }
   .topbar .brand, .topbar__actions > .icon-button, .search__key { display: none; }
-  .search { flex: 1; margin: 0; }
+  .search { flex: 1; min-width: 0; margin: 0; }
   .main--mail, [data-reading-pane] .main--mail { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
   .main--mail.has-message .list, .main--mail:not(.has-message) .reader { display: none !important; }
   .main--mail.has-message .reader { display: flex !important; }
@@ -1164,3 +1164,9 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
 .list.is-file-target::after, .list[aria-busy="true"]::after { content: attr(data-drop-label); position: absolute; inset: 8px; display: grid; place-items: center; padding: 24px; text-align: center; border: 2px dashed var(--mb-accent); border-radius: var(--mb-radius-lg); background: color-mix(in srgb, var(--mb-surface) 88%, transparent); color: var(--mb-accent); font-weight: 600; z-index: 5; pointer-events: none; }
 .list[aria-busy="true"] { position: relative; }
 .list[aria-busy="true"]::after { content: attr(data-busy-text); }
+/* The narrowest phones: the range shows just its numbers' end, nothing leaves the screen. */
+@media (max-width: 360px) {
+  .list__bar { padding-left: 8px; gap: 2px; }
+  .list__bar .tabs a { padding-inline: 6px; }
+  .list__pages { max-width: 5.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
