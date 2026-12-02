@@ -277,6 +277,9 @@ final class MailboxController extends AbstractController
         // Only images, PDFs and plain text may open in the browser, under a
         // policy that forbids scripts; anything else is a download, never
         // rendered on this origin.
+        if ('message/rfc822' === $file['mimeType'] && $request->query->getBoolean('view')) {
+            return $this->attachedMessage($file['content']);
+        }
         $text = self::isText($file['mimeType'], $file['filename']);
         $previewable = $text || \in_array($file['mimeType'], ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'application/pdf'], true);
         $inline = $previewable && $request->query->getBoolean('view');
@@ -292,6 +295,20 @@ final class MailboxController extends AbstractController
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, max-age=3600',
         ]);
+    }
+
+    /** A forwarded message, opened on its own page: headers, then its body made safe. */
+    private function attachedMessage(string $raw): Response
+    {
+        $response = $this->render('mailbox/attached.html.twig', ['message' => $this->reader->attached($raw)]);
+        $response->headers->add([
+            'Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; form-action 'none'; base-uri 'none'; sandbox allow-popups allow-popups-to-escape-sandbox",
+            'X-Content-Type-Options' => 'nosniff',
+            'Referrer-Policy' => 'no-referrer',
+            'Cache-Control' => 'private, no-store',
+        ]);
+
+        return $response;
     }
 
     /** A text file read as such: never HTML, SVG or anything a browser would run. */

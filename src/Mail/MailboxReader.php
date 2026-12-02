@@ -226,6 +226,30 @@ final class MailboxReader
     }
 
     /**
+     * A message attached to another (a forward as attachment), to be read
+     * as it is: its headers, and its body made safe, without remote images.
+     *
+     * @return array{subject: string, from: list<Address>, to: list<Address>, date: ?\DateTimeImmutable, html: string}
+     */
+    public function attached(string $raw): array
+    {
+        $message = Message::from($raw, false);
+        [, $inline] = self::splitAttachments($message);
+        $html = $message->getHtmlContent();
+        $html = null !== $html
+            ? $this->sanitizer->sanitize(self::embedInlineImages($html, $inline), false)
+            : '<pre style="white-space: pre-wrap; font: inherit">'.htmlspecialchars((string) $message->getTextContent()).'</pre>';
+
+        return [
+            'subject' => trim((string) $message->getHeaderValue('Subject')),
+            'from' => self::addresses($message, 'From'),
+            'to' => self::addresses($message, 'To'),
+            'date' => self::date($message),
+            'html' => $html,
+        ];
+    }
+
+    /**
      * Opens a message, and marks it as read unless asked not to.
      *
      * @throws \InvalidArgumentException when the folder or message does not exist
@@ -562,7 +586,25 @@ final class MailboxReader
         // No paths, no control characters: the name ends up in a header.
         $name = preg_replace('/[\x00-\x1f\x7f\/\\\\]+/u', '_', basename(str_replace('\\', '/', $name))) ?? '';
 
+        if ('' === $name && 'message/rfc822' === strtolower((string) $part->getContentType())) {
+            // A forwarded message: named after its subject.
+            $name = self::subjectOf((string) $part->getContent()) ?: 'message';
+            $name = mb_substr(trim(preg_replace('/[\x00-\x1f\x7f\/\\\\:*?"<>|]+/u', ' ', $name) ?? ''), 0, 120).'.eml';
+        }
+
         return '' === $name ? \sprintf('attachment-%d', $index + 1) : mb_substr($name, 0, 200);
+    }
+
+    /** The subject of a raw message, read from its headers only. */
+    public static function subjectOf(string $raw): string
+    {
+        $head = preg_split('/\r?\n\r?\n/', substr($raw, 0, 65536), 2)[0] ?? '';
+        if (1 !== preg_match('/^Subject:[ \t]*(.*(?:\r?\n[ \t].*)*)/mi', $head, $m)) {
+            return '';
+        }
+        $subject = iconv_mime_decode(preg_replace('/\r?\n[ \t]+/', ' ', $m[1]) ?? '', \ICONV_MIME_DECODE_CONTINUE_ON_ERROR, 'UTF-8');
+
+        return trim(false === $subject ? $m[1] : $subject);
     }
 
     /**
