@@ -33,3 +33,16 @@ document.addEventListener('turbo:before-fetch-response', (event) => {
     toast.append(text);
     toasts.append(toast);
 });
+
+// On paper, a message shows its full headers: who, to whom, when.
+const printed = new Set();
+addEventListener('beforeprint', () => {
+    for (const details of document.querySelectorAll('.who__details:not([open])')) {
+        details.open = true;
+        printed.add(details);
+    }
+});
+addEventListener('afterprint', () => {
+    for (const details of printed) details.open = false;
+    printed.clear();
+});

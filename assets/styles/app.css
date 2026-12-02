@@ -901,6 +901,9 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
   .topbar, .sidebar, .list, .splitter, .bar, .message__replies, .reply, .notice, #compose-dock, #outbox, .toasts, .fold:not([open]) { display: none !important; }
   .app, .main, .main--mail, .reader, body, html { display: block; height: auto; overflow: visible; background: #fff; color: #000; }
   .part, .message__head { margin: 0; padding-inline: 0; }
+  .who__details > summary, .who__name, .message__when, .who__unsubscribe, .avatar, .message__toolbar, .attachment .icon-button, .attachment--all { display: none !important; }
+  .who__details[open] .headers { margin-top: 2px; }
+  .message__body iframe { border: 0; }
 }
 
 /* ---------- 18. Acting on many messages ------------------------------------------- */
