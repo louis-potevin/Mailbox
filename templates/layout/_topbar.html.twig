@@ -2,7 +2,7 @@
 <header class="topbar" {% if space() %}data-hue="{{ space().hue }}"{% endif %}>
     <button class="icon-button topbar__menu" type="button" data-action="drawer#open" aria-controls="sidebar" aria-label="{{ 'Open the menu'|trans }}">{{ ux_icon('lucide:menu', {class: 'icon'}) }}</button>
     {% set here = space() %}
-    <a class="brand" href="{{ path('app_mailbox') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a>
+    <a class="brand" href="{{ path('app_mailbox') }}">{{ include('_brand_mark.html.twig') }} <span>{{ instance().name }}</span></a>
 
     <form class="search" role="search" method="get" action="{{ search_action }}" data-turbo-frame="_top">
         {{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }}

@@ -2,6 +2,8 @@ twig:
     date:
         timezone: '%env(MAILBOX_TIMEZONE)%'
     file_name_pattern: '*.twig'
+    globals:
+        mail_domain: '%mailbox.domain%'
 
 when@test:
     twig:

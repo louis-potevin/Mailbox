@@ -4,14 +4,13 @@
 
 {% block body %}
     {% set inst = instance() %}
-    <header class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</header>
+    <header class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ include('_brand_mark.html.twig') }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</header>
     <main class="auth">
         <div class="auth__card">
             <div class="auth__brand">
-                {{ ux_icon('lucide:mail', {class: 'icon'}) }}
                 <div>
-                    <h1>{{ inst.name }}</h1>
-                    {% if inst.tagline %}<small>{{ inst.tagline }}</small>{% endif %}
+                    <h1>{{ 'Sign in'|trans }}</h1>
+                    <small>{{ inst.tagline ?: 'to your mailbox at {domain}'|trans({domain: '@' ~ mail_domain}) }}</small>
                 </div>
             </div>
 

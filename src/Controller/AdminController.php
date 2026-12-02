@@ -30,6 +30,7 @@ use App\Theme\BuiltinThemes;
 use App\Theme\Scheme;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -393,6 +394,20 @@ final class AdminController extends AbstractController
             $settings->loginNotice = trim($p->getString('login_notice'));
             $settings->supportAddress = trim($p->getString('support_address'));
             $settings->allowCustomThemes = $p->getBoolean('allow_custom_themes');
+            if ($p->getBoolean('remove_logo')) {
+                [$settings->logo, $settings->logoType] = [null, ''];
+            }
+            $file = $request->files->get('logo');
+            if ($file instanceof UploadedFile) {
+                $type = $file->isValid() ? (string) new \finfo(\FILEINFO_MIME_TYPE)->file($file->getPathname()) : '';
+                $size = $file->isValid() ? @getimagesize($file->getPathname()) : false;
+                if (!\in_array($type, ['image/png', 'image/webp', 'image/jpeg'], true) || false === $size || $file->getSize() > 200_000 || $size[0] > 1024 || $size[1] > 1024) {
+                    $this->addFlash('error', 'The logo must be a PNG, WebP or JPEG image of 200 KB at most, and 1024 pixels at most on each side.');
+
+                    return $this->redirectToRoute('app_admin_branding', status: Response::HTTP_SEE_OTHER);
+                }
+                [$settings->logo, $settings->logoType] = [base64_encode((string) file_get_contents($file->getPathname())), $type];
+            }
             $themes = BuiltinThemes::all();
             foreach (['default_light_theme' => Scheme::Light, 'default_dark_theme' => Scheme::Dark] as $field => $scheme) {
                 $id = $p->getString($field);

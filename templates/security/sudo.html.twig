@@ -4,7 +4,7 @@
 
 {% block body %}
     {% set inst = instance() %}
-    <header class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</header>
+    <header class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ include('_brand_mark.html.twig') }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</header>
     <main class="auth">
         <div class="auth__card">
             <div class="auth__brand">{{ ux_icon('lucide:shield-check', {class: 'icon'}) }}<div><h1>{{ 'Confirm it is you'|trans }}</h1><small>{{ app.user.address }}</small></div></div>

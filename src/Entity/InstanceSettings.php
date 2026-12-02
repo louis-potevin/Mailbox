@@ -172,8 +172,20 @@ class InstanceSettings
     #[Assert\Range(min: 100, max: 10000000)]
     public int $apiPerDay = 20000;
 
+    /** Logo shown instead of the envelope: PNG, WebP or JPEG, base64. */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    public ?string $logo = null;
+
+    #[ORM\Column(length: 20, options: ['default' => ''])]
+    public string $logoType = '';
+
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     public \DateTimeImmutable $updatedAt;
+
+    public function logoVersion(): string
+    {
+        return null === $this->logo ? '' : substr(hash('xxh128', $this->logo), 0, 12);
+    }
 
     public function __construct()
     {

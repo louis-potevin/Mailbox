@@ -1747,3 +1747,8 @@
 "Your inbox": "Votre boîte de réception"
 "A folder of its own": "Un dossier à part"
 "Its other folders keep their names here.": "Ses autres dossiers gardent leur nom ici."
+"Logo": "Logo"
+"Square, PNG, WebP or JPEG, 200 KB at most. It replaces the envelope next to the name and in the browser tab.": "Carré, PNG, WebP ou JPEG, 200 Ko au plus. Il remplace l’enveloppe à côté du nom et dans l’onglet du navigateur."
+"Go back to the envelope": "Revenir à l’enveloppe"
+"The logo must be a PNG, WebP or JPEG image of 200 KB at most, and 1024 pixels at most on each side.": "Le logo doit être une image PNG, WebP ou JPEG de 200 Ko au plus, et de 1024 pixels au plus de côté."
+"to your mailbox at {domain}": "à votre messagerie {domain}"

@@ -2,7 +2,7 @@
 <html lang="{{ app.request.locale }}" data-color-mode="{{ user_settings().colorMode }}">
     <head>
         <meta charset="UTF-8">
-        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        {% if instance().logo %}<link rel="icon" href="{{ path('app_logo', {v: instance().logoVersion()}) }}" type="{{ instance().logoType }}">{% else %}<link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">{% endif %}
         <link rel="manifest" href="{{ path('app_manifest') }}">
         <meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)">
         <meta name="theme-color" content="#14161b" media="(prefers-color-scheme: dark)">

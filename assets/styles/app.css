@@ -796,7 +796,10 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
 /* ---------- 14. Sign-in page ------------------------------------------------------ */
 
 .auth { min-height: 100%; display: grid; place-items: center; padding: 2rem 1rem; background: var(--mb-bg); }
-.auth__card { width: min(25rem, 100%); display: grid; gap: 1.2rem; padding: 2rem; background: var(--mb-surface); border: 1px solid var(--mb-border); border-radius: 8px; }
+/* Flat, like the rest of the application: a column, not a floating card. */
+.auth__card { width: min(24rem, 100%); display: grid; gap: 1.2rem; padding: 0; }
+.auth__brand h1 { font-size: 1.5rem; letter-spacing: -0.01em; }
+.auth__brand div small { font-size: 0.9rem; font-weight: 400; margin-top: 2px; }
 .auth__brand { display: flex; align-items: center; gap: 10px; font-size: 1.3em; font-weight: 600; }
 .auth__brand > .icon { width: 26px; height: 26px; color: var(--mb-accent); }
 .auth__brand h1 { font-size: inherit; }
@@ -1099,3 +1102,8 @@ body:not(:has(#compose-dock .compose)) #compose-others { right: 24px; }
 .editor--boxed { border: 1px solid var(--mb-border); border-radius: var(--mb-radius); background: var(--mb-surface); }
 .editor--boxed .editor__text { min-height: 10rem; }
 .editor--boxed:focus-within { border-color: var(--mb-accent); }
+.brand__logo { object-fit: contain; border-radius: 4px; }
+.logo-field { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.logo-field .input { flex: 1 1 14rem; }
+.checkbox-line { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.logo-field .brand { width: auto; min-width: 0; padding: 0; }

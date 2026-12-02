@@ -23,7 +23,7 @@
 {% block body %}
 <div class="site">
     <header class="site__head">
-        <a class="brand" href="{{ path('app_home', {_locale: locale|default(app.request.locale)}) }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a>
+        <a class="brand" href="{{ path('app_home', {_locale: locale|default(app.request.locale)}) }}">{{ include('_brand_mark.html.twig') }} <span>{{ instance().name }}</span></a>
         <nav class="site__nav" aria-label="{{ 'Pages'|trans }}">
             {% if plans_enabled() %}<a href="{{ path('app_pricing_locale', {_locale: app.request.locale}) }}" {% if here == '/pricing' %}aria-current="true"{% endif %}>{{ 'Plans'|trans }}</a>{% endif %}
             {% set dev = here in ['/docs/api', '/docs/guides', '/docs/reference', '/docs/errors', '/docs/oauth', '/docs/mcp', '/docs/changelog'] %}<a href="{{ path('app_help_locale', {_locale: app.request.locale}) }}" {% if here starts with '/docs' and not dev %}aria-current="true"{% endif %}>{{ 'Help'|trans }}</a>

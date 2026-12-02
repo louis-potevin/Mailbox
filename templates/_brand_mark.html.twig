@@ -1,0 +1,6 @@
+{# The instance's logo, or the envelope. #}
+{%- if instance().logo -%}
+<img class="brand__mark brand__logo" src="{{ path('app_logo', {v: instance().logoVersion()}) }}" alt="" width="20" height="20">
+{%- else -%}
+{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }}
+{%- endif -%}

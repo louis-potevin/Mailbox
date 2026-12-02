@@ -3,7 +3,7 @@
 {% block title %}{{ 'Create an account'|trans }} · {{ instance().name }}{% endblock %}
 
 {% block body %}
-    <header class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ ux_icon('lucide:mail', {class: 'icon brand__mark', 'aria-hidden': 'true'}) }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</header>
+    <header class="auth__choices-bar"><a class="brand" href="{{ path('app_root') }}">{{ include('_brand_mark.html.twig') }} <span>{{ instance().name }}</span></a><span class="spacer"></span>{{ include('public/_choices.html.twig') }}</header>
     <main class="auth">
         <div class="auth__card">
             <div class="auth__brand">{{ ux_icon('lucide:mail', {class: 'icon'}) }}<div><h1>{{ 'Create an account'|trans }}</h1><small>{{ instance().name }}</small></div></div>

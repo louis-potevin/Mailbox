@@ -38,6 +38,24 @@ final class ThemeController extends AbstractController
         return $response;
     }
 
+    /** The instance's logo, when an administrator gave one. */
+    #[Route('/logo', name: 'app_logo', methods: ['GET'])]
+    public function logo(InstanceSettingsRepository $instance, Request $request): Response
+    {
+        $settings = $instance->current();
+        if (null === $settings->logo) {
+            throw $this->createNotFoundException();
+        }
+        $fresh = $request->query->getString('v') === $settings->logoVersion();
+
+        return new Response((string) base64_decode($settings->logo, true), 200, [
+            'Content-Type' => $settings->logoType,
+            'Content-Security-Policy' => "default-src 'none'; sandbox",
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => $fresh ? 'public, max-age=31536000, immutable' : 'public, max-age=300',
+        ]);
+    }
+
     /** Lets browsers install the application. */
     #[Route('/manifest.webmanifest', name: 'app_manifest', methods: ['GET'])]
     public function manifest(InstanceSettingsRepository $instance, AssetMapperInterface $assets): JsonResponse

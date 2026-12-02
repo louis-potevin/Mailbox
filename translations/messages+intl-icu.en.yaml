@@ -247,3 +247,4 @@
 "{n} of {max} addresses used.": "{n} of {max} addresses used."
 "{n, plural, =0 {No message in Inbox matches this filter.} one {The filter sorted # message of Inbox.} other {The filter sorted # messages of Inbox.}}": "{n, plural, =0 {No message in Inbox matches this filter.} one {The filter sorted # message of Inbox.} other {The filter sorted # messages of Inbox.}}"
 "Always for {address}": "Always for {address}"
+"to your mailbox at {domain}": "to your mailbox at {domain}"

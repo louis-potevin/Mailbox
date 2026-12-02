@@ -7,7 +7,7 @@
         <p class="page__intro">{{ 'How this instance presents itself to its users.'|trans }}</p>
     </header>
 
-    <form class="form" method="post" action="{{ path('app_admin_branding') }}">
+    <form class="form" method="post" action="{{ path('app_admin_branding') }}" enctype="multipart/form-data">
         <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
         <section class="setting">
             <h2>{{ 'Identity'|trans }}</h2>
@@ -28,6 +28,15 @@
                     <p class="field__help">{{ 'Offered on the sign-in page to people who cannot sign in.'|trans }}</p>
                     {{ forms.error(errors, 'supportAddress') }}
                 </div>
+            </div>
+            <div class="field">
+                <label for="logo">{{ 'Logo'|trans }}</label>
+                <div class="logo-field">
+                    <span class="brand">{{ include('_brand_mark.html.twig') }} <span>{{ settings.name }}</span></span>
+                    <input class="input" type="file" id="logo" name="logo" accept="image/png,image/webp,image/jpeg">
+                </div>
+                <p class="field__help">{{ 'Square, PNG, WebP or JPEG, 200 KB at most. It replaces the envelope next to the name and in the browser tab.'|trans }}</p>
+                {% if settings.logo %}<label class="checkbox-line"><input type="checkbox" name="remove_logo" value="1"> {{ 'Go back to the envelope'|trans }}</label>{% endif %}
             </div>
             <div class="field">
                 <label for="login_notice">{{ 'Notice on the sign-in page'|trans }}</label>
