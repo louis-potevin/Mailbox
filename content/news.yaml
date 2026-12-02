@@ -4,6 +4,31 @@
     - kind: new
       fr: ['Arabe, hébreu et persan', 'Trois langues écrites de droite à gauche : toute l’interface se retourne, et chaque paragraphe que vous écrivez suit le sens de ses mots, jusque chez le destinataire.']
       en: ['Arabic, Hebrew and Persian', 'Three languages written from right to left: the whole interface turns around, and each paragraph you write follows the direction of its words, all the way to the recipient.']
+      he: ['ערבית, עברית ופרסית', 'שלוש שפות שנכתבות מימין לשמאל: הממשק כולו מתהפך, וכל פסקה שכותבים הולכת בכיוון של המילים שלה, כל הדרך עד הנמען.']
+      fa: ['عربی، عبری و فارسی', 'سه زبان که از راست به چپ نوشته می‌شوند: کل رابط کاربری برعکس می‌شود و هر بندی که می‌نویسید، تا خود گیرنده، جهت واژه‌هایش را دنبال می‌کند.']
+      de: ['Arabisch, Hebräisch und Persisch', 'Drei Sprachen, die von rechts nach links geschrieben werden: Die ganze Oberfläche dreht sich um, und jeder Absatz, den Sie schreiben, folgt der Richtung seiner Wörter, bis zum Empfänger.']
+      es: ['Árabe, hebreo y persa', 'Tres idiomas que se escriben de derecha a izquierda: toda la interfaz se da la vuelta y cada párrafo que escribes sigue la dirección de sus palabras, hasta llegar al destinatario.']
+      it: ['Arabo, ebraico e persiano', 'Tre lingue scritte da destra a sinistra: tutta l’interfaccia si inverte e ogni paragrafo che scrivi segue la direzione delle sue parole, fino al destinatario.']
+      pt: ['Árabe, hebraico e persa', 'Três línguas escritas da direita para a esquerda: toda a interface se inverte, e cada parágrafo que escreve segue a direção das suas palavras, até ao destinatário.']
+      nl: ['Arabisch, Hebreeuws en Perzisch', 'Drie talen die van rechts naar links worden geschreven: de hele interface draait om, en elke alinea die je schrijft volgt de richting van zijn woorden, tot bij de ontvanger.']
+      sv: ['Arabiska, hebreiska och persiska', 'Tre språk som skrivs från höger till vänster: hela gränssnittet vänds, och varje stycke du skriver följer sina ords riktning, ända fram till mottagaren.']
+      pl: ['Arabski, hebrajski i perski', 'Trzy języki pisane od prawej do lewej: cały interfejs się odwraca, a każdy akapit, który piszesz, biegnie w kierunku swoich słów, aż do odbiorcy.']
+      cs: ['Arabština, hebrejština a perština', 'Tři jazyky psané zprava doleva: celé rozhraní se otočí a každý odstavec, který napíšete, sleduje směr svých slov, až k příjemci.']
+      uk: ['Арабська, іврит і перська', 'Три мови, що пишуться справа наліво: увесь інтерфейс розвертається, а кожен абзац, який ви пишете, іде в напрямку своїх слів, аж до одержувача.']
+      ru: ['Арабский, иврит и персидский', 'Три языка, на которых пишут справа налево: весь интерфейс разворачивается, а каждый абзац, который вы пишете, идёт в направлении своих слов, вплоть до получателя.']
+      ro: ['Arabă, ebraică și persană', 'Trei limbi scrise de la dreapta la stânga: întreaga interfață se întoarce, iar fiecare paragraf pe care îl scrii urmează direcția cuvintelor lui, până la destinatar.']
+      hu: ['Arab, héber és perzsa', 'Három jobbról balra írt nyelv: az egész felület megfordul, és minden bekezdés, amelyet ír, a szavai irányát követi, egészen a címzettig.']
+      el: ['Αραβικά, εβραϊκά και περσικά', 'Τρεις γλώσσες που γράφονται από δεξιά προς τα αριστερά: όλη η διεπαφή αντιστρέφεται και κάθε παράγραφος που γράφετε ακολουθεί την κατεύθυνση των λέξεών της, μέχρι τον παραλήπτη.']
+      tr: ['Arapça, İbranice ve Farsça', 'Sağdan sola yazılan üç dil: tüm arayüz ters döner ve yazdığınız her paragraf, alıcıya kadar kendi sözcüklerinin yönünü izler.']
+      fi: ['Arabia, heprea ja persia', 'Kolme oikealta vasemmalle kirjoitettavaa kieltä: koko käyttöliittymä kääntyy, ja jokainen kirjoittamasi kappale seuraa sanojensa suuntaa vastaanottajaan asti.']
+      da: ['Arabisk, hebraisk og persisk', 'Tre sprog, der skrives fra højre mod venstre: hele brugerfladen vender om, og hvert afsnit, du skriver, følger sine ords retning, helt frem til modtageren.']
+      nb: ['Arabisk, hebraisk og persisk', 'Tre språk som skrives fra høyre mot venstre: hele grensesnittet snus, og hvert avsnitt du skriver, følger retningen til ordene sine, helt fram til mottakeren.']
+      id: ['Bahasa Arab, Ibrani, dan Persia', 'Tiga bahasa yang ditulis dari kanan ke kiri: seluruh antarmuka berbalik arah, dan setiap paragraf yang Anda tulis mengikuti arah kata-katanya, sampai ke penerima.']
+      vi: ['Tiếng Ả Rập, Do Thái và Ba Tư', 'Ba ngôn ngữ viết từ phải sang trái: toàn bộ giao diện đảo chiều, và mỗi đoạn văn bạn viết đi theo hướng chữ của nó, đến tận người nhận.']
+      ja: ['アラビア語、ヘブライ語、ペルシア語', '右から左に書く 3 つの言語です。インターフェース全体が反転し、書いた段落はそれぞれ言葉の向きに沿ったまま、受信者のもとまで届きます。']
+      zh: ['阿拉伯语、希伯来语和波斯语', '三种从右向左书写的语言：整个界面随之翻转，所写的每个段落都会顺着其文字的方向排列，一直到收件人那里。']
+      ko: ['아랍어, 히브리어, 페르시아어', '오른쪽에서 왼쪽으로 쓰는 세 언어입니다. 인터페이스 전체가 뒤집히고, 작성하는 각 문단은 받는 사람에게까지 그 글의 방향을 따릅니다.']
+      ar: ['العربية والعبرية والفارسية', 'ثلاث لغات تُكتب من اليمين إلى اليسار: تنقلب الواجهة كلها، وتتبع كل فقرة تكتبها اتجاه كلماتها، حتى تصل إلى المستلم.']
     - kind: new
       fr: ['Invitations', 'Une invitation s’affiche comme un évènement : jour, heure, lieu. Répondez oui, peut-être ou non, et ajoutez-la à votre agenda.']
       en: ['Invitations', 'An invitation shows as an event: day, time, place. Answer yes, maybe or no, and add it to your calendar.']
@@ -30,6 +55,8 @@
       zh: ['邀请', '邀请会显示为日程：日期、时间、地点。回复参加、待定或不参加，并添加到你的日历。']
       ja: ['招待', '招待状は日時と場所を含む予定として表示されます。参加・未定・不参加で返事をして、カレンダーに追加できます。']
       vi: ['Lời mời', 'Lời mời hiển thị như một sự kiện: ngày, giờ, địa điểm. Trả lời có, có thể hoặc không, rồi thêm vào lịch của bạn.']
+      he: ['הזמנות', 'הזמנה מוצגת כאירוע: יום, שעה, מקום. אפשר לענות כן, אולי או לא, ולהוסיף אותה ליומן.']
+      fa: ['دعوت‌نامه‌ها', 'دعوت‌نامه به‌صورت یک رویداد نمایش داده می‌شود: روز، ساعت، مکان. پاسخ بله، شاید یا نه بدهید و آن را به تقویم خود بیفزایید.']
     - kind: new
       fr: ['Relances', 'En écrivant, demandez à revoir le message si personne n’a répondu après un, trois ou sept jours.']
       en: ['Reminders', 'When writing, ask to see the message again if nobody answered after one, three or seven days.']
@@ -56,6 +83,8 @@
       zh: ['跟进提醒', '写邮件时，可以设置在一天、三天或七天后仍无人回复时再次显示这封邮件。']
       ja: ['リマインダー', 'メールを書くときに、1 日、3 日、7 日経っても返信がなければ、そのメッセージをもう一度表示するよう設定できます。']
       vi: ['Nhắc nhở', 'Khi soạn thư, bạn có thể yêu cầu xem lại thư nếu không ai trả lời sau một, ba hoặc bảy ngày.']
+      he: ['תזכורות', 'בזמן הכתיבה אפשר לבקש לראות שוב את ההודעה אם אף אחד לא ענה אחרי יום, שלושה או שבעה ימים.']
+      fa: ['یادآوری‌ها', 'هنگام نوشتن، بخواهید که اگر پس از یک، سه یا هفت روز کسی پاسخ نداد، پیام دوباره به شما نشان داده شود.']
     - kind: new
       fr: ['Ignorer une conversation', 'Ses nouveaux messages vont directement dans Archives, déjà lus. Menu ⋮ du message, ou la touche m.']
       en: ['Mute a conversation', 'Its new messages go straight to Archive, already read. From the message’s ⋮ menu, or the m key.']
@@ -82,6 +111,8 @@
       zh: ['静音会话', '该会话的新邮件会以已读状态直接进入归档。可在邮件的 ⋮ 菜单中操作，或按 m 键。']
       ja: ['会話をミュート', 'その会話の新着メッセージは既読の状態でそのままアーカイブに入ります。メッセージの ⋮ メニュー、または m キーで設定できます。']
       vi: ['Tắt thông báo cuộc trò chuyện', 'Thư mới của cuộc trò chuyện vào thẳng Lưu trữ, ở trạng thái đã đọc. Từ menu ⋮ của thư, hoặc phím m.']
+      he: ['השתקת שיחה', 'ההודעות החדשות שלה עוברות ישר לארכיון, כבר מסומנות כנקראו. מתפריט ⋮ של ההודעה, או במקש m.']
+      fa: ['بی‌صدا کردن گفتگو', 'پیام‌های جدید آن، خوانده‌شده، مستقیم به بایگانی می‌روند. از منوی ⋮ پیام یا با کلید m.']
     - kind: new
       fr: ['Modèles', 'Gardez les textes que vous écrivez souvent et insérez-les depuis la fenêtre de rédaction : Réglages › Modèles.']
       en: ['Templates', 'Keep the texts you write often and insert them from the compose window: Settings › Templates.']
@@ -108,6 +139,8 @@
       zh: ['模板', '保存常写的文字，在写邮件窗口中直接插入：设置 › 模板。']
       ja: ['テンプレート', 'よく書く文章を保存して、作成画面から挿入できます: 設定 › テンプレート。']
       vi: ['Mẫu thư', 'Lưu những đoạn văn bạn hay viết và chèn chúng từ cửa sổ soạn thư: Cài đặt › Mẫu thư.']
+      he: ['תבניות', 'אפשר לשמור טקסטים שכותבים לעיתים קרובות ולהוסיף אותם מחלון הכתיבה: הגדרות › תבניות.']
+      fa: ['الگوها', 'متن‌هایی را که اغلب می‌نویسید نگه دارید و از پنجرهٔ نوشتن درجشان کنید: تنظیمات › الگوها.']
     - kind: new
       fr: ['Vingt-cinq langues', 'Suédois, danois, norvégien, finnois, tchèque, turc, chinois, coréen, russe, roumain, hongrois, grec, indonésien, vietnamien et arabe, écrit de droite à gauche, rejoignent les dix langues déjà là. L’aide est traduite dans toutes.']
       en: ['Twenty-five languages', 'Swedish, Danish, Norwegian, Finnish, Czech, Turkish, Chinese, Korean, Russian, Romanian, Hungarian, Greek, Indonesian, Vietnamese and Arabic, written from right to left, join the ten languages already there. The help is translated into all of them.']
@@ -134,6 +167,8 @@
       zh: ['二十五种语言', '瑞典语、丹麦语、挪威语、芬兰语、捷克语、土耳其语、中文、韩语、俄语、罗马尼亚语、匈牙利语、希腊语、印尼语、越南语，以及从右向左书写的阿拉伯语，加入了原有的十种语言。帮助也已全部翻译成这些语言。']
       ja: ['25 言語', 'スウェーデン語、デンマーク語、ノルウェー語、フィンランド語、チェコ語、トルコ語、中国語、韓国語、ロシア語、ルーマニア語、ハンガリー語、ギリシャ語、インドネシア語、ベトナム語、そして右から左に書くアラビア語が、既存の 10 言語に加わりました。ヘルプもすべての言語に翻訳されています。']
       vi: ['Hai mươi lăm ngôn ngữ', 'Tiếng Thụy Điển, Đan Mạch, Na Uy, Phần Lan, Séc, Thổ Nhĩ Kỳ, Trung, Hàn, Nga, Romania, Hungary, Hy Lạp, Indonesia, Việt và tiếng Ả Rập, viết từ phải sang trái, gia nhập mười ngôn ngữ đã có. Phần trợ giúp được dịch sang tất cả các ngôn ngữ này.']
+      he: ['עשרים וחמש שפות', 'שוודית, דנית, נורווגית, פינית, צ׳כית, טורקית, סינית, קוריאנית, רוסית, רומנית, הונגרית, יוונית, אינדונזית, וייטנאמית וערבית, שנכתבת מימין לשמאל, מצטרפות לעשר השפות שכבר היו. העזרה מתורגמת לכולן.']
+      fa: ['بیست و پنج زبان', 'سوئدی، دانمارکی، نروژی، فنلاندی، چکی، ترکی، چینی، کره‌ای، روسی، رومانیایی، مجاری، یونانی، اندونزیایی، ویتنامی و عربی که از راست به چپ نوشته می‌شود، به ده زبانی که از قبل بودند می‌پیوندند. راهنما به همهٔ آن‌ها ترجمه شده است.']
     - kind: new
       fr: ['Groupes de contacts', 'Rangez vos contacts en groupes, puis tapez le nom d’un groupe dans un champ d’adresse pour écrire à tous ses membres.']
       en: ['Contact groups', 'Put contacts in groups, then type a group’s name in an address field to write to everyone in it.']
@@ -160,6 +195,8 @@
       zh: ['联系人分组', '将联系人分组，然后在地址栏中输入组名，即可发信给组内所有人。']
       ja: ['連絡先グループ', '連絡先をグループに分け、宛先欄にグループ名を入力すると、メンバー全員に送信できます。']
       vi: ['Nhóm liên hệ', 'Xếp liên hệ vào nhóm, rồi gõ tên nhóm vào ô địa chỉ để viết cho mọi người trong nhóm.']
+      he: ['קבוצות של אנשי קשר', 'אפשר לשייך אנשי קשר לקבוצות, ואז להקליד את שם הקבוצה בשדה כתובת כדי לכתוב לכל החברים בה.']
+      fa: ['گروه‌های مخاطبین', 'مخاطبین را در گروه‌ها قرار دهید، سپس نام یک گروه را در فیلد نشانی بنویسید تا به همهٔ اعضای آن پیام بفرستید.']
     - kind: new
       fr: ['Une signature par adresse', 'Chacune de vos autres adresses peut signer à sa façon ; la signature change avec l’adresse choisie dans De.']
       en: ['A signature per address', 'Each of your other addresses can sign its own way; the signature changes with the address chosen in From.']
@@ -186,6 +223,8 @@
       zh: ['每个地址一个签名', '你的其他地址可以各自使用不同的签名；签名会随“发件人”中所选的地址而切换。']
       ja: ['アドレスごとの署名', '他のアドレスにそれぞれ別の署名を設定できます。署名は差出人で選んだアドレスに合わせて切り替わります。']
       vi: ['Mỗi địa chỉ một chữ ký', 'Mỗi địa chỉ khác của bạn có thể có chữ ký riêng; chữ ký thay đổi theo địa chỉ được chọn ở ô Từ.']
+      he: ['חתימה לכל כתובת', 'לכל אחת מהכתובות הנוספות שלך יכולה להיות חתימה משלה; החתימה מתחלפת לפי הכתובת שנבחרה בשדה מאת.']
+      fa: ['امضا برای هر نشانی', 'هر یک از نشانی‌های دیگر شما می‌تواند امضای خودش را داشته باشد؛ امضا با نشانی انتخاب‌شده در «از» تغییر می‌کند.']
     - kind: new
       fr: ['Taille du texte', 'Quatre tailles, de petite à très grande, appliquées aussi au contenu des messages : Réglages › Apparence.']
       en: ['Text size', 'Four sizes, from small to larger, applied to the messages themselves too: Settings › Appearance.']
@@ -212,6 +251,8 @@
       zh: ['文字大小', '从小到特大共四种大小，也适用于邮件正文：设置 › 外观。']
       ja: ['文字サイズ', '小から特大までの 4 段階で、メッセージ本文にも適用されます: 設定 › 外観。']
       vi: ['Cỡ chữ', 'Bốn cỡ, từ nhỏ đến rất lớn, áp dụng cả cho nội dung thư: Cài đặt › Giao diện.']
+      he: ['גודל טקסט', 'ארבעה גדלים, מקטן ועד גדול יותר, שחלים גם על ההודעות עצמן: הגדרות › מראה.']
+      fa: ['اندازه متن', 'چهار اندازه، از کوچک تا بزرگ‌تر، که روی خود پیام‌ها هم اعمال می‌شوند: تنظیمات › ظاهر.']
     - kind: new
       fr: ['Accusés de lecture, à votre choix', 'Quand l’expéditeur demande un accusé de lecture, Mailbox vous le dit et ne l’envoie que si vous le décidez.']
       en: ['Read receipts, your choice', 'When the sender asks for a read receipt, Mailbox tells you and sends it only if you decide to.']
@@ -238,6 +279,8 @@
       zh: ['已读回执，由你决定', '发件人请求已读回执时，Mailbox 会告诉你，只有在你同意时才会发送。']
       ja: ['開封確認は自分で決める', '差出人が開封確認を求めると Mailbox がお知らせし、あなたが送ると決めたときだけ送信します。']
       vi: ['Xác nhận đã đọc, do bạn quyết định', 'Khi người gửi yêu cầu xác nhận đã đọc, Mailbox sẽ báo cho bạn và chỉ gửi nếu bạn đồng ý.']
+      he: ['אישורי קריאה, לפי בחירתך', 'כשהשולח מבקש אישור קריאה, Mailbox מודיע על כך ושולח אותו רק אם מחליטים לשלוח.']
+      fa: ['رسید خواندن، به انتخاب شما', 'وقتی فرستنده رسید خواندن بخواهد، Mailbox به شما خبر می‌دهد و فقط اگر خودتان تصمیم بگیرید آن را می‌فرستد.']
     - kind: improved
       fr: ['Contacts depuis Gmail ou Outlook', 'L’import de contacts lit aussi les fichiers CSV exportés par Google Contacts et Outlook, libellés compris.']
       en: ['Contacts from Gmail or Outlook', 'Importing contacts also reads the CSV files exported by Google Contacts and Outlook, labels included.']
@@ -264,6 +307,8 @@
       zh: ['来自 Gmail 或 Outlook 的联系人', '导入联系人时也能读取 Google Contacts 和 Outlook 导出的 CSV 文件，标签一并导入。']
       ja: ['Gmail や Outlook の連絡先', '連絡先のインポートで、Google Contacts と Outlook から書き出した CSV ファイルもラベルごと読み込めます。']
       vi: ['Danh bạ từ Gmail hoặc Outlook', 'Tính năng nhập danh bạ giờ đọc được cả tệp CSV xuất từ Google Contacts và Outlook, kèm theo nhãn.']
+      he: ['אנשי קשר מ־Gmail או מ־Outlook', 'ייבוא אנשי קשר קורא גם את קובצי ה־CSV שמיוצאים מ־Google Contacts ומ־Outlook, כולל התוויות.']
+      fa: ['مخاطبین از Gmail یا Outlook', 'وارد کردن مخاطبین، فایل‌های CSV برون‌بری‌شده از Google Contacts و Outlook را هم می‌خواند، همراه با برچسب‌ها.']
     - kind: new
       fr: ['Gestes sur mobile', 'Poussez une ligne à gauche pour archiver, à droite pour marquer lu ou non lu.']
       en: ['Swipe on mobile', 'Push a line left to archive it, right to mark it read or unread.']
@@ -290,6 +335,8 @@
       zh: ['移动端滑动操作', '将一行向左滑动即可归档，向右滑动可标为已读或未读。']
       ja: ['モバイルでのスワイプ', '行を左にスワイプするとアーカイブ、右にスワイプすると既読または未読にします。']
       vi: ['Vuốt trên di động', 'Vuốt một dòng sang trái để lưu trữ, sang phải để đánh dấu đã đọc hoặc chưa đọc.']
+      he: ['החלקה בנייד', 'החלקת שורה שמאלה מעבירה אותה לארכיון, והחלקה ימינה מסמנת אותה כנקראה או כלא נקראה.']
+      fa: ['کشیدن انگشت در موبایل', 'یک سطر را به چپ بکشید تا بایگانی شود، یا به راست تا خوانده‌شده یا خوانده‌نشده علامت بخورد.']
     - kind: improved
       fr: ['Notifications choisies', 'Les notifications de bureau peuvent se limiter aux messages de vos contacts.']
       en: ['Chosen notifications', 'Desktop notifications can be kept to messages from your contacts.']
@@ -316,6 +363,8 @@
       zh: ['按需通知', '桌面通知可以只提醒来自联系人的邮件。']
       ja: ['通知を絞り込む', 'デスクトップ通知を連絡先からのメッセージだけに絞れます。']
       vi: ['Thông báo có chọn lọc', 'Thông báo trên màn hình có thể chỉ dành cho thư từ người trong danh bạ của bạn.']
+      he: ['התראות לפי בחירה', 'אפשר להגביל את ההתראות בשולחן העבודה להודעות מאנשי הקשר שלך.']
+      fa: ['اعلان‌های انتخابی', 'اعلان‌های دسکتاپ را می‌توانید به پیام‌های مخاطبین خود محدود کنید.']
     - kind: new
       fr: ['Fautes de frappe dans les adresses', 'Une adresse en « gmial.com » est signalée, avec la correction probable à un clic.']
       en: ['Typos in addresses', 'An address at “gmial.com” is flagged, with the likely fix one click away.']
@@ -342,6 +391,8 @@
       zh: ['地址拼写错误', '“gmial.com”这类地址会被标出，一键即可改为可能正确的地址。']
       ja: ['アドレスの入力ミス', '「gmial.com」のようなアドレスには警告が表示され、正しいと思われる候補にワンクリックで直せます。']
       vi: ['Lỗi gõ trong địa chỉ', 'Địa chỉ dạng “gmial.com” sẽ được cảnh báo, kèm cách sửa khả dĩ chỉ với một cú nhấp.']
+      he: ['שגיאות הקלדה בכתובות', 'כתובת ב־„gmial.com” מסומנת, והתיקון הסביר נמצא במרחק לחיצה אחת.']
+      fa: ['غلط تایپی در نشانی‌ها', 'نشانی‌ای با «gmial.com» علامت‌گذاری می‌شود و اصلاح احتمالی آن با یک کلیک در دسترس است.']
     - kind: improved
       fr: ['Toutes les pièces jointes', 'Téléchargez toutes les pièces jointes d’un message en un seul fichier .zip.']
       en: ['All attachments at once', 'Download all the attachments of a message as one .zip file.']
@@ -368,6 +419,8 @@
       zh: ['一次下载全部附件', '将一封邮件的所有附件打包为一个 .zip 文件下载。']
       ja: ['添付ファイルをまとめて', 'メッセージの添付ファイルをすべて 1 つの .zip ファイルでダウンロードできます。']
       vi: ['Tải mọi tệp đính kèm cùng lúc', 'Tải xuống tất cả tệp đính kèm của một thư trong một tệp .zip duy nhất.']
+      he: ['כל הקבצים המצורפים בבת אחת', 'אפשר להוריד את כל הקבצים המצורפים של הודעה כקובץ .zip אחד.']
+      fa: ['همهٔ پیوست‌ها یکجا', 'همهٔ پیوست‌های یک پیام را در قالب یک فایل .zip بارگیری کنید.']
     - kind: new
       fr: ['Onglet Personnes', 'Dans la boîte de réception, n’affichez que les messages écrits par quelqu’un, sans newsletters ni notifications.']
       en: ['People tab', 'In Inbox, show only messages someone wrote, without newsletters or notifications.']
@@ -394,6 +447,8 @@
       zh: ['“个人”标签页', '在收件箱中，只显示真人写的邮件，不含新闻邮件和通知。']
       ja: ['「人」タブ', '受信トレイで、人が書いたメッセージだけを表示します。ニュースレターや通知は含まれません。']
       vi: ['Thẻ Mọi người', 'Trong Hộp thư đến, chỉ hiện thư do người thật viết, không có bản tin hay thông báo.']
+      he: ['לשונית אנשים', 'בדואר הנכנס, הצגה של הודעות שאדם כתב בלבד, בלי ניוזלטרים והתראות.']
+      fa: ['زبانهٔ افراد', 'در صندوق ورودی، فقط پیام‌هایی را ببینید که کسی نوشته است، بدون خبرنامه‌ها و اعلان‌ها.']
     - kind: improved
       fr: ['Copie cachée proposée', 'Avant d’envoyer à plus de dix personnes visibles, Mailbox propose de les mettre en Cci.']
       en: ['Bcc offered', 'Before sending to more than ten visible people, Mailbox offers to put them in Bcc.']
@@ -420,6 +475,8 @@
       zh: ['建议使用密送', '发送给超过十位可见收件人之前，Mailbox 会建议将他们改为密送。']
       ja: ['Bcc の提案', '表示される宛先が 10 人を超えるときは、送信前に Mailbox が Bcc に移すことを提案します。']
       vi: ['Gợi ý dùng Bcc', 'Trước khi gửi cho hơn mười người hiển thị, Mailbox đề nghị chuyển họ sang Bcc.']
+      he: ['הצעה לעותק מוסתר', 'לפני שליחה ליותר מעשרה אנשים גלויים, Mailbox מציע להעביר אותם לעותק מוסתר.']
+      fa: ['پیشنهاد رونوشت پنهان', 'پیش از ارسال به بیش از ده نفر که نشانی‌شان دیده می‌شود، Mailbox پیشنهاد می‌کند آن‌ها را در رونوشت پنهان بگذارید.']
     - kind: new
       fr: ['Derniers échanges', 'La fiche d’un contact montre vos derniers messages avec lui.']
       en: ['Latest exchanges', 'A contact’s card shows your latest messages with them.']
@@ -446,6 +503,8 @@
       zh: ['最近往来', '联系人卡片会显示你与对方最近的邮件。']
       ja: ['最近のやり取り', '連絡先の詳細に、その相手との最近のメッセージが表示されます。']
       vi: ['Trao đổi gần đây', 'Thẻ của một liên hệ hiển thị các thư gần đây nhất giữa bạn và người đó.']
+      he: ['התכתבויות אחרונות', 'כרטיס איש קשר מציג את ההודעות האחרונות שהוחלפו איתו.']
+      fa: ['آخرین مکاتبات', 'کارت هر مخاطب آخرین پیام‌های شما با او را نشان می‌دهد.']
     - kind: important
       fr: ['Mots de passe plus sûrs', 'Les mots de passe trop faciles à deviner (suites de touches, mots les plus utilisés) sont refusés. La vérification se fait ici, sans rien envoyer ailleurs.']
       en: ['Safer passwords', 'Passwords too easy to guess (keyboard runs, the most used words) are refused. The check happens here, nothing is sent elsewhere.']
@@ -472,6 +531,8 @@
       zh: ['更安全的密码', '过于容易猜到的密码（键盘连续按键、最常用的词语）将被拒绝。检查就在这里完成，不会向别处发送任何内容。']
       ja: ['より安全なパスワード', '推測されやすいパスワード (キーボードの並び、よく使われる単語) は使えません。チェックはここで行われ、外部には何も送信されません。']
       vi: ['Mật khẩu an toàn hơn', 'Mật khẩu quá dễ đoán (chuỗi phím liền nhau, những từ phổ biến nhất) sẽ bị từ chối. Việc kiểm tra diễn ra ngay tại đây, không gửi gì ra ngoài.']
+      he: ['סיסמאות בטוחות יותר', 'סיסמאות שקל מדי לנחש (רצפים במקלדת, המילים הנפוצות ביותר) נדחות. הבדיקה נעשית כאן, ושום דבר לא נשלח למקום אחר.']
+      fa: ['گذرواژه‌های امن‌تر', 'گذرواژه‌هایی که حدس زدنشان خیلی آسان است (ردیف‌های صفحه‌کلید، پرکاربردترین واژه‌ها) پذیرفته نمی‌شوند. بررسی همین‌جا انجام می‌شود و چیزی به جای دیگری فرستاده نمی‌شود.']
     - kind: new
       fr: ['Recherches gardées', 'Gardez une recherche fréquente dans la barre latérale, comme un dossier : le signet à côté des résultats.']
       en: ['Kept searches', 'Keep a frequent search in the side bar, like a folder: the bookmark next to the results.']
@@ -498,6 +559,8 @@
       zh: ['保存的搜索', '将常用搜索像文件夹一样放在侧边栏：使用结果旁边的书签。']
       ja: ['検索の保存', 'よく使う検索をフォルダーのようにサイドバーに置けます: 検索結果の横にあるブックマークから。']
       vi: ['Tìm kiếm đã lưu', 'Giữ một tìm kiếm thường dùng ở thanh bên, như một thư mục: dùng dấu trang cạnh kết quả.']
+      he: ['חיפושים שמורים', 'אפשר לשמור חיפוש נפוץ בסרגל הצד, כמו תיקייה: הסימנייה שליד התוצאות.']
+      fa: ['جستجوهای نگه‌داشته', 'یک جستجوی پرتکرار را مانند یک پوشه در نوار کناری نگه دارید: با نشانک کنار نتایج.']
     - kind: new
       fr: ['L’heure chez l’expéditeur', 'Pour un message écrit dans un autre fuseau horaire, l’heure qu’il est chez l’expéditeur s’affiche à côté de la date.']
       en: ['The sender’s time', 'For a message written in another time zone, the time it is for the sender shows next to the date.']
@@ -524,6 +587,8 @@
       zh: ['发件人当地时间', '对于在其他时区写的邮件，发件人当地的时间会显示在日期旁边。']
       ja: ['差出人の現地時刻', '別のタイムゾーンで書かれたメッセージでは、差出人側の時刻が日付の横に表示されます。']
       vi: ['Giờ của người gửi', 'Với thư viết ở múi giờ khác, giờ tại nơi người gửi hiển thị cạnh ngày.']
+      he: ['השעה אצל השולח', 'בהודעה שנכתבה באזור זמן אחר, השעה אצל השולח מוצגת ליד התאריך.']
+      fa: ['ساعت فرستنده', 'برای پیامی که در منطقهٔ زمانی دیگری نوشته شده، ساعت محل فرستنده کنار تاریخ نمایش داده می‌شود.']
     - kind: new
       fr: ['Importer des fichiers', 'Messages .eml, .mbox de Thunderbird ou Google Takeout, ou l’archive d’un export : Réglages › Vos données.']
       en: ['Import files', '.eml messages, .mbox from Thunderbird or Google Takeout, or an export’s archive: Settings › Your data.']
@@ -550,6 +615,8 @@
       zh: ['导入文件', '.eml 邮件、来自 Thunderbird 或 Google Takeout 的 .mbox 文件，或导出的压缩包：设置 › 你的数据。']
       ja: ['ファイルのインポート', '.eml メッセージ、Thunderbird や Google Takeout の .mbox、エクスポートしたアーカイブを読み込めます: 設定 › データ。']
       vi: ['Nhập tệp', 'Thư .eml, tệp .mbox từ Thunderbird hoặc Google Takeout, hoặc tệp nén của một bản xuất: Cài đặt › Dữ liệu của bạn.']
+      he: ['ייבוא קבצים', 'הודעות .eml, קובצי .mbox מ־Thunderbird או מ־Google Takeout, או ארכיון של ייצוא: הגדרות › הנתונים שלך.']
+      fa: ['وارد کردن فایل‌ها', 'پیام‌های .eml، فایل‌های .mbox از Thunderbird یا Google Takeout، یا بایگانی یک برون‌بری: تنظیمات › داده‌های شما.']
     - kind: new
       fr: ['Aller partout au clavier', 'Ctrl+K ouvre une palette : tapez quelques lettres d’un dossier, d’un libellé ou d’un réglage.']
       en: ['Go anywhere from the keyboard', 'Ctrl+K opens a palette: type a few letters of a folder, a label or a setting.']
@@ -576,6 +643,8 @@
       zh: ['用键盘直达任何位置', 'Ctrl+K 打开命令面板：输入文件夹、标签或设置名称的前几个字即可。']
       ja: ['キーボードでどこへでも', 'Ctrl+K でパレットが開きます。フォルダー、ラベル、設定の名前を数文字入力してください。']
       vi: ['Đi đến mọi nơi bằng bàn phím', 'Ctrl+K mở bảng lệnh: gõ vài chữ cái của một thư mục, nhãn hoặc cài đặt.']
+      he: ['ניווט לכל מקום מהמקלדת', 'Ctrl+K פותח לוח פקודות: מקלידים כמה אותיות של תיקייה, תווית או הגדרה.']
+      fa: ['رفتن به هر جا با صفحه‌کلید', 'Ctrl+K یک پالت باز می‌کند: چند حرف از نام یک پوشه، برچسب یا تنظیم را بنویسید.']
     - kind: improved
       fr: ['Désabonnement en un clic', 'Quand l’expéditeur le permet, le désabonnement se fait sans ouvrir son site.']
       en: ['One-click unsubscribe', 'When the sender allows it, unsubscribing happens without opening their site.']
@@ -602,6 +671,8 @@
       zh: ['一键退订', '发件人支持时，无需打开对方网站即可退订。']
       ja: ['ワンクリックで配信停止', '差出人が対応していれば、相手のサイトを開かずに配信停止できます。']
       vi: ['Hủy đăng ký bằng một cú nhấp', 'Khi người gửi cho phép, việc hủy đăng ký diễn ra mà không cần mở trang web của họ.']
+      he: ['ביטול מינוי בלחיצה אחת', 'כשהשולח מאפשר זאת, ביטול המינוי נעשה בלי לפתוח את האתר שלו.']
+      fa: ['لغو اشتراک با یک کلیک', 'وقتی فرستنده اجازه دهد، لغو اشتراک بدون باز کردن وب‌سایت او انجام می‌شود.']
     - kind: improved
       fr: ['Imposteurs mieux repérés', 'Un avertissement quand le nom de l’expéditeur affiche une autre adresse que la vraie, ou quand les réponses partent ailleurs.']
       en: ['Impostors spotted', 'A warning when a sender’s name shows another address than the real one, or when answers go elsewhere.']
@@ -628,6 +699,8 @@
       zh: ['识别冒充者', '当发件人名称显示的地址与真实地址不同，或回复会发往别处时，会显示警告。']
       ja: ['なりすましを見抜く', '差出人名に実際とは別のアドレスが表示されている場合や、返信が別の宛先に送られる場合に警告します。']
       vi: ['Phát hiện kẻ mạo danh', 'Cảnh báo khi tên người gửi hiển thị một địa chỉ khác với địa chỉ thật, hoặc khi thư trả lời bị chuyển đi nơi khác.']
+      he: ['זיהוי מתחזים', 'אזהרה כששם השולח מציג כתובת שונה מהכתובת האמיתית, או כשהתשובות נשלחות למקום אחר.']
+      fa: ['شناسایی جاعلان', 'هشدار وقتی نام فرستنده نشانی دیگری جز نشانی واقعی را نشان می‌دهد، یا وقتی پاسخ‌ها به جای دیگری می‌روند.']
     - kind: improved
       fr: ['Filtres sur les messages reçus', 'Un nouveau filtre peut aussi trier ce qui est déjà dans la boîte de réception.']
       en: ['Filters on mail already received', 'A new filter can also sort what is already in Inbox.']
@@ -654,6 +727,8 @@
       zh: ['对已收邮件应用过滤规则', '新的过滤规则也可以整理收件箱中已有的邮件。']
       ja: ['受信済みのメールにもフィルター', '新しいフィルターで、受信トレイにすでにあるメッセージも振り分けられます。']
       vi: ['Bộ lọc cho thư đã nhận', 'Bộ lọc mới cũng có thể sắp xếp những thư đã có trong Hộp thư đến.']
+      he: ['מסננים לדואר שכבר התקבל', 'מסנן חדש יכול למיין גם את מה שכבר נמצא בדואר הנכנס.']
+      fa: ['فیلتر برای نامه‌های رسیده', 'فیلتر جدید می‌تواند آنچه را که از قبل در صندوق ورودی است هم مرتب کند.']
     - kind: improved
       fr: ['Images de confiance', 'Affichez toujours les images d’un expéditeur choisi, et retirez-le quand vous voulez dans Réglages › Lecture.']
       en: ['Trusted images', 'Always show the images of a chosen sender, and remove them whenever you like in Settings › Reading.']
@@ -680,6 +755,8 @@
       zh: ['受信任的图片', '始终显示所选发件人的图片，可随时在 设置 › 阅读 中移除。']
       ja: ['信頼できる画像', '選んだ差出人の画像を常に表示します。設定 › 閲覧 でいつでも解除できます。']
       vi: ['Ảnh đáng tin cậy', 'Luôn hiện ảnh của một người gửi bạn chọn, và gỡ bỏ bất cứ lúc nào trong Cài đặt › Đọc.']
+      he: ['תמונות מהימנות', 'אפשר להציג תמיד את התמונות של שולח מסוים, ולהסיר אותו בכל עת בהגדרות › קריאה.']
+      fa: ['تصاویر مورد اعتماد', 'تصاویر یک فرستندهٔ انتخابی را همیشه نمایش دهید و هر وقت خواستید آن را در تنظیمات › خواندن بردارید.']
 '2026-11-30':
     - kind: important
       fr: ['Vos messages sont chiffrés', 'Chaque message est chiffré pour vous à son arrivée : les administrateurs ne peuvent pas le lire. Créez votre clé de récupération dans Réglages › Sécurité.']
@@ -707,6 +784,8 @@
       zh: ['你的邮件已加密', '每封邮件送达时即为你加密：管理员无法阅读。请在 设置 › 安全 中创建恢复密钥。']
       ja: ['メッセージは暗号化されています', '各メッセージは届いた時点であなたのために暗号化され、管理者は読めません。設定 › セキュリティ でリカバリーキーを作成してください。']
       vi: ['Thư của bạn được mã hóa', 'Mỗi thư được mã hóa cho riêng bạn ngay khi đến: quản trị viên không thể đọc được. Tạo khóa khôi phục trong Cài đặt › Bảo mật.']
+      he: ['ההודעות שלך מוצפנות', 'כל הודעה מוצפנת עבורך כשהיא מגיעה: מנהלי המערכת לא יכולים לקרוא אותה. אפשר ליצור מפתח שחזור בהגדרות › אבטחה.']
+      fa: ['پیام‌های شما رمزگذاری شده‌اند', 'هر پیام هنگام رسیدن برای شما رمزگذاری می‌شود: سرپرستان نمی‌توانند آن را بخوانند. کلید بازیابی خود را در تنظیمات › امنیت بسازید.']
     - kind: new
       fr: ['Adresses supplémentaires', 'Avec une offre payante, ajoutez d’autres adresses à votre boîte et écrivez depuis chacune : Réglages › Adresses.']
       en: ['More addresses', 'With a paid plan, add other addresses to your mailbox and write from each: Settings › Addresses.']
@@ -733,6 +812,8 @@
       zh: ['更多地址', '使用付费方案，可在邮箱中添加其他地址，并用每个地址发信：设置 › 地址。']
       ja: ['アドレスの追加', '有料プランでは、メールボックスに他のアドレスを追加し、それぞれのアドレスから送信できます: 設定 › アドレス。']
       vi: ['Thêm địa chỉ', 'Với gói trả phí, hãy thêm địa chỉ khác vào hộp thư và gửi thư từ từng địa chỉ: Cài đặt › Địa chỉ.']
+      he: ['עוד כתובות', 'בתוכנית בתשלום אפשר להוסיף כתובות נוספות לתיבת הדואר ולכתוב מכל אחת מהן: הגדרות › כתובות.']
+      fa: ['نشانی‌های بیشتر', 'با یک طرح پولی، نشانی‌های دیگری به صندوق پستی خود بیفزایید و از هر کدام بنویسید: تنظیمات › نشانی‌ها.']
     - kind: new
       fr: ['Clés d’accès', 'Connectez-vous avec votre doigt, votre visage ou le code de votre appareil. À créer dans Réglages › Sécurité.']
       en: ['Passkeys', 'Sign in with your finger, your face or the code of your device. Create one in Settings › Security.']
@@ -759,6 +840,8 @@
       zh: ['通行密钥', '用指纹、面容或设备密码登录。可在 设置 › 安全 中创建。']
       ja: ['パスキー', '指紋、顔、またはデバイスのコードでサインインできます。設定 › セキュリティ で作成してください。']
       vi: ['Khóa truy cập', 'Đăng nhập bằng vân tay, khuôn mặt hoặc mã của thiết bị. Tạo khóa trong Cài đặt › Bảo mật.']
+      he: ['מפתחות גישה', 'כניסה עם טביעת אצבע, זיהוי פנים או קוד המכשיר. אפשר ליצור מפתח בהגדרות › אבטחה.']
+      fa: ['کلیدهای عبور', 'با اثر انگشت، چهره یا رمز دستگاه خود وارد شوید. یک کلید عبور در تنظیمات › امنیت بسازید.']
     - kind: new
       fr: ['Recevoir une autre boîte en continu', 'Connectez une adresse Gmail, Yahoo, Orange… : ses anciens messages sont copiés et les nouveaux continuent d’arriver ici.']
       en: ['Receive another mailbox continuously', 'Connect a Gmail, Yahoo or other address: its messages are copied and the new ones keep arriving here.']
@@ -785,6 +868,8 @@
       zh: ['持续接收另一个邮箱', '连接 Gmail、Yahoo 或其他地址：其邮件会被复制过来，新邮件也会持续送达这里。']
       ja: ['別のメールボックスを継続して受信', 'Gmail、Yahoo などのアドレスを接続すると、そのメッセージがコピーされ、新着もここに届き続けます。']
       vi: ['Nhận liên tục từ hộp thư khác', 'Kết nối địa chỉ Gmail, Yahoo hoặc địa chỉ khác: thư được sao chép về và thư mới tiếp tục đến đây.']
+      he: ['קבלה רציפה מתיבת דואר אחרת', 'אפשר לחבר כתובת של Gmail, Yahoo או ספק אחר: ההודעות שלה מועתקות, וההודעות החדשות ממשיכות להגיע לכאן.']
+      fa: ['دریافت پیوسته از صندوق پستی دیگر', 'یک نشانی Gmail، Yahoo یا سرویس دیگری را وصل کنید: پیام‌هایش کپی می‌شوند و پیام‌های جدید همچنان به اینجا می‌رسند.']
     - kind: new
       fr: ['Outils expérimentaux', 'Envoi programmé, mise en attente et alerte sur les liens trompeurs, à activer dans Réglages › Expérimental.']
       en: ['Experimental tools', 'Send later, snooze and a warning on misleading links, to turn on in Settings › Experimental.']
@@ -811,6 +896,8 @@
       zh: ['实验性工具', '定时发送、延后，以及误导性链接警告，可在 设置 › 实验性 中开启。']
       ja: ['試験的なツール', '送信予約、スヌーズ、紛らわしいリンクの警告を、設定 › 試験的 で有効にできます。']
       vi: ['Công cụ thử nghiệm', 'Gửi sau, tạm hoãn và cảnh báo liên kết gây nhầm lẫn, bật trong Cài đặt › Thử nghiệm.']
+      he: ['כלים ניסיוניים', 'שליחה מאוחרת יותר, נודניק ואזהרה על קישורים מטעים, להפעלה בהגדרות › ניסיוני.']
+      fa: ['ابزارهای آزمایشی', 'ارسال در زمان دیگر، به تعویق انداختن و هشدار دربارهٔ پیوندهای گمراه‌کننده، که در تنظیمات › آزمایشی روشن می‌شوند.']
     - kind: improved
       fr: ['Retour au bon endroit', 'Le bouton de retour ramène à la page d’où vous venez : réglages, administration ou messages.']
       en: ['Back to the right place', 'The back button returns to the page you came from: settings, administration or mail.']
@@ -837,6 +924,8 @@
       zh: ['返回正确的位置', '返回按钮会回到你之前所在的页面：设置、管理或邮件。']
       ja: ['正しい場所に戻る', '戻るボタンで、元のページ (設定、管理、メール) に戻ります。']
       vi: ['Quay lại đúng chỗ', 'Nút quay lại đưa bạn về trang bạn vừa rời: cài đặt, quản trị hoặc thư.']
+      he: ['חזרה למקום הנכון', 'כפתור החזרה מוביל לדף שממנו הגעת: הגדרות, ניהול מערכת או דואר.']
+      fa: ['بازگشت به جای درست', 'دکمهٔ بازگشت شما را به صفحه‌ای که از آن آمده‌اید برمی‌گرداند: تنظیمات، مدیریت یا ایمیل.']
     - kind: fixed
       fr: ['Messages non lus', 'Un message marqué comme non lu le reste. Le survol d’un message ne l’ouvre plus.']
       en: ['Unread messages', 'A message marked as unread stays unread. Pointing at a message no longer opens it.']
@@ -863,6 +952,8 @@
       zh: ['未读邮件', '标为未读的邮件会保持未读。指针悬停在邮件上不再会打开它。']
       ja: ['未読メッセージ', '未読にしたメッセージは未読のまま残ります。メッセージにポインターを合わせても開かなくなりました。']
       vi: ['Thư chưa đọc', 'Thư được đánh dấu chưa đọc sẽ giữ nguyên là chưa đọc. Trỏ chuột vào thư không còn mở thư nữa.']
+      he: ['הודעות שלא נקראו', 'הודעה שסומנה כלא נקראה נשארת כך. מעבר עם העכבר על הודעה כבר לא פותח אותה.']
+      fa: ['پیام‌های خوانده‌نشده', 'پیامی که به‌عنوان خوانده‌نشده علامت‌گذاری شده، خوانده‌نشده می‌ماند. بردن نشانگر روی پیام دیگر آن را باز نمی‌کند.']
 '2026-11-29':
     - kind: new
       fr: ['Plusieurs boîtes, chacune à part', 'Ajoutez vos autres adresses : chacune a son espace, ses contacts et ses réglages.']
@@ -890,6 +981,8 @@
       zh: ['多个邮箱，各自独立', '添加你的其他地址：每个地址都有自己的空间、联系人和设置。']
       ja: ['複数のメールボックスを別々に', '他のアドレスを追加できます。それぞれに専用のスペース、連絡先、設定があります。']
       vi: ['Nhiều hộp thư, tách biệt', 'Thêm các địa chỉ khác của bạn: mỗi địa chỉ có không gian, danh bạ và cài đặt riêng.']
+      he: ['כמה תיבות דואר, כל אחת בנפרד', 'אפשר להוסיף את הכתובות האחרות שלך: לכל אחת מרחב, אנשי קשר והגדרות משלה.']
+      fa: ['چند صندوق پستی، جدا از هم', 'نشانی‌های دیگر خود را بیفزایید: هر کدام فضا، مخاطبین و تنظیمات خودش را دارد.']
     - kind: new
       fr: ['Double authentification', 'Par application, e-mail ou SMS, avec des codes de secours et des mots de passe d’application.']
       en: ['Two-step verification', 'By app, e-mail or SMS, with recovery codes and application passwords.']
@@ -916,6 +1009,8 @@
       zh: ['两步验证', '可通过应用、电子邮件或短信验证，并提供恢复码和应用专用密码。']
       ja: ['2 段階認証', 'アプリ、メール、SMS で認証でき、リカバリーコードとアプリパスワードも使えます。']
       vi: ['Xác minh 2 bước', 'Qua ứng dụng, email hoặc SMS, kèm mã khôi phục và mật khẩu ứng dụng.']
+      he: ['אימות דו-שלבי', 'באמצעות אפליקציה, דואר או SMS, עם קודי שחזור וסיסמאות אפליקציה.']
+      fa: ['تأیید دومرحله‌ای', 'با برنامه، ایمیل یا پیامک، همراه با کدهای بازیابی و گذرواژه‌های برنامه.']
     - kind: improved
       fr: ['Moins de place occupée', 'Les messages sont compressés sans perte : jusqu’à 79 % de moins pour une lettre d’information.']
       en: ['Less space used', 'Messages are compressed without loss: up to 79% less for a newsletter.']
@@ -942,3 +1037,5 @@
       zh: ['占用空间更少', '邮件经过无损压缩：新闻邮件最多可减少 79%。']
       ja: ['使用容量の削減', 'メッセージは劣化なしで圧縮され、ニュースレターなら最大 79% 小さくなります。']
       vi: ['Tiết kiệm dung lượng', 'Thư được nén không mất dữ liệu: giảm tới 79% với một bản tin.']
+      he: ['פחות מקום', 'ההודעות נדחסות בלי אובדן: עד 79% פחות בניוזלטר.']
+      fa: ['فضای کمتر', 'پیام‌ها بدون افت فشرده می‌شوند: تا ۷۹٪ کمتر برای یک خبرنامه.']
