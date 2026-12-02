@@ -550,13 +550,13 @@ final readonly class Composer
     }
 
     /** "Re: " once, not "Re: Re: Re: "; same for "Fwd: ". */
-    private static function prefixed(string $prefix, string $subject): string
+    public static function prefixed(string $prefix, string $subject): string
     {
         $subject = trim($subject);
-        // What mail programs write in the eighteen languages, so no "Re: SV: Re:".
+        // What mail programs write in the languages of the interface, so no "Re: SV: Re:".
         $pattern = 'Re: ' === $prefix
-            ? '/^(re|aw|sv|vs|odp|r|res|ynt|antw|回复|答复|회신|返信)(\[\d+\])?\s*[:：]/iu'
-            : '/^(fwd?|tr|wg|rv|enc|doorst|vb|vl|pd|i|ilt|転送|转发|전달)(\[\d+\])?\s*[:：]/iu';
+            ? '/^(re|aw|sv|vs|odp|r|res|ynt|antw|отв|ответ|відп|απ|σχετ|vá|válasz|tl|trả lời|balas|رد|תשובה|השב|پاسخ|回复|答复|회신|返信)(\[\d+\])?\s*[:：]/iu'
+            : '/^(fwd?|tr|wg|rv|enc|doorst|vb|vl|pd|i|ilt|пересл|πρθ|továbbítás|chuyển tiếp|teruskan|توجيه|إعادة توجيه|הועבר|העבר|هدایت|転送|转发|전달)(\[\d+\])?\s*[:：]/iu';
 
         return 1 === preg_match($pattern, $subject) ? $subject : $prefix.$subject;
     }
