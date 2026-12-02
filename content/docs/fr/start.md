@@ -30,6 +30,8 @@ Tapez des mots dans la recherche, avec ces opérateurs si vous voulez :
 | `older_than:1y` `newer_than:7d` | L’âge (`d`, `w`, `m`, `y`) |
 | `larger:5M` `smaller:100K` | La taille |
 
+Une recherche que vous lancez souvent peut rester dans la barre latérale : le signet à côté des résultats la garde, un second clic la retire.
+
 ## Clavier
 
 Appuyez sur `?` dans votre boîte pour voir tous les raccourcis. `j` et `k` se déplacent dans la liste, `o` ouvre, `r` répond, `e` archive, `#` met à la corbeille, `z` annule, `c` écrit.

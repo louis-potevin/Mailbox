@@ -30,6 +30,8 @@ Type words in the search box, with these operators if you like:
 | `older_than:1y` `newer_than:7d` | Age (`d`, `w`, `m`, `y`) |
 | `larger:5M` `smaller:100K` | Size |
 
+A search you run often can stay in the side bar: the bookmark next to the results keeps it, a second click takes it away.
+
 ## Keyboard
 
 Press `?` in your mailbox to see every shortcut. `j` and `k` move in the list, `o` opens, `r` answers, `e` archives, `#` moves to Trash, `z` undoes, `c` writes.
