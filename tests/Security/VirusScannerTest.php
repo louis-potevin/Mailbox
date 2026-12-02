@@ -49,14 +49,15 @@ final class VirusScannerTest extends TestCase
         fclose($socket);
         $scanner = new VirusScanner('tcp://127.0.0.1:3310', new ArrayAdapter(), new NullLogger());
         $eicar = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*';
-        self::assertSame('Eicar-Test-Signature', $scanner->scan($eicar));
+        // Several signature sets know it; whichever answers first names it.
+        self::assertMatchesRegularExpression('/eicar/i', (string) $scanner->scan($eicar));
         self::assertNull($scanner->scan('Bonjour, voici le devis.'));
         $file = (string) tempnam(sys_get_temp_dir(), 'zip');
         $zip = new \ZipArchive();
         $zip->open($file, \ZipArchive::OVERWRITE);
         $zip->addFromString('facture.txt', $eicar);
         $zip->close();
-        self::assertSame('Eicar-Test-Signature', $scanner->scan((string) file_get_contents($file)));
+        self::assertMatchesRegularExpression('/eicar/i', (string) $scanner->scan((string) file_get_contents($file)));
         unlink($file);
     }
 }
