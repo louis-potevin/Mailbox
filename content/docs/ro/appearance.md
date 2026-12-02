@@ -22,7 +22,7 @@ Mică, normală, mare sau foarte mare, în Setări › Aspect. Mesajele cresc ș
 
 ## Limbă
 
-**FR / EN** în bara de sus sau Setări › Cont.
+**RO** în bara de sus sau Setări › Cont.
 
 ## Instalează ca aplicație
 

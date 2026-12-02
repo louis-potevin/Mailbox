@@ -22,7 +22,7 @@ Piccola, normale, grande o molto grande, in Impostazioni › Aspetto. Anche i me
 
 ## Lingua
 
-**FR / EN** nella barra in alto, o Impostazioni › Account.
+**IT** nella barra in alto, o Impostazioni › Account.
 
 ## Installare come app
 

@@ -22,7 +22,7 @@ Small, normal, large or larger, in Settings › Appearance. The messages themsel
 
 ## Language
 
-**FR / EN** in the top bar, or Settings › Account.
+The language button (**EN**) in the top bar, or Settings › Account. Twenty-four languages are available.
 
 ## Install as an app
 

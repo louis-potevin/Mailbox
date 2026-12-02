@@ -22,7 +22,7 @@ Pequeno, normal, grande ou maior, em Definições › Aparência. As próprias m
 
 ## Idioma
 
-**FR / EN** na barra superior, ou Definições › Conta.
+**PT** na barra superior, ou Definições › Conta.
 
 ## Instalar como aplicação
 

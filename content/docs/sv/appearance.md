@@ -22,7 +22,7 @@ Liten, normal, stor eller större, under Inställningar › Utseende. Själva me
 
 ## Språk
 
-**FR / EN** i det övre fältet, eller Inställningar › Konto.
+**SV** i det övre fältet, eller Inställningar › Konto.
 
 ## Installera som app
 

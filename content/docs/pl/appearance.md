@@ -22,7 +22,7 @@ Mały, normalny, duży lub bardzo duży, w Ustawienia › Wygląd. Same wiadomo�
 
 ## Język
 
-**FR / EN** na górnym pasku albo Ustawienia › Konto.
+**PL** na górnym pasku albo Ustawienia › Konto.
 
 ## Instalacja jako aplikacja
 

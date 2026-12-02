@@ -22,7 +22,7 @@ Az **Új téma** egy meglévő témából indul. Minden szín élőben módosít
 
 ## Nyelv
 
-A felső sávban a **FR / EN** gomb, vagy Beállítások › Fiók.
+A felső sávban a **HU** gomb, vagy Beállítások › Fiók.
 
 ## Telepítés alkalmazásként
 

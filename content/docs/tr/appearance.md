@@ -22,7 +22,7 @@ Ayarlar › Görünüm'de küçük, normal, büyük veya daha büyük. İletiler
 
 ## Dil
 
-Üst çubukta **FR / EN** veya Ayarlar › Hesap.
+Üst çubukta **TR** veya Ayarlar › Hesap.
 
 ## Uygulama olarak yükleme
 

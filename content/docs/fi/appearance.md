@@ -22,7 +22,7 @@ Pieni, normaali, suuri tai suurempi kohdassa Asetukset › Ulkoasu. Myös itse v
 
 ## Kieli
 
-**FR / EN** yläpalkissa tai Asetukset › Tili.
+**FI** yläpalkissa tai Asetukset › Tili.
 
 ## Asenna sovelluksena
 

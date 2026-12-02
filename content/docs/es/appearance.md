@@ -22,7 +22,7 @@ Pequeño, normal, grande o muy grande, en Ajustes › Apariencia. Los propios me
 
 ## Idioma
 
-**FR / EN** en la barra superior, o Ajustes › Cuenta.
+**ES** en la barra superior, o Ajustes › Cuenta.
 
 ## Instalar como aplicación
 

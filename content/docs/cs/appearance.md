@@ -22,7 +22,7 @@ Malá, normální, velká nebo větší, v Nastavení › Vzhled. Samotné zprá
 
 ## Jazyk
 
-**FR / EN** v horní liště, nebo Nastavení › Účet.
+**CS** v horní liště, nebo Nastavení › Účet.
 
 ## Instalace jako aplikace
 

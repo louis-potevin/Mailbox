@@ -22,7 +22,7 @@ Petite, normale, grande ou très grande, dans Réglages › Apparence. Les messa
 
 ## Langue
 
-**FR / EN** dans la barre du haut, ou Réglages › Compte.
+Le bouton de langue (**FR**) dans la barre du haut, ou Réglages › Compte. Vingt-quatre langues sont proposées.
 
 ## Installer comme une application
 

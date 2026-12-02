@@ -22,7 +22,7 @@ Klein, normaal, groot of groter, in Instellingen › Weergave. De berichten zelf
 
 ## Taal
 
-**FR / EN** in de bovenbalk, of Instellingen › Account.
+**NL** in de bovenbalk, of Instellingen › Account.
 
 ## Als app installeren
 

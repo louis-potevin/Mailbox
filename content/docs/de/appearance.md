@@ -22,7 +22,7 @@ Klein, normal, groß oder sehr groß, unter Einstellungen › Darstellung. Die N
 
 ## Sprache
 
-**FR / EN** in der oberen Leiste oder unter Einstellungen › Konto.
+**DE** in der oberen Leiste oder unter Einstellungen › Konto.
 
 ## Als App installieren
 
