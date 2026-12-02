@@ -28,6 +28,7 @@ use App\Repository\SnoozeRepository;
 use App\Repository\UserSettingsRepository;
 use App\Schedule\Scheduler;
 use App\Security\MailUser;
+use App\Server\MailServerAgent;
 use App\Twig\MailExtension;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\HeaderUtils;
@@ -371,6 +372,49 @@ final class MailboxController extends AbstractController
         }
 
         return $this->redirectToRoute('app_message_part', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
+    }
+
+    /**
+     * Mute: the conversation's new messages go to Archive, already read,
+     * sorted by the mail server. Muting also archives what is here.
+     */
+    #[Route('/mute/{uid}/{path}', name: 'app_message_mute', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['POST'])]
+    public function mute(int $uid, string $path, Request $request, MailServerAgent $agent): Response
+    {
+        if (!$this->isCsrfTokenValid('mail-action', $request->getPayload()->getString('_token')) || null !== $this->user()->space()) {
+            throw new BadRequestHttpException('Not possible here.');
+        }
+        try {
+            $message = $this->reader->message($path, $uid, false, false);
+        } catch (\InvalidArgumentException $e) {
+            throw new NotFoundHttpException($e->getMessage(), $e);
+        }
+        $root = $message->references[0] ?? $message->messageId;
+        if (null === $root || 1 !== preg_match('/^[^<>\s"\\\\]{3,250}$/', $root)) {
+            throw new NotFoundHttpException('This conversation cannot be muted.');
+        }
+        $settings = $this->settings->forAddress($this->owner());
+        if ($settings->isMuted($root)) {
+            $settings->mutedThreads = array_values(array_filter($settings->mutedThreads, static fn (array $t): bool => $t['id'] !== $root));
+            $done = t('Conversation unmuted');
+        } else {
+            $settings->mutedThreads = \array_slice([...$settings->mutedThreads, ['id' => $root, 'subject' => mb_substr($message->subject, 0, 200)]], -UserSettings::MUTED_THREADS);
+            $done = t('Conversation muted: its new messages go to Archive');
+        }
+        $settings->touch();
+        $this->settings->save($settings);
+        $agent->syncUserRules($this->owner());
+        $folder = $this->reader->folder($path);
+        if (null !== $folder && $folder->isInbox() && $settings->isMuted($root)) {
+            $uids = array_values(array_unique([$uid, ...array_map(static fn (MessageSummary $m): int => $m->uid, array_filter($this->reader->conversation($path, $message), static fn (MessageSummary $m): bool => $m->folder === $path))]));
+            $this->writer->apply($path, $uids, 'archive');
+            $this->addFlash('done', $done);
+
+            return $this->redirectToRoute('app_folder', ['path' => $path], Response::HTTP_SEE_OTHER);
+        }
+        $this->addFlash('done', $done);
+
+        return $this->redirectToRoute('app_message', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/source/{uid}/{path}', name: 'app_message_source', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]

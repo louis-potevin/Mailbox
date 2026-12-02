@@ -59,6 +59,10 @@
                         <button type="button" data-action="print#print" data-controller="print">{{ ux_icon('lucide:printer', {class: 'icon'}) }} {{ 'Print'|trans }}</button>
                         <a href="{{ path('app_message_source', {uid: message.uid, path: message.folderPath}) }}" target="_blank" rel="noopener">{{ ux_icon('lucide:code', {class: 'icon'}) }} {{ 'Show original'|trans }}</a>
                         <a href="{{ path('app_message', {uid: message.uid, path: message.folderPath}) }}" target="_blank" rel="noopener" data-turbo="false">{{ ux_icon('lucide:external-link', {class: 'icon'}) }} {{ 'Open in a new tab'|trans }}</a>
+                        {% if not space() and (message.references|first or message.messageId) %}
+                            {% set muted = user_settings().isMuted(message.references|first ?: message.messageId) %}
+                            <form method="post" action="{{ path('app_message_mute', {uid: message.uid, path: message.folderPath}) }}" data-turbo-frame="_top"><input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}"><button>{{ ux_icon(muted ? 'lucide:bell' : 'lucide:bell-off', {class: 'icon'}) }} {{ (muted ? 'Unmute this conversation' : 'Mute this conversation')|trans }}</button></form>
+                        {% endif %}
                         {% set sender = message.sender %}
                         {% if sender %}
                             <a href="{{ path('app_contacts', {new: 1, address: sender.address, name: sender.name}) }}" data-turbo-frame="_top">{{ ux_icon('lucide:user-plus', {class: 'icon'}) }} {{ 'Add to contacts'|trans }}</a>

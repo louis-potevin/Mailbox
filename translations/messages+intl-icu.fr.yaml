@@ -1766,3 +1766,7 @@
 "{name} may come.": "{name} viendra peut-être."
 "{name} declined.": "{name} a refusé."
 "Your answer was sent to {name}": "Votre réponse a été envoyée à {name}"
+"Mute this conversation": "Ignorer cette conversation"
+"Unmute this conversation": "Ne plus ignorer cette conversation"
+"Conversation unmuted": "La conversation n’est plus ignorée"
+"Conversation muted: its new messages go to Archive": "Conversation ignorée : ses nouveaux messages vont dans Archives"

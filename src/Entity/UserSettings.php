@@ -134,6 +134,17 @@ class UserSettings
 
     public const int IMAGE_SENDERS = 500;
 
+    /** @var list<array{id: string, subject: string}> conversations whose new messages skip Inbox */
+    #[ORM\Column(type: Types::JSON, options: ['default' => '[]'])]
+    public array $mutedThreads = [];
+
+    public const int MUTED_THREADS = 300;
+
+    public function isMuted(string $root): bool
+    {
+        return \in_array($root, array_column($this->mutedThreads, 'id'), true);
+    }
+
     public function trustsImagesOf(?string $address): bool
     {
         return null !== $address && \in_array(mb_strtolower($address), $this->imageSenders, true);

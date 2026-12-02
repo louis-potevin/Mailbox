@@ -40,6 +40,11 @@ final class SieveCompiler
             }
         }
 
+        if ([] !== $settings->mutedThreads) {
+            $lines[] = '# Muted conversations: their new messages are archived, already read';
+            $ids = array_map(static fn (array $t): string => self::quote('<'.$t['id'].'>'), $settings->mutedThreads);
+            $lines[] = \sprintf("if anyof (header :contains \"references\" [%1\$s], header :contains \"in-reply-to\" [%1\$s]) {\n  addflag \"\\\\Seen\";\n  fileinto \"Archive\";\n  stop;\n}", implode(', ', $ids));
+        }
         foreach ($filters as $filter) {
             if (!$filter->enabled) {
                 continue;
