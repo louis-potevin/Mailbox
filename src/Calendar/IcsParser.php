@@ -68,7 +68,7 @@ final class IcsParser
             end: $end,
             allDay: $start[1],
             location: self::text($event['LOCATION']['value'] ?? ''),
-            organizer: null === $organizer ? '' : (string) preg_replace('/^mailto:/i', '', trim($organizer['value'])),
+            organizer: self::address(null === $organizer ? '' : (string) preg_replace('/^mailto:/i', '', trim($organizer['value']))),
             organizerName: self::text($organizer['params']['CN'] ?? ''),
             method: 1 === preg_match('/^[A-Z-]{1,20}$/', $method) ? $method : 'PUBLISH',
             uid: mb_substr(trim($event['UID']['value'] ?? ''), 0, 255),
@@ -125,5 +125,13 @@ final class IcsParser
             'Mountain Standard Time' => 'America/Denver', 'Pacific Standard Time' => 'America/Los_Angeles', 'Tokyo Standard Time' => 'Asia/Tokyo',
             'China Standard Time' => 'Asia/Shanghai', 'India Standard Time' => 'Asia/Kolkata', 'AUS Eastern Standard Time' => 'Australia/Sydney', 'UTC' => 'UTC',
         ][$name] ?? null;
+    }
+
+    /** The organiser's address, only when it is one: answers are sent to it. */
+    private static function address(string $value): string
+    {
+        $value = rawurldecode($value);
+
+        return \strlen($value) <= 254 && false !== filter_var($value, \FILTER_VALIDATE_EMAIL) ? $value : '';
     }
 }

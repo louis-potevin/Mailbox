@@ -48,4 +48,13 @@ final class IcsParserTest extends TestCase
         self::assertNull(IcsParser::parse("BEGIN:VCALENDAR\nBEGIN:VTODO\nEND:VTODO\nEND:VCALENDAR"));
         self::assertNull(IcsParser::parse("BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:No date\nEND:VEVENT\nEND:VCALENDAR"));
     }
+
+    public function testAnOrganiserThatIsNotAnAddressGetsNoAnswer(): void
+    {
+        $event = IcsParser::parse("BEGIN:VCALENDAR\nMETHOD:REQUEST\nBEGIN:VEVENT\nORGANIZER:mailto:a@b.example>,evil@c.example\nDTSTART:20261201T090000Z\nSUMMARY:X\nEND:VEVENT\nEND:VCALENDAR");
+
+        self::assertNotNull($event);
+        self::assertSame('', $event->organizer);
+        self::assertFalse($event->asksAnswer());
+    }
 }
