@@ -83,7 +83,7 @@
         <section class="setting">
             <h2>{{ 'Reading pane'|trans }}</h2>
             <div class="segmented" role="radiogroup" aria-label="{{ 'Reading pane'|trans }}">
-                {% for value, label in {right: 'Right', bottom: 'Below', off: 'Off'} %}
+                {% for value, label in {right: app.request.locale in constant('App\\Locale\\Locales::RTL') ? 'Left' : 'Right', bottom: 'Below', off: 'Off'} %}
                     <label>
                         <input type="radio" name="reading_pane" value="{{ value }}" {{ settings.readingPane == value ? 'checked' }}>
                         <span>{{ ux_icon(value == 'right' ? 'lucide:panel-right' : (value == 'bottom' ? 'lucide:panel-bottom' : 'lucide:panel-right-close'), {class: 'icon'}) }} {{ label|trans }}</span>

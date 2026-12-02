@@ -1864,3 +1864,4 @@ People: الأشخاص
 'Receipt sent': 'تم إرسال إشعار القراءة'
 'Read: {subject}': 'مقروءة: {subject}'
 'Your message “{subject}” was opened on {date}.': 'تم فتح رسالتك "{subject}" في {date, date, long} الساعة {date, time, short}.'
+"Left": "يسار"

@@ -1857,3 +1857,4 @@
 "Receipt sent": "Accusé envoyé"
 "Read: {subject}": "Lu : {subject}"
 "Your message “{subject}” was opened on {date}.": "Votre message « {subject} » a été ouvert le {date, date, long} à {date, time, short}."
+"Left": "À gauche"
