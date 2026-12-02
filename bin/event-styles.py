@@ -3,7 +3,11 @@
 
 Writes the identity of each event (fonts, chrome, edge, buttons, ambient) into events.css,
 between two markers, so it can be generated again."""
-import pathlib, random, urllib.parse
+import pathlib, random, sys, urllib.parse
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True
+import event_motifs  # noqa: E402
 
 CSS = pathlib.Path(__file__).resolve().parent.parent / 'assets/styles/events.css'
 START, END = '/* ==== identity: generated, do not edit by hand ==== */', '/* ==== end of identity ==== */'
@@ -119,7 +123,7 @@ for theme, t in T.items():
     r = f':root[data-event="{theme}"]'
     w, h, body = t['edge']
     out += ['', f'/* ---- {theme} */',
-            f'{r} {{ --ev-edge: {uri(svg(w, h, body))}; --ev-edge-h: {h}px; --ev-display: {t["font"]}, var(--mb-font, "IBM Plex Sans"), sans-serif; }}',
+            f'{r} {{ --ev-edge: {uri(svg(w, h, body))}; --ev-edge-h: {h}px; --ev-display: {t["font"]}, var(--mb-font, "IBM Plex Sans"), sans-serif; --ev-motif: {uri(event_motifs.svg(theme))}; }}',
             f'{r} {CHROME} {{ {vars_(t["chrome"])} color: var(--mb-text); }}',
             f'{r} .site__head {{ background: var(--mb-sidebar); }}',
             f'{r} body, {r} .site {{ background-color: {t["page_bg"]}; }}']
