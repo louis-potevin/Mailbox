@@ -48,7 +48,7 @@
             <p class="empty-line">{{ 'This folder is empty.'|trans }}</p>
         {% else %}
             <form id="block-sender" method="post" action="{{ path('app_settings_blocked') }}" data-turbo-confirm="{{ 'Block this sender? Its messages will go to Junk.'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('settings') }}"><input type="hidden" name="action" value="junk"><input type="hidden" name="back" value="{{ app.request.requestUri }}"></form>
-            <table class="table">
+            <table class="table table--senders">
                 <thead><tr><th>{{ 'Sender'|trans }}</th><th class="table__number">{{ 'Messages'|trans }}</th><th class="table__number">{{ 'Unread'|trans }}</th><th class="table__number">{{ 'Size'|trans }}</th><th>{{ 'Latest'|trans }}</th><th><span class="visually-hidden">{{ 'Actions'|trans }}</span></th></tr></thead>
                 <tbody>
                     {% for s in report.senders %}

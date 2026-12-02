@@ -1170,3 +1170,16 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
   .list__bar .tabs a { padding-inline: 6px; }
   .list__pages { max-width: 5.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+/* Clean up on a phone: actions wrap under their line, the senders' table keeps its counts and buttons. */
+@media (max-width: 40rem) {
+  .page > * { min-width: 0; }
+  .page .tabs { overflow-x: auto; scrollbar-width: none; margin-left: 0; }
+  .page .item { flex-wrap: wrap; }
+  .page .item__main { flex: 1 1 calc(100% - 40px); min-width: 0; }
+  .page .item > form { margin-left: 30px; }
+  .table--senders th:nth-child(3), .table--senders td:nth-child(3),
+  .table--senders th:nth-child(4), .table--senders td:nth-child(4),
+  .table--senders th:nth-child(5), .table--senders td:nth-child(5) { display: none; }
+  .table--senders td:first-child { overflow-wrap: anywhere; }
+  .table--senders .table__actions { white-space: nowrap; }
+}
