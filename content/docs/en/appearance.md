@@ -22,7 +22,7 @@ Small, normal, large or larger, in Settings › Appearance. The messages themsel
 
 ## Language
 
-The language button (**EN**) in the top bar, or Settings › Account. Twenty-five languages are available, Arabic written from right to left.
+The language button (**EN**) in the top bar, or Settings › Account. Twenty-seven languages are available; Arabic, Hebrew and Persian are written from right to left.
 
 ## Install as an app
 

@@ -1,5 +1,6 @@
 Copyright 2019 IBM Corp. All rights reserved. IBMPlexSans-Italic[wdth,wght].ttf: Copyright 2019 IBM Corp. All rights reserved.
 IBMPlexSansArabic (plex-arabic-*.woff2, from @fontsource/ibm-plex-sans-arabic 5.3.0): Copyright 2019 IBM Corp. All rights reserved. Same license.
+IBMPlexSansHebrew (plex-hebrew-*.woff2, from @fontsource/ibm-plex-sans-hebrew 5.3.0): Copyright 2019 IBM Corp. All rights reserved. Same license.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

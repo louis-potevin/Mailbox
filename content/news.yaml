@@ -2,6 +2,9 @@
 # kind: new, improved, fixed, important
 '2026-12-02':
     - kind: new
+      fr: ['Arabe, hébreu et persan', 'Trois langues écrites de droite à gauche : toute l’interface se retourne, et chaque paragraphe que vous écrivez suit le sens de ses mots, jusque chez le destinataire.']
+      en: ['Arabic, Hebrew and Persian', 'Three languages written from right to left: the whole interface turns around, and each paragraph you write follows the direction of its words, all the way to the recipient.']
+    - kind: new
       fr: ['Invitations', 'Une invitation s’affiche comme un évènement : jour, heure, lieu. Répondez oui, peut-être ou non, et ajoutez-la à votre agenda.']
       en: ['Invitations', 'An invitation shows as an event: day, time, place. Answer yes, maybe or no, and add it to your calendar.']
       hu: ['Meghívók', 'A meghívó eseményként jelenik meg: nap, időpont, helyszín. Válasza lehet igen, talán vagy nem, és felveheti a naptárába.']
