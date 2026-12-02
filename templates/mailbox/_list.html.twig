@@ -148,12 +148,21 @@
                 {%- elseif view == 'starred' or filter == 'starred' -%}{{ 'No starred messages'|trans }}
                 {%- elseif view == 'label' -%}{{ 'No message with this label'|trans }}
                 {%- elseif current and current.isInbox -%}{{ 'Your inbox is empty'|trans }}
+                {%- elseif current and current.is('\\Drafts') -%}{{ 'No drafts'|trans }}
+                {%- elseif current and current.is('\\Sent') -%}{{ 'Nothing sent yet'|trans }}
+                {%- elseif current and current.is('\\Junk') -%}{{ 'No junk mail'|trans }}
+                {%- elseif current and current.is('\\Trash') -%}{{ 'Trash is empty'|trans }}
+                {%- elseif current and current.path == 'Snoozed' -%}{{ 'Nothing snoozed'|trans }}
                 {%- else -%}{{ 'Nothing here'|trans }}{%- endif -%}
             </p>
             <p class="empty__text">
                 {%- if query -%}<a href="{{ path('app_search', {q: query}) }}">{{ 'Search all folders'|trans }}</a>
                 {%- elseif view == 'starred' -%}{{ 'Star important messages to find them here.'|trans }}
                 {%- elseif current and current.isInbox -%}{{ 'New messages will appear here.'|trans }}
+                {%- elseif current and current.is('\\Drafts') -%}{{ 'What you start writing is kept here as you type.'|trans }}
+                {%- elseif current and current.is('\\Junk') -%}{{ 'Messages that look like spam land here. Check now and then that nothing was misjudged.'|trans }}
+                {%- elseif current and current.is('\\Archive') -%}{{ 'Archive a message to keep it out of your inbox without deleting it.'|trans }}
+                {%- elseif current and current.path == 'Snoozed' -%}{{ 'Snooze a message to have it come back to your inbox when you choose.'|trans }}
                 {%- endif -%}
             </p>
         </div>
