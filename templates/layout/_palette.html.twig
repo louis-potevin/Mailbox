@@ -1,7 +1,7 @@
 <dialog class="dialog palette" data-controller="palette" data-palette-url-value="{{ path('app_palette') }}" data-palette-search-value="{{ path('app_search') }}" data-label-word="{{ 'Label'|trans }}" data-folder-word="{{ 'Folder'|trans }}" data-action="keydown->palette#move close->palette#reset" aria-label="{{ 'Go to'|trans }}">
     <div class="palette__field">
         {{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }}
-        <input class="palette__input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="{{ 'Go to a folder, a label, a setting…'|trans }}" data-palette-target="input" data-action="input->palette#filter">
+        <input class="palette__input" type="text" role="combobox" aria-label="{{ 'Go to'|trans }}" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="{{ 'Go to a folder, a label, a setting…'|trans }}" data-palette-target="input" data-action="input->palette#filter">
         <kbd>Esc</kbd>
     </div>
     <ul class="palette__list" id="palette-list" role="listbox" data-palette-target="list"></ul>
