@@ -39,6 +39,7 @@ final class MailboxReader
     public function __construct(
         private readonly MailboxSession $mailbox,
         private readonly MailHtmlSanitizer $sanitizer,
+        private readonly \App\Security\VirusScanner $scanner,
         #[Autowire(param: 'mailbox.hostname')] private readonly string $hostname,
         #[Autowire(env: 'MAILBOX_TIMEZONE')] private readonly string $timezone = 'UTC',
     ) {
@@ -266,7 +267,7 @@ final class MailboxReader
         $message = Message::from($raw, false);
 
         [$parts, $inline] = self::splitAttachments($message);
-        $attachments = array_map(self::attachmentView(...), $parts, array_keys($parts));
+        $attachments = array_map($this->checkedAttachment(...), $parts, array_keys($parts));
         $html = $message->getHtmlContent();
         if (null !== $html) {
             $html = self::embedInlineImages($html, $inline);
@@ -558,13 +559,24 @@ final class MailboxReader
         return (string) $part->getBinaryContentStream()?->getContents();
     }
 
-    private static function attachmentView(IMessagePart $part, int $index): Attachment
+    /** An attachment as listed under a message, after a look by the virus scanner. */
+    private function checkedAttachment(IMessagePart $part, int $index): Attachment
     {
+        $bytes = self::bytes($part);
+        try {
+            $virus = $this->scanner->scan($bytes);
+            $checked = $this->scanner->enabled();
+        } catch (\App\Security\ScannerUnavailable) {
+            [$virus, $checked] = [null, false];
+        }
+
         return new Attachment(
             index: $index,
             filename: self::filename($part, $index),
             mimeType: strtolower((string) $part->getContentType('application/octet-stream')),
-            size: \strlen(self::bytes($part)),
+            size: \strlen($bytes),
+            virus: $virus,
+            checked: $checked,
         );
     }
 

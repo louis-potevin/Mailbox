@@ -20,6 +20,7 @@ final class AttachmentViewerTest extends TestCase
         self::assertNull(new Attachment(0, 'a.html', 'text/html', 10)->viewer());
         self::assertNull(new Attachment(0, 'a.svg', 'image/svg+xml', 10)->viewer());
         self::assertNull(new Attachment(0, 'big.txt', 'text/plain', 5_000_000)->viewer());
+        self::assertNull(new Attachment(0, 'a.pdf', 'application/pdf', 10, virus: 'Eicar-Test-Signature')->viewer());
     }
 
     public function testATextFileKeepsItsOwnBytes(): void

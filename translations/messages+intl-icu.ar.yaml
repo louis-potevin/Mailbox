@@ -1865,3 +1865,12 @@ People: الأشخاص
 'Read: {subject}': 'مقروءة: {subject}'
 'Your message “{subject}” was opened on {date}.': 'تم فتح رسالتك «{subject}» في {date, date, long} الساعة {date, time, short}.'
 "Left": "يسار"
+"Page {page} of {pages}": "الصفحة {page} من {pages}"
+"This file could not be shown. Download it to open it.": "لا يمكن عرض هذا الملف. نزّله لفتحه."
+"This file was blocked": "تم حظر هذا الملف"
+"This file cannot be opened yet": "لا يمكن فتح هذا الملف بعد"
+"The virus scanner found malware in it. To protect your device, it cannot be opened or downloaded.": "عثر مكافح الفيروسات فيه على برنامج ضار. لحماية جهازك، لا يمكن فتحه أو تنزيله."
+"If you were expecting this file, ask the sender to check their computer and to send it again.": "إذا كنت تنتظر هذا الملف، فاطلب من المرسل فحص حاسوبه وإرساله مرة أخرى."
+"The virus scanner is not answering. Nothing is opened unchecked: try again in a minute.": "مكافح الفيروسات لا يستجيب. لا يُفتح أي شيء دون فحص: أعد المحاولة بعد دقيقة."
+"Blocked: malware": "محظور: برنامج ضار"
+"Malware was found in {count, plural, one {one attachment} other {# attachments}}. It cannot be opened or downloaded.": "عُثر على برنامج ضار في {count, plural, one {مرفق واحد} two {مرفقين} few {# مرفقات} many {# مرفقًا} other {# مرفق}}. لا يمكن فتحه أو تنزيله."

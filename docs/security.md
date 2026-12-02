@@ -18,7 +18,10 @@
 | Injected scripts (XSS) | Strict Content Security Policy with nonces, no inline code or styles, escaped templates. |
 | Forged requests (CSRF) | Origin check and double-submitted token on every change. |
 | IMAP, Sieve, Postfix injection | Values travel as quoted strings or literals; Sieve strings and Postfix tables are built from checked values (unit tests). |
-| Hostile attachments | Served as downloads; only images and PDF open, sandboxed and `nosniff`. |
+| Malware in mail | ClamAV reads every message in and out: each attachment, inside archives and Office documents, the HTML and the pictures, with ClamAV's signatures and those of Sanesecurity and abuse.ch URLhaus (refreshed through the day). Malware and links to malware are refused while the sender is connected; macros, encrypted archives and phishing raise the spam score. When the scanner is down, mail waits (temporary refusal) rather than passing unchecked. |
+| Dangerous file types | Programs, scripts, shortcuts, installers and disk images (the list Gmail refuses), also inside archives and behind a double extension, are refused on arrival. |
+| Malware recognised later | Attachments are checked again each time they are shown, opened or downloaded, and imported messages too: a file whose signature appeared after it arrived is blocked, never served. |
+| Hostile attachments | Served as downloads; pictures, text, PDF (drawn by PDF.js without scripts) and attached messages open in a viewer, sandboxed and `nosniff`. |
 | Spoofed senders | SPF, DKIM, DMARC by Rspamd; the result is shown, and headers claiming one are removed. |
 | Stolen account used for spam | Hourly limits in the web application and per sender in Rspamd; the sender must match the login. |
 | Compromised web application | Read-only container, no capabilities, unprivileged user. The agent only offers named, validated operations. |
@@ -38,6 +41,12 @@
 - With mail in transit (SMTP, spam filter, queue) the server sees messages in clear. A root administrator who changes the software can capture future sign-ins.
 - Scheduled messages and continuous transfers leave sealed secrets on the server (`APP_SECRET`) while they last.
 - Codes by SMS depend on the phone network and can be hijacked.
+- The virus scan rests on signatures and heuristics. Large providers also open
+  attachments in sandboxes and use their own trained models; nothing here does
+  that, and no file leaves the server for an outside service. A file in an
+  encrypted archive cannot be read: it is reported, not proven clean.
+- ClamAV with the extra signatures needs about 2 GB of memory. `ANTIVIRUS=off`
+  leaves it out; mail is then not scanned at all.
 - Showing remote images loads them from the reader's browser, which tells the
   sender its address; there is no image proxy.
 - Contacts, labels, filters and settings are not encrypted per account; use disk encryption too.

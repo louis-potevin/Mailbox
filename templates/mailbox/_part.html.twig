@@ -86,7 +86,11 @@
 
             {% if message.invitation and message.invitation.method != 'REPLY' %}{{ include('mailbox/_invitation.html.twig', {event: message.invitation}) }}{% endif %}
             {% if message.attachments is not empty %}
-                {% set pictures = message.attachments|filter(f => f.isImage and f.size <= 8000000) %}
+                {% set pictures = message.attachments|filter(f => f.isImage and f.size <= 8000000 and not f.virus) %}
+                {% set blocked = message.attachments|filter(f => f.virus) %}
+                {% if blocked is not empty %}
+                    <p class="notice notice--danger" role="alert">{{ ux_icon('lucide:shield-x', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ 'Malware was found in {count, plural, one {one attachment} other {# attachments}}. It cannot be opened or downloaded.'|trans({count: blocked|length}) }}</span></p>
+                {% endif %}
                 {% if pictures is not empty %}
                     <ul class="pictures" aria-label="{{ 'Pictures'|trans }}">
                         {% for file in pictures|slice(0, 12) %}
@@ -96,14 +100,22 @@
                 {% endif %}
                 <ul class="attachments" aria-label="{{ 'Attachments'|trans }}">
                     {% for file in message.attachments %}
+                        {% if file.virus %}
+                        <li class="attachment attachment--blocked" title="{{ file.virus }}">
+                            {{ ux_icon('lucide:shield-x', {class: 'icon attachment__icon', 'aria-hidden': 'true'}) }}
+                            <span class="attachment__name">{{ file.filename }}</span>
+                            <span class="attachment__size">{{ 'Blocked: malware'|trans }}</span>
+                        </li>
+                        {% else %}
                         <li class="attachment">
                             {{ ux_icon(file.icon, {class: 'icon attachment__icon', 'aria-hidden': 'true'}) }}
                             <a class="attachment__name" href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index, view: file.viewer ? 1 : null}) }}" target="_blank" rel="noopener" data-turbo="false"{% if file.viewer %} data-viewer="{{ file.viewer }}" data-viewer-name="{{ file.filename }}" data-viewer-download="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index}) }}"{% endif %}>{{ file.filename }}</a>
                             <span class="attachment__size">{{ file.size|file_size }}</span>
                             <a class="icon-button icon-button--small" href="{{ path('app_attachment', {uid: message.uid, path: message.folderPath, index: file.index}) }}" data-turbo="false" title="{{ 'Download'|trans }}">{{ ux_icon('lucide:download', {class: 'icon'}) }}</a>
                         </li>
+                        {% endif %}
                     {% endfor %}
-                    {% if message.attachments|length > 1 %}
+                    {% if message.attachments|length - blocked|length > 1 %}
                         <li class="attachment attachment--all">
                             {{ ux_icon('lucide:file-archive', {class: 'icon attachment__icon', 'aria-hidden': 'true'}) }}
                             <a class="attachment__name" href="{{ path('app_attachments_zip', {uid: message.uid, path: message.folderPath}) }}" data-turbo="false" download>{{ 'Download all (.zip)'|trans }}</a>

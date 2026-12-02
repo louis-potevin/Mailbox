@@ -15,6 +15,10 @@ final readonly class Attachment
         public string $filename,
         public string $mimeType,
         public int $size,
+        /** What the virus scanner found in it, if anything. */
+        public ?string $virus = null,
+        /** Whether the scanner looked at it (false when it did not answer). */
+        public bool $checked = false,
     ) {
     }
 
@@ -31,6 +35,7 @@ final readonly class Attachment
     public function viewer(): ?string
     {
         return match (true) {
+            null !== $this->virus => null,
             $this->isImage() => 'image',
             'application/pdf' === $this->mimeType && $this->size <= 50_000_000 => 'pdf',
             'message/rfc822' === $this->mimeType => 'message',

@@ -1865,3 +1865,12 @@ People: افراد
 'Read: {subject}': 'خوانده شد: {subject}'
 'Your message “{subject}” was opened on {date}.': 'پیام شما با موضوع «{subject}» در {date, date, long} ساعت {date, time, short} باز شد.'
 "Left": "چپ"
+"Page {page} of {pages}": "صفحهٔ {page} از {pages}"
+"This file could not be shown. Download it to open it.": "این فایل قابل نمایش نیست. برای باز کردن، آن را بارگیری کنید."
+"This file was blocked": "این فایل مسدود شد"
+"This file cannot be opened yet": "این فایل هنوز قابل باز شدن نیست"
+"The virus scanner found malware in it. To protect your device, it cannot be opened or downloaded.": "ضدویروس در آن بدافزار پیدا کرد. برای محافظت از دستگاه شما، نمی‌توان آن را باز یا بارگیری کرد."
+"If you were expecting this file, ask the sender to check their computer and to send it again.": "اگر منتظر این فایل بودید، از فرستنده بخواهید رایانهٔ خود را بررسی کند و دوباره آن را بفرستد."
+"The virus scanner is not answering. Nothing is opened unchecked: try again in a minute.": "ضدویروس پاسخ نمی‌دهد. هیچ چیز بدون بررسی باز نمی‌شود: یک دقیقهٔ دیگر دوباره امتحان کنید."
+"Blocked: malware": "مسدود: بدافزار"
+"Malware was found in {count, plural, one {one attachment} other {# attachments}}. It cannot be opened or downloaded.": "در {count, plural, one {یک پیوست} other {# پیوست}} بدافزار پیدا شد. نمی‌توان آن را باز یا بارگیری کرد."

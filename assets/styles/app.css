@@ -498,6 +498,9 @@ input[type="range"] { width: 100%; accent-color: var(--mb-accent); }
 .attachment__icon { color: var(--mb-text-muted); }
 .attachment__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 0.93em; color: var(--mb-text); text-decoration: none; }
 a.attachment__name:hover { color: var(--mb-accent); text-decoration: underline; }
+.attachment--blocked { border-color: color-mix(in srgb, var(--mb-danger) 45%, var(--mb-border)); padding-inline-end: 10px; }
+.attachment--blocked .attachment__icon, .attachment--blocked .attachment__size { color: var(--mb-danger); }
+.attachment--blocked .attachment__name { text-decoration: line-through; color: var(--mb-text-muted); }
 .attachment__size { color: var(--mb-text-muted); font-size: 0.86em; white-space: nowrap; }
 .attachment .checkbox { width: 18px; }
 
@@ -822,6 +825,7 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
 .auth__brand h1 { font-size: 1.5rem; letter-spacing: -0.01em; }
 .auth__brand div small { font-size: 0.9rem; font-weight: 400; margin-top: 2px; }
 .auth__brand { display: flex; align-items: center; gap: 10px; font-size: 1.3em; font-weight: 600; }
+.auth__brand--danger > .icon { color: var(--mb-danger); }
 .auth__brand > .icon { width: 26px; height: 26px; color: var(--mb-accent); }
 .auth__brand h1 { font-size: inherit; }
 .auth__brand div { display: grid; line-height: 1.2; }

@@ -1865,3 +1865,12 @@ People: אנשים
 'Read: {subject}': 'נקרא: {subject}'
 'Your message “{subject}” was opened on {date}.': 'ההודעה שלך “{subject}” נפתחה ב-{date, date, long} בשעה {date, time, short}.'
 "Left": "שמאל"
+"Page {page} of {pages}": "עמוד {page} מתוך {pages}"
+"This file could not be shown. Download it to open it.": "לא ניתן להציג את הקובץ. הורידו אותו כדי לפתוח."
+"This file was blocked": "הקובץ נחסם"
+"This file cannot be opened yet": "עדיין לא ניתן לפתוח את הקובץ"
+"The virus scanner found malware in it. To protect your device, it cannot be opened or downloaded.": "סורק הווירוסים מצא בו תוכנה זדונית. כדי להגן על המכשיר, לא ניתן לפתוח או להוריד אותו."
+"If you were expecting this file, ask the sender to check their computer and to send it again.": "אם ציפיתם לקובץ הזה, בקשו מהשולח לבדוק את המחשב שלו ולשלוח אותו שוב."
+"The virus scanner is not answering. Nothing is opened unchecked: try again in a minute.": "סורק הווירוסים אינו מגיב. שום דבר לא נפתח בלי בדיקה: נסו שוב בעוד דקה."
+"Blocked: malware": "נחסם: תוכנה זדונית"
+"Malware was found in {count, plural, one {one attachment} other {# attachments}}. It cannot be opened or downloaded.": "נמצאה תוכנה זדונית ב{count, plural, one {קובץ מצורף אחד} other {־# קבצים מצורפים}}. לא ניתן לפתוח או להוריד אותה."

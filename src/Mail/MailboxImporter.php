@@ -19,7 +19,7 @@ final readonly class MailboxImporter
     /** Unpacked from a .zip, at most: a small archive must not become a huge one. */
     public const int MAX_UNPACKED_BYTES = 1_000_000_000;
 
-    public function __construct(private MailboxSession $mailbox)
+    public function __construct(private MailboxSession $mailbox, private \App\Security\VirusScanner $scanner)
     {
     }
 
@@ -45,6 +45,17 @@ final readonly class MailboxImporter
                 $id = self::header($raw, 'Message-ID');
                 if (null !== $id && 1 === preg_match('/^<[^<>\s]{1,250}>$/', $id) && [] !== $client->searchUids(SearchCriteria::all()->header('Message-ID', $id))) {
                     ++$result['skipped'];
+                    continue;
+                }
+                // An imported message does not pass the mail server's scan:
+                // it gets its own, and one with malware stays out.
+                try {
+                    if (null !== $this->scanner->scan($raw)) {
+                        ++$result['refused'];
+                        continue;
+                    }
+                } catch (\App\Security\ScannerUnavailable) {
+                    ++$result['refused'];
                     continue;
                 }
                 try {

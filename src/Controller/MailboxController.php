@@ -32,6 +32,8 @@ use App\Repository\SnoozeRepository;
 use App\Repository\UserSettingsRepository;
 use App\Schedule\Scheduler;
 use App\Security\MailUser;
+use App\Security\ScannerUnavailable;
+use App\Security\VirusScanner;
 use App\Server\MailServerAgent;
 use App\Twig\MailExtension;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -65,6 +67,7 @@ final class MailboxController extends AbstractController
         private readonly Snoozer $snoozer,
         private readonly Composer $composer,
         private readonly SnoozeRepository $snoozes,
+        private readonly VirusScanner $scanner,
         private readonly FollowUps $followUps,
     ) {
     }
@@ -274,6 +277,9 @@ final class MailboxController extends AbstractController
         } catch (\InvalidArgumentException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
+        if (null !== $blocked = $this->blocked($file['content'])) {
+            return $blocked;
+        }
         // Only images, PDFs and plain text may open in the browser, under a
         // policy that forbids scripts; anything else is a download, never
         // rendered on this origin.
@@ -295,6 +301,21 @@ final class MailboxController extends AbstractController
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, max-age=3600',
         ]);
+    }
+
+    /**
+     * The page shown instead of a file in which the scanner found malware, or
+     * that it could not check: never the file itself.
+     */
+    private function blocked(string $bytes): ?Response
+    {
+        try {
+            $virus = $this->scanner->scan($bytes);
+        } catch (ScannerUnavailable) {
+            return $this->render('mailbox/blocked.html.twig', ['virus' => null], new Response(status: Response::HTTP_SERVICE_UNAVAILABLE, headers: ['Retry-After' => '60', 'Cache-Control' => 'no-store']));
+        }
+
+        return null === $virus ? null : $this->render('mailbox/blocked.html.twig', ['virus' => $virus], new Response(status: Response::HTTP_FORBIDDEN, headers: ['Cache-Control' => 'no-store']));
     }
 
     /** A forwarded message, opened on its own page: headers, then its body made safe. */
@@ -366,6 +387,14 @@ final class MailboxController extends AbstractController
     {
         foreach ($attachments as $attachment) {
             $content = $this->reader->attachment($path, $uid, $attachment->index);
+            // A file with malware, or one the scanner could not check, stays out of the archive.
+            try {
+                if (null !== $this->scanner->scan($content['content'])) {
+                    continue;
+                }
+            } catch (ScannerUnavailable) {
+                continue;
+            }
             // One name each, and never a path: "../x" or "a/b" stay in the archive's root.
             $name = trim((string) preg_replace('~[\x00-\x1f\x7f/\\\\:]+~u', '_', $content['filename']), ' .') ?: 'attachment';
             $base = pathinfo($name, \PATHINFO_FILENAME);

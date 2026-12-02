@@ -275,3 +275,4 @@
 "Read: {subject}": "Read: {subject}"
 "Your message “{subject}” was opened on {date}.": "Your message “{subject}” was opened on {date, date, long} at {date, time, short}."
 "Page {page} of {pages}": "Page {page} of {pages}"
+"Malware was found in {count, plural, one {one attachment} other {# attachments}}. It cannot be opened or downloaded.": "Malware was found in {count, plural, one {one attachment} other {# attachments}}. It cannot be opened or downloaded."

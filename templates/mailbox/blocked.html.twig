@@ -1,0 +1,20 @@
+{# Shown instead of an attachment in which the virus scanner found malware,
+   or that it could not check (see MailboxController::blocked). #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ (virus ? 'This file was blocked' : 'This file cannot be opened yet')|trans }} · {{ instance().name }}{% endblock %}
+
+{% block body %}
+    <main class="auth">
+        <div class="auth__card">
+            <div class="auth__brand auth__brand--danger">{{ ux_icon(virus ? 'lucide:shield-x' : 'lucide:shield-alert', {class: 'icon'}) }}<div><h1>{{ (virus ? 'This file was blocked' : 'This file cannot be opened yet')|trans }}</h1>{% if virus %}<small>{{ virus }}</small>{% endif %}</div></div>
+            {% if virus %}
+                <p>{{ 'The virus scanner found malware in it. To protect your device, it cannot be opened or downloaded.'|trans }}</p>
+                <p>{{ 'If you were expecting this file, ask the sender to check their computer and to send it again.'|trans }}</p>
+            {% else %}
+                <p>{{ 'The virus scanner is not answering. Nothing is opened unchecked: try again in a minute.'|trans }}</p>
+            {% endif %}
+            <ul class="auth__choices"><li><a href="{{ path('app_root') }}">{{ 'Back to my mailbox'|trans }}</a></li></ul>
+        </div>
+    </main>
+{% endblock %}
