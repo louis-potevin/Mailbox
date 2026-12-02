@@ -57,7 +57,7 @@
             {% if elsewhere %}
                 <p class="notice">{{ ux_icon('lucide:corner-up-right', {class: 'icon icon--flip', 'aria-hidden': 'true'}) }} <span>{{ 'Answers to this message go to {address}, not to the sender.'|trans({address: elsewhere}) }}</span></p>
             {% endif %}
-            {% if message.receiptTo and '$MDNSent' not in message.keywords and message.authentication != 'fail' %}
+            {% if message.receiptTo and '$MDNSent' not in message.keywords and (message.authentication == 'pass' or message.receiptTo|split('@')|last|lower == me|split('@')|last) %}
                 <form class="notice notice--form" method="post" action="{{ path('app_message_receipt', {uid: message.uid, path: message.folderPath}) }}">
                     {{ ux_icon('lucide:mail-check', {class: 'icon', 'aria-hidden': 'true'}) }}
                     <span>{{ 'The sender asks to know that you read this message.'|trans }}</span>

@@ -502,7 +502,7 @@ final class MailboxController extends AbstractController
         } catch (\InvalidArgumentException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
-        if (null === $message->receiptTo || \in_array('$MDNSent', $message->keywords, true)) {
+        if (null === $message->receiptTo || \in_array('$MDNSent', $message->keywords, true) || !ReadReceipt::trusted($message->authentication, $message->receiptTo, $this->owner())) {
             return $this->redirectToRoute('app_message_part', ['uid' => $uid, 'path' => $path], Response::HTTP_SEE_OTHER);
         }
         if ('send' === $request->getPayload()->getString('do')) {

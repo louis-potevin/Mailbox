@@ -89,6 +89,18 @@ final class ReadReceipt
     }
 
     /**
+     * A receipt is offered only to a sender whose address was proved (DMARC
+     * pass) or who writes from the reader's own domain: a forged sender must
+     * not learn that the message was read.
+     */
+    public static function trusted(?string $authentication, string $to, string $reader): bool
+    {
+        $domain = static fn (string $address): string => mb_strtolower(substr($address, (int) strrpos($address, '@') + 1));
+
+        return 'pass' === $authentication || $domain($to) === $domain($reader);
+    }
+
+    /**
      * Where the sender asks a receipt to go, when it is the sender: a
      * receipt to anyone else would tell a stranger that the message was read.
      *

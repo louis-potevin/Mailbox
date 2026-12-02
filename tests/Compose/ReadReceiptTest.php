@@ -27,4 +27,12 @@ final class ReadReceiptTest extends TestCase
         self::assertStringContainsString('Original-Message-ID: <abc@example.org>', $raw);
         self::assertStringContainsString('Disposition: manual-action/MDN-sent-manually; displayed', $raw);
     }
+
+    public function testAReceiptGoesOnlyToAProvedSenderOrAColleague(): void
+    {
+        self::assertTrue(ReadReceipt::trusted('pass', 'boss@example.org', 'me@mail.test'));
+        self::assertTrue(ReadReceipt::trusted(null, 'alice@MAIL.test', 'bob@mail.test'));
+        self::assertFalse(ReadReceipt::trusted(null, 'someone@example.org', 'bob@mail.test'));
+        self::assertFalse(ReadReceipt::trusted('fail', 'someone@example.org', 'bob@mail.test'));
+    }
 }
