@@ -1165,9 +1165,10 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
 .list[aria-busy="true"] { position: relative; }
 .list[aria-busy="true"]::after { content: attr(data-busy-text); }
 /* The narrowest phones: the range shows just its numbers' end, nothing leaves the screen. */
-@media (max-width: 360px) {
+@media (max-width: 420px) {
   .list__bar { padding-left: 8px; gap: 2px; }
   .list__bar .tabs a { padding-inline: 6px; }
+  .list__bar .tabs { min-width: 0; flex: 0 1 auto; overflow-x: auto; scrollbar-width: none; }
   .list__pages { max-width: 5.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 /* Clean up on a phone: actions wrap under their line, the senders' table keeps its counts and buttons. */

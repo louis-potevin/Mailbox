@@ -25,6 +25,9 @@
     - kind: new
       fr: ['Taille du texte', 'Quatre tailles, de petite à très grande, appliquées aussi au contenu des messages : Réglages › Apparence.']
       en: ['Text size', 'Four sizes, from small to larger, applied to the messages themselves too: Settings › Appearance.']
+    - kind: new
+      fr: ['Onglet Personnes', 'Dans la boîte de réception, n’affichez que les messages écrits par quelqu’un, sans newsletters ni notifications.']
+      en: ['People tab', 'In Inbox, show only messages someone wrote, without newsletters or notifications.']
     - kind: improved
       fr: ['Copie cachée proposée', 'Avant d’envoyer à plus de dix personnes visibles, Mailbox propose de les mettre en Cci.']
       en: ['Bcc offered', 'Before sending to more than ten visible people, Mailbox offers to put them in Bcc.']

@@ -117,7 +117,7 @@ final class MailboxController extends AbstractController
             $this->snoozer->wake();
             $this->followUps->check();
         }
-        $filter = \in_array($request->query->getString('filter'), ['unread', 'starred'], true) ? $request->query->getString('filter') : 'all';
+        $filter = \in_array($request->query->getString('filter'), ['unread', 'starred', 'people'], true) ? $request->query->getString('filter') : 'all';
         $criteria = $this->listCriteria($query, $filter);
         $settings = $this->settings->forAddress($this->owner());
         // A search shows the messages it found, not whole conversations.
@@ -713,6 +713,14 @@ final class MailboxController extends AbstractController
         return match ($filter) {
             'unread' => $criteria->flag('UNSEEN'),
             'starred' => $criteria->flag('FLAGGED'),
+            // Written by someone: no newsletter, mailing, notification or robot.
+            'people' => $criteria
+                ->with(SearchCriteria::all()->header('List-Unsubscribe', ''), true)
+                ->with(SearchCriteria::all()->header('List-Id', ''), true)
+                ->with(SearchCriteria::all()->header('Precedence', 'bulk'), true)
+                ->with(SearchCriteria::all()->header('Auto-Submitted', 'auto-'), true)
+                ->with(SearchCriteria::all()->text('FROM', 'noreply'), true)
+                ->with(SearchCriteria::all()->text('FROM', 'no-reply'), true),
             default => $criteria,
         };
     }

@@ -8,6 +8,8 @@ description: Conversations, hidden images, verified senders, attachments, printi
 
 Click a row: the message opens beside the list, and the list does not move. `j` and `k` go to the next or previous one, `u` returns to the list. Drag the bar between the two panes with the mouse; a double-click puts it back.
 
+In Inbox, the **People** tab leaves out newsletters, mailing lists, notifications and robots: only what someone wrote to you.
+
 ## Conversations
 
 Messages of the same exchange are grouped, the most recent at the bottom. Click a folded message to open it. To see them separately: Settings › Reading › Group conversations.

@@ -8,6 +8,8 @@ description: Conversations, images masquées, expéditeurs vérifiés, pièces j
 
 Cliquez sur une ligne : le message s’ouvre à côté, la liste ne bouge pas. `j` et `k` passent au suivant ou au précédent, `u` revient à la liste. La barre entre les deux volets se déplace à la souris ; un double-clic la remet en place.
 
+Dans la boîte de réception, l’onglet **Personnes** écarte newsletters, listes de diffusion, notifications et robots : seulement ce que quelqu’un vous a écrit.
+
 ## Conversations
 
 Les messages d’un même échange sont regroupés, le plus récent en bas. Cliquez sur un message replié pour l’ouvrir. Pour les voir séparés : Réglages › Lecture › Grouper les conversations.
