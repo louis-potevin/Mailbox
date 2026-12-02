@@ -119,6 +119,10 @@ class UserSettings
     #[ORM\Column(options: ['default' => false])]
     public bool $desktopNotifications = false;
 
+    /** Notifications only for messages from one's contacts. */
+    #[ORM\Column(options: ['default' => false])]
+    public bool $notifyContactsOnly = false;
+
     /** Ask before deleting for good. */
     #[ORM\Column]
     public bool $confirmDelete = true;
@@ -294,7 +298,7 @@ class UserSettings
     /** For a new space: how things look and work, not who one is. */
     public function inheritFrom(self $other): void
     {
-        foreach (['language', 'colorMode', 'lightTheme', 'darkTheme', 'density', 'textSize', 'readingPane', 'conversationView', 'showPreview', 'markAsRead', 'alwaysShowImages', 'confirmDelete', 'keyboardShortcuts', 'pageSize', 'undoSendSeconds', 'defaultReply'] as $property) {
+        foreach (['language', 'colorMode', 'lightTheme', 'darkTheme', 'density', 'textSize', 'readingPane', 'conversationView', 'showPreview', 'markAsRead', 'alwaysShowImages', 'confirmDelete', 'keyboardShortcuts', 'desktopNotifications', 'notifyContactsOnly', 'pageSize', 'undoSendSeconds', 'defaultReply'] as $property) {
             if (property_exists($this, $property)) {
                 $this->{$property} = $other->{$property};
             }

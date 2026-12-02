@@ -57,3 +57,5 @@ Le menu **⋮** d’un message permet de l’imprimer, de voir l’original avec
 ## Notifications
 
 Réglages › Lecture › Notifications sur le bureau. Elles arrivent quand le site est ouvert dans un onglet, même en arrière-plan. Le nombre de non-lus s’affiche dans le titre de l’onglet.
+
+Avec **Seulement pour mes contacts**, une notification ne vient que pour un message d’une personne de vos contacts ; les autres apparaissent toujours dans la liste et les compteurs.

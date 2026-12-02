@@ -9,7 +9,7 @@ const EVERY = 60_000;
 
 export default class extends Controller {
     static targets = ['bar'];
-    static values = { url: String, inbox: String, notify: Boolean };
+    static values = { url: String, inbox: String, notify: Boolean, contactsOnly: Boolean };
 
     connect() {
         this.title = document.title;
@@ -55,6 +55,8 @@ export default class extends Controller {
     announce(fresh) {
         this.tell(fresh.length);
         if (!this.notifyValue || !document.hidden || Notification.permission !== 'granted') return;
+        if (this.contactsOnlyValue) fresh = fresh.filter((m) => m.known);
+        if (!fresh.length) return;
         const [first] = fresh;
         const notification = new Notification(fresh.length === 1 ? first.from : t('{n} new messages', { n: fresh.length }), { body: fresh.length === 1 ? first.subject : fresh.map((m) => m.from).join(', '), tag: 'mailbox' });
         notification.addEventListener('click', () => { window.focus(); window.Turbo.visit(this.inboxValue); notification.close(); });

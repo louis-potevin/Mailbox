@@ -9,6 +9,7 @@ use App\Beta\Features;
 use App\Calendar\InvitationReply;
 use App\Compose\ComposeException;
 use App\Compose\Composer;
+use App\Entity\Contact;
 use App\Entity\Label;
 use App\Entity\UserSettings;
 use App\Http\Input;
@@ -24,6 +25,7 @@ use App\Mail\MessageView;
 use App\Mail\Outcome;
 use App\Mail\SearchQuery;
 use App\Mail\Snoozer;
+use App\Repository\ContactRepository;
 use App\Repository\LabelRepository;
 use App\Repository\SnoozeRepository;
 use App\Repository\UserSettingsRepository;
@@ -319,7 +321,7 @@ final class MailboxController extends AbstractController
 
     /**
      * @param list<\App\Imap\BodyPart> $attachments
-     * @param array<string, true>       $names
+     * @param array<string, true>      $names
      */
     private function zipAttachments(\ZipArchive $zip, string $path, int $uid, array $attachments, array &$names): void
     {
@@ -698,7 +700,7 @@ final class MailboxController extends AbstractController
      * What changed since the page was shown: counters, new messages.
      */
     #[Route('/live', name: 'app_live', methods: ['GET'])]
-    public function live(Request $request): JsonResponse
+    public function live(Request $request, ContactRepository $contacts): JsonResponse
     {
         $woken = $this->snoozer->wake() + $this->followUps->check();
         $counts = [];
@@ -710,13 +712,14 @@ final class MailboxController extends AbstractController
         // The client sends the last UID it knows; without one it only learns it.
         $since = Input::int($request->query, 'since');
         [$last, $new] = $this->reader->arrivals($since);
+        $known = [] === $new ? [] : array_flip(array_map(static fn (Contact $c): string => mb_strtolower($c->address), $contacts->forOwner($this->owner())));
 
         return new JsonResponse([
             'counts' => $counts,
             'unseen' => $inbox->unseen ?? 0,
             'last' => $last,
             'woken' => $woken,
-            'new' => array_map(static fn (MessageSummary $m) => ['uid' => $m->uid, 'from' => $m->from->label(), 'subject' => $m->subject], $new),
+            'new' => array_map(static fn (MessageSummary $m) => ['uid' => $m->uid, 'from' => $m->from->label(), 'subject' => $m->subject, 'known' => isset($known[mb_strtolower($m->from->address)])], $new),
         ], headers: ['Cache-Control' => 'no-store']);
     }
 

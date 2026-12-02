@@ -284,6 +284,7 @@ final class SettingsController extends AbstractController
             }
             $settings->confirmDelete = $p->getBoolean('confirm_delete');
             $settings->desktopNotifications = $p->getBoolean('desktop_notifications');
+            $settings->notifyContactsOnly = $p->getBoolean('notify_contacts_only');
             $settings->keyboardShortcuts = $p->getBoolean('keyboard_shortcuts');
 
             $response = $this->saveSettings($settings, 'reading', 'Reading settings saved');

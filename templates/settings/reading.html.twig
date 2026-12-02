@@ -58,6 +58,7 @@
         <section class="setting" data-controller="notification-permission" data-action="change->notification-permission#ask">
             <h2>{{ 'New messages'|trans }}</h2>
             {{ forms.toggle('desktop_notifications', 'Desktop notifications', settings.desktopNotifications, 'While Mailbox is open in a tab. The browser asks for your permission.') }}
+            {{ forms.toggle('notify_contacts_only', 'Only for my contacts', settings.notifyContactsOnly, 'Newsletters and strangers arrive without a sound.') }}
         </section>
 
         <section class="setting">

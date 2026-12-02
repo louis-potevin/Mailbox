@@ -57,3 +57,5 @@ The **⋮** menu of a message lets you print it, view the original with all its 
 ## Notifications
 
 Settings › Reading › Desktop notifications. They arrive while the site is open in a tab, even in the background. The number of unread messages shows in the tab title.
+
+With **Only for my contacts**, a notification comes only for a message from someone in your contacts; the others still show in the list and the counters.
