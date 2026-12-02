@@ -96,7 +96,17 @@ final readonly class MailboxImporter
     public static function fromMbox($handle): \Generator
     {
         $message = null;
-        while (false !== ($line = fgets($handle))) {
+        $lineStart = true;
+        // Read in bounded pieces: one endless line must not fill the memory.
+        while (false !== ($line = fgets($handle, 1 << 20))) {
+            $atStart = $lineStart;
+            $lineStart = str_ends_with($line, "\n");
+            if (!$atStart) {
+                if (null !== $message && \strlen($message) <= self::MAX_MESSAGE_BYTES) {
+                    $message .= $line;
+                }
+                continue;
+            }
             if (str_starts_with($line, 'From ') && (null === $message || '' === $message || str_ends_with($message, "\n\n") || str_ends_with($message, "\r\n\r\n") || 1 === preg_match('/^From \S+ +\w{3} \w{3} /', $line))) {
                 if (null !== $message && '' !== trim($message)) {
                     yield self::trimEnd($message);
@@ -148,7 +158,7 @@ final readonly class MailboxImporter
                     fclose($stream);
                 }
             } elseif ($stat['size'] <= self::MAX_MESSAGE_BYTES) {
-                yield (string) $zip->getFromIndex($i);
+                yield (string) $zip->getFromIndex($i, self::MAX_MESSAGE_BYTES + 1);
             }
         }
         $zip->close();

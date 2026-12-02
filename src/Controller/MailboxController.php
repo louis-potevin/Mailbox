@@ -320,8 +320,8 @@ final class MailboxController extends AbstractController
     }
 
     /**
-     * @param list<\App\Imap\BodyPart> $attachments
-     * @param array<string, true>      $names
+     * @param list<\App\Mail\Attachment> $attachments
+     * @param array<string, true>        $names
      */
     private function zipAttachments(\ZipArchive $zip, string $path, int $uid, array $attachments, array &$names): void
     {
@@ -378,7 +378,7 @@ final class MailboxController extends AbstractController
     {
         $images = $request->query->getBoolean('images') || $settings->alwaysShowImages;
         $message = $this->reader->message($path, $uid, $images, $markSeen);
-        if (!$images && $message->hasBlockedImages && 'fail' !== $message->authentication && $settings->trustsImagesOf($message->sender()?->address)) {
+        if (!$images && $message->hasBlockedImages && 'pass' === $message->authentication && $settings->trustsImagesOf($message->sender()?->address)) {
             return [$this->reader->message($path, $uid, true, false), true];
         }
 

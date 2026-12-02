@@ -22,6 +22,21 @@ final class MailboxImporterTest extends TestCase
         self::assertStringStartsWith('From: Bob', $messages[1]);
     }
 
+    public function testAVeryLongLineIsReadInPiecesAndNotSplit(): void
+    {
+        // "From " lands at the start of a piece, not of a line: no new message.
+        $long = str_repeat('a', (1 << 20) - 1).'From x@example.org Mon Dec  1 10:00:00 2026'.str_repeat('b', 2 << 20);
+        $mbox = "From alice@example.org Mon Dec  1 10:00:00 2026\nFrom: Alice <alice@example.org>\nSubject: Long\n\n".$long."\n\nFrom bob@example.org Mon Dec  1 11:00:00 2026\nFrom: Bob <bob@example.org>\nSubject: Two\n\nBye\n";
+        $handle = fopen('php://memory', 'r+');
+        fwrite($handle, $mbox);
+        rewind($handle);
+        $messages = iterator_to_array(MailboxImporter::fromMbox($handle), false);
+
+        self::assertCount(2, $messages);
+        self::assertStringContainsString($long, $messages[0]);
+        self::assertStringStartsWith('From: Bob', $messages[1]);
+    }
+
     public function testZipOfOurExport(): void
     {
         $file = tempnam(sys_get_temp_dir(), 'zip');

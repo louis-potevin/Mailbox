@@ -16,7 +16,7 @@ Les messages d’un même échange sont regroupés, le plus récent en bas. Cliq
 
 ## Images masquées
 
-Les images d’autres sites préviennent l’expéditeur que vous avez ouvert son message, et d’où. Elles sont masquées. **Afficher les images** les montre pour ce message ; Réglages › Lecture permet de toujours les afficher.
+Les images d’autres sites préviennent l’expéditeur que vous avez ouvert son message, et d’où. Elles sont masquées. **Afficher les images** les montre pour ce message ; Réglages › Lecture permet de toujours les afficher. Pour un expéditeur vérifié, **Toujours pour** cette adresse les montre aussi dans ses prochains messages ; un message qui prétend seulement venir de lui ne les montre pas.
 
 ## Expéditeur vérifié ou non
 

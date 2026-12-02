@@ -16,7 +16,7 @@ Messages of the same exchange are grouped, the most recent at the bottom. Click 
 
 ## Hidden images
 
-Images from other sites tell the sender that you opened their message, and from where. They are hidden. **Show images** shows them for this message; Settings › Reading lets you always show them.
+Images from other sites tell the sender that you opened their message, and from where. They are hidden. **Show images** shows them for this message; Settings › Reading lets you always show them. For a verified sender, **Always for** this address shows them in their next messages too; a message that only claims to come from them does not.
 
 ## Verified sender or not
 
