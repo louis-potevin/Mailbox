@@ -32,7 +32,7 @@ export default class extends Controller {
                 Image.configure({ allowBase64: true }),
             ],
             editorProps: {
-                attributes: { class: 'editor__text', role: 'textbox', 'aria-multiline': 'true', 'aria-label': this.placeholderValue },
+                attributes: { class: 'editor__text', dir: 'auto', role: 'textbox', 'aria-multiline': 'true', 'aria-label': this.placeholderValue },
                 handlePaste: (view, event) => this.images(event.clipboardData),
                 handleDrop: (view, event, slice, moved) => !moved && this.images(event.dataTransfer),
                 handleKeyDown: (view, event) => {

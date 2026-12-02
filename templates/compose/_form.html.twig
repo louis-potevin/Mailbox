@@ -68,7 +68,7 @@
             {% endfor %}
             <div class="compose__field compose__field--subject">
                 <label class="compose__label" for="{{ id }}-subject">{{ 'Subject'|trans }}</label>
-                <input id="{{ id }}-subject" class="compose__subject" name="subject" value="{{ draft.subject }}" maxlength="300" autocomplete="off" data-compose-target="subject" data-action="input->compose#retitle">
+                <input id="{{ id }}-subject" class="compose__subject" dir="auto" name="subject" value="{{ draft.subject }}" maxlength="300" autocomplete="off" data-compose-target="subject" data-action="input->compose#retitle">
             </div>
         </div>
 

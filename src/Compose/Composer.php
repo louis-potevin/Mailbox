@@ -381,7 +381,7 @@ final readonly class Composer
 
         $html = $this->sanitizer->html($draft->html).$this->sanitizer->html($draft->quote);
         $html = $this->embedImages($email, $html);
-        $email->html('' === $html ? '<p></p>' : $html)->text($this->sanitizer->text($html));
+        $email->html('' === $html ? '<p></p>' : self::directed($html))->text($this->sanitizer->text($html));
 
         $headers = $email->getHeaders();
         $headers->addIdHeader('Message-ID', bin2hex(random_bytes(12)).'@'.substr((string) strrchr($address, '@'), 1));
@@ -589,5 +589,14 @@ final readonly class Composer
     private static function serverReply(string $text): string
     {
         return mb_substr(trim(preg_replace('/\s+/', ' ', $text) ?? $text), 0, 200);
+    }
+
+    /**
+     * Each paragraph reads in the direction of its own words in any mail
+     * program: Arabic or Hebrew from the right, the rest from the left.
+     */
+    public static function directed(string $html): string
+    {
+        return (string) preg_replace('/<(p|li|blockquote|h[1-6])(?=[\s>])(?![^>]*\sdir=)/i', '<$1 dir="auto"', $html);
     }
 }
