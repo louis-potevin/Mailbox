@@ -1829,3 +1829,8 @@
 "Empty: the signature of your main address. Chosen as soon as you write from this address.": "Vide : la signature de votre adresse principale. Elle s’applique dès que vous écrivez depuis cette adresse."
 "{address} signs like your main address": "{address} signe comme votre adresse principale"
 "Signature of {address} saved": "Signature de {address} enregistrée"
+"Searches": "Recherches"
+"Keep this search in the side bar": "Garder cette recherche dans la barre latérale"
+"Take this search out of the side bar": "Retirer cette recherche de la barre latérale"
+"Search kept in the side bar": "Recherche gardée dans la barre latérale"
+"Search taken out of the side bar": "Recherche retirée de la barre latérale"

@@ -140,6 +140,26 @@ class UserSettings
 
     public const int MUTED_THREADS = 300;
 
+    /** @var list<string> searches kept in the side bar, as typed */
+    #[ORM\Column(type: Types::JSON, options: ['default' => '[]'])]
+    public array $savedSearches = [];
+
+    public const int SAVED_SEARCHES = 20;
+
+    /** Keeps the search, or forgets it when it was kept; true when kept now. */
+    public function toggleSearch(string $query): bool
+    {
+        $query = mb_substr(trim($query), 0, 200);
+        if (\in_array($query, $this->savedSearches, true)) {
+            $this->savedSearches = array_values(array_diff($this->savedSearches, [$query]));
+
+            return false;
+        }
+        $this->savedSearches = \array_slice([...$this->savedSearches, $query], -self::SAVED_SEARCHES);
+
+        return true;
+    }
+
     public function isMuted(string $root): bool
     {
         return \in_array($root, array_column($this->mutedThreads, 'id'), true);

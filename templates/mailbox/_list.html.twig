@@ -33,6 +33,13 @@
             <h1 class="list__title">{% if view == 'label' %}<span class="dot" data-hue="{{ label.hue }}" aria-hidden="true"></span> {% endif %}{{ query ? '“' ~ query ~ '”' : title|trans }}</h1>
         {% endif %}
         <span class="spacer"></span>
+        {% if view == 'search' and query %}
+            {% set kept = query in user_settings().savedSearches %}
+            <form method="post" action="{{ path('app_search_keep') }}" data-turbo-frame="_top">
+                <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}"><input type="hidden" name="q" value="{{ query }}">
+                <button class="icon-button icon-button--small" title="{{ (kept ? 'Take this search out of the side bar' : 'Keep this search in the side bar')|trans }}" aria-pressed="{{ kept ? 'true' : 'false' }}">{{ ux_icon(kept ? 'lucide:bookmark-check' : 'lucide:bookmark-plus', {class: 'icon'}) }}</button>
+            </form>
+        {% endif %}
         {% if current and current.unseen > 0 and current.allows('read') %}
             <form method="post" action="{{ path('app_folder_read_all', {path: current.path}) }}" data-turbo-frame="_top">
                 <input type="hidden" name="_token" value="{{ csrf_token('mail-action') }}">

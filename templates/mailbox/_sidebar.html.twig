@@ -88,6 +88,15 @@
             {% endfor %}
         </ul>
     {% endif %}
+    {% set searches = space() ? [] : user_settings().savedSearches %}
+    {% if searches is not empty %}
+        <div class="nav__section"><span>{{ 'Searches'|trans }}</span></div>
+        <ul class="nav__list">
+            {% for q in searches %}
+                <li><a class="nav__item" href="{{ path('app_search', {q: q}) }}" {% if (view ?? '') == 'search' and (query ?? '') == q %}aria-current="page"{% endif %}>{{ ux_icon('lucide:search', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ q }}</span></a></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
     <ul class="nav__list nav__list--tools">
         {% if not space() and (beta('schedule') or scheduled_count()) %}<li><a class="nav__item" href="{{ path('app_scheduled') }}" {% if (view ?? '') == 'scheduled' %}aria-current="page"{% endif %}>{{ ux_icon('lucide:calendar-clock', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Scheduled'|trans }}</span>{% if scheduled_count() %} <span class="nav__count">{{ scheduled_count() }}</span>{% endif %}</a></li>{% endif %}
         <li><a class="nav__item" href="{{ path('app_contacts') }}" {% if (view ?? '') == 'contacts' %}aria-current="page"{% endif %} data-shortcut="g c">{{ ux_icon('lucide:users', {class: 'icon', 'aria-hidden': 'true'}) }} <span class="nav__label">{{ 'Contacts'|trans }}</span></a></li>

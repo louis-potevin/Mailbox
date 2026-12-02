@@ -186,6 +186,24 @@ final class MailboxController extends AbstractController
         ]);
     }
 
+    /** Keeps a search in the side bar, or takes it away. */
+    #[Route('/search/keep', name: 'app_search_keep', methods: ['POST'])]
+    public function keepSearch(Request $request): Response
+    {
+        $payload = $request->getPayload();
+        $query = SearchQuery::parse($payload->getString('q'));
+        if (!$this->isCsrfTokenValid('mail-action', $payload->getString('_token')) || $query->isEmpty()) {
+            throw new BadRequestHttpException('Nothing to keep.');
+        }
+        $settings = $this->settings->forAddress($this->owner());
+        $kept = $settings->toggleSearch($query->raw);
+        $settings->touch();
+        $this->settings->save($settings);
+        $this->addFlash('done', $kept ? t('Search kept in the side bar') : t('Search taken out of the side bar'));
+
+        return $this->redirectToRoute('app_search', ['q' => $query->raw], Response::HTTP_SEE_OTHER);
+    }
+
     #[Route('/message/{uid}/{path}', name: 'app_message', requirements: ['uid' => '\d+', 'path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function message(int $uid, string $path, Request $request): Response
     {
