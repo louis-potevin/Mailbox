@@ -2,6 +2,18 @@ import { Controller } from '@hotwired/stimulus';
 import { t } from '../i18n.js';
 import { confirmDialog } from '../dialog.js';
 
+/* "Attached", in the eighteen languages of the interface: a message that says so and has no file is held back. */
+const ATTACHMENT = new RegExp([
+    '(?<!\\p{L})(?:attach(?:ed|ment)|enclosed',
+    'pi[èe]ces?\\s+jointes?|ci-joint|en\\s+pj(?!\\p{L})',
+    'anhang|angeh[äa]ngt|anbei|beigef[üu]gt',
+    'adjunt[oa]s?|allegat[oaie]|anex[oa]s?|anexad[oa]',
+    'bijlage|bijgevoegd|za[łl][ąa]cz|вкладен|прикріпл',
+    'bifoga|bilaga|vedh[æa]ft|vedlagt|vedlegg|liite(?!\\p{L})|liitteen|liitetty',
+    'p[řr][íi]lo[hz]|p[řr]ilo[žz]en|ekte(?!\\p{L})|ek\\s+dosya)',
+    '添付|附件|附上|첨부',
+].join('|'), 'iu');
+
 /*
  * The compose form. It saves the draft while the user writes, and when it
  * is closed or left. A sent message waits a few seconds in the outbox (kept
@@ -186,7 +198,7 @@ export default class extends Controller {
         const button = this.sendButtonTarget;
         const text = (this.element.querySelector('.editor__text')?.innerText ?? '').replace(/^--\s[\s\S]*$/m, '');
         const files = this.element.querySelector('input[type=file]')?.files.length || this.element.querySelector('[name="keep[]"]:checked');
-        if (!files && /pi[èe]ces?\s+jointes?|ci-joint|\battach(ed|ment)/i.test(text) && !await confirmDialog(t('Your message speaks of an attachment, but has none. Send it?'), null, button)) return false;
+        if (!files && ATTACHMENT.test(text) && !await confirmDialog(t('Your message speaks of an attachment, but has none. Send it?'), null, button)) return false;
         return this.subjectTarget.value.trim() !== '' || confirmDialog(t('Send without a subject?'), null, button);
     }
 
