@@ -1,0 +1,17 @@
+<turbo-frame id="contact-messages">
+    {% if messages is not null and messages is not empty %}
+        <section class="contact__latest" aria-labelledby="contact-latest-title">
+            <h3 id="contact-latest-title">{{ 'Latest messages'|trans }}</h3>
+            <ul class="contact__latest-list">
+                {% for m in messages %}
+                    <li>
+                        <a href="{{ path('app_message', {uid: m.uid, path: m.folder}) }}" data-turbo-frame="_top">
+                            <span class="contact__latest-subject">{{ m.from.address|lower == app.user.mailAddress|lower ? ux_icon('lucide:corner-up-right', {class: 'icon', 'aria-label': 'Sent'|trans}) }}{{ m.subject ?: '(no subject)'|trans }}</span>
+                            <span class="contact__latest-date">{{ m.date ? m.date|mail_date }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+</turbo-frame>

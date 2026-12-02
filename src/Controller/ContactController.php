@@ -7,6 +7,8 @@ namespace App\Controller;
 use App\Contacts\Suggestions;
 use App\Entity\Contact;
 use App\Http\Input;
+use App\Imap\Exception\ImapException;
+use App\Mail\Exception\MailServerUnavailable;
 use App\Mail\MailboxReader;
 use App\Repository\ContactRepository;
 use App\Security\MailUser;
@@ -94,6 +96,20 @@ final class ContactController extends AbstractController
         $this->addFlash('done', 'Contact deleted');
 
         return $this->redirectToRoute('app_contacts', status: Response::HTTP_SEE_OTHER);
+    }
+
+    /** What one exchanged lately with a contact, loaded once the card is shown. */
+    #[Route('/{id}/messages', name: 'app_contacts_messages', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function messages(int $id): Response
+    {
+        $contact = $this->own($id);
+        try {
+            $messages = $this->reader->latestWith($contact->address);
+        } catch (ImapException|MailServerUnavailable) {
+            $messages = null;
+        }
+
+        return $this->render('contacts/_messages.html.twig', ['contact' => $contact, 'messages' => $messages]);
     }
 
     /**

@@ -97,6 +97,7 @@
                         {% if selected.timesContacted %}<p class="contact__meta">{{ 'You wrote to them {n, plural, one {once} other {# times}}.'|trans({n: selected.timesContacted}) }}{% if selected.lastContacted %} {{ 'Last time: {date}.'|trans({date: selected.lastContacted|mail_date}) }}{% endif %}</p>{% endif %}
                     </div>
                 </header>
+                {% if selected.id %}<turbo-frame id="contact-messages" src="{{ path('app_contacts_messages', {id: selected.id}) }}" loading="lazy" class="contact__messages"></turbo-frame>{% endif %}
                 <form class="form contact__form" method="post" action="{{ path('app_contacts_save') }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('contacts') }}">
                     <input type="hidden" name="id" value="{{ selected.id }}">

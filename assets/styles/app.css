@@ -1135,7 +1135,7 @@ form.who__unsubscribe .link-button { padding: 0; font: inherit; color: var(--mb-
 .follow-up { min-width: 16rem; }
 .follow-up .menu__hint { display: block; margin: 0 0 0.4rem; padding: 0 0.6rem; font-size: 0.85em; color: var(--mb-text-muted); }
 .follow-up label { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem; border-radius: var(--mb-radius); cursor: pointer; }
-.follow-up label:hover { background: var(--mb-hover, var(--mb-accent-soft)); }
+.follow-up label:hover { background: var(--mb-accent-soft); }
 .menu-button:has(input[name="follow_up"]:checked:not([value=""])) > .icon-button { color: var(--mb-accent); background: var(--mb-accent-soft); }
 .chip--followup { color: var(--mb-accent); border-color: currentColor; }
 /* Pictures sent as attachments, seen before being opened. */
@@ -1209,3 +1209,14 @@ input[type="file"].input::file-selector-button { margin-right: 10px; padding: 4p
 @media (max-width: 400px) {
   .message__toolbar { padding: 0 4px; gap: 0; }
 }
+/* A contact's latest messages, above their details. */
+.contact__messages { display: block; padding: 16px var(--mb-gutter) 0; max-width: 46rem; }
+.contact__latest { margin: 0; }
+.contact__latest h3 { margin: 0 0 6px; font-size: 0.8em; font-weight: 600; color: var(--mb-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.contact__latest-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--mb-border); border-radius: var(--mb-radius); }
+.contact__latest-list li + li { border-top: 1px solid var(--mb-border); }
+.contact__latest-list a { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; color: var(--mb-text); text-decoration: none; }
+.contact__latest-list a:hover { background: var(--mb-accent-soft); }
+.contact__latest-subject { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
+.contact__latest-subject .icon { flex: none; width: 14px; height: 14px; color: var(--mb-text-muted); }
+.contact__latest-date { flex: none; color: var(--mb-text-muted); font-size: 0.86em; }

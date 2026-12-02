@@ -152,6 +152,30 @@ final class MailboxReader
     }
 
     /**
+     * The latest messages from or to an address, in every folder but Junk and
+     * Trash: what one exchanged with a contact.
+     *
+     * @return list<MessageSummary>
+     */
+    public function latestWith(string $address, int $limit = 5): array
+    {
+        $criteria = SearchCriteria::either(SearchCriteria::all()->text('FROM', $address), SearchCriteria::either(SearchCriteria::all()->text('TO', $address), SearchCriteria::all()->text('CC', $address)));
+        $client = $this->mailbox->client();
+        $found = [];
+        foreach ($this->folders() as $folder) {
+            if ($folder->is('\\Junk') || $folder->is('\\Trash') || $folder->is('\\Drafts') || 0 === $folder->total) {
+                continue;
+            }
+            $client->select($folder->path);
+            $uids = $client->searchUids($criteria);
+            array_push($found, ...$this->summaries($client, \array_slice($uids, -$limit), $folder->path));
+        }
+        usort($found, static fn (MessageSummary $a, MessageSummary $b): int => $b->date <=> $a->date);
+
+        return \array_slice($found, 0, $limit);
+    }
+
+    /**
      * Summaries of the given messages, in the given order.
      *
      * @param list<int> $uids
