@@ -9,6 +9,8 @@ use App\Entity\Label;
 use App\Entity\MailFilter;
 use App\Mail\Address;
 use App\Mail\FolderView;
+use App\Mail\MessageView;
+use App\Mail\SenderCheck;
 use App\Repository\ContactRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\LabelRepository;
@@ -71,6 +73,8 @@ final class MailExtension extends AbstractExtension
     {
         return [
             new TwigFunction('dom_id', self::domId(...)),
+            new TwigFunction('disguised_sender', static fn (MessageView $m): ?string => SenderCheck::disguised($m->sender())),
+            new TwigFunction('answers_elsewhere', static fn (MessageView $m): ?string => SenderCheck::answersElsewhere($m->sender(), $m->replyTo)),
             new TwigFunction('folder_name', $this->folderName(...)),
             new TwigFunction('filter_summary', $this->filterSummary(...)),
             new TwigFunction('theme_choices', $this->themeChoices(...)),

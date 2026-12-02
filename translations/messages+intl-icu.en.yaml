@@ -259,3 +259,5 @@
 "Unsubscribed from {name}": "Unsubscribed from {name}"
 "{name} did not take the unsubscription. Use the link of their page instead.": "{name} did not take the unsubscription. Use the link of their page instead."
 "{n, plural, one {After # day} other {After # days}}": "{n, plural, one {After # day} other {After # days}}"
+"The name shows {shown}, but this message was sent from {real}.": "The name shows {shown}, but this message was sent from {real}."
+"Answers to this message go to {address}, not to the sender.": "Answers to this message go to {address}, not to the sender."

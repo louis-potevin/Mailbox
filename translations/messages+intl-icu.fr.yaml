@@ -1785,3 +1785,5 @@
 "Mute the conversation": "Ignorer la conversation"
 "Muted conversations": "Conversations ignorées"
 "Their new messages go to Archive. Untick one and save to see them in Inbox again.": "Leurs nouveaux messages vont dans Archives. Décochez-en une et enregistrez pour les revoir dans la boîte de réception."
+"The name shows {shown}, but this message was sent from {real}.": "Le nom affiche {shown}, mais ce message a été envoyé depuis {real}."
+"Answers to this message go to {address}, not to the sender.": "Les réponses à ce message vont à {address}, pas à l’expéditeur."
