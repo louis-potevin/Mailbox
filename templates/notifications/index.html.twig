@@ -12,7 +12,7 @@
     {% endif %}
     <div class="notifications">
         {% for n in notifications %}
-            {{ include('notifications/_item.html.twig', {n: n, unread: unread[loop.index0]}) }}
+            {{ include('notifications/_item.html.twig', {n: n, unread: unread[loop.index0], heading: 'h2'}) }}
         {% else %}
             <p class="empty">{{ ux_icon('lucide:bell', {class: 'icon', 'aria-hidden': 'true'}) }} {{ 'No notification.'|trans }}</p>
         {% endfor %}

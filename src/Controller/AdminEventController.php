@@ -64,6 +64,7 @@ final class AdminEventController extends AbstractController
                 throw new NotFoundHttpException();
             }
             if ([] === $errors) {
+                $event->locale = $request->getLocale();
                 $this->events->save($event);
                 $this->audit->record(null === $id ? 'event.create' : 'event.save', $event->theme, ['from' => $event->starts->format('Y-m-d'), 'to' => $event->ends->format('Y-m-d')]);
                 $this->addFlash('saved', 'Saved');

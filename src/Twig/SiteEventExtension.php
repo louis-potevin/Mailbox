@@ -73,13 +73,15 @@ final class SiteEventExtension implements ResetInterface
         }
         $key = $event->key();
         $link = Notification::safeLink($event->link);
+        // Words written for one language are not shown to readers of another.
+        $own = '' === $event->locale || null === $request || $event->locale === $request->getLocale();
 
         return [
             'theme' => $event->theme,
-            'title' => '' !== $event->title ? $event->title : $this->translator->trans(Seasons::TITLES[$event->theme] ?? ''),
-            'text' => $event->text,
+            'title' => $own && '' !== $event->title ? $event->title : $this->translator->trans(Seasons::TITLES[$event->theme] ?? ''),
+            'text' => $own ? $event->text : '',
             'link' => $link,
-            'label' => '' !== $event->linkLabel ? $event->linkLabel : ('' === $link ? '' : $this->translator->trans('Learn more')),
+            'label' => $own && '' !== $event->linkLabel ? $event->linkLabel : ('' === $link ? '' : $this->translator->trans('Learn more')),
             'key' => $key,
             'closed' => null === $preview && $key === $request?->cookies->getString(self::CLOSED),
             'preview' => null !== $preview,

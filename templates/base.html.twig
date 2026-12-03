@@ -9,12 +9,14 @@
         {# Opening a message marks it as read: never on hover. #}
         <meta name="turbo-prefetch" content="false">
         <meta name="csp-nonce" content="{{ csp_nonce() }}">
+        {# Turbo swaps the body and the head, not <html>: read again after each visit. #}
+        <meta name="mb-event" content="{{ site_event() ? site_event().theme }}">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Mailbox{% endblock %}</title>
         {% set prefs = user_settings() %}
         <link rel="stylesheet" href="{{ asset('styles/fonts.css') }}" data-turbo-track="reload">
         <link rel="stylesheet" href="{{ asset('styles/app.css') }}" data-turbo-track="reload">
-        <link id="theme-css" rel="stylesheet" href="{{ path('app_theme_css', {v: prefs.updatedAt|date('U') ~ (app.user ? '' : '-' ~ prefs.colorMode)}) }}" data-turbo-track="dynamic">
+        <link id="theme-css" rel="stylesheet" href="{{ path('app_theme_css', {v: app.user ? prefs.updatedAt|date('U') : 'visitor-' ~ prefs.colorMode}) }}" data-turbo-track="dynamic">
         {% if app.user %}<link rel="stylesheet" href="{{ path('app_themes_css', {v: prefs.updatedAt|date('U')}) }}" data-turbo-track="dynamic">{% endif %}
         {% set texts = {} %}
         {% for key in ['This could not be done. What you typed is still here: try again, or reload the page.', 'Send without a subject?', 'Your message speaks of an attachment, but has none. Send it?', 'Reload the page and try again.', 'This device cannot open encrypted messages with a passkey. Try another browser, or a phone.', 'One more time, to unlock your messages.', 'This device already has a passkey for this account.', 'Cancelled, or no passkey was found.', 'Passkeys need a domain name: they do not work on an IP address.', 'This browser does not know passkeys.', 'All main colour pairs are readable.', 'Cancel', 'Continue', 'Insert', 'Link address', 'Copied', 'Copy', 'Dates and previews', 'Discard this message?', 'Folder names', 'Hide the password', 'Links', 'Not saved: connection lost', 'Not sent: your message is still here.', 'Show the password', 'Text on buttons', 'Text on the message list', 'Remove {name}', 'Saved {time}', 'Too large: {size} of {max} allowed', 'Hard to read: {list}', '{n} selected', '1 new message', '{n} new messages', 'No answer. Try other words.', 'Everyone will see the {n} addresses of To and Cc. Put them in Bcc instead?', 'Send as it is', 'Put them in Bcc', 'Did you mean {address}?', '{address} looks like a typo. Send anyway?'] %}{% set texts = texts|merge({(key): key|trans}) %}{% endfor %}

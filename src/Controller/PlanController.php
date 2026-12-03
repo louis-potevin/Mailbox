@@ -11,6 +11,7 @@ use App\Billing\Stripe;
 use App\Billing\StripeException;
 use App\Http\Input;
 use App\Locale\Locales;
+use App\Repository\AdventClaimRepository;
 use App\Repository\InstanceSettingsRepository;
 use App\Repository\PlanRepository;
 use App\Security\ContentSecurityPolicy;
@@ -41,6 +42,7 @@ final class PlanController extends AbstractController
         private readonly PlanRepository $offers,
         private readonly Stripe $stripe,
         #[Autowire(param: 'mailbox.domain')] private readonly string $domain,
+        private readonly AdventClaimRepository $claims,
     ) {
     }
 
@@ -53,6 +55,7 @@ final class PlanController extends AbstractController
             'section' => 'plan',
             'enabled' => $this->plans->enabled(),
             'plan' => $this->plans->of($user->getAddress()),
+            'trial' => $this->claims->trialClaim($user->getAddress(), new \DateTimeImmutable()),
             'subscription' => $this->billing->subscription($user->getAddress()),
             'offers' => $this->offers->offered(),
             'payable' => $this->billing->isAvailable(),

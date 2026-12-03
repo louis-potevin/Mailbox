@@ -238,7 +238,9 @@
   .site__head .button--ghost { padding-inline: 6px; }
   .site__head .button { font-size: 14px; white-space: nowrap; }
 }
-@media (max-width: 26rem) { .site__head .button--ghost:has(+ .button--primary) { display: none; } }
+/* On a phone there is room for one button: signing in, the only way back to the mailbox.
+   Creating an account stays in every page's own calls to action. */
+@media (max-width: 26rem) { .site__head .button--ghost + .button--primary { display: none; } }
 
 .code-box { position: relative; }
 .code-box__copy { position: absolute; top: 8px; inset-inline-end: 8px; opacity: 0; transition: opacity .12s; }

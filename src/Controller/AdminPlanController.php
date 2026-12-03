@@ -98,8 +98,11 @@ final class AdminPlanController extends AbstractController
             $before = null === $plan->id ? [] : $em->getUnitOfWork()->getOriginalEntityData($plan);
             $plan->name = trim($p->getString('name'));
             $plan->tagline = trim($p->getString('tagline'));
-            $plan->monthly = self::cents($p->getString('monthly'));
-            $plan->yearly = self::cents($p->getString('yearly'));
+            // A price that cannot be read is refused, never taken as free.
+            foreach (['monthly', 'yearly'] as $field) {
+                $cents = self::cents($p->getString($field));
+                null === $cents ? $errors[$field] = 'Enter an amount such as 4 or 4.50.' : $plan->{$field} = $cents;
+            }
             $plan->quotaMb = Input::int($p, 'quota_mb');
             $plan->spaces = Input::int($p, 'spaces');
             $plan->sendPerHour = Input::int($p, 'send_per_hour');
@@ -122,6 +125,9 @@ final class AdminPlanController extends AbstractController
             [$plan->promoStarts, $plan->promoEnds] = [self::day($p->getString('promo_starts')), self::day($p->getString('promo_ends'))];
             foreach ($this->validator->validate($plan) as $violation) {
                 $errors[$violation->getPropertyPath()] = (string) $violation->getMessage();
+            }
+            if (null !== $this->plans->findOneBy(['name' => $plan->name]) && $this->plans->findOneBy(['name' => $plan->name]) !== $plan) {
+                $errors['name'] = 'Another plan has this name.';
             }
             if ($plan->promoPercent > 0 && '' === $plan->promoLabel) {
                 $errors['promoLabel'] = 'Name the discount: those who get it see this name.';
@@ -182,6 +188,12 @@ final class AdminPlanController extends AbstractController
         $plan = Input::int($p, 'plan') > 0 ? $this->plans->find(Input::int($p, 'plan')) : null;
         $until = \DateTimeImmutable::createFromFormat('!Y-m-d', $p->getString('until')) ?: null;
         try {
+            if ('' !== trim($p->getString('until')) && null === $until) {
+                throw new \InvalidArgumentException('Enter a real day.');
+            }
+            if (null !== $until && $until < new \DateTimeImmutable('today')) {
+                throw new \InvalidArgumentException('The end must be today or later.');
+            }
             if (false === filter_var($address, \FILTER_VALIDATE_EMAIL) || !str_ends_with($address, '@'.$this->domain)) {
                 throw new \InvalidArgumentException('Enter a valid address.');
             }
@@ -240,9 +252,14 @@ final class AdminPlanController extends AbstractController
         }
     }
 
-    private static function cents(string $amount): int
+    /** An amount typed by the administration, in cents: 0 when empty, null when it cannot be read. */
+    public static function cents(string $amount): ?int
     {
-        return 1 === preg_match('/^(\d{1,5})(?:[.,](\d{1,2}))?$/', trim($amount), $m) ? (int) $m[1] * 100 + (int) str_pad($m[2] ?? '', 2, '0') : 0;
+        if ('' === trim($amount)) {
+            return 0;
+        }
+
+        return 1 === preg_match('/^(\d{1,5})(?:[.,](\d{1,2}))?$/', trim($amount), $m) ? (int) $m[1] * 100 + (int) str_pad($m[2] ?? '', 2, '0') : null;
     }
 
     /** A day typed in a date field (YYYY-MM-DD), or null when empty or not a real day. */

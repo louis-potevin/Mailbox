@@ -45,13 +45,26 @@ export default class extends Controller {
             case 'j': this.move(1); break;
             case 'k': this.move(-1); break;
             case 'o':
-            case 'Enter': this.focused()?.querySelector('.row__link')?.click(); break;
+            case 'Enter': {
+                // Enter on a link or a button is theirs: it follows the link, presses the button.
+                if (key === 'Enter' && target.closest('a, button, summary, [role="button"], [tabindex]')) return;
+                const link = this.focused()?.querySelector('.row__link');
+                if (!link) return;
+                link.click();
+                break;
+            }
             case 'x': {
                 const box = this.focused()?.querySelector('.row__select input');
                 if (box && !box.disabled) { box.click(); }
                 break;
             }
-            case 'Escape': document.querySelector('.bulk:not([hidden]) [data-action="selection#clear"]')?.click(); break;
+            case 'Escape': {
+                // Only when there is a selection to clear: otherwise Escape closes what is open.
+                const clear = document.querySelector('.bulk:not([hidden]) [data-action="selection#clear"]');
+                if (!clear) return;
+                clear.click();
+                break;
+            }
             default: {
                 const element = this.find(key);
                 if (!element) return;
@@ -72,6 +85,16 @@ export default class extends Controller {
             if (bulk) return bulk.querySelector(`[name=action][value="${action}"]`) || (key === '#' ? bulk.querySelector('[name=action][value=delete]') : null);
             const row = document.querySelector('.row.is-focused:not(.row--open)');
             if (row) return this.rowAction(row, key === 's' ? ['flag', 'unflag'] : [action]);
+        }
+        if (key === 'v' || key === 'l') {
+            // Menus too: those selected, then the line pointed at (selected for it), then the open message.
+            let bulk = document.querySelector('.bulk:not([hidden])');
+            const row = document.querySelector('.row.is-focused:not(.row--open)');
+            if (!bulk && row) {
+                row.querySelector('.row__select input:not(:checked)')?.click();
+                bulk = document.querySelector('.bulk:not([hidden])');
+            }
+            if (bulk) return bulk.querySelector(selector);
         }
         return reader?.querySelector(selector) || document.querySelector(selector);
     }

@@ -1336,7 +1336,7 @@ Once: Einmalig
 'Withdraw from a contract': 'Einen Vertrag widerrufen'
 'Your request is recorded. A confirmation was sent to you.': 'Ihre Anfrage wurde erfasst. Eine Bestätigung wurde an Sie gesendet.'
 'Within 14 days of subscribing, without giving a reason.': 'Innerhalb von 14 Tagen nach Abschluss, ohne Angabe von Gründen.'
-'It takes effect at the end of the paid period.': 'Sie wird am Ende des bezahlten Zeitraums wirksam.'
+'It takes effect at the end of the paid period.': 'Die Kündigung wird am Ende des bezahlten Zeitraums wirksam.'
 'to do it at once, or send this form.': 'um es sofort zu tun, oder senden Sie dieses Formular.'
 'Your name': 'Ihr Name'
 'Address of the account': 'Adresse des Kontos'
@@ -2114,3 +2114,42 @@ Addresses: Adressen
 "Nothing behind this door.": "Hinter diesem Türchen ist nichts."
 "This door is already open.": "Dieses Türchen ist schon offen."
 "The payment service did not answer: try again in a moment.": "Der Zahlungsdienst hat nicht geantwortet: Versuchen Sie es gleich noch einmal."
+"This address is an account of this server: suspend it from Accounts instead.": "Diese Adresse ist ein Konto dieses Servers: Sperren Sie es stattdessen unter Konten."
+"Enter an amount such as 4 or 4.50.": "Geben Sie einen Betrag wie 4 oder 4,50 ein."
+"Another plan has this name.": "Ein anderer Tarif hat diesen Namen."
+"Enter a real day.": "Geben Sie ein gültiges Datum ein."
+"The end must be today or later.": "Das Ende muss heute oder später sein."
+"Enter the quota in MB: a whole number, 0 for no limit.": "Geben Sie das Kontingent in MB ein: eine ganze Zahl, 0 für unbegrenzt."
+"Change the password of {address}? They are signed out everywhere.": "Passwort von {address} ändern? Die Person wird überall abgemeldet."
+"Stop {address} from signing in? Their mail keeps arriving.": "Anmeldung von {address} sperren? Die E-Mails kommen weiterhin an."
+"Revoke this invitation? Its link stops working.": "Diese Einladung widerrufen? Ihr Link funktioniert dann nicht mehr."
+"Only the part before @{domain}: 3 to 30 letters without accents, digits, dots or dashes.": "Nur der Teil vor @{domain}: 3 bis 30 Buchstaben ohne Akzente, Ziffern, Punkte oder Bindestriche."
+"You are trying {plan} until {date}: its options are yours until then. Your storage and your payments do not change.": "Sie testen {plan} bis zum {date}: Bis dahin gehören dessen Optionen Ihnen. Ihr Speicher und Ihre Zahlungen ändern sich nicht."
+"up to −{n} %": "bis zu −{n} %"
+"Sign in to do it at once.": "Melden Sie sich an, um es sofort zu erledigen."
+"Or send this form.": "Oder senden Sie dieses Formular."
+"Mail server agent configured": "Mailserver-Agent eingerichtet"
+"External mail provider": "Externer E-Mail-Anbieter"
+"No days of payment offered: the other gifts cost close to nothing.": "Keine geschenkten Zahlungstage: Die anderen Geschenke kosten fast nichts."
+"Empty: the usual words, in the language of each reader. What you write here (title, text and button) is shown to readers in {language} only; the others get the usual words in theirs.": "Leer: die üblichen Texte, in der Sprache jedes Lesers. Was Sie hier schreiben (Titel, Text und Schaltfläche), sehen nur Leser auf {language}; die anderen sehen die üblichen Texte in ihrer Sprache."
+"a few seconds. You can still undo.": "wenigen Sekunden. Sie können es noch rückgängig machen."
+"audit.advent.open": "Adventstür geöffnet"
+"audit.advent.plan": "Adventskalender eines Tarifs geändert"
+"audit.advent.settings": "Adventskalender ein- oder ausgeschaltet"
+"audit.billing.advent_discount": "Adventsrabatt eingelöst"
+"audit.billing.credit": "Guthaben gewährt"
+"audit.billing.discount_end": "Rabatt beendet"
+"audit.billing.plan_update": "Tarif aktualisiert"
+"audit.billing.plan_update_pending": "Tarifänderung wartet auf Zahlung"
+"audit.event.create": "Besonderer Anlass erstellt"
+"audit.event.save": "Besonderer Anlass geändert"
+"audit.event.delete": "Besonderer Anlass gelöscht"
+"audit.notification.send": "Benachrichtigung gesendet"
+"audit.notification.delete": "Benachrichtigung zurückgezogen"
+"audit.plan.version": "Neue Version eines Tarifs"
+"audit.plan.kept": "Frühere Version eines Tarifs beibehalten"
+"“{value}” is not a colour: write it like #3b6fd6.": "„{value}“ ist keine Farbe: Geben Sie sie wie #3b6fd6 ein."
+"“{value}” is not a valid value.": "„{value}“ ist kein gültiger Wert."
+"{name} (copy)": "{name} (Kopie)"
+"The message was refused: an attachment contains malware. Remove it and send again.": "Die Nachricht wurde abgelehnt: Ein Anhang enthält Schadsoftware. Entfernen Sie ihn und senden Sie die Nachricht erneut."
+"{address} does not exist: check the address.": "{address} existiert nicht: Überprüfen Sie die Adresse."

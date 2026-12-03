@@ -157,7 +157,8 @@
     </div>
 
     <div class="undo-bar" role="status">
-        <span>{{ 'Sending in'|trans }} <strong data-compose-target="countdown"></strong> s</span>
+        {# Said once by screen readers; the seconds that tick are not read out each time. #}
+        <span>{{ 'Sending in'|trans }} <strong data-compose-target="countdown" aria-hidden="true"></strong><span aria-hidden="true"> s</span><span class="visually-hidden">{{ 'a few seconds. You can still undo.'|trans }}</span></span>
         <button type="button" data-action="compose#cancel">{{ 'Undo'|trans }}</button>
         <button type="button" data-action="compose#sendNow">{{ 'Send now'|trans }}</button>
     </div>

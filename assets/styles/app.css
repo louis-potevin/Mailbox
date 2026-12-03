@@ -207,6 +207,8 @@ input[type="range"] { width: 100%; accent-color: var(--mb-accent); }
 .notice--warning .icon { color: var(--mb-warning); }
 .notice--danger { background: color-mix(in srgb, var(--mb-danger) 12%, transparent); }
 .notice--danger .icon { color: var(--mb-danger); }
+.notice--success { background: color-mix(in srgb, var(--mb-success, #2f9e6b) 14%, transparent); }
+.notice--success .icon { color: var(--mb-success, #2f9e6b); }
 
 .empty { margin: auto; padding: 3rem 1.5rem; display: grid; justify-items: center; gap: 0.4rem; text-align: center; max-width: 26rem; }
 .empty__icon { width: 2.6rem; height: 2.6rem; color: var(--mb-text-muted); opacity: 0.5; margin-bottom: 0.4rem; }
@@ -575,6 +577,9 @@ a.attachment__name:hover { color: var(--mb-accent); text-decoration: underline; 
 .recipients__suggestions li[aria-selected="true"], .recipients__suggestions li:hover { background: var(--mb-selection); }
 
 .editor { display: flex; flex-direction: column; }
+/* The fields of a message have no frame of their own: the line they sit on shows the focus. */
+.compose__field:has(:focus-visible) { box-shadow: inset 3px 0 0 var(--mb-focus, var(--mb-accent)); }
+.editor__text:focus-visible { box-shadow: inset 3px 0 0 var(--mb-focus, var(--mb-accent)); }
 .editor__text { min-height: 5rem; padding: 14px 16px; outline: none; font-size: 1.07em; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
 .editor__text p { margin: 0; }
 .editor__text blockquote, .editor__quote blockquote { margin: 4px 0; padding-inline-start: 12px; border-inline-start: 2px solid var(--mb-border); color: var(--mb-text-muted); }
@@ -777,6 +782,9 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
 .table th { padding: 6px 12px 6px 0; text-align: start; font-size: 0.8em; font-weight: 600; color: var(--mb-text-muted); border-bottom: 1px solid var(--mb-border); }
 .table td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--mb-border); vertical-align: middle; }
 .table tr.is-off td { color: var(--mb-text-muted); }
+/* A long address or domain wraps instead of pushing the actions out of sight. */
+.table td, .timeline li { overflow-wrap: anywhere; }
+.table td .tag { overflow-wrap: normal; }
 .table__who { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
 .table__actions { width: 1%; white-space: nowrap; text-align: end; }
 .table__actions > form { display: inline; }
@@ -874,6 +882,8 @@ a.stat:hover .stat__value { color: var(--mb-accent); }
   .token-field { grid-template-columns: auto minmax(0, 1fr); }
   .token-field > .input { grid-column: 1 / -1; }
   .table { display: block; overflow-x: auto; }
+  /* The actions of a row stay in sight while the table scrolls. */
+  .table td.table__actions { position: sticky; inset-inline-end: 0; background: var(--mb-surface); box-shadow: -8px 0 8px -8px rgb(0 0 0 / 25%); }
 }
 
 /* ---------- 16. Theme and language menus ---------------------------------------- */
@@ -1078,9 +1088,11 @@ button.list__pages:hover { background: var(--mb-hover); }
 @media (max-width: 56rem) {
   .fab { position: fixed; z-index: 20; inset-inline-end: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--mb-accent); color: var(--mb-accent-text); box-shadow: 0 4px 16px rgb(0 0 0 / 25%); }
   .fab .icon { width: 24px; height: 24px; }
-  .app:has(.has-message) .fab, body:has(#compose-dock .compose) .fab { display: none; }
+  .app:has(.has-message) .fab, body:has(#compose-dock .compose) .fab, .app:has(.sidebar.is-open) .fab { display: none; }
+  /* The last message is not hidden under the write button. */
+  .app:has(.fab) .rows { padding-block-end: 88px; }
 }
-.notice ul a { display: inline-block; padding: 4px 0; }
+.notice ul a { display: inline-block; padding: 4px 0; vertical-align: top; }
 .usage { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 12px 24px; margin: 0; }
 .usage dt { color: var(--mb-text-muted); font-size: .8125rem; }
 .usage dd { margin: 4px 0 0; }
@@ -1354,8 +1366,8 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
 .notification__main { flex: 1; min-width: 0; display: grid; gap: 8px; }
 .notification__main p { margin: 0; }
 .notification__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
-.notification__head h3 { margin: 0; font-size: 1em; font-weight: 600; }
-.notification.is-unread .notification__head h3::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-end: 6px; border-radius: 50%; background: var(--mb-accent); vertical-align: 2px; }
+.notification__head :is(h2, h3) { margin: 0; font-size: 1em; font-weight: 600; }
+.notification.is-unread .notification__head :is(h2, h3)::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-end: 6px; border-radius: 50%; background: var(--mb-accent); vertical-align: 2px; }
 .notification__head time { color: var(--mb-text-muted); font-size: 0.85em; white-space: nowrap; }
 .notification__body { white-space: normal; overflow-wrap: anywhere; }
 
@@ -1407,7 +1419,8 @@ body[data-text-size="larger"] { font-size: calc(var(--mb-font-size) * 1.25); }
 .advent-door--missed { background: repeating-linear-gradient(135deg, var(--adv-door) 0 8px, color-mix(in srgb, var(--adv-door-edge) 60%, var(--adv-door)) 8px 16px); }
 .advent-door--missed .advent-door__day, .advent-door--empty .advent-door__day { opacity: 0.45; }
 .advent-door--today { border-color: var(--adv-gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--adv-gold) 55%, transparent), inset 0 -3px 0 var(--adv-door-edge); }
-.advent-door__open { width: 100%; justify-content: center; white-space: normal; }
+.advent-door { min-width: 0; }
+.advent-door__open { width: 100%; min-width: 0; justify-content: center; white-space: normal; overflow-wrap: anywhere; padding-inline: 6px; }
 .advent-door--opened { background: var(--adv-open); color: var(--adv-open-ink); }
 .advent-door--opened .advent-door__day { font-size: 1.1rem; color: var(--adv-door-ink); }
 .advent-gift { display: grid; gap: 2px; }

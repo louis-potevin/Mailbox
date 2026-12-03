@@ -9,7 +9,7 @@
     <section class="hero">
         <div class="hero__text">
             <h1>{{ 'Mail that stays yours.'|trans }}</h1>
-            <p>{{ 'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.'|trans({domain: '@' ~ domain}) }}</p>
+            <p>{{ 'A mailbox at {domain} that opens at once, hides nothing from you and tells nothing about you.'|trans({domain: '⁨@' ~ domain ~ '⁩'}) }}</p>
             <p class="hero__actions">
                 {% if is_granted('ROLE_USER') %}<a class="button button--primary button--large" href="{{ path('app_mailbox') }}">{{ 'Open my mailbox'|trans }}</a>
                 {% elseif settings.registration == 'open' and agent %}<a class="button button--primary button--large" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_register')}) }}" data-turbo="false">{{ 'Create an account'|trans }}</a> <a class="button button--large" href="{{ path('app_locale', {locale: app.request.locale, back: path('app_login')}) }}" data-turbo="false">{{ 'Sign in'|trans }}</a>

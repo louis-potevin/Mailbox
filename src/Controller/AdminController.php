@@ -31,6 +31,7 @@ use App\Theme\Scheme;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -147,13 +148,13 @@ final class AdminController extends AbstractController
                     if (!str_ends_with($address, '@'.$this->domain)) {
                         throw new \InvalidArgumentException('Accounts must be on the domain of this instance.');
                     }
-                    $this->agent->createAccount($address, $password, max(0, Input::int($p, 'quota_mb', $this->instance->current()->defaultQuotaMb)));
+                    $this->agent->createAccount($address, $password, self::quota($p, $this->instance->current()->defaultQuotaMb));
                     // Nothing of a previous owner of this address.
                     $this->accountData->erase($address);
                     $own = $this->userSettings->forAddress($address);
                     $own->welcomed = false;
                     $this->userSettings->save($own);
-                    $this->audit->record('account.create', $address, ['quota_mb' => Input::int($p, 'quota_mb')]);
+                    $this->audit->record('account.create', $address, ['quota_mb' => self::quota($p, $this->instance->current()->defaultQuotaMb)]);
                     $this->addFlash('saved', t('{address} created', ['address' => $address]));
                     if ($generated) {
                         $this->addFlash('secret', ['address' => $address, 'password' => $password, 'reset' => false]);
@@ -183,8 +184,9 @@ final class AdminController extends AbstractController
                     $this->addFlash('saved', t('{address} '.$do.'d', ['address' => $address]));
                     break;
                 case 'quota':
-                    $this->agent->setQuota($address, max(0, Input::int($p, 'quota_mb')));
-                    $this->audit->record('account.quota', $address, ['quota_mb' => Input::int($p, 'quota_mb')]);
+                    $quota = self::quota($p, null);
+                    $this->agent->setQuota($address, $quota);
+                    $this->audit->record('account.quota', $address, ['quota_mb' => $quota]);
                     $this->addFlash('saved', 'Quota updated');
                     break;
                 case 'delete':
@@ -317,6 +319,10 @@ final class AdminController extends AbstractController
                     $this->addFlash('error', 'This sender is already blocked.');
                 } elseif ($entry->isDomain() && $entry->pattern === '@'.$this->domain) {
                     $this->addFlash('error', 'You cannot block your own domain.');
+                } elseif (str_ends_with($entry->pattern, '@'.$this->domain)) {
+                    // A person of this server is suspended, not blocked: blocking would
+                    // also silence what they write to their own colleagues.
+                    $this->addFlash('error', 'This address is an account of this server: suspend it from Accounts instead.');
                 } else {
                     $this->blocked->save($entry);
                     $this->audit->record('blocklist.add', $entry->pattern, ['action' => $entry->action]);
@@ -539,5 +545,24 @@ final class AdminController extends AbstractController
         if (!$this->isCsrfTokenValid('admin', $request->getPayload()->getString('_token'))) {
             throw new BadRequestHttpException('Invalid CSRF token.');
         }
+    }
+
+    /**
+     * A quota typed in megabytes: 0 means no limit, so anything else that is not
+     * a whole number of at least 0 is refused rather than read as 0.
+     *
+     * @param InputBag<bool|float|int|string> $p
+     */
+    public static function quota(InputBag $p, ?int $default): int
+    {
+        $value = trim($p->getString('quota_mb'));
+        if ('' === $value && null !== $default) {
+            return $default;
+        }
+        if (1 !== preg_match('/^\d{1,9}$/', $value)) {
+            throw new \InvalidArgumentException('Enter the quota in MB: a whole number, 0 for no limit.');
+        }
+
+        return (int) $value;
     }
 }

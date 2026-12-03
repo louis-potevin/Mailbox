@@ -84,6 +84,10 @@ final readonly class Composer
             $draft->sourcePath = $path;
             $draft->sourceUid = $uid;
             foreach ($original->attachments as $file) {
+                // A file the virus scanner blocked is not passed on: the server would refuse the message.
+                if (null !== $file->virus) {
+                    continue;
+                }
                 $draft->sourceAttachments[] = ['index' => $file->index, 'filename' => $file->filename, 'size' => $file->size, 'mimeType' => $file->mimeType];
                 $draft->keep[] = $file->index;
             }
@@ -571,7 +575,7 @@ final readonly class Composer
     /**
      * @return array{0: string, 1: array<string, string>} message and its parameters
      */
-    private static function explain(TransportExceptionInterface $e): array
+    public static function explain(TransportExceptionInterface $e): array
     {
         $text = $e->getMessage();
         $reply = ['reply' => self::serverReply($text)];
@@ -579,6 +583,8 @@ final readonly class Composer
         return match (true) {
             str_contains($text, '535') || false !== stripos($text, 'authentication') => ['The mail server refused your credentials. Sign out and in again.', []],
             str_contains($text, '553') || str_contains($text, 'not owned by user') => ['The mail server does not let you send from this address.', []],
+            false !== stripos($text, 'malware') || false !== stripos($text, 'virus') => ['The message was refused: an attachment contains malware. Remove it and send again.', []],
+            1 === preg_match('/5\.1\.1\s*<([^>]+)>|<([^>]+)>:\s*Recipient address rejected/i', $text, $m) => ['{address} does not exist: check the address.', ['address' => '' !== $m[1] ? $m[1] : ($m[2] ?? '')]],
             str_contains($text, '550') || str_contains($text, '554') => ['The mail server refused a recipient: {reply}', $reply],
             str_contains($text, '552') => ['The message is too large for the mail server.', []],
             false !== stripos($text, 'Connection') => ['Cannot reach the mail server to send. Try again in a moment.', []],
@@ -586,8 +592,13 @@ final readonly class Composer
         };
     }
 
+    /** What the server said, without what the mail library wraps around it. */
     private static function serverReply(string $text): string
     {
+        if (1 === preg_match('/with message "(.+)"/s', $text, $m)) {
+            $text = $m[1];
+        }
+
         return mb_substr(trim(preg_replace('/\s+/', ' ', $text) ?? $text), 0, 200);
     }
 

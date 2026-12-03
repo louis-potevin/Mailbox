@@ -17,6 +17,13 @@ StreamActions['reload-message'] = function () {
     }
 };
 
+/* The special event follows the page: Turbo keeps <html> from one visit to the next. */
+document.addEventListener('turbo:render', () => {
+    const event = document.querySelector('meta[name="mb-event"]')?.content ?? '';
+    if (event) document.documentElement.dataset.event = event;
+    else delete document.documentElement.dataset.event;
+});
+
 /* A form the server could not take: said, and what was typed stays. */
 document.addEventListener('turbo:before-fetch-response', (event) => {
     const { response } = event.detail.fetchResponse;

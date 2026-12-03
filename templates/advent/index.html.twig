@@ -25,7 +25,7 @@
                 {% elseif state == 'today' %}
                     <form method="post" action="{{ path('app_advent_open', {day: day}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('advent') }}">
-                        <button class="button button--primary advent-door__open">{{ ux_icon('lucide:gift', {class: 'icon', 'aria-hidden': 'true'}) }} {{ 'Open the door of {day} December'|trans({day: day}) }}</button>
+                        <button class="button button--primary advent-door__open" aria-label="{{ 'Open the door of {day} December'|trans({day: day}) }}">{{ ux_icon('lucide:gift', {class: 'icon', 'aria-hidden': 'true'}) }} {{ 'Open'|trans }}</button>
                     </form>
                 {% elseif state == 'missed' %}
                     <span class="advent-door__note">{{ 'Missed'|trans }}<span class="visually-hidden">: {{ '{day} December'|trans({day: day}) }}</span></span>

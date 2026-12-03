@@ -98,7 +98,7 @@ final readonly class PlanVersions
         }
         $this->em->flush();
         foreach ($having as $subscription) {
-            $this->mail->notice($subscription->owner, 'Your plan {plan} changes: you choose', "The people who run this service changed the plan {plan}. Nothing changes for you unless you want: you keep your current plan, its options and its price.\n\nTo see what changes and choose, open Settings › Plan.", ['{plan}' => $plan->name]);
+            $this->mail->notice($subscription->owner, 'Your plan {plan} changes: you choose', "The people who run this service changed the plan {plan}. Nothing changes for you unless you want: you keep your current plan, its options and its price.\n\nTo see what changes and choose, open Settings › Plan.", ['plan' => $plan->name]);
         }
         $this->audit->record('plan.version', $plan->name, ['version' => $plan->version, 'kept_by' => \count($having)]);
 

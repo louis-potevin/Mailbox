@@ -23,7 +23,7 @@
             <div class="field">
                 <label class="field__label" for="import-files">{{ 'Files'|trans }}</label>
                 <input class="input" id="import-files" type="file" name="files[]" multiple required accept=".eml,.mbox,.zip,message/rfc822,application/mbox,application/zip">
-                <p class="field__help">{{ '{size} at most in all. For a whole mailbox:'|trans({size: (upload_limit / 1000000)|round ~ ' MB'}) }} <a href="{{ path('app_settings_transfer') }}">{{ 'Receive another mailbox'|trans }}</a></p>
+                <p class="field__help">{{ '{size} at most in all. For a whole mailbox:'|trans({size: upload_limit|file_size}) }} <a href="{{ path('app_settings_transfer') }}">{{ 'Receive another mailbox'|trans }}</a></p>
             </div>
             <div class="field">
                 <label class="field__label" for="import-folder">{{ 'Put them in'|trans }}</label>
@@ -55,7 +55,8 @@
                 <li>{{ 'Application passwords and API tokens stop at once.'|trans }}</li>
                 {% if delay > 0 %}<li>{{ 'You have {n, plural, one {# day} other {# days}} to change your mind: just sign in.'|trans({n: delay}) }}</li>{% endif %}
             </ul>
-            <form class="form form--narrow" method="post" action="{{ path('app_account_delete') }}">
+            <form class="form form--narrow" id="delete" method="post" action="{{ path('app_account_delete') }}">
+                {% for message in app.flashes('delete_error') %}<p class="notice notice--danger" role="alert" tabindex="-1" autofocus>{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ message|trans }}</span></p>{% endfor %}
                 <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
                 <div class="field"><label for="confirm">{{ 'Type {address}'|trans({address: app.user.address}) }}</label><input class="input" id="confirm" name="confirm" autocomplete="off" required></div>
                 <div class="field"><label for="password">{{ 'Your password'|trans }}</label><input class="input" type="password" id="password" name="password" autocomplete="current-password" required></div>

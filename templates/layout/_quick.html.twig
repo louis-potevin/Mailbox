@@ -31,7 +31,7 @@
 </span>
 {% set pop = 'pop-' ~ random(100000, 99999999) %}
 <span class="menu-button">
-    <button type="button" popovertarget="{{ pop }}" class="icon-button language-button" title="{{ 'Language'|trans }}">{{ app.request.locale|upper }}</button>
+    <button type="button" popovertarget="{{ pop }}" class="icon-button language-button" title="{{ 'Language'|trans }}" aria-label="{{ 'Language'|trans }}: {{ locales()[app.request.locale] ?? app.request.locale }}">{{ app.request.locale|upper }}</button>
     <form popover id="{{ pop }}" class="popover popover--right menu menu--languages" method="post" action="{{ path('app_preference_language') }}" data-turbo="false">
         <input type="hidden" name="_token" value="{{ csrf_token('settings') }}">
         <input type="hidden" name="back" value="{{ app.request.requestUri }}">

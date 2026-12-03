@@ -40,7 +40,7 @@ final readonly class SecurityNotifier
         $language = $this->settings->forAddress($address)->language;
         $locale = 'auto' === $language ? null : $language;
         try {
-            $this->mailer->send($address, $this->translator->trans($subject, $parameters, locale: $locale), $this->translator->trans($text, $parameters, locale: $locale));
+            $this->mailer->send($address, $this->translator->trans($subject, self::for($subject, $parameters), locale: $locale), $this->translator->trans($text, self::for($text, $parameters), locale: $locale));
         } catch (AgentException $e) {
             $this->logger->error('Notice not sent: {error}', ['error' => $e->getMessage()]);
         }
@@ -68,11 +68,25 @@ final readonly class SecurityNotifier
         try {
             $this->mailer->send(
                 $address,
-                $this->translator->trans($subject, $parameters, locale: $locale),
-                $this->translator->trans($text, $parameters, locale: $locale).$context.$footer,
+                $this->translator->trans($subject, self::for($subject, $parameters), locale: $locale),
+                $this->translator->trans($text, self::for($text, $parameters), locale: $locale).$context.$footer,
             );
         } catch (AgentException $e) {
             $this->logger->error('Security alert not sent: {error}', ['error' => $e->getMessage()]);
         }
+    }
+
+    /**
+     * The values a sentence asks for. A sentence without placeholders gets
+     * none: outside the ICU catalogue they would replace its plain words
+     * ("New address" becoming "New bob@…").
+     *
+     * @param array<string, string|int> $parameters
+     *
+     * @return array<string, string|int>
+     */
+    private static function for(string $sentence, array $parameters): array
+    {
+        return array_filter($parameters, static fn (string $name): bool => str_contains($sentence, '{'.$name.'}') || str_contains($sentence, '{'.$name.','), \ARRAY_FILTER_USE_KEY);
     }
 }

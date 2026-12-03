@@ -64,7 +64,7 @@
 
     <aside class="docs__toc" data-controller="toc">
         {% set sections = page == 'reference' ? groups|map((g, k) => {id: k, title: g.title}) : content.sections %}
-        {% if sections|length > 1 %}<nav aria-label="{{ 'On this page'|trans }}"><p>{{ 'On this page'|trans }}</p><ul>{% for s in sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>{% endif %}
+        {% if sections|length > 1 %}<nav aria-label="{{ 'On this page'|trans }}"><p>{{ 'On this page'|trans }}</p><ul{% if (in_english ?? false) and page != 'reference' %} lang="en" dir="ltr"{% endif %}>{% for s in sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>{% endif %}
     </aside>
 </div>
 {% endblock %}

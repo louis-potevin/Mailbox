@@ -44,7 +44,7 @@ T = {
         chrome_dark=None,
         edge=(24, 10, "<rect width='24' height='10' fill='#b8262f'/><path d='M0 2.5l6 5 6-5 6 5 6-5' fill='none' stroke='#fff' stroke-width='1.6'/><circle cx='6' cy='2' r='1' fill='#fff'/><circle cx='18' cy='2' r='1' fill='#fff'/>"),
         page_bg='#fbf8f2', page_bg_dark='#141a16',
-        button='background: #b8262f; border-color: #8f1d26; box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.18);',
+        button='background: #b8262f; border-color: #8f1d26; color: #fff; box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.18);',
         particle='snow',
     ),
     'newyear': dict(
@@ -117,7 +117,7 @@ out += ['', '/* The ribbon becomes the edge of each event, below the header. */'
 
 def vars_(c):
     return (f"--mb-sidebar: {c['sidebar']}; --mb-text: {c['text']}; --mb-text-muted: {c['muted']}; --mb-border: {c['border']}; "
-            f"--mb-surface: {c['surface']}; --mb-bg: {c['surface']}; --mb-accent-soft: {c['soft']}; --mb-selection: {c['selection']}; --mb-accent: {c['accent']}; --mb-accent-text: {c['accent_text']}; --mb-focus: {c['accent']};")
+            f"--mb-surface: {c['surface']}; --mb-surface-raised: {c['surface']}; --mb-bg: {c['surface']}; --mb-accent-soft: {c['soft']}; --mb-selection: {c['selection']}; --mb-accent: {c['accent']}; --mb-accent-text: {c['accent_text']}; --mb-focus: {c['accent']};")
 
 for theme, t in T.items():
     r = f':root[data-event="{theme}"]'

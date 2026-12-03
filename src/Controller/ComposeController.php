@@ -94,7 +94,8 @@ final class ComposeController extends AbstractController
                         throw new ComposeException('You have sent many messages in the last hour. Wait a little before sending more.');
                     }
                     $messageId = $this->composer->send($draft, $settings);
-                    $days = $request->getPayload()->getInt('follow_up');
+                    // "Never" sends an empty value: no number, no reminder.
+                    $days = Input::int($request->getPayload(), 'follow_up');
                     if (\in_array($days, FollowUp::DAYS, true) && '' !== $messageId) {
                         $this->followUps->remind($messageId, $days);
                     }

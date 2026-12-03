@@ -72,7 +72,7 @@
                     <li class="item">
                         {{ ux_icon('lucide:ticket', {class: 'icon item__icon'}) }}
                         <div class="item__main"><strong>{{ i.note ?: 'Invitation'|trans }}</strong><span class="item__meta">{{ 'Until {date}'|trans({date: i.expiresAt|format_date('medium')}) }} · {{ i.createdBy }}</span></div>
-                        <form method="post" action="{{ path('app_admin_invitations') }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><button class="button button--small button--ghost" name="revoke" value="{{ i.id }}">{{ 'Revoke'|trans }}</button></form>
+                        <form method="post" action="{{ path('app_admin_invitations') }}" data-turbo-confirm="{{ 'Revoke this invitation? Its link stops working.'|trans }}"><input type="hidden" name="_token" value="{{ csrf_token('admin') }}"><button class="button button--small button--ghost" name="revoke" value="{{ i.id }}">{{ 'Revoke'|trans }}</button></form>
                     </li>
                 {% endfor %}
             </ul>

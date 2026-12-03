@@ -20,7 +20,7 @@
     <label class="row__select">
         <span class="avatar" aria-hidden="true">{{ (who ? who|who : '?')|initials }}</span>
         <input type="checkbox" name="uids[]" value="{{ uids }}{% if mixed %}|{{ item.folder }}{% endif %}" form="bulk" data-selection-target="item" data-action="selection#update">
-        <span class="visually-hidden">{{ 'Select'|trans }}</span>
+        <span class="visually-hidden">{{ 'Select'|trans }}: {{ who_label }}, {{ item.subject ?: '(no subject)'|trans }}</span>
     </label>
 
     <div class="row__body">

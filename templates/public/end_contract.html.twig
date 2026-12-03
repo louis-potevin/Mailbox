@@ -11,7 +11,7 @@
     {% if sent %}
         <p class="notice" role="status">{{ ux_icon('lucide:check', {class: 'icon'}) }} <span>{{ 'Your request is recorded. A confirmation was sent to you.'|trans }}</span></p>
     {% else %}
-        <p>{{ (withdraw ? 'Within 14 days of subscribing, without giving a reason.' : 'It takes effect at the end of the paid period.')|trans }} <a href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a> {{ 'to do it at once, or send this form.'|trans }}</p>
+        <p>{{ (withdraw ? 'Within 14 days of subscribing, without giving a reason.' : 'It takes effect at the end of the paid period.')|trans }} <a href="{{ path('app_login') }}">{{ 'Sign in to do it at once.'|trans }}</a> {{ 'Or send this form.'|trans }}</p>
         {% if error %}<p class="notice notice--danger" role="alert">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <span>{{ error|trans }}</span></p>{% endif %}
         <form class="form form--narrow" method="post" data-turbo="false">
             <input type="hidden" name="_token" value="{{ csrf_token('end-contract') }}">

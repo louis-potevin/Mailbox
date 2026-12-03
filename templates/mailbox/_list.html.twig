@@ -119,9 +119,9 @@
             ]|filter(a => a[0] in can) %}
                 <button class="icon-button" form="bulk" name="action" value="{{ action[0] }}" title="{{ action[1]|trans }}">{{ ux_icon(action[2], {class: 'icon'}) }}</button>
             {% endfor %}
-            {% if 'move' in can %}{{ include('mailbox/_move_menu.html.twig', {form: 'bulk'}) }}{% endif %}
+            {% if 'move' in can %}{{ include('mailbox/_move_menu.html.twig', {form: 'bulk', shortcut: true}) }}{% endif %}
             {% if moments|default([]) is not empty and 'archive' in can and current and current.path != 'Snoozed' %}{{ include('mailbox/_snooze_menu.html.twig', {form: 'bulk'}) }}{% endif %}
-            {% if 'label' in can %}{{ include('mailbox/_label_menu.html.twig', {form: 'bulk'}) }}{% endif %}
+            {% if 'label' in can %}{{ include('mailbox/_label_menu.html.twig', {form: 'bulk', shortcut: true}) }}{% endif %}
             {% if 'delete' in can %}
                 <button class="icon-button" form="bulk" name="action" value="delete" title="{{ 'Delete for good'|trans }}" data-turbo-confirm="{{ 'Delete the selected messages for good? They cannot be recovered.'|trans }}">{{ ux_icon('lucide:trash', {class: 'icon'}) }}</button>
             {% endif %}

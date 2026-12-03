@@ -42,11 +42,11 @@ security:
     access_control:
         - { path: '^/(en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi|ar|he|fa)?/?$', roles: PUBLIC_ACCESS }
         - { path: '^/((en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi|ar|he|fa)/)?(docs|legal)(/|$)', roles: PUBLIC_ACCESS }
-        - { path: '^/((en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi|ar|he|fa)/)?pricing$', roles: PUBLIC_ACCESS }
+        - { path: '^/((en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi|ar|he|fa)/)?pricing/?$', roles: PUBLIC_ACCESS }
         - { path: '^/(cancel|withdraw|webhooks/stripe)$', roles: PUBLIC_ACCESS }
-        - { path: '^/(robots\.txt|sitemap\.xml|llms\.txt|register|mail/config-v1\.1\.xml)$', roles: PUBLIC_ACCESS }
+        - { path: '^/(robots\.txt|sitemap\.xml|llms\.txt|register|mail/config-v1\.1\.xml)/?$', roles: PUBLIC_ACCESS }
         - { path: '^/passkey/(options|login)$', roles: PUBLIC_ACCESS }
-        - { path: ^/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/login/?$, roles: PUBLIC_ACCESS }
         - { path: ^/(api/v1(/|$)|mcp$), roles: ROLE_API }
         - { path: ^/(api/openapi\.json|\.well-known/|oauth/(token|revoke|register)$), roles: PUBLIC_ACCESS }
         - { path: ^/logout$, roles: PUBLIC_ACCESS }
@@ -55,7 +55,7 @@ security:
         - { path: ^/manifest\.webmanifest$, roles: PUBLIC_ACCESS }
         - { path: ^/logo$, roles: PUBLIC_ACCESS }
         - { path: ^/color-mode/, roles: PUBLIC_ACCESS }
-        - { path: '^/((en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi|ar|he|fa)/)?news$', roles: PUBLIC_ACCESS }
+        - { path: '^/((en|fr|de|es|it|pt|nl|pl|uk|ja|sv|da|nb|fi|cs|tr|zh|ko|ru|ro|hu|el|id|vi|ar|he|fa)/)?news/?$', roles: PUBLIC_ACCESS }
         - { path: ^/locale/, roles: PUBLIC_ACCESS }
         - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/, roles: ROLE_USER }

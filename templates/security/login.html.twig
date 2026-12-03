@@ -10,13 +10,16 @@
             <div class="auth__brand">
                 <div>
                     <h1>{{ 'Sign in'|trans }}</h1>
-                    <small>{{ inst.tagline ?: 'to your mailbox at {domain}'|trans({domain: '@' ~ mail_domain}) }}</small>
+                    <small>{{ inst.tagline ?: 'to your mailbox at {domain}'|trans({domain: '⁨@' ~ mail_domain ~ '⁩'}) }}</small>
                 </div>
             </div>
 
             {% if inst.loginNotice %}
                 <p class="notice">{{ ux_icon('lucide:megaphone', {class: 'icon'}) }} <span>{{ inst.loginNotice|nl2br }}</span></p>
             {% endif %}
+            {% for message in app.flashes('ready') %}
+                <p class="notice notice--success" role="status">{{ ux_icon('lucide:circle-check', {class: 'icon'}) }} <span>{{ message|trans }}</span></p>
+            {% endfor %}
             {% for message in app.flashes('notice') %}
                 <p class="notice" role="status">{{ ux_icon('lucide:info', {class: 'icon'}) }} <span>{{ message|trans }}</span></p>
             {% endfor %}

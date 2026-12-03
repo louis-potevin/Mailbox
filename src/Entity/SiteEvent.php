@@ -42,6 +42,13 @@ class SiteEvent
     public string $linkLabel = '';
 
     /** First and last day, both included. */
+    /**
+     * The language the title, text and button were written in: readers of
+     * another language get the usual words of the event in theirs instead.
+     */
+    #[ORM\Column(length: 8, options: ['default' => ''])]
+    public string $locale = '';
+
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     public \DateTimeImmutable $starts;
 

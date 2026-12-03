@@ -41,7 +41,7 @@
                     <span class="field__label">{{ 'Start from'|trans }}</span>
                     <div class="chip-row">
                         {% for b in builtins %}
-                            <a class="chip chip--link" href="{{ path('app_settings_theme_new', {scheme: scheme.value, from: b.id}) }}">{{ b.name }}</a>
+                            <a class="chip chip--link" href="{{ path('app_settings_theme_new', {scheme: scheme.value, from: b.id}) }}">{{ b.name|trans }}</a>
                         {% endfor %}
                     </div>
                 </div>

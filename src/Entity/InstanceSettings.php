@@ -76,7 +76,7 @@ class InstanceSettings
     public bool $greylisting = false;
 
     #[ORM\Column]
-    #[Assert\Range(min: 1, max: 30)]
+    #[Assert\Range(min: 1, max: 15)]
     public int $spamThreshold = 6;
 
     // ---- Security

@@ -52,11 +52,17 @@ final class AdventClaimRepository extends ServiceEntityRepository
     /** The best plan tried right now, if any. */
     public function trial(string $owner, \DateTimeImmutable $now): ?Plan
     {
+        return $this->trialClaim($owner, $now)?->target?->family();
+    }
+
+    /** The trial of the best plan running now, to say until when. */
+    public function trialClaim(string $owner, \DateTimeImmutable $now): ?AdventClaim
+    {
         $best = null;
         foreach ($this->findBy(['owner' => mb_strtolower($owner), 'kind' => 'trial']) as $claim) {
             $plan = $claim->target?->family();
-            if (null !== $plan && null !== $claim->until && $claim->until > $now && $plan->monthly > ($best->monthly ?? -1)) {
-                $best = $plan;
+            if (null !== $plan && null !== $claim->until && $claim->until > $now && $plan->monthly > ($best?->target?->family()->monthly ?? -1)) {
+                $best = $claim;
             }
         }
 

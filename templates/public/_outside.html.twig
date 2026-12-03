@@ -11,7 +11,8 @@
     <link rel="alternate" hreflang="x-default" href="{{ base }}{{ here ?: '/' }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ instance().name }}">
-    <meta property="og:title" content="{{ block('title')|striptags|trim }}">
+    {# The block is escaped already: escaping again would show &amp;#039;. #}
+    <meta property="og:title" content="{{ block('title')|striptags|trim|raw }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ base }}/{{ locale }}{{ here }}">
     <meta property="og:image" content="{{ base }}{{ asset('images/inbox-' ~ (app.request.locale == 'fr' ? 'fr' : 'en') ~ '-light.webp') }}">
@@ -22,6 +23,7 @@
 
 {% block body %}
 <div class="site">
+    <a class="skip" href="#content" data-turbo="false">{{ 'Go to the content'|trans }}</a>
     {{ include('events/_ambient.html.twig') }}
     <header class="site__head">
         <a class="brand" href="{{ path('app_home', {_locale: locale|default(app.request.locale)}) }}">{{ include('_brand_mark.html.twig') }} <span>{{ instance().name }}</span></a>
@@ -41,6 +43,7 @@
     </header>
     {{ include('events/_banner.html.twig', {size: 'site'}) }}
 
+    <div id="content" tabindex="-1"></div>
     {% block main %}{% endblock %}
 
     <footer class="site__foot">

@@ -138,9 +138,10 @@ final class AccountDataController extends AbstractController
 
             return $this->redirectToRoute('app_login', status: Response::HTTP_SEE_OTHER);
         } catch (\InvalidArgumentException|AgentException $e) {
-            $this->addFlash('error', $e->getMessage());
+            // Said next to the form, which the page scrolls back to.
+            $this->addFlash('delete_error', $e->getMessage());
 
-            return $this->redirectToRoute('app_settings_data', status: Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_settings_data', ['_fragment' => 'delete'], Response::HTTP_SEE_OTHER);
         }
     }
 

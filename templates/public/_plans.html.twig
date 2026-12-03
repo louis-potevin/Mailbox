@@ -1,6 +1,6 @@
 {% import '_plan.html.twig' as plans %}
 <div class="pricing">
-    <fieldset class="segmented pricing__period"><legend class="visually-hidden">{{ 'Payment'|trans }}</legend><label><input type="radio" name="period" value="year" checked><span>{{ 'Yearly'|trans }}{% set best = max(offers|map(o => o.saving)|merge([0])) %}{% if best %} <small>−{{ best }} %</small>{% endif %}</span></label><label><input type="radio" name="period" value="month"><span>{{ 'Monthly'|trans }}</span></label></fieldset>
+    <fieldset class="segmented pricing__period"><legend class="visually-hidden">{{ 'Payment'|trans }}</legend><label><input type="radio" name="period" value="year" checked><span>{{ 'Yearly'|trans }}{% set best = max(offers|map(o => o.saving)|merge([0])) %}{% set least = min(offers|map(o => o.saving)|filter(n => n > 0)|merge([best])) %}{% if best %} <small>{{ least < best ? 'up to −{n} %'|trans({n: best}) : '−' ~ best ~ ' %' }}</small>{% endif %}</span></label><label><input type="radio" name="period" value="month"><span>{{ 'Monthly'|trans }}</span></label></fieldset>
         <div class="plans" data-testid="plans">
             {% for p in offers %}
                 <div class="plan {{ p.highlighted ? 'plan--highlighted' }}">

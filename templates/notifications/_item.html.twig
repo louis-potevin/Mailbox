@@ -8,9 +8,9 @@
         <header class="notification__head">
             {% if n.kind == 'plan' %}
                 {% set plan_name = (n.previous.successor.name ?? n.previous.name ?? '')|trans %}
-                <h3>{{ 'Your plan {plan} changed: you choose'|trans({plan: plan_name}) }}</h3>
+                <{{ heading|default('h3') }}>{{ 'Your plan {plan} changed: you choose'|trans({plan: plan_name}) }}</{{ heading|default('h3') }}>
             {% else %}
-                <h3 dir="auto">{{ n.title }}</h3>
+                <{{ heading|default('h3') }} dir="auto">{{ n.title }}</{{ heading|default('h3') }}>
             {% endif %}
             {% if new %}<span class="visually-hidden">{{ 'Unread'|trans }}</span>{% endif %}
             <time datetime="{{ n.createdAt|date('c') }}">{{ n.createdAt|format_datetime('medium', 'short') }}</time>

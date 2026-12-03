@@ -19,7 +19,7 @@
         </section>
         <section class="setting">
             <h2>{{ 'Banner'|trans }}</h2>
-            <div class="field"><label for="title">{{ 'Title'|trans }}</label><input class="input" id="title" name="title" value="{{ event.title }}" maxlength="80" placeholder="{{ constant('App\\Seasonal\\Seasons::TITLES')[event.theme]|trans }}">{{ forms.error(errors, 'title') }}<p class="field__help">{{ 'Empty: the usual words, in the language of each reader. What you write is shown as it is, in every language.'|trans }}</p></div>
+            <div class="field"><label for="title">{{ 'Title'|trans }}</label><input class="input" id="title" name="title" value="{{ event.title }}" maxlength="80" placeholder="{{ constant('App\\Seasonal\\Seasons::TITLES')[event.theme]|trans }}">{{ forms.error(errors, 'title') }}<p class="field__help">{{ 'Empty: the usual words, in the language of each reader. What you write here (title, text and button) is shown to readers in {language} only; the others get the usual words in theirs.'|trans({language: locales()[app.request.locale] ?? app.request.locale}) }}</p></div>
             <div class="field"><label for="text">{{ 'Text (optional)'|trans }}</label><textarea class="input" id="text" name="text" rows="2" maxlength="240">{{ event.text }}</textarea>{{ forms.error(errors, 'text') }}</div>
             <div class="field-grid">
                 <div class="field"><label for="link">{{ 'Link (optional)'|trans }}</label><input class="input" id="link" name="link" value="{{ event.link }}" maxlength="500" placeholder="/pricing · https://…" spellcheck="false">{{ forms.error(errors, 'link') }}</div>

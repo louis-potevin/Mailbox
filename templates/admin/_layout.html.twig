@@ -31,7 +31,7 @@
         </ul>
         <div class="nav__section"><span>{{ domain }}</span></div>
         <p class="nav__empty">
-            {% if agent_configured %}{{ ux_icon('lucide:circle-check', {class: 'icon is-ok'}) }} Mail server agent configured{% else %}{{ ux_icon('lucide:circle-dashed', {class: 'icon'}) }} External mail provider{% endif %}
+            {% if agent_configured %}{{ ux_icon('lucide:circle-check', {class: 'icon is-ok'}) }} {{ 'Mail server agent configured'|trans }}{% else %}{{ ux_icon('lucide:circle-dashed', {class: 'icon'}) }} {{ 'External mail provider'|trans }}{% endif %}
         </p>
     </nav>
 {% endblock %}

@@ -15,6 +15,9 @@
     {% if plan and plan.isEarlierVersion and plan.successor %}
         <p class="notice notice--warning">{{ ux_icon('lucide:badge-check', {class: 'icon'}) }} <span>{{ 'The plan {plan} changed. You keep your version, its options and its price, unless you choose the new one.'|trans({plan: plan.successor.name|trans}) }} <a href="{{ path('app_plan_update') }}">{{ 'See what changes'|trans }}</a></span></p>
     {% endif %}
+    {% if trial and trial.target %}
+        <p class="notice notice--success">{{ ux_icon('lucide:gift', {class: 'icon'}) }} <span>{{ 'You are trying {plan} until {date}: its options are yours until then. Your storage and your payments do not change.'|trans({plan: trial.target.family().name|trans, date: trial.until|format_datetime('long', 'short')}) }}</span></p>
+    {% endif %}
     <section class="setting">
         <h2>{{ plan ? plan.name|trans : 'None'|trans }}{% if plan and plan.isEarlierVersion %} <span class="tag">{{ 'your version'|trans }}</span>{% endif %}</h2>
         {% if plan %}<ul class="plan__lines">{{ plans.lines(plan) }}</ul>{% endif %}

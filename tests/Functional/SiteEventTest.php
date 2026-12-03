@@ -133,4 +133,22 @@ final class SiteEventTest extends WebTestCase
         $container->get(\App\Twig\AppearanceExtension::class)->reset();
         self::assertNull($extension->current(), 'No decoration, no banner.');
     }
+
+    public function testWordsWrittenInOneLanguageAreShownOnlyToItsReaders(): void
+    {
+        $event = new SiteEvent('christmas');
+        [$event->starts, $event->ends, $event->title, $event->text, $event->link, $event->linkLabel, $event->locale] = [new \DateTimeImmutable('yesterday'), new \DateTimeImmutable('tomorrow'), 'Joyeuses fêtes à tous', 'Jusqu’au 31 décembre', '/pricing', 'Voir les offres', 'fr'];
+        self::getContainer()->get(SiteEventRepository::class)->save($event);
+
+        $crawler = $this->client->request('GET', '/fr');
+        self::assertSelectorTextContains('.event-site__title', 'Joyeuses fêtes à tous');
+        self::assertSelectorTextContains('.event-site__body', 'Jusqu’au 31 décembre');
+        self::assertSelectorTextContains('.event-site a.event-button', 'Voir les offres');
+
+        $crawler = $this->client->request('GET', '/de');
+        self::assertSelectorTextNotContains('.event-site__title', 'Joyeuses');
+        self::assertCount(0, $crawler->filter('.event-site__body'));
+        self::assertSelectorTextNotContains('.event-site a.event-button', 'Voir les offres');
+        self::assertSame('christmas', $crawler->filter('meta[name="mb-event"]')->attr('content'), 'Turbo visits read the event again.');
+    }
 }

@@ -63,7 +63,7 @@
             {% else %}
                 <ul class="timeline">
                     {% for e in recent %}
-                        <li><time>{{ e.at|mail_date }}</time> <strong>{{ e.actor }}</strong> {{ e.action|replace({'.': ' '}) }} <code>{{ e.target }}</code></li>
+                        <li><time>{{ e.at|mail_date }}</time> <strong>{{ e.actor }}</strong> {{ ('audit.' ~ e.action)|trans }} <code>{{ e.target }}</code></li>
                     {% endfor %}
                 </ul>
             {% endif %}

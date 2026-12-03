@@ -35,6 +35,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
@@ -115,7 +116,7 @@ final class SettingsController extends AbstractController
 
     #[Route('/themes/new', name: 'app_settings_theme_new', methods: ['GET'])]
     #[Route('/themes/{id}', name: 'app_settings_theme_edit', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function theme(Request $request, ?int $id = null): Response
+    public function theme(Request $request, TranslatorInterface $translator, ?int $id = null): Response
     {
         $theme = null === $id ? null : $this->ownTheme($id);
         $scheme = $theme?->getScheme() ?? Scheme::tryFrom($request->query->getString('scheme')) ?? Scheme::Light;
@@ -129,7 +130,7 @@ final class SettingsController extends AbstractController
         return $this->section('themes', [
             'theme' => $theme,
             'scheme' => $scheme,
-            'name' => $theme?->getName() ?? ($base->name.' (copy)'),
+            'name' => $theme?->getName() ?? $translator->trans('{name} (copy)', ['name' => $translator->trans($base->name)]),
             'values' => $values,
             'tokens' => Token::cases(),
             'builtins' => array_filter(BuiltinThemes::all(), static fn (Theme $t): bool => $t->scheme === $scheme),
@@ -152,7 +153,9 @@ final class SettingsController extends AbstractController
             $raw = $payload->getString('token_'.str_replace('-', '_', $token->value));
             $normalized = $token->normalize($raw);
             if (null === $normalized) {
-                $errors[$token->value] = \sprintf('“%s” is not a valid value.', mb_substr($raw, 0, 40));
+                $errors[$token->value] = $token->isColor()
+                    ? t('“{value}” is not a colour: write it like #3b6fd6.', ['value' => mb_substr($raw, 0, 40)])
+                    : t('“{value}” is not a valid value.', ['value' => mb_substr($raw, 0, 40)]);
                 $tokens[$token->value] = $raw;
             } else {
                 $tokens[$token->value] = $normalized;
@@ -192,6 +195,15 @@ final class SettingsController extends AbstractController
     {
         $this->checkToken($request);
         $theme = $this->ownTheme($id);
+        // A theme in use gives way to the usual one, so a theme stays chosen.
+        $settings = $this->settings->forAddress($this->owner());
+        if ($settings->getLightTheme() === $theme->themeId()) {
+            $settings->setLightTheme(BuiltinThemes::DEFAULT_LIGHT);
+        }
+        if ($settings->getDarkTheme() === $theme->themeId()) {
+            $settings->setDarkTheme(BuiltinThemes::DEFAULT_DARK);
+        }
+        $this->settings->save($settings);
         $this->customThemes->remove($theme);
         $this->addFlash('done', 'Theme deleted');
 

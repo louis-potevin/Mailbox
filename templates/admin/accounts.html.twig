@@ -74,7 +74,7 @@
 <span class="menu-button">
                             <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'Actions'|trans }}">{{ ux_icon('lucide:ellipsis', {class: 'icon'}) }}</button>
                             <div popover id="{{ pop }}" class="popover popover--right menu popover--form">
-                                <form class="stack-form" method="post" action="{{ path('app_admin_accounts_do') }}">
+                                <form class="stack-form" method="post" action="{{ path('app_admin_accounts_do') }}" data-turbo-confirm="{{ 'Change the password of {address}? They are signed out everywhere.'|trans({address: a.address}) }}">
                                     <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
                                     <input type="hidden" name="address" value="{{ a.address }}">
                                     <input type="hidden" name="do" value="password">
@@ -92,7 +92,7 @@
                                     <div class="inline-form"><input class="input" type="number" name="quota_mb" min="0" value="{{ a.quota }}" aria-label="{{ 'Quota in MB'|trans }}"><button class="button button--small">{{ 'Set'|trans }}</button></div>
                                 </form>
                                 <hr>
-                                {% if a.address != app.user.userIdentifier %}<form method="post" action="{{ path('app_admin_accounts_do') }}">
+                                {% if a.address != app.user.userIdentifier %}<form method="post" action="{{ path('app_admin_accounts_do') }}"{% if a.enabled %} data-turbo-confirm="{{ 'Stop {address} from signing in? Their mail keeps arriving.'|trans({address: a.address}) }}"{% endif %}>
                                     <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
                                     <input type="hidden" name="address" value="{{ a.address }}">
                                     <button name="do" value="{{ a.enabled ? 'disable' : 'enable' }}">{{ ux_icon(a.enabled ? 'lucide:user-x' : 'lucide:user-check', {class: 'icon'}) }} {{ a.enabled ? 'Disable sign-in'|trans : 'Enable sign-in'|trans }}</button>

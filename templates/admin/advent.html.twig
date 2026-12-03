@@ -38,7 +38,7 @@
             {% if cost.days > 0 %}
                 <p class="advent-cost">{{ '{days, plural, one {# day offered} other {# days offered}}: at most {month} for an account paying monthly, {year} for one paying yearly ({share} % of a year).'|trans({days: cost.days, month: cost.month|price, year: cost.year|price, share: cost.share|format_number}) }}</p>
             {% else %}
-                <p class="advent-cost">{{ 'No day offered: this calendar costs close to nothing.'|trans }}</p>
+                <p class="advent-cost">{{ 'No days of payment offered: the other gifts cost close to nothing.'|trans }}</p>
             {% endif %}
             {{ forms.error(errors, 0) }}
             <form method="post" action="{{ path('app_admin_advent_plan', {id: plan.id}) }}" data-turbo-confirm="{{ 'Replace the 25 doors with the suggested calendar?'|trans }}">

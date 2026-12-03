@@ -66,6 +66,10 @@ final class RegistrationController extends AbstractController
         }
         $p = $request->getPayload();
         $name = mb_strtolower(trim($p->getString('name')));
+        // Whoever types the whole address means the part before the domain.
+        if (str_ends_with($name, '@'.$this->domain)) {
+            $name = substr($name, 0, -\strlen('@'.$this->domain));
+        }
         $error = null;
         if ($request->isMethod('POST')) {
             if (!$this->isCsrfTokenValid('register', $p->getString('_token'))) {
@@ -103,7 +107,7 @@ final class RegistrationController extends AbstractController
                     }
                     $this->audit->record('account.register', $address, ['invitation' => $invitation?->note]);
                     $request->getSession()->set(SecurityRequestAttributes::LAST_USERNAME, $address);
-                    $this->addFlash('notice', 'Your account is ready: sign in.');
+                    $this->addFlash('ready', 'Your account is ready: sign in.');
 
                     return $this->redirectToRoute('app_login', status: Response::HTTP_SEE_OTHER);
                 } catch (AgentException $e) {

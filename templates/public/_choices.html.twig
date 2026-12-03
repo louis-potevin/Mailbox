@@ -13,7 +13,7 @@
     </span>
     {% set pop = 'pop-' ~ random(100000, 99999999) %}
     <span class="menu-button">
-        <button type="button" popovertarget="{{ pop }}" class="icon-button language-button" title="{{ 'Language'|trans }}">{{ app.request.locale|upper }}</button>
+        <button type="button" popovertarget="{{ pop }}" class="icon-button language-button" title="{{ 'Language'|trans }}" aria-label="{{ 'Language'|trans }}: {{ locales()[app.request.locale] ?? app.request.locale }}">{{ app.request.locale|upper }}</button>
         <div popover id="{{ pop }}" class="popover popover--right menu menu--languages">
             {% for code, name in locales() %}<a href="{{ path('app_locale', {locale: code, back: here_url}) }}" lang="{{ code }}" rel="nofollow" data-turbo="false" {% if app.request.locale == code %}aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}
         </div>
