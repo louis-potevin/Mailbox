@@ -38,18 +38,6 @@ final class PublicController extends AbstractController
     ) {
     }
 
-    /** Whom to tell about a weakness (RFC 9116). */
-    #[Route('/.well-known/security.txt', name: 'app_security_txt', methods: ['GET'])]
-    public function securityTxt(): Response
-    {
-        $contact = $this->instance->current()->supportAddress;
-        if ('' === (string) $contact) {
-            throw new NotFoundHttpException();
-        }
-
-        return new Response(\sprintf("Contact: mailto:%s\nExpires: %s\nPreferred-Languages: fr, en\nCanonical: %s/.well-known/security.txt\n", $contact, new \DateTimeImmutable('first day of next month midnight +5 months')->format('Y-m-d\TH:i:s\Z'), $this->url->base()), 200, ['Content-Type' => 'text/plain; charset=utf-8']);
-    }
-
     #[Route('/', name: 'app_root', methods: ['GET'])]
     #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => Locales::PATTERN], methods: ['GET'])]
     public function home(MailServerAgent $agent, PlanRepository $plans, Billing $billing, Request $request): Response

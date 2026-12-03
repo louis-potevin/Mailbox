@@ -17,10 +17,12 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /** Release notes of this instance. */
 #[Route('/admin/news')]
+#[IsGranted('ROLE_ADMIN')]
 final class AdminNewsController extends AbstractController
 {
     public function __construct(
