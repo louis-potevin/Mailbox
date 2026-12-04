@@ -340,6 +340,12 @@ input[type="range"] { width: 100%; accent-color: var(--mb-accent); }
   height: var(--mb-bar); padding: 0 12px; background: var(--mb-surface); border-bottom: 1px solid var(--mb-border);
 }
 .tabs { display: flex; gap: 2px; margin-inline-start: 6px; }
+/* Long tab labels (e.g. Finnish "Tähdellä merkityt") scroll inside a narrow
+   list column instead of pushing the page count off the edge. The right edge
+   fades, so a tab reaching it reads as "scroll for more", not as cut off. */
+.list__bar .tabs { min-width: 0; flex: 0 1 auto; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent); }
+.list__bar .tabs::-webkit-scrollbar { display: none; }
+.list__bar .list__pages { flex: none; }
 .tabs a { padding: 4px 9px; border-radius: var(--mb-radius); color: var(--mb-text-muted); font-size: 0.93em; line-height: 18px; text-decoration: none; }
 .tabs a:hover { color: var(--mb-text); }
 .tabs a[aria-current="true"] { background: var(--mb-selection); color: var(--mb-text); font-weight: 500; }
