@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dev;
 
+use App\Demo\DemoMailbox;
 use App\Entity\Contact;
 use App\Entity\Label;
 use App\Imap\ImapClient;
@@ -47,6 +48,7 @@ final class SeedCommand extends Command
     protected function configure(): void
     {
         $this->addOption('accounts', null, InputOption::VALUE_NONE, 'Only print "address password" lines, for bin/dev');
+        $this->addOption('locale', null, InputOption::VALUE_REQUIRED, 'Language of the demo content (en, fr, es, …)', 'en');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -61,30 +63,43 @@ final class SeedCommand extends Command
             return Command::SUCCESS;
         }
 
+        $locale = (string) $input->getOption('locale');
+
+        $system = ['INBOX', 'Sent', 'Drafts', 'Junk', 'Trash', 'Archive', 'Snoozed'];
+        // IMAP mailbox names travel in modified UTF-7, so a folder named in any
+        // language (プロジェクト, Проекты…) must be encoded like the app does.
+        $wanted = array_map(self::imapPath(...), DemoMailbox::folders($locale));
         foreach ($accounts as $address => $account) {
             $client = $this->clients[$address] = $this->imap->connect($address, $account['password']);
-            $existing = array_map(static fn (Mailbox $m): string => $m->path, $client->listMailboxes());
-            foreach (SeedData::FOLDERS as $folder) {
-                if (!\in_array($folder, $existing, true)) {
-                    $client->createMailbox($folder);
-                }
-            }
+            // Empty every mailbox, then drop custom folders left from an earlier
+            // language (e.g. "Projets" when re-seeding in English).
             foreach ($client->listMailboxes() as $mailbox) {
                 $client->select($mailbox->path);
                 $client->expunge($client->searchUids(SearchCriteria::all()));
             }
+            foreach ($client->listMailboxes() as $mailbox) {
+                if (!\in_array($mailbox->path, $system, true) && !\in_array($mailbox->path, $wanted, true)) {
+                    $client->deleteMailbox($mailbox->path);
+                }
+            }
+            $existing = array_map(static fn (Mailbox $m): string => $m->path, $client->listMailboxes());
+            foreach ($wanted as $folder) {
+                if (!\in_array($folder, $existing, true)) {
+                    $client->createMailbox($folder);
+                }
+            }
         }
 
-        $keywords = $this->addressBook($accounts);
+        $keywords = $this->addressBook($accounts, $locale);
         $count = 0;
         foreach ($accounts as $address => $account) {
-            foreach (SeedData::external() as $i => $m) {
-                $email = $this->email($m, $address, $account['name'])->from(new Address(...$m['from']));
+            foreach (DemoMailbox::external($locale) as $i => $m) {
+                $email = $this->email($m, $address, $account['name'], $locale)->from(new Address(...$m['from']));
                 $email->getHeaders()->addIdHeader('Message-ID', \sprintf('ext%d.%s@seed.mail.test', $i, md5($address)));
-                $this->append($address, $m['folder'], $email, $m['age'], isset($m['label']) ? [...$this->flags($m), $keywords[$address][$m['label']]] : $this->flags($m));
+                $this->append($address, self::imapPath($m['folder']), $email, $m['age'], isset($m['label']) ? [...$this->flags($m), $keywords[$address][$m['label']]] : $this->flags($m));
                 ++$count;
             }
-            foreach (SeedData::drafts() as $i => $d) {
+            foreach (DemoMailbox::drafts($locale) as $i => $d) {
                 $email = new Email()->from(new Address($address, $account['name']))->to($d['to'])->subject($d['subject'])->text($d['text']);
                 $this->append($address, 'Drafts', $email, 12 + 30 * $i, ['\\Seen', '\\Draft']);
                 ++$count;
@@ -92,7 +107,8 @@ final class SeedCommand extends Command
         }
 
         $threads = [];
-        foreach (SeedData::conversations() as $i => $m) {
+        $conversations = DemoMailbox::conversations($locale);
+        foreach ($conversations as $i => $m) {
             $sender = $m['from'];
             $email = new Email()
                 ->from(new Address($sender, $accounts[$sender]['name']))
@@ -117,7 +133,7 @@ final class SeedCommand extends Command
             foreach (array_merge($m['to'], $m['cc'] ?? []) as $recipient) {
                 $seen = !\in_array($recipient, $m['unreadFor'] ?? [], true);
                 // Answered: the recipient wrote a later message in the thread.
-                $answered = $this->repliedLater($recipient, $m['thread'], $i);
+                $answered = $this->repliedLater($conversations, $recipient, $m['thread'], $i);
                 $this->append($recipient, 'INBOX', $email, $m['age'], array_values(array_filter([$seen ? '\\Seen' : null, $answered ? '\\Answered' : null])));
                 ++$count;
             }
@@ -148,16 +164,23 @@ final class SeedCommand extends Command
      *
      * @return array<string, array<string, string>> IMAP keyword by account and label
      */
-    private function addressBook(array $accounts): array
+    private function addressBook(array $accounts, string $locale): array
     {
         $keywords = [];
+        $labels = DemoMailbox::labels($locale);
         foreach ($accounts as $owner => $_) {
             foreach ($accounts as $address => $account) {
                 if ($address !== $owner && null === $this->em->getRepository(Contact::class)->findOneBy(['owner' => $owner, 'address' => $address])) {
                     $this->em->persist(new Contact($owner, $address, $account['name']));
                 }
             }
-            foreach (SeedData::LABELS as $name => $hue) {
+            // Drop labels left from an earlier language, then (re)create this one's.
+            foreach ($this->em->getRepository(Label::class)->findBy(['owner' => $owner]) as $label) {
+                if (!isset($labels[$label->name])) {
+                    $this->em->remove($label);
+                }
+            }
+            foreach ($labels as $name => $hue) {
                 $label = $this->em->getRepository(Label::class)->findOneBy(['owner' => $owner, 'name' => $name]) ?? new Label($owner);
                 $label->name = $name;
                 $label->hue = $hue;
@@ -173,11 +196,11 @@ final class SeedCommand extends Command
     /**
      * @param array<string, mixed> $m
      */
-    private function email(array $m, string $to, string $toName): Email
+    private function email(array $m, string $to, string $toName, string $locale): Email
     {
         $email = new Email()->to(new Address($to, $toName))->subject($m['subject'])->text($m['text'])->date($this->at($m['age']));
         if (isset($m['html'])) {
-            $email->html(self::html($m['html'], $m['text']));
+            $email->html(self::html($m['html'], $m['text'], DemoMailbox::newsletter($locale, $m['html'])));
         }
         $this->attach($email, $m['attach'] ?? []);
 
@@ -197,9 +220,12 @@ final class SeedCommand extends Command
         ]));
     }
 
-    private function repliedLater(string $address, string $thread, int $index): bool
+    /**
+     * @param list<array<string, mixed>> $conversations
+     */
+    private function repliedLater(array $conversations, string $address, string $thread, int $index): bool
     {
-        return array_any(SeedData::conversations(), static fn (array $m, $j): bool => $j > $index && $m['thread'] === $thread && $m['from'] === $address);
+        return array_any($conversations, static fn (array $m, $j): bool => $j > $index && $m['thread'] === $thread && $m['from'] === $address);
     }
 
     /**
@@ -208,6 +234,12 @@ final class SeedCommand extends Command
     private function append(string $address, string $folder, Email $email, float $ageHours, array $flags): void
     {
         $this->queue[] = [$address, $folder, $email->toString(), $ageHours, $flags];
+    }
+
+    /** Encode a UTF-8 mailbox path into the modified UTF-7 IMAP expects. */
+    private static function imapPath(string $path): string
+    {
+        return (string) mb_convert_encoding($path, 'UTF7-IMAP', 'UTF-8');
     }
 
     private function at(float $ageHours): \DateTimeImmutable
@@ -273,16 +305,20 @@ final class SeedCommand extends Command
         return "\x89PNG\r\n\x1a\n".$chunk('IHDR', pack('NNCCCCC', $w, $h, 8, 2, 0, 0, 0)).$chunk('IDAT', (string) gzcompress($raw)).$chunk('IEND', '');
     }
 
-    private static function html(string $kind, string $text): string
+    /**
+     * @param array<string, string> $words translated strings for the newsletter
+     */
+    private static function html(string $kind, string $text, array $words): string
     {
         $paragraph = nl2br(htmlspecialchars($text));
+        $e = static fn (string $key): string => htmlspecialchars($words[$key] ?? '');
         if ('design' === $kind) {
             return <<<HTML
                 <table width="100%" cellpadding="0" cellspacing="0" style="background:#111827;font-family:Georgia,serif">
-                  <tr><td style="padding:32px;text-align:center"><img src="https://images.design.example/logo.png" width="120" alt="Design Weekly"></td></tr>
-                  <tr><td style="padding:0 32px 32px;color:#f9fafb;font-size:28px;font-weight:bold">Dark mode done right</td></tr>
+                  <tr><td style="padding:32px;text-align:center"><img src="https://images.design.example/logo.png" width="120" alt="{$e('logo_alt')}"></td></tr>
+                  <tr><td style="padding:0 32px 32px;color:#f9fafb;font-size:28px;font-weight:bold">{$e('heading')}</td></tr>
                   <tr><td style="background:#ffffff;padding:32px;color:#1f2937;font-size:16px;line-height:1.6">{$paragraph}
-                    <p><a href="https://design.example/dark-mode" style="display:inline-block;background:#6366f1;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">Read the article</a></p>
+                    <p><a href="https://design.example/dark-mode" style="display:inline-block;background:#6366f1;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">{$e('cta')}</a></p>
                     <img src="https://track.design.example/open.gif?u=42" width="1" height="1" alt="">
                   </td></tr>
                 </table>
@@ -291,14 +327,14 @@ final class SeedCommand extends Command
 
         return <<<HTML
             <div style="max-width:600px;margin:auto;font-family:Arial,sans-serif;color:#222">
-              <div style="background:#b91c1c;color:#fff;padding:20px 24px;font-size:22px;font-weight:bold">Le Courrier du matin</div>
-              <img src="https://cdn.lecourrier.example/une.jpg" alt="À la une" style="width:100%">
+              <div style="background:#b91c1c;color:#fff;padding:20px 24px;font-size:22px;font-weight:bold">{$e('masthead')}</div>
+              <img src="https://cdn.lecourrier.example/une.jpg" alt="{$e('image_alt')}" style="width:100%">
               <div style="padding:24px;font-size:15px;line-height:1.6">{$paragraph}</div>
               <table width="100%" style="border-top:1px solid #eee;font-size:14px">
-                <tr><td style="padding:12px 24px"><strong>Météo</strong><br>Angoulême : 6°C, averses</td>
-                    <td style="padding:12px 24px"><strong>Agenda</strong><br>Marché de Noël dès samedi</td></tr>
+                <tr><td style="padding:12px 24px"><strong>{$e('weather_label')}</strong><br>{$e('weather_text')}</td>
+                    <td style="padding:12px 24px"><strong>{$e('agenda_label')}</strong><br>{$e('agenda_text')}</td></tr>
               </table>
-              <p style="padding:24px;font-size:12px;color:#888">Vous recevez ce message car vous êtes abonné. <a href="https://lecourrier.example/desabonnement">Se désabonner</a></p>
+              <p style="padding:24px;font-size:12px;color:#888">{$e('footer')} <a href="https://lecourrier.example/desabonnement">{$e('unsubscribe')}</a></p>
             </div>
             HTML;
     }

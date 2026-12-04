@@ -1,0 +1,89 @@
+{# Live reproduction of the inbox, in the reader's language. Decorative. #}
+<div class="mb-mock mb-mock--inbox" aria-hidden="true">
+    <div class="mb-mock__chrome">
+        <span class="mb-mock__brand">{{ ux_icon('lucide:mail', {class: 'icon'}) }} Mailbox</span>
+        <span class="mb-mock__search">{{ ux_icon('lucide:search', {class: 'icon'}) }} {{ 'Search in {folder}'|trans({folder: 'Inbox'|trans}) }}</span>
+        <span class="mb-mock__tools">
+            {{ ux_icon('lucide:palette', {class: 'icon'}) }}
+            <span class="mb-mock__lang">{{ app.request.locale|upper }}</span>
+            {{ ux_icon('lucide:bell', {class: 'icon'}) }}
+            <span class="mb-mock__avatar-me">A</span>
+        </span>
+    </div>
+    <div class="mb-mock__body">
+        <aside class="mb-mock__side">
+            <span class="mb-mock__compose">{{ ux_icon('lucide:square-pen', {class: 'icon'}) }} {{ 'New message'|trans }}</span>
+            <nav class="mb-mock__nav">
+                <span class="mb-mock__link is-on">{{ ux_icon('lucide:inbox', {class: 'icon'}) }} {{ 'Inbox'|trans }} <span class="mb-mock__count">3</span></span>
+                <span class="mb-mock__link">{{ ux_icon('lucide:star', {class: 'icon'}) }} {{ 'Starred'|trans }}</span>
+                <span class="mb-mock__link">{{ ux_icon('lucide:file-pen', {class: 'icon'}) }} {{ 'Drafts'|trans }} <span class="mb-mock__count">2</span></span>
+                <span class="mb-mock__link">{{ ux_icon('lucide:send', {class: 'icon'}) }} {{ 'Sent'|trans }}</span>
+                <span class="mb-mock__link">{{ ux_icon('lucide:archive', {class: 'icon'}) }} {{ 'Archive'|trans }}</span>
+                <span class="mb-mock__link">{{ ux_icon('lucide:shield-alert', {class: 'icon'}) }} {{ 'Junk'|trans }} <span class="mb-mock__count">2</span></span>
+                <span class="mb-mock__link">{{ ux_icon('lucide:trash-2', {class: 'icon'}) }} {{ 'Trash'|trans }}</span>
+            </nav>
+            <p class="mb-mock__heading">{{ 'Folders'|trans }}</p>
+            <div class="mb-mock__group">
+                {% for folder in demo_folders() %}
+                    {% set depth = folder|split('/')|length %}
+                    <span class="mb-mock__link {{ depth > 1 ? 'mb-mock__sub' }}">{{ ux_icon('lucide:folder', {class: 'icon'}) }} {{ folder|split('/')|last }}</span>
+                {% endfor %}
+            </div>
+            <p class="mb-mock__heading">{{ 'Labels'|trans }}</p>
+            <div class="mb-mock__group">
+                {% for name, hue in demo_labels() %}
+                    <span class="mb-mock__link"><span class="mb-mock__dot lh{{ hue }}"></span> {{ name }}</span>
+                {% endfor %}
+            </div>
+        </aside>
+
+        <div class="mb-mock__list">
+            <div class="mb-mock__tabs">
+                <span class="mb-mock__tab is-on">{{ 'All'|trans }}</span>
+                <span class="mb-mock__tab">{{ 'Unread'|trans }}</span>
+                <span class="mb-mock__tab">{{ 'Starred'|trans }}</span>
+                <span class="mb-mock__count-page">1–12 / 12</span>
+            </div>
+            <div class="mb-mock__rows">
+                {% for row in demo_inbox() %}
+                    <div class="mb-mock__row {{ row.unread ? 'is-unread' }} {{ row.open ? 'is-open' }} {{ not row.unread ? 'is-read' }}">
+                        <span class="mb-mock__avatar h{{ row.hue }}">{{ row.initials }}</span>
+                        <span class="mb-mock__from {{ not row.unread ? 'is-read' }}"><span class="mb-mock__name">{{ row.from }}</span></span>
+                        <span class="mb-mock__when">
+                            {% if row.answered %}{{ ux_icon('lucide:reply', {class: 'mb-mock__icon'}) }}{% endif %}
+                            {% if row.attach %}{{ ux_icon('lucide:paperclip', {class: 'mb-mock__icon'}) }}{% endif %}
+                            {% if row.flagged %}{{ ux_icon('lucide:star', {class: 'mb-mock__icon mb-mock__icon--star'}) }}{% endif %}
+                            {{ row.when }}
+                        </span>
+                        <span class="mb-mock__subject">
+                            {% if row.label %}<span class="mb-mock__tag lh{{ row.label_hue }}">{{ row.label }}</span>{% endif %}
+                            <b>{{ row.subject }}</b>
+                            <span class="mb-mock__preview">{{ row.preview }}</span>
+                        </span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="mb-mock__reader">
+            {% set thread = demo_thread() %}
+            <h2 class="mb-mock__reader-subject">{{ thread.subject }}</h2>
+            {% for m in thread.messages %}
+                <div class="mb-mock__message">
+                    <div class="mb-mock__message-head">
+                        <span class="mb-mock__avatar h{{ m.hue }}">{{ m.initials }}</span>
+                        <span class="mb-mock__message-from">{{ m.from }}</span>
+                        <span class="mb-mock__message-addr">&lt;{{ m.address }}&gt;</span>
+                        <span class="mb-mock__when mb-mock__thread-when">{{ m.when }}</span>
+                    </div>
+                    <p class="mb-mock__message-body">{{ m.text }}</p>
+                </div>
+            {% endfor %}
+            <div class="mb-mock__actions">
+                <span class="mb-mock__button">{{ ux_icon('lucide:reply', {class: 'icon'}) }} {{ 'Reply'|trans }}</span>
+                <span class="mb-mock__button">{{ ux_icon('lucide:reply-all', {class: 'icon'}) }} {{ 'Reply all'|trans }}</span>
+                <span class="mb-mock__button">{{ ux_icon('lucide:forward', {class: 'icon'}) }} {{ 'Forward'|trans }}</span>
+            </div>
+        </div>
+    </div>
+</div>

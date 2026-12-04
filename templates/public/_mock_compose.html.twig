@@ -1,0 +1,31 @@
+{# Live reproduction of the compose window, in the reader's language. #}
+{% set compose = demo_compose() %}
+<div class="mb-mock mb-mock--compose" aria-hidden="true">
+    <div class="mb-mock__win-head">
+        {{ ux_icon('lucide:square-pen', {class: 'icon'}) }} {{ 'New message'|trans }}
+        <span class="mb-mock__win-dots">
+            {{ ux_icon('lucide:minus', {class: 'icon'}) }}
+            {{ ux_icon('lucide:maximize-2', {class: 'icon'}) }}
+            {{ ux_icon('lucide:x', {class: 'icon'}) }}
+        </span>
+    </div>
+    <div class="mb-mock__fields">
+        <div class="mb-mock__field">
+            <span class="k">{{ 'To'|trans }}</span>
+            <span class="chip"><span class="mb-mock__avatar h2">CD</span> Camille Durand</span>
+        </div>
+        <div class="mb-mock__field">
+            <span class="k">{{ 'Subject'|trans }}</span>
+            <span>{{ compose.subject }}</span>
+        </div>
+    </div>
+    <div class="mb-mock__editor-area">{{ compose.text }}</div>
+    <div class="mb-mock__compose-foot">
+        <span class="mb-mock__button mb-mock__button--send">{{ ux_icon('lucide:send', {class: 'icon'}) }} {{ 'Send'|trans }}</span>
+        {{ ux_icon('lucide:bold', {class: 'icon'}) }}
+        {{ ux_icon('lucide:italic', {class: 'icon'}) }}
+        {{ ux_icon('lucide:link', {class: 'icon'}) }}
+        {{ ux_icon('lucide:paperclip', {class: 'icon'}) }}
+        <span class="mb-mock__saved">{{ ux_icon('lucide:check', {class: 'icon'}) }} {{ 'Draft saved'|trans }}</span>
+    </div>
+</div>

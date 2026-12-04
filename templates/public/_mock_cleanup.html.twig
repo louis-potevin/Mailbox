@@ -1,0 +1,26 @@
+{# Live reproduction of the clean-up page, in the reader's language. #}
+{% set clean = demo_cleanup() %}
+<div class="mb-mock mb-mock--cleanup" aria-hidden="true">
+    <div class="mb-mock__clean-head">
+        <span class="mb-mock__big">
+            {{ clean.total|number_format(0, '.', ' ') }}
+            <small>{{ '{n, plural, one {# message} other {# messages}}'|trans({n: clean.total}) }} · {{ clean.mb }} MB</small>
+        </span>
+        <span class="mb-mock__clean-tabs">
+            <span class="mb-mock__pill is-on">{{ 'By sender'|trans }}</span>
+            <span class="mb-mock__pill">{{ 'Older than a year'|trans }}</span>
+            <span class="mb-mock__pill">{{ 'Larger than 5 MB'|trans }}</span>
+        </span>
+    </div>
+    {% for s in clean.senders %}
+        <div class="mb-mock__clean-row">
+            <span class="mb-mock__avatar h{{ s.hue }}">{{ s.initials }}</span>
+            <span class="mb-mock__clean-main">
+                <span class="mb-mock__clean-name">{{ s.from }}</span>
+                <span class="mb-mock__bar"><i class="w{{ s.bar }}"></i></span>
+            </span>
+            <span class="mb-mock__clean-num">{{ s.messages|number_format(0, '.', ' ') }}<br><small>{{ s.mb }} MB</small></span>
+            <span class="mb-mock__unsub">{{ 'Unsubscribe'|trans }}</span>
+        </div>
+    {% endfor %}
+</div>

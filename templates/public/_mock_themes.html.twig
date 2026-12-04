@@ -1,0 +1,48 @@
+{# Live reproduction of the theme editor with its preview, localized. #}
+<div class="mb-mock mb-mock--themes" aria-hidden="true">
+    <div class="mb-mock__win-head">{{ ux_icon('lucide:palette', {class: 'icon'}) }} {{ 'Appearance'|trans }}</div>
+    <div class="mb-mock__themes-body">
+        <div class="mb-mock__panel">
+            <div>
+                <h3>{{ 'Appearance'|trans }}</h3>
+                <div class="mb-mock__seg">
+                    <span>{{ 'Light'|trans }}</span><span class="is-on">{{ 'Dark'|trans }}</span><span>{{ 'System'|trans }}</span>
+                </div>
+            </div>
+            <div>
+                <h3>{{ 'Accent'|trans }}</h3>
+                <div class="mb-mock__swatches">
+                    <span class="mb-mock__swatch h0"></span>
+                    <span class="mb-mock__swatch h1 is-on"></span>
+                    <span class="mb-mock__swatch h4"></span>
+                    <span class="mb-mock__swatch h6"></span>
+                    <span class="mb-mock__swatch h8"></span>
+                    <span class="mb-mock__swatch h10"></span>
+                </div>
+            </div>
+            <div>
+                <h3>{{ 'Density'|trans }}</h3>
+                <div class="mb-mock__seg">
+                    <span class="is-on">{{ 'Comfortable'|trans }}</span><span>{{ 'Cozy'|trans }}</span><span>{{ 'Compact'|trans }}</span>
+                </div>
+            </div>
+            <div>
+                <h3>{{ 'Reading pane'|trans }}</h3>
+                <div class="mb-mock__seg">
+                    <span class="is-on">{{ 'Right'|trans }}</span><span>{{ 'Below'|trans }}</span><span>{{ 'Off'|trans }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="mb-mock__preview">
+            <div class="mb-mock__preview-win">
+                <div class="mb-mock__preview-bar">{{ ux_icon('lucide:mail', {class: 'icon'}) }} Mailbox <b>●</b></div>
+                {% for row in demo_inbox()|slice(0, 5) %}
+                    <div class="mb-mock__preview-row">
+                        <span class="mb-mock__avatar h{{ row.hue }}">{{ row.initials }}</span>
+                        <span class="t"><b>{{ row.from }}</b><span>{{ row.subject }}</span></span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
