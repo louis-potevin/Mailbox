@@ -70,6 +70,11 @@
                 <div class="notice notice--warning">{{ ux_icon('lucide:unlink', {class: 'icon', 'aria-hidden': 'true'}) }}
                     <div><p>{{ 'Some links of this message lead elsewhere than what they show:'|trans }}</p><ul>{% for l in misleading %}<li>{{ '“{shown}” opens {real}'|trans({shown: l.shown, real: l.real}) }}</li>{% endfor %}</ul></div></div>
             {% endif %}
+            {% set trackers = message.html is not null and beta('trackers') ? hidden_trackers(message.html) : [] %}
+            {% if trackers is not empty %}
+                <div class="notice">{{ ux_icon('lucide:eye-off', {class: 'icon', 'aria-hidden': 'true'}) }}
+                    <div><p>{{ 'Hidden trackers would tell the sender when and where you open this message:'|trans }}</p><ul>{% for host in trackers %}<li dir="ltr">{{ host }}</li>{% endfor %}</ul></div></div>
+            {% endif %}
             {% if message.hasBlockedImages %}
                 <p class="notice">
                     {{ ux_icon('lucide:image-off', {class: 'icon', 'aria-hidden': 'true'}) }}

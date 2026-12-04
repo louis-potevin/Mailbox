@@ -7,6 +7,7 @@ namespace App\Twig;
 use App\Beta\Feature;
 use App\Beta\Features;
 use App\Beta\LinkCheck;
+use App\Beta\TrackerCheck;
 use App\News\News;
 use App\Schedule\Scheduler;
 use App\Security\MailUser;
@@ -52,6 +53,15 @@ final readonly class BetaExtension
     public function links(string $html): array
     {
         return LinkCheck::misleading($html);
+    }
+
+    /**
+     * @return list<string>
+     */
+    #[AsTwigFunction('hidden_trackers')]
+    public function trackers(string $html): array
+    {
+        return TrackerCheck::trackers($html);
     }
 
     #[AsTwigFunction('unread_news')]

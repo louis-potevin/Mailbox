@@ -4,7 +4,7 @@
     <button type="button" popovertarget="{{ pop }}" class="icon-button" title="{{ 'Move to'|trans }}" {% if shortcut ?? false %}data-shortcut="v" data-shortcut-label="Move to"{% endif %}>{{ ux_icon('lucide:folder-input', {class: 'icon'}) }}</button>
     <div popover id="{{ pop }}" class="popover menu">
         <p class="popover__title">{{ 'Move to'|trans }}</p>
-        {% for f in folders|filter(f => f.path != ((current ?? null) ? current.path : '') and not f.is('\\Drafts') and not f.is('\\Sent')) %}
+        {% for f in folders|filter(f => f.path != ((current ?? null) ? current.path : '') and f.path != 'Snoozed' and not f.is('\\Drafts') and not f.is('\\Sent')) %}
             <button form="{{ form }}" name="move_to" value="{{ f.path }}">
                 {{ ux_icon(folder_icon(f), {class: 'icon'}) }} {{ folder_name(f, true) }}
             </button>
