@@ -2156,3 +2156,4 @@ Logo: Logo
 "Hidden trackers": "Gizli izleyiciler"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Bazı göndericilerin, iletilerini ne zaman açtığınızı öğrenmek için gizlice yerleştirdiği görünmez pikselleri işaret eder."
 "Hidden trackers would tell the sender when and where you open this message:": "Gizli izleyiciler, bu iletiyi ne zaman ve nerede açtığınızı göndericiye bildirir:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Bu gönderenin adresi başka bir adı taklit eden harfler kullanıyor: {domain}. Dikkatli olun."

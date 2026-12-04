@@ -2149,3 +2149,4 @@
 "Hidden trackers": "Traqueurs cachés"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Signale les pixels invisibles que certains expéditeurs glissent dans leurs messages pour savoir quand vous les ouvrez."
 "Hidden trackers would tell the sender when and where you open this message:": "Les traqueurs cachés indiqueraient à l’expéditeur quand et où vous ouvrez ce message :"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "L’adresse de cet expéditeur utilise des lettres qui imitent un autre nom : {domain}. Traitez-le avec prudence."

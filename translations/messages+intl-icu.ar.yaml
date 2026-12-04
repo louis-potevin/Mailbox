@@ -2156,3 +2156,4 @@ People: الأشخاص
 "Hidden trackers": "المتعقّبات المخفية"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "يكشف البكسلات غير المرئية التي يضمّنها بعض المرسلين في رسائلهم لمعرفة وقت فتحك لها."
 "Hidden trackers would tell the sender when and where you open this message:": "ستُعلم المتعقّبات المخفية المرسل بوقت ومكان فتحك لهذه الرسالة:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "عنوان هذا المرسل يستخدم حروفًا تحاكي اسمًا آخر: {domain}. تعامل معه بحذر."

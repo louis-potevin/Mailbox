@@ -2156,3 +2156,4 @@ Logo: Logotyp
 "Hidden trackers": "Dolda spårare"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Pekar ut de osynliga pixlar som vissa avsändare smyger in för att se när du öppnar deras meddelande."
 "Hidden trackers would tell the sender when and where you open this message:": "Dolda spårare skulle avslöja för avsändaren när och var du öppnar det här meddelandet:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Den här avsändarens adress använder bokstäver som efterliknar ett annat namn: {domain}. Var försiktig."

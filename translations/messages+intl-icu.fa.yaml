@@ -2156,3 +2156,4 @@ People: افراد
 "Hidden trackers": "ردیاب‌های پنهان"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "پیکسل‌های نامرئی‌ای را که برخی فرستندگان در پیام خود جاسازی می‌کنند تا بدانند چه زمانی آن را باز می‌کنید، نشان می‌دهد."
 "Hidden trackers would tell the sender when and where you open this message:": "ردیاب‌های پنهان زمان و مکان باز کردن این پیام را به فرستنده گزارش می‌دهند:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "نشانی این فرستنده از حروفی استفاده می‌کند که نامی دیگر را تقلید می‌کنند: {domain}. با احتیاط با آن رفتار کنید."

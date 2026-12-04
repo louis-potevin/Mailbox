@@ -2156,3 +2156,4 @@ Logo: Logo
 "Hidden trackers": "Skjulte sporere"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Peker ut de usynlige pikslene som noen avsendere smugler inn for å se når du åpner meldingen deres."
 "Hidden trackers would tell the sender when and where you open this message:": "Skjulte sporere ville fortalt avsenderen når og hvor du åpner denne meldingen:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Denne avsenderens adresse bruker bokstaver som etterligner et annet navn: {domain}. Vær forsiktig."

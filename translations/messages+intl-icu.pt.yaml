@@ -2156,3 +2156,4 @@ Addresses: Endereços
 "Hidden trackers": "Rastreadores ocultos"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Assinala os pixéis invisíveis que alguns remetentes incluem sorrateiramente para saber quando abre a mensagem deles."
 "Hidden trackers would tell the sender when and where you open this message:": "Os rastreadores ocultos revelariam ao remetente quando e onde abre esta mensagem:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "O endereço deste remetente usa letras que imitam outro nome: {domain}. Tenha cuidado."

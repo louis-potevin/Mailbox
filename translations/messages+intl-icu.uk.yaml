@@ -2156,3 +2156,4 @@ Addresses: Адреси
 "Hidden trackers": "Приховані трекери"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Указує на невидимі пікселі, які деякі відправники приховують у повідомленні, щоб дізнатися, коли ви його відкриваєте."
 "Hidden trackers would tell the sender when and where you open this message:": "Приховані трекери повідомили б відправнику, коли й де ви відкриваєте це повідомлення:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Адреса цього відправника використовує літери, що імітують іншу назву: {domain}. Будьте обережні."

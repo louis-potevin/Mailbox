@@ -2155,3 +2155,4 @@ Importing…: 'Se importă…'
 "Hidden trackers": "Urmăritoare ascunse"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Scoate la iveală pixelii invizibili pe care unii expeditori îi strecoară pentru a afla când le deschizi mesajul."
 "Hidden trackers would tell the sender when and where you open this message:": "Urmăritoarele ascunse i-ar spune expeditorului când și unde deschizi acest mesaj:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Adresa acestui expeditor folosește litere care imită un alt nume: {domain}. Tratează-l cu atenție."

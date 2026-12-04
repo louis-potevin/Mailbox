@@ -2155,3 +2155,4 @@ Importing…: Importálás…
 "Hidden trackers": "Rejtett nyomkövetők"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Megjelöli a láthatatlan képpontokat, amelyeket egyes feladók rejtenek az üzenetbe, hogy megtudják, mikor nyitja meg azt."
 "Hidden trackers would tell the sender when and where you open this message:": "A rejtett nyomkövetők elárulnák a feladónak, hogy mikor és hol nyitja meg ezt az üzenetet:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Ennek a feladónak a címe egy másik nevet utánzó betűket használ: {domain}. Legyen óvatos vele."

@@ -2156,3 +2156,4 @@ Logo: Logo
 "Hidden trackers": "Skryté sledovače"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Upozorní na neviditelné pixely, které někteří odesílatelé do zprávy vkládají, aby zjistili, kdy ji otevřete."
 "Hidden trackers would tell the sender when and where you open this message:": "Skryté sledovače by odesílateli prozradily, kdy a kde tuto zprávu otevřete:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Adresa tohoto odesílatele používá písmena, která napodobují jiné jméno: {domain}. Buďte opatrní."

@@ -2156,3 +2156,4 @@ Logo: 로고
 "Hidden trackers": "숨은 추적기"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "일부 발신자가 메시지를 언제 여는지 알아내려고 몰래 심어 둔 보이지 않는 픽셀을 짚어 줍니다."
 "Hidden trackers would tell the sender when and where you open this message:": "숨은 추적기는 이 메시지를 언제 어디서 여는지 발신자에게 알려 줍니다:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "이 발신자의 주소에는 다른 이름을 모방한 문자가 사용되었습니다: {domain}. 주의해서 다루세요."

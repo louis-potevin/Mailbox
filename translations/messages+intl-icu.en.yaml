@@ -370,3 +370,4 @@
 "Hidden trackers": "Hidden trackers"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Point out the invisible pixels some senders slip in to learn when you open their message."
 "Hidden trackers would tell the sender when and where you open this message:": "Hidden trackers would tell the sender when and where you open this message:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "This sender’s address uses letters that imitate another name: {domain}. Treat it with care."

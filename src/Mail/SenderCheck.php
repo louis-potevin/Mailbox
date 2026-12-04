@@ -24,6 +24,36 @@ final class SenderCheck
     }
 
     /**
+     * A sender domain built to look like another name: a label that mixes
+     * Latin letters with Cyrillic or Greek ones (e.g. "pаypal.com" with a
+     * Cyrillic "а"), the classic look-alike trick. Returns the domain to show,
+     * in its readable form, or null. A domain written wholly in one script
+     * (a real Greek or Cyrillic address) is left alone.
+     */
+    public static function lookalike(?Address $from): ?string
+    {
+        if (null === $from) {
+            return null;
+        }
+        $at = strrpos($from->address, '@');
+        if (false === $at) {
+            return null;
+        }
+        $domain = mb_strtolower(substr($from->address, $at + 1));
+        $readable = idn_to_utf8($domain, \IDNA_DEFAULT, \INTL_IDNA_VARIANT_UTS46);
+        $domain = false === $readable ? $domain : $readable;
+        foreach (explode('.', $domain) as $label) {
+            $latin = 1 === preg_match('/\p{Latin}/u', $label);
+            $other = 1 === preg_match('/\p{Cyrillic}|\p{Greek}/u', $label);
+            if ($latin && $other) {
+                return $domain;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Where answers go, when it is another organisation than the sender's.
      *
      * @param list<Address> $replyTo

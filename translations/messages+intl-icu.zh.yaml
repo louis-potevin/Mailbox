@@ -2156,3 +2156,4 @@ Logo: 标志
 "Hidden trackers": "隐藏的追踪器"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "标示出某些发件人暗中植入的隐形像素，他们借此得知你何时打开其邮件。"
 "Hidden trackers would tell the sender when and where you open this message:": "隐藏的追踪器会把你打开此邮件的时间和地点告知发件人："
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "此发件人的地址使用了模仿其他名称的字母：{domain}。请谨慎对待。"

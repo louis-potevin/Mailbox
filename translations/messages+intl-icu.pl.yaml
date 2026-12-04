@@ -2156,3 +2156,4 @@ Addresses: Adresy
 "Hidden trackers": "Ukryte elementy śledzące"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Wskazuje niewidoczne piksele, które niektórzy nadawcy ukrywają w wiadomości, aby sprawdzić, kiedy ją otwierasz."
 "Hidden trackers would tell the sender when and where you open this message:": "Ukryte elementy śledzące zdradziłyby nadawcy, kiedy i gdzie otwierasz tę wiadomość:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Adres tego nadawcy używa liter imitujących inną nazwę: {domain}. Zachowaj ostrożność."

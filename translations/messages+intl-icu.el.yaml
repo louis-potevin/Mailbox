@@ -2155,3 +2155,4 @@ Importing…: Εισαγωγή…
 "Hidden trackers": "Κρυφοί ιχνηλάτες"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Επισημαίνει τα αόρατα pixel που παρεμβάλλουν ορισμένοι αποστολείς για να μάθουν πότε ανοίγετε το μήνυμά τους."
 "Hidden trackers would tell the sender when and where you open this message:": "Οι κρυφοί ιχνηλάτες θα αποκάλυπταν στον αποστολέα πότε και πού ανοίγετε αυτό το μήνυμα:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Η διεύθυνση αυτού του αποστολέα χρησιμοποιεί γράμματα που μιμούνται ένα άλλο όνομα: {domain}. Αντιμετωπίστε το με προσοχή."

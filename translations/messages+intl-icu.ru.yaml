@@ -2155,3 +2155,4 @@ Importing…: Импорт…
 "Hidden trackers": "Скрытые трекеры"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Указывает на невидимые пиксели, которые некоторые отправители прячут в сообщении, чтобы узнать, когда вы его открываете."
 "Hidden trackers would tell the sender when and where you open this message:": "Скрытые трекеры сообщили бы отправителю, когда и где вы открываете это сообщение:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Адрес этого отправителя использует буквы, имитирующие другое имя: {domain}. Будьте осторожны."

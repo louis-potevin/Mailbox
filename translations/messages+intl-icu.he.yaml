@@ -2156,3 +2156,4 @@ People: אנשים
 "Hidden trackers": "עוקבים נסתרים"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "מציין את הפיקסלים הבלתי נראים שחלק מהשולחים משתילים בהודעה כדי לדעת מתי פתחת אותה."
 "Hidden trackers would tell the sender when and where you open this message:": "עוקבים נסתרים יחשפו לשולח מתי ואיפה פתחת את ההודעה הזאת:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "כתובת השולח הזה משתמשת באותיות שמחקות שם אחר: {domain}. יש לנהוג בזהירות."

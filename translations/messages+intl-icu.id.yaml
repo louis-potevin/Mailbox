@@ -2155,3 +2155,4 @@ Importing…: Mengimpor…
 "Hidden trackers": "Pelacak tersembunyi"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Menunjukkan piksel tak terlihat yang diselipkan sebagian pengirim untuk mengetahui kapan Anda membuka pesan mereka."
 "Hidden trackers would tell the sender when and where you open this message:": "Pelacak tersembunyi akan memberi tahu pengirim kapan dan di mana Anda membuka pesan ini:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Alamat pengirim ini menggunakan huruf yang meniru nama lain: {domain}. Berhati-hatilah."

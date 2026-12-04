@@ -2156,3 +2156,4 @@ Addresses: Adressen
 "Hidden trackers": "Verborgen trackers"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Wijst de onzichtbare pixels aan die sommige afzenders meesturen om te zien wanneer je hun bericht opent."
 "Hidden trackers would tell the sender when and where you open this message:": "Verborgen trackers zouden de afzender vertellen wanneer en waar je dit bericht opent:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Het adres van deze afzender gebruikt letters die een andere naam nabootsen: {domain}. Wees voorzichtig."

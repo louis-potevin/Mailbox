@@ -2156,3 +2156,4 @@ Logo: Logo
 "Hidden trackers": "Piilotetut jäljittimet"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Osoittaa näkymättömät pikselit, joita jotkut lähettäjät livauttavat viesteihinsä nähdäkseen, milloin avaat viestin."
 "Hidden trackers would tell the sender when and where you open this message:": "Piilotetut jäljittimet kertoisivat lähettäjälle, milloin ja missä avaat tämän viestin:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Tämän lähettäjän osoite käyttää kirjaimia, jotka jäljittelevät toista nimeä: {domain}. Käsittele sitä varoen."

@@ -20,6 +20,33 @@ final class SenderCheckTest extends TestCase
         self::assertNull(SenderCheck::disguised(null));
     }
 
+    public function testLookAlikeDomainMixingScripts(): void
+    {
+        // "pаypal.com" — the "а" is Cyrillic U+0430, not Latin "a".
+        $cyrillic = "p\u{0430}ypal.com";
+        self::assertSame($cyrillic, SenderCheck::lookalike(new Address('billing@'.$cyrillic)));
+        // "αpple.com" — the "α" is Greek U+03B1.
+        $greek = "\u{03B1}pple.com";
+        self::assertSame($greek, SenderCheck::lookalike(new Address('store@'.$greek)));
+        // The punycode form of the same domain is decoded and flagged too.
+        $ascii = idn_to_ascii($cyrillic, \IDNA_DEFAULT, \INTL_IDNA_VARIANT_UTS46);
+        self::assertIsString($ascii);
+        self::assertStringStartsWith('xn--', $ascii);
+        self::assertSame($cyrillic, SenderCheck::lookalike(new Address('billing@'.$ascii)));
+    }
+
+    public function testPlainDomainsAreNotFlagged(): void
+    {
+        self::assertNull(SenderCheck::lookalike(new Address('alice@mail.test')));
+        self::assertNull(SenderCheck::lookalike(new Address('team@paypal.com')));
+        // A real single-script domain (all Cyrillic) is left alone.
+        self::assertNull(SenderCheck::lookalike(new Address("info@\u{043F}\u{043E}\u{0447}\u{0442}\u{0430}.\u{0440}\u{0444}")));
+        // All Greek.
+        self::assertNull(SenderCheck::lookalike(new Address("a@\u{03B5}\u{03BB}\u{03BB}\u{03B1}\u{03B4}\u{03B1}.gr")));
+        self::assertNull(SenderCheck::lookalike(null));
+        self::assertNull(SenderCheck::lookalike(new Address('weird-no-at-sign')));
+    }
+
     public function testAnswersGoingToAnotherOrganisation(): void
     {
         $from = new Address('news@mail.shop.example');

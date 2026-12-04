@@ -53,6 +53,10 @@
             {% if disguised and message.authentication != 'fail' %}
                 <p class="notice notice--warning">{{ ux_icon('lucide:venetian-mask', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ 'The name shows {shown}, but this message was sent from {real}.'|trans({shown: disguised, real: sender.address}) }}</span></p>
             {% endif %}
+            {% set lookalike = lookalike_sender(message) %}
+            {% if lookalike %}
+                <p class="notice notice--danger">{{ ux_icon('lucide:venetian-mask', {class: 'icon', 'aria-hidden': 'true'}) }} <span>{{ 'This sender’s address uses letters that imitate another name: {domain}. Treat it with care.'|trans({domain: lookalike}) }}</span></p>
+            {% endif %}
             {% set elsewhere = answers_elsewhere(message) %}
             {% if elsewhere %}
                 <p class="notice">{{ ux_icon('lucide:corner-up-right', {class: 'icon icon--flip', 'aria-hidden': 'true'}) }} <span>{{ 'Answers to this message go to {address}, not to the sender.'|trans({address: elsewhere}) }}</span></p>

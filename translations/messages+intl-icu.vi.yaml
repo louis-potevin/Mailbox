@@ -2155,3 +2155,4 @@ Importing…: 'Đang nhập…'
 "Hidden trackers": "Trình theo dõi ẩn"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "Chỉ ra những pixel vô hình mà một số người gửi lén chèn vào để biết khi nào bạn mở thư của họ."
 "Hidden trackers would tell the sender when and where you open this message:": "Trình theo dõi ẩn sẽ cho người gửi biết khi nào và ở đâu bạn mở thư này:"
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "Địa chỉ của người gửi này dùng các chữ cái mô phỏng một tên khác: {domain}. Hãy thận trọng."

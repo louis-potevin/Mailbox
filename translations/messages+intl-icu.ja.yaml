@@ -2156,3 +2156,4 @@ Addresses: アドレス
 "Hidden trackers": "隠れたトラッカー"
 "Point out the invisible pixels some senders slip in to learn when you open their message.": "一部の送信者がメッセージをいつ開いたかを知るために忍ばせる、目に見えないピクセルを指摘します。"
 "Hidden trackers would tell the sender when and where you open this message:": "隠れたトラッカーは、あなたがこのメッセージをいつどこで開いたかを送信者に知らせます："
+"This sender’s address uses letters that imitate another name: {domain}. Treat it with care.": "この送信者のアドレスには、別の名前をまねた文字が使われています: {domain}。取り扱いにはご注意ください。"

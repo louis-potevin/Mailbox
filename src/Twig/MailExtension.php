@@ -75,6 +75,7 @@ final class MailExtension extends AbstractExtension
         return [
             new TwigFunction('dom_id', self::domId(...)),
             new TwigFunction('disguised_sender', static fn (MessageView $m): ?string => SenderCheck::disguised($m->sender())),
+            new TwigFunction('lookalike_sender', static fn (MessageView $m): ?string => SenderCheck::lookalike($m->sender())),
             new TwigFunction('answers_elsewhere', static fn (MessageView $m): ?string => SenderCheck::answersElsewhere($m->sender(), $m->replyTo)),
             new TwigFunction('folder_name', $this->folderName(...)),
             new TwigFunction('filter_summary', $this->filterSummary(...)),
